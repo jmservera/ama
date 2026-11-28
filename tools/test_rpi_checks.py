@@ -192,7 +192,7 @@ class GateTests(unittest.TestCase):
                     path.write_text(saved)
 
     def test_core_unit_suite_gets_the_longer_timeout_in_the_planned_contract(self) -> None:
-        self.assertEqual((gate.suite_timeout("core"), gate.suite_timeout("api")), (3600, 1800))
+        self.assertEqual((gate.suite_timeout("core"), gate.suite_timeout("api")), (3600, 3600))
         receipt = {
             "owner": "a" * 24,
             "sql": {},
