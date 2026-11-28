@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-11-28T17:25:11+00:00",
-  "commit": "46ad1c86c8fb00dc73150503ecf1f32c87847266",
+  "scored_at": "2026-11-28T17:45:38+00:00",
+  "commit": "77cf8c224922b875d963c0a039de0ac1859d4ea1",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46169799468",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46171458862",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "8bb15203cba577990d5b1241042d2a91761fd961cf76010b3c5bac2eb6b968eb",
+    "solution-code": "0cc84ae30e579b4cf156e7109cb91c02b266e39041d0b2fa28ea7fd696cba848",
     "infrastructure": "71a028040119015d7af269c20e82dcef7a31e4826060d090cfa314ba21cd7c03",
     "capstone-deck": "10f3a507178a791c9fc10575a51231629e3485c627bff76a0101a46ce8973f67",
     "pitch": "7273ddb60a51a1635c943c6a4e3007246dc48009df4eef7eccc0608c6755a275",
@@ -29,10 +29,10 @@
     "A1": {
       "score": 5,
       "evidence": [
-        "src/api/checks/connected_home_browser_check.py:1-50",
-        "infra/resident-demo.bicep:29-34"
+        "src/api/src/zava_forward/api/server.py:697-700",
+        "src/core/src/zava_forward/core/governance.py:759-773"
       ],
-      "rationale": "Diff adds identity-bind/scoping and chat-privacy tests only; no architecture change. Ceiling 5 unchanged."
+      "rationale": "New pilot_enrol action follows the existing decoupled API-action-to-store-method pattern; no architectural change. Ceiling (5) unchanged."
     },
     "A2": {
       "score": 5,
@@ -44,42 +44,44 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/api/tests/test_quality_sensors_correlation.py:89-136",
-        "src/core/tests/test_ai_input_bounds.py:146-209"
+        "src/core/src/zava_forward/core/governance.py:759-773",
+        "src/core/tests/test_governance.py:308-325"
       ],
-      "rationale": "New tests reinforce existing minimized-snapshot/consent-withdrawal and input-size-refusal controls; no new production control surface added. Ceiling (5) unchanged."
+      "rationale": "pilot_enrol is manager-only, reason-required, audited and one-way; test proves permission, validation and audit behaviour. Reinforces existing RBAC/audit controls; ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/store.py:72-75",
-        "src/core/tests/test_handoff_card_list_visibility_2256.py:68-81"
+        "src/core/src/zava_forward/core/governance.py:759-773",
+        "src/core/tests/test_governance.py:308-325",
+        "src/core/src/zava_forward/core/ai_tasks.py:626-671",
+        "src/api/tests/test_ai_tasks.py:547-558"
       ],
-      "rationale": "Diff fixes a real defect (case card and waiting list used different clocks for handoff ageing); it unifies both views on a shared _handoff_clock() helper and adds a regression test proving consistency. This is a genuine implementation-completeness improvement, not a reporting-field addition, so c..."
+      "rationale": "Both additions (pilot cohort enrolment, fast-accept review metric) are implemented end to end with tests covering permission errors, missing case, empty reason and double enrolment. Genuine completeness improvement; ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "infra/scripts/monitoring_live_inventory.py:26-57",
-        "infra/tests/test_monitoring_live_inventory.py:99-109"
+        "src/core/src/zava_forward/core/ai_tasks.py:38-41",
+        "src/core/src/zava_forward/core/ai_tasks.py:626-671",
+        "src/api/tests/test_ai_tasks.py:547-558"
       ],
-      "rationale": "Not touched by this diff. Ceiling (5) unchanged."
+      "rationale": "Diff adds a new measured metric (fast_accept_share) to the existing structured review-effort report; incremental observability improvement within already-cited instrumentation. Ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
-        "src/agents/src/zava_forward/agents/regulatory_gates.py:262-330",
-        "src/agents/src/zava_forward/agents/paired_trial.py:215-280"
+        "src/core/src/zava_forward/core/ai_tasks.py:626-671",
+        "src/api/tests/test_ai_tasks.py:547-558"
       ],
-      "rationale": "Not touched by this diff. Ceiling (5) unchanged."
+      "rationale": "Fast-accept detection surfaces a rubber-stamp/automation-bias failure mode in AI review, strengthening the existing evaluation harness with a documented metric. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assistants.py:1474-1494",
-        "src/api/tests/test_assistant_restart_non_replenishment.py:228-258"
+        "src/core/src/zava_forward/core/assistants.py:1474-1494"
       ],
-      "rationale": "Not touched by this diff. Ceiling (5) unchanged."
+      "rationale": "Not touched by this diff (pilot_enrol and fast_accept_share are governance/reporting features, not agentic autonomy). Ceiling (5) unchanged."
     },
     "B1": {
       "score": 3,
@@ -111,9 +113,9 @@
     "B6": {
       "score": 4,
       "evidence": [
-        "src/core/src/zava_forward/core/store.py:72-75"
+        "src/core/README.md:4893-4896"
       ],
-      "rationale": "This diff touches test/source files only, not documentation; baseline documentation gap (undocumented nomination routes) unchanged. Retained at Good (4)."
+      "rationale": "README now documents the pilot_enrol route and pilot-flag mechanism, closing one previously-cited gap, but the same hunk still lists multiple unresolved open items (OD-18, OD-36, OD-35, approvers, pause-scope mapping). Materials still thin in places; Good (4) unchanged."
     },
     "B7": {
       "score": 5,
