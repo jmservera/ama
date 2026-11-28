@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-11-28T16:59:20+00:00",
-  "commit": "fbdf6d7d38bb98eadd11abdf34dda35c3f8bd191",
+  "scored_at": "2026-11-28T17:25:11+00:00",
+  "commit": "46ad1c86c8fb00dc73150503ecf1f32c87847266",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46167582712",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46169799468",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "87c664725e2b70574fda7f8f6e86555375da92965634ae3865bfaf960ef0ba5b",
+    "solution-code": "8bb15203cba577990d5b1241042d2a91761fd961cf76010b3c5bac2eb6b968eb",
     "infrastructure": "71a028040119015d7af269c20e82dcef7a31e4826060d090cfa314ba21cd7c03",
     "capstone-deck": "10f3a507178a791c9fc10575a51231629e3485c627bff76a0101a46ce8973f67",
     "pitch": "7273ddb60a51a1635c943c6a4e3007246dc48009df4eef7eccc0608c6755a275",
@@ -52,10 +52,10 @@
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/tests/test_demo_handoff_due_seed.py:115-168",
-        "src/core/tests/test_tokenomics_helpers.py:1-132"
+        "src/core/src/zava_forward/core/store.py:72-75",
+        "src/core/tests/test_handoff_card_list_visibility_2256.py:68-81"
       ],
-      "rationale": "Tests cover already-implemented seed/revert and tokenomics fail-closed helpers; new effort_delta_seconds is a reporting field addition, not new production capability. Ceiling (5) unchanged."
+      "rationale": "Diff fixes a real defect (case card and waiting list used different clocks for handoff ageing); it unifies both views on a shared _handoff_clock() helper and adds a regression test proving consistency. This is a genuine implementation-completeness improvement, not a reporting-field addition, so c..."
     },
     "A5": {
       "score": 5,
@@ -111,8 +111,7 @@
     "B6": {
       "score": 4,
       "evidence": [
-        "src/agents/tests/test_region_confirmation_branches.py",
-        "src/core/tests/test_review_flag_status_1288.py"
+        "src/core/src/zava_forward/core/store.py:72-75"
       ],
       "rationale": "This diff touches test/source files only, not documentation; baseline documentation gap (undocumented nomination routes) unchanged. Retained at Good (4)."
     },
