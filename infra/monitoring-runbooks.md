@@ -551,7 +551,8 @@ synthetic offline tests only, never actual human authorization.
 ### Job live receiver
 
 Anchor: `job-live-receiver`. `alert-job-live-receiver-failed`, created by
-`infra/live-receiver-job.bicep` only when `failureAlertActionGroupId` is set:
+`infra/live-receiver-job.bicep` by default on the demo action group `ag-cutover-test-ops` (override with
+`failureAlertActionGroupId`; an empty `failureAlertActionGroupName` with no id creates no rule):
 `Microsoft.App/jobs` `Executions` Total >0 with `state=Failed` over 15 minutes,
 every five minutes, severity 2. Proposed owner: Digital service owner. Demo
 observation 2026-11-22: 61 Failed of 107 recorded executions and no alert before
@@ -563,7 +564,8 @@ scheduled execution Succeeded.
 ### Job live simulator
 
 Anchor: `job-live-simulator`. `alert-job-live-simulator-failed`, created by
-`infra/live-simulator-job.bicep` only when `failureAlertActionGroupId` is set:
+`infra/live-simulator-job.bicep` by default on the demo action group `ag-cutover-test-ops` (override with
+`failureAlertActionGroupId`; an empty `failureAlertActionGroupName` with no id creates no rule):
 `Microsoft.App/jobs` `Executions` Total >0 with `state=Failed` over 15 minutes,
 every five minutes, severity 2. Proposed owner: Digital service owner (actual
 appointment pending). Triage: `az containerapp job execution list` status and

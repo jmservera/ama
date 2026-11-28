@@ -99,10 +99,15 @@ class AlertCoverageTests(unittest.TestCase):
         self.assertIn("timeAggregation: 'Total'", block)
         self.assertNotIn("timeAggregation: 'Maximum'", block)
 
-    def test_live_job_failure_rules_are_opt_in_and_use_total(self) -> None:
+    def test_live_job_failure_rules_default_to_demo_action_group_and_use_total(self) -> None:
         for source in (RECEIVER, SIMULATOR):
             block = _resource(source, "failureAlert")
-            self.assertIn("if (!empty(failureAlertActionGroupId))", block)
+            self.assertIn("if (!empty(alertActionGroupId))", block)
+            self.assertIn("actionGroupId: alertActionGroupId", block)
+            self.assertIn(
+                "param failureAlertActionGroupName string = 'ag-cutover-test-ops'",
+                source,
+            )
             self.assertIn("timeAggregation: 'Total'", block)
             self.assertIn("values: ['Failed']", block)
 

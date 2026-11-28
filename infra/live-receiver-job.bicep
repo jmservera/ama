@@ -46,8 +46,10 @@ param useWebSockets bool = false
 @description('Read the device origin from the message annotations the hub stamps (the demo hub does) instead of application properties. A device-supplied origin property is still refused.')
 param systemOrigin bool = false
 param location string = resourceGroup().location
-@description('Optional Action Group resource id. When set, a failed-execution alert is created for this job; empty creates no rule.')
+@description('Optional Action Group resource id; overrides failureAlertActionGroupName when set.')
 param failureAlertActionGroupId string = ''
+@description('Name of the existing Action Group in this resource group used by the failed-execution alert. Empty with an empty id creates no rule.')
+param failureAlertActionGroupName string = 'ag-cutover-test-ops'
 
 var jobName = 'job-live-receiver'
 var digestOk = contains(image, '@sha256:') && !contains(image, ' ') && startsWith(image, '${registryServer}/')
@@ -143,7 +145,9 @@ resource job 'Microsoft.App/jobs@2025-07-01' = {
   dependsOn: [guard]
 }
 
-resource failureAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = if (!empty(failureAlertActionGroupId)) {
+var alertActionGroupId = !empty(failureAlertActionGroupId) ? failureAlertActionGroupId : (empty(failureAlertActionGroupName) ? '' : resourceId('Microsoft.Insights/actionGroups', failureAlertActionGroupName))
+
+resource failureAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = if (!empty(alertActionGroupId)) {
   name: 'alert-${jobName}-failed'
   location: 'global'
   properties: {
@@ -168,7 +172,7 @@ resource failureAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = if (!empty(
         }
       ]
     }
-    actions: [{ actionGroupId: failureAlertActionGroupId }]
+    actions: [{ actionGroupId: alertActionGroupId }]
   }
 }
 
