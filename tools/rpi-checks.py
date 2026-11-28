@@ -35,7 +35,9 @@ RECEIPT_INERT_PREFIXES = (".copilot-tracking/", "support/", ".github/rubric/scor
 # Projects whose unit suite may be split across worker processes, with the maximum shard count.
 SHARDED_PROJECTS = {"api": 3}
 # Unit suite ceiling in seconds; core ran 1535 s on a loaded host (issue #470), so it gets double.
-SUITE_TIMEOUTS = {"core": 3600}
+# The api suite runs unsharded on memory-limited hosts (worker_limit clamps to one job) and
+# exceeded 1800 s in two full runs on 2026-11-28.
+SUITE_TIMEOUTS = {"core": 3600, "api": 3600}
 DEFAULT_SUITE_TIMEOUT = 1800
 IMAGE_CACHE_MODES = ("layer", "fresh")
 # Groups every changed-path selection includes, so they never signal an interaction.
