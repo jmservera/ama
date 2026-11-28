@@ -38,6 +38,8 @@ STATEMENT_ABBREVIATION = re.compile(
 )
 REVIEW_ACTIONS = {"accept": "Accepted", "edit": "Edited", "reject": "Rejected"}
 NOT_REVIEWED = "Not reviewed"
+# Matches the 14 to 18 s default-acceptance pattern in the scripted review-effectiveness test (#223).
+FAST_ACCEPT_SECONDS = 20.0
 HOLD = "Hold"
 DECISION_RULE = "decision_rule"
 GENERATIVE_MODEL = "generative_model"
@@ -624,7 +626,9 @@ def live_report(store, user=None, *, start=None, end=None, as_of=None, assistant
         t[status] += 1
         ev = r.get("review_evidence")
         if isinstance(ev, dict):
-            e = effort.setdefault(task, dict(reviewed=0, timed=0, total_seconds=0.0, by_source={}))
+            e = effort.setdefault(
+                task, dict(reviewed=0, timed=0, total_seconds=0.0, by_source={}, ai_accepts=0, fast_accepts=0)
+            )
             e["reviewed"] += 1
             secs = ev.get("review_seconds")
             if isinstance(secs, (int, float)) and not isinstance(secs, bool) and secs >= 0:
@@ -634,6 +638,9 @@ def live_report(store, user=None, *, start=None, end=None, as_of=None, assistant
                 for bucket in (e, src):
                     bucket["timed"] += 1
                     bucket["total_seconds"] = round(bucket["total_seconds"] + secs, 2)
+                if r["source"] == "ai" and ev.get("disposition") == "accept":
+                    e["ai_accepts"] += 1
+                    e["fast_accepts"] += secs < FAST_ACCEPT_SECONDS
         why = r.get("fallback_reason")
         if why:
             fallbacks[why] = fallbacks.get(why, 0) + 1
@@ -661,7 +668,8 @@ def live_report(store, user=None, *, start=None, end=None, as_of=None, assistant
         tasks=tasks,
         review_effort={
             k: dict(
-                v,
+                {f: x for f, x in v.items() if f != "ai_accepts"},
+                fast_accept_share=round(v["fast_accepts"] / v["ai_accepts"], 2) if v["ai_accepts"] else None,
                 mean_seconds=_mean_seconds(v),
                 effort_delta_seconds=_effort_delta_seconds(v["by_source"]),
                 by_source={s: dict(b, mean_seconds=_mean_seconds(b)) for s, b in v["by_source"].items()},

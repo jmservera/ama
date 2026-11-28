@@ -305,6 +305,24 @@ class Gov:
         self.approve_all()
         s.log_call(self.geo, "ZF-1", "Spoke", "")
 
+    def test_pilot_enrol_is_one_way_manager_only_and_closes_capture(self):
+        s = self.store
+        with self.assertRaises(PermissionError):
+            s.pilot_enrol(self.geo, dict(case_id="ZF-1", reason="Cohort"))
+        with self.assertRaises(KeyError):
+            s.pilot_enrol(self.pm1, dict(case_id="ZF-NONE", reason="Cohort"))
+        with self.assertRaises(ValueError):
+            s.pilot_enrol(self.pm1, dict(case_id="ZF-1", reason=""))
+        s.log_call(self.geo, "ZF-1", "Spoke", "")
+        out = s.pilot_enrol(self.pm1, dict(case_id="ZF-1", reason="Synthetic cohort"))
+        self.assertTrue(out["pilot"])
+        with self.assertRaisesRegex(PermissionError, "capture is closed"):
+            s.log_call(self.geo, "ZF-1", "Spoke", "")
+        with self.assertRaisesRegex(ValueError, "already enrolled"):
+            s.pilot_enrol(self.pm1, dict(case_id="ZF-1", reason="Again"))
+        self.approve_all()
+        s.log_call(self.geo, "ZF-1", "Spoke", "")
+
     def test_paused_scope_blocks_case_workflows_but_not_hazards(self):
         s = self.store
         self.approve_all()

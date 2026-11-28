@@ -756,6 +756,21 @@ class GovernanceMixin:
             if scope:
                 self.require_not_paused(kind, scope)
 
+    def pilot_enrol(self, user, body):
+        """One-way enrolment into the pilot cohort so the capture gate applies; enrolment is not capture."""
+        k.refuse_bulk(body)
+        _need_manager(user, "enrol a case in the pilot cohort")
+        reason = k.text(body.get("reason"), "why this case joins the pilot cohort", 300)
+        with self.lock:
+            c = self._case(body.get("case_id"))
+            if c.get("pilot"):
+                raise ValueError("This case is already enrolled in the pilot cohort.")
+            c["pilot"] = True
+            c["pilot_enrolment"] = dict(by=user["email"], at=k.now(), reason=reason)
+            self.audit(user["email"], "pilot_enrol", c["id"], reason)
+            self.save()
+            return dict(case_id=c["id"], pilot=True, enrolment=c["pilot_enrolment"])
+
     # ---- release decisions
     def release_record(self, user, body):
         k.refuse_bulk(body)

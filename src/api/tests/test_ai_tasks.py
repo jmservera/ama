@@ -544,6 +544,18 @@ class TasksMixin:
             ai_tasks._elapsed_seconds("2026-01-01T10:00:05", "2026-01-01T10:00:00"), 0.0
         )
 
+    def test_live_report_flags_fast_default_acceptance(self):
+        self.out["text"] = "- ok [[Stage: Contacting resident]]"
+        ids = [self.store.ai_run(self.sam, "ZF-1", "summary")["record_id"] for _ in range(4)]
+        recs = {x["id"]: x for x in self.records()}
+        for rid, disp, secs in zip(ids, ("accept", "accept", "accept", "reject"), (8, 45, None, 3)):
+            recs[rid]["review_evidence"] = {"disposition": disp, "review_seconds": secs}
+        eff = self.store.ai_live_report()["review_effort"]["summary"]
+        self.assertEqual((eff["fast_accepts"], eff["fast_accept_share"]), (1, 0.5))
+        recs[ids[0]]["source"] = "workflow"
+        eff = self.store.ai_live_report()["review_effort"]["summary"]
+        self.assertEqual((eff["fast_accepts"], eff["fast_accept_share"]), (0, 0.0))
+
     def test_live_report_aggregates_review_effort(self):
         self.out["text"] = "- ok [[Stage: Contacting resident]]"
         ids = [self.store.ai_run(self.sam, "ZF-1", "summary")["record_id"] for _ in range(4)]
@@ -559,6 +571,8 @@ class TasksMixin:
                 total_seconds=120.0,
                 mean_seconds=60.0,
                 effort_delta_seconds=None,
+                fast_accepts=0,
+                fast_accept_share=None,
                 by_source={"ai": dict(timed=2, total_seconds=120.0, mean_seconds=60.0)},
             ),
         )
