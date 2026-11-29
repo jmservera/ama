@@ -257,6 +257,27 @@ class SqlChatTests(ChatBehaviour, unittest.TestCase):
         self.thread()
         self.assertLessEqual(len(begins), 2)
 
+    def test_message_event_lock_timeout_after_commit_is_retried_not_raised(self):
+        class ProgrammingError(Exception):
+            __module__ = "pyodbc"
+
+        t = self.thread()
+        real, failures = self.store.audit, [1]
+
+        def flaky(who, action, case_id, detail):
+            if action == "chat.message.added" and failures[0]:
+                failures[0] -= 1
+                raise ProgrammingError("could not take the write lock")
+            return real(who, action, case_id, detail)
+
+        self.store.audit = flaky
+        self.store.chat_add_message(SAM, t["id"], "assistant", "stored once")
+        self.assertEqual([m["content"] for m in self.store.chat_resume(SAM, t["id"])["messages"]], ["stored once"])
+        failures[0] = 99
+        with self.assertRaises(ProgrammingError):
+            self.store.chat_add_message(SAM, t["id"], "assistant", "second")
+        self.assertEqual(failures[0], 96)
+
     def test_migration_is_idempotent_and_survives_restart(self):
         t = self.thread()
         self.store.chat_add_message(SAM, t["id"], "user", "kept")

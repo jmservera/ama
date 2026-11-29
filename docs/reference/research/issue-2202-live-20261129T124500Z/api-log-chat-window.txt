@@ -1,0 +1,4 @@
+2026-11-29 12:52:08,429 zava_forward.core.ai_consumption INFO AI_USAGE capability=chat-case-conversation period=2026-11 calls=1 tokens=392 usage=known outcome=returned	ca-cutover-test-demo-api--0000196	PrimaryResult	2026-11-29T12:52:08.4300982Z
+2026-11-29 12:52:24,312 zava_forward.core.chat_panel WARNING Chat answer save waited for the SQL write lock; retry 1	ca-cutover-test-demo-api--0000196	PrimaryResult	2026-11-29T12:52:24.3133155Z
+2026-11-29 12:53:24,700 zava_forward.core.ai_consumption INFO AI_USAGE capability=chat-case-conversation period=2026-11 calls=1 tokens=469 usage=known outcome=returned	ca-cutover-test-demo-api--0000196	PrimaryResult	2026-11-29T12:53:24.7006315Z
+2026-11-29 12:53:46,743 zava_forward.core.chat_panel WARNING Chat answer save waited for the SQL write lock; retry 1	ca-cutover-test-demo-api--0000196	PrimaryResult	2026-11-29T12:53:46.7439437Z

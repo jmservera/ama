@@ -1,0 +1,44 @@
+{
+ "axes": [
+  "Temperature (degC)",
+  "Relative humidity (%RH)",
+  "Time (UK time)"
+ ],
+ "leftTicks": [
+  "7",
+  "8",
+  "9",
+  "10",
+  "29 Nov, 12:35"
+ ],
+ "rightTicks": [
+  "80",
+  "81",
+  "82",
+  "83",
+  "84",
+  "85",
+  "29 Nov, 09:30"
+ ],
+ "tempDash": "none",
+ "humidDash": "7px, 4px",
+ "circles": 12,
+ "squares": 12,
+ "role": "img",
+ "describedby": "sensor-chart-summary",
+ "summary": "12 readings from 29 Nov, 09:30 to 29 Nov, 12:35 (UK time). Temperature ranged 7.64 to 9.78 degC, from 7.64 to 9.78 degC. Relative humidity ranged 80.89 to 84.7 %RH, from 84.13 to 80.89 %RH. The two vertical axes have different scales, so the lines show how the values move together, not how large they are. The same readings are in the Recent readings table below.",
+ "key": [
+  "Temperature: solid line, circles, left axis",
+  "Relative humidity: dashed line, squares, right axis"
+ ],
+ "tableRows": [
+  [
+   "Recent readings, newest first",
+   12
+  ]
+ ],
+ "animations": 0,
+ "overflowX": false,
+ "old": false,
+ "reduced": true
+}
