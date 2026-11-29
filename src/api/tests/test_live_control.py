@@ -830,9 +830,9 @@ class ReceiverStartupTests(unittest.TestCase):
                 code = rx.main(["--control-file", str(path)], {})
         self.assertEqual(code, 4)
         self.assertEqual(
-                err.getvalue(),
-                "build: commit=unknown\nerror_type=RuntimeError\nCannot run: RECEIVER_FAILED\n",
-            )
+            err.getvalue(),
+            "build: commit=unknown\nerror_type=RuntimeError\nCannot run: RECEIVER_FAILED\n",
+        )
 
     def test_valid_control_builds_persistence_then_runs(self) -> None:
         code, built = self.run_main({}, {})
