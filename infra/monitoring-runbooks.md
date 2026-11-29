@@ -574,6 +574,21 @@ simulator only publishes synthetic device messages, so pause the schedule and ke
 manual routes; do not replay without audit. Recovery: next scheduled execution
 Succeeded.
 
+### Job execution health
+
+Anchor: `job-execution-health`. Workbook tile `job-execution-health` in
+`infra/monitoring-workbook.json` reads `ContainerAppSystemLogs` per `JobName`:
+`Starts` (`SuccessfulCreate`), `CompletedRuns` (`Completed`) and `FailureEvents`
+(`BackoffLimitExceeded` or a pod log of a failed container). It is a view, not an
+alert, and not an SLO. `ContainerTerminated` is always a Warning, even at exit
+code 0, so it is never counted. One failed run emits two failure events, so the
+count can exceed failed executions; no rows reads Insufficient, never healthy.
+Proposed owner: Digital service owner (actual appointment pending). Demo
+observation 2026-11-29: 46 jobs in 7 days, `job-live-receiver` 354 starts, 331
+completions, 42 failure events. Triage: `az containerapp job execution list` status
+and start time for the named job, then platform events; no console-content dumps.
+Response and recovery as in the per-job entry above.
+
 ### API 5xx query
 
 The 5xx rule is the metric alert in the API errors entry. The same view as a query:

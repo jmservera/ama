@@ -42,6 +42,7 @@ class MonitoringWorkbookTests(unittest.TestCase):
             "availability": ("TestSuccessPercent",),
             "requests": ("FailurePercent", "P95Ms"),
             "operation-errors-latency": ("ErrorPercent", "P95Ms", "OperationName"),
+            "job-execution-health": ("Starts", "CompletedRuns", "FailureEvents", "JobName"),
             "cost-vs-budget": ("ConfiguredMonthlyBudget", "VarianceAgainstBudget"),
             "ai-usage-by-capability": ("Capability", "Period", "UnreconciledVariance"),
             "ai-variance-by-period": (
@@ -79,6 +80,16 @@ class MonitoringWorkbookTests(unittest.TestCase):
         for column in ("Path", "UserAgent", "XForwardedFor", "Authority", "RequestId"):
             self.assertNotIn(column, query)
         self.assertIn("edge-caveat", self._items())
+
+    def test_job_health_tile_never_treats_missing_or_terminated_as_healthy(self) -> None:
+        content = self._items()["job-execution-health"]["content"]
+        query = content["query"]
+        self.assertIn("ContainerAppSystemLogs", query)
+        self.assertIn("BackoffLimitExceeded", query)
+        self.assertIn("'Insufficient: no executions observed'", query)
+        self.assertNotIn("ContainerTerminated", query)
+        self.assertTrue(content["noDataMessage"].startswith("Insufficient"))
+        self.assertIn("monitoring-runbooks.md#job-execution-health", query)
 
     def test_budget_is_notification_not_cap(self) -> None:
         text = self._items()["cost-and-budget"]["content"]["json"]

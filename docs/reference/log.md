@@ -15716,3 +15716,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-28] update | Issue 108 serving-region builder
 
 * Added [issue-108-live-20261128-2026-11-28.md](research/issue-108-live-20261128-2026-11-28.md): `build_serving_region_record` computes quota headroom from raw az output; live uksouth retrieval confirms the region criterion for the demo. Six criteria stay unproven.
+
+## [2026-11-29] update | Issue 146 job execution health tile
+
+* Added [issue-146-live11-job-health-2026-11-29.md](research/issue-146-live11-job-health-2026-11-29.md): new `job-execution-health` workbook tile and runbook entry, executed live (46 jobs), per-criterion table. No criterion ticked.
