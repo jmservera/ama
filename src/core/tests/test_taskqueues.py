@@ -602,6 +602,17 @@ class StoreQueueParity(unittest.TestCase):
 
     @patch.dict(ranking.CURRENT, dict(ranking.CURRENT, status="Approved", owner="Synthetic owner"))
     def test_all_queue_filters_sorts_and_visibility_match_uncached_selection(self) -> None:
+        frozen = datetime.now(UTC)
+
+        class FrozenDatetime(datetime):
+            @classmethod
+            def now(cls, tz: Any = None) -> "FrozenDatetime":
+                return cls.fromtimestamp(frozen.timestamp(), tz)
+
+        with patch.object(taskqueues, "datetime", FrozenDatetime):
+            self._queue_parity()
+
+    def _queue_parity(self) -> None:
         data = dataset(queue_cases(90))
         data["as_of"] = AS_OF
         with tempfile.TemporaryDirectory() as tmp:
