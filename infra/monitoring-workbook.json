@@ -164,6 +164,21 @@
     },
     {
       "type": 3,
+      "name": "app-replica-health",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Container Apps replica health by app (events, not availability tests or an SLO)",
+        "query": "let events = union isfuzzy=true (datatable(TimeGenerated:datetime, ContainerAppName:string, JobName:string, Reason:string)[]), ContainerAppSystemLogs | project TimeGenerated, ContainerAppName, JobName, Reason; events | where TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) and isempty(JobName) and isnotempty(ContainerAppName) | summarize Starts=countif(Reason == 'ContainerStarted'), ProbeFailures=countif(Reason == 'ProbeFailed'), Terminations=countif(Reason == 'ContainerTerminated'), LastEventUtc=max(TimeGenerated) by ContainerAppName | extend Status=case(Starts == 0 and ProbeFailures == 0 and Terminations == 0, 'Insufficient: no replica events observed', ProbeFailures > 0, 'Probe failures observed', 'No probe failures in window'), Note='Replica event proxy while no availability tests exist; not zero when absent', Owner='Digital service owner, appointment pending', Runbook='infra/monitoring-runbooks.md#app-replica-health', AsOfUtc=now() | order by ProbeFailures desc, ContainerAppName asc",
+        "noDataMessage": "Insufficient: no app system telemetry in the selected window. This is not proof that apps were available.",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 3,
       "name": "ai-limit-breaches",
       "content": {
         "version": "KqlItem/1.0",

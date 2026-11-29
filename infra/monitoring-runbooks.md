@@ -589,6 +589,40 @@ completions, 42 failure events. Triage: `az containerapp job execution list` sta
 and start time for the named job, then platform events; no console-content dumps.
 Response and recovery as in the per-job entry above.
 
+### Job failure events
+
+Anchor: `job-failure-events`. Rule `alert-${prefix}-job-failure-events` in
+[operationalMonitoring.bicep](./modules/operationalMonitoring.bicep) counts
+`ContainerAppSystemLogs` failure events (`BackoffLimitExceeded` or a pod log of a
+failed container) for any job in the workspace that has no per-job rule. Jobs
+with their own rule (the module job list plus the live receiver and simulator)
+are excluded so one failure does not page twice. It runs every 15 minutes over a
+15 minute window at severity 2, notifies the existing Action Group and is
+disabled unless `enableCandidateMonitoringAlerts` and a nonempty
+`monitoringApprovalReference` are set. One failed run emits two events; no result
+is not proof that jobs ran or succeeded. Proposed owner: Digital service owner
+(actual appointment pending). Demo observation 2026-11-29: the query returned
+failure events for five jobs from other resource groups in 7 days, for example
+`job-184-bodyscan` with 4. Triage: `az containerapp job execution list` for the
+named job, then platform events; no console-content dumps. Response: contain the
+affected job schedule under the owner's direction. Recovery: owner-disposed
+failure and a clean next execution.
+
+### App replica health
+
+Anchor: `app-replica-health`. Workbook tile `app-replica-health` in
+`infra/monitoring-workbook.json` reads `ContainerAppSystemLogs` for apps (no
+`JobName`): `Starts` (`ContainerStarted`), `ProbeFailures` (`ProbeFailed`) and
+`Terminations` (`ContainerTerminated`) per `ContainerAppName`. It is a replica
+event proxy shown beside the availability-test tile, which has no rows while no
+availability tests exist; it is not an availability test, a request success rate
+or an SLO. No rows reads Insufficient, never healthy. Proposed owner: Digital
+service owner (actual appointment pending). Demo observation 2026-11-29 over 7
+days: `ca-cutover-test-demo-api` 344 starts, 8679 probe failures, 37
+terminations; `ca-resident-demo` 39 starts, 95 probe failures. The probe-failure
+volume is unexplained and needs an owner review before any availability claim.
+Triage: `az containerapp revision list` and replica status, then platform events.
+
 ### API 5xx query
 
 The 5xx rule is the metric alert in the API errors entry. The same view as a query:

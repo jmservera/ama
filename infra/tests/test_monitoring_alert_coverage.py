@@ -49,6 +49,13 @@ class AlertCoverageTests(unittest.TestCase):
         self.assertIn("module iotHub 'modules/iothub.bicep'", MAIN)
         self.assertIn("AI_LIMIT_BREACH", MODULE)
 
+    def test_job_failure_events_rule_excludes_jobs_with_their_own_alert(self) -> None:
+        self.assertIn("param externalJobsWithAlert array = ['job-live-receiver'", MODULE)
+        self.assertIn("concat(jobNames, externalJobsWithAlert)", MODULE)
+        block = _resource(MODULE, "jobFailureEvents")
+        self.assertIn("JobName !in (${jobsWithOwnAlertList})", block)
+        self.assertIn("enabled: candidateAlertsEnabled\n", block)
+
     def test_rules_name_owner_and_link_valid_runbook_anchor(self) -> None:
         anchors = _anchors()
         rules = [
@@ -59,6 +66,7 @@ class AlertCoverageTests(unittest.TestCase):
             (SIMULATOR, "failureAlert", "job-live-simulator"),
             (MODULE, "agentTasksPoison", "agent-tasks-poison"),
             (MODULE, "aiLimitBreach", "ai-limits"),
+            (MODULE, "jobFailureEvents", "job-failure-events"),
         ]
         for source, symbol, anchor in rules:
             with self.subTest(rule=symbol):

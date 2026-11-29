@@ -684,6 +684,8 @@ A [2026-11-26 live pass](./research/issue-146-live10-monitoring-2026-11-26.md) f
 
 A [2026-11-29 pass](./research/issue-146-live11-job-health-2026-11-29.md) adds a job execution health workbook tile, proves its query live against the demo workspace and restates the per-criterion result.
 
+A [pass 12 note](./research/issue-146-live12-alerts-and-replica-health-2026-11-29.md) adds a workspace-wide job failure-event alert rule and an app replica health tile, proves both queries live and restates the per-criterion result.
+
 For #1258, the [archive ancestor durability evidence](./research/issue-1258-archive-ancestor-durability-2026-11-18.md)
 records that main already syncs new archive ancestors before confirming; criteria 1-4 are proven offline and criterion 5 is a process gate.
 

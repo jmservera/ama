@@ -43,6 +43,7 @@ class MonitoringWorkbookTests(unittest.TestCase):
             "requests": ("FailurePercent", "P95Ms"),
             "operation-errors-latency": ("ErrorPercent", "P95Ms", "OperationName"),
             "job-execution-health": ("Starts", "CompletedRuns", "FailureEvents", "JobName"),
+            "app-replica-health": ("Starts", "ProbeFailures", "Terminations", "ContainerAppName"),
             "cost-vs-budget": ("ConfiguredMonthlyBudget", "VarianceAgainstBudget"),
             "ai-usage-by-capability": ("Capability", "Period", "UnreconciledVariance"),
             "ai-variance-by-period": (
