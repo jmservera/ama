@@ -1366,13 +1366,34 @@ class Assistants:
         self.schema_error = None
         if self.sql:
             try:
-                self.migrate()
+                self._migrate_with_backoff()
             except Exception:
                 self.sql = False
                 self.schema_error = "Assistant schema unavailable; operator migration required. Continue ordinary case work manually."
         self.consumption = ai_consumption.Consumption(self)
         if isinstance(store.ai, Ai) and self.sql:
             store.ai.consumption = self.consumption
+
+    MIGRATE_LOCK_DELAYS = (1.0, 2.0, 4.0)
+
+    def _migrate_with_backoff(self, sleep=time.sleep):
+        # A busy SQL write lock at start-up is transient; any other failure stays fail-closed.
+        attempts = len(self.MIGRATE_LOCK_DELAYS) + 1
+        for attempt in range(attempts):
+            try:
+                return self.migrate()
+            except Exception as exc:
+                busy = self.mssql and is_write_lock_busy(exc)
+                if busy and attempt < attempts - 1:
+                    sleep(self.MIGRATE_LOCK_DELAYS[attempt])
+                    continue
+                LOG.error(
+                    "assistant schema migration failed exc=%s cause=%s sqlstate=%s",
+                    type(exc).__name__,
+                    "sql-write-lock-busy" if busy else "other",
+                    driver_sqlstate(exc),
+                )
+                raise
 
     def migrate(self):
         with self.transaction() as db:

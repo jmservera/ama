@@ -1,0 +1,7 @@
+invoke ZF-2025-0030 202 {"capability": "quality-evidence", "case_id": "ZF-2025-0030", "continuity_epoch": 1, "created_at": 1795957678.876, "envelope": null, "id": "7ba628c8e83b346a374bd002089f5b206a8cd071951b30a831bcd6885163ca7a", "manual": "Review the ordinary case with Quality Inspector, Retrofit Programme Manager.", "ma
+{"t": "13:08:04Z", "tokens": 0, "fallback": 767, "new": []}
+{"t": "13:09:48Z", "tokens": 0, "fallback": 768, "new": [["ZF-2025-0030", "13:07:58", "failed", "failed", "requested", "suspended-before-dispatch", null, "Captured sensor readings cannot be sent to a real AI model in this release; they were not "]]}
+{"t": "13:11:55Z", "tokens": 0, "fallback": 768, "new": [["ZF-2025-0030", "13:07:58", "failed", "failed", "requested", "suspended-before-dispatch", null, "Captured sensor readings cannot be sent to a real AI model in this release; they were not "]]}
+{"t": "13:14:06Z", "tokens": 0, "fallback": 768, "new": [["ZF-2025-0030", "13:07:58", "failed", "failed", "requested", "suspended-before-dispatch", null, "Captured sensor readings cannot be sent to a real AI model in this release; they were not "]]}
+{"t": "13:16:11Z", "tokens": null, "fallback": null, "new": []}
+{"t": "13:16:52Z", "tokens": null, "fallback": null, "new": []}

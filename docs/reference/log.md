@@ -15724,3 +15724,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-29] update | Issue 146 job failure-event alert and replica health tile
 
 * Added [issue-146-live12-alerts-and-replica-health-2026-11-29.md](research/issue-146-live12-alerts-and-replica-health-2026-11-29.md): `alert-${prefix}-job-failure-events` rule, `app-replica-health` workbook tile and runbook entries, both queries executed live, per-criterion table. No criterion ticked.
+## [2026-11-29] update | Issue 1288 sixteenth audit
+
+* Added [issue-1288-live-r16-quality-sensor-evidence-2026-11-29.md](research/issue-1288-live-r16-quality-sensor-evidence-2026-11-29.md): first live model call on retained readings; assistants start-up migration now retries a busy SQL write lock and logs its cause; criteria 4 and 8 unproven (Refs #1288).

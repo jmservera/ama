@@ -1,0 +1,28 @@
+{
+ "rai_metrics": {
+  "status": 200,
+  "body": {
+   "status": "counted",
+   "metrics": {
+    "invocation": 6948,
+    "refusal": 11,
+    "withheld": 0,
+    "validation_failure": 0,
+    "fallback": 595,
+    "human_review": 0,
+    "override": 0,
+    "consumption": 114,
+    "latency_samples": 32,
+    "tokens": 4189
+   },
+   "latency_seconds_total": 821.281,
+   "persisted": 7829,
+   "replay": {
+    "duplicates": 0,
+    "new": 0,
+    "outside_window": 0,
+    "invalid": 0
+   }
+  }
+ }
+}

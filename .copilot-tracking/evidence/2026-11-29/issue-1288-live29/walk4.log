@@ -1,0 +1,3 @@
+invoke ZF-2025-0030 202 {"capability": "quality-evidence", "case_id": "ZF-2025-0030", "continuity_epoch": 1, "created_at": 1795958800.647, "envelope": null, "id": "1df2bcb79851f52e133047985fcae8f542e51dbda62a26209c3f56a1aca1c560", "manual": "Review the ordinary case with Quality Inspector, Retrofit Programme Manager.", "ma
+{"t": "13:26:42Z", "tokens": 0, "fallback": 768, "new": [["ZF-2025-0030", "13:26:40", "leased", "leased", "requested", null, null, ""]]}
+{"t": "13:28:30Z", "tokens": 4189, "fallback": 769, "new": [["ZF-2025-0030", "13:26:40", "ready", "ready", "requested", "returned", "gpt-4.1-nano-2025-04-14", ""]]}

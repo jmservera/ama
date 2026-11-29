@@ -502,6 +502,46 @@ class WorkerFailureReporting(unittest.TestCase):
                     self.assertIn("manual work remains available", " ".join(messages.output))
                     wait.assert_called_once_with(service.limits.backoff if target == "_worker" else service.limits.scan_interval)
 
+class MigrationLockBackoff(unittest.TestCase):
+    @staticmethod
+    def busy() -> Exception:
+        class ProgrammingError(Exception):
+            pass
+
+        ProgrammingError.__module__ = "pyodbc"
+        return ProgrammingError(f"PRIVATE-DRIVER-DETAIL {mssqlstore.LOCK_FAILED}")
+
+    def service(self, failures: list[Exception]) -> Assistants:
+        service = object.__new__(Assistants)
+        service.mssql = True
+        service.migrate = Mock(side_effect=failures + [None])  # type: ignore[method-assign]
+        return service
+
+    def test_a_busy_write_lock_is_retried_and_then_migrates(self):
+        service = self.service([self.busy(), self.busy()])
+        sleeps: list[float] = []
+        service._migrate_with_backoff(sleeps.append)
+        self.assertEqual(sleeps, [1.0, 2.0])
+        self.assertEqual(service.migrate.call_count, 3)
+
+    def test_other_failures_fail_closed_without_retry(self):
+        service = self.service([RuntimeError("boom")])
+        with self.assertLogs("zava_forward.core.assistants", "ERROR") as logs:
+            with self.assertRaises(RuntimeError):
+                service._migrate_with_backoff(lambda delay: self.fail("must not wait"))
+        self.assertEqual(service.migrate.call_count, 1)
+        self.assertIn("cause=other", logs.output[0])
+
+    def test_a_persistent_lock_gives_up_and_is_logged_without_driver_detail(self):
+        service = self.service([self.busy()] * 4)
+        with self.assertLogs("zava_forward.core.assistants", "ERROR") as logs:
+            with self.assertRaises(Exception):
+                service._migrate_with_backoff(lambda delay: None)
+        self.assertEqual(service.migrate.call_count, 4)
+        self.assertIn("cause=sql-write-lock-busy", logs.output[0])
+        self.assertNotIn("PRIVATE-DRIVER-DETAIL", logs.output[0])
+
+
 class ContractTests(Base):
     def test_five_exact_versioned_ids(self):
         self.assertEqual(set(REGISTRY), {"stock-prioritisation", "assessment-preparation", "funding-evidence",
