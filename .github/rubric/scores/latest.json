@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-11-29T15:13:47+00:00",
-  "commit": "354cbbb70ef5321b85bc04279899808f46d3a555",
+  "scored_at": "2026-11-29T17:51:35+00:00",
+  "commit": "4a99640648417817913c604617d4022968b7d51d",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46276553398",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46291377283",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "61f3a6b4b670c89afe8dd3c03a3d45390b69f6c94cc3e520f7cfd3c2b7dd5ff8",
+    "solution-code": "3335f07ab797c992cda9b6b4912e183d03c00f1061bf8d1fe5df3d3c8f26ae5a",
     "infrastructure": "44b670f65acdcfc5a05539c7dbbc8e9795b070e42552f677bdb2cac562183765",
     "capstone-deck": "10f3a507178a791c9fc10575a51231629e3485c627bff76a0101a46ce8973f67",
     "pitch": "7273ddb60a51a1635c943c6a4e3007246dc48009df4eef7eccc0608c6755a275",
@@ -115,7 +115,7 @@
       "evidence": [
         "src/core/README.md:4893-4896"
       ],
-      "rationale": "README now documents the pilot_enrol route and pilot-flag mechanism, closing one previously-cited gap, but the same hunk still lists multiple unresolved open items (OD-18, OD-36, OD-35, approvers, pause-scope mapping). Materials still thin in places; Good (4) unchanged."
+      "rationale": "README still documents the pilot_enrol route and pilot-flag mechanism with multiple unresolved open items (OD-18, OD-36, OD-35, approvers, pause-scope mapping); this diff (withholding-rule rename and worker logging) does not touch this documentation. Materials still thin in places; Good (4) uncha..."
     },
     "B7": {
       "score": 5,
