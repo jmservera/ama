@@ -302,6 +302,12 @@ class ReceiverTests(unittest.TestCase):
     def test_main_without_control_file_is_refused(self) -> None:
         self.assertEqual(rx.main([], {}), 2)
 
+    def test_start_logs_the_baked_build_commit(self) -> None:
+        err = io.StringIO()
+        with patch("sys.stderr", err):
+            rx.main([], {"ZF_BUILD_COMMIT": "abc1234def"})
+        self.assertIn("build: commit=abc1234def\n", err.getvalue())
+
 
 class AttemptPermitTests(unittest.TestCase):
     def _path(self, directory: str, **changes: Any) -> Path:
@@ -823,7 +829,10 @@ class ReceiverStartupTests(unittest.TestCase):
             with patch.object(rx, "persistence", broken), patch("sys.stderr", err):
                 code = rx.main(["--control-file", str(path)], {})
         self.assertEqual(code, 4)
-        self.assertEqual(err.getvalue(), "error_type=RuntimeError\nCannot run: RECEIVER_FAILED\n")
+        self.assertEqual(
+                err.getvalue(),
+                "build: commit=unknown\nerror_type=RuntimeError\nCannot run: RECEIVER_FAILED\n",
+            )
 
     def test_valid_control_builds_persistence_then_runs(self) -> None:
         code, built = self.run_main({}, {})
