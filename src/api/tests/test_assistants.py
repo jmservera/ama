@@ -23,7 +23,8 @@ import test_mvp
 from zava_forward.core import continuity, identity, mssqlstore, projection, quality
 from zava_forward.core.ai import Ai
 from zava_forward.core.assistants import (
-    Assistants, Limits, MSSQL_DDL, PURPOSE, REGISTRY, RULES, VERSION, canonical, capture, digest, eligible,
+    Assistants, Limits, MSSQL_DDL, PURPOSE, REGISTRY, RULES, VERSION, _output_violation, canonical, capture, digest,
+    eligible,
 )
 from zava_forward.api.server import App, make_handler
 from zava_forward.core.forecast_reads import ForecastTimeout
@@ -493,6 +494,7 @@ class WorkerFailureReporting(unittest.TestCase):
             service = object.__new__(Assistants)
             service.stop_event = threading.Event()
             service.limits = Limits(config())
+            service.mssql = False
             operation = "transaction" if target == "_worker" else "scan"
             with patch.object(service, operation, side_effect=RuntimeError("PRIVATE-DRIVER-DETAIL")):
                 with patch.object(service.stop_event, "wait", side_effect=lambda delay: service.stop_event.set()) as wait:
@@ -500,7 +502,29 @@ class WorkerFailureReporting(unittest.TestCase):
                         getattr(service, target)()
                     self.assertNotIn("PRIVATE-DRIVER-DETAIL", " ".join(messages.output))
                     self.assertIn("manual work remains available", " ".join(messages.output))
+                    self.assertIn("exc=RuntimeError cause=other", " ".join(messages.output))
                     wait.assert_called_once_with(service.limits.backoff if target == "_worker" else service.limits.scan_interval)
+
+class OutputWithholdRule(unittest.TestCase):
+    """The withholding rule is named, never the matched text (issue 1288)."""
+
+    @staticmethod
+    def out(text: str) -> dict[str, Any]:
+        return dict(summary="s", findings=[dict(text=text, citations=["sensor:A:1"])], unknowns=[])
+
+    def test_each_rule_is_named_without_the_matched_text(self):
+        self.assertIsNone(_output_violation(self.out("Humidity reading is high."), ("zz-private",)))
+        self.assertEqual(
+            _output_violation(self.out("The resident zz-private was told."), ("zz-private",)),
+            "withheld-case-value",
+        )
+        self.assertEqual(
+            _output_violation(self.out("We have approved the payment."), ()), "forbidden-term"
+        )
+
+    def test_non_mapping_output_is_not_withheld(self):
+        self.assertIsNone(_output_violation(None, ()))
+
 
 class MigrationLockBackoff(unittest.TestCase):
     @staticmethod

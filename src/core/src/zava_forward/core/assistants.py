@@ -174,19 +174,21 @@ TRANSIENT_VIEW_KEYS = (
     "review_flag",
     "sensor_withheld",
     "role_withheld",
+    "role_withheld_reason",
     "non_retaliation_assurance",
     "hazard_clock_preserved",
 )
 
 
-def _output_violates_visibility(
+def _output_violation(
     output: Any,
     withheld: Any,
     *,
     guard_telemetry: GuardTelemetry | None = None,
-) -> bool:
+) -> str | None:
+    """Name the rule that withholds a model output, never the matched text; None when nothing is withheld."""
     if not isinstance(output, Mapping):
-        return False
+        return None
     texts = [output.get("summary")]
     for f in output.get("findings") or ():
         if isinstance(f, Mapping):
@@ -196,14 +198,25 @@ def _output_violates_visibility(
     for t in texts:
         if not isinstance(t, str):
             continue
-        if FORBIDDEN.search(t) or projection.contains_withheld_value(t, withheld):
-            return True
+        if FORBIDDEN.search(t):
+            return "forbidden-term"
+        if projection.contains_withheld_value(t, withheld):
+            return "withheld-case-value"
         dec = inspect_regulatory_output(t, on_violation="reject")
         if not dec.passed:
             if guard_telemetry is not None:
                 guard_telemetry.record_decision(dec)
-            return True
-    return False
+            return "regulatory-guard"
+    return None
+
+
+def _output_violates_visibility(
+    output: Any,
+    withheld: Any,
+    *,
+    guard_telemetry: GuardTelemetry | None = None,
+) -> bool:
+    return _output_violation(output, withheld, guard_telemetry=guard_telemetry) is not None
 
 
 def signature(snapshot):
@@ -2326,11 +2339,15 @@ class Assistants:
             )
         )
         reason_ok = projection.can_see_reason(user)
-        if body.get("output") and _output_violates_visibility(
-            body["output"], role_withheld, guard_telemetry=self.guard_telemetry
-        ):
+        withheld_rule = (
+            _output_violation(body["output"], role_withheld, guard_telemetry=self.guard_telemetry)
+            if body.get("output")
+            else None
+        )
+        if withheld_rule:
             body["output"] = dict(ROLE_WITHHELD_OUTPUT)
             body["role_withheld"] = True
+            body["role_withheld_reason"] = withheld_rule
             body["actionable"] = False
             body["relied_on"] = False
         if not withheld and not reason_ok:
@@ -4572,9 +4589,13 @@ class Assistants:
                 if row:
                     if self.execute(row[0]):
                         continue
-            except Exception:
+            except Exception as exc:
                 LOG.warning(
-                    "Retrofit assistant worker failed; manual work remains available; bounded retry pending."
+                    "Retrofit assistant worker failed; manual work remains available; bounded retry pending. "
+                    "exc=%s cause=%s sqlstate=%s",
+                    type(exc).__name__,
+                    "sql-write-lock-busy" if self.mssql and is_write_lock_busy(exc) else "other",
+                    driver_sqlstate(exc),
                 )
                 delay = self.limits.backoff
             self.stop_event.wait(delay)
@@ -4583,9 +4604,13 @@ class Assistants:
         while not self.stop_event.is_set():
             try:
                 self.scan()
-            except Exception:
+            except Exception as exc:
                 LOG.warning(
-                    "Retrofit assistant scan failed; manual work remains available; next bounded scan pending."
+                    "Retrofit assistant scan failed; manual work remains available; next bounded scan pending. "
+                    "exc=%s cause=%s sqlstate=%s",
+                    type(exc).__name__,
+                    "sql-write-lock-busy" if self.mssql and is_write_lock_busy(exc) else "other",
+                    driver_sqlstate(exc),
                 )
             self.stop_event.wait(self.limits.scan_interval)
 
