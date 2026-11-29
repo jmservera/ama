@@ -1,0 +1,26 @@
+{
+ "title": "Angela Dixon",
+ "latest": "Sensor status\n\u2713\nSensor recent\n. Recent reading (within 15 minutes)\nLatest reading\n10.8 \u00b0C, 83.7% relative humidity",
+ "meters": [
+  {
+   "label": "Temperature 10.8 degC, scale 0 to 40",
+   "value": 10.8,
+   "min": 0,
+   "max": 40,
+   "text": "10.8 degC"
+  },
+  {
+   "label": "Relative humidity 83.7 %RH, scale 0 to 100",
+   "value": 83.7,
+   "min": 0,
+   "max": 100,
+   "text": "83.7 %RH"
+  }
+ ],
+ "labels": [
+  "Temperature: 10.8 degC",
+  "Relative humidity: 83.7 %RH"
+ ],
+ "old": false,
+ "animations": 0
+}

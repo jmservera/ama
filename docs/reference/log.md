@@ -15727,3 +15727,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-29] update | Issue 1288 sixteenth audit
 
 * Added [issue-1288-live-r16-quality-sensor-evidence-2026-11-29.md](research/issue-1288-live-r16-quality-sensor-evidence-2026-11-29.md): first live model call on retained readings; assistants start-up migration now retries a busy SQL write lock and logs its cause; criteria 4 and 8 unproven (Refs #1288).
+## [2026-11-29] add | Issue 2202 live proof and chat message audit retry (Refs #2202)
+
+* Added [issue-2202-live-2026-11-29.md](research/issue-2202-live-2026-11-29.md): read-only live re-proof of revisions, hardening, charts, gauges, consent, routing and 58.9% readings coverage; a chat 400 under write-lock contention traced to a repeated committed save and fixed in `chat_add_message` (not deployed). Provenance and rollback drill stay unproven.

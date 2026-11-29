@@ -371,7 +371,17 @@ class ChatMixin:
             repo.add_message(m)
             repo.commit()
         t = repo.get(tid, owner)
-        self._chat_event(user, "chat.message.added", t, role=role, seq=seq, evidence_refs=len(refs))
+        from .mssqlstore import is_write_lock_busy
+        attempt = 0
+        while True:
+            try:
+                self._chat_event(user, "chat.message.added", t, role=role, seq=seq, evidence_refs=len(refs))
+                break
+            except Exception as exc:
+                # The message is committed, so a lock timeout here must not make a caller repeat the save: the repeat stores a second message and the metering ledger refuses its second output (400 on the live demo).
+                attempt += 1
+                if attempt > 2 or not is_write_lock_busy(exc):
+                    raise
         return m
 
     def chat_list_threads(self, user, include_archived=False):
