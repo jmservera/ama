@@ -17,17 +17,13 @@ def _anchors() -> dict[str, str]:
     heads = re.findall(r"^#{2,4} (.+)$", RUNBOOK, flags=re.MULTILINE)
     bodies = re.split(r"^#{2,4} .+$", RUNBOOK, flags=re.MULTILINE)[1:]
     return {
-        re.sub(r"[^a-z0-9 -]", "", h.lower()).strip().replace(" ", "-"): " ".join(
-            b.split()
-        )
+        re.sub(r"[^a-z0-9 -]", "", h.lower()).strip().replace(" ", "-"): " ".join(b.split())
         for h, b in zip(heads, bodies)
     }
 
 
 def _resource(source: str, symbol: str) -> str:
-    match = re.search(
-        rf"^resource {symbol} .*?^}}", source, flags=re.MULTILINE | re.DOTALL
-    )
+    match = re.search(rf"^resource {symbol} .*?^}}", source, flags=re.MULTILINE | re.DOTALL)
     assert match, symbol
     return match.group(0)
 

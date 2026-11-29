@@ -195,9 +195,7 @@ class AlertRunbookSignalMatrixTests(unittest.TestCase):
                 self.assertRegex(_owned_body(anchor, sections), OWNER_PATTERN)
 
     def test_every_job_suffix_resolves_to_section_naming_it(self) -> None:
-        module = (INFRA / "modules/operationalMonitoring.bicep").read_text(
-            encoding="utf-8"
-        )
+        module = (INFRA / "modules/operationalMonitoring.bicep").read_text(encoding="utf-8")
         ternary = re.search(r"\$\{(endsWith\(jobName.*?)\}\.", module).group(1)
         clauses = re.findall(
             r"((?:endsWith\(jobName, '[^']+'\)(?: \|\| )?)+) \? '([a-z-]+)'", ternary
