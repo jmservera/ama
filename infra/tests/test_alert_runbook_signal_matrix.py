@@ -31,6 +31,7 @@ MATRIX = {
     "alert-${prefix}-${failure.suffix}": (
         "iot-ingress-throttle|iot-routing-dropped|iot-routing-invalid|iot-routing-orphaned"
     ),
+    "alert-${prefix}-job-failure-events": "job-failure-events",
     "alert-${prefix}-agent-tasks-poison": "agent-tasks-poison",
     "alert-${prefix}-ai-limits": "ai-limits",
 }
@@ -126,7 +127,7 @@ class AlertRunbookSignalMatrixTests(unittest.TestCase):
         module = (INFRA / "modules/operationalMonitoring.bicep").read_text(encoding="utf-8")
         sections = _sections()
         descriptions = re.findall(r"description: '([^\n]*Runbook:[^\n]*)'", module)
-        self.assertEqual(len(descriptions), 4)
+        self.assertEqual(len(descriptions), 5)
         for text in descriptions:
             with self.subTest(description=text[:60]):
                 self.assertIn("proposed owner:", text)
@@ -150,7 +151,11 @@ class AlertRunbookSignalMatrixTests(unittest.TestCase):
         self.assertEqual(
             set(found),
             {name for name, anchor in MATRIX.items() if not anchor.startswith(("job-", "iot-"))}
-            - {"alert-${prefix}-agent-tasks-poison", "alert-${prefix}-ai-limits"},
+            - {
+                "alert-${prefix}-job-failure-events",
+                "alert-${prefix}-agent-tasks-poison",
+                "alert-${prefix}-ai-limits",
+            },
         )
         for name, body in found.items():
             with self.subTest(alert=name):
@@ -190,9 +195,7 @@ class AlertRunbookSignalMatrixTests(unittest.TestCase):
                 self.assertRegex(_owned_body(anchor, sections), OWNER_PATTERN)
 
     def test_every_job_suffix_resolves_to_section_naming_it(self) -> None:
-        module = (INFRA / "modules/operationalMonitoring.bicep").read_text(
-            encoding="utf-8"
-        )
+        module = (INFRA / "modules/operationalMonitoring.bicep").read_text(encoding="utf-8")
         ternary = re.search(r"\$\{(endsWith\(jobName.*?)\}\.", module).group(1)
         clauses = re.findall(
             r"((?:endsWith\(jobName, '[^']+'\)(?: \|\| )?)+) \? '([a-z-]+)'", ternary

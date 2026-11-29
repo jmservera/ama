@@ -15720,3 +15720,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-29] update | Issue 146 job execution health tile
 
 * Added [issue-146-live11-job-health-2026-11-29.md](research/issue-146-live11-job-health-2026-11-29.md): new `job-execution-health` workbook tile and runbook entry, executed live (46 jobs), per-criterion table. No criterion ticked.
+
+## [2026-11-29] update | Issue 146 job failure-event alert and replica health tile
+
+* Added [issue-146-live12-alerts-and-replica-health-2026-11-29.md](research/issue-146-live12-alerts-and-replica-health-2026-11-29.md): `alert-${prefix}-job-failure-events` rule, `app-replica-health` workbook tile and runbook entries, both queries executed live, per-criterion table. No criterion ticked.

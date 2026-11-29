@@ -17,17 +17,13 @@ def _anchors() -> dict[str, str]:
     heads = re.findall(r"^#{2,4} (.+)$", RUNBOOK, flags=re.MULTILINE)
     bodies = re.split(r"^#{2,4} .+$", RUNBOOK, flags=re.MULTILINE)[1:]
     return {
-        re.sub(r"[^a-z0-9 -]", "", h.lower()).strip().replace(" ", "-"): " ".join(
-            b.split()
-        )
+        re.sub(r"[^a-z0-9 -]", "", h.lower()).strip().replace(" ", "-"): " ".join(b.split())
         for h, b in zip(heads, bodies)
     }
 
 
 def _resource(source: str, symbol: str) -> str:
-    match = re.search(
-        rf"^resource {symbol} .*?^}}", source, flags=re.MULTILINE | re.DOTALL
-    )
+    match = re.search(rf"^resource {symbol} .*?^}}", source, flags=re.MULTILINE | re.DOTALL)
     assert match, symbol
     return match.group(0)
 
@@ -49,6 +45,13 @@ class AlertCoverageTests(unittest.TestCase):
         self.assertIn("module iotHub 'modules/iothub.bicep'", MAIN)
         self.assertIn("AI_LIMIT_BREACH", MODULE)
 
+    def test_job_failure_events_rule_excludes_jobs_with_their_own_alert(self) -> None:
+        self.assertIn("param externalJobsWithAlert array = ['job-live-receiver'", MODULE)
+        self.assertIn("concat(jobNames, externalJobsWithAlert)", MODULE)
+        block = _resource(MODULE, "jobFailureEvents")
+        self.assertIn("JobName !in (${jobsWithOwnAlertList})", block)
+        self.assertIn("enabled: candidateAlertsEnabled\n", block)
+
     def test_rules_name_owner_and_link_valid_runbook_anchor(self) -> None:
         anchors = _anchors()
         rules = [
@@ -59,6 +62,7 @@ class AlertCoverageTests(unittest.TestCase):
             (SIMULATOR, "failureAlert", "job-live-simulator"),
             (MODULE, "agentTasksPoison", "agent-tasks-poison"),
             (MODULE, "aiLimitBreach", "ai-limits"),
+            (MODULE, "jobFailureEvents", "job-failure-events"),
         ]
         for source, symbol, anchor in rules:
             with self.subTest(rule=symbol):

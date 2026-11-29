@@ -20,6 +20,10 @@ param enableCandidateAlerts bool = false
 @description('Non-secret reference to named-human approval of owners, thresholds, windows, recipients and signal verification. No approval is inferred from a nonempty string.')
 param approvalReference string = ''
 
+@description('Jobs defined outside this module that already carry their own failure alert; excluded from the workspace-wide failure-event rule to avoid double paging.')
+param externalJobsWithAlert array = ['job-live-receiver', 'job-live-simulator']
+
+var jobsWithOwnAlertList = join(map(concat(jobNames, externalJobsWithAlert), name => '"${name}"'), ', ')
 var candidateAlertsEnabled = enableCandidateAlerts && !empty(trim(approvalReference))
 var runbookBase = 'https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md'
 var iotFailures = [
@@ -87,6 +91,33 @@ resource iotFailureAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = [for fa
     actions: [{ actionGroupId: actionGroupId }]
   }
 }]
+
+resource jobFailureEvents 'Microsoft.Insights/scheduledQueryRules@2023-03-15-preview' = {
+  name: 'alert-${prefix}-job-failure-events'
+  location: location
+  tags: tags
+  properties: {
+    displayName: 'Container Apps job failure for a job without its own failure alert'
+    description: 'Candidate failure-event check for jobs in this workspace that have no per-job rule; proposed owner: Digital service owner, actual appointment pending. Runbook: ${runbookBase}#job-failure-events. One failed run emits two events; no result is not proof that jobs ran or succeeded.'
+    severity: 2
+    enabled: candidateAlertsEnabled
+    scopes: [workspaceId]
+    evaluationFrequency: 'PT15M'
+    windowSize: 'PT15M'
+    criteria: {
+      allOf: [
+        {
+          query: 'ContainerAppSystemLogs | where isnotempty(JobName) and JobName !in (${jobsWithOwnAlertList}) and (Reason == "BackoffLimitExceeded" or Log has "has a failed container")'
+          timeAggregation: 'Count'
+          operator: 'GreaterThan'
+          threshold: 0
+          failingPeriods: { numberOfEvaluationPeriods: 1, minFailingPeriodsToAlert: 1 }
+        }
+      ]
+    }
+    actions: { actionGroups: [actionGroupId] }
+  }
+}
 
 resource agentTasksPoison 'Microsoft.Insights/scheduledQueryRules@2023-03-15-preview' = {
   name: 'alert-${prefix}-agent-tasks-poison'
