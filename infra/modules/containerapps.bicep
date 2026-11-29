@@ -262,7 +262,7 @@ resource api 'Microsoft.App/containerApps@2025-07-01' = if (deployWorkloads) {
           probes: [
             { type: 'Startup', httpGet: { path: '/healthz', port: 8088 }, initialDelaySeconds: 1, periodSeconds: 3, timeoutSeconds: 3, failureThreshold: 80 }
             { type: 'Readiness', httpGet: { path: '/healthz', port: 8088 }, periodSeconds: 5, timeoutSeconds: 3, successThreshold: 1, failureThreshold: 3 }
-            { type: 'Liveness', httpGet: { path: '/healthz', port: 8088 }, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 6 }
+            { type: 'Liveness', httpGet: { path: '/livez', port: 8088 }, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 6 }
           ]
           volumeMounts: scratchVolumeMounts
         }
