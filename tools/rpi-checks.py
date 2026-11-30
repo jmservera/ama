@@ -3649,10 +3649,25 @@ def preflight_unit(root: Path, value: str) -> None:
 def preflight(root: Path, values: list[str]) -> None:
     for value in values:
         extra_selector(value)
-    for value in values:
-        preflight_unit(root, value)
+    unique = list(dict.fromkeys(values))
+    rows: list[tuple[str, float, str | None]] = []
+    started = time.monotonic()
+    for value in unique:
+        begin = time.monotonic()
+        try:
+            preflight_unit(root, value)
+            rows.append((value, time.monotonic() - begin, None))
+        except GateError as error:
+            rows.append((value, time.monotonic() - begin, str(error)))
+    print("Preflight timing (non-receipt development feedback):")
+    for value, seconds, error in rows:
+        print(f"  {'FAIL' if error else 'PASS'}  {seconds:8.2f} s  {value}")
+    print(f"  total {time.monotonic() - started:.2f} s for {len(unique)} selector(s)")
+    failed = [value for value, _, error in rows if error]
+    if failed:
+        raise GateError(f"Preflight failed for: {', '.join(failed)}")
     print(
-        f"Preflight passed for {len(values)} selector(s). This is development feedback, "
+        f"Preflight passed for {len(unique)} selector(s). This is development feedback, "
         "not a receipt; the full gate is still required for the full tier."
     )
 

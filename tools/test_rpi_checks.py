@@ -4570,6 +4570,27 @@ class PreflightTests(unittest.TestCase):
             gate.preflight(Path("."), ["core:test_a"])
         self.assertIn("not a receipt", out.getvalue())
 
+    def test_preflight_dedupes_runs_all_and_reports_every_failure(self) -> None:
+        def fake(root: Path, value: str) -> None:
+            if value != "core:test_a":
+                raise gate.GateError(f"Preflight selector {value} failed")
+
+        out = io.StringIO()
+        with (
+            patch.object(gate, "preflight_unit", side_effect=fake) as unit,
+            redirect_stdout(out),
+            self.assertRaisesRegex(gate.GateError, "failed for: api:test_b, api:test_c"),
+        ):
+            gate.preflight(
+                Path("."), ["core:test_a", "api:test_b", "core:test_a", "api:test_c", "api:test_b"]
+            )
+        self.assertEqual(unit.call_count, 3)
+        text = out.getvalue()
+        self.assertIn("PASS", text)
+        self.assertIn("FAIL", text)
+        self.assertIn("total", text)
+        self.assertNotIn("Preflight passed", text)
+
     def test_preflight_needs_neither_base_nor_output(self) -> None:
         with (
             patch.object(sys, "argv", ["rpi-checks.py", "--preflight", "core:test_a"]),
