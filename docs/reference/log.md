@@ -15764,3 +15764,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] add | Decision 1.1 gap_check in the capstone Tokenomics story (Refs #2623)
 
 * Added [issue-2623-decision-deck-2026-11-30.md](research/issue-2623-decision-deck-2026-11-30.md) and, from PR #2622, [issue-2618-gap-check-2026-11-30.md](research/issue-2618-gap-check-2026-11-30.md); updated the capstone source manifest, regenerated script and question bank, and the Tokenomics pitch pages. B25 left unchanged (protected page).
+## [2026-11-30] add | Gap check with Microsoft-Decision-1.1 (Refs #2618)
+
+* Added [issue-2618-gap-check-2026-11-30.md](research/issue-2618-gap-check-2026-11-30.md): Bicep deployment of the model, read-only `gap_check` task with abstain and manual fallback, one live client call, and a per-criterion table. Live app proof stays unproven (needs a push).

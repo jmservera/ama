@@ -391,6 +391,7 @@ TASK_DECLARATION_SPECS: dict[str, tuple[str, str, bool]] = {
     "funding_draft": ("Grants and Evidence Officer", "sampled_drafts", True),
     "read_document": ("Retrofit Programme Manager", "sampled_filing_notes", True),
     "chat-case-conversation": ("Retrofit Programme Manager", "sampled_cited_answers", False),
+    "gap_check": ("Retrofit Programme Manager", "sampled_gap_checks", False),
     "aftercare-concern-pack": ("Retrofit Programme Manager", "reviewed_concern_packs", True),
 }
 

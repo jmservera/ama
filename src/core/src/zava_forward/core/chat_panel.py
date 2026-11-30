@@ -35,7 +35,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from zava_forward.core import chat_demo_meter, task_contracts
+from zava_forward.core import chat_demo_meter, gap_check, task_contracts
 from zava_forward.core.ai_consumption import (
     HOLD_REASONS,
     CallContext,
@@ -139,6 +139,7 @@ RULES_ONLY_NOTE = (
     "This reply comes from the case rules only. No generative AI model wrote it. "
     "No record was changed. A person decides next steps."
 )
+GAP_SOURCE = "decision-gap-check"
 SOURCE_LABELS = {
     "decision-rules": (
         "Deterministic decision or workflow rule (not generative AI; no record changed)"
@@ -154,6 +155,10 @@ SOURCE_LABELS = {
     "withheld-unsupported": (
         "Withheld: cited sources did not support a stated status or figure (no record changed)"
     ),
+    "decision-gap-check": (
+        "Microsoft Decision model gap check (unapproved; probabilities are proposals for a person; "
+        "check the linked documents; no record changed)"
+    ),
     "refused": "No answer was given. This is a decision for a person. No record was changed.",
     "fallback": "No answer was drafted. Use the ordinary case workflow. No record was changed.",
     "abstain": "No answer was given. The permitted sources do not cover the question.",
@@ -162,6 +167,7 @@ ANSWER_ORIGINS = {
     "decision-rules": "decision_rule",
     "decision-rules-fallback": "decision_rule",
     "generative-grounded": "generative_model",
+    "decision-gap-check": "decision_model",
     "withheld": "withheld",
     "withheld-unsupported": "withheld",
     "refused": "refused",
@@ -928,7 +934,7 @@ class ChatPanel:
                     kind, text, cites, model_name = "fallback", FALLBACK, [], "workflow-only"
                     message.update(content=text, evidence=[], model=model_name)
 
-            if receipt.get("model_calls") and kind == "answer":
+            if receipt.get("model_calls") and kind == "answer" and source != GAP_SOURCE:
                 warning = chat_demo_meter.usage_warning(store)
                 if warning:
                     text = f"{text}\n{warning}"
@@ -992,6 +998,19 @@ class ChatPanel:
         if blocked:
             sources = {**sources, AI_CONSENT: WORKFLOW_RULES[AI_CONSENT]}
             return finish("answer", blocked, [AI_CONSENT], model_name, "decision-rules")
+        if case_id and gap_check.asks_for_gaps(masked):
+            try:
+                gap = gap_check.run(store, user, case_id)
+            except PermissionError:
+                gap = None
+            if gap is not None:
+                receipt["model_calls"] = gap["model_calls"]
+                text, cites, extra = gap_check.chat_answer(gap)
+                sources = {**sources, **extra}
+                if gap["outcome"] != "proposed":
+                    return finish("fallback", text, [], "workflow-only")
+                model = gap["model"] or "microsoft-decision-1.1"
+                return finish("answer", text, cites, model, GAP_SOURCE)
         kind, text, cites = "abstain", ABSTAIN, []
         rules_first = bool(
             case_id

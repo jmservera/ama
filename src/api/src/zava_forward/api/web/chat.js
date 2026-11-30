@@ -85,6 +85,9 @@ const employeeChat = (() => {
     if (source === "generative-grounded") return {
       label: MODEL_LABEL,
       detail: `Source: generative AI model (${answer.model}) grounded on case rules and records. AI-generated content may be incorrect.${check}` };
+    if (source === "decision-gap-check") return {
+      label: ORIGIN + "Microsoft Decision model gap check (unapproved; probabilities are proposals; no record changed)",
+      detail: `Source: Microsoft Decision model (${answer.model}), one question per required item. Check the linked documents. Check the sources.` };
     if (source === "withheld" || source === "abstain" || (calls && !isAnswer)) return {
       label: source === "abstain" ? ORIGIN + "Withheld. The permitted sources do not cover the question (no record changed)" : WITHHELD_LABEL,
       detail: "Source: no answer was shown. The reply checks stopped the draft. No record changed." };

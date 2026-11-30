@@ -1883,6 +1883,7 @@ or infra acceptance claimed.
 | [Issue 2310 anonymous protected API 401 (#2310)](./research/issue-2310-anon-401-live-2026-11-23.md) | Code and tests already return 401; deployed edge returns 302, per-criterion table |
 | [Issue 2310 live re-proof on revision 0000067 (#2310)](./research/issue-2310-live-r67-2026-11-24.md) | Auth suites 93 OK; edge still 302 for anonymous API, page redirect proven, per-criterion table |
 | [Issue 2311 per-task data contracts (#2311)](./research/issue-2311-task-contracts-2026-11-23.md) | Contract per AI task enforced before prompt build, tests, per-criterion table |
+| [Issue 2618 gap check with Microsoft-Decision-1.1 (#2618)](./research/issue-2618-gap-check-2026-11-30.md) | Decision deployment, `gap_check` task, live client call, incident disclosure, per-criterion table |
 | [Issue 2311 live-run evidence (#2311)](./research/issue-2311-live-evidence-2026-11-30.md) | Contract required for registration; criteria re-proven for the demo |
 | [Issue 2619 live chat spend-held (#2619)](./research/issue-2619-live-chat-spend-held-2026-11-30.md) | Real hold reason read from live SQL, validator fix, deployment and live chat proof |
 | [Issue 2618 gap check (#2618)](./research/issue-2618-gap-check-2026-11-30.md) | Decision 1.1 gap_check design, live probe tokens and per-criterion result (PR #2622) |

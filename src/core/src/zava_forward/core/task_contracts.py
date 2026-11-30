@@ -121,6 +121,12 @@ CONTRACTS = {
         "Quality Inspector",
         "Quality, checklist and consented reading facts for one case.",
     ),
+    "gap_check": _contract(
+        "Check which required assessment items a filed document supports",
+        "Retrofit Coordinator, Grants and Evidence Officer, Quality Inspector",
+        dict(document_text=("str", 6000)),
+        "Bounded text of one clean, consented document with a reviewed derivative; no case record.",
+    ),
     "chat-case-conversation": _contract(
         "Answer questions about a case with cited sources",
         "Retrofit Coordinator, Retrofit Programme Manager",

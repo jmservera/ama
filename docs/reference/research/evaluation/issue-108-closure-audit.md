@@ -11,6 +11,7 @@ Scope: issue #108, audited against `origin/main` eb51af5c9ab0b1353ac380fc8960ee8
 
 * The held-out evaluation split freeze, five-assistant coverage, subgroup accounting and calibration work merged in #1771 sits on the parent branch of #1641, not on main (commit `08c36e4dc` is not an ancestor of main). Treat it as not on main until the parent integrates.
 * `ai_eval` task coverage on main exercises six retained paths (`briefing`, `message`, `summary`, `priority`, `funding_draft`, `read_document`) with a scripted provider. It reports seven tasks as not evaluated by this harness: `stock-prioritisation`, `assessment-preparation`, `funding-evidence`, `works-resident-coordination`, `quality-evidence`, `chat-case-conversation` and `aftercare-concern-pack`.
+* Addendum (issue #2618): the registry also lists `gap_check` (Microsoft-Decision-1.1, demo-switch only), which this harness does not evaluate.
 * The evidence gate records calibration as not applicable, benefit as not permitted, and actual-model and human effectiveness as not evaluated.
 * `candidate_comparison` on main enforces one lever per candidate (`model`, `routing`, `caching` or `prompt`) on the same cases against a recorded baseline. No routing or caching option has been measured.
 * Targeted tests on main before this change: `test_ai_eval` 20, `test_candidate_comparison` 19, `test_heldout_freeze` 13 and `test_heldout_batch` 40, all passing.

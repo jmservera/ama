@@ -467,7 +467,7 @@ class ConcernPackTests(unittest.TestCase):
     def test_pack_is_a_registered_unapproved_task(self) -> None:
         from zava_forward.core import ai_registry
 
-        task = ai_registry.get(af.PACK_TASK)  # type: ignore[no-untyped-call]
+        task = ai_registry.get(af.PACK_TASK)
         assert task is not None
         self.assertEqual(task["approval_state"], ai_registry.UNAPPROVED)
         self.assertEqual(task["kind"], "proposal-pack")
