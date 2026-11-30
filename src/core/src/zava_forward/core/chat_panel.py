@@ -337,6 +337,27 @@ MAX_CITATIONS = 12
 TASK = "chat-case-conversation"
 
 
+def _annotate_conversation(tid: object) -> None:
+    observation = telemetry.current()
+    if observation is not None:
+        observation.annotate(conversation_id=tid)
+
+
+def _annotate_exchange(
+    question: str, answer: str, sources: dict[str, Any], receipt: dict[str, Any]
+) -> None:
+    observation = telemetry.current()
+    if observation is None:
+        return
+    tokens = receipt.get("tokens")
+    if isinstance(tokens, dict):
+        observation.annotate(
+            input_tokens=tokens.get("prompt_tokens"), output_tokens=tokens.get("completion_tokens")
+        )
+    observation.sources(sources)
+    observation.exchange(question, answer)
+
+
 def _annotate_user(user: dict[str, Any]) -> None:
     observation = telemetry.current()
     if observation is None:
@@ -355,6 +376,8 @@ def _annotate_outcome(outcome: str, receipt: dict[str, Any]) -> None:
         outcome=outcome.replace("_", "-"),
         provider_outcome=provider if isinstance(provider, str) else None,
     )
+
+
 MAX_INPUT_CHARS = 16000
 MAX_HISTORY_CHARS = 4000
 SAVE_LOCK_RETRIES = 2
@@ -804,6 +827,7 @@ class ChatPanel:
             raise
         receipt = self._receipt(tid, user.get("role"))
         _annotate_user(user)
+        _annotate_conversation(tid)
         try:
             with ExitStack() as trace_scope:
                 reply = self._ask(
@@ -1025,6 +1049,7 @@ class ChatPanel:
             )
             if routing:
                 reply["routing"] = routing
+            _annotate_exchange(masked, text, sources, receipt)
             return reply
 
         model_name = "workflow-only"

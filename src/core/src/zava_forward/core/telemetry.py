@@ -61,6 +61,10 @@ _SAFE_CODE = re.compile(r"[a-z0-9_-]{1,48}")
 _SAFE_DETAIL = re.compile(r"[A-Za-z0-9_.:-]{1,96}")
 _SAFE_CLASS = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,47}")
 _SAFE_HEX = re.compile(r"[0-9a-f]{16}|[0-9a-f]{64}")
+_SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
+_SAFE_REF = re.compile(r"[A-Za-z0-9_.:/-]{1,96}")
+_MAX_CONTENT = 4000
+_MAX_REFS = 20
 _TABLE = re.compile(
     r"\b(?:FROM|JOIN|INTO|UPDATE)\s+\[?(?:dbo\.|\[dbo\]\.)?\[?([A-Za-z_][A-Za-z0-9_]{0,63})", re.I
 )
@@ -369,6 +373,7 @@ def _exception_error(exc: BaseException) -> tuple[str, str]:
 
 
 _ANNOTATIONS = {
+    "conversation_id": ("id", "gen_ai.conversation.id"),
     "user_hash": ("hex", "enduser.pseudo.id"),
     "user_role": ("code", "zf.user.role"),
     "skill": ("code", "zf.chat.skill"),
@@ -379,6 +384,8 @@ _ANNOTATIONS = {
     "outcome": ("code", "zf.outcome"),
     "provider_outcome": ("code", "zf.provider.outcome"),
     "source_count": ("count", "zf.sources.count"),
+    "input_tokens": ("count", "gen_ai.usage.input_tokens"),
+    "output_tokens": ("count", "gen_ai.usage.output_tokens"),
     "error_branch": ("detail", "zf.error.branch"),
     "exception_type": ("detail", "exception.type"),
 }
@@ -447,10 +454,39 @@ class Observation:
                 self.span.set_attribute(attribute, value)
             elif kind == "detail" and isinstance(value, str) and _SAFE_DETAIL.fullmatch(value):
                 self.span.set_attribute(attribute, value)
+            elif kind == "id" and isinstance(value, str) and _SAFE_ID.fullmatch(value):
+                self.span.set_attribute(attribute, value)
             elif kind == "hex" and isinstance(value, str) and _SAFE_HEX.fullmatch(value):
                 self.span.set_attribute(attribute, value)
             elif kind == "count" and type(value) is int and 0 <= value <= 10**9:
                 self.span.set_attribute(attribute, value)
+
+    def sources(self, names: Iterable[str]) -> None:
+        """Record which case data was supplied to the model, by name only, never by value."""
+        if self.span is None:
+            return
+        refs = sorted({n for n in names if isinstance(n, str) and _SAFE_REF.fullmatch(n)})
+        if refs:
+            self.span.set_attribute("zf.sources", refs[:_MAX_REFS])
+
+    def exchange(self, question: str, answer: str) -> None:
+        """Attach the redacted question and answer so Foundry can show the conversation turn.
+
+        Off unless ZF_TRACE_CONTENT=1: the caller must pass text that is already masked.
+        """
+        if self.span is None or os.environ.get("ZF_TRACE_CONTENT") != "1":
+            return
+        for attribute, role, text in (
+            ("gen_ai.input.messages", "user", question),
+            ("gen_ai.output.messages", "assistant", answer),
+        ):
+            message: dict[str, object] = {
+                "role": role,
+                "parts": [{"type": "text", "content": str(text)[:_MAX_CONTENT]}],
+            }
+            if role == "assistant":
+                message["finish_reason"] = "stop"
+            self.span.set_attribute(attribute, json.dumps([message]))
 
     def tables(self, names: Iterable[str]) -> None:
         """Record the SQL tables touched so far, as a sorted, bounded, identifier-only list."""
