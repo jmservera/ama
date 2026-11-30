@@ -344,18 +344,24 @@ def _annotate_conversation(tid: object) -> None:
 
 
 def _annotate_exchange(
-    question: str, answer: str, sources: dict[str, Any], receipt: dict[str, Any]
+    spans: list[Any],
+    question: str,
+    answer: str,
+    sources: dict[str, Any],
+    receipt: dict[str, Any],
 ) -> None:
-    observation = telemetry.current()
-    if observation is None:
-        return
+    """Put the turn on every span of the turn, so the one carrying the conversation id has it."""
     tokens = receipt.get("tokens")
-    if isinstance(tokens, dict):
-        observation.annotate(
-            input_tokens=tokens.get("prompt_tokens"), output_tokens=tokens.get("completion_tokens")
-        )
-    observation.sources(sources)
-    observation.exchange(question, answer)
+    for observation in spans:
+        if observation is None:
+            continue
+        if isinstance(tokens, dict):
+            observation.annotate(
+                input_tokens=tokens.get("prompt_tokens"),
+                output_tokens=tokens.get("completion_tokens"),
+            )
+        observation.sources(sources)
+        observation.exchange(question, answer)
 
 
 def _annotate_user(user: dict[str, Any]) -> None:
@@ -950,8 +956,14 @@ class ChatPanel:
                 ),
             )
             skill = routing["agent"]
+        spans: list[Any] = [telemetry.current()]
         if isinstance(skill, str) and skill in REGISTRY:
-            trace_scope.enter_context(telemetry.operation("invoke_workflow", capability=skill))
+            inner = trace_scope.enter_context(
+                telemetry.operation("invoke_workflow", capability=skill)
+            )
+            spans.append(inner)
+            _annotate_user(user)
+            _annotate_conversation(tid)
         sources = permitted_sources(case_id, ctx) if ctx else {}
         if isinstance(skill, str):
             sources = skill_sources(skill, sources)
@@ -1049,7 +1061,7 @@ class ChatPanel:
             )
             if routing:
                 reply["routing"] = routing
-            _annotate_exchange(masked, text, sources, receipt)
+            _annotate_exchange(spans, masked, text, sources, receipt)
             return reply
 
         model_name = "workflow-only"

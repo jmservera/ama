@@ -1076,6 +1076,18 @@ class HybridAttributionTests(unittest.TestCase):
         self.assertEqual(reply["answer_source"], "decision-rules-fallback")
         self.assertEqual(reply["consumption"]["model_calls"], 1)
 
+    def test_specialist_span_carries_conversation_and_turn_for_foundry(self) -> None:
+        with patch.dict("os.environ", {"ZF_TRACE_CONTENT": "1"}):
+            with capture_telemetry() as captured:
+                self.ask(lambda s, p: self.UNGROUNDED_DRAFT, skill="quality-evidence")
+                by_name = {span.name: span for span in captured.spans.get_finished_spans()}
+        for name in ("invoke_workflow employee-assistant", "invoke_workflow quality-evidence"):
+            attrs = dict(by_name[name].attributes or {})
+            with self.subTest(span=name):
+                self.assertIn("gen_ai.conversation.id", attrs)
+                self.assertIn("gen_ai.input.messages", attrs)
+                self.assertIn("gen_ai.output.messages", attrs)
+
     def test_abstain_with_case_falls_back_but_general_chat_does_not(self) -> None:
         self.assertEqual(self.ask(lambda s, p: "{}")["answer_source"], "decision-rules-fallback")
 
