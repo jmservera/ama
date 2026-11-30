@@ -276,6 +276,18 @@
       "personal_data": "none; invented template, field policies and unresolved Finance decision fields, no approval, signature or real scheme term"
     },
     {
+      "id": "DS-EVAL-HARNESS-MANIFEST",
+      "name": "Frozen synthetic evaluation manifest for the offline harness (#2312; not approved)",
+      "visibility": "public",
+      "location": "src/core/evals/synthetic_eval_manifest.json",
+      "validation": {
+        "marker_field": "task"
+      },
+      "sources": [],
+      "data_dictionary": "data-dictionary.md#chat-and-assistant-data",
+      "personal_data": "none; invented case identifiers and expected outcomes, no real model call or approval"
+    },
+    {
       "id": "DS-DOC-CONTROL-FIXTURES",
       "name": "Constructed document control and retention cases",
       "visibility": "public",

@@ -1,5 +1,6 @@
 {
   "schema": "eval-harness-manifest-v1",
+  "version": "eval-harness-manifest-v1",
   "task": "synthetic-repair-triage",
   "approval_status": "unapproved",
   "versions": {
