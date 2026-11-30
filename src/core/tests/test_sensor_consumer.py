@@ -801,5 +801,37 @@ class SensorConsumerTests(unittest.TestCase):
             )
 
 
+class WriteLockTimeoutTests(unittest.TestCase):
+    def consumer_failing_with(self, name: str, message: str) -> SensorConsumer:
+        error = type(name, (Exception,), {"__module__": "mssql_python.exceptions"})
+
+        class Db:
+            def execute(self, *_: object) -> None:
+                raise error(message)
+
+            def close(self) -> None:
+                pass
+
+        class Store:
+            dberror = error
+
+            def assistant_connection(self) -> Db:
+                return Db()
+
+        consumer = SensorConsumer.__new__(SensorConsumer)
+        consumer.__dict__.update(store=Store(), mssql=True)
+        return consumer
+
+    def test_a_write_lock_timeout_is_told_apart_from_an_unavailable_database(self) -> None:
+        busy = self.consumer_failing_with("ProgrammingError", "could not take the write lock")
+        with self.assertRaises(ConsumerError) as raised:
+            busy.set_home_consent("ZF-1", "granted", "tester")
+        self.assertEqual(raised.exception.code, "SENSOR_WRITE_LOCK_BUSY")
+        down = self.consumer_failing_with("OperationalError", "link failure")
+        with self.assertRaises(ConsumerError) as raised:
+            down.set_home_consent("ZF-1", "granted", "tester")
+        self.assertEqual(raised.exception.code, "SENSOR_SQL_UNAVAILABLE")
+
+
 if __name__ == "__main__":
     unittest.main()

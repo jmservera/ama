@@ -84,6 +84,30 @@ class SensorConsentTests(DemoTestCase):
         self.assertIn("RuntimeError SENSOR_SQL_UNAVAILABLE", err.getvalue())
         self.assertNotIn("ZF-1", err.getvalue())
 
+    def test_a_busy_write_lock_is_retried_then_reported_as_busy(self) -> None:
+        class Busy(FakePort):
+            def __init__(self, failures: int) -> None:
+                super().__init__()
+                self.failures = failures
+
+            def set(self, home_id: str, granted: bool) -> str:
+                if self.failures:
+                    self.failures -= 1
+                    raise RuntimeError(sc.LOCK_BUSY)
+                return super().set(home_id, granted)
+
+        original = sc.PAUSE_SECONDS
+        sc.PAUSE_SECONDS = 0
+        self.addCleanup(setattr, sc, "PAUSE_SECONDS", original)
+        self.app.sensor_consent = Busy(sc.ATTEMPTS - 1)
+        client = self.signed_in()
+        self.assertEqual(client.call("POST", "/demo/sensor-consent", {"granted": False})[0], 200)
+        self.app.sensor_consent = Busy(sc.ATTEMPTS)
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            status, body, _ = client.call("POST", "/demo/sensor-consent", {"granted": False})
+        self.assertEqual((status, body["error"]), (503, sc.BUSY_TEXT))
+        self.assertIn(sc.LOCK_BUSY, err.getvalue())
+
     def test_refuses_bad_bodies_missing_csrf_and_residents_without_a_sensor_home(self) -> None:
         client = self.signed_in()
         for bad in ({"granted": "yes"}, {"granted": True, "home": "ZF-2"}, {}):
