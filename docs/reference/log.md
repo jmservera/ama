@@ -15810,3 +15810,18 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   Source and disposable-database validation are distinct from a live rollout;
   no live migration, exclusive CPU attribution or recovered endpoint latency
   is claimed.
+
+## [2026-11-30] query | Live sensor witness index rollout and parallel SQL CI
+
+* Deployed owner-authorized images to `ca-cutover-test-demo-api--0000267` and
+  `job-live-receiver` after adapting `sensor_delivery` witness indexing for
+  Azure SQL updatable ledger tables (nullable physical `sensor_lookup` column,
+  chunked backfill and statistics update, documented in the
+  [core sensor guide](../../src/core/README.md#sensor-witness-lookup-latency-and-migration-2026-11-30)
+  and knowledge-base index).
+* Live Azure SQL verification recorded `0` remaining `NULL` accepted rows,
+  empty witness lookups at 0.0386, 0.0088 and 0.0206 seconds (down from 8.249
+  seconds), and receiver-window SQL CPU at 4.0-9.75% (down from 83.75-89.5%).
+* Added `tools/ci-mssql-parallel.py` and `tools/test_ci_mssql_parallel.py` so
+  the `mssql` workflow job runs its 362 SQL Server tests across four isolated
+  databases in parallel without changing the workflow check name.

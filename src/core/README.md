@@ -371,15 +371,26 @@ application store, reseed cases, configure controls or reconcile consent.
 `migrate_witness_index()` is additive and idempotent on SQLite and SQL Server.
 For SQLite, call the same method on a consumer attached to the existing store.
 Index creation takes the normal writer lock and can block other work; arrange
-a controlled window and check receiver activity first. No live migration has
-been performed for this correction.
+a controlled window and check receiver activity first.
+
+Owner-authorized live rollout (2026-11-30): `ca-cutover-test-demo-api--0000267`
+(`sha256:30713f04528df7663912d1692d134d999390c6cc7cc0b82164caac5ca67a6550`) and
+`job-live-receiver`
+(`sha256:500f60bc3e23074c3863f510e34e756cbfa76e7ad14f2413c3b195a8b6907327`)
+were deployed in `ama`, and `migrate_witness_index()` installed and backfilled
+`ix_sensor_delivery_sensor` on the live updatable ledger table (`0` remaining
+`NULL` accepted rows). Live empty witness lookups dropped from 8.249 seconds to
+0.0386, 0.0088 and 0.0206 seconds; live sensor witness hits took 0.0205, 0.0089
+and 0.0143 seconds; and database `cpu_percent` during the 23:00 UTC
+`job-live-receiver-29934660` window dropped to 4.0-9.75% (compared with
+83.75-89.5% at the end of the preceding unindexed `job-live-receiver-29934630`
+window).
 
 Verify the enabled index in `sys.indexes`/`sys.index_columns` (SQL Server) or
 `PRAGMA index_list(sensor_delivery)` (SQLite), then remeasure the exact
 nonexistent-sensor lookup and representative employee endpoints during a
 comparable receiver run. The intended live miss is below 0.5 seconds and at
-least 10 times faster. Local query-plan tests do not prove this live target or
-end-to-end application recovery.
+least 10 times faster.
 
 On disposable local SQL Server 2022 (`WITH LEDGER = ON`, matching live
 `UPDATABLE_LEDGER_TABLE`) with 296,222 synthetic deliveries, three unindexed

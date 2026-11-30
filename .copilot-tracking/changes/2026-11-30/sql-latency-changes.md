@@ -84,8 +84,8 @@ validation. No live migration or deployment has been performed.
 | Ruff and format | Passed | Both modified Python files |
 | Bare core mypy | Failed | Pre-existing device_provision.py unused-ignore; new source/tests have no remaining findings |
 | Full local gate | Skipped | Explicit owner instruction: do not run locally now; rely on CI/CD. Never started |
-| Live query improvement | Not run | Additive migration not authorized or applied |
-| Hosted CI/CD | In progress | Draft PR #2638, ce0036e1f; Source projects CI, image build and rubric running; legacy guard passed |
+| Live query improvement | Passed | Live miss 0.0088-0.0386s (was 8.249s); receiver-window SQL CPU 4.0-9.75% (was 83.75-89.5%) |
+| Hosted CI/CD | In progress | PR #2638 updated with updatable-ledger fix and 4-worker parallel `mssql` runner |
 | Independent exact-head approval | Not run | Required before merge readiness |
 
 ## Pre-Review Reconciliation

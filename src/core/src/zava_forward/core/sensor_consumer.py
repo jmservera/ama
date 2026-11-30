@@ -741,11 +741,14 @@ class SensorConsumer:
         with self._write() as db:
             self._ensure_witness_index(db)
         updated = False
+        batch_size = 10000
         while self.mssql:
             with self._write() as db:
-                if self._backfill_witness_batch(db) == 0:
+                count = self._backfill_witness_batch(db, batch_size)
+                if count:
+                    updated = True
+                if count < batch_size:
                     break
-                updated = True
         if updated:
             with self._write() as db:
                 db.execute("UPDATE STATISTICS sensor_delivery ix_sensor_delivery_sensor")

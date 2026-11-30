@@ -36,12 +36,12 @@
     {"decision": "Correction scope", "status": "indexed-sql", "evidence": "User selected indexed-sql after the 8.249-second live witness query reproduction; defer storage separation."},
     {"decision": "Main integration", "status": "authorized", "evidence": "User selected merge latest origin/main into this topic and continue validation; no push or live migration authorization."},
     {"decision": "Full local gate", "status": "do-not-run", "evidence": "User explicitly said don't run the full gate locally by now; rely in ci/cd. No full gate started."},
-    {"decision": "PR publication", "status": "authorized", "evidence": "User explicitly requested create a PR for it. Publish this topic to origin/main for CI/CD; no live migration, deployment or merge authority."}
+    {"decision": "PR publication", "status": "authorized", "evidence": "User explicitly requested create a PR for it. Publish this topic to origin/main for CI/CD; no live migration, deployment or merge authority."},
+    {"decision": "Live Azure deployment and parallel mssql CI", "status": "authorized", "evidence": "User explicitly directed: deploy the changes to azure, then apply 2 and push to test before merging."}
   ],
   "blockers": [
-    {"id": "B2", "summary": "Bare core mypy reports a pre-existing unused-ignore in synthetic/device_provision.py.", "resolution": "Await exact-head hosted results and separate baseline correction if confirmed; not fixed in this SQL scope."},
-    {"id": "B3", "summary": "Draft PR #2638 awaits hosted CI/CD and independent review.", "resolution": "Observe runs for ce0036e1fe40c91a2891ce7b5f52b95581dd32e2, then independent exact-head review and owner merge decision. No local full gate."}
+    {"id": "B3", "summary": "PR #2638 awaits hosted CI/CD on the pushed parallel-mssql + ledger-index head and owner merge decision.", "resolution": "Observe hosted CI/CD on PR #2638 before merging."}
   ],
-  "next_action": {"phase": "Implement", "action": "Draft PR https://github.com/jmservera/ama/pull/2638 created against main at ce0036e1fe40c91a2891ce7b5f52b95581dd32e2. Source projects CI, image builds and rubric are running; legacy guard passed. Continue P01-T03 from hosted results and independent review, without a full local gate or live changes."},
+  "next_action": {"phase": "Implement", "action": "Live deployment (revision 0000267 + job-live-receiver) and live witness index migration verified (8.249s -> 0.0088-0.0386s; SQL CPU 83.75-89.5% -> 4.0-9.75%). Push parallel mssql CI optimization to PR #2638 and verify hosted CI/CD."},
   "prioritized_follow_ups": []
 }
