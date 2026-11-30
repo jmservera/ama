@@ -10,7 +10,7 @@ from functools import partial
 from pathlib import Path
 from typing import Any, cast
 
-from source_isolation import assert_source_isolated, prepare_source_paths
+from core_source_isolation import assert_source_isolated, prepare_source_paths
 
 prepare_source_paths("test_nomination_route")
 

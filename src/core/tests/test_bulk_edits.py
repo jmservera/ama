@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
-from source_isolation import assert_source_isolated, prepare_source_paths
+from core_source_isolation import assert_source_isolated, prepare_source_paths
 
 prepare_source_paths("test_bulk_edits")
 

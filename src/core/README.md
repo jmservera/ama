@@ -857,7 +857,7 @@ python3 -m unittest discover -s tests -p test_resident_decisions.py -q
 
 `zava_forward` is a namespace package split across `src/core/src` and `src/agents/src`
 (no `zava_forward/__init__.py`). `test_nomination_route.py` and `test_bulk_edits.py` share
-the source-first bootstrap in `src/core/tests/source_isolation.py`, so either module can be
+the source-first bootstrap in `src/core/tests/core_source_isolation.py`, so either module can be
 imported first, even with another checkout's editable install on the path. They support:
 
 * an editable install of `src/core` and `src/agents`, which supplies the distribution
