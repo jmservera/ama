@@ -1,0 +1,20 @@
+{
+  "args": [
+    "--sink",
+    "iothub",
+    "--once",
+    "--max-per-second",
+    "10"
+  ],
+  "cmd": [
+    "python",
+    "-m",
+    "zava_forward.api.live_simulator"
+  ],
+  "img": "ACR/zava-live-simulator:demo-0e6bd31bdaf4",
+  "sched": "0,7,15,22,30,37,45,52 * * * *",
+  "tags": {
+    "workload": "live-simulator",
+    "zava-forward-synthetic": "true"
+  }
+}

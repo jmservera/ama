@@ -1,0 +1,4 @@
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+ca-cutover-test-demo-api	ca-cutover-test-demo-api--0000266	ca-cutover-test-demo-api--0000265	enforced	crcutovertestrzsrg.acr/zava-forward-api:25d1bd3b4
+ca-resident-demo	ca-resident-demo--0000039	ca-resident-demo--0000039	enforced	crcutovertestrzsrg.acr/zava-resident-demo:8ab218340
+ca-cutover-test-demo-agents	ca-cutover-test-demo-agents--0000012	ca-cutover-test-demo-agents--0000012	enforced	crcutovertestrzsrg.acr/zava-forward-agents@sha256:efcfc78b5ce720aedcafe4119815809197279fa753191b57621a15e5c54e9f0a
