@@ -319,6 +319,83 @@ held-out cases, and `time_released_minutes` stays capacity-only unless finance
 confirms a cash saving. Synthetic offline passage is engineering evidence only
 and never grants live release, OQ-018 fairness clearance or live spend authority.
 
+## Sensor witness lookup latency and migration (2026-11-30)
+
+Trace `77bc5ae1eb35f16cd5ac7904df37487f` took 100.923 seconds; its five
+database transaction spans totalled 34.256 seconds. These spans include
+connection creation, the global `zavaforward_write` lock, queries and commit.
+They are not individual SQL statement timings.
+
+Read-only diagnostics found about 296,222 deliveries and 260,775 readings in
+the Standard S3 (100 DTU) database. The accepted-witness query parsed JSON
+across the delivery table for each new reading. It took 8.249 seconds for a
+nonexistent sensor, against 0.021-0.053 seconds for indexed lookups on the same
+connection. SQL CPU was usually 81-92% around the trace and fell to roughly
+1.25-1.5% between receiver runs. This establishes a material ingestion
+bottleneck and shared-lock contention mechanism, not exclusive attribution of
+all CPU or the full request duration. Performance-state and SHOWPLAN permissions
+were unavailable; no permissions or networking were changed.
+
+The correction adds `ix_sensor_delivery_sensor` on accepted `ACCEPTED`
+witnesses. SQLite indexes the safe JSON sensor expression. SQL Server indexes
+a computed `NVARCHAR(20)` key and keeps the full JSON comparison as a residual
+predicate, so a malformed longer identity cannot match by truncation. Invalid
+JSON remains safe to index. Full retained-reading and witness validation,
+consent, idempotency, timestamps and the global writer lock are unchanged.
+
+Fresh sensor configuration installs the index. Existing configured stores need
+an explicit migration; deploying application code alone does not establish that
+the index exists. Queries remain compatible with an unmigrated schema, but can
+still scan until migration. After the required release checks and owner-approved
+change window, an authorized SQL operator can run the following with the
+existing `ZF_SQL_*` settings and installed core SQL extra:
+
+```bash
+python3 - <<'PY'
+import os
+from zava_forward.core.sensor_consumer import SensorConsumer
+from zava_forward.core.sensor_sql import SensorMssqlConnector
+
+SensorConsumer(SensorMssqlConnector(os.environ)).migrate_witness_index()
+print("Sensor witness index installed.")
+PY
+```
+
+This connector opens only the required transaction; it does not initialize the
+application store, reseed cases, configure controls or reconcile consent.
+`migrate_witness_index()` is additive and idempotent on SQLite and SQL Server.
+For SQLite, call the same method on a consumer attached to the existing store.
+Index creation takes the normal writer lock and can block other work; arrange
+a controlled window and check receiver activity first. No live migration has
+been performed for this correction.
+
+Verify the enabled index in `sys.indexes`/`sys.index_columns` (SQL Server) or
+`PRAGMA index_list(sensor_delivery)` (SQLite), then remeasure the exact
+nonexistent-sensor lookup and representative employee endpoints during a
+comparable receiver run. The intended live miss is below 0.5 seconds and at
+least 10 times faster. Local query-plan tests do not prove this live target or
+end-to-end application recovery.
+
+On disposable local SQL Server 2022 with 296,222 synthetic deliveries, three
+unindexed misses took 2291.666, 734.817 and 713.710 ms. With the index and new
+query they took 439.114, 1.326 and 1.050 ms. Cold compilation and warm execution
+differ; these results are not Azure measurements. The 58 consumer/live-envelope
+tests passed on SQLite and real SQL Server, including indexed access, repeated
+migration and post-index writes.
+
+An authorized rollback can drop only `ix_sensor_delivery_sensor`; on SQL Server
+leave the computed column in place. Both application versions retain query
+compatibility, with the original performance cost. Do not remove receipts,
+readings or controls. A later fresh configuration or explicit migration
+recreates the index.
+
+Sensor-local history validation still grows. A separately designed integrity
+checkpoint is needed before bounding it safely. If storage separation remains
+necessary, Table Storage offers sensor/time partition and row keys; Blob or
+Event Hubs Capture suits raw archival, but Blob alone is not an online sensor
+query index. Cross-store replay, recovery and consent consistency remain
+unimplemented design work.
+
 ## Retained sensor readings for employees and Quality evidence (Refs #1288, #107)
 
 `sensor_view` is a read-only, bounded view of retained synthetic `sensor_reading`

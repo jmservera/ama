@@ -15799,3 +15799,14 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] add | Issue 2600 release records and role decision (Refs #2600)
 
 * Added [issue-2600-release-records-live-2026-11-30.md](research/issue-2600-release-records-live-2026-11-30.md): live admission denies constructed-fixture records, so none were seeded; `demo_release` builder and tests added; Programme Manager not added to briefing or read_document; OTLP spans proven in the workspace tables.
+
+## [2026-11-30] query | Slow SQL sensor witness lookup
+
+* Filed the [trace-led diagnosis and additive migration](../../src/core/README.md#sensor-witness-lookup-latency-and-migration-2026-11-30)
+  and updated the index. The exact empty witness lookup took 8.249 seconds
+  against approximately 296,222 deliveries; ingestion scans while holding the
+  global writer lock. SQL CPU pressure correlates with receiver runs.
+* The owner selected indexed SQL now rather than telemetry storage separation.
+  Source and disposable-database validation are distinct from a live rollout;
+  no live migration, exclusive CPU attribution or recovered endpoint latency
+  is claimed.

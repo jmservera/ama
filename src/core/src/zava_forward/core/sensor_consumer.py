@@ -250,6 +250,14 @@ def _state_ddl(mssql: bool) -> str:
     return f"(id INT NOT NULL PRIMARY KEY, body {'NVARCHAR(MAX)' if mssql else 'TEXT'} NOT NULL)"
 
 
+def _witness_sensor(mssql: bool) -> tuple[str, str]:
+    extract, valid = ("JSON_VALUE", "ISJSON") if mssql else ("json_extract", "json_valid")
+    safe_body = f"CASE WHEN {valid}(observation_body)=1 THEN observation_body ELSE NULL END"
+    sensor = f"{extract}({safe_body}, '$.sensor_id')"
+    key = f"CONVERT(NVARCHAR(20), {sensor})" if mssql else sensor
+    return sensor, key
+
+
 def _write_marker(db: Connection, controls: Iterable[tuple[str, str]]) -> None:
     homes: dict[str, list[str]] = {}
     count = 0
@@ -652,6 +660,7 @@ class SensorConsumer:
                 db.execute(f"IF OBJECT_ID(N'{name}', N'U') IS NULL {ddl}")
             else:
                 db.execute(ddl.replace("CREATE TABLE", "CREATE TABLE IF NOT EXISTS", 1))
+        self._ensure_witness_index(db)
         ensure_control_guard(db, self.mssql)
         if self.mssql:
             db.execute(
@@ -666,6 +675,32 @@ class SensorConsumer:
             )
         reconcile_control_home(db)
         self._check_reading_schema(db)
+
+    def _ensure_witness_index(self, db: Connection) -> None:
+        _, key = _witness_sensor(self.mssql)
+        accepted = "WHERE status='accepted' AND reason='ACCEPTED'"
+        if self.mssql:
+            db.execute(
+                "IF COL_LENGTH(N'sensor_delivery', N'sensor_lookup') IS NULL"
+                f" ALTER TABLE sensor_delivery ADD sensor_lookup AS {key}"
+            )
+            db.execute(
+                "IF NOT EXISTS (SELECT 1 FROM sys.indexes"
+                " WHERE name='ix_sensor_delivery_sensor'"
+                " AND object_id=OBJECT_ID(N'sensor_delivery'))"
+                " CREATE INDEX ix_sensor_delivery_sensor ON sensor_delivery (sensor_lookup)"
+                f" {accepted}"
+            )
+        else:
+            db.execute(
+                "CREATE INDEX IF NOT EXISTS ix_sensor_delivery_sensor"
+                f" ON sensor_delivery ({key}) {accepted}"
+            )
+
+    def migrate_witness_index(self) -> None:
+        """Add the witness lookup index without changing controls, readings or receipts."""
+        with self._write() as db:
+            self._ensure_witness_index(db)
 
     def migrate_control_index(self) -> None:
         """Idempotent, non-destructive bootstrap for stores configured before the index existed."""
@@ -871,6 +906,13 @@ class SensorConsumer:
         extract = "JSON_VALUE" if self.mssql else "json_extract"
         valid = "ISJSON" if self.mssql else "json_valid"
         safe_body = f"CASE WHEN {valid}(observation_body)=1 THEN observation_body ELSE NULL END"
+        sensor, key = _witness_sensor(self.mssql)
+        predicate = f"{key}=?"
+        sensor_params: tuple[object, ...] = (sensor_id,)
+        if self.mssql:
+            # The bounded index key is only a prefilter; malformed long values must not alias.
+            predicate += f" AND {sensor}=?"
+            sensor_params += (sensor_id,)
         # Chunked so a batched lookup stays under the SQL Server parameter limit.
         chunks: list[Sequence[str] | None] = [None]
         if reading_ids is not None:
@@ -878,7 +920,7 @@ class SensorConsumer:
         witnesses: dict[str, Observation] = {}
         for chunk in chunks:
             narrow = ""
-            params: tuple[object, ...] = (sensor_id,)
+            params = sensor_params
             if chunk is not None:
                 narrow = (
                     f" AND {extract}({safe_body}, '$.reading_id') IN ({','.join('?' * len(chunk))})"
@@ -887,7 +929,7 @@ class SensorConsumer:
             retained = db.execute(
                 "SELECT reference, observation_body FROM sensor_delivery"
                 " WHERE status='accepted' AND reason='ACCEPTED'"
-                f" AND {extract}({safe_body}, '$.sensor_id')=?{narrow}",
+                f" AND {predicate}{narrow}",
                 params,
             ).fetchall()
             for reference, body in retained:

@@ -1,0 +1,102 @@
+---
+description: Implementation evidence for the indexed sensor witness correction
+ms.date: 2026-11-30
+---
+
+# RPI Changes: SQL latency correction
+
+## Metadata
+
+* Task ID: `sql-latency`.
+* Plan: [.copilot-tracking/plans/2026-11-30/sql-latency-plan.md](../../plans/2026-11-30/sql-latency-plan.md).
+* Scope: full plan P01-T01 through P01-T03.
+
+## Execution Status
+
+Partial. P01-T01 and P01-T02 are complete; P01-T03 remains active for release
+validation. No live migration or deployment has been performed.
+
+## Completed Work
+
+### Indexed witness retrieval and additive migration
+
+* P01-T01.
+* [src/core/src/zava_forward/core/sensor_consumer.py](../../../src/core/src/zava_forward/core/sensor_consumer.py)
+  now shares the safe JSON sensor expression between lookup and index DDL.
+  SQL Server uses a bounded computed index key with full equality retained;
+  SQLite uses a partial expression index.
+* Fresh configuration and `migrate_witness_index()` install the same index.
+  The explicit migration does not configure controls or initialize the store.
+  Unmigrated schemas still execute the lookup.
+* No change to serialization, retained-history validation, consent or receipts.
+* Real-driver insert/update, replay and corruption regressions passed.
+
+### Selectivity and migration regression evidence
+
+* P01-T02.
+* Four focused tests in
+  [src/core/tests/test_sensor_consumer.py](../../../src/core/tests/test_sensor_consumer.py)
+  cover populated and repeated migration, old-schema reads, long identity
+  collisions and indexed access among 2,000 unrelated histories.
+* SQLite EXPLAIN shows the sensor index. Actual SQL Server runtime XML shows
+  `Index Seek` using `ix_sensor_delivery_sensor`.
+* Disposable SQL Server 2022 and the deployed image's Python 3.12/native driver
+  passed all 58 consumer/live-envelope tests. No shared or Azure database was
+  used by these destructive test fixtures.
+* A separate 296,222-row synthetic local benchmark measured unindexed misses
+  at 2291.666, 734.817 and 713.710 ms; indexed misses were 439.114, 1.326 and
+  1.050 ms. These are local results with different cold/warm costs, not live
+  Azure recovery evidence.
+
+## Implementation-Time Plan Updates
+
+None.
+
+## Business Alignment
+
+* None; no departure from cited sensor evidence or SQL case authority.
+
+## Validation Record
+
+| Check | Status | Evidence or reason |
+|---|---|---|
+| Sensor family | Passed | 327 tests; 35 opt-in skips and 1 expected failure |
+| Final consumer/live SQLite regression | Passed | 58 tests, Python 3.12 |
+| Real SQL Server query plan and write regression | Passed | 58 tests, disposable SQL Server 2022, native mssql-python |
+| Ruff and format | Passed | Both modified Python files |
+| Bare core mypy | Failed | Pre-existing device_provision.py unused-ignore; new source/tests have no remaining findings |
+| Full local gate | Blocked | Latest origin/main advanced by #2636; current topic does not descend from it |
+| Live query improvement | Not run | Additive migration not authorized or applied |
+| Hosted CI and independent exact-head approval | Not run | No branch publication authorized |
+
+## Pre-Review Reconciliation
+
+Not ready; implementation and focused validation remain.
+
+## Blockers
+
+The host initially lacked Python 3.12 and libltdl. An isolated runtime and native
+library were restored from the cached application image without system changes;
+pip restored declared tools after the missing-tool failure.
+
+Bare core mypy fails on a pre-existing unused-ignore in
+`src/core/src/zava_forward/core/synthetic/device_provision.py`. It remains
+outside this correction. Full-tier and independent exact-head evidence remain
+required; no live changes or remote push are authorized.
+
+After fetching, `origin/main` advanced from `b360453d5` to `b39c7e5ca`
+(#2636, simulator cache sizing). None of this correction's source or tests,
+the baseline type-error file or the gate changed in that commit.
+`clean_identity()` requires the current main base as an ancestor; the gate
+cannot honestly run against this topic until ancestry is reconciled. Owner
+confirmation is required before merging main or rewriting branch lineage.
+
+## Remaining Work
+
+P01-T03 release validation, followed by eligible Review and any authorized
+publication/live migration. Documentation is written but live speedup is unproven.
+
+## Follow-Up Items
+
+Table/Blob telemetry separation and a verified history checkpoint protocol are
+deferred beyond the selected immediate correction.
