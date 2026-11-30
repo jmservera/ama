@@ -46,7 +46,11 @@ ASSISTANTS = (
     "quality-evidence",
 )
 RETAINED = ("briefing", "message", "summary", "priority", "funding_draft", "read_document")
-EXPECTED = set(ASSISTANTS) | set(RETAINED) | {"chat-case-conversation", "aftercare-concern-pack"}
+EXPECTED = (
+    set(ASSISTANTS)
+    | set(RETAINED)
+    | {"chat-case-conversation", "aftercare-concern-pack", "gap_check"}
+)
 harness: Any = ai_eval  # the offline harness is untyped
 
 
@@ -69,7 +73,7 @@ class RegistryGuard(unittest.TestCase):
             ai_registry.DEMO_PROFILE: ai_registry.DEMO_PROFILE_VALUE,
         }
         live = {t for t in ai_registry.tasks() if ai_registry.authorizes_live(t, env)}
-        self.assertEqual(live, {"chat-case-conversation"})
+        self.assertEqual(live, {"chat-case-conversation", "gap_check"})
         for bad in (
             {ai_registry.DEMO_SWITCH: "approved-2026-11-03"},
             {ai_registry.DEMO_PROFILE: "demo"},
@@ -83,12 +87,12 @@ class RegistryGuard(unittest.TestCase):
             entry = ai_registry.tasks()[task_id]
             self.assertEqual((entry["enabled"], entry["state"]), (False, "disabled"))
 
-    def test_bounded_ai_audit_confirms_thirteen_propose_only_and_non_exercise_blocked(
+    def test_bounded_ai_audit_confirms_fourteen_propose_only_and_non_exercise_blocked(
         self,
     ) -> None:
         audit = bounded_ai.audit_registered_capabilities({})
         self.assertTrue(audit["ok"], audit["violations"])
-        self.assertEqual(audit["count"], 13)
+        self.assertEqual(audit["count"], 14)
         self.assertEqual(set(audit["capabilities"]), EXPECTED)
         for cap_id, row in audit["capabilities"].items():
             with self.subTest(capability=cap_id):
