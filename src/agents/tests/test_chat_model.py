@@ -253,6 +253,13 @@ class ChatModelTests(unittest.TestCase):
         self.assertEqual((transport.call_count, caught.exception.calls), (1, 1))
         self.assertNotIn("PRIVATE", str(caught.exception))
 
+    def test_only_known_hold_reasons_reach_the_exception(self) -> None:
+        from zava_forward.agents.chat import unavailable
+
+        known = unavailable("spend-held", dict(reason="meter-evidence-invalid"))
+        free = unavailable("spend-held", dict(reason="PRIVATE free text"))
+        self.assertEqual((known.reason, free.reason), ("meter-evidence-invalid", None))
+
     def test_budget_hold_is_a_distinct_outcome_but_other_holds_are_not(self) -> None:
         for reason, expected in (
             ("call-budget-limit", "allowance-used"),

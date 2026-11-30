@@ -54,6 +54,48 @@ EVENT_FIELDS = {
 }
 
 OPTIONAL = {"authority": {"alert", "alert_owner"}}
+TRACE_CONTEXT = "trace_context"
+_TRACE_ID = re.compile(r"[0-9a-f]{32}")
+_SPAN_ID = re.compile(r"[0-9a-f]{16}")
+HOLD_REASONS = frozenset(
+    {
+        "meter-capacity-reached",
+        "meter-evidence-invalid",
+        "liability-unknown",
+        "financial-meter-unavailable",
+        "duplicate-attempt",
+        "authority-unknown",
+        "authority-expired",
+        "budget-currency-unknown",
+        "budget-currency-mismatch",
+        "price-unknown",
+        "alert-unowned",
+        "authority-expiring",
+        "request-depth-limit",
+        "request-call-limit",
+    }
+)
+
+
+def _event_shape_valid(record: dict[str, Any]) -> bool:
+    """Exact field set per kind; telemetry may add one bounded trace_context to any event."""
+    kind = record.get("kind")
+    if record.get("schema") != SCHEMA or kind not in EVENT_FIELDS:
+        return False
+    keys = set(record)
+    context = record.get(TRACE_CONTEXT)
+    if TRACE_CONTEXT in keys:
+        if not (
+            isinstance(context, dict)
+            and set(context) == {"trace_id", "span_id"}
+            and isinstance(context["trace_id"], str)
+            and isinstance(context["span_id"], str)
+            and _TRACE_ID.fullmatch(context["trace_id"])
+            and _SPAN_ID.fullmatch(context["span_id"])
+        ):
+            return False
+        keys.discard(TRACE_CONTEXT)
+    return keys - OPTIONAL.get(kind, set()) == {"schema", "kind", *EVENT_FIELDS[kind].split()}
 
 
 def reference(value: str) -> str:
@@ -467,13 +509,7 @@ class Consumption:
         if len(rows) > MAX_EVENTS:
             raise DispatchHeld("meter-capacity-reached")
         records = [json.loads(row[0]) for row in rows]
-        if any(
-            r.get("schema") != SCHEMA
-            or r.get("kind") not in EVENT_FIELDS
-            or set(r) - OPTIONAL.get(r.get("kind"), set())
-            != {"schema", "kind", *EVENT_FIELDS.get(r.get("kind"), "").split()}
-            for r in records
-        ):
+        if not all(_event_shape_valid(r) for r in records):
             raise DispatchHeld("meter-evidence-invalid")
         return records
 
