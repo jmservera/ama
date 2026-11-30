@@ -290,15 +290,22 @@ def run_browser(base: str, axe: str, output: Path) -> None:
             page.evaluate("() => employeeChat.reset()")
             launcher.click()
             note = page.locator("#chat-demo-disclaimer")
+            sign = page.locator(".chat-widget-warning-sign")
+            expect(sign).to_be_visible()
+            expect(note).to_be_hidden()
+            expect(note).to_have_attribute("role", "tooltip")
+            sign.hover()
             expect(note).to_be_visible()
-            expect(note).to_have_attribute("role", "note")
             expect(note).to_contain_text("No DPO, Legal or RAI approval exists")
+            page.locator("#employee-chat-question").focus()
+            expect(note).to_be_hidden()
+            sign.focus()
+            expect(note).to_be_visible()
             assert page.evaluate("""() => {
               const note = document.querySelector('#chat-demo-disclaimer');
               const box = note.getBoundingClientRect();
               const frame = document.querySelector('#employee-chat').getBoundingClientRect();
-              return note.nextElementSibling.classList.contains('chat-widget-intro')
-                && box.height > 24 && box.top >= frame.top && box.bottom <= frame.bottom
+              return box.height > 24 && box.top >= frame.top && box.right <= frame.right
                 && getComputedStyle(note).borderTopStyle === 'solid';
             }""")
             expect(question).to_have_attribute(

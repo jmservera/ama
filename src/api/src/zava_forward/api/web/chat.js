@@ -204,7 +204,10 @@ const employeeChat = (() => {
         throw new Error("The privacy warning is missing.");
       }
       if (admission.demo_activation && typeof admission.demo_disclaimer === "string") {
-        ui.intro.before(h("p", { id: "chat-demo-disclaimer", class: "chat-widget-demo-note", role: "note" }, admission.demo_disclaimer));
+        const notice = h("span", { class: "chat-widget-warning" },
+          h("button", { type: "button", class: "chat-widget-warning-sign", "aria-label": "Demonstration notice", "aria-describedby": "chat-demo-disclaimer" }, "\u26A0"),
+          h("span", { id: "chat-demo-disclaimer", class: "chat-widget-demo-note", role: "tooltip" }, admission.demo_disclaimer));
+        ui.root.querySelector("h2").after(notice);
       }
       ui.intro.append(h("p", { id: "chat-privacy" },
         `${admission.warning} Retention: ${admission.retention}. Synthetic data only. ${admission.demo_activation ? "" : "Model activation requires separate approval."}`));
