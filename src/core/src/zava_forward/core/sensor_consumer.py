@@ -422,6 +422,29 @@ class SensorConsumer:
             raise ConsumerError("UNSUPPORTED_STORE_SQL_REQUIRED")
         self.store = store
         self.mssql = isinstance(store, MssqlStore | SensorMssqlConnector)
+        self._witness_col_ready = False
+        self._witness_idx_ready = False
+
+    def _has_witness_column(self, db: Connection) -> bool:
+        if not self.mssql:
+            return False
+        if self._witness_col_ready:
+            return True
+        row = db.execute("SELECT COL_LENGTH(N'sensor_delivery', N'sensor_lookup')").fetchone()
+        self._witness_col_ready = bool(row and row[0] is not None)
+        return self._witness_col_ready
+
+    def _has_witness_index(self, db: Connection) -> bool:
+        if not self._has_witness_column(db):
+            return False
+        if self._witness_idx_ready:
+            return True
+        row = db.execute(
+            "SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'sensor_delivery')"
+            " AND name='ix_sensor_delivery_sensor' AND is_disabled=0"
+        ).fetchone()
+        self._witness_idx_ready = row is not None
+        return self._witness_idx_ready
 
     def _connect(self) -> Connection:
         try:
@@ -617,7 +640,8 @@ class SensorConsumer:
             "sensor_delivery": (
                 f"(reference {key} NOT NULL PRIMARY KEY, status VARCHAR(12) NOT NULL,"
                 " reason VARCHAR(40) NOT NULL, received_at VARCHAR(20) NOT NULL,"
-                f" observation_body {text} NULL)"
+                f" observation_body {text} NULL"
+                + (f", sensor_lookup NVARCHAR(20) {self._collation} NULL)" if self.mssql else ")")
             ),
             "sensor_data_quality_exception": (
                 f"(reference {key} NOT NULL PRIMARY KEY, reason VARCHAR(40) NOT NULL,"
@@ -680,9 +704,11 @@ class SensorConsumer:
         _, key = _witness_sensor(self.mssql)
         accepted = "WHERE status='accepted' AND reason='ACCEPTED'"
         if self.mssql:
+            # Updatable ledger tables reject computed columns; use a nullable physical column.
+            col_ddl = f"sensor_lookup NVARCHAR(20) {self._collation} NULL"
             db.execute(
                 "IF COL_LENGTH(N'sensor_delivery', N'sensor_lookup') IS NULL"
-                f" ALTER TABLE sensor_delivery ADD sensor_lookup AS {key}"
+                f" ALTER TABLE sensor_delivery ADD {col_ddl}"
             )
             db.execute(
                 "IF NOT EXISTS (SELECT 1 FROM sys.indexes"
@@ -691,16 +717,38 @@ class SensorConsumer:
                 " CREATE INDEX ix_sensor_delivery_sensor ON sensor_delivery (sensor_lookup)"
                 f" {accepted}"
             )
+            self._witness_col_ready = True
+            self._witness_idx_ready = True
         else:
             db.execute(
                 "CREATE INDEX IF NOT EXISTS ix_sensor_delivery_sensor"
                 f" ON sensor_delivery ({key}) {accepted}"
             )
 
+    def _backfill_witness_batch(self, db: Connection, limit: int = 10000) -> int:
+        if not self.mssql:
+            return 0
+        _, key = _witness_sensor(True)
+        cur = db.execute(
+            f"UPDATE TOP ({int(limit)}) sensor_delivery SET sensor_lookup = {key}"
+            " WHERE status='accepted' AND reason='ACCEPTED'"
+            f" AND sensor_lookup IS NULL AND {key} IS NOT NULL"
+        )
+        return max(int(getattr(cur, "rowcount", 0) or 0), 0)
+
     def migrate_witness_index(self) -> None:
-        """Add the witness lookup index without changing controls, readings or receipts."""
+        """Add and backfill the witness index without changing controls, readings or receipts."""
         with self._write() as db:
             self._ensure_witness_index(db)
+        updated = False
+        while self.mssql:
+            with self._write() as db:
+                if self._backfill_witness_batch(db) == 0:
+                    break
+                updated = True
+        if updated:
+            with self._write() as db:
+                db.execute("UPDATE STATISTICS sensor_delivery ix_sensor_delivery_sensor")
 
     def migrate_control_index(self) -> None:
         """Idempotent, non-destructive bootstrap for stores configured before the index existed."""
@@ -907,31 +955,49 @@ class SensorConsumer:
         valid = "ISJSON" if self.mssql else "json_valid"
         safe_body = f"CASE WHEN {valid}(observation_body)=1 THEN observation_body ELSE NULL END"
         sensor, key = _witness_sensor(self.mssql)
-        predicate = f"{key}=?"
-        sensor_params: tuple[object, ...] = (sensor_id,)
-        if self.mssql:
-            # The bounded index key is only a prefilter; malformed long values must not alias.
-            predicate += f" AND {sensor}=?"
-            sensor_params += (sensor_id,)
+        has_index = self._has_witness_index(db)
+        lookup_prefix = str(sensor_id)[:20] if sensor_id is not None else None
         # Chunked so a batched lookup stays under the SQL Server parameter limit.
         chunks: list[Sequence[str] | None] = [None]
         if reading_ids is not None:
-            chunks = [reading_ids[i : i + 500] for i in range(0, len(reading_ids), 500)]
+            chunks = [reading_ids[i : i + 400] for i in range(0, len(reading_ids), 400)]
         witnesses: dict[str, Observation] = {}
         for chunk in chunks:
             narrow = ""
-            params = sensor_params
+            chunk_params: tuple[object, ...] = ()
             if chunk is not None:
                 narrow = (
                     f" AND {extract}({safe_body}, '$.reading_id') IN ({','.join('?' * len(chunk))})"
                 )
-                params += tuple(chunk)
-            retained = db.execute(
-                "SELECT reference, observation_body FROM sensor_delivery"
-                " WHERE status='accepted' AND reason='ACCEPTED'"
-                f" AND {predicate}{narrow}",
-                params,
-            ).fetchall()
+                chunk_params = tuple(chunk)
+            if has_index:
+                # Two disjoint seeks on ix_sensor_delivery_sensor: backfilled plus legacy NULL rows.
+                # Residual full JSON equality prevents malformed >20-char sensor IDs from aliasing.
+                hint = "sensor_delivery WITH (INDEX(ix_sensor_delivery_sensor))"
+                sql = (
+                    f"SELECT reference, observation_body FROM {hint}"
+                    " WHERE status='accepted' AND reason='ACCEPTED'"
+                    f" AND sensor_lookup=? AND {sensor}=?{narrow}"
+                    " UNION ALL "
+                    f"SELECT reference, observation_body FROM {hint}"
+                    " WHERE status='accepted' AND reason='ACCEPTED'"
+                    f" AND sensor_lookup IS NULL AND {sensor}=?{narrow}"
+                )
+                params: tuple[object, ...] = (
+                    lookup_prefix,
+                    sensor_id,
+                    *chunk_params,
+                    sensor_id,
+                    *chunk_params,
+                )
+            else:
+                predicate = f"{sensor}=?" if self.mssql else f"{key}=?"
+                sql = (
+                    "SELECT reference, observation_body FROM sensor_delivery"
+                    f" WHERE status='accepted' AND reason='ACCEPTED' AND {predicate}{narrow}"
+                )
+                params = (sensor_id, *chunk_params)
+            retained = db.execute(sql, params).fetchall()
             for reference, body in retained:
                 witness = self._accepted_witness(body, str(reference))
                 reading_id = str(witness["reading_id"])
@@ -1085,12 +1151,28 @@ class SensorConsumer:
                     " (SELECT 1 FROM sensor_register WHERE sensor_id=?)",
                     (row["sensor_id"], row["home_id"], row["source_type"], row["sensor_id"]),
                 )
-            db.execute(
-                "INSERT INTO sensor_delivery"
-                " (reference, status, reason, received_at, observation_body)"
-                " VALUES (?, ?, ?, ?, ?)",
-                (reference, receipt.status, receipt.reason, received_at, observation_body),
-            )
+            if self._has_witness_column(db):
+                sensor_lookup = str(row["sensor_id"])[:20] if not reason else None
+                db.execute(
+                    "INSERT INTO sensor_delivery"
+                    " (reference, status, reason, received_at, observation_body, sensor_lookup)"
+                    " VALUES (?, ?, ?, ?, ?, ?)",
+                    (
+                        reference,
+                        receipt.status,
+                        receipt.reason,
+                        received_at,
+                        observation_body,
+                        sensor_lookup,
+                    ),
+                )
+            else:
+                db.execute(
+                    "INSERT INTO sensor_delivery"
+                    " (reference, status, reason, received_at, observation_body)"
+                    " VALUES (?, ?, ?, ?, ?)",
+                    (reference, receipt.status, receipt.reason, received_at, observation_body),
+                )
             if reason:
                 observed: str | None = None
                 try:

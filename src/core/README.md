@@ -337,11 +337,16 @@ all CPU or the full request duration. Performance-state and SHOWPLAN permissions
 were unavailable; no permissions or networking were changed.
 
 The correction adds `ix_sensor_delivery_sensor` on accepted `ACCEPTED`
-witnesses. SQLite indexes the safe JSON sensor expression. SQL Server indexes
-a computed `NVARCHAR(20)` key and keeps the full JSON comparison as a residual
-predicate, so a malformed longer identity cannot match by truncation. Invalid
-JSON remains safe to index. Full retained-reading and witness validation,
-consent, idempotency, timestamps and the global writer lock are unchanged.
+witnesses. SQLite indexes the safe JSON sensor expression. Because the live
+Azure SQL `sensor_delivery` table is an updatable ledger table (which rejects
+computed columns), SQL Server adds a nullable physical `sensor_lookup
+NVARCHAR(20)` column, backfills existing accepted rows in 10,000-row batches so
+the global writer lock is not monopolized, refreshes index statistics, and seeks
+both backfilled and transitional `NULL` rows via `ix_sensor_delivery_sensor`
+while keeping the full JSON comparison as a residual predicate so a malformed
+longer identity cannot match by truncation. Invalid JSON remains safe to index.
+Full retained-reading and witness validation, consent, idempotency, timestamps
+and the global writer lock are unchanged.
 
 Fresh sensor configuration installs the index. Existing configured stores need
 an explicit migration; deploying application code alone does not establish that
@@ -376,18 +381,18 @@ comparable receiver run. The intended live miss is below 0.5 seconds and at
 least 10 times faster. Local query-plan tests do not prove this live target or
 end-to-end application recovery.
 
-On disposable local SQL Server 2022 with 296,222 synthetic deliveries, three
-unindexed misses took 2291.666, 734.817 and 713.710 ms. With the index and new
-query they took 439.114, 1.326 and 1.050 ms. Cold compilation and warm execution
-differ; these results are not Azure measurements. The 58 consumer/live-envelope
+On disposable local SQL Server 2022 (`WITH LEDGER = ON`, matching live
+`UPDATABLE_LEDGER_TABLE`) with 296,222 synthetic deliveries, three unindexed
+misses took 3122.507, 1000.764 and 996.929 ms. After `migrate_witness_index()`,
+indexed misses took 24.888, 17.008 and 17.556 ms. The 58 consumer/live-envelope
 tests passed on SQLite and real SQL Server, including indexed access, repeated
 migration and post-index writes.
 
 An authorized rollback can drop only `ix_sensor_delivery_sensor`; on SQL Server
-leave the computed column in place. Both application versions retain query
-compatibility, with the original performance cost. Do not remove receipts,
-readings or controls. A later fresh configuration or explicit migration
-recreates the index.
+leave `sensor_lookup` in place because updatable ledger tables do not drop
+columns. Both application versions retain query compatibility, with the original
+performance cost. Do not remove receipts, readings or controls. A later fresh
+configuration or explicit migration recreates the index.
 
 Sensor-local history validation still grows. A separately designed integrity
 checkpoint is needed before bounding it safely. If storage separation remains

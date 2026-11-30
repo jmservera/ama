@@ -113,9 +113,22 @@ class SensorConsumerTests(unittest.TestCase):
         self.assertEqual(stored, [(row["sensor_id"], row["home_id"], "SYNTHETIC")])
 
     def drop_witness_index(self) -> None:
+        self.consumer._witness_col_ready = False
+        self.consumer._witness_idx_ready = False
         if self.consumer.mssql:
-            self.store.db.execute("DROP INDEX ix_sensor_delivery_sensor ON sensor_delivery")
-            self.store.db.execute("ALTER TABLE sensor_delivery DROP COLUMN sensor_lookup")
+            cols = "reference, status, reason, received_at, observation_body"
+            rows = self.store.db.execute(f"SELECT {cols} FROM sensor_delivery").fetchall()
+            self.store.db.execute("DROP TABLE sensor_delivery")
+            self.store.db.execute(
+                "CREATE TABLE sensor_delivery ("
+                "reference VARCHAR(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,"
+                " status VARCHAR(12) NOT NULL, reason VARCHAR(40) NOT NULL,"
+                " received_at VARCHAR(20) NOT NULL, observation_body NVARCHAR(MAX) NULL)"
+            )
+            if rows:
+                self.store.db.executemany(
+                    f"INSERT INTO sensor_delivery ({cols}) VALUES (?, ?, ?, ?, ?)", rows
+                )
         else:
             self.store.db.execute("DROP INDEX ix_sensor_delivery_sensor")
 
@@ -174,6 +187,7 @@ class SensorConsumerTests(unittest.TestCase):
                     json.dumps(value),
                 ),
             )
+        self.consumer.migrate_witness_index()
         self.assertEqual(
             self.consumer._witnesses(self.store.db, row["sensor_id"]),
             {row["reading_id"]: row},
@@ -231,6 +245,7 @@ class SensorConsumerTests(unittest.TestCase):
             plan = "".join(plans)
             self.assertIn('PhysicalOp="Index Seek"', plan)
             self.assertIn('Index="[ix_sensor_delivery_sensor]"', plan)
+            self.assertNotIn('PhysicalOp="Clustered Index Scan"', plan)
         else:
             sqlite_plan = self.store.db.execute("EXPLAIN QUERY PLAN " + query, params).fetchall()
             self.assertTrue(
