@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from playwright.sync_api import Error as PlaywrightError
-from playwright.sync_api import Locator, Page, Route, expect, sync_playwright
+from playwright.sync_api import Page, Route, expect, sync_playwright
 
 from checks.design_system_browser_check import main, synthetic_data
 from checks.regulatory_ux_check import AXE_SHA256
@@ -33,16 +33,9 @@ def settle_route(page: Page, destination: str | None) -> None:
     """
     if destination == "#/":
         page.wait_for_function(
-            "() => document.getElementById('workspace-status')"
-            ".textContent.startsWith('Perspective:')"
+            "() => document.getElementById('workspace-status').textContent.startsWith('Perspective:')"
         )
     page.wait_for_load_state("networkidle")
-
-
-def wait_for_skills(dialog: Locator, question: Locator) -> None:
-    """Wait for the skills load to finish before counting options; it is slow under load."""
-    expect(question).to_be_enabled(timeout=20_000)
-    expect(dialog.locator("select option")).to_have_count(6)
 
 
 def late_success(page: Page, pending: str, transition: str) -> None:
@@ -188,12 +181,10 @@ def run_browser(base: str, axe: str, output: Path) -> None:
             expect(dialog).to_be_visible()
             question = page.get_by_label("Your work question", exact=True)
             expect(dialog.get_by_role("heading", name="Employee assistant")).to_be_focused()
-            wait_for_skills(dialog, question)
+            expect(dialog.locator("select option")).to_have_count(6)
             question.fill("What can chat do?")
             dialog.get_by_role("button", name="Send", exact=True).click()
-            expect(dialog.get_by_role("log")).to_contain_text(
-                "ordinary case workflow", timeout=20_000
-            )
+            expect(dialog.get_by_role("log")).to_contain_text("ordinary case workflow")
             expect(dialog.get_by_role("log")).to_contain_text(
                 "Workflow-only help, no record changed"
             )
@@ -215,7 +206,7 @@ def run_browser(base: str, axe: str, output: Path) -> None:
                 "#/case/ZF-1",
             ):
                 page.evaluate("(hash) => { location.hash = hash; }", destination)
-                expect(page.locator("#app h1").first).to_be_visible(timeout=20_000)
+                expect(page.locator("#app h1").first).to_be_visible()
                 launcher.click()
                 expect(page.get_by_role("dialog")).to_be_visible()
                 page.keyboard.press("Escape")
@@ -249,7 +240,7 @@ def run_browser(base: str, axe: str, output: Path) -> None:
                 page.get_by_role("dialog").get_by_role("button", name="Send", exact=True).click()
                 expect(
                     page.get_by_role("log", name="Employee assistant conversation")
-                ).to_contain_text(f"Skill: {skill}.", timeout=20_000)
+                ).to_contain_text(f"Skill: {skill}.")
                 expect(
                     page.get_by_role("log", name="Employee assistant conversation")
                 ).to_contain_text("ZF-1/stage")
@@ -290,15 +281,22 @@ def run_browser(base: str, axe: str, output: Path) -> None:
             page.evaluate("() => employeeChat.reset()")
             launcher.click()
             note = page.locator("#chat-demo-disclaimer")
+            sign = page.locator(".chat-widget-warning-sign")
+            expect(sign).to_be_visible()
+            expect(note).to_be_hidden()
+            expect(note).to_have_attribute("role", "tooltip")
+            sign.hover()
             expect(note).to_be_visible()
-            expect(note).to_have_attribute("role", "note")
             expect(note).to_contain_text("No DPO, Legal or RAI approval exists")
+            page.locator("#employee-chat-question").focus()
+            expect(note).to_be_hidden()
+            sign.focus()
+            expect(note).to_be_visible()
             assert page.evaluate("""() => {
               const note = document.querySelector('#chat-demo-disclaimer');
               const box = note.getBoundingClientRect();
               const frame = document.querySelector('#employee-chat').getBoundingClientRect();
-              return note.nextElementSibling.classList.contains('chat-widget-intro')
-                && box.height > 24 && box.top >= frame.top && box.bottom <= frame.bottom
+              return box.height > 24 && box.top >= frame.top && box.right <= frame.right
                 && getComputedStyle(note).borderTopStyle === 'solid';
             }""")
             expect(question).to_have_attribute(
