@@ -44,7 +44,10 @@ def tab_buttons(page: Page) -> list[Locator]:
 
 
 def routed(page: Page, held: list[Route], count: int = 1) -> bool:
-    """True once `count` routes are held; the request event can fire before the route handler runs."""
+    """True once `count` routes are held.
+
+    The request event can fire before the route handler runs.
+    """
     for _ in range(100):
         if len(held) >= count:
             break

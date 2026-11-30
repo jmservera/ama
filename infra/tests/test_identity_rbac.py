@@ -1,4 +1,5 @@
 """Role-assignment matrix, no-shared-key and Entra registration checks (issue 141)."""
+
 import json
 import re
 import unittest
@@ -8,11 +9,16 @@ ROOT = Path(__file__).resolve().parents[1]
 MATRIX = json.loads((ROOT / "role-assignments.json").read_text(encoding="utf-8"))
 ENTRA = json.loads((ROOT / "entra" / "app-registration.json").read_text(encoding="utf-8"))
 MAIN = (ROOT / "main.bicep").read_text(encoding="utf-8")
-BICEP = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in ROOT.rglob("*.bicep")}
+BICEP = {
+    p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in ROOT.rglob("*.bicep")
+}
 GUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
-BROAD = {"8e3af657-a8ff-443c-a75c-2fe8c4bcb635": "Owner", "b24988ac-6180-42a0-ab88-20f7382dd24c": "Contributor",
-         "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9": "User Access Administrator",
-         "acdd72a7-3385-48ef-bd42-f606fba81ae7": "Reader"}
+BROAD = {
+    "8e3af657-a8ff-443c-a75c-2fe8c4bcb635": "Owner",
+    "b24988ac-6180-42a0-ab88-20f7382dd24c": "Contributor",
+    "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9": "User Access Administrator",
+    "acdd72a7-3385-48ef-bd42-f606fba81ae7": "Reader",
+}
 
 
 def module_principals(name: str) -> set[str]:
@@ -24,6 +30,7 @@ SCOPE_NAMES = {
     ("modules/keyvault.bicep", "vault"): "Key Vault",
     ("modules/registry.bicep", "registry"): "Container registry",
     ("modules/foundry.bicep", "account"): "Foundry account",
+    ("modules/foundry.bicep", "appInsights"): "Application Insights",
     ("modules/iothub.bicep", "telemetry"): "IoT telemetry Event Hub",
     ("modules/iothub.bicep", "telemetryNamespace"): "IoT telemetry namespace",
     ("modules/authTokenStore.bicep", "account"): "Token store account",
@@ -31,21 +38,35 @@ SCOPE_NAMES = {
     ("modules/authTokenStore.bicep", "secret"): "Secret entra-token-store-sas only",
     ("modules/authTokenStore.bicep", "registry"): "Container registry",
 }
-STORAGE_SCOPES = {"blob": "Storage account, blob service", "queue": "Storage account, queue service"}
-MODULE_FILES = {"modules/keyvault.bicep": "keyvault", "modules/registry.bicep": "registry",
-                "modules/foundry.bicep": "foundry", "modules/iothub.bicep": "iotHub"}
+STORAGE_SCOPES = {
+    "blob": "Storage account, blob service",
+    "queue": "Storage account, queue service",
+}
+MODULE_FILES = {
+    "modules/keyvault.bicep": "keyvault",
+    "modules/registry.bicep": "registry",
+    "modules/foundry.bicep": "foundry",
+    "modules/iothub.bicep": "iotHub",
+}
 STANDALONE = {
-    "resident-assistant.bicep": ("resident-demo", {
-        "account": "Resident assistant OpenAI account",
-    }),
-    "resident-demo.bicep": ("resident-demo", {
-        "verifier": "Secret resident-demo-password-verifier only",
-        "sessionKey": "Secret resident-demo-session-key only",
-        "registry": "Container registry",
-    }),
+    "resident-assistant.bicep": (
+        "resident-demo",
+        {
+            "account": "Resident assistant OpenAI account",
+        },
+    ),
+    "resident-demo.bicep": (
+        "resident-demo",
+        {
+            "verifier": "Secret resident-demo-password-verifier only",
+            "sessionKey": "Secret resident-demo-session-key only",
+            "registry": "Container registry",
+        },
+    ),
 }
 ROLE_RESOURCE = re.compile(
-    r"^resource \w+ 'Microsoft\.Authorization/roleAssignments@[^']+' = .*?^\}", re.S | re.M)
+    r"^resource \w+ 'Microsoft\.Authorization/roleAssignments@[^']+' = .*?^\}", re.S | re.M
+)
 
 
 def parse_bicep_assignments() -> list[tuple[str, str, str]]:
@@ -54,10 +75,17 @@ def parse_bicep_assignments() -> list[tuple[str, str, str]]:
     for path, text in BICEP.items():
         if path == "main.bicep" or path in {r["bicep"] for r in MATRIX.get("customRoles", [])}:
             continue
-        variables = dict(re.findall(r"^(?:var|param) (\w+)(?: string)? = '(" + GUID.pattern + ")'", text, re.M))
-        variables.update(re.findall(
-            r"^var (\w+) = subscriptionResourceId\('Microsoft\.Authorization/roleDefinitions', '(" + GUID.pattern + r")'\)",
-            text, re.M))
+        variables = dict(
+            re.findall(r"^(?:var|param) (\w+)(?: string)? = '(" + GUID.pattern + ")'", text, re.M)
+        )
+        variables.update(
+            re.findall(
+                r"^var (\w+) = subscriptionResourceId\('Microsoft\.Authorization/"
+                r"roleDefinitions', '(" + GUID.pattern + r")'\)",
+                text,
+                re.M,
+            )
+        )
         for block in ROLE_RESOURCE.findall(text):
             if path == "modules/storage.bicep":
                 continue
@@ -76,13 +104,18 @@ def parse_bicep_assignments() -> list[tuple[str, str, str]]:
                 identities = {"token-maintenance"}
             elif path == "modules/iothub.bicep" and principal == "hub.identity.principalId":
                 identities = {"iot-hub"}
+            elif path == "modules/foundry.bicep" and principal == "project.identity.principalId":
+                identities = {"foundry-project"}
             else:
                 identities = module_principals(MODULE_FILES[path])
             for identity in identities:
                 found.append((identity, role, SCOPE_NAMES[(path, scope)]))
     var_ids = dict(re.findall(r"var (\w+) = '(" + GUID.pattern + ")'", MAIN))
     for ident, role, scope in re.findall(
-            r"principalId: identity\.outputs\.principalIds\.(\w+), roleDefinitionId: (\w+), scope: '(\w+)'", MAIN):
+        r"principalId: identity\.outputs\.principalIds\.(\w+), "
+        r"roleDefinitionId: (\w+), scope: '(\w+)'",
+        MAIN,
+    ):
         found.append((ident, var_ids[role], STORAGE_SCOPES[scope]))
     return found
 
@@ -149,7 +182,9 @@ class RoleMatrixTests(unittest.TestCase):
         )
 
     def test_identities_match_bicep_and_sql_grants(self) -> None:
-        workloads = re.search(r"var workloads = \[(.*?)\]", BICEP["modules/identity.bicep"]).group(1)
+        workloads = re.search(r"var workloads = \[(.*?)\]", BICEP["modules/identity.bicep"]).group(
+            1
+        )
         names = set(re.findall(r"'(\w+)'", workloads)) | {"internal"}
         self.assertIn("resource internalIdentity", BICEP["modules/identity.bicep"])
         self.assertEqual({g["identity"] for g in MATRIX["sqlGrants"]}, names)
@@ -157,20 +192,25 @@ class RoleMatrixTests(unittest.TestCase):
         for grant in MATRIX["sqlGrants"]:
             for role in grant["roles"]:
                 self.assertIn(role, sql)
-        self.assertEqual([g["identity"] for g in MATRIX["sqlGrants"] if not g["roles"]], ["agents", "orchestrator"])
+        self.assertEqual(
+            [g["identity"] for g in MATRIX["sqlGrants"] if not g["roles"]],
+            ["agents", "orchestrator"],
+        )
 
 
 class NoSharedCredentialTests(unittest.TestCase):
     def test_no_shared_keys_sql_logins_or_connection_strings(self) -> None:
-        allowed_conn = {"modules/monitoring.bicep": "appInsightsConnectionString"}
         for path, text in BICEP.items():
             self.assertNotIn("listKeys", text, path)
             self.assertNotIn("listAccountSas", text, path)
             self.assertNotIn("administratorLoginPassword", text, path)
             self.assertNotRegex(text, r"allowSharedKeyAccess:\s*true", path)
             self.assertNotRegex(text, r"disableLocalAuth:\s*false", path)
-            if "onnectionString" in text.replace("APPLICATIONINSIGHTS_CONNECTION_STRING", "").replace(
-                    "appInsightsConnectionString", "").replace("properties.ConnectionString", ""):
+            if "onnectionString" in text.replace(
+                "APPLICATIONINSIGHTS_CONNECTION_STRING", ""
+            ).replace("appInsightsConnectionString", "").replace(
+                "ApplicationInsightsConnectionString", ""
+            ).replace("properties.ConnectionString", ""):
                 self.fail(f"connection string in {path}")
         self.assertIn("azureADOnlyAuthentication: true", BICEP["modules/sql.bicep"])
         self.assertNotIn("administratorLogin:", BICEP["modules/sql.bicep"])
@@ -190,15 +230,22 @@ class NoSharedCredentialTests(unittest.TestCase):
 class EntraRegistrationTests(unittest.TestCase):
     def test_manifest_matches_script_and_mvp_role_map(self) -> None:
         from zava_forward.api.auth import DEFAULT_ROLE_MAP, RULE_ROLE_MAP
+
         manifest = {f"ZavaForward.{r['key']}": r["label"] for r in ENTRA["appRoles"]}
         self.assertEqual(manifest, DEFAULT_ROLE_MAP)
-        capabilities = {f"ZavaForward.{r['key']}": r["capability"] for r in ENTRA["capabilityRoles"]}
-        self.assertEqual(capabilities, RULE_ROLE_MAP | {"ZavaForward.ApplicationAdmin": "application_admin"})
+        capabilities = {
+            f"ZavaForward.{r['key']}": r["capability"] for r in ENTRA["capabilityRoles"]
+        }
+        self.assertEqual(
+            capabilities, RULE_ROLE_MAP | {"ZavaForward.ApplicationAdmin": "application_admin"}
+        )
         self.assertTrue(set(manifest).isdisjoint(capabilities))
         script = (ROOT / "scripts" / "create-api-app-registration.sh").read_text(encoding="utf-8")
         pairs = dict(re.findall(r'"(\w+)\|([^"]+)"', script))
         labels = {f"ZavaForward.{r['key']}": r["label"] for r in ENTRA["capabilityRoles"]}
-        self.assertEqual({f"ZavaForward.{k}": v for k, v in pairs.items()}, DEFAULT_ROLE_MAP | labels)
+        self.assertEqual(
+            {f"ZavaForward.{k}": v for k, v in pairs.items()}, DEFAULT_ROLE_MAP | labels
+        )
         self.assertIn(f"name={ENTRA['displayName']}", script)
         self.assertIn("appRoleAssignmentRequired", script)
         self.assertIn(ENTRA["callbackPath"], script)

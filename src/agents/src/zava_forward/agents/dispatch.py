@@ -254,10 +254,12 @@ class AgentWorker:
         ) as observation:
             result = self._handle(message, limits)
             if result is None:
-                observation.fail("cancelled")
+                observation.fail("cancelled", detail="Cancelled:task_claim_lost")
             elif result.failure:
+                safe_outcome = telemetry.safe_code(result.envelope.get("outcome"), "failed")
                 observation.fail(
-                    "timeout" if result.envelope.get("outcome") == "timeout" else "error"
+                    "timeout" if safe_outcome == "timeout" else "error",
+                    detail=f"ProposalFailed:{safe_outcome}",
                 )
             return result
 

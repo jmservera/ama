@@ -225,39 +225,46 @@ class Ai:
         Uses its own token audience and is not metered by the chat budget. The caller owns the call bound.
         """
         import time
-        endpoint = self.decision_endpoint()
-        if not endpoint:
-            raise DecisionUnavailable("not-configured")
-        protected = data_protection.dispatch_hold("prompt_output", os.environ)
-        if protected:
-            raise DispatchDenied(protected)
-        body = json.dumps(dict(model=os.environ.get("AI_DECISION_DEPLOYMENT", "decision"), state=state,
-                               questions=questions)).encode()
-        if len(body) > DECISION_MAX_BYTES:
-            raise InputRefused("input-too-large")
-        cached = self._decision_cache
-        if not cached or time.time() >= cached[1] - 120:
-            cached = self._decision_cache = self._mi_token(DECISION_SCOPE)
-        req = urllib.request.Request(f"{endpoint}/providers/microsoft/v1/systemone", data=body,
-                                     headers={"Authorization": f"Bearer {cached[0]}", "Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as response:
-                raw = response.read(64001)
-        except urllib.error.HTTPError as error:
-            error.close()
-            raise DecisionUnavailable("rate-limited" if error.code == 429 else f"http-{error.code}") from None
-        except (urllib.error.URLError, TimeoutError, OSError):
-            raise DecisionUnavailable("unavailable") from None
-        if len(raw) > 64000:
-            raise DecisionUnavailable("oversized-response")
-        try:
-            result = json.loads(raw)
-            answers = {k: v["noul"] for k, v in result["answers"].items()}
-            usage = result.get("usage") or {}
-            tokens = int(usage.get("input_tokens", 0)) + int(usage.get("output_tokens", 0))
-        except (ValueError, KeyError, TypeError, AttributeError):
-            raise DecisionUnavailable("malformed-response") from None
-        return dict(model=ai_consumption.bounded_model(result.get("model")), answers=answers, tokens=tokens)
+        with telemetry.operation("chat", provider="microsoft.decision") as observation:
+            endpoint = self.decision_endpoint()
+            if not endpoint:
+                raise DecisionUnavailable("not-configured")
+            protected = data_protection.dispatch_hold("prompt_output", os.environ)
+            if protected:
+                raise DispatchDenied(protected)
+            body = json.dumps(dict(model=os.environ.get("AI_DECISION_DEPLOYMENT", "decision"), state=state,
+                                   questions=questions)).encode()
+            if len(body) > DECISION_MAX_BYTES:
+                raise InputRefused("input-too-large")
+            cached = self._decision_cache
+            if not cached or time.time() >= cached[1] - 120:
+                cached = self._decision_cache = self._mi_token(DECISION_SCOPE)
+            req = urllib.request.Request(f"{endpoint}/providers/microsoft/v1/systemone", data=body,
+                                         headers={"Authorization": f"Bearer {cached[0]}", "Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as response:
+                    raw = response.read(64001)
+            except urllib.error.HTTPError as error:
+                error.close()
+                raise DecisionUnavailable("rate-limited" if error.code == 429 else f"http-{error.code}") from None
+            except (urllib.error.URLError, TimeoutError, OSError):
+                raise DecisionUnavailable("unavailable") from None
+            if len(raw) > 64000:
+                raise DecisionUnavailable("oversized-response")
+            try:
+                result = json.loads(raw)
+                answers = {k: v["noul"] for k, v in result["answers"].items()}
+                usage = result.get("usage") or {}
+                in_tokens = int(usage.get("input_tokens", 0))
+                out_tokens = int(usage.get("output_tokens", 0))
+                if in_tokens < 0 or out_tokens < 0:
+                    raise ValueError("negative-tokens")
+                tokens = in_tokens + out_tokens
+            except (ValueError, KeyError, TypeError, AttributeError):
+                raise DecisionUnavailable("malformed-response") from None
+            if in_tokens <= 10**12 and out_tokens <= 10**12:
+                observation.usage(in_tokens, out_tokens)
+            return dict(model=ai_consumption.bounded_model(result.get("model")), answers=answers, tokens=tokens)
 
     def configuration(self, deployment, temperature, max_tokens):
         model = self.model_version_strong if deployment == self.strong else self.model_version
@@ -406,58 +413,62 @@ class Ai:
                         prompt_version=ai_prompts.version(task) if task in ai_prompts.PROMPTS else None,
                         latency_ms=round((time.perf_counter() - t0) * 1000, 1))
         from . import ai_registry
-        if not ai_registry.is_registered(task):
-            return out(text=template, source="template", model=None, validated=True, registered=False,
-                       reason="AI feature is not registered; use the manual route")
-        if not ai_registry.is_dispatch_enabled(task):
-            return out(text=template, source="template", model=None, validated=True, enabled=False,
-                       reason="AI feature is disabled; use the manual route")
-        if off:
-            return out(text=template, source="template", model=None, validated=True, reason="workflow-only mode selected")
-        label = task_contracts.prohibited_in(task, system, user)
-        if label:
-            return out(text=template, source="template", model=None, validated=True,
-                       reason=f"Prompt holds prohibited content ({label}); it is not sent to AI. Use the manual route.")
-        dep = self.strong if strong else self.fast
-        held = self.gate(task, dep) if self.gate else None
-        if held:
-            return out(text=template, source="template", model=None, validated=True, reason=held)
-        protected = data_protection.dispatch_hold("prompt_output", os.environ)
-        if protected:
-            return out(text=template, source="template", model=None, validated=True, reason=protected)
-        if not self.configured:
-            return out(text=template, source="template", model=None, validated=True, reason="AI is not configured")
-        selected = self.release(task, dep) if self.release else None
-        if self.release and selected is None:
-            return out(text=template, source="template", model=None, validated=True,
-                       reason="Release changed before dispatch; use the manual route.")
-        try:
-            if self.demo_meter is not None and ai_consumption.CURRENT.get() is None:
-                self.demo_meter(task, dep, 0.3, 700)
-            if ai_consumption.CURRENT.get() is None:
-                root = ai_consumption.reference(uuid.uuid4().hex)
-                context = ai_consumption.CallContext(root, root, ai_registry.consumption_capability(task), "retrofit-case",
-                                                     self.configuration(dep, 0.3, 700),
-                                                     ai_consumption.reference(ai_prompts.version(task)) if task in ai_prompts.PROMPTS else ai_consumption.reference(system))
-                with ai_consumption.call_context(context):
+        registered = ai_registry.is_registered(task)
+        capability = ai_registry.consumption_capability(task) if registered else None
+        with telemetry.operation("invoke_workflow", capability=capability):
+            if not registered:
+                return out(text=template, source="template", model=None, validated=True, registered=False,
+                           reason="AI feature is not registered; use the manual route")
+            if not ai_registry.is_dispatch_enabled(task):
+                return out(text=template, source="template", model=None, validated=True, enabled=False,
+                           reason="AI feature is disabled; use the manual route")
+            if off:
+                return out(text=template, source="template", model=None, validated=True, reason="workflow-only mode selected")
+            label = task_contracts.prohibited_in(task, system, user)
+            if label:
+                return out(text=template, source="template", model=None, validated=True,
+                           reason=f"Prompt holds prohibited content ({label}); it is not sent to AI. Use the manual route.")
+            dep = self.strong if strong else self.fast
+            held = self.gate(task, dep) if self.gate else None
+            if held:
+                return out(text=template, source="template", model=None, validated=True, reason=held)
+            protected = data_protection.dispatch_hold("prompt_output", os.environ)
+            if protected:
+                return out(text=template, source="template", model=None, validated=True, reason=protected)
+            if not self.configured:
+                return out(text=template, source="template", model=None, validated=True, reason="AI is not configured")
+            selected = self.release(task, dep) if self.release else None
+            if self.release and selected is None:
+                return out(text=template, source="template", model=None, validated=True,
+                           reason="Release changed before dispatch; use the manual route.")
+            try:
+                if self.demo_meter is not None and ai_consumption.CURRENT.get() is None:
+                    self.demo_meter(task, dep, 0.3, 700)
+                if ai_consumption.CURRENT.get() is None:
+                    root = ai_consumption.reference(uuid.uuid4().hex)
+                    context = ai_consumption.CallContext(root, root, ai_registry.consumption_capability(task), "retrofit-case",
+                                                         self.configuration(dep, 0.3, 700),
+                                                         ai_consumption.reference(ai_prompts.version(task)) if task in ai_prompts.PROMPTS else ai_consumption.reference(system))
+                    with ai_consumption.call_context(context):
+                        text = self._chat(dep, system, user, receipt=receipt)
+                else:
                     text = self._chat(dep, system, user, receipt=receipt)
-            else:
-                text = self._chat(dep, system, user, receipt=receipt)
-        except Exception as e:  # network, auth, quota: never block the person
-            return out(text=template, source="template", model=None, validated=True, error=type(e).__name__,
-                       reason=f"model unavailable ({type(e).__name__})")
-        ok = bool(text) and not FORBIDDEN.search(text) and (check(text) if check else True)
-        if not ok:
-            return out(text=template, source="template", model=dep, validated=False, ai_text=text,
-                       reason="model output failed validation")
-        held = self.gate(task, dep) if self.gate else None
-        if self.release and selected != self.release(task, dep):
-            held = "activation release changed; use the manual route"
-        if held:  # completion recheck: suspension or revocation during the call discards the text
-            return out(text=template, source="template", model=None, validated=True, quarantined=True,
-                       reason=f"result discarded: {held}")
-        return out(text=text, source="ai", model=dep, validated=True, reason=None)
+            except Exception as e:  # network, auth, quota: never block the person
+                return out(text=template, source="template", model=None, validated=True, error=type(e).__name__,
+                           reason=f"model unavailable ({type(e).__name__})")
+            ok = bool(text) and not FORBIDDEN.search(text) and (check(text) if check else True)
+            if not ok:
+                return out(text=template, source="template", model=dep, validated=False, ai_text=text,
+                           reason="model output failed validation")
+            held = self.gate(task, dep) if self.gate else None
+            if self.release and selected != self.release(task, dep):
+                held = "activation release changed; use the manual route"
+            if held:  # completion recheck: suspension or revocation during the call discards the text
+                return out(text=template, source="template", model=None, validated=True, quarantined=True,
+                           reason=f"result discarded: {held}")
+            return out(text=text, source="ai", model=dep, validated=True, reason=None)
 
+    @telemetry.operation("invoke_workflow", capability="read-document")
     def look_at(self, name, data, mime, off=False, *, derivative=None, necessity_exception=None,
                 case_id=None, doc_id=None, resident_consent=None, doc=None):
         """Describe an uploaded document. Reads text and images; other types are stored only."""

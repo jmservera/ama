@@ -8,12 +8,16 @@ param identityIds object
 param identityClientIds object
 param registryServer string
 param appInsightsConnectionString string
+param enableAgentTelemetry bool = false
+@allowed(['local', 'test', 'development', 'staging', 'production'])
+param telemetryEnvironment string = 'production'
 param sqlServerFqdn string
 param sqlDatabaseName string
 param storageAccountName string
 param foundryEndpoint string
 param openAiEndpoint string
 param foundryProjectName string
+param foundryProjectResourceId string
 param modelDeploymentNames object
 param modelVersions object
 param keyVaultUri string
@@ -169,6 +173,147 @@ var commonEnv = concat(hardeningEnv, [
   { name: 'OTEL_SERVICE_NAMESPACE', value: 'zava-forward' }
 ])
 
+var telemetryEnv = enableAgentTelemetry ? [
+  { name: 'ZF_OTEL_EXPORTER', value: 'otlp' }
+  { name: 'ZF_OTEL_ENDPOINT', value: 'http://127.0.0.1:4318' }
+  { name: 'ZF_OTEL_ENVIRONMENT', value: telemetryEnvironment }
+] : []
+var collectorConfig = {
+  receivers: { otlp: { protocols: { http: { endpoint: '127.0.0.1:4318' } } } }
+  processors: {
+    'resource/foundry': {
+      attributes: [
+        { key: 'microsoft.foundry.project.id', value: foundryProjectResourceId, action: 'upsert' }
+      ]
+    }
+    'transform/foundry': {
+      error_mode: 'propagate'
+      trace_statements: [{
+        context: 'span'
+        statements: [
+          'set(attributes["gen_ai.agent.id"], attributes["gen_ai.agent.name"]) where attributes["gen_ai.operation.name"] == "invoke_workflow" and IsString(attributes["gen_ai.agent.name"])'
+          'set(name, Concat(["invoke_agent", attributes["gen_ai.agent.name"]], " ")) where attributes["gen_ai.operation.name"] == "invoke_workflow" and IsString(attributes["gen_ai.agent.name"])'
+          'set(attributes["gen_ai.operation.name"], "invoke_agent") where attributes["gen_ai.operation.name"] == "invoke_workflow" and IsString(attributes["gen_ai.agent.name"])'
+        ]
+      }]
+    }
+  }
+  exporters: {
+    azuremonitor: {
+      connection_string: appInsightsConnectionString
+      auth: { authenticator: 'azureauth' }
+    }
+  }
+  service: {
+    extensions: ['azureauth']
+    pipelines: {
+      traces: { receivers: ['otlp'], processors: ['resource/foundry', 'transform/foundry'], exporters: ['azuremonitor'] }
+      metrics: { receivers: ['otlp'], exporters: ['azuremonitor'] }
+    }
+  }
+}
+var apiCollector = {
+  name: 'otel-collector'
+  image: 'otel/opentelemetry-collector-contrib@sha256:3a457b435f530121ad979771bc23d11f7ddd2cc7be219d27db0e6c3751750118'
+  args: ['--config=env:OTEL_CONFIG']
+  resources: { cpu: json('0.25'), memory: '0.5Gi' }
+  env: [{
+    name: 'OTEL_CONFIG'
+    value: string(union(collectorConfig, {
+      extensions: {
+        azureauth: {
+          managed_identity: { client_id: identityClientIds.api }
+          scopes: ['https://monitor.azure.com/.default']
+        }
+      }
+    }))
+  }]
+}
+var agentsCollector = union(apiCollector, {
+  env: [{
+    name: 'OTEL_CONFIG'
+    value: string(union(collectorConfig, {
+      extensions: {
+        azureauth: {
+          managed_identity: { client_id: identityClientIds.agents }
+          scopes: ['https://monitor.azure.com/.default']
+        }
+      }
+    }))
+  }]
+})
+
+var apiContainers = [
+  {
+    name: 'api'
+    image: apiImage
+    command: enablePublicSimulationLane ? ['python', '-c', publicSimulationRecipe] : null
+    resources: { cpu: json('0.5'), memory: '1Gi' }
+    env: concat(commonEnv, telemetryEnv, [
+      { name: 'AZURE_CLIENT_ID', value: identityClientIds.api }
+      { name: 'SQL_SERVER', value: sqlServerFqdn }
+      { name: 'SQL_DATABASE', value: sqlDatabaseName }
+      { name: 'BLOB_ENDPOINT', value: blobEndpoint }
+      { name: 'QUEUE_ENDPOINT', value: queueEndpoint }
+      { name: 'KEY_VAULT_URI', value: keyVaultUri }
+      { name: 'EVIDENCE_STORE', value: evidenceStore }
+      { name: 'SHAREPOINT_SITE_ID', value: sharePointSiteId }
+      { name: 'ENTRA_TENANT_ID', value: tenant().tenantId }
+      { name: 'ENTRA_CLIENT_ID', value: entraClientId }
+      // Settings read by the MVP workbench image (src/api/README.md, Configuration).
+      { name: 'ZF_TILE_URL', value: tileUrl }
+      { name: 'ZF_TILE_ATTRIBUTION', value: tileAttribution }
+      { name: 'ZF_STORE', value: 'mssql' }
+      { name: 'ZF_SQL_SERVER', value: sqlServerFqdn }
+      { name: 'ZF_SQL_DATABASE', value: sqlDatabaseName }
+      { name: 'ZF_SQL_AUTH', value: 'msi' }
+      { name: 'ZF_SQL_CLIENT_ID', value: identityClientIds.api }
+      { name: 'ZF_DOC_STORE', value: 'azure-blob' }
+      { name: 'ZF_BLOB_ACCOUNT_URL', value: blobEndpoint }
+      { name: 'ZF_BLOB_CONTAINER', value: 'evidence' }
+      { name: 'ZF_BLOB_CLIENT_ID', value: identityClientIds.api }
+    ], empty(rankingArchiveContainer) ? [] : [
+      { name: 'ZF_RANKING_ARCHIVE', value: 'azure-blob' }
+      { name: 'ZF_RANKING_BLOB_CONTAINER', value: rankingArchiveContainer }
+    ], tokenStoreReady ? [
+      // A versionless secret reference triggers the supported revision refresh on SAS rotation.
+      { name: 'AUTH_TOKEN_STORE_ROTATION', secretRef: 'entra-token-store-sas' }
+    ] : [], enableApiAi ? [
+      { name: 'AI_ENDPOINT', value: openAiEndpoint }
+      { name: 'AI_DEPLOYMENT', value: modelDeploymentNames.standard }
+      { name: 'AI_DEPLOYMENT_STRONG', value: modelDeploymentNames.capable }
+      { name: 'AI_MODEL_VERSION', value: modelVersions.standard }
+      { name: 'AI_MODEL_VERSION_STRONG', value: modelVersions.capable }
+    ] : [], authEnabled ? [
+      { name: 'ZF_AUTH', value: 'trusted-proxy' }
+      { name: 'ZF_TRUSTED_PROXY', value: '1' }
+      { name: 'ZF_ENTRA_TENANT_ID', value: tenant().tenantId }
+      { name: 'ZF_ENV', value: 'production' }
+    ] : [], !chatEnabled ? [] : [
+      { name: 'CHAT_DPIA_REF', value: chatDpiaRef }
+      { name: 'CHAT_LAWFUL_BASIS_REF', value: chatLawfulBasisRef }
+      { name: 'CHAT_NOTICE_REF', value: chatNoticeRef }
+      { name: 'CHAT_RETENTION_REF', value: chatRetentionRef }
+      { name: 'CHAT_RETENTION_DAYS', value: string(chatRetentionDays) }
+    ], !chatDemoActive ? [] : [
+      { name: 'ZF_CHAT_DEMO_ACTIVATION', value: chatDemoActivation }
+      { name: 'ZF_DEPLOYMENT_PROFILE', value: 'demo' }
+    ], empty(entraRoleMap) ? [] : [
+      { name: 'ZF_ROLE_MAP', value: string(entraRoleMap) }
+    ], !enablePublicSimulationLane ? [] : [
+      { name: 'ZF_SIM_STORE', value: publicSimulationStore }
+      { name: 'ZF_SIM_KEY_FILE', value: publicSimulationKey }
+    ])
+    // Startup holds traffic until the app listens, so the Easy Auth sidecar never forwards to a closed port (#691).
+    probes: [
+      { type: 'Startup', httpGet: { path: '/healthz', port: 8088 }, initialDelaySeconds: 1, periodSeconds: 3, timeoutSeconds: 3, failureThreshold: 80 }
+      { type: 'Readiness', httpGet: { path: '/healthz', port: 8088 }, periodSeconds: 5, timeoutSeconds: 3, successThreshold: 1, failureThreshold: 3 }
+      { type: 'Liveness', httpGet: { path: '/livez', port: 8088 }, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 6 }
+    ]
+    volumeMounts: scratchVolumeMounts
+  }
+]
+
 resource api 'Microsoft.App/containerApps@2025-07-01' = if (deployWorkloads) {
   name: 'ca-${prefix}-api'
   location: location
@@ -197,76 +342,7 @@ resource api 'Microsoft.App/containerApps@2025-07-01' = if (deployWorkloads) {
       ] : [])
     }
     template: {
-      containers: [
-        {
-          name: 'api'
-          image: apiImage
-          command: enablePublicSimulationLane ? ['python', '-c', publicSimulationRecipe] : null
-          resources: { cpu: json('0.5'), memory: '1Gi' }
-          env: concat(commonEnv, [
-            { name: 'AZURE_CLIENT_ID', value: identityClientIds.api }
-            { name: 'SQL_SERVER', value: sqlServerFqdn }
-            { name: 'SQL_DATABASE', value: sqlDatabaseName }
-            { name: 'BLOB_ENDPOINT', value: blobEndpoint }
-            { name: 'QUEUE_ENDPOINT', value: queueEndpoint }
-            { name: 'KEY_VAULT_URI', value: keyVaultUri }
-            { name: 'EVIDENCE_STORE', value: evidenceStore }
-            { name: 'SHAREPOINT_SITE_ID', value: sharePointSiteId }
-            { name: 'ENTRA_TENANT_ID', value: tenant().tenantId }
-            { name: 'ENTRA_CLIENT_ID', value: entraClientId }
-            // Settings read by the MVP workbench image (src/api/README.md, Configuration).
-            { name: 'ZF_TILE_URL', value: tileUrl }
-            { name: 'ZF_TILE_ATTRIBUTION', value: tileAttribution }
-            { name: 'ZF_STORE', value: 'mssql' }
-            { name: 'ZF_SQL_SERVER', value: sqlServerFqdn }
-            { name: 'ZF_SQL_DATABASE', value: sqlDatabaseName }
-            { name: 'ZF_SQL_AUTH', value: 'msi' }
-            { name: 'ZF_SQL_CLIENT_ID', value: identityClientIds.api }
-            { name: 'ZF_DOC_STORE', value: 'azure-blob' }
-            { name: 'ZF_BLOB_ACCOUNT_URL', value: blobEndpoint }
-            { name: 'ZF_BLOB_CONTAINER', value: 'evidence' }
-            { name: 'ZF_BLOB_CLIENT_ID', value: identityClientIds.api }
-          ], empty(rankingArchiveContainer) ? [] : [
-            { name: 'ZF_RANKING_ARCHIVE', value: 'azure-blob' }
-            { name: 'ZF_RANKING_BLOB_CONTAINER', value: rankingArchiveContainer }
-          ], tokenStoreReady ? [
-            // A versionless secret reference triggers the supported revision refresh on SAS rotation.
-            { name: 'AUTH_TOKEN_STORE_ROTATION', secretRef: 'entra-token-store-sas' }
-          ] : [], enableApiAi ? [
-            { name: 'AI_ENDPOINT', value: openAiEndpoint }
-            { name: 'AI_DEPLOYMENT', value: modelDeploymentNames.standard }
-            { name: 'AI_DEPLOYMENT_STRONG', value: modelDeploymentNames.capable }
-            { name: 'AI_MODEL_VERSION', value: modelVersions.standard }
-            { name: 'AI_MODEL_VERSION_STRONG', value: modelVersions.capable }
-          ] : [], authEnabled ? [
-            { name: 'ZF_AUTH', value: 'trusted-proxy' }
-            { name: 'ZF_TRUSTED_PROXY', value: '1' }
-            { name: 'ZF_ENTRA_TENANT_ID', value: tenant().tenantId }
-            { name: 'ZF_ENV', value: 'production' }
-          ] : [], !chatEnabled ? [] : [
-            { name: 'CHAT_DPIA_REF', value: chatDpiaRef }
-            { name: 'CHAT_LAWFUL_BASIS_REF', value: chatLawfulBasisRef }
-            { name: 'CHAT_NOTICE_REF', value: chatNoticeRef }
-            { name: 'CHAT_RETENTION_REF', value: chatRetentionRef }
-            { name: 'CHAT_RETENTION_DAYS', value: string(chatRetentionDays) }
-          ], !chatDemoActive ? [] : [
-            { name: 'ZF_CHAT_DEMO_ACTIVATION', value: chatDemoActivation }
-            { name: 'ZF_DEPLOYMENT_PROFILE', value: 'demo' }
-          ], empty(entraRoleMap) ? [] : [
-            { name: 'ZF_ROLE_MAP', value: string(entraRoleMap) }
-          ], !enablePublicSimulationLane ? [] : [
-            { name: 'ZF_SIM_STORE', value: publicSimulationStore }
-            { name: 'ZF_SIM_KEY_FILE', value: publicSimulationKey }
-          ])
-          // Startup holds traffic until the app listens, so the Easy Auth sidecar never forwards to a closed port (#691).
-          probes: [
-            { type: 'Startup', httpGet: { path: '/healthz', port: 8088 }, initialDelaySeconds: 1, periodSeconds: 3, timeoutSeconds: 3, failureThreshold: 80 }
-            { type: 'Readiness', httpGet: { path: '/healthz', port: 8088 }, periodSeconds: 5, timeoutSeconds: 3, successThreshold: 1, failureThreshold: 3 }
-            { type: 'Liveness', httpGet: { path: '/livez', port: 8088 }, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 6 }
-          ]
-          volumeMounts: scratchVolumeMounts
-        }
-      ]
+      containers: concat(apiContainers, enableAgentTelemetry ? [apiCollector] : [])
       volumes: scratchVolumes
       scale: {
         minReplicas: apiMinReplicas
@@ -361,6 +437,29 @@ resource tokenRenewal 'Microsoft.App/jobs@2025-07-01' = if (deployWorkloads && d
   }
 }
 
+var agentsContainers = [
+  {
+    name: 'agents'
+    image: agentImage
+    command: ['python', '-m', 'zava_forward.agents']
+    args: ['serve']
+    resources: { cpu: json('0.5'), memory: '1Gi' }
+    env: concat(commonEnv, telemetryEnv, [
+      { name: 'AZURE_CLIENT_ID', value: identityClientIds.agents }
+      { name: 'FOUNDRY_ENDPOINT', value: foundryEndpoint }
+      { name: 'FOUNDRY_PROJECT', value: foundryProjectName }
+      { name: 'MODEL_DEPLOYMENT_DEFAULT', value: modelDeploymentNames.standard }
+      { name: 'MODEL_DEPLOYMENT_CAPABLE', value: modelDeploymentNames.capable }
+      { name: 'QUEUE_ENDPOINT', value: queueEndpoint }
+      { name: 'TASK_QUEUE', value: 'agent-tasks' }
+      { name: 'POISON_QUEUE', value: 'agent-tasks-poison' }
+      { name: 'API_BASE_URL', value: 'https://${api!.properties.configuration.ingress.fqdn}' }
+      { name: 'API_AUDIENCE', value: 'api://${entraClientId}' }
+    ])
+    volumeMounts: scratchVolumeMounts
+  }
+]
+
 // The agent runner has no database, blob or write credential. It reads context and posts proposals only through the API tool contract.
 resource agents 'Microsoft.App/containerApps@2025-07-01' = if (deployWorkloads && deployBackgroundWorkloads) {
   name: 'ca-${prefix}-agents'
@@ -378,28 +477,7 @@ resource agents 'Microsoft.App/containerApps@2025-07-01' = if (deployWorkloads &
       registries: [{ server: registryServer, identity: identityIds.agents }]
     }
     template: {
-      containers: [
-        {
-          name: 'agents'
-          image: agentImage
-          command: ['python', '-m', 'zava_forward.agents']
-          args: ['serve']
-          resources: { cpu: json('0.5'), memory: '1Gi' }
-          env: concat(commonEnv, [
-            { name: 'AZURE_CLIENT_ID', value: identityClientIds.agents }
-            { name: 'FOUNDRY_ENDPOINT', value: foundryEndpoint }
-            { name: 'FOUNDRY_PROJECT', value: foundryProjectName }
-            { name: 'MODEL_DEPLOYMENT_DEFAULT', value: modelDeploymentNames.standard }
-            { name: 'MODEL_DEPLOYMENT_CAPABLE', value: modelDeploymentNames.capable }
-            { name: 'QUEUE_ENDPOINT', value: queueEndpoint }
-            { name: 'TASK_QUEUE', value: 'agent-tasks' }
-            { name: 'POISON_QUEUE', value: 'agent-tasks-poison' }
-            { name: 'API_BASE_URL', value: 'https://${api!.properties.configuration.ingress.fqdn}' }
-            { name: 'API_AUDIENCE', value: 'api://${entraClientId}' }
-          ])
-          volumeMounts: scratchVolumeMounts
-        }
-      ]
+      containers: concat(agentsContainers, enableAgentTelemetry ? [agentsCollector] : [])
       volumes: scratchVolumes
       scale: {
         minReplicas: 0

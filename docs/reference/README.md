@@ -21,6 +21,39 @@ management: short pages that point to clusters of related material.
 
 ## How to Use This Knowledge Base
 
+The [Foundry trace-query repair](../../infra/README.md#foundry-trace-queries)
+distinguishes the viewer's query permissions from the project identity's
+ingestion role. The Owner's query failed because Application Insights public
+queries were disabled; the approved query-only change resolved that error.
+Bicep now declares the connection and publisher grant, with a default-off
+development query exception recorded in the
+[network posture](../architecture/network-posture.md#recorded-exercise-exceptions).
+Private ingestion is unchanged; a successful zero-row query does not prove
+new traces are being collected.
+The separate `allowPublicFoundryAccess` demo setting now makes the Foundry
+account reachable from a public browser while retaining Entra authentication.
+The live account and authenticated agent-list endpoint were verified on
+2026-11-30. The repaired collectors now store correlated HTTP, workflow and
+model-call spans from one bounded synthetic assistant invocation, which ended
+with two timeout attempts. The measured operation lacked project attribution.
+Under D16, corrected collectors now tag the project and stable external-agent
+IDs; all five ACA capabilities appear in Foundry's catalogue. A fresh bounded
+operation has 18 stored spans, all project-tagged, two agent-ID matches and two
+model spans. The actual Foundry agent detail view displays its trajectory and
+matching metadata, including timeout errors; the task failed after two attempts.
+[External registration and its limits](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue)
+explain why execution can remain on ACA. Trace visibility is verified, not
+successful proposals, consumption, cost or full publication acceptance.
+The Bicep collector route is now explicit through `enableAgentTelemetry`,
+with per-workload managed identity and scoped publisher grants. Offline
+configuration, image and policy checks do not establish live ingestion.
+The [chat coverage and counter distinction](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue)
+records the separate Employee assistant tracing gap, including selected
+specialists and rules answers after real model attempts. The app's SQL counter
+reconstruction can be blocked while project-tagged Foundry spans are arriving.
+The approved chat instrumentation adds content-free runtime/specialist workflow
+boundaries; its live rollout and final publication evidence are still pending.
+
 The [30 November employee-led demo](../capstone/demo/runbook.md#checked-cases-and-readiness-2026-11-30)
 records actual priority cases, the `How to prepare briefings and draft requests`
 AI-versus-rules switch, programme progress, map-to-case navigation, missing

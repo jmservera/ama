@@ -1,0 +1,39 @@
+{
+  "task_id": "agent-hosting-options",
+  "task_slug": "agent-hosting-options",
+  "session_name": "Foundry trace access",
+  "parent_task": null,
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Research",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-11-30/agent-hosting-options-research.md",
+    "plan": null,
+    "critique": null,
+    "changes": null,
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-11-30/agent-hosting-options-research.md"],
+    "plan": [],
+    "critique": [],
+    "changes": [],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "User asks whether real agents should be hosted in Foundry for monitoring or remain on ACA, after main integration. Acceptance is a current-source comparison and recommendation preserving task, SQL, consent, approval and spend controls. No runtime migration or Azure write is authorized by this assessment."},
+    {"decision": "Automatic progression boundary", "status": "before-implementation", "evidence": "Assessment only: the user asks to consider options, not implement a hosting migration. No planning handoff is requested."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "Inherited automatic session; deliver an evidence-supported advisory answer."},
+    {"decision": "Planning critique", "status": "skip", "evidence": "Research-only assessment; no plan requested."},
+    {"decision": "Review step", "status": "skip", "evidence": "Research-only assessment; original session Review and outstanding independent publication review are preserved."},
+    {"decision": "Subagent use", "status": "none", "evidence": "Direct bounded research is sufficient; no delegation requested."},
+    {"decision": "Merge main before further deployment", "status": "satisfied", "evidence": "Regular merge 9f637d7bd includes origin/main 25b617e12; both knowledge-base updates retained. One hundred affected Bicep/collector/network/monitoring tests passed after the merge. No further Azure deployment occurred."},
+    {"decision": "Hosting recommendation", "status": "selected-advisory", "evidence": "Completed Wider/Deeper/Contrarian research C7-C9 and W12-W20 supports retaining ACA and linking actual external agents with matching IDs and exact project attribution. Existing operation counts are 18 stored, 0 project-tagged, 4 GenAI and 2 agent-named spans. No registration, migration or further deployment is authorized by the recommendation."},
+    {"decision": "Advisory task scope complete", "status": "satisfied", "evidence": "All Q7-Q10 answered with current official contracts, actual SQL/standby ownership, live project filter and count-only telemetry evidence. Remaining live detail-view proof and publication gates belong to agent-trace-ingestion. No hosting plan requested."}
+  ],
+  "blockers": [],
+  "next_action": {"phase": "Implement", "action": "Return completed advisory findings to agent-trace-ingestion; repair attribution within its existing scope, and obtain explicit permission before live registration/rollout. This task authorizes no hosting migration."},
+  "prioritized_follow_ups": []
+}

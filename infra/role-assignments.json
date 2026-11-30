@@ -13,9 +13,15 @@
     "a638d3c7-ab3a-418d-83e6-5f17a39d4fde": "Azure Event Hubs Data Receiver",
     "2b629674-e913-4c01-ae53-ef4638d8f975": "Azure Event Hubs Data Sender",
     "db58b8e5-c6ad-4a2a-8342-4190687cbf4a": "Storage Blob Delegator",
-    "b86a8fe4-44ce-4948-aee5-eccb2c155cd7": "Key Vault Secrets Officer"
+    "b86a8fe4-44ce-4948-aee5-eccb2c155cd7": "Key Vault Secrets Officer",
+    "3913510d-42f4-4e42-8a64-420c390055eb": "Monitoring Metrics Publisher",
+    "43d0d8ad-25c7-4714-9337-8ba259a9fe05": "Monitoring Reader"
   },
   "assignments": [
+    {"identity": "foundry-project", "resource": "foundry", "scope": "Application Insights", "roleId": "3913510d-42f4-4e42-8a64-420c390055eb", "reason": "Project managed identity ingests Foundry agent traces into the connected Entra-only Application Insights resource; not a trace-query reader grant", "bicep": "modules/foundry.bicep"},
+    {"identity": "foundry-project", "resource": "foundry", "scope": "Application Insights", "roleId": "43d0d8ad-25c7-4714-9337-8ba259a9fe05", "reason": "Project managed identity reads connected Application Insights traces for Foundry Monitor settings and trace-based evaluation checks", "bicep": "modules/foundry.bicep"},
+    {"identity": "api", "resource": "foundry", "scope": "Application Insights", "roleId": "3913510d-42f4-4e42-8a64-420c390055eb", "reason": "Publish content-free API agent telemetry only when enableAgentTelemetry and deployApplications provision its managed-identity collector", "bicep": "modules/foundry.bicep"},
+    {"identity": "agents", "resource": "foundry", "scope": "Application Insights", "roleId": "3913510d-42f4-4e42-8a64-420c390055eb", "reason": "Publish content-free worker telemetry only when enableAgentTelemetry, deployApplications and deployBackgroundWorkloads provision its managed-identity collector; does not activate the worker", "bicep": "modules/foundry.bicep"},
     {"identity": "api", "resource": "keyvault", "scope": "Key Vault", "roleId": "4633458b-17de-408a-b874-0445c86b69e6", "reason": "Read the Entra client secret reference for built-in authentication", "bicep": "modules/keyvault.bicep"},
     {"identity": "api", "resource": "storage", "scope": "Storage account, blob service", "roleId": "ba92f5b4-2d11-453d-a403-e96b0029c9fe", "reason": "Read and write evidence and rendered documents", "bicep": "main.bicep"},
     {"identity": "api", "resource": "storage", "scope": "Storage account, queue service", "roleId": "c6a89b2d-59bc-44d0-9896-0f6e12d7b80a", "reason": "Enqueue agent and import tasks only; never consume", "bicep": "main.bicep"},

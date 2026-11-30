@@ -3894,7 +3894,7 @@ class Assistants:
     def _execute_claimed(self, task, observation):
         refusal = contract_refusal(task)
         if refusal:
-            observation.fail("rejected")
+            observation.fail("rejected", detail="ContractRefusal:data_contract_refused")
             self.call_slots.release()
             return self.complete(
                 task,
@@ -3904,7 +3904,7 @@ class Assistants:
             )
         system, prompt = build_request(task)
         if len(system) + len(prompt) > self.limits.input_chars:
-            observation.fail("rejected")
+            observation.fail("rejected", detail="InputRefused:input_too_large")
             self.call_slots.release()
             return self.complete(
                 task,
@@ -3993,7 +3993,7 @@ class Assistants:
                     "not sent. Use the manual route."
                 )
         if held:
-            observation.fail("rejected")
+            observation.fail("rejected", detail="DispatchHeld:suspended_before_dispatch")
             self.call_slots.release()
             return self.complete(
                 task,
@@ -4008,7 +4008,7 @@ class Assistants:
                     thread_context = contextvars.copy_context()
                     threading.Thread(target=thread_context.run, args=(call,), daemon=True, name="retrofit-provider").start()
         except RuntimeError:
-            observation.fail()
+            observation.fail("error", detail="RuntimeError:provider_thread_unavailable")
             self.call_slots.release()
             return self.complete(
                 task,
@@ -4017,7 +4017,7 @@ class Assistants:
                 "Provider dispatch unavailable; use manual work.",
             )
         if stopped:
-            observation.fail("cancelled")
+            observation.fail("cancelled", detail="Cancelled:worker_stopped")
             self.call_slots.release()
             return self.complete(
                 task,
@@ -4044,7 +4044,11 @@ class Assistants:
             task, result, self.limits, guard_telemetry=self.guard_telemetry
         )
         if failure:
-            observation.fail("timeout" if result.get("outcome") == "timeout" else "error")
+            safe_outcome = telemetry.safe_code(result.get("outcome"), "failed")
+            observation.fail(
+                "timeout" if safe_outcome == "timeout" else "error",
+                detail=f"ProposalFailed:{safe_outcome}",
+            )
         try:
             self._guard_local.already_guarded = True
             try:

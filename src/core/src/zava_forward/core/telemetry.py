@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextvars
 import json
 import logging
 import math
@@ -9,6 +10,7 @@ import os
 import re
 import threading
 import time
+import urllib.error
 from collections.abc import Iterator, Mapping
 from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
@@ -40,10 +42,25 @@ CAPABILITIES = frozenset(
         "funding-evidence",
         "works-resident-coordination",
         "quality-evidence",
+        "employee-assistant",
+        "briefing",
+        "message",
+        "summary",
+        "priority",
+        "funding-draft",
+        "read-document",
+        "gap-check",
+        "resident-assistant",
     }
 )
 _METHODS = frozenset({"GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"})
-_TRACEPARENT = re.compile(r"00-([0-9a-f]{32})-([0-9a-f]{16})-[0-9a-f]{2}")
+_TRACEPARENT = re.compile(r"00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})")
+_SAFE_CODE = re.compile(r"[a-z0-9_-]{1,48}")
+_SAFE_DETAIL = re.compile(r"[A-Za-z0-9_.:-]{1,96}")
+_SAFE_CLASS = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,47}")
+_SUPPRESSED: contextvars.ContextVar[bool] = contextvars.ContextVar(
+    "zf_telemetry_suppressed", default=False
+)
 _LOCK = threading.Lock()
 _runtime: Runtime | None = None
 
@@ -89,7 +106,11 @@ class Runtime:
 
 
 def _configuration(service: str, env: Mapping[str, str]) -> Configuration:
-    if service not in {"zava-forward-api", "zava-forward-agents"}:
+    if service not in {
+        "zava-forward-api",
+        "zava-forward-agents",
+        "zava-forward-resident-demo",
+    }:
         raise ValueError("Invalid telemetry service.")
     endpoint = env.get("ZF_OTEL_ENDPOINT", "")
     try:
@@ -249,9 +270,19 @@ def valid_traceparent(value: object) -> str | None:
     return None
 
 
+@contextmanager
+def suppress() -> Iterator[None]:
+    """Suppress span and metric export inside in-process synthetic evaluation harnesses."""
+    token = _SUPPRESSED.set(True)
+    try:
+        yield
+    finally:
+        _SUPPRESSED.reset(token)
+
+
 def carrier() -> str | None:
     runtime = _runtime
-    if runtime is None:
+    if runtime is None or _SUPPRESSED.get():
         return None
     values: dict[str, str] = {}
     runtime.propagator.inject(values)
@@ -259,7 +290,7 @@ def carrier() -> str | None:
 
 
 def correlation() -> dict[str, str]:
-    if _runtime is None:
+    if _runtime is None or _SUPPRESSED.get():
         return {}
     from opentelemetry import trace
 
@@ -289,20 +320,59 @@ def resource_attributes() -> dict[str, str]:
     }
 
 
+def safe_code(value: object, default: str = "failed") -> str:
+    return value if isinstance(value, str) and _SAFE_CODE.fullmatch(value) else default
+
+
+def safe_class_name(exc: BaseException) -> str:
+    cls = type(exc).__name__
+    return cls if _SAFE_CLASS.fullmatch(cls) else "Exception"
+
+
+def _exception_error(exc: BaseException) -> tuple[str, str]:
+    """Derive (metric_reason, bounded_span_detail) without reading arbitrary exception text."""
+    safe_cls = safe_class_name(exc)
+    if isinstance(exc, TimeoutError):
+        return "timeout", "TimeoutError:request_timed_out"
+    if isinstance(exc, urllib.error.HTTPError) and 100 <= exc.code <= 599:
+        return "error", f"HTTPError:http_{exc.code}"
+    if isinstance(exc, PermissionError) or safe_cls == "ChatForbidden":
+        return "rejected", f"{safe_cls}:access_denied"
+    if isinstance(exc, LookupError) or safe_cls == "ChatNotFound":
+        return "rejected", f"{safe_cls}:not_found"
+    if safe_cls in {"InputRefused", "DispatchHeld", "SimulationRefused", "DispatchWithdrawn"}:
+        code = str(exc) if _SAFE_CODE.fullmatch(str(exc)) else "refused"
+        return "rejected", f"{safe_cls}:{code}"
+    if safe_cls == "DecisionUnavailable":
+        reason = getattr(exc, "reason", "")
+        code = reason if isinstance(reason, str) and _SAFE_CODE.fullmatch(reason) else "unavailable"
+        return "error", f"DecisionUnavailable:{code}"
+    if safe_cls == "ModelUnavailable":
+        arg = exc.args[0] if exc.args and isinstance(exc.args[0], str) else ""
+        code = arg if _SAFE_CODE.fullmatch(arg) else "unavailable"
+        sub = getattr(exc, "reason", None)
+        suffix = f":{sub}" if isinstance(sub, str) and _SAFE_CODE.fullmatch(sub) else ""
+        return ("timeout" if code == "timeout" else "error"), f"ModelUnavailable:{code}{suffix}"
+    if isinstance(exc, ValueError) or safe_cls == "ModelMismatch":
+        return "rejected", f"{safe_cls}:validation_failed"
+    return "error", f"{safe_cls}:unhandled_exception"
+
+
 @dataclass
 class Observation:
     span: trace.Span | None
     attributes: dict[str, str | int]
     runtime: Runtime | None = field(repr=False)
 
-    def fail(self, reason: str = "error") -> None:
+    def fail(self, reason: str = "error", *, detail: str | None = None) -> None:
         error = reason if reason in {"error", "timeout", "cancelled", "rejected"} else "error"
         self.attributes["error.type"] = error
         if self.span is not None:
             from opentelemetry.trace import StatusCode
 
+            safe_detail = detail if detail and _SAFE_DETAIL.fullmatch(detail) else error
             self.span.set_attribute("error.type", error)
-            self.span.set_status(StatusCode.ERROR)
+            self.span.set_status(StatusCode.ERROR, description=safe_detail)
 
     def http_status(self, status: int) -> None:
         code = status if 100 <= status <= 599 else 500
@@ -310,7 +380,7 @@ class Observation:
         if self.span is not None:
             self.span.set_attribute("http.response.status_code", code)
         if code >= 500:
-            self.fail()
+            self.fail("error", detail=f"HTTPError:http_{code}")
 
     def usage(self, input_tokens: int, output_tokens: int) -> None:
         """Only call after existing consumption validation/settlement succeeds."""
@@ -320,11 +390,12 @@ class Observation:
             if self.span is not None:
                 self.span.set_attribute(f"gen_ai.usage.{direction}_tokens", value)
             if self.runtime is not None:
+                provider = str(self.attributes.get("gen_ai.provider.name", "azure.ai.openai"))
                 self.runtime.tokens[direction].add(
                     value,
                     {
                         "gen_ai.operation.name": "chat",
-                        "gen_ai.provider.name": "azure.ai.openai",
+                        "gen_ai.provider.name": provider,
                     },
                 )
 
@@ -338,6 +409,7 @@ def operation(
     capability: str | None = None,
     method: str | None = None,
     backend: Literal["servicebus", "other_sql"] = "servicebus",
+    provider: Literal["azure.ai.openai", "microsoft.decision"] = "azure.ai.openai",
 ) -> Iterator[Observation]:
     """Emit only closed operation/attribute vocabularies, with no exception events."""
     kinds = {
@@ -370,12 +442,14 @@ def operation(
     elif name in {"invoke_workflow", "chat"}:
         attributes["gen_ai.operation.name"] = name
         if name == "chat":
-            attributes["gen_ai.provider.name"] = "azure.ai.openai"
+            if provider not in {"azure.ai.openai", "microsoft.decision"}:
+                raise ValueError("Invalid telemetry provider.")
+            attributes["gen_ai.provider.name"] = provider
         elif capability in CAPABILITIES:
             attributes["gen_ai.agent.name"] = capability
             span_name = f"invoke_workflow {capability}"
     remote = valid_traceparent(parent)
-    runtime = _runtime
+    runtime = None if _SUPPRESSED.get() else _runtime
     span_context: AbstractContextManager[trace.Span | None] = nullcontext(None)
     started = 0.0
     if runtime is not None:
@@ -396,11 +470,16 @@ def operation(
         )
         started = time.perf_counter()
     with span_context as span:
+        if span is not None and name in {"invoke_workflow", "chat"}:
+            ctx = span.get_span_context()
+            if ctx.is_valid:
+                span.set_attribute("gen_ai.response.id", f"{ctx.span_id:016x}")
         observation = Observation(span, attributes, runtime)
         try:
             yield observation
         except BaseException as exc:
-            observation.fail("timeout" if isinstance(exc, TimeoutError) else "error")
+            metric_reason, detail = _exception_error(exc)
+            observation.fail(metric_reason, detail=detail)
             raise
         finally:
             if runtime and name in runtime.durations:

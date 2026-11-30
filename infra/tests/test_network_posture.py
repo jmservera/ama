@@ -476,6 +476,8 @@ def validate_secret_bindings_and_env(
     bicep_tree: Any,
 ) -> list[str]:
     """Return all AC2 contract violations (empty list means zero literal secrets and MI-only KV)."""
+    from infra.tests.test_bicep_policy import compiled_containers
+
     errors: list[str] = []
 
     lifecycle_names = {s["name"] for s in secret_inventory.get("secrets", [])}
@@ -493,6 +495,7 @@ def validate_secret_bindings_and_env(
 
     observed_kv_secret_count = 0
     for template_label, compiled in sorted(compiled_workloads.items()):
+        contexts = [compiled, *(nested for _, _, nested in iter_nested_deployments(compiled))]
         for res in iter_arm_resources(compiled):
             rtype = res.get("type")
             if rtype not in ("Microsoft.App/containerApps", "Microsoft.App/jobs"):
@@ -541,7 +544,19 @@ def validate_secret_bindings_and_env(
                         "managed identity reference."
                     )
 
-            containers = res.get("properties", {}).get("template", {}).get("containers", [])
+            owner = next(
+                context
+                for context in contexts
+                if any(
+                    entry is res
+                    for entry in (
+                        context["resources"].values()
+                        if isinstance(context["resources"], dict)
+                        else context["resources"]
+                    )
+                )
+            )
+            containers = compiled_containers(owner, res, all_branches=True)
             for container in containers:
                 for env_item in _extract_env_entries_from_arm(container.get("env", [])):
                     env_name = str(env_item.get("name", ""))

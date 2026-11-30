@@ -49,19 +49,28 @@ WORKLOAD_CLIENT_ID = {
 
 
 def blocks(text: str) -> dict[str, str]:
-    """Every container resource body keyed by symbol name."""
+    """Resource bodies including their extracted primary-container declarations."""
     matches = list(RESOURCE.finditer(text))
     found: dict[str, str] = {}
     for index, match in enumerate(matches):
         end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
-        found[match.group(1)] = text[match.start() : end]
+        following = re.search(r"^(?:var|resource) ", text[match.end() : end], re.MULTILINE)
+        if following:
+            end = match.end() + following.start()
+        body = text[match.start() : end]
+        for variable in re.findall(r"containers: concat\((\w+),", body):
+            declaration = re.search(rf"^var {variable} = ", text, re.MULTILINE)
+            if declaration is None:
+                raise AssertionError(f"Missing container declaration: {variable}")
+            following = re.search(r"^(?:var|resource) ", text[declaration.end() :], re.MULTILINE)
+            stop = declaration.end() + following.start() if following else len(text)
+            body += "\n" + text[declaration.start() : stop]
+        found[match.group(1)] = body
     return found
 
 
 def env_entries(body: str) -> list[tuple[str, str, str]]:
-    return [
-        (m.group(1), m.group(2), m.group(3).strip()) for m in ENV_ENTRY.finditer(body)
-    ]
+    return [(m.group(1), m.group(2), m.group(3).strip()) for m in ENV_ENTRY.finditer(body)]
 
 
 class ContainerAppIdentityWiring(unittest.TestCase):
@@ -82,9 +91,7 @@ class ContainerAppIdentityWiring(unittest.TestCase):
         for name, identity in WORKLOAD_IDENTITY.items():
             body = self.blocks[name]
             with self.subTest(workload=name):
-                self.assertIn(
-                    f"userAssignedIdentities: {{ '${{{identity}}}': {{}} }}", body
-                )
+                self.assertIn(f"userAssignedIdentities: {{ '${{{identity}}}': {{}} }}", body)
                 self.assertIn(
                     f"registries: [{{ server: registryServer, identity: {identity} }}]",
                     body,
@@ -98,9 +105,7 @@ class ContainerAppIdentityWiring(unittest.TestCase):
         body = self.blocks["tokenRenewal"]
         self.assertIn("'${tokenMaintenanceIdentityId}': {}", body)
         self.assertIn("identity: tokenMaintenanceIdentityId", body)
-        self.assertIn(
-            "{ name: 'AZURE_CLIENT_ID', value: tokenMaintenanceClientId }", body
-        )
+        self.assertIn("{ name: 'AZURE_CLIENT_ID', value: tokenMaintenanceClientId }", body)
 
     def test_main_passes_identity_outputs(self) -> None:
         self.assertIn("identityIds: identity.outputs.ids", MAIN)
@@ -122,9 +127,7 @@ class ContainerAppSecretHygiene(unittest.TestCase):
                     continue
                 with self.subTest(workload=name, env=env_name):
                     self.assertIn(env_name, ALLOWED_PLAIN_NAMES)
-                    self.assertNotRegex(
-                        expr, r"^'[^']*'$|listKeys|listSecrets|\.value$"
-                    )
+                    self.assertNotRegex(expr, r"^'[^']*'$|listKeys|listSecrets|\.value$")
 
     def test_secret_environment_uses_secret_reference(self) -> None:
         for name, body in self.blocks.items():
@@ -149,9 +152,7 @@ class ContainerAppSecretHygiene(unittest.TestCase):
         for name in ("main.bicep", "modules/containerapps.bicep", *IOT_JOBS):
             text = (INFRA / name).read_text()
             with self.subTest(file=name):
-                self.assertNotRegex(
-                    text, r"(?i)(AccountKey|SharedAccessKey|Password|pwd)="
-                )
+                self.assertNotRegex(text, r"(?i)(AccountKey|SharedAccessKey|Password|pwd)=")
                 self.assertNotRegex(text, r"(?i)\bsig=[A-Za-z0-9%]{8,}")
                 self.assertNotIn("listKeys(", text)
                 self.assertNotIn("listKeys\n", text)
@@ -160,9 +161,7 @@ class ContainerAppSecretHygiene(unittest.TestCase):
         api = self.blocks["api"]
         self.assertIn("{ name: 'ZF_SQL_AUTH', value: 'msi' }", api)
         self.assertIn("{ name: 'ZF_SQL_CLIENT_ID', value: identityClientIds.api }", api)
-        self.assertIn(
-            "{ name: 'ZF_BLOB_CLIENT_ID', value: identityClientIds.api }", api
-        )
+        self.assertIn("{ name: 'ZF_BLOB_CLIENT_ID', value: identityClientIds.api }", api)
 
 
 class DemoAiAndTelemetryWiring(unittest.TestCase):
@@ -240,10 +239,11 @@ class DemoAiAndTelemetryWiring(unittest.TestCase):
             if name == "tokenRenewal":
                 continue
             with self.subTest(workload=name):
-                self.assertIn("env: concat(commonEnv, [", body)
+                self.assertRegex(body, r"env: concat\(commonEnv, (?:telemetryEnv, )?\[")
 
     def test_demo_profile_is_not_hardcoded_in_shared_environment(self) -> None:
-        common = APPS[APPS.index("var commonEnv") : APPS.index("resource api ")]
+        start = APPS.index("var commonEnv")
+        common = APPS[start : APPS.index("\nvar ", start + 1)]
         self.assertNotIn("ZF_DEPLOYMENT_PROFILE", common)
         self.assertNotIn("ZF_CHAT_DEMO_ACTIVATION", common)
 
@@ -260,9 +260,7 @@ class OrchestratorAndIotWiring(unittest.TestCase):
                     "API_BASE_URL', value: 'https://${api!.properties.configuration.ingress.fqdn}'",
                     body,
                 )
-                self.assertIn(
-                    "{ name: 'API_AUDIENCE', value: 'api://${entraClientId}' }", body
-                )
+                self.assertIn("{ name: 'API_AUDIENCE', value: 'api://${entraClientId}' }", body)
                 self.assertIn("{ name: 'QUEUE_ENDPOINT', value: queueEndpoint }", body)
 
     def test_queue_scale_rules_authenticate_with_workload_identity(self) -> None:
@@ -313,7 +311,9 @@ class SingleEnvironmentDemoProfile(unittest.TestCase):
     def test_internal_identity_is_demo_only_and_falls_back_to_the_api_identity(self) -> None:
         identity = (INFRA / "modules" / "identity.bicep").read_text()
         self.assertIn("= if (separateInternalIdentity)", identity)
-        self.assertIn("internal: separateInternalIdentity ? internalIdentity!.id : identities[0].id", identity)
+        self.assertIn(
+            "internal: separateInternalIdentity ? internalIdentity!.id : identities[0].id", identity
+        )
         self.assertIn("separateInternalIdentity: demoSingleEnvironment", MAIN)
         self.assertEqual(MAIN.count("demoSingleEnvironment ? ["), 2)
 

@@ -18,6 +18,7 @@ import urllib.request
 from collections.abc import Callable
 from typing import Any
 
+from zava_forward.core import telemetry
 from zava_forward.core.ai import InputRefused, approved_payload
 
 ENDPOINT = re.compile(r"https://[a-z0-9-]{2,64}\.(openai|cognitiveservices)\.azure\.com/?")
@@ -122,27 +123,44 @@ def make_provider(
     send = opener or urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect).open
 
     def call(system: str, prompt: str, max_tokens: int, timeout: int) -> dict[str, Any]:
-        try:
-            approved_payload(system, prompt)
-        except InputRefused:
-            return dict(outcome="failed")
-        messages = ([dict(role="system", content=system)] if system else []) + [
-            dict(role="user", content=prompt)
-        ]
-        payload = json.dumps(dict(messages=messages, max_tokens=max_tokens, temperature=0))
-        request = urllib.request.Request(
-            url,
-            data=payload.encode("utf-8"),
-            method="POST",
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
-        )
-        try:
-            with send(request, timeout=timeout) as response:
-                raw = response.read(MAX_RESPONSE_BYTES + 1)
-            if len(raw) > MAX_RESPONSE_BYTES:
+        with telemetry.operation("chat") as observation:
+            try:
+                approved_payload(system, prompt)
+            except InputRefused:
+                observation.fail("rejected")
                 return dict(outcome="failed")
-            return _envelope(json.loads(raw), model)
-        except Exception:
-            return dict(outcome="failed")
+            messages = ([dict(role="system", content=system)] if system else []) + [
+                dict(role="user", content=prompt)
+            ]
+            payload = json.dumps(dict(messages=messages, max_tokens=max_tokens, temperature=0))
+            request = urllib.request.Request(
+                url,
+                data=payload.encode("utf-8"),
+                method="POST",
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+            )
+            try:
+                with send(request, timeout=timeout) as response:
+                    raw = response.read(MAX_RESPONSE_BYTES + 1)
+                if len(raw) > MAX_RESPONSE_BYTES:
+                    observation.fail()
+                    return dict(outcome="failed")
+                result = _envelope(json.loads(raw), model)
+            except Exception as exc:
+                observation.fail("timeout" if isinstance(exc, TimeoutError) else "error")
+                return dict(outcome="failed")
+            if result.get("outcome") == "returned":
+                usage = result.get("usage") or {}
+                in_tok, out_tok = usage.get("prompt_tokens"), usage.get("completion_tokens")
+                if (
+                    type(in_tok) is int
+                    and type(out_tok) is int
+                    and 0 <= in_tok <= 10**12
+                    and 0 <= out_tok <= 10**12
+                ):
+                    observation.usage(in_tok, out_tok)
+            else:
+                observation.fail()
+            return result
 
     return call

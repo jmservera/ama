@@ -1,5 +1,6 @@
 """Policy-as-code checks on the compiled Bicep: README security claims and parameter guards."""
 
+import ast
 import json
 import os
 import re
@@ -101,6 +102,60 @@ def compile_bicep(name: str) -> dict:
     return json.loads(result.stdout)
 
 
+def compiled_containers(template: dict, item: dict, *, all_branches: bool = False) -> list:
+    """Assemble container arrays without evaluating their ARM field expressions."""
+    defaults = {
+        name: spec["defaultValue"]
+        for name, spec in template["parameters"].items()
+        if "defaultValue" in spec
+    }
+
+    def decode_expression(value):
+        if not isinstance(value, str) or not value.startswith("["):
+            return value
+        source = re.sub(r"\b(if|or|and|not)\(", r"\1_(", value[1:-1])
+
+        def decode(node, structural=False):
+            if isinstance(node, ast.Constant):
+                return node.value
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                name = node.func.id
+                if name == "createObject":
+                    pairs = iter(node.args)
+                    return {decode(key): decode(next(pairs)) for key in pairs}
+                if name == "createArray":
+                    return [decode(arg, True) for arg in node.args]
+                if structural and name == "variables":
+                    return decode_expression(template["variables"][decode(node.args[0])])
+                if structural and name == "concat":
+                    return [child for arg in node.args for child in decode(arg, True)]
+                if structural and name == "union":
+                    return {key: val for arg in node.args for key, val in decode(arg, True).items()}
+                if structural and name == "if_":
+                    if all_branches:
+                        return decode(node.args[1], True) + decode(node.args[2], True)
+                    condition = node.args[0]
+                    if not (
+                        isinstance(condition, ast.Call)
+                        and isinstance(condition.func, ast.Name)
+                        and condition.func.id == "parameters"
+                    ):
+                        raise ValueError("Unsupported container-array condition")
+                    enabled = defaults[decode(condition.args[0])]
+                    return decode(node.args[1 if enabled else 2], True)
+            segment = ast.get_source_segment(source, node)
+            if segment is None:
+                raise ValueError("Missing ARM field expression")
+            return "[" + re.sub(r"\b(if|or|and|not)_\(", r"\1(", segment) + "]"
+
+        return decode(ast.parse(source, mode="eval").body, True)
+
+    containers = decode_expression(item["properties"]["template"]["containers"])
+    if not isinstance(containers, list) or any(not isinstance(value, dict) for value in containers):
+        raise ValueError("Compiled containers did not resolve to object entries")
+    return containers
+
+
 def resources(template: dict):
     """Yield every resource, descending into nested module templates."""
     items = template["resources"]
@@ -108,6 +163,17 @@ def resources(template: dict):
         properties = item.get("properties", {})
         if item["type"] == "Microsoft.Resources/deployments" and "template" in properties:
             yield from resources(properties["template"])
+        elif item["type"] == "Microsoft.App/containerApps" and isinstance(
+            properties["template"]["containers"], str
+        ):
+            containers = compiled_containers(template, item)
+            yield {
+                **item,
+                "properties": {
+                    **properties,
+                    "template": {**properties["template"], "containers": containers},
+                },
+            }
         else:
             yield item
 
@@ -201,8 +267,8 @@ def unguarded_resources(template: dict, guard_name: str) -> set[str]:
     }
 
 
-def render_api_container(main: dict, **overrides) -> dict:
-    """Evaluate the compiled API container app of the containerapps module."""
+def render_api_container(main: dict, *, workload: str = "api", **overrides) -> dict:
+    """Evaluate an API or worker template, including opt-in containers."""
 
     class Attr(dict):
         def __getattr__(self, name):
@@ -211,9 +277,8 @@ def render_api_container(main: dict, **overrides) -> dict:
     apps = module_template(main, "containerapps")
     api = next(
         r
-        for r in resources(apps)
-        if r["type"] == "Microsoft.App/containerApps"
-        and r["properties"]["template"]["containers"][0]["name"] == "api"
+        for r in apps["resources"]
+        if r["type"] == "Microsoft.App/containerApps" and f"-{workload}'" in r["name"]
     )
     fill = {"string": "fixture", "int": 1, "bool": False, "array": []}
     values = {
@@ -227,7 +292,8 @@ def render_api_container(main: dict, **overrides) -> dict:
         "tenant": lambda: Attr(tenantId="tenant"),
         "environment": lambda: Attr(suffixes=suffixes),
         "json": float,
-        "string": str,
+        "string": lambda value: json.dumps(value) if isinstance(value, dict) else str(value),
+        "reference": lambda *args: Attr(configuration=Attr(ingress=Attr(fqdn="api.example"))),
     }
     return evaluate(api["properties"]["template"], values, apps["variables"], context)
 
@@ -1083,7 +1149,7 @@ class BicepPolicyTests(unittest.TestCase):
         for name in ("orchestrator", "auth-renewal", "ledger-verify"):
             container = next(
                 c
-                for r in template["resources"]
+                for r in resources(template)
                 for c in r.get("properties", {}).get("template", {}).get("containers", [])
                 if c["name"] == name
             )
@@ -1108,7 +1174,7 @@ class BicepPolicyTests(unittest.TestCase):
                 with self.assertRaises(AssertionError):
                     self.assert_orchestrator_image_contract(template)
 
-    def test_every_public_access_setting_follows_the_single_switch(self) -> None:
+    def test_public_access_settings_follow_their_scoped_switches(self) -> None:
         self.assert_network_controls(self.main)
 
     def assert_network_controls(self, template: dict) -> None:
@@ -1117,9 +1183,20 @@ class BicepPolicyTests(unittest.TestCase):
             passed = module(template, name)["properties"]["parameters"]
             self.assertEqual(
                 passed.get("allowPublicNetworkAccess"),
-                {"value": "[variables('publicAccess')]"},
+                {
+                    "value": (
+                        "[or(variables('publicAccess'), parameters('allowPublicFoundryAccess'))]"
+                        if name == "foundry"
+                        else "[variables('publicAccess')]"
+                    )
+                },
                 name,
             )
+            if name == "monitoring":
+                self.assertEqual(
+                    passed["allowPublicQueries"],
+                    {"value": "[parameters('allowPublicMonitoringQueries')]"},
+                )
             for kind, properties in kinds.items():
                 matches = [r for r in resources(nested) if r["type"] == kind]
                 self.assertEqual(len(matches), 1, f"{name}: missing/duplicate {kind}")
@@ -1129,6 +1206,11 @@ class BicepPolicyTests(unittest.TestCase):
                         if name == "containerapps"
                         else PUBLIC
                     )
+                    if name == "monitoring" and prop == "publicNetworkAccessForQuery":
+                        expected = (
+                            "[if(or(parameters('allowPublicNetworkAccess'), "
+                            "parameters('allowPublicQueries')), 'Enabled', 'Disabled')]"
+                        )
                     self.assertEqual(matches[0]["properties"].get(prop), expected, f"{name}.{prop}")
         environment = resource(
             module_template(template, "containerapps"), "Microsoft.App/managedEnvironments"
@@ -1160,7 +1242,11 @@ class BicepPolicyTests(unittest.TestCase):
             if "allowPublicNetworkAccess" in params:
                 self.assertEqual(
                     params["allowPublicNetworkAccess"]["value"],
-                    "[variables('publicAccess')]",
+                    (
+                        "[or(variables('publicAccess'), parameters('allowPublicFoundryAccess'))]"
+                        if module["name"] == "foundry"
+                        else "[variables('publicAccess')]"
+                    ),
                     module["name"],
                 )
 
@@ -1190,6 +1276,258 @@ class BicepPolicyTests(unittest.TestCase):
         self.assertFalse(
             evaluate(self.main["variables"]["publicAccess"], parameters, self.main["variables"])
         )
+
+    def test_monitoring_query_opt_in_preserves_ingestion_and_rejects_production(self) -> None:
+        nested = module_template(self.main, "monitoring")
+        self.assertIs(self.defaults["allowPublicMonitoringQueries"], False)
+        gate = "publicMonitoringQueriesRequireDevelopmentProfile"
+        self.assertEqual(self.guard["parameters"][gate]["minLength"], 1)
+        for profile, enabled in product(("development", "production"), (False, True)):
+            parameters = {
+                **self.defaults,
+                "deploymentProfile": profile,
+                "allowPublicMonitoringQueries": enabled,
+                "allowPublicNetworkAccess": False,
+            }
+            passed = module(self.main, "monitoring")["properties"]["parameters"]
+            values = {
+                key: evaluate(passed[key], parameters, self.main["variables"])["value"]
+                for key in ("allowPublicNetworkAccess", "allowPublicQueries")
+            }
+            for kind in NETWORK_RESOURCES["monitoring"]:
+                properties = resource(nested, kind)["properties"]
+                self.assertEqual(
+                    evaluate(properties["publicNetworkAccessForIngestion"], values, {}),
+                    "Disabled",
+                )
+                self.assertEqual(
+                    evaluate(properties["publicNetworkAccessForQuery"], values, {}),
+                    "Enabled" if enabled else "Disabled",
+                )
+            checked = evaluate(
+                self.guard_module["properties"]["parameters"][gate],
+                parameters,
+                self.main["variables"],
+            )["value"]
+            self.assertEqual(checked, "" if enabled and profile == "production" else "ok")
+
+    def test_foundry_demo_opt_in_is_isolated_and_rejects_production(self) -> None:
+        self.assertIs(self.defaults["allowPublicFoundryAccess"], False)
+        gate = "publicFoundryAccessRequiresDevelopmentProfile"
+        self.assertEqual(self.guard["parameters"][gate]["minLength"], 1)
+        self.assertIn(f"[parameters('{gate}')]", self.guard["outputs"]["checked"]["value"])
+        account = resource(
+            module_template(self.main, "foundry"), "Microsoft.CognitiveServices/accounts"
+        )
+        for profile, enabled in product(("development", "production"), (False, True)):
+            parameters = {
+                **self.defaults,
+                "deploymentProfile": profile,
+                "allowPublicFoundryAccess": enabled,
+                "allowPublicNetworkAccess": False,
+            }
+            for name in NETWORK_RESOURCES:
+                passed = module(self.main, name)["properties"]["parameters"][
+                    "allowPublicNetworkAccess"
+                ]
+                value = evaluate(passed, parameters, self.main["variables"])["value"]
+                self.assertIs(value, enabled if name == "foundry" else False)
+            values = {"allowPublicNetworkAccess": enabled}
+            self.assertEqual(
+                evaluate(account["properties"]["publicNetworkAccess"], values, {}),
+                "Enabled" if enabled else "Disabled",
+            )
+            self.assertEqual(
+                evaluate(account["properties"]["networkAcls"]["defaultAction"], values, {}),
+                "Allow" if enabled else "Deny",
+            )
+            self.assertIs(account["properties"]["disableLocalAuth"], True)
+            checked = evaluate(
+                self.guard_module["properties"]["parameters"][gate],
+                parameters,
+                self.main["variables"],
+            )["value"]
+            self.assertEqual(checked, "" if enabled and profile == "production" else "ok")
+
+    def test_foundry_connection_uses_project_identity_and_scoped_publisher(self) -> None:
+        foundry = module_template(self.main, "foundry")
+        connection = resource(foundry, "Microsoft.CognitiveServices/accounts/projects/connections")
+        properties = connection["properties"]
+        self.assertEqual(properties["authType"], "ProjectManagedIdentity")
+        self.assertEqual(properties["category"], "AppInsights")
+        self.assertEqual(
+            properties["target"],
+            "[resourceId('Microsoft.Insights/components', parameters('appInsightsName'))]",
+        )
+        self.assertEqual(properties["metadata"]["ResourceId"], properties["target"])
+        self.assertIn(
+            ".ConnectionString", properties["metadata"]["ApplicationInsightsConnectionString"]
+        )
+        publisher = next(
+            item
+            for item in resources(foundry)
+            if item["type"] == "Microsoft.Authorization/roleAssignments"
+            and "3913510d-42f4-4e42-8a64-420c390055eb" in item["properties"]["roleDefinitionId"]
+        )
+        self.assertEqual(publisher["scope"], properties["target"])
+        self.assertIn(
+            "Microsoft.CognitiveServices/accounts/projects", publisher["properties"]["principalId"]
+        )
+        self.assertTrue(publisher["properties"]["principalId"].endswith(".identity.principalId]"))
+        self.assertEqual(publisher["properties"]["principalType"], "ServicePrincipal")
+        self.assertTrue(
+            any("monitoring-metrics-publisher" in item for item in connection["dependsOn"])
+        )
+        reader = next(
+            item
+            for item in resources(foundry)
+            if item["type"] == "Microsoft.Authorization/roleAssignments"
+            and "43d0d8ad-25c7-4714-9337-8ba259a9fe05" in item["properties"]["roleDefinitionId"]
+        )
+        self.assertEqual(reader["scope"], properties["target"])
+        self.assertEqual(
+            reader["properties"]["principalId"], publisher["properties"]["principalId"]
+        )
+        self.assertEqual(reader["properties"]["principalType"], "ServicePrincipal")
+        self.assertTrue(any("monitoring-reader" in item for item in connection["dependsOn"]))
+        passed = module(self.main, "foundry")["properties"]["parameters"]
+        self.assertEqual(
+            passed["appInsightsName"]["value"],
+            "[reference(resourceId('Microsoft.Resources/deployments', 'monitoring'), "
+            "'2025-04-01').outputs.appInsightsName.value]",
+        )
+        self.assertEqual(
+            passed["appInsightsConnectionName"]["value"],
+            "[parameters('foundryAppInsightsConnectionName')]",
+        )
+
+    def test_opt_in_collectors_authenticate_with_each_workloads_own_identity(self) -> None:
+        self.assertIs(self.defaults["enableAgentTelemetry"], False)
+        for workload, enabled in product(("api", "agents"), (False, True)):
+            rendered = render_api_container(
+                self.main,
+                workload=workload,
+                enableAgentTelemetry=enabled,
+                identityClientIds={"api": "api-client", "agents": "worker-client"},
+                appInsightsConnectionString="InstrumentationKey=synthetic",
+                foundryProjectResourceId="/subscriptions/fixture/resourceGroups/fixture/providers/"
+                "Microsoft.CognitiveServices/accounts/fixture/projects/fixture",
+            )
+            self.assertEqual(len(rendered["containers"]), 2 if enabled else 1)
+            primary = rendered["containers"][0]
+            env = {entry["name"]: entry["value"] for entry in primary["env"]}
+            self.assertEqual(env.get("ZF_OTEL_EXPORTER"), "otlp" if enabled else None)
+            self.assertNotIn("ZF_AGENT_RESULT_ROUTE", env)
+            if not enabled:
+                continue
+            self.assertEqual(env["ZF_OTEL_ENDPOINT"], "http://127.0.0.1:4318")
+            collector = rendered["containers"][1]
+            self.assertRegex(collector["image"], r"^otel/.+@sha256:[a-f0-9]{64}$")
+            config = json.loads(collector["env"][0]["value"])
+            self.assertEqual(
+                config["extensions"]["azureauth"],
+                {
+                    "managed_identity": {
+                        "client_id": "api-client" if workload == "api" else "worker-client"
+                    },
+                    "scopes": ["https://monitor.azure.com/.default"],
+                },
+            )
+            self.assertEqual(config["service"]["extensions"], ["azureauth"])
+            self.assertEqual(
+                config["exporters"]["azuremonitor"]["auth"], {"authenticator": "azureauth"}
+            )
+            self.assertEqual(
+                config["receivers"]["otlp"]["protocols"],
+                {"http": {"endpoint": "127.0.0.1:4318"}},
+            )
+            self.assertEqual(set(config["service"]["pipelines"]), {"traces", "metrics"})
+            self.assertEqual(
+                config["processors"]["resource/foundry"]["attributes"],
+                [
+                    {
+                        "key": "microsoft.foundry.project.id",
+                        "value": "/subscriptions/fixture/resourceGroups/fixture/providers/"
+                        "Microsoft.CognitiveServices/accounts/fixture/projects/fixture",
+                        "action": "upsert",
+                    }
+                ],
+            )
+            self.assertEqual(
+                config["service"]["pipelines"]["traces"]["processors"],
+                ["resource/foundry", "transform/foundry"],
+            )
+            self.assertNotIn("processors", config["service"]["pipelines"]["metrics"])
+            self.assertEqual(config["processors"]["transform/foundry"]["error_mode"], "propagate")
+
+    def test_external_registration_output_requires_deployed_ai_and_telemetry(self) -> None:
+        value = self.main["outputs"]["foundryExternalAgentProjectEndpoint"]["value"]
+        context = {
+            "resourceGroup": lambda: SimpleNamespace(
+                id="/subscriptions/fixture/resourceGroups/ama"
+            ),
+            "uniqueString": lambda *args: "fixture",
+            "reference": lambda *args: SimpleNamespace(
+                outputs=SimpleNamespace(projectName=SimpleNamespace(value="project"))
+            ),
+        }
+        for telemetry, ai, deployed in product((False, True), repeat=3):
+            parameters = {
+                **self.defaults,
+                "enableAgentTelemetry": telemetry,
+                "enableApiAi": ai,
+                "deployApplications": deployed,
+            }
+            endpoint = evaluate(value, parameters, self.main["variables"], context)
+            if telemetry and ai and deployed:
+                self.assertRegex(
+                    endpoint, r"^https://aif-.+\.services\.ai\.azure\.com/api/projects/project$"
+                )
+            else:
+                self.assertEqual(endpoint, "")
+
+    def test_runtime_publisher_scopes_follow_enabled_workloads_only(self) -> None:
+        foundry = module_template(self.main, "foundry")
+        passed = module(self.main, "foundry")["properties"]["parameters"]
+        identity = SimpleNamespace(
+            outputs=SimpleNamespace(
+                principalIds=SimpleNamespace(
+                    value=SimpleNamespace(api="api-principal", agents="worker-principal")
+                )
+            )
+        )
+        for enabled, applications, background in product((False, True), repeat=3):
+            values = {
+                **self.defaults,
+                "enableAgentTelemetry": enabled,
+                "deployApplications": applications,
+                "deployBackgroundWorkloads": background,
+            }
+            principals = evaluate(
+                passed["telemetryPublisherPrincipalIds"],
+                values,
+                self.main["variables"],
+                {"reference": lambda *args: identity},
+            )["value"]
+            expected = ["api-principal"] if enabled and applications else []
+            if expected and background:
+                expected.append("worker-principal")
+            self.assertEqual(principals, expected)
+        publisher = next(
+            item
+            for item in resources(foundry)
+            if item["type"] == "Microsoft.Authorization/roleAssignments"
+            and "copy" in item
+            and "monitoring-metrics-publisher" in item["name"]
+        )
+        self.assertEqual(
+            publisher["scope"],
+            "[resourceId('Microsoft.Insights/components', parameters('appInsightsName'))]",
+        )
+        self.assertEqual(
+            publisher["copy"]["count"], "[length(parameters('telemetryPublisherPrincipalIds'))]"
+        )
+        self.assertEqual(publisher["properties"]["principalType"], "ServicePrincipal")
 
     def test_ledger_alerts_use_azure_monitor_resource_specific_console_schema(self) -> None:
         alerts = [
@@ -1575,7 +1913,9 @@ class BicepPolicyTests(unittest.TestCase):
                 for prop in properties:
                     self.assertEqual(
                         evaluate(
-                            item["properties"][prop], {"allowPublicNetworkAccess": public}, {}
+                            item["properties"][prop],
+                            {"allowPublicNetworkAccess": public, "allowPublicQueries": False},
+                            {},
                         ),
                         "Disabled",
                         f"{name}.{prop}",
@@ -1616,7 +1956,7 @@ class BicepPolicyTests(unittest.TestCase):
         naming = module(self.main, "containerapps")["properties"]["parameters"]["prefix"]
         items = [
             r
-            for r in apps["resources"]
+            for r in resources(apps)
             if r["type"]
             in (
                 "Microsoft.App/managedEnvironments",
@@ -1834,7 +2174,7 @@ class BicepPolicyTests(unittest.TestCase):
         self.assertIs(template["parameters"]["deployBackgroundWorkloads"]["defaultValue"], True)
         consumers = [
             item
-            for item in template["resources"]
+            for item in resources(template)
             if item["type"] in ("Microsoft.App/containerApps", "Microsoft.App/jobs")
         ]
         self.assertEqual(len(consumers), 7)

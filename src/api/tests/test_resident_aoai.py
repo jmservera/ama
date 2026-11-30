@@ -499,3 +499,23 @@ class AzureAdvisorTests(unittest.TestCase):
                         result.answer,
                         base.answer if typed else CASE.progress + " " + CASE.next_step,
                     )
+
+    def test_advisor_emits_workflow_and_chat_spans_without_content(self) -> None:
+        from telemetry_support import capture_telemetry
+
+        self.transport.side_effect = None
+        self.transport.return_value = question_reply()
+        base = chat.answer("repair", {})
+        with capture_telemetry() as captured:
+            result = self.advisor.answer_question(
+                "RESIDENT-CANARY smell", CASE, resident_key("C-1"), base
+            )
+            spans = captured.spans.get_finished_spans()
+        self.assertEqual(result.label, "AI-generated")
+        by_name = {span.name: span for span in spans}
+        workflow = by_name["invoke_workflow resident-assistant"]
+        call = by_name["chat"]
+        assert call.parent is not None and workflow.context is not None
+        self.assertEqual(call.parent.span_id, workflow.context.span_id)
+        self.assertEqual((call.attributes or {})["gen_ai.usage.input_tokens"], 400)
+        self.assertNotIn("RESIDENT-CANARY", "".join(s.to_json() for s in spans))

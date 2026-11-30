@@ -1,7 +1,7 @@
 ---
 title: Monitoring candidates and operator runbooks
 description: Source-only alert catalogue, proposed routing, safe responses and unresolved monitoring acceptance
-ms.date: 2026-11-18
+ms.date: 2026-11-30
 ms.topic: how-to
 ---
 
@@ -64,12 +64,27 @@ consumers require only the API and are not newly initialized.
 
 The exporter adds `/v1/traces` and `/v1/metrics` to the base URL. Approve
 collector identity, TLS/network restrictions, destination region, access,
-retention, volume/cost and deletion before enabling it. This change provisions
-no collector, credentials, permissions or routing. Plaintext HTTP is local-only.
+retention, volume/cost and deletion before enabling it. Plaintext HTTP is local-only.
 Disable the setting and restart to roll back exports; do not remove audit records.
 
-Only service/version/environment/SDK resources and closed operation, capability,
-method, status and error classifications are emitted. No host/user/process
+The separate Bicep `enableAgentTelemetry` setting defaults to `false`.
+When enabled, deployed API/worker apps receive a loopback collector and explicit
+OTLP settings. Each collector selects only its app's user-assigned identity;
+`Monitoring Metrics Publisher` is granted at the connected Application Insights
+component only for provisioned collectors. The collector uses `azureauth` and
+the `https://monitor.azure.com/.default` scope, not local-key authentication.
+The immutable contrib `0.166.0` image was configuration-validated and scanned
+for fixable HIGH/CRITICAL vulnerabilities on 2026-11-30 with no findings.
+
+The development parameter example opts in; other examples retain the disabled
+default. This does not activate tasks, model access or the standby queue worker.
+Public Foundry browsing and public monitoring queries have separate switches;
+ingestion still uses private connectivity. Deployment configuration and an
+empty successful query are not proof of stored agent spans or portal rendering.
+
+Only service/version/environment/SDK resources, the deployment's Foundry project
+resource ID and closed operation, capability, method, status and error
+classifications are emitted. No host/user/process
 detectors, SQL text, dynamic HTTP paths, payloads, prompts, completions, model
 reasoning, exception events, business identifiers or hashes of them are added.
 W3C propagation accepts bounded version-00 `traceparent` only; no baggage or
@@ -85,6 +100,72 @@ traffic separate from the supplied resource. No exporter was started in that
 inspection. Do not patch private vendor globals or assert that deleting resource
 attributes suppresses its envelope metadata. An Azure collector/backend route
 needs separate compatibility and privacy verification.
+
+### Foundry attribution and external catalogue
+
+ACA execution can remain on ACA. Foundry
+[external registration](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent)
+links agent metadata and telemetry; it does not host, proxy or invoke the runtime.
+The five capability records, `employee-assistant`, and the seven
+workbench AI/decision workflows (`briefing`, `message`, `summary`, `priority`,
+`funding-draft`, `read-document`, `gap-check`) identify actual application
+workflows hosted by `containerapps.bicep`, not the research role agents. Foundry's catalogue status is not worker activation,
+release approval or a successful model result.
+
+The trace-only collector processor adds the exact
+`microsoft.foundry.project.id` ARM resource ID. For named application workflow
+spans it sets `gen_ai.agent.id` to the capability, changes the span name to
+`invoke_agent <capability>` and sets `gen_ai.operation.name=invoke_agent`.
+The registration's `otel_agent_id` must match that stable ID. Metrics retain
+their existing conventions. Processor errors propagate rather than silently
+discarding attribution.
+
+Employee assistant chat uses an `employee-assistant` root workflow. General
+is a skill of that runtime; validated selected/routed specialist work has a
+nested workflow with its existing capability identity. Both stored and
+unapproved-storage rules-only turns are traced. Only actual provider calls
+produce model spans. In particular, a rules-based final reply after source-check
+withholding does not erase a model attempt or its existing consumption receipt.
+Messages, case/user/thread identifiers and exception text are not added.
+
+The app's AI observability counter page is separate from this pipeline. On
+2026-11-30 it returned `status=blocked` and `metrics=null` while authenticated
+project-tagged traces were arriving. Its SQL reconstruction encountered
+19,818 persisted events against `MAX_CHECKPOINT=10000`. This tracing repair
+does not change that bound or erase audit history; unavailable app counters
+do not establish missing Foundry trace export.
+
+On 2026-11-30, the actual Foundry viewer query excluded an existing operation
+with 18 stored spans because none carried project attribution; four were
+GenAI and two carried an agent name. Query permissions, transport, project
+matching and agent matching are separate checks. Historical spans are not
+retroactively corrected by a collector update.
+
+Under owner-approved D16, corrected collectors were read back at API revision
+255 and standby worker revision 12 with primary containers unchanged. All five
+external records were created, read back and reused without new versions on
+rerun. They are visible in the Foundry Agents catalogue. A new bounded synthetic
+operation `864edc163e6c4cdd8d847bcf0515e29e` contains actual project-attributed
+`invoke_agent stock-prioritisation` and `chat` spans. A point-in-time query found
+18 stored spans, all 18 project-tagged, two agent-ID matches and two model spans.
+The signed-in Foundry agent trace detail opened its trajectory and metadata:
+matching project/agent IDs, two chat calls and timeout errors were visible.
+The task ended failed after two permitted attempts. The viewer's aggregate
+Completed label and zero displayed tokens do not prove a successful proposal,
+zero consumption or measured cost; it displayed No price.
+
+The existing deployment wrapper performs conditional, idempotent registration
+after successful deployment. See [the deployment guide](README.md#foundry-trace-queries)
+for the direct-ARM command and failure behavior. The REST contract uses API
+`v1` and explicitly opts into `ExternalAgents=V1Preview`; conflicts with existing
+non-external records fail without overwrite.
+
+External registration supports agent traces and eligible trace-based evaluation.
+It does not currently support Foundry human evaluation or AI red teaming
+(Microsoft guide checked 2026-11-30). Message content remains excluded, so these
+traces alone do not prove conversational quality. Native hosted sessions,
+runtime endpoints or other evaluation requirements need a separate hosting
+decision; they are not required to populate this catalogue and trace viewer.
 
 ### Coverage and evidence matrix
 

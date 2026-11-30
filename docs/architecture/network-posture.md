@@ -2,7 +2,7 @@
 title: Network Posture, Private Endpoints, and Managed-Identity Secret Store
 description: Canonical specification and Mermaid topology of Zava Forward Bicep VNet subnets, NSGs, private DNS zones, VNet links, data-store private endpoints, managed-identity Key Vault secret bindings, and bounded exercise exceptions
 author: GitHub Copilot
-ms.date: 2026-11-15
+ms.date: 2026-11-30
 ms.topic: reference
 ---
 
@@ -140,7 +140,7 @@ flowchart TB
 
 ## Data-Store Private Endpoints and Shared Private Link Origins
 
-Every core data store invokes `infra/modules/privateEndpoint.bicep` into `snet-pe` (`network.outputs.peSubnetId`) with a `privateDnsZoneGroups` binding. Log Analytics and Application Insights attach as `scopedResources` under the Azure Monitor Private Link Scope (`ampls`) with public ingestion and query disabled.
+Every core data store invokes `infra/modules/privateEndpoint.bicep` into `snet-pe` (`network.outputs.peSubnetId`) with a `privateDnsZoneGroups` binding. Log Analytics and Application Insights attach as `scopedResources` under the Azure Monitor Private Link Scope (`ampls`) with public ingestion and query disabled by default. The explicit development-only `allowPublicMonitoringQueries` exception enables authenticated public queries without enabling ingestion; see `NP-EX-008` below.
 
 | Store ID | Category | Bicep module | ARM resource type | PE deployment name | Subresource `groupId` | DNS zone keys | Condition | Public network and local-auth posture |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -185,3 +185,5 @@ Every data-store parameter or standalone helper template that operates outside t
 | `NP-EX-005` | SQL / Key Vault / ACR (Standalone Resident Showcase) | `infra/resident-demo.bicep` | `Microsoft.App/containerApps` (`existing` KV/ACR + showcase SQL) | Juan Manuel Servera (`@jmservera`) | Standalone resident showcase app consumes an existing private ACA environment, existing private Key Vault, existing private ACR, and showcase SQL server via `ZF_SQL_AUTH = 'msi'` and MI Key Vault `secretRef` bindings rather than re-declaring private endpoints. |
 | `NP-EX-006` | Volatile Simulation Store (`EmptyDir` SQLite) | `infra/modules/containerapps.bicep` | `EmptyDir:/state/public-simulation/store.sqlite` | Juan Manuel Servera (`@jmservera`) | Opt-in public simulation lane (`enablePublicSimulationLane = false` default) stores volatile synthetic exercise state on a single-replica `EmptyDir` volume isolated from Azure SQL and wiped on restart. |
 | `NP-EX-007` | External Document SaaS (Proposed SharePoint) | `infra/main.bicep` | `parameter:evidenceStore=sharepoint` | Juan Manuel Servera (`@jmservera`) | SharePoint Online is a Microsoft Graph SaaS endpoint (`Sites.Selected`) without customer VNet private-link endpoints and remains unimplemented in runtime code; default `evidenceStore` is private `blob` (`pe-${name}-blob`). |
+| `NP-EX-008` | Monitoring (Foundry Trace Queries) | `infra/main.bicep` | `parameter:allowPublicMonitoringQueries` | Juan Manuel Servera (`@jmservera`) | Owner-approved 2026-11-30 authenticated public monitoring queries; default `false`, blocked outside the development profile. Entra/RBAC, disabled local authentication, private ingestion, AMPLS `PrivateOnly` modes and other backing-service settings remain unchanged. See the [live repair and deployment instructions](../../infra/README.md#foundry-trace-queries). |
+| `NP-EX-009` | AI Services (Foundry Demo Access) | `infra/main.bicep` | `parameter:allowPublicFoundryAccess` | Juan Manuel Servera (`@jmservera`) | Owner-approved 2026-11-30 public Foundry account access for the demo; default `false`, blocked outside the development profile. Entra/RBAC and disabled local authentication remain required; private endpoints and unrelated backing-service settings remain unchanged. See the [live repair and deployment instructions](../../infra/README.md#foundry-trace-queries). |

@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any, Protocol
 
-from . import ai_consumption, assistants, sensor_view
+from . import ai_consumption, assistants, sensor_view, telemetry
 from .sensor_consumer import ExercisePolicy, Observation, SensorConsumer, SensorControl
 from .sqlstore import SqlStore
 from .synthetic.live_readings import Reading
@@ -427,6 +427,7 @@ class Lane:
         cited = [r for r in supplied if f"sensor:{SENSOR_ID}:{r[0]}" in named]
         return dict(digest=row[0], state=row[1], created=row[3], cited=cited, **stored)
 
+    @telemetry.operation("invoke_workflow", capability="quality-evidence")
     def request(self, ai: Any, admission: Admission) -> dict[str, Any]:
         """One sealed request over the composed public payload; the result is unapproved.
 

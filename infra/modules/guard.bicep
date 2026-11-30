@@ -25,6 +25,14 @@ param productionProfileRequiresRegistryQuarantine string
 param productionProfileRequiresImmutableLedgerDigests string
 
 @minLength(1)
+@description('Must not be empty. Empty means authenticated public monitoring queries were enabled outside the development profile.')
+param publicMonitoringQueriesRequireDevelopmentProfile string
+
+@minLength(1)
+@description('Must not be empty. Empty means public Foundry demo access was enabled outside the development profile.')
+param publicFoundryAccessRequiresDevelopmentProfile string
+
+@minLength(1)
 @description('Must not be empty. Empty means regionCheckReference is missing, placeholder/assumption text, or a raw identifier; record a dated capability check for the selected regions first.')
 param regionCheckMustBeRecorded string
 
@@ -139,6 +147,8 @@ output checked array = [
   productionProfileRequiresKeyVaultPurgeProtection
   productionProfileRequiresRegistryQuarantine
   productionProfileRequiresImmutableLedgerDigests
+  publicMonitoringQueriesRequireDevelopmentProfile
+  publicFoundryAccessRequiresDevelopmentProfile
   regionCheckMustBeRecorded
   quotaCheckMustBeRecorded
   deploymentLocationsMustBeSelected

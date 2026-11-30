@@ -92,15 +92,15 @@ class ContainerContractTests(unittest.TestCase):
         dockerfile = (ROOT / "src/agents/Dockerfile").read_text()
         self.assertIn('CMD ["python", "-m", "zava_forward.agents"]', dockerfile)
         bicep = (ROOT / "infra/modules/containerapps.bicep").read_text()
-        agents = bicep.split("resource agents ", 1)[1].split("resource orchestrator ", 1)[0]
+        agents = bicep.split("var agentsContainers = ", 1)[1].split("resource orchestrator ", 1)[0]
         self.assertIn("command: ['python', '-m', 'zava_forward.agents']", agents)
         self.assertIn("args: ['serve']", agents)
         self.assertNotIn("ZF_AGENT_RESULT_ROUTE", bicep)
 
     def test_agents_app_has_no_hosted_probe_and_keeps_scale_limits_and_single_revision(self):
         bicep = (ROOT / "infra/modules/containerapps.bicep").read_text()
-        agents = bicep.split("resource agents ", 1)[1].split("resource orchestrator ", 1)[0]
-        api = bicep.split("resource api ", 1)[1].split("resource agents ", 1)[0]
+        agents = bicep.split("var agentsContainers = ", 1)[1].split("resource orchestrator ", 1)[0]
+        api = bicep.split("var apiContainers = ", 1)[1].split("var agentsContainers = ", 1)[0]
         # Container Apps probes are HTTP or TCP only and the worker has no listener, so the
         # heartbeat `health` command is a local diagnostic, not a hosted probe.
         self.assertNotIn("probes:", agents)

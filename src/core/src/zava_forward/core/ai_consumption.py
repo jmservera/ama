@@ -731,7 +731,8 @@ class Consumption:
                 body.update(alert=reference(alert or ""), alert_owner=reference(alert_owner or ""))
             previous = next((r for r in records if r.get("id") == aid), None)
             if previous:
-                if previous != dict(schema=SCHEMA, kind="authority", **body):
+                prior = {k: v for k, v in previous.items() if k != TRACE_CONTEXT}
+                if prior != dict(schema=SCHEMA, kind="authority", **body):
                     raise ValueError("Authority is immutable; budget identities cannot reset.")
                 return aid
             prices = {r["id"]: r for r in records if r["kind"] == "price"}

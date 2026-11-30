@@ -15735,6 +15735,17 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Rolled `zava-forward-api`, `zava-forward-agents` and `zava-resident-demo` at `436d85c7d` to ca-cutover-test-demo-api (revision 0000217), ca-cutover-test-demo-agents (0000008) and ca-resident-demo (0000037); `/healthz` returned 200 on both public apps. Rolled `zava-live-simulator:e0f5541d1` (digest `sha256:9d2baa624110970b0b4a5458d157adb019650752676a6067d3cbe88f07c5d0af`) to job-live-simulator and job-live-receiver and started execution job-live-simulator-eua1p77 (Running at 2026-11-30T04:41:51Z). The registry window was closed afterwards (public access Disabled, default action Deny, no IP rules). A live telemetry receipt is not yet recorded.
 
+## [2026-11-30] update | Foundry trace-query access
+
+* Recorded the [live query repair and deployment configuration](../../infra/README.md#foundry-trace-queries): Owner queries reproduced `InsufficientAccessError` with Application Insights public queries disabled, then succeeded with zero traces after query-only enablement. Added the project telemetry publisher role and declarative connection, plus the default-off development query exception in the [network posture](../architecture/network-posture.md#recorded-exercise-exceptions). Public ingestion and unrelated backing services remain private; ingestion and portal acceptance are not claimed.
+
+## [2026-11-30] update | Foundry demo network access
+
+* Enabled the owner's approved public Foundry account access and verified an authenticated project data-plane request. Added the separate default-off, development-only `allowPublicFoundryAccess` deployment setting and [NP-EX-009](../architecture/network-posture.md#recorded-exercise-exceptions). Entra authentication, private endpoints and unrelated services remain unchanged; actual agent trace ingestion is still unproven.
+
+## [2026-11-30] update | Authenticated application-agent collector configuration
+
+* Declared the opt-in per-workload managed-identity collector route and component-scoped publisher roles in Bicep; retained the content exclusions and standby worker boundary in the [instrumentation runbook](../../infra/monitoring-runbooks.md#enablement-and-privacy-boundary). Configuration/image and focused policy checks passed after correcting conditional-array fixtures. Live agent spans and Foundry rendering remain unproven.
 ## [2026-11-30] update | Employee-led demo cases and live readiness
 
 * Reworked the [demo runbook](../capstone/demo/runbook.md) around an employee choosing work, checking programme progress, opening a home from the map, comparing document/checklist evidence and investigating telemetry before switching to resident and contractor views. Added direct links and exact household changes; retained the 1:50 panel cut, existing fifteen-minute pitch and historical five-home table.
@@ -15757,10 +15768,23 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2312-eval-harness-2026-11-30.md](research/issue-2312-eval-harness-2026-11-30.md) for the standalone `eval_harness` module, synthetic manifest and offline runner; criteria 1 to 3 proven by tests, no threshold approval claimed (stays under #108).
 
+## [2026-11-30] update | Foundry attribution and external ACA catalogue
+
+* Recorded the [project-attribution diagnosis and external registration contract](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue): 18 stored spans with zero project tags failed the actual viewer filter. Corrected trace-only collectors were verified at revisions 255/12 with primary containers and standby controls unchanged.
+* Created and read back five metadata-only external-agent records under D16; rerun reused them without new versions and the actual Foundry catalogue displayed all five. Documented conditional post-deploy initialization, direct-ARM use, explicit failure handling and preview feature limits in the [deployment guide](../../infra/README.md#foundry-trace-queries).
+* A fresh bounded synthetic operation contains actual project/agent-attributed workflow and model spans; its first attempt failed. Detail-view acceptance, a successful proposal and publication gates are not yet claimed. ACA execution remains; no hosted runtime, message capture or new provider authority was introduced.
+
+## [2026-11-30] update | Actual external-agent trace detail verified
+
+* Opened operation `864edc163e6c4cdd8d847bcf0515e29e` in the signed-in Foundry agent trace detail and verified trajectory, stable agent ID, exact project ID and timeout metadata. A point-in-time Insights query found 18 stored spans, all project-tagged, two agent-ID matches and two model spans. The task failed after two permitted attempts; the portal's Completed aggregate, zero displayed tokens and No price do not establish a successful proposal, zero consumption or cost. Updated the [runbook](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue) and index; publication evidence remains pending.
 ## [2026-11-30] add | Live chat spend-held diagnosis and fix (Refs #2619)
 
 * Added [issue-2619-live-chat-spend-held-2026-11-30.md](research/issue-2619-live-chat-spend-held-2026-11-30.md): live reason `meter-evidence-invalid` (trace_context key rejected by the meter validator), fix, deployed revision and live chat proof.
 
+## [2026-11-30] update | Employee assistant tracing and unavailable app counters
+
+* Documented the [Employee assistant workflow boundaries](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue), including selected/routed specialists and rules replies after real model attempts. The approved source change preserves content exclusion, storage/consent and consumption controls; its live rollout remains pending.
+* Distinguished the app's blocked SQL counter reconstruction (`19,818 > 10,000`) from authenticated project-tagged Foundry export. No checkpoint increase or audit deletion was made. Updated the knowledge-base index and operator guide.
 ## [2026-11-30] add | Decision 1.1 gap_check in the capstone Tokenomics story (Refs #2623)
 
 * Added [issue-2623-decision-deck-2026-11-30.md](research/issue-2623-decision-deck-2026-11-30.md) and, from PR #2622, [issue-2618-gap-check-2026-11-30.md](research/issue-2618-gap-check-2026-11-30.md); updated the capstone source manifest, regenerated script and question bank, and the Tokenomics pitch pages. B25 left unchanged (protected page).

@@ -33,6 +33,14 @@ param monitoringApprovalReference string = ''
 param enablePoisonQueueAlertCandidate bool = false
 @description('Also enable the AI limit-breach candidate. Needs enableCandidateMonitoringAlerts and monitoringApprovalReference; defaults disabled until owners and limits are approved (OD-51).')
 param enableAiLimitAlertCandidate bool = false
+@description('Development-only opt-in for Entra-authorized Foundry/portal monitoring queries from public networks. Ingestion and other backing services stay private.')
+param allowPublicMonitoringQueries bool = false
+@description('Development-only demo opt-in for Entra-authenticated public Foundry access. Other backing services retain their existing network settings.')
+param allowPublicFoundryAccess bool = false
+@description('Opt-in content-free API/worker OTLP telemetry through managed-identity Azure Monitor collectors. Does not enable agents or queue processing.')
+param enableAgentTelemetry bool = false
+@description('Existing AppInsights connection name to adopt on redeploy. Fresh projects use application-insights; only one AppInsights connection is allowed.')
+param foundryAppInsightsConnectionName string = 'application-insights'
 @description('IoT Hub tier for simulated in-use monitoring (ADR 0003 decision 6, issue 140).')
 @allowed(['B1'])
 param iotHubSku string = 'B1'
@@ -240,6 +248,8 @@ module guard 'modules/guard.bicep' = {
     productionProfileRequiresKeyVaultPurgeProtection: isDev || keyVaultPurgeProtection ? 'ok' : ''
     productionProfileRequiresRegistryQuarantine: isDev || registryQuarantineEnabled ? 'ok' : ''
     productionProfileRequiresImmutableLedgerDigests: isDev || (ledgerDigestImmutableStorage && ledgerDigestRequireRetentionLock && ledgerDigestImmutabilityDays >= 365) ? 'ok' : ''
+    publicMonitoringQueriesRequireDevelopmentProfile: !allowPublicMonitoringQueries || isDev ? 'ok' : ''
+    publicFoundryAccessRequiresDevelopmentProfile: !allowPublicFoundryAccess || isDev ? 'ok' : ''
     regionCheckMustBeRecorded: regionCheckRecorded ? 'ok' : ''
     quotaCheckMustBeRecorded: quotaCheckRecorded ? 'ok' : ''
     deploymentLocationsMustBeSelected: !empty(normalizedLocation) && location == normalizedLocation && sqlLocationSelected && !empty(aiModelLocation) ? 'ok' : ''
@@ -288,6 +298,7 @@ module monitoring 'modules/monitoring.bicep' = {
   dependsOn: [guard]
   params: {
     allowPublicNetworkAccess: publicAccess
+    allowPublicQueries: allowPublicMonitoringQueries
     prefix: prefix
     location: location
     tags: allTags
@@ -397,13 +408,18 @@ module foundry 'modules/foundry.bicep' = {
   name: 'foundry'
   dependsOn: [guard]
   params: {
-    allowPublicNetworkAccess: publicAccess
+    allowPublicNetworkAccess: publicAccess || allowPublicFoundryAccess
     name: 'aif-${prefix}-${unique}'
     projectName: 'zava-forward-agents'
     location: aiModelLocation
     endpointLocation: location
     tags: allTags
     workspaceId: monitoring.outputs.workspaceId
+    appInsightsName: monitoring.outputs.appInsightsName
+    appInsightsConnectionName: foundryAppInsightsConnectionName
+    telemetryPublisherPrincipalIds: enableAgentTelemetry && deployApplications
+      ? concat([identity.outputs.principalIds.api], deployBackgroundWorkloads ? [identity.outputs.principalIds.agents] : [])
+      : []
     peSubnetId: network.outputs.peSubnetId
     zoneIds: network.outputs.zoneIds
     userPrincipalIds: enableApiAi
@@ -453,12 +469,15 @@ module apps 'modules/containerapps.bicep' = if (deployApplications || deployEnvi
     identityClientIds: identity.outputs.clientIds
     registryServer: registry.outputs.loginServer
     appInsightsConnectionString: monitoring.outputs.appInsightsConnectionString
+    enableAgentTelemetry: enableAgentTelemetry
+    telemetryEnvironment: environmentName == 'test' ? 'test' : (isDev ? 'development' : 'production')
     sqlServerFqdn: sql.outputs.fqdn
     sqlDatabaseName: sql.outputs.databaseName
     storageAccountName: storage.outputs.name
     foundryEndpoint: foundry.outputs.endpoint
     openAiEndpoint: foundry.outputs.openAiEndpoint
     foundryProjectName: foundry.outputs.projectName
+    foundryProjectResourceId: foundry.outputs.projectId
     modelDeploymentNames: foundry.outputs.modelDeploymentNames
     modelVersions: foundry.outputs.modelVersions
     keyVaultUri: 'https://${keyvault.outputs.name}${environment().suffixes.keyvaultDns}'
@@ -796,6 +815,10 @@ output iotHubEventHubNamespaceFqdn string = iotHub.outputs.eventHubNamespaceFqdn
 output iotHubEventHubName string = iotHub.outputs.eventHubCompatibleName
 output iotHubRoutingEnabled bool = iotHub.outputs.routingEnabled
 output foundryEndpoint string = foundry.outputs.endpoint
+@description('Nonempty only for deployed AI-enabled apps with telemetry. The deployment CLI initializes external-agent metadata, never hosted runtimes.')
+output foundryExternalAgentProjectEndpoint string = enableAgentTelemetry && enableApiAi && deployApplications
+  ? 'https://aif-${prefix}-${unique}.services.ai.azure.com/api/projects/${foundry.outputs.projectName}'
+  : ''
 output identityPrincipalIds object = identity.outputs.principalIds
 output logAnalyticsWorkspace string = monitoring.outputs.workspaceName
 output operationsWorkbookId string = operationalMonitoring.outputs.workbookId

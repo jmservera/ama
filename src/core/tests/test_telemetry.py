@@ -224,6 +224,79 @@ class TelemetryTests(unittest.TestCase):
             self.assertNotEqual(first.context.trace_id, second.context.trace_id)
             self.assertEqual(first.name, "_OTHER")
 
+    def test_retained_tasks_and_decision_emit_workflow_and_model_spans(self) -> None:
+        import io
+        from contextlib import nullcontext
+        from typing import Any
+
+        from zava_forward.core import ai as ai_module
+
+        factory: Any = ai_module.Ai
+        client: Any = factory()
+        client.endpoint = "https://synthetic.openai.azure.com"
+        client._decision_cache = ("tok", 9e9)
+        decision_payload = json.dumps(
+            {
+                "model": "microsoft-decision-1.1",
+                "answers": {"EPC": {"noul": 0.9}},
+                "usage": {"input_tokens": 11, "output_tokens": 3},
+            }
+        ).encode()
+        with capture_telemetry() as captured:
+            out = client.run("funding_draft", "sys", CANARY, "TEMPLATE", off=True)
+            self.assertEqual(out["source"], "template")
+            doc_out = client.look_at("note.txt", CANARY.encode(), "text/plain", off=True)
+            self.assertEqual(doc_out["source"], "template")
+            stream = nullcontext(io.BytesIO(decision_payload))
+            with (
+                patch("urllib.request.urlopen", return_value=stream),
+                patch("zava_forward.core.data_protection.dispatch_hold", return_value=None),
+                telemetry.operation("invoke_workflow", capability="gap-check"),
+            ):
+                got = client.decision(CANARY, {"EPC": "question"})
+                self.assertEqual(got["tokens"], 14)
+            spans = captured.spans.get_finished_spans()
+        by_name = {span.name: span for span in spans}
+        self.assertIn("invoke_workflow funding-draft", by_name)
+        self.assertIn("invoke_workflow read-document", by_name)
+        gap = by_name["invoke_workflow gap-check"]
+        chat_span = by_name["chat"]
+        assert chat_span.parent is not None and gap.context is not None
+        self.assertEqual(chat_span.parent.span_id, gap.context.span_id)
+        attrs = chat_span.attributes or {}
+        self.assertEqual(attrs["gen_ai.provider.name"], "microsoft.decision")
+        self.assertEqual(attrs["gen_ai.usage.input_tokens"], 11)
+        self.assertEqual(attrs["gen_ai.usage.output_tokens"], 3)
+        self.assertRegex(str(attrs.get("gen_ai.response.id", "")), r"^[0-9a-f]{16}$")
+        self.assertNotIn("PRIVATE_PAYLOAD", "".join(s.to_json() for s in spans))
+
+    def test_error_details_are_specific_bounded_and_suppressed_in_eval_harness(self) -> None:
+        from zava_forward.core.ai import InputRefused
+        from zava_forward.core.chat_isolation import ChatForbidden
+
+        with capture_telemetry() as captured:
+            with (
+                self.assertRaises(ChatForbidden),
+                telemetry.operation("invoke_workflow", capability="employee-assistant"),
+            ):
+                raise ChatForbidden(CANARY)
+            with self.assertRaises(InputRefused), telemetry.operation("chat"):
+                raise InputRefused("input-too-large")
+            with (
+                telemetry.suppress(),
+                telemetry.operation("invoke_workflow", capability="employee-assistant"),
+            ):
+                self.assertEqual(telemetry.correlation(), {})
+                self.assertIsNone(telemetry.carrier())
+            spans = captured.spans.get_finished_spans()
+        self.assertEqual(len(spans), 2)
+        forbidden_span, input_span = spans
+        self.assertEqual((forbidden_span.attributes or {})["error.type"], "rejected")
+        self.assertEqual(forbidden_span.status.description, "ChatForbidden:access_denied")
+        self.assertEqual((input_span.attributes or {})["error.type"], "rejected")
+        self.assertEqual(input_span.status.description, "InputRefused:input-too-large")
+        self.assertNotIn("PRIVATE_PAYLOAD", "".join(s.to_json() for s in spans))
+
 
 if __name__ == "__main__":
     unittest.main()
