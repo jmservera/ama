@@ -1884,6 +1884,7 @@ or infra acceptance claimed.
 | [Issue 2310 live re-proof on revision 0000067 (#2310)](./research/issue-2310-live-r67-2026-11-24.md) | Auth suites 93 OK; edge still 302 for anonymous API, page redirect proven, per-criterion table |
 | [Issue 2311 per-task data contracts (#2311)](./research/issue-2311-task-contracts-2026-11-23.md) | Contract per AI task enforced before prompt build, tests, per-criterion table |
 | [Issue 2311 live-run evidence (#2311)](./research/issue-2311-live-evidence-2026-11-30.md) | Contract required for registration; criteria re-proven for the demo |
+| [Issue 2619 live chat spend-held (#2619)](./research/issue-2619-live-chat-spend-held-2026-11-30.md) | Real hold reason read from live SQL, validator fix, deployment and live chat proof |
 | [Issue 2304 assistants forecast did not answer on live data (#2304)](./research/issue-2304-forecast-live-2026-11-23.md) | Live 200 s hang reproduced, statement-count profile, bulk-read fix with a 10 s named state; live re-check blocked by the private registry; per-criterion table |
 | [Issue 2304 forecast live re-proof on revision 0000064 (#2304)](./research/issue-2304-live-r64-2026-11-24.md) | Live forecast timings (named state or 200 within 10 s, one 27 s outlier), briefing, AI report and retention, per-criterion table |
 | [Issue 2304 forecast still 503 on revision 0000061 (#2304)](./research/issue-2304-live-2026-11-24.md) | Live 503 after 10 to 17 s explained (clock started after the connection, work discarded on timeout); background job with a last-good stale answer; per-criterion table |

@@ -15756,3 +15756,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] add | Frozen evaluation harness and per-criterion proof (Refs #2312)
 
 * Added [issue-2312-eval-harness-2026-11-30.md](research/issue-2312-eval-harness-2026-11-30.md) for the standalone `eval_harness` module, synthetic manifest and offline runner; criteria 1 to 3 proven by tests, no threshold approval claimed (stays under #108).
+
+## [2026-11-30] add | Live chat spend-held diagnosis and fix (Refs #2619)
+
+* Added [issue-2619-live-chat-spend-held-2026-11-30.md](research/issue-2619-live-chat-spend-held-2026-11-30.md): live reason `meter-evidence-invalid` (trace_context key rejected by the meter validator), fix, deployed revision and live chat proof.

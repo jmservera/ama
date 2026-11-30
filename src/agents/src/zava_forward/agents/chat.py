@@ -17,7 +17,13 @@ from contextlib import nullcontext
 from typing import Any
 
 from zava_forward.core.ai import count_dispatches
-from zava_forward.core.ai_consumption import CURRENT, CallContext, call_context, reference
+from zava_forward.core.ai_consumption import (
+    CURRENT,
+    HOLD_REASONS,
+    CallContext,
+    call_context,
+    reference,
+)
 from zava_forward.core.ai_registry import CHAT_TASK
 from zava_forward.core.chat_panel import ModelReply, ModelUnavailable, valid_usage
 
@@ -44,6 +50,8 @@ def unavailable(
     for name in ("meter_id", "meter_root"):
         value = values.get(name)
         setattr(error, name, value if isinstance(value, str) else None)
+    reason = values.get("reason")
+    error.reason = reason if isinstance(reason, str) and reason in HOLD_REASONS else None
     return error
 
 

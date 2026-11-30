@@ -36,7 +36,13 @@ from dataclasses import dataclass
 from typing import Any
 
 from zava_forward.core import chat_demo_meter, task_contracts
-from zava_forward.core.ai_consumption import CallContext, call_context, reference, usage
+from zava_forward.core.ai_consumption import (
+    HOLD_REASONS,
+    CallContext,
+    call_context,
+    reference,
+    usage,
+)
 from zava_forward.core.assistants import REGISTRY
 from zava_forward.core.chat_case_answers import AI_CONSENT, RULES_FIRST
 from zava_forward.core.chat_case_answers import RULES as WORKFLOW_RULES
@@ -485,13 +491,22 @@ class ModelUnavailable(RuntimeError):
         usage: dict[str, int] | None = None,
         meter_id: str | None = None,
         meter_root: str | None = None,
+        reason: str | None = None,
     ) -> None:
         super().__init__(outcome)
+        self.reason = reason
         self.meter_id = meter_id
         self.meter_root = meter_root
         self.calls = calls
         self.usage = usage
         self.outcome = outcome
+
+
+def hold_reason_sentence(reason: object) -> str:
+    """Only a known meter hold code is shown, never free text from the envelope."""
+    if isinstance(reason, str) and reason in HOLD_REASONS:
+        return f" Hold reason: {reason}."
+    return ""
 
 
 def valid_usage(value: object) -> dict[str, int] | None:
@@ -850,6 +865,7 @@ class ChatPanel:
         skill: object = None,
     ) -> dict[str, Any]:
         iso, store = self.iso, self.iso.store
+        hold_note = ""
         thread = store.chat_resume(user, tid)
         if skill is not None and (not isinstance(skill, str) or skill not in (GENERAL, *REGISTRY)):
             raise ValueError("Choose general help or one of the five listed skills.")
@@ -1054,6 +1070,7 @@ class ChatPanel:
                     meter_id=exc.meter_id,
                     meter_root=exc.meter_root,
                 )
+                hold_note = hold_reason_sentence(exc.reason) if exc.outcome == "spend-held" else ""
                 raw, kind, text = (
                     "",
                     "fallback",
@@ -1065,6 +1082,7 @@ class ChatPanel:
                     if exc.outcome == "spend-held"
                     else FALLBACK,
                 )
+                text += hold_note
             except Exception as error:
                 logging.getLogger(__name__).warning(
                     "Employee chat model unavailable (%s)", type(error).__name__
@@ -1124,7 +1142,8 @@ class ChatPanel:
                 model_name, source = "workflow-only", "decision-rules-fallback"
         if (
             kind == "fallback"
-            and text in (FALLBACK, SUSPENDED_FALLBACK, ALLOWANCE_FALLBACK, SPEND_HELD_FALLBACK)
+            and text.removesuffix(hold_note)
+            in (FALLBACK, SUSPENDED_FALLBACK, ALLOWANCE_FALLBACK, SPEND_HELD_FALLBACK)
             and case_id
         ):
             facts = iso.case_facts(iso.current_user(user), case_id)
@@ -1137,6 +1156,8 @@ class ChatPanel:
                     "allowance-used": ALLOWANCE_NOTE,
                     "spend-held": SPEND_HELD_NOTE,
                 }.get(str(outcome), RULES_NOTE)
+                if outcome == "spend-held":
+                    note += hold_note
                 text = redact(body)[0] + "\n" + note
                 sources = {
                     key: value
