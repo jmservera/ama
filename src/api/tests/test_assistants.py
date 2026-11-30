@@ -505,6 +505,19 @@ class WorkerFailureReporting(unittest.TestCase):
                     self.assertIn("exc=RuntimeError cause=other", " ".join(messages.output))
                     wait.assert_called_once_with(service.limits.backoff if target == "_worker" else service.limits.scan_interval)
 
+class ListingReadsOnce(Base):
+    def test_a_shared_memo_reads_each_case_snapshot_once_and_changes_no_view(self):
+        tid = self.service.scan()["enqueued"][0]
+        with self.service.transaction() as db:
+            with patch.object(self.service, "snapshot", wraps=self.service.snapshot) as snap:
+                memo: dict[Any, Any] = {}
+                first = self.service._view(db, self.pm, tid, memo=memo)
+                second = self.service._view(db, self.pm, tid, memo=memo)
+            self.assertEqual(snap.call_count, 1)
+            self.assertEqual(first, second)
+            self.assertEqual(first, self.service._view(db, self.pm, tid))
+
+
 class MigrationLockBackoff(unittest.TestCase):
     @staticmethod
     def busy() -> Exception:
