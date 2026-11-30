@@ -15785,3 +15785,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Documented the [Employee assistant workflow boundaries](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue), including selected/routed specialists and rules replies after real model attempts. The approved source change preserves content exclusion, storage/consent and consumption controls; its live rollout remains pending.
 * Distinguished the app's blocked SQL counter reconstruction (`19,818 > 10,000`) from authenticated project-tagged Foundry export. No checkpoint increase or audit deletion was made. Updated the knowledge-base index and operator guide.
+## [2026-11-30] add | Decision 1.1 gap_check in the capstone Tokenomics story (Refs #2623)
+
+* Added [issue-2623-decision-deck-2026-11-30.md](research/issue-2623-decision-deck-2026-11-30.md) and, from PR #2622, [issue-2618-gap-check-2026-11-30.md](research/issue-2618-gap-check-2026-11-30.md); updated the capstone source manifest, regenerated script and question bank, and the Tokenomics pitch pages. B25 left unchanged (protected page).

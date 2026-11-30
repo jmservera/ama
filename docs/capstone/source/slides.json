@@ -5509,6 +5509,7 @@
         "SHORT ANSWER: cheaper tokens do not imply a cheaper accepted result. Compare candidate routes on the same held-out cases, including abstentions, unsupported claims, review effort, latency and complete attributable cost.",
         "CACHE BOUNDARY: equivalent permitted scope, evidence/control versions, current authority and valid task must be demonstrated. Do not reuse a person's or case's answer across a different scope. Routing, semantic caching and context trimming remain optimisation proposals, not deployed universal controls.",
         "CURRENT ADMISSION: task/period monetary and root call/depth bounds are source-coded in the consumption ledger. Applicable prices, live approval, full attribution/billing reconciliation and whole-journey coverage remain unproved. Finite token/expiry allowances alone are not currency caps, and budget notifications are not hard stops.",
+        "RIGHT MODEL, NOT CHEAPEST MODEL: route by task contract, not by price. Known rules come first and use no tokens. A small typed decision model (Decision 1.1 gap_check) answers yes/no document questions with a probability and abstains to a person on a refusal or rate limit; one live probe returned 429 at capacity 1. The chat model writes narrative answers. This is routing by task, not a cheapest-model router or a cache. Accuracy, price and any saving against the chat model are unmeasured; Cost stays Unknown.",
         "SOURCES: src/core/README.md, AI consumption ledger; src/api/README.md, AI consumption report and bounded employee chat; the dated Tokenomics source/price evidence. No calibrated model superiority, saving or live financial acceptance follows.",
         "NAVIGATION: B26/page 53; index 27; fixed Topic S18/page 21. Native action destinations remain unchanged."
       ],
@@ -5536,7 +5537,7 @@
         {"key": "admission-frame", "geometry": "rect", "box": [4.78, 1.94, 3.78, 2.44], "fill": "E8F1ED"},
         {"key": "admission-cap", "box": [5, 2.14, 3.34, 0.28], "text": "DOCUMENT JUDGING", "size": 14, "bold": true, "color": "50655E"},
         {"key": "admission-title", "box": [5, 2.69, 3.34, 0.9], "text": "USD 10/month\nUSD 0.50/day", "size": 23, "bold": true},
-        {"key": "admission-body", "box": [5, 3.65, 3.34, 0.64], "text": "Rules first; bounded model\nwhen interpretation is needed.", "size": 17},
+        {"key": "admission-body", "box": [5, 3.65, 3.34, 0.64], "text": "Rules first; small decision\nmodel for yes/no checks.", "size": 17},
         {"key": "output-frame", "geometry": "rect", "box": [8.96, 1.94, 3.78, 2.44], "fill": "EEE8F4"},
         {"key": "output-cap", "box": [9.18, 2.14, 3.34, 0.28], "text": "CHAT", "size": 14, "bold": true, "color": "61437C"},
         {"key": "output-title", "box": [9.18, 2.69, 3.34, 0.9], "text": "USD 20/month\nUSD 1/day", "size": 23, "bold": true},
@@ -5552,7 +5553,7 @@
         "SHORT ANSWER: allocate separate recommendation, document-judging and chat budgets, with no borrowing. The illustrated monthly allowances are USD 20/10/20 and daily allowances USD 1/0.50/1, inside absolute USD 50/month and USD 2.50/day ceilings. Known chat exhaustion cannot consume the USD 30/month and USD 1.50/day priority allocations. This is a proposed allocation, not spending authority or a live configuration.",
         "MINIMUM / MAXIMUM: zero model calls means USD 0 model charge, though hosting remains. With the proposed policy enforced, each class uses the lower of its daily remaining and monthly remaining allowance, and the shared aggregate remains an absolute ceiling. For a 30-day month the lane maxima sum to min(30*1,20)+min(30*0.50,10)+min(30*1,20)=USD 50. No request can reserve more than its class and aggregate remaining budgets. Outside/bypassing model traffic is not capped by this policy.",
         "BOUND EACH ATTEMPT: at most 4,000 total provider-input and 1,000 output tokens in this example, with one attempt and no assumed cache discount. At 27 November public rates, nano GlobalStandard is at most USD 0.0008; mini regional Standard is at most USD 0.003872. Retries, multi-document passes and other model legs require separately reserved liability or a hold. A larger context or new SKU needs a new priced envelope; never hide extra calls.",
-        "DOCUMENT CHECKS: deterministic missing-field, state and evidence predicates consume no model tokens. They still use the hosted application. Semantic interpretation can require a bounded model judge; neither a rule result nor a model finding accepts funding or quality evidence. Professional and human approval remain separate. No measured saving or universal Decision Model runtime is claimed.",
+        "DOCUMENT CHECKS: deterministic missing-field, state and evidence predicates consume no model tokens. They still use the hosted application. Semantic interpretation can require a bounded model judge; for yes/no document questions that is the small typed Decision 1.1 gap_check model (a probability, no prose, four requests per document, one measured call of 44 tokens; price and accuracy unmeasured, Cost Unknown), while the chat model writes narrative answers. Neither a rule result nor a model finding accepts funding or quality evidence. Professional and human approval remain separate. No measured saving or universal Decision Model runtime is claimed.",
         "CONFIGURE BEFORE ACTIVATION: each capability uses stable class day/month budget IDs and shared aggregate day/month IDs (four identities, within the source limit of eight). Use UTC calendar periods in this illustration; renewal cannot reset spent history or unresolved liability. Atomically reserve worst-case priced liability before dispatch, settle valid provider usage and reconcile billing. Test concurrent exhaustion, expiry, cross-period outstanding reservations and global holds with named authority. Azure Cost Management budget alerts are delayed notifications, not this enforcing mechanism.",
         "EXHAUSTION / FAILURE: known exhausted chat stops chat only; its allowance cannot borrow the priority pools. Unknown price, authority, unresolved liability, safety or absolute aggregate holds can stop all model dispatch. Manual workflow and independent hazard routes remain. The allocation must never override those controls.",
         "CORRECTION TO THE HISTORICAL ANSWER: the current core consumption ledger has source-coded currency, task/period and root call/depth bounds. Those are no longer merely a proposed hard-stop design. This does not prove live activation, complete billing reconciliation or a complete cost-per-resident/employee journey. The older captured notes remain historical.",
@@ -5829,17 +5830,17 @@
       },
       {
         "code": "B28",
-        "seconds": 60,
+        "seconds": 55,
         "say": "Tokens are one line in the Azure bill. Identified persistent services cost about USD 335 a month: SQL, registry, IoT, Event Hubs and private networking. With compute, storage, logs, security and AI, this illustrative envelope is USD 435-1,260 a month. It prices the observed public-cloud configuration; a UK-only model choice needs repricing. Apps can scale to zero, but provisioned SQL and scheduled jobs remain. Five temporary QA databases are extra. The notes hold assumptions; this isn't a maximum bill. The measured synthetic AI batch used 2,522 tokens, without an accepted-outcome denominator. Human implementation, review and support belong in that wider comparison."
       },
       {
         "code": "B27",
-        "seconds": 45,
-        "say": "Model usage can cost zero. This illustrative USD 50 monthly ceiling gives recommendations twenty, document judging ten and chat twenty, with daily limits too. Chat cannot borrow the protected business allocations. Known gap checks use no model tokens; interpretation may need a bounded judge and professional acceptance. Source-coded admission reserves worst-case cost before dispatch. These allocations need configuration and testing; they aren't live spending authority. Known chat exhaustion leaves priority funds, but unknown liability, safety or aggregate holds can stop all model work. Azure budget alerts only notify."
+        "seconds": 55,
+        "say": "Model usage can cost zero. This illustrative USD 50 monthly ceiling gives recommendations twenty, document judging ten and chat twenty, with daily limits too. Chat cannot borrow the protected business allocations. Use the right model for the right task. Rules answer known gaps with no tokens. For a yes-or-no question about a filed document, a small typed decision model returns a probability, never prose, and a person decides; it asks four questions per document, and one measured call used 44 tokens. Chat writes the narrative answer. Price and accuracy are unmeasured, so cost stays unknown. Any unknown liability, safety or aggregate holds can stop all model work. These allocations need configuration and testing; they aren't live spending authority."
       },
       {
         "code": "S18",
-        "seconds": 35,
+        "seconds": 30,
         "say": "Forty-four US cents per home is the older inference-only scenario: twenty tasks, ten times the historical mean tokens, and a dated secondary-source rate. The preceding slides now cover the wider Azure envelope and a separate AI budget policy. Neither establishes cost per accepted outcome. Works and conditional grants are in pounds; technology is in dollars. We have no approved exchange rate or secured award for a return-on-investment ratio."
       },
       {
