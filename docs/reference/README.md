@@ -1872,6 +1872,7 @@ or infra acceptance claimed.
 | [Issue 2302 AI consumption economics in the management view (#2302)](./research/issue-2302-ai-economics-live-2026-11-23.md) | Live Overview card on revision 0000055, focused Unknown-not-zero tests, per-criterion table |
 | [Issue 2303 chat golden file in the API image (#2303)](./research/issue-2303-chat-golden-image-2026-11-23.md) | Local container reproduction and fix, contract test, per-criterion table |
 | [Issue 2312 frozen evaluation harness (#2312)](./research/issue-2312-eval-harness-2026-11-30.md) | Standalone manifest schema, synthetic example and offline runner; per-criterion proven table |
+| [Issue 2600 release records, role decision and OTLP spans (#2600)](./research/issue-2600-release-records-live-2026-11-30.md) | Live admission needs a named approver; role decision; spans proven; per-criterion table |
 | [Issue 2310 anonymous API 401 on revision 0000072 (#2310)](./research/issue-2310-live-2026-11-25-r72.md) | Code and tests pass; live browser-style API calls get 302 from platform auth; per-criterion table |
 | [Issue 2303 live rerun (#2303)](./research/issue-2303-live-2026-11-23/README.md) | Live 500 on revision 0000057, per-criterion table |
 | [Issue 2303 report latency profile and fix (#2303)](./research/issue-2303-report-latency-2026-11-25.md) | Handler profile, evaluation cache, local proof, per-criterion table |
@@ -1889,6 +1890,7 @@ or infra acceptance claimed.
 | [Issue 2618 gap check (#2618)](./research/issue-2618-gap-check-2026-11-30.md) | Decision 1.1 gap_check design, live probe tokens and per-criterion result (PR #2622) |
 | [Decision 1.1 in the capstone deck (#2623)](./research/issue-2623-decision-deck-2026-11-30.md) | Right-model-for-the-task point on B27, B26 and the pitch pages; per-criterion proof |
 | [Issue 2304 assistants forecast did not answer on live data (#2304)](./research/issue-2304-forecast-live-2026-11-23.md) | Live 200 s hang reproduced, statement-count profile, bulk-read fix with a 10 s named state; live re-check blocked by the private registry; per-criterion table |
+| [Issue 2599 assistant event flood and write-lock contention (#2599)](./research/issue-2599-retry-storm-live-2026-11-30.md) | Live event-kind query, local reproduction, scan and worker fix, standby explanation; per-criterion table with unproven live items |
 | [Issue 2304 forecast live re-proof on revision 0000064 (#2304)](./research/issue-2304-live-r64-2026-11-24.md) | Live forecast timings (named state or 200 within 10 s, one 27 s outlier), briefing, AI report and retention, per-criterion table |
 | [Issue 2304 forecast still 503 on revision 0000061 (#2304)](./research/issue-2304-live-2026-11-24.md) | Live 503 after 10 to 17 s explained (clock started after the connection, work discarded on timeout); background job with a last-good stale answer; per-criterion table |
 | [Issue 2313 what-if workflow and PR image build (#2313)](./research/issue-2313-what-if-live-2026-11-23.md) | Existing infra-plan.yml covers what-if; new credential-free versioned image build; per-criterion table |

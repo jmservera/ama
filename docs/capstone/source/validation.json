@@ -292,9 +292,9 @@
     "reserve_seconds": 120,
     "demo_window": "00:30-02:20",
     "question_reserve": "13:00-15:00",
-    "speaker_script_sha256": "9b78222e283f61656fe13cb93d478d65a59b2934f000b1a10703109350df8327",
+    "speaker_script_sha256": "c9f093816c020d70f271c2455bf57d03081a9e0ca8ec3acbc890f6521116cb26",
     "questions_and_answers_sha256": "2a6461f7f7600bc813d2c30fec847418b02a1d2e4c6636b1f40b97cbe6439326",
-    "runbook_sha256": "b84dcfdd70ab0f5a94d8414adab1b889154b8590e53ac093e91afa8bba9f14c6",
+    "runbook_sha256": "498386caa8e37030af8294a840246c914b1acea45d3296c341193c748f7c0bfe",
     "rehearsal_performed": false,
     "runbook_refresh": {
       "date": "2026-11-30",
@@ -312,7 +312,6 @@
         "Legacy AI tasks (priority, funding_draft, read_document) report Release admission denied because no active assistant_releases row matches revision 0000233",
         "read_document also requires synthetic_safe/reviewed_redacted derivative metadata and Coordinator/Grants/Quality Inspector role unless PM is added",
         "SQL sql-write-lock-busy worker retries slow /api/assistants/proposals (45-58s vs 10s UI timeout) and pushed 24h assistant_events to 18,444 > MAX_CHECKPOINT (10,000), blocking the #/ai-observability counter table",
-        "OTLP trace export (ZF_OTEL_ENDPOINT) is not populating AppTraces/AppRequests in appi-cutover-test",
         "Resident sensor-sharing save (/demo/sensor-consent) returned HTTP 503",
         "Historical Decision 1 candidate scoring remains separate from live coded decision_rule and azure-openai paths"
       ],
