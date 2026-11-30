@@ -1051,7 +1051,7 @@ class HybridAttributionTests(unittest.TestCase):
 
     def test_unsupported_figure_with_no_rule_answer_stays_withheld(self) -> None:
         draft = json.dumps(dict(answer="Funding of 40.5m is secured.", citations=["ZF-4/stage"]))
-        reply = self.ask(lambda s, p: draft, "Please summarise this")
+        reply = self.ask(lambda s, p: draft, "Please comment on this")
         self.assertEqual((reply["kind"], reply["answer_source"]), ("withheld", "withheld"))
         self.assertEqual(reply["answer_origin"], "withheld")
         self.assertNotIn("40.5m", reply["reply"])

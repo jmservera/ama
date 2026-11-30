@@ -1,7 +1,7 @@
 ---
 title: Capstone Working Set
 description: Current presentation, reproducible sources, pitch, demo and rubric inputs
-ms.date: 2026-11-27
+ms.date: 2026-11-30
 ms.topic: how-to
 ---
 
@@ -27,7 +27,7 @@ two-minute question reserve on the full secondary show.
 | Edit and rebuild | [Source guide](./source/README.md), [56-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
 | Find image inputs and provenance | [Asset catalog](./source/assets/catalog.json), [retained media](./source/assets/media/) and [official Fabric/Power BI sources](./source/assets/official/README.md) |
 | Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) |
-| Prepare the demo | [Timed demo script](./demo/runbook.md): complete 1:50 panel route, optional eight-minute walkthrough and two-minute question/recovery reserve |
+| Prepare the demo | [Employee-led demo script](./demo/runbook.md): checked case links, rules/AI priority, progress, map-to-home, document gaps, telemetry, resident AI/data choices and real contractor access. Separate 1:50 panel cut or twelve-minute extended route with two-minute reserve; current AI/sharing failures remain explicit |
 | Understand the discovery and journey | [DT Coach method, pain/gain and decision trace](./source/diagrams/discovery-journey/text-equivalent.md), [editable Excalidraw](./source/diagrams/discovery-journey/resident-journey.excalidraw) and [PNG](./source/diagrams/discovery-journey/resident-journey.png); main pages 8 and 14 |
 | Understand what comes next | [Future roadmap and proposal crosswalk](./source/roadmap-recommendations.md); future Fabric/Power BI and agent-context proposal only near the close on pages 24-25 |
 | Understand technology choices | [Decision register](./source/README.md#technology-decisions); main page 17 and deeper appendix comparisons |
@@ -127,7 +127,7 @@ is integrated. No recorded score is manually changed.
 Rehearse the generated script and its complete 1:50 demo. The default
 15-minute pitch includes the demo and question reserve; no ten-minute demo
 is added to it. Use the longer runbook only when a longer slot is confirmed,
-finishing navigation at eight minutes and preserving its two-minute reserve.
+finishing navigation at twelve minutes and preserving its two-minute reserve.
 The original slide timing lines are historical reference provenance.
 Record actual timings, questions and failures only after a run.
 
