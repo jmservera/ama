@@ -496,7 +496,7 @@ class WorkerFailureReporting(unittest.TestCase):
             service.stop_event = threading.Event()
             service.limits = Limits(config())
             service.mssql = False
-            operation = "transaction" if target == "_worker" else "scan"
+            operation = "_read_connection" if target == "_worker" else "scan"
             with patch.object(service, operation, side_effect=RuntimeError("PRIVATE-DRIVER-DETAIL")):
                 with patch.object(service.stop_event, "wait", side_effect=lambda delay: service.stop_event.set()) as wait:
                     with self.assertLogs("zava_forward.core.assistants", level="WARNING") as messages:
@@ -517,6 +517,39 @@ class ListingReadsOnce(Base):
             self.assertEqual(snap.call_count, 1)
             self.assertEqual(first, second)
             self.assertEqual(first, self.service._view(db, self.pm, tid))
+
+
+class ScanInvocationEvents(Base):
+    def counts(self):
+        with self.service.transaction() as db:
+            events = db.execute("SELECT COUNT(*) FROM assistant_events WHERE body LIKE '%\"kind\":\"invocation\"%'").fetchone()[0]
+            tasks = db.execute("SELECT COUNT(*) FROM assistant_tasks").fetchone()[0]
+        return events, tasks
+
+    def test_repeat_scans_do_not_append_invocation_events(self):
+        self.case(lambda c: c["home"].update(epc=None))
+        self.service.scan()
+        first = self.counts()
+        self.assertEqual(first[0], first[1])
+        for _ in range(3):
+            self.service.scan()
+        self.assertEqual(self.counts(), first)
+
+    def test_idle_worker_poll_takes_no_write_lock(self):
+        self.case(lambda c: c["home"].update(epc=None))
+        self.service.scan()
+        locked = []
+
+        def write_lock():
+            locked.append(1)
+            self.service.stop_event.set()
+            raise AssertionError("write lock taken")
+
+        with patch.object(self.service, "transaction", side_effect=write_lock), \
+                patch.object(self.service, "execute", side_effect=lambda tid: self.service.stop_event.set()) as run:
+            self.service._worker()
+        self.assertEqual(locked, [])
+        run.assert_called_once()
 
 
 class MigrationLockBackoff(unittest.TestCase):
