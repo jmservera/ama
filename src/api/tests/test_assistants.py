@@ -13,6 +13,7 @@ import urllib.error
 import urllib.request
 import uuid
 from http.server import ThreadingHTTPServer
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -1615,6 +1616,28 @@ class DurabilityTests(Base):
         for thread in self.service.threads:
             thread.join(10)
         self.assertTrue(all(not t.is_alive() for t in self.service.threads))
+
+    def test_scan_holds_the_write_transaction_for_one_case_at_a_time(self):
+        opened, owner, real_tx, real_due = [0], {}, self.service.transaction, self.service._due
+
+        @contextmanager
+        def tx():
+            opened[0] += 1
+            serial = opened[0]
+            with real_tx() as db:
+                owner["live"] = serial
+                yield db
+            owner["live"] = None
+
+        def due(db, cap, c, *args):
+            owner.setdefault("cases", {}).setdefault(owner["live"], set()).add(c["id"])
+            return real_due(db, cap, c, *args)
+
+        with patch.object(self.service, "transaction", tx), patch.object(self.service, "_due", due):
+            self.service.scan()
+        cases = owner["cases"]
+        self.assertGreater(len(cases), 1)
+        self.assertTrue(all(len(ids) == 1 for ids in cases.values()))
 
     def test_wall_clock_timeout_retains_physical_slot_and_liability(self):
         service = self.other(timeout=1, active_calls=1)
