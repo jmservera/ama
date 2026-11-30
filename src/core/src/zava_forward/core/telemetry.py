@@ -61,6 +61,7 @@ _SAFE_CODE = re.compile(r"[a-z0-9_-]{1,48}")
 _SAFE_DETAIL = re.compile(r"[A-Za-z0-9_.:-]{1,96}")
 _SAFE_CLASS = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,47}")
 _SAFE_HEX = re.compile(r"[0-9a-f]{16}|[0-9a-f]{64}")
+_SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 _TABLE = re.compile(
     r"\b(?:FROM|JOIN|INTO|UPDATE)\s+\[?(?:dbo\.|\[dbo\]\.)?\[?([A-Za-z_][A-Za-z0-9_]{0,63})", re.I
 )
@@ -369,6 +370,7 @@ def _exception_error(exc: BaseException) -> tuple[str, str]:
 
 
 _ANNOTATIONS = {
+    "conversation_id": ("id", "gen_ai.conversation.id"),
     "user_hash": ("hex", "enduser.pseudo.id"),
     "user_role": ("code", "zf.user.role"),
     "skill": ("code", "zf.chat.skill"),
@@ -446,6 +448,8 @@ class Observation:
             if kind == "code" and isinstance(value, str) and _SAFE_CODE.fullmatch(value):
                 self.span.set_attribute(attribute, value)
             elif kind == "detail" and isinstance(value, str) and _SAFE_DETAIL.fullmatch(value):
+                self.span.set_attribute(attribute, value)
+            elif kind == "id" and isinstance(value, str) and _SAFE_ID.fullmatch(value):
                 self.span.set_attribute(attribute, value)
             elif kind == "hex" and isinstance(value, str) and _SAFE_HEX.fullmatch(value):
                 self.span.set_attribute(attribute, value)

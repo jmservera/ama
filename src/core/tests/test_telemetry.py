@@ -313,7 +313,9 @@ class TelemetryTests(unittest.TestCase):
                     outcome=CANARY,
                     skill="not valid!",
                     unknown_key="x",
+                    conversation_id="thread-0123abcd",
                 )
+                observation.annotate(conversation_id="someone@example.invalid")
                 telemetry.record_sql(
                     "SELECT * FROM dbo.cases c JOIN [chat_messages] m ON 1=1 WHERE x = 'users'"
                 )
@@ -325,6 +327,7 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(attrs["db.collection.names"], ("cases", "chat_messages"))
         self.assertEqual(attrs["zf.user.role"], "housing-officer")
         self.assertRegex(str(attrs["enduser.pseudo.id"]), r"^[0-9a-f]{16}$")
+        self.assertEqual(attrs["gen_ai.conversation.id"], "thread-0123abcd")
         self.assertNotIn("zf.outcome", attrs)
         self.assertNotIn("zf.chat.skill", attrs)
         self.assertNotIn("someone@example.invalid", span.to_json().lower())
