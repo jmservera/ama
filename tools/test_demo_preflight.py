@@ -133,10 +133,19 @@ class Preflight(unittest.TestCase):
         for body in (
             {"image": "reg/zava@sha256:" + "cd" * 32, "hardening": None},
             {"image": "reg/zava:latest", "hardening": "enforced"},
+            {"image": "reg/zava:abc123", "hardening": "enforced"},
         ):
             self.assertEqual(
                 "FAIL", pf.check_deployment(FakeAz(deployment=body), "ama", "job", "j").status
             )
+
+    def test_deployment_accepts_a_commit_hash_tag(self) -> None:
+        body = {"image": "reg.azurecr.io/zava:8ab218340", "hardening": "enforced"}
+        result = pf.check_deployment(FakeAz(deployment=body), "ama", "app", "a")
+        self.assertEqual(
+            ("PASS", "commit tag 8ab218340; ZF_CONTAINER_HARDENING=enforced"),
+            (result.status, result.detail),
+        )
 
     def test_deployment_query_selects_only_the_hardening_value(self) -> None:
         az = FakeAz()

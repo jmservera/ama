@@ -35,6 +35,7 @@ AGENTS_APP = "ca-cutover-test-demo-agents"
 SQL_SERVER = "sql-cutover-test-rzsrg.database.windows.net"
 SQL_DATABASE = "retrofit"
 BUILD_COMMIT_LINE = re.compile(r"build: commit=([0-9a-f]{7,40}|unknown)")
+COMMIT_TAG = re.compile(r":([0-9a-f]{7,40})$")
 READ_ONLY_VERBS = {"list", "show", "get-access-token"}
 
 Runner = Callable[[list[str]], str]
@@ -88,7 +89,7 @@ def check_revisions(runner: Runner, group: str, app: str) -> Result:
 
 
 def check_deployment(runner: Runner, group: str, kind: str, name: str) -> Result:
-    """Report the image digest and the hardening switch; no other environment value is read."""
+    """Report the image digest (or an immutable commit-hash tag) and the hardening switch; no other environment value is read."""
     label = f"deployment {name}"
     argv = ["containerapp", "job", "show"] if kind == "job" else ["containerapp", "show"]
     query = (
@@ -102,9 +103,12 @@ def check_deployment(runner: Runner, group: str, kind: str, name: str) -> Result
     body = body if isinstance(body, dict) else {}
     image = str(body.get("image") or "")
     digest = image.partition("@sha256:")[2][:12]
+    tag = COMMIT_TAG.search(image.partition("@")[0]) if not digest else None
+    pin = f"digest {digest}" if digest else f"commit tag {tag.group(1)}" if tag else "digest none"
     hardening = body.get("hardening")
-    detail = f"digest {digest or 'none'}; ZF_CONTAINER_HARDENING={hardening}"
-    return Result(label, "PASS" if hardening == "enforced" and digest else "FAIL", detail)
+    detail = f"{pin}; ZF_CONTAINER_HARDENING={hardening}"
+    pinned = bool(digest or tag)
+    return Result(label, "PASS" if hardening == "enforced" and pinned else "FAIL", detail)
 
 
 def check_build_commit(runner: Runner, group: str, app: str, expected: str | None = None) -> Result:

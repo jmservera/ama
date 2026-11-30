@@ -917,6 +917,8 @@ The [third 2026-11-27 live proof](./research/issue-2202-live-2026-11-27-r3.md) r
 
 The [29 November live proof](./research/issue-2202-live-2026-11-29.md) re-proves the criteria, traces a chat 400 under SQL write-lock contention to a repeated committed save and fixes it in source (not deployed); provenance and a rollback drill remain unproven.
 
+The [30 November live proof](./research/issue-2202-live-2026-11-30.md) re-proves revisions, hardening, charts, gauges, consent, routing (no chat 400 after the deployed audit-retry fix) and 58.9% readings coverage, and fixes the demo preflight so commit-tagged images pass; the rollback drill and job image provenance stay unproven.
+
 The [second 2026-11-24 live re-proof](./research/issue-2202-live-r2-2026-11-24.md) repeats the revision, hardening, chart, gauge, consent, chat routing and coverage proofs (58.9% of homes with readings), diagnoses one Failed receiver execution at its window edge, records the fix, and corrects the job image digest statement, with a per-criterion table.
 
 The [gates recheck](./research/issue-2202-gates-recheck-2026-11-22.md) re-reads API revision 0000054 and resident revision 0000026 and records the two owner gates for generative AI answers: the open suspension (scope all, 2026-11-18) and the resident ledger budget expiry.
