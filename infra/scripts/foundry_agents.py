@@ -13,6 +13,7 @@ AGENTS = (
     "quality-evidence",
     "stock-prioritisation",
     "works-resident-coordination",
+    "employee-assistant",
 )
 FEATURE = "Foundry-Features=ExternalAgents=V1Preview"
 PROJECT = re.compile(

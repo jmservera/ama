@@ -47,6 +47,12 @@ successful proposals, consumption, cost or full publication acceptance.
 The Bicep collector route is now explicit through `enableAgentTelemetry`,
 with per-workload managed identity and scoped publisher grants. Offline
 configuration, image and policy checks do not establish live ingestion.
+The [chat coverage and counter distinction](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue)
+records the separate Employee assistant tracing gap, including selected
+specialists and rules answers after real model attempts. The app's SQL counter
+reconstruction can be blocked while project-tagged Foundry spans are arriving.
+The approved chat instrumentation adds content-free runtime/specialist workflow
+boundaries; its live rollout and final publication evidence are still pending.
 
 The [30 November employee-led demo](../capstone/demo/runbook.md#checked-cases-and-readiness-2026-11-30)
 records actual priority cases, the `How to prepare briefings and draft requests`

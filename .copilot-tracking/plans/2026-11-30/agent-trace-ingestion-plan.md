@@ -245,7 +245,7 @@ Dependencies:
 | Decision participation | Agent-owned automatic session; exceptional live changes remain user-owned |
 | Latest critique | Skipped, inherited child default; original critique preserved |
 | Relevant research | [.copilot-tracking/research/2026-11-30/agent-trace-ingestion-research.md](../../research/2026-11-30/agent-trace-ingestion-research.md) |
-| Next action | Commit the final candidate and original evidence, run the full exact-head gate, obtain independent assessment, then perform the authorized push/PR and observe hosted checks |
+| Next action | Complete P07 chat tracing and its authorized live proof, correct the coupled full-gate fixtures, then run fresh final publication evidence |
 
 ## Goals
 
@@ -282,7 +282,7 @@ Foundry access, telemetry collector wiring, scoped publisher grants, approved Em
 
 * Add at most six focused compiled-policy/identity cases across existing infra test files, plus update directly dependent source inventories/fixtures. Remove no tests.
 * Core telemetry behavior is reused and its nine existing SDK/privacy tests passed; add no core tests unless implementation changes core behavior.
-* Canonical targets are Bicep, role/network inventories and operator docs; compiled JSON and receipts remain external.
+* Canonical targets include Bicep, role/network inventories, approved Core chat workflow boundaries and operator docs; compiled JSON and receipts remain external.
 * Keep private default/production guard regressions and conditional exporter/authenticator semantics distinct.
 
 ## Sources
@@ -305,4 +305,7 @@ User direction, research sources, requirement coverage, task dependencies, test 
 
 ## Handoff
 
-P04/P05 are complete. The automatic parent continues P06-T01 using the current [.copilot-tracking/changes/2026-11-30/agent-trace-ingestion-changes.md](../../changes/2026-11-30/agent-trace-ingestion-changes.md); actual agent ingestion, the Foundry detail view and publication evidence remain.
+P04/P05 are complete and the standalone capability detail view is verified.
+The automatic parent continues P07-T01 using the current
+[.copilot-tracking/changes/2026-11-30/agent-trace-ingestion-changes.md](../../changes/2026-11-30/agent-trace-ingestion-changes.md);
+Employee assistant live proof and fresh final publication evidence remain.

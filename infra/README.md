@@ -36,7 +36,7 @@ private production profile. They do not authorize deployment.
 * `scripts/configure-m365-provisioner-app.sh`: delegated Graph permissions for the app the m365 CLI uses to set up SharePoint and Teams.
 * `scripts/grant-sharepoint-access.sh`: optional Graph `Sites.Selected` grant for the SharePoint evidence store.
 * `scripts/deploy.py`: image-preserving infrastructure what-if/deploy wrapper; see [Orchestrator image selection](#orchestrator-image-selection-322).
-* `scripts/foundry_agents.py`: idempotent metadata-only registration of the five ACA assistants in Foundry; no hosted runtime or agent invocation.
+* `scripts/foundry_agents.py`: idempotent metadata-only registration of the five ACA capabilities and Employee assistant in Foundry; no hosted runtime or agent invocation.
 * `scripts/private-cutover-proof.py`, `cutover-proof.Dockerfile`: bounded
   synthetic SQL/private-ingress proof inside the ama VNet and explicit public
   direct-ingress acceptance probes.
@@ -93,8 +93,8 @@ in the signed-in Foundry Agents page. The catalogue does not prove execution.
 
 The collectors add the exact Foundry project ARM ID to traces and adapt
 existing named workflow spans to `invoke_agent` with a stable `gen_ai.agent.id`.
-This ID matches each external registration's `otel_agent_id`. Application
-instrumentation, metrics and execution controls are unchanged. An actual
+This ID matches each external registration's `otel_agent_id`. The D16 collector
+repair left application instrumentation and execution controls unchanged. An actual
 operation excluded by the viewer had 18 stored spans but zero project tags;
 enabling transport alone was insufficient. See
 [attribution and catalogue evidence](monitoring-runbooks.md#foundry-attribution-and-external-catalogue).
@@ -124,6 +124,15 @@ Current [external-agent limitations](https://learn.microsoft.com/en-us/azure/fou
 exclude human evaluation and AI red teaming. Retaining ACA is sufficient for
 catalogue/traces; hosted-agent lifecycle or other evaluation requirements need
 separate assessment.
+
+Employee assistant turns additionally emit `invoke_workflow employee-assistant`.
+General is a skill of that runtime. Validated selected/routed specialist work
+has a nested workflow span with its existing capability ID, so it appears in
+both the project trace and matching specialist view. Stored and unapproved-storage
+rules-only turns emit workflow spans without inventing model-call spans. A
+rules-based final answer can still follow a real model attempt whose output
+was withheld; keep that attempt visible. Content capture, storage approval,
+consent, spend controls and approval boundaries are unchanged.
 
 Fresh projects use connection name `application-insights`. Before redeploying
 a project with a portal-created connection, discover its name and set

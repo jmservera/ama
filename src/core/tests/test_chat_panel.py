@@ -12,7 +12,8 @@ from unittest.mock import MagicMock, patch
 
 import dataset
 import test_sqlstore
-from zava_forward.core import ledger
+from telemetry_support import capture_telemetry
+from zava_forward.core import ledger, telemetry
 from zava_forward.core.assistants import REGISTRY
 from zava_forward.core.chat_isolation import ChatForbidden, ChatIsolation
 from zava_forward.core.chat_panel import (
@@ -633,6 +634,22 @@ class UnstoredAskTests(unittest.TestCase):
         self.assertNotIn("UNSTORED-CANARY", audit)
         self.assertIn("chat.turn.unstored", audit)
 
+    def test_unstored_general_and_specialist_turns_trace_without_content_or_model(self) -> None:
+        for skill in ("general", "quality-evidence"):
+            with self.subTest(skill=skill), capture_telemetry() as captured:
+                self.panel.ask_unstored(self.user, "", "UNSTORED-TRACE-CANARY help me", skill=skill)
+                spans = captured.spans.get_finished_spans()
+                by_name = {span.name: span for span in spans}
+                root = by_name["invoke_workflow employee-assistant"]
+                if skill != "general":
+                    specialist = by_name[f"invoke_workflow {skill}"]
+                    assert specialist.parent is not None and root.context is not None
+                    self.assertEqual(specialist.parent.span_id, root.context.span_id)
+                self.assertNotIn("chat", by_name)
+                self.assertEqual(self.calls, [])
+                self.assertNotIn("UNSTORED-TRACE-CANARY", "".join(s.to_json() for s in spans))
+                self.assertTrue(all(not span.events for span in spans))
+
     def test_decisions_are_refused_and_bad_input_rejected(self) -> None:
         reply = self.panel.ask_unstored(self.user, "", "Approve the funding claim for them")
         self.assertEqual(reply["kind"], "refused")
@@ -1024,6 +1041,40 @@ class HybridAttributionTests(unittest.TestCase):
             self.assertIn(c["source_kind"], ("decision-rule", "case-record", "workflow-rule"))
         for word in GroundedUnstoredTests.BANNED:
             self.assertNotIn(word, (reply["reply"] + reply["answer_source_label"]).casefold())
+
+    def test_rules_turn_preserves_http_parent_and_emits_no_model_span(self) -> None:
+        with capture_telemetry() as captured:
+            with telemetry.operation("http.server", method="POST"):
+                reply = self.ask(None, "STORED-TRACE-CANARY help me")
+            spans = captured.spans.get_finished_spans()
+        by_name = {span.name: span for span in spans}
+        root = by_name["invoke_workflow employee-assistant"]
+        assert root.parent is not None and by_name["POST"].context is not None
+        self.assertEqual(root.parent.span_id, by_name["POST"].context.span_id)
+        self.assertNotIn("chat", by_name)
+        self.assertEqual(reply["consumption"]["model_calls"], 0)
+        self.assertNotIn("STORED-TRACE-CANARY", "".join(s.to_json() for s in spans))
+        self.assertTrue(all(not span.events for span in spans))
+
+    def test_withheld_model_draft_keeps_model_span_under_selected_specialist(self) -> None:
+        def model(system: str, prompt: str) -> str:
+            with telemetry.operation("chat"):
+                return self.UNGROUNDED_DRAFT
+
+        with capture_telemetry() as captured:
+            reply = self.ask(model, skill="quality-evidence")
+            by_name = {span.name: span for span in captured.spans.get_finished_spans()}
+        root = by_name["invoke_workflow employee-assistant"]
+        specialist = by_name["invoke_workflow quality-evidence"]
+        generation = by_name["chat"]
+        assert specialist.parent is not None and root.context is not None
+        assert generation.parent is not None and specialist.context is not None
+        assert generation.context is not None
+        self.assertEqual(specialist.parent.span_id, root.context.span_id)
+        self.assertEqual(generation.parent.span_id, specialist.context.span_id)
+        self.assertEqual(generation.context.trace_id, root.context.trace_id)
+        self.assertEqual(reply["answer_source"], "decision-rules-fallback")
+        self.assertEqual(reply["consumption"]["model_calls"], 1)
 
     def test_abstain_with_case_falls_back_but_general_chat_does_not(self) -> None:
         self.assertEqual(self.ask(lambda s, p: "{}")["answer_source"], "decision-rules-fallback")

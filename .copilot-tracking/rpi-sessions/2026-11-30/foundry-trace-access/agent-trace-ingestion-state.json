@@ -53,9 +53,9 @@
     {"decision": "D18 browser lint correction", "status": "approved", "evidence": "Owner selected true for wrapping only the pre-existing 102-character case-journey harness docstring, without behavior or assertion changes."}
   ],
   "blockers": [
-    {"id": "full-gate-regressions", "summary": "Full gate on dff7db1b5 failed: coupled infra source-text fixtures and unchanged browser E501; dependent SQL/image/browser coverage incomplete.", "resolution": "Correct coupled fixtures, obtain direction for the unrelated browser lint line, then run a fresh exact-head full gate and independent assessment. No publication yet."}
+    {"id": "full-gate-regressions", "summary": "Original full gate on dff7db1b5 failed. Its coupled infra/browser issues are corrected and focused checks passed, but fresh final SQL/image/browser/full-gate evidence is still absent.", "resolution": "Complete approved P07 live proof, then run a fresh clean exact-head full gate and independent assessment. Preserve the failed receipt; no publication yet."}
   ],
-  "next_action": {"phase": "Implement", "action": "Incorporate approved D17 Employee assistant tracing into the plan, merge current main before its API rollout, and correct coupled infra fixtures. Obtain permission for the unrelated browser E501; final publication gates remain."},
+  "next_action": {"phase": "Implement", "action": "Commit validated P07 source, merge newly advanced current main, build and scan the API image, then perform the approved guarded image/metadata rollout and one bounded synthetic rules-only verification. Fresh publication gates remain."},
   "prioritized_follow_ups": [
     {"rank": 1, "task": "Prove real agent trace ingestion and Foundry visibility", "rationale": "Explicit owner acceptance extension", "evidence": "User request 2026-11-30"},
     {"rank": 2, "task": "Full gate and independent exact-head review before authorized push and PR", "rationale": "Inherited publication gates", "evidence": "Root Review and repository validation policy"}

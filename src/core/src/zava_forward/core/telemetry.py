@@ -40,6 +40,7 @@ CAPABILITIES = frozenset(
         "funding-evidence",
         "works-resident-coordination",
         "quality-evidence",
+        "employee-assistant",
     }
 )
 _METHODS = frozenset({"GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"})

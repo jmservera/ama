@@ -106,8 +106,8 @@ needs separate compatibility and privacy verification.
 ACA execution can remain on ACA. Foundry
 [external registration](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent)
 links agent metadata and telemetry; it does not host, proxy or invoke the runtime.
-The five catalogue records identify the actual assistant capabilities, not the
-research role agents. Foundry's catalogue status is not worker activation,
+The five capability records and `employee-assistant` identify actual application
+workflows, not the research role agents. Foundry's catalogue status is not worker activation,
 release approval or a successful model result.
 
 The trace-only collector processor adds the exact
@@ -117,6 +117,21 @@ spans it sets `gen_ai.agent.id` to the capability, changes the span name to
 The registration's `otel_agent_id` must match that stable ID. Metrics retain
 their existing conventions. Processor errors propagate rather than silently
 discarding attribution.
+
+Employee assistant chat uses an `employee-assistant` root workflow. General
+is a skill of that runtime; validated selected/routed specialist work has a
+nested workflow with its existing capability identity. Both stored and
+unapproved-storage rules-only turns are traced. Only actual provider calls
+produce model spans. In particular, a rules-based final reply after source-check
+withholding does not erase a model attempt or its existing consumption receipt.
+Messages, case/user/thread identifiers and exception text are not added.
+
+The app's AI observability counter page is separate from this pipeline. On
+2026-11-30 it returned `status=blocked` and `metrics=null` while authenticated
+project-tagged traces were arriving. Its SQL reconstruction encountered
+19,818 persisted events against `MAX_CHECKPOINT=10000`. This tracing repair
+does not change that bound or erase audit history; unavailable app counters
+do not establish missing Foundry trace export.
 
 On 2026-11-30, the actual Foundry viewer query excluded an existing operation
 with 18 stored spans because none carried project attribution; four were

@@ -32,10 +32,11 @@ import re
 import unicodedata
 import uuid
 from collections.abc import Callable
+from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import Any
 
-from zava_forward.core import chat_demo_meter, task_contracts
+from zava_forward.core import chat_demo_meter, task_contracts, telemetry
 from zava_forward.core.ai_consumption import (
     HOLD_REASONS,
     CallContext,
@@ -765,6 +766,7 @@ class ChatPanel:
                 receipt = json.dumps(self._receipt(tid), sort_keys=True)
                 self.iso.store.audit(user_key(user), "chat.turn", "", receipt)
 
+    @telemetry.operation("invoke_workflow", capability="employee-assistant")
     def ask(
         self, user: dict[str, Any], tid: str, question: object, *, skill: object = None
     ) -> dict[str, Any]:
@@ -776,7 +778,10 @@ class ChatPanel:
             raise
         receipt = self._receipt(tid, user.get("role"))
         try:
-            reply = self._ask(user, tid, question, receipt, skill=skill)
+            with ExitStack() as trace_scope:
+                reply = self._ask(
+                    user, tid, question, receipt, skill=skill, trace_scope=trace_scope
+                )
             receipt["outcome"] = reply["kind"]
             return dict(reply, consumption=receipt)
         except (PermissionError, LookupError):
@@ -792,6 +797,7 @@ class ChatPanel:
 
             _retry_lock_busy("turn audit", audit_turn)
 
+    @telemetry.operation("invoke_workflow", capability="employee-assistant")
     def ask_unstored(
         self, user: dict[str, Any], case_id: str, question: object, *, skill: object = None
     ) -> dict[str, Any]:
@@ -826,34 +832,37 @@ class ChatPanel:
         routing = route_question(question, skill, user.get("role"), refused=bool(refusal))
         if skill == GENERAL:
             skill = routing["agent"]
-        cites: list[str]
-        blocked = consent_guidance(self.iso.ai_consent_state(case_id)) if case_id else None
-        if refusal:
-            kind, text, cites = "refused", REFUSED + refusal[1], []
-        elif blocked:
-            kind, text, cites = "answer", blocked + "\n" + UNSTORED_NOTE, [AI_CONSENT]
-        else:
-            kind, body, cites = grounded_answer(
-                case_id, normalise_policy_text(question[:MAX_CONTENT]), facts
+        with ExitStack() as trace_scope:
+            if skill in REGISTRY:
+                trace_scope.enter_context(telemetry.operation("invoke_workflow", capability=skill))
+            cites: list[str]
+            blocked = consent_guidance(self.iso.ai_consent_state(case_id)) if case_id else None
+            if refusal:
+                kind, text, cites = "refused", REFUSED + refusal[1], []
+            elif blocked:
+                kind, text, cites = "answer", blocked + "\n" + UNSTORED_NOTE, [AI_CONSENT]
+            else:
+                kind, body, cites = grounded_answer(
+                    case_id, normalise_policy_text(question[:MAX_CONTENT]), facts
+                )
+                text = body + "\n" + UNSTORED_NOTE
+            guidance = {
+                key: value for key, value in {**sources, **WORKFLOW_RULES}.items() if key in cites
+            }
+            store = self.iso.store
+            with store.lock:
+                store.audit(
+                    user_key(user),
+                    "chat.turn.unstored",
+                    case_id,
+                    json.dumps(dict(skill=skill, outcome=kind, model_calls=0), sort_keys=True),
+                )
+            return dict(
+                self._reply(kind, text, cites, "workflow-only", guidance),
+                skill=skill,
+                context=case_id or "general",
+                routing=routing,
             )
-            text = body + "\n" + UNSTORED_NOTE
-        guidance = {
-            key: value for key, value in {**sources, **WORKFLOW_RULES}.items() if key in cites
-        }
-        store = self.iso.store
-        with store.lock:
-            store.audit(
-                user_key(user),
-                "chat.turn.unstored",
-                case_id,
-                json.dumps(dict(skill=skill, outcome=kind, model_calls=0), sort_keys=True),
-            )
-        return dict(
-            self._reply(kind, text, cites, "workflow-only", guidance),
-            skill=skill,
-            context=case_id or "general",
-            routing=routing,
-        )
 
     def _ask(
         self,
@@ -863,6 +872,7 @@ class ChatPanel:
         receipt: dict[str, Any],
         *,
         skill: object = None,
+        trace_scope: ExitStack,
     ) -> dict[str, Any]:
         iso, store = self.iso, self.iso.store
         hold_note = ""
@@ -884,6 +894,8 @@ class ChatPanel:
                 ),
             )
             skill = routing["agent"]
+        if isinstance(skill, str) and skill in REGISTRY:
+            trace_scope.enter_context(telemetry.operation("invoke_workflow", capability=skill))
         sources = permitted_sources(case_id, ctx) if ctx else {}
         if isinstance(skill, str):
             sources = skill_sources(skill, sources)

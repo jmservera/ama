@@ -20,6 +20,7 @@ AGENTS = (
     "quality-evidence",
     "stock-prioritisation",
     "works-resident-coordination",
+    "employee-assistant",
 )
 
 FAKE_AZ = """
@@ -67,7 +68,7 @@ class DeployTests(unittest.TestCase):
         result, calls = self.run_deploy(responses, "--apply", "--orchestrator-image", CURRENT)
         self.assertEqual(result.returncode, 0, result.stderr)
         rest = [call for call in calls if call[0] == "rest"]
-        self.assertEqual(len(rest), 5)
+        self.assertEqual(len(rest), 6)
         self.assertTrue(all(call[call.index("--method") + 1] == "get" for call in rest))
         self.assertTrue(all("--body" not in call for call in rest))
 
@@ -89,7 +90,7 @@ class DeployTests(unittest.TestCase):
             for call in calls
             if call[0] == "rest" and call[call.index("--method") + 1] == "post"
         ]
-        self.assertEqual(len(posts), 5)
+        self.assertEqual(len(posts), 6)
         for call, name in zip(posts, AGENTS, strict=True):
             body = json.loads(call[call.index("--body") + 1])
             self.assertEqual(body["definition"], {"kind": "external", "otel_agent_id": name})

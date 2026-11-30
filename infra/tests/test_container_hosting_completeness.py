@@ -11,6 +11,8 @@ import unittest
 from pathlib import Path
 from typing import ClassVar
 
+from test_bicep_containerapp_demo_wiring import blocks
+
 ROOT = Path(__file__).resolve().parents[2]
 INFRA = ROOT / "infra"
 RESOURCE = re.compile(
@@ -25,11 +27,11 @@ def workloads() -> dict[str, tuple[str, str]]:
     for path in sorted([*INFRA.glob("*.bicep"), *INFRA.glob("modules/*.bicep")]):
         text = path.read_text()
         matches = list(RESOURCE.finditer(text))
-        for index, match in enumerate(matches):
-            end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        expanded = blocks(text)
+        for match in matches:
             found[f"{path.relative_to(INFRA)}:{match.group(1)}"] = (
                 match.group(2),
-                text[match.start() : end],
+                expanded[match.group(1)],
             )
     return found
 
@@ -112,7 +114,7 @@ class WorkloadContracts(unittest.TestCase):
 class CrossChecks(unittest.TestCase):
     def test_api_limits_and_scale_match_the_load_run_assumptions(self) -> None:
         text = (INFRA / "modules/containerapps.bicep").read_text()
-        api = text.split("resource api ", 1)[1].split("resource apiAuth ", 1)[0]
+        api = blocks(text)["api"]
         self.assertEqual(LIMITS.findall(api), [("0.5", "1")])
         self.assertIn("concurrentRequests: '50'", api)
         harness = (ROOT / "src/api/tests/scale_load.py").read_text()
@@ -186,7 +188,9 @@ class DeployedImageAndProbeInvariants(unittest.TestCase):
     def test_module_never_embeds_the_placeholder_image(self) -> None:
         module = (INFRA / "modules/containerapps.bicep").read_text()
         self.assertNotIn("quickstart", module)
-        self.assertNotRegex(module, r"image: '")
+        literals = re.findall(r"^\s+image: '([^']+)'", module, re.MULTILINE)
+        self.assertEqual(len(literals), 1)
+        self.assertRegex(literals[0], r"^otel/opentelemetry-collector-contrib@sha256:[a-f0-9]{64}$")
 
     def test_main_passes_all_four_images_and_only_bootstraps_with_the_placeholder(
         self,
@@ -206,7 +210,7 @@ class DeployedImageAndProbeInvariants(unittest.TestCase):
 
     def test_probe_timings_are_bounded_and_startup_budget_covers_slow_starts(self) -> None:
         text = (INFRA / "modules/containerapps.bicep").read_text()
-        api = text.split("resource api ", 1)[1].split("resource apiAuth ", 1)[0]
+        api = blocks(text)["api"]
         probes = {
             m.group(1): {k: int(v) for k, v in re.findall(r"(\w+): (\d+)", m.group(2))}
             for m in re.finditer(r"type: '(\w+)', httpGet: \{[^}]*\}, ([^}\n]+) \}", api)
@@ -238,7 +242,7 @@ class DeployedImageAndProbeInvariants(unittest.TestCase):
         )
         worst_case = attempts * lock_timeout + sleeps
         text = (INFRA / "modules/containerapps.bicep").read_text()
-        api = text.split("resource api ", 1)[1].split("resource apiAuth ", 1)[0]
+        api = blocks(text)["api"]
         startup = re.search(r"type: 'Startup', httpGet: \{[^}]*\}, ([^}\n]+) \}", api).group(1)
         values = {k: int(v) for k, v in re.findall(r"(\w+): (\d+)", startup)}
         window = (
@@ -285,13 +289,7 @@ class WorkerImageMapping(unittest.TestCase):
         cls.pipeline = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cls.pipeline)
         text = (INFRA / "modules/containerapps.bicep").read_text()
-        matches = list(RESOURCE.finditer(text))
-        cls.blocks = {
-            m.group(1): text[
-                m.start() : matches[i + 1].start() if i + 1 < len(matches) else len(text)
-            ]
-            for i, m in enumerate(matches)
-        }
+        cls.blocks = blocks(text)
 
     def test_every_bicep_workload_has_a_pipeline_image_mapping(self) -> None:
         self.assertEqual(set(self.blocks), set(self.SYMBOLS))
