@@ -292,9 +292,9 @@
     "reserve_seconds": 120,
     "demo_window": "00:30-02:20",
     "question_reserve": "13:00-15:00",
-    "speaker_script_sha256": "69766c2bf1eb56fb4738305df60ce162e6518d64a4fd0fd2114913f213c333a3",
+    "speaker_script_sha256": "9cb0822ffe555a33cf23b5324727279ed45e61545c4f6587c5cd0818409982b3",
     "questions_and_answers_sha256": "ce2f649849716b016e0ff005e6a1d93d14d4e2f9d01daa773776c0d9834adc34",
-    "runbook_sha256": "77031982f22a67ed2c407aa37dc1ba63c3b134b2fea49e1325721592da092b87",
+    "runbook_sha256": "b84dcfdd70ab0f5a94d8414adab1b889154b8590e53ac093e91afa8bba9f14c6",
     "rehearsal_performed": false,
     "runbook_refresh": {
       "date": "2026-11-30",
@@ -306,14 +306,15 @@
       "existing_builder_verify": "pass; 56 slides and notes verified against the current manifest; presenter copy regenerated with native Linux PowerShell",
       "focused_local_checks": "pass; 19 capstone pitch-document tests and two historical runbook-cohort regressions; added local Markdown links/fragments and git diff --check",
       "new_rendering_performed": false,
-      "live_readiness": "partial; queue, progress, map-to-case, telemetry, resident AI summary/permission and contractor read-only scope/denials checked",
-      "employee_identity_followup": "Existing enabled Aadi Kapoor Programme Manager account confirmed through Azure CLI and interactive sign-in; 133 assigned open cases. Main case ZF-2025-0031 is fifth in his fixed queue, rank 26. Priority comparison returned in UI with a rules origin; no review or access/release-control changes.",
+      "live_readiness": "partial on revision 0000233; #wf-mode AI/rules switch, queue, progress, map-to-case, Employee assistant decision_rule (0 calls) + azure-openai generation (1 call, 767 tokens) + groundedness withhold (1,504 tokens), HTTP 200 Read with AI derivative guard and Funding template draft, #/ai-observability page + Log Analytics logs, telemetry, resident AI summary/permission and contractor read-only scope/denials checked",
+      "employee_identity_followup": "Existing enabled Aadi Kapoor Programme Manager account confirmed through Azure CLI and interactive sign-in; 133 assigned open cases. Main case ZF-2025-0031 is fifth in his fixed queue, rank 26. Priority comparison, funding draft and Employee assistant checked on 0000233 without saving reviews or mutating access/release controls.",
       "live_blockers": [
-        "Priority model task not admitted: UI reported no matching approved, unexpired release and displayed a rules-written comparison; subsequent GET readback timed out",
-        "Document reader and employee quality-evidence chat returned HTTP 500",
-        "Assistant proposal reads timed out or reported unavailable",
-        "Resident sensor-sharing save returned HTTP 503; remained unchecked on reload",
-        "No deployed Decision 1 task binding or comparative cost/latency result established"
+        "Legacy AI tasks (priority, funding_draft, read_document) report Release admission denied because no active assistant_releases row matches revision 0000233",
+        "read_document also requires synthetic_safe/reviewed_redacted derivative metadata and Coordinator/Grants/Quality Inspector role unless PM is added",
+        "SQL sql-write-lock-busy worker retries slow /api/assistants/proposals (45-58s vs 10s UI timeout) and pushed 24h assistant_events to 18,444 > MAX_CHECKPOINT (10,000), blocking the #/ai-observability counter table",
+        "OTLP trace export (ZF_OTEL_ENDPOINT) is not populating AppTraces/AppRequests in appi-cutover-test",
+        "Resident sensor-sharing save (/demo/sensor-consent) returned HTTP 503",
+        "Historical Decision 1 candidate scoring remains separate from live coded decision_rule and azure-openai paths"
       ],
       "independent_review": "not performed",
       "hosted_ci": "not run for this uncommitted documentation change"

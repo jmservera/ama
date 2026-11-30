@@ -22,15 +22,17 @@ management: short pages that point to clusters of related material.
 ## How to Use This Knowledge Base
 
 The [30 November employee-led demo](../capstone/demo/runbook.md#checked-cases-and-readiness-2026-11-30)
-records actual priority cases, programme progress, map-to-case navigation,
-missing Design/Consent evidence, sensor freshness, explicit resident AI choices
-and a signed-in contractor's job view and server-side denials. A later
-sign-in as Aadi Kapoor found 133 assigned cases and a priority comparison
-explicitly written by rules after task-release admission failed. Resident AI
-summary worked; employee document/chat calls and sensor-sharing save failed.
-The extended twelve-minute route keeps those blockers visible and separates
-coded rules, historical Decision 1 and current generative tasks. The 1:50
-panel cut and fifteen-minute pitch allocation remain unchanged.
+records actual priority cases, the `How to prepare briefings and draft requests`
+AI-versus-rules switch, programme progress, map-to-case navigation, missing
+Design/Consent evidence, live Employee assistant routing between zero-call
+decision rules and `azure-openai` generation, `#/ai-observability` plus Log
+Analytics logs, sensor freshness, explicit resident AI choices and a signed-in
+contractor's job view and server-side denials. On revision `0000233`, Employee
+assistant and `Read with AI` HTTP 500s were resolved; remaining blockers are
+`assistant_releases` task admission, SQL write-lock contention (`18,444 > 10,000`
+`MAX_CHECKPOINT` blocking the 24-hour RAI counter table), `ZF_OTEL_ENDPOINT`
+span export and the resident sensor-sharing save `503`. The 1:50 panel cut and
+fifteen-minute pitch allocation remain unchanged.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,

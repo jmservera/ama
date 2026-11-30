@@ -52,9 +52,10 @@ remain historical evidence, not today's guaranteed sensor state.
 ## Checked cases and readiness (2026-11-30)
 
 Checked through the signed-in desktop employee and resident sites on
-30 November, approximately 09:00-09:20 UTC. The source checkout was
-`199516c8570cfca06f52695074fd2cb2afe3fff1`. At 09:04 UTC Azure reported employee
-revision `0000229` and resident revision `0000038`, both also the latest ready
+30 November, approximately 09:00-09:20 UTC, then rechecked at 10:15-10:35 UTC
+after employee revision `0000233` rolled out. The source checkout was
+`199516c8570cfca06f52695074fd2cb2afe3fff1`. At 10:18 UTC Azure reported employee
+revision `0000233` and resident revision `0000038`, both also the latest ready
 revision. That readback does not bind every browser request to one replica
 or establish image equality with the source checkout.
 
@@ -84,24 +85,24 @@ Use these results when deciding what to present:
 
 | Feature | Result on this pass | Required action before calling the full route ready |
 | --- | --- | --- |
-| Prioritisation | Identity blocker resolved: Aadi has 133 assigned open cases. Suggest my top 5 produced an unreviewed comparison with ZF-2025-0031 second in the draft and fifth in his fixed queue, rank 26. The actual origin was Written by rules, reporting no matching approved, unexpired release | Use Aadi and show the actual origin. Diagnose the task's release-match failure before promising a model-generated recommendation; do not change release controls or call the displayed rules draft an AI success |
+| Prioritisation and AI mode switch | Identity blocker resolved: Aadi has 133 assigned open cases. Today's briefing exposes the `How to prepare briefings and draft requests` selector (`Allow AI suggestions` vs `Use rules and templates, without AI`). Suggest my top 5 produced an unreviewed comparison with ZF-2025-0031 second in the draft and fifth in his fixed queue, rank 26; its origin was Written by rules because no active `assistant_releases` record matched | Keep `Allow AI suggestions` selected first, then toggle `Use rules and templates, without AI` to show user-controlled fallback. Provision a matching `priority` release before promising a model-generated priority order; briefing generation is also scoped to Coordinator and Liaison roles in `ai_registry.py` |
 | Progress | Dashboard loaded for 2026-09-17 to 2026-10-16: 980 synthetic cases, 443 open, 71 stalled, 17 with overdue tasks, 42 closure episodes | Keep the dataset date visible. These figures are generated scenario history, not current company performance |
-| Document reading | ZF-2025-0031 has real uploaded synthetic probe files as well as generated placeholders. Read with AI on `epic113-probe-clean.txt` returned HTTP 500 | Application support must resolve the failure. Prepare and source-check the narrative fixture below; the existing probe is not a retrofit assessment |
-| Assistant proposals | Registry and case proposal reads timed out at a ten-second probe bound; case panels later reported 503/unavailable | Restore the service and capture a source-linked proposal before promising a live recommendation or autonomous flag |
-| Funding draft | The separate Draft application with AI control and human-approval contract were checked in source; no successful live funding draft was checked | Preflight the actual unapproved draft on ZF-2025-0031 before describing this feature as demonstrated |
-| Employee chat | Five advisory skills loaded. The read-only quality-evidence question on ZF-2025-0355 returned HTTP 500 and Chat unavailable | Application support must resolve the failure. No successful employee answer or model-call count was established |
-| Resident AI | Unchecked summary permission blocked generation. After checking it, the page returned AI suggestion, not approved, with status/next-step sources. Withdrawing permission restored the rules summary. Chat separately refused a question without its own permission | Recheck immediately before the demo. This pass verified the UI-labelled answer, not the serving model/version or token cost |
+| Document reading | On revision `0000233`, HTTP 500 is resolved: Read with AI on `epic113-probe-clean.txt` returned HTTP 200 and enforced the intact-material derivative gate (`The file is stored. It is not sent to AI`) with human review buttons | Upload a synthetic-safe or reviewed-redacted narrative fixture, sign in with a permitted `read_document` role (Coordinator, Grants or Quality Inspector unless PM is added), and register an active `read_document` release before claiming model-origin document extraction |
+| Assistant proposals | Navigation link `#/assistants` is visible on `0000233`, and HTTP logs show 200 responses after 45-58 seconds, but SQL `sql-write-lock-busy` contention trips the 10-second case-panel timeout (`503`) and `ca-cutover-test-demo-agents--0000009` is in standby | Clear the SQL write-lock contention and active proposal releases before promising live proactive case proposals |
+| Funding draft | On `0000233`, Draft application with AI on ZF-2025-0031 returned HTTP 200 and populated an unapproved draft (`Needs: Design document`, `Needs: Consent document`, contractor costs and Grants eligibility check) with review controls; origin fell back to template because `Release admission denied` | Provision an active `funding_draft` release before describing the wording itself as model-generated |
+| Employee chat: Decision rules vs Generative AI | Fixed and verified live on `0000233` for ZF-2025-0031. `funding-evidence` answered `"Is this case ready to claim funding?"` via deterministic decision rules (`Model calls: 0`, 7 cited sources). `assessment-preparation` answered `"Summarise the missing evidence and who needs to act next on this case."` via `azure-openai` (`Model calls: 1`, `Tokens: 767`, 3 cited sources). `General work help` withheld an unsupported draft (`Model calls: 1`, `Tokens: 1504`, `Outcome: withheld`) | Use these two verified questions on ZF-2025-0031 to contrast zero-call decision rules with bounded generative AI and reply verification |
+| AI observability | Account menu opens `#/ai-observability` (HTTP 200) and links to Application Insights `appi-cutover-test`; Log Analytics `log-cutover-test` records `ContainerAppHTTPLogs` and `ContainerAppConsoleLogs`, and chat shows per-turn calls/tokens. The 24-hour RAI counter table is currently `blocked` because `persisted: 18444` exceeds `MAX_CHECKPOINT` (`10000`), and `AppRequests`/`AppTraces` have zero OTLP rows | Prune or checkpoint the 18,444 worker-retry `assistant_events` rows and configure `ZF_OTEL_ENDPOINT` + Reader RBAC before claiming live 24-hour RAI counters or distributed trace spans |
+| Resident AI | Unchecked summary permission blocked generation. After checking it, the page returned AI suggestion, not approved, with status/next-step sources. Withdrawing permission restored the rules summary. Chat separately refused a question without its own permission | Recheck immediately before the demo and sign in fresh if the showcase session expires. This pass verified the UI-labelled answer, not the serving model/version or token cost |
 | Sensor sharing | The checkbox was present and initially unchecked. An opt-in save returned 503 and reverted. After reload it remained unchecked, and employee readings stayed withheld | Application support must restore saving. A checked box while Saving your choice is not persisted permission |
 | Contractor | Actual account switch resolved Contractor, Northern Facade Systems Ltd. Your jobs showed 187 jobs and only My jobs/Specialist screens in primary navigation. ZF-2025-0031 opened with job scope, visit notice, Aadi Kapoor contact and visits; no case edit buttons or inputs. `/api/stats` returned 403; other-company ZF-2025-0355 returned 404 | Recheck the roster identity and job before presenting. These are read-only capabilities, not proof of contractor submission or quality acceptance |
-| Decision 1 and savings | No deployed Decision 1 task binding or comparative speed/cost result was established | Explain the rules-first design below. Do not call generative document reading Decision 1 or claim a measured saving |
+| Decision 1 vs rules and generation | Live chat demonstrates deterministic decision rules (`decision_rule`, 0 calls) alongside `azure-openai` generation (`generative_model`, 1 call). Historical Decision 1 learned candidate scoring remains separate and unbound | Contrast live zero-token decision rules with live generative AI in Employee assistant, and describe Decision 1 accurately as the bounded candidate-scoring pattern rather than an active endpoint |
 
 No case was advanced, approved or assigned for this preparation. No resident
 contact pause was lifted. The failed sensor-sharing save did not establish
 an opt-in; its unchecked state was read back after reload.
-One priority suggestion was requested under Aadi. Its two columns and rules
-origin were observed in the UI; Accept, Edit and Reject were not used.
-A subsequent recommendation GET readback timed out at ten seconds, so no
-additional API provenance or persistence claim follows from that read.
+On `0000233`, one priority suggestion, one funding application draft, one
+document-read check and three employee-chat turns ran under Aadi without
+clicking Accept, Use this draft, Edit or Reject.
 
 ## Presenter setup
 
@@ -386,9 +387,20 @@ Open Queue definitions, then show
 the Work queue choices Blockers, Stale evidence and Unowned handoffs without
 claiming that a filter changes access or policy.
 
-Show Today's briefing and Which cases first? A second opinion. Use the
-preflighted comparison; choose Suggest my top 5 once only if no comparison
-exists and the request is admitted. On Aadi's checked run:
+Show Today's briefing first and point to the `How to prepare briefings and draft requests`
+dropdown (`#wf-mode`). Show its two options:
+
+* `Allow AI suggestions` (selected by default for the session).
+* `Use rules and templates, without AI` (switches briefing, document-reading
+  and draft requests to rules and templates immediately without calling a model,
+  while keeping all ordinary case work available).
+
+Keep `Allow AI suggestions` selected so AI-enabled paths can run, and note
+that for a Programme Manager the portfolio briefing itself stays `Summary by rules`
+(`briefing` generation is scoped to Coordinator and Liaison roles). Then move to
+Which cases first? A second opinion. Use the preflighted comparison; choose
+Suggest my top 5 once only if no comparison exists and the request is admitted.
+On Aadi's checked run:
 
 * Rule-based order: ZF-2025-0148, ZF-2025-0331, ZF-2025-0150,
   ZF-2025-0151, ZF-2025-0031.
@@ -528,59 +540,102 @@ Say: "We keep predictable decisions in code and reserve model calls for
 reading and drafting where language is useful. That is the cost-control
 design. We have not measured an end-to-end speed or cost saving."
 
-Fallback on this pass: the existing clean probe's read returned HTTP 500.
-Show that failure and the working checklist; do not repeat it in front of the
-room. A saved, dated, same-fixture model result can replace a live wait only
-after it exists and has been source-checked. The current reader prompt lists
-at most six facts and flags unclear content; never say it finds everything
-that is missing.
+Fallback on `0000233`: clicking Read with AI on `epic113-probe-clean.txt`
+returned HTTP 200 without calling a model because intact unredacted uploads are
+held back (`Intact material is not sent; use a reviewed, redacted derivative or
+a scoped necessity exception`), and `read_document` also requires a Coordinator,
+Grants or Quality Inspector role plus an active task release. Show that data-protection
+guard and the deterministic checklist (`Need: Design`, `Need: Consent`). A saved,
+dated, same-fixture model result can replace a live wait only after it exists
+and has been source-checked. The current reader prompt lists at most six facts
+and flags unclear content; never say it finds everything that is missing.
 
-### 05:00-06:10 | Prepare the next action with the employee assistant
+### 05:00-06:10 | Contrast decision rules and generative AI in Employee assistant
 
-Action: open Chat on the case. Its dialog is Employee assistant; choose Agent
-skill assessment-preparation for ZF-2025-0031, or quality-evidence on the
-separately labelled quality case. Use the question below, inspect its route,
-answer origin, model-call count and citations, then return to the ordinary
-next action. Selecting a skill alone is not a proposal-task execution.
+Action: open Chat on `ZF-2025-0031` (`Employee assistant`). Run two back-to-back
+questions to show the live difference between deterministic decision rules and
+generative AI in the same case workspace:
 
-```text
-Using only the sources available to you, explain the unresolved checks,
-the responsible roles and the next manual action for this case.
-State what you cannot verify. Do not approve work or change a record.
-```
+1. Choose Agent skill `funding-evidence` and send:
+   `Is this case ready to claim funding?`
+   Point to `Answer origin: Deterministic decision or workflow rule (not generative AI; no record changed)`,
+   `Model calls: 0`, and `Sources (7)`: six `[Case record]` items (`GR-SYN-001`,
+   `funding_ok: not confirmed`, `documents: EPC, Other, Survey`) plus
+   `[Workflow rule] workflow/domain-boundary`. It flags missing `Design` and
+   `Funding evidence` immediately with zero token spend.
+2. Choose Agent skill `assessment-preparation` and send:
+   `Summarise the missing evidence and who needs to act next on this case.`
+   Point to `Answer origin: Generative model suggestion (unapproved; check cited sources; no record changed)`,
+   `Model calls: 1`, `Tokens: 767` (checked run), `Source: generative AI model (azure-openai)`,
+   and `Sources (3)`. Note that `assessment-preparation` only receives its
+   scoped slice of facts, so checking the cited sources against the case card
+   still matters.
 
-Say: "The employee can ask for help in the case context. I check whether this
-answer came from a model or from workflow rules, then open the cited source.
-A useful suggestion helps prepare a correction or an evidence request. It
-does not fix the underlying inspection gap. The task owner still obtains the
-evidence and records the decision."
+Optional guardrail proof if asked: on `General work help`, asking
+`What documents or approvals are still missing on this case and who owns the next step?`
+triggered `Outcome: withheld` (`Model calls: 1`, `Tokens: 1504`) because the
+post-generation reply check stopped an unsupported status claim without changing
+any record.
 
-Do not assume chat can read the uploaded document: use Read with AI for file
-content. A case question receives only its permitted case projection and sources.
-On Funding, Draft application with AI is a separate narrative task with its
-own returned origin; it does not submit to a funder. Open
-[ZF-2025-0031, Funding](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0031?tab=funding)
-only for that prepared comparison. Use a prechecked output
-for this window, not a series of five new model calls.
+Say: "Routine eligibility and claim checks use deterministic decision rules:
+zero model calls, instant answers and exact field citations. When I ask for a
+cross-case synthesis or wording help, the assistant calls Azure OpenAI once,
+reports the exact token count and checks every cited source before showing the
+reply. If the model overreaches its sources, the guardrail withholds the draft."
+
+Do not assume chat can read an uploaded file: use Read with AI for permitted
+document derivatives. On [ZF-2025-0031, Funding](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0031?tab=funding),
+`Draft application with AI` is a separate narrative task (`Status: Draft ready`,
+listing missing Design, Consent, contractor costs and Grants Officer eligibility
+check alongside `Use this draft` / `Edit this draft` / `Do not use this draft`);
+it never submits to a funder.
 
 ### Lifecycle cue card for the employee assistant
 
-Show the five actual skill choices and one source-checked output. Explain
-the other tasks from this card without implying they all ran:
+Show the five actual skill choices and the two verified chat outputs above.
+Explain the remaining tasks from this card without implying five separate
+proposal runs completed:
 
 | Skill/task | Employee help and intended reduction in handling | Decision retained |
 | --- | --- | --- |
 | stock-prioritisation | Explain stock facts and prepare a data-owner query; an AI priority suggestion is a separate feature | Human priority review; deterministic ranking unchanged |
-| assessment-preparation | Prepare a survey/design evidence checklist beside document reading | Competent assessor/coordinator review |
-| funding-evidence; separate funding draft | Gather application/claim gaps and prepare narrative wording | Finance approval and external submission |
+| assessment-preparation | Prepare a survey/design evidence checklist beside document reading (verified `azure-openai` chat turn) | Competent assessor/coordinator review |
+| funding-evidence; separate funding draft | Gather application/claim gaps (`decision_rule`, 0 calls verified) and prepare narrative wording | Finance approval and external submission |
 | works-resident-coordination | Draft an update or a committed-capacity option | Resident choice and authorised communication/booking |
 | quality-evidence | Compare per-measure evidence and, when admitted, retained sensor references | Independent inspection, defect and reinspection decisions |
 
-Fallback: show the refused, withheld or rules-only answer and its stated
-reason. Current proposal-service failures prevent a promise of five live
-recommendations. Do not save a review or send a request just to fill the screen.
+Fallback: if a model call times out under SQL lock contention, point to the
+already-returned `decision_rule` answer or the withheld guardrail notice and
+continue manually. Do not save a review or send a request just to fill the screen.
 
-### 06:10-07:20 | Check telemetry before relying on it
+### 06:10-06:50 | Show AI observability and cost accountability
+
+Action: first point to the usage line directly inside Employee assistant
+(`Model calls: 0` on the decision-rule turn versus `Model calls: 1. Tokens: 767`
+on the generative turn). Then open the account menu (`Aadi, your account`) and
+choose [AI observability](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/ai-observability).
+
+Point to the content-free design: the page tracks invocations, safety refusals,
+withheld answers, validation failures, fallbacks, human reviews, overrides,
+tokens and latency without exposing resident names or prompt text, and links
+directly to `Open Azure Application Insights (opens in a new tab)`
+(`appi-cutover-test`, backed by Log Analytics workspace `log-cutover-test`
+where `ContainerAppHTTPLogs` and `ContainerAppConsoleLogs` record each request
+status and duration).
+
+Say: "Every assistant reply tells the employee whether a model ran and how many
+tokens it used. Operators also get a content-free AI observability view and a
+direct link into Application Insights and Log Analytics, so we can audit model
+calls, safety stops and fallbacks without exposing resident records."
+
+Disclose the current limit honestly: on `0000233`, `/api/assistants/rai-metrics`
+returned `status: "blocked"` (`No counts are available for this period`) because
+`18,444` persisted `assistant_events` rows in the 24-hour window exceeded the
+`10,000` reconciliation checkpoint (`MAX_CHECKPOINT`), and OTLP trace export
+(`ZF_OTEL_ENDPOINT`) is not yet populating `AppTraces`/`AppRequests` spans.
+Tokens are not monetary cost without applicable pricing and billing.
+
+### 06:50-07:40 | Check telemetry before relying on it
 
 Action: announce a switch to the quality example, then open
 [ZF-2025-0355, Home sensors](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0355?tab=sensors)
@@ -611,7 +666,7 @@ Fallback: use the actual stale, missing, withheld or unavailable state. The
 newer-reading alternative ZF-2025-0030 needs its own freshness check. Do not
 start/stop the shared simulator or label missing readings as zero.
 
-### 07:20-09:20 | Let the resident control data use and get an answer
+### 07:40-09:30 | Let the resident control data use and get an answer
 
 Action: switch to the separately signed-in
 [resident site](https://ca-resident-demo.happyriver-ace49996.uksouth.azurecontainerapps.io/).
@@ -652,7 +707,7 @@ The shared showcase sign-in is not real resident identity or enrolment.
 Optional AI permission is an application control, not a finding that the legal
 basis, DPIA, retention or production consent requirements are satisfied.
 
-### 09:20-11:15 | Return as the contractor
+### 09:30-11:15 | Return as the contractor
 
 Action: return to the employee host. Use the account menu's Switch account,
 or [employee sign-in with account selection](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/sign-in?switch=1).
@@ -710,19 +765,16 @@ the shown evidence and use at most one prepared appendix. If a step failed,
 name the failure and the manual route. Do not add a feature, retry inference
 or increase scope to consume the reserve.
 
-### Optional technology question: inspect an interaction's trace
-
-Use the account menu's AI observability entry only after checking access.
-Its model-call metrics and Azure portal link do not by themselves correlate
-this conversation to a trace. Use the authorised Azure view only with the
-protected audit trace ID, verified collector ingestion, sampling and window.
-Show request/provider spans and settled usage actually present, never private
-model reasoning. A proposal trace is not automatically a chat trace.
+### Deep-dive technology question: correlate an interaction trace
 
 The [monitoring runbook](../../../infra/monitoring-runbooks.md#explicit-otlp-instrumentation-2026-11-16)
-defines the content-free instrumentation and protected join. No exact
-interaction-to-Azure trace was verified in this pass. Say so if that remains
-the case. Tokens are not monetary cost without applicable pricing and billing.
+defines the opt-in content-free OTLP instrumentation (`ZF_OTEL_ENDPOINT`) and
+protected audit-to-trace join. While `#/ai-observability` and `log-cutover-test`
+(`ContainerAppHTTPLogs` and `ContainerAppConsoleLogs`) were verified on `0000233`,
+exact interaction-to-OTLP span correlation in `appi-cutover-test` was not
+established on this pass. Use the authorised Azure view only with Reader access,
+the protected audit trace ID, verified collector ingestion and window, and never
+claim private model reasoning is visible.
 
 ## Rehearsal acceptance
 
@@ -732,18 +784,18 @@ The planned timings have not been validated by a rehearsal.
 
 | Requested proof | Script window | Evidence needed before claiming it was demonstrated |
 | --- | --- | --- |
-| Prioritisation and AI second opinion | 00:00-01:00 | Aadi's 133-case queue and rules-written comparison checked; model-origin output still requires a matching task release and source check. Do not describe the rules fallback as AI |
+| Prioritisation, AI mode combo and second opinion | 00:00-01:00 | Aadi's 133-case queue, `#wf-mode` (`Allow AI suggestions` vs `Use rules and templates, without AI`) and rules-written comparison checked; model-origin priority output still requires a matching task release |
 | Programme progress | 01:00-01:45 | Correct date range, coverage/denominators and table alternative; synthetic history labelled |
 | Map-to-case navigation | 01:45-02:40 | Correct flat/reference, permitted card fields, sensor state and working Open home path |
-| Missing evidence and document reading | 02:40-05:00 | Actual clean uploaded narrative, returned model-origin reading and source comparison; the current HTTP 500 must be resolved |
-| Rules, Decision 1 and generation | 03:20-05:00 | Actual task/model provenance; coded rules are not relabelled Decision 1, and no unmeasured saving is claimed |
-| Five advisory skills and funding wording | 05:00-06:10 | Skill list plus source-checked output for each feature claimed as run; menu visibility alone does not establish five executions |
-| Sensors and Quality AI | 06:10-07:20 | Retained readings, age/source, chart/table and actual rule alert; a model-origin flag needs its own attributed finding and permitted cited IDs |
-| Resident monitoring choice | 07:20-09:20 | Successful save, reload and same-case staff projection; currently blocked by 503 |
-| Explicit AI permission and self-service | 07:20-09:20 | Refusal without permission, source-labelled answer after permission and rules/manual route on withdrawal |
-| Contractor access and actions | 09:20-11:15 | Actual sign-in, matching company/jobs, checked controls and server-side wrong-role/other-company denials |
+| Missing evidence and document reading | 02:40-05:00 | HTTP 200 derivative guard verified on `0000233`; model-origin reading still requires a synthetic-safe/redacted fixture, permitted role and active `read_document` release |
+| Decision rules, Decision 1 and generative AI | 03:20-06:10 | Live `decision_rule` (`Model calls: 0`), `generative_model` (`Model calls: 1`, `767` tokens) and `withheld` (`1,504` tokens) verified in Employee assistant; coded rules are not relabelled Decision 1, and no unmeasured saving is claimed |
+| Five advisory skills and funding wording | 05:00-06:10 | Skill list, two live chat skills and HTTP 200 funding template draft verified; active `funding_draft` and proposal releases still required before claiming model-generated wording across all five tasks |
+| AI observability | 06:10-06:50 | Inline chat call/token receipts, `#/ai-observability` page, Application Insights link and `log-cutover-test` HTTP/console logs verified; 24-hour RAI table awaits clearing `18,444 > 10,000` `MAX_CHECKPOINT` block and OTLP trace export awaits `ZF_OTEL_ENDPOINT` |
+| Sensors and Quality AI | 06:50-07:40 | Retained readings, age/source, chart/table and actual rule alert; a model-origin flag needs its own attributed finding and permitted cited IDs |
+| Resident monitoring choice | 07:40-09:30 | Successful save, reload and same-case staff projection; currently blocked by 503 |
+| Explicit AI permission and self-service | 07:40-09:30 | Refusal without permission, source-labelled answer after permission and rules/manual route on withdrawal |
+| Contractor access and actions | 09:30-11:15 | Actual sign-in, matching company/jobs, checked controls and server-side wrong-role/other-company denials |
 | Business value | 11:15-12:00 | Intended handling reductions separated from observed total-effort/contact results, which remain unmeasured |
-| Optional Azure trace | Questions only | Exact interaction correlation and Reader access to Application Insights/Log Analytics; not verified on this pass |
 
 ### Prepare the views, not a new deployment
 
