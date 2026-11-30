@@ -56,6 +56,15 @@ from .synthetic.sensor_identity import demo_homes
 LOG = logging.getLogger(__name__)
 
 
+def failure_cause(exc):
+    """Bounded diagnostic for a swallowed failure: exception type and SQLSTATE only, never the message."""
+    return dict(
+        exc=type(exc).__name__,
+        cause="sql-write-lock-busy" if is_write_lock_busy(exc) else "other",
+        sqlstate=driver_sqlstate(exc) or "none",
+    )
+
+
 class ReleaseDenied(PermissionError):
     """Release admission denial; the transaction commits so a recorded invalidation persists."""
 
@@ -3873,6 +3882,8 @@ class Assistants:
 
         captured = self._captured_sensors(task)
 
+        stage = ["meter"]
+
         def call():
             gate = self._dispatch_gate(task)
             if task["capability"] == "quality-evidence":
@@ -3898,7 +3909,9 @@ class Assistants:
                         lambda: self.fence_send(f"{task['id']}:{task['fence']}", task["capability"])
                     ),
                 ):
+                    stage[0] = "gate"
                     gate()
+                    stage[0] = "provider"
                     values.append(
                         self.provider(
                             system, prompt, self.limits.output_tokens, self.limits.timeout
@@ -3913,7 +3926,13 @@ class Assistants:
                         text=None,
                     )
                 )
-            except Exception:
+            except Exception as exc:
+                LOG.warning(
+                    "assistant dispatch failed capability=%s stage=%s exc=%s cause=%s sqlstate=%s",
+                    task["capability"],
+                    stage[0],
+                    *failure_cause(exc).values(),
+                )
                 values.append(
                     dict(outcome="provider-unavailable", usage=None, source="unverified", text=None)
                 )
@@ -3979,6 +3998,13 @@ class Assistants:
             if returned.is_set() and time.perf_counter() - started <= self.limits.timeout
             else dict(outcome="timeout", usage=None, source="unverified", text=None)
         )
+        if result.get("outcome") == "timeout":
+            LOG.warning(
+                "assistant dispatch timed out capability=%s stage=%s limit=%ss",
+                task["capability"],
+                stage[0],
+                self.limits.timeout,
+            )
         envelope, output, failure = shape_result(
             task, result, self.limits, guard_telemetry=self.guard_telemetry
         )
@@ -4591,11 +4617,9 @@ class Assistants:
                         continue
             except Exception as exc:
                 LOG.warning(
-                    "Retrofit assistant worker failed; manual work remains available; bounded retry pending. "
-                    "exc=%s cause=%s sqlstate=%s",
-                    type(exc).__name__,
-                    "sql-write-lock-busy" if self.mssql and is_write_lock_busy(exc) else "other",
-                    driver_sqlstate(exc),
+                    "Retrofit assistant worker failed; manual work remains available; bounded retry pending."
+                    " exc=%s cause=%s sqlstate=%s",
+                    *failure_cause(exc).values(),
                 )
                 delay = self.limits.backoff
             self.stop_event.wait(delay)
@@ -4606,11 +4630,9 @@ class Assistants:
                 self.scan()
             except Exception as exc:
                 LOG.warning(
-                    "Retrofit assistant scan failed; manual work remains available; next bounded scan pending. "
-                    "exc=%s cause=%s sqlstate=%s",
-                    type(exc).__name__,
-                    "sql-write-lock-busy" if self.mssql and is_write_lock_busy(exc) else "other",
-                    driver_sqlstate(exc),
+                    "Retrofit assistant scan failed; manual work remains available; next bounded scan pending."
+                    " exc=%s cause=%s sqlstate=%s",
+                    *failure_cause(exc).values(),
                 )
             self.stop_event.wait(self.limits.scan_interval)
 

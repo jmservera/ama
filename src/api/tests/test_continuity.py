@@ -84,6 +84,30 @@ class Suspension(Base):
         with other.transaction() as db:
             self.assertTrue(other.suspended(db, "quality-evidence"))
 
+    def test_worker_and_scanner_failures_log_class_and_cause_without_the_message(self):
+        class LockFailure(Exception):
+            pass
+
+        def failing(*_a, **_k):
+            self.service.stop_event.set()
+            raise LockFailure("secret detail 50002")
+
+        with mock.patch.object(self.service, "transaction", failing), self.assertLogs(
+            "zava_forward.core.assistants", "WARNING"
+        ) as logs:
+            self.service._worker()
+        line = logs.output[0]
+        self.assertIn("worker failed", line)
+        self.assertIn("exc=LockFailure cause=other sqlstate=none", line)
+        self.assertNotIn("secret detail", line)
+        self.service.stop_event.clear()
+        with mock.patch.object(self.service, "scan", failing), self.assertLogs(
+            "zava_forward.core.assistants", "WARNING"
+        ) as logs:
+            self.service._scanner()
+        self.assertIn("exc=LockFailure cause=other", logs.output[0])
+        self.assertNotIn("secret detail", logs.output[0])
+
     def test_owner_demo_override_ignores_only_expired_ledger_rows_for_a_new_authority(self):
         demo = {"ZF_DEPLOYMENT_PROFILE": "demo", "ZF_DEMO_AI_SUSPENSION_OVERRIDE": "owner-directed-2026-11-23"}
         fresh = self.other(authority="later-finite-exercise")
