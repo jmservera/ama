@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import cast
 
 _TESTS = Path(__file__).resolve().parent
 _CORE_SRC = _TESTS.parent / "src"
@@ -277,6 +278,90 @@ class NominationBootstrapIdentityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             roots = (self._foreign_root(tmp), _TESTS, _CORE_SRC, _AGENTS_SRC)
             self._assert_source_identity(self._run(code, *roots))
+
+    def _layout_roots(self, layout: str, tmp: str) -> tuple[tuple[Path, ...], bool, str]:
+        """Return (PYTHONPATH roots, run with -S, site preamble) for a supported layout."""
+        if layout == "source-roots":
+            return (_TESTS, _CORE_SRC, _AGENTS_SRC), False, ""
+        if layout == "noneditable-copy":
+            return (self._noneditable_copy(tmp), _AGENTS_SRC, _TESTS), False, ""
+        info = Path(tmp) / "zava_forward_core-0.1.0.dist-info"
+        info.mkdir()
+        (info / "METADATA").write_text(
+            "Metadata-Version: 2.1\nName: zava-forward-core\nVersion: 0.1.0\n", encoding="utf-8"
+        )
+        (Path(tmp) / "zava-editable.pth").write_text(
+            f"{_CORE_SRC}\n{_AGENTS_SRC}\n", encoding="utf-8"
+        )
+        return (_TESTS,), True, f"import site; site.addsitedir({tmp!r})\n"
+
+    _RECORD = (
+        "import json, sys\n"
+        "for name in {order}:\n"
+        "    __import__(name)\n"
+        "n = sys.modules['test_nomination_route']\n"
+        "b = sys.modules['test_bulk_edits']\n"
+        "def rec(obj):\n"
+        "    return {{'file': sys.modules[obj.__module__].__file__, 'id': id(obj)}}\n"
+        "print(json.dumps({{\n"
+        "    'ConflictError': [rec(n.ConflictError), rec(b.ConflictError)],\n"
+        "    'GateError': [rec(n.GateError),\n"
+        "                  rec(sys.modules['zava_forward.core.store'].GateError)],\n"
+        "    'Store': [rec(n.Store), rec(b.Store)],\n"
+        "    'bulk_edits': [rec(b.bulk_edits.ConflictError)],\n"
+        "    'patch_target': b.bulk_edits is sys.modules['zava_forward.core.bulk_edits'],\n"
+        "}}))\n"
+    )
+
+    def test_recorded_origins_and_identities_per_layout_and_order(self) -> None:
+        # Measurement: every supported layout x import order, fresh process, records the file
+        # and object id each module sees for ConflictError, GateError, Store and the patch target.
+        orders = (
+            ["test_bulk_edits", "test_nomination_route"],
+            ["test_nomination_route", "test_bulk_edits"],
+        )
+        for layout in ("source-roots", "editable-dist-info", "noneditable-copy"):
+            for order in orders:
+                with self.subTest(layout=layout, order=order), tempfile.TemporaryDirectory() as tmp:
+                    roots, isolated, preamble = self._layout_roots(layout, tmp)
+                    code = preamble + self._RECORD.format(order=order)
+                    result = self._run(code, *roots, isolated=isolated)
+                    self.assertIs(result.pop("patch_target"), True)
+                    for symbol, records in cast(dict[str, list[dict[str, object]]], result).items():
+                        self.assertEqual(len({r["id"] for r in records}), 1, symbol)
+                        for r in records:
+                            self.assertTrue(
+                                Path(str(r["file"])).is_relative_to(_TESTS.parents[1]),
+                                f"{layout} {symbol} origin {r['file']}",
+                            )
+
+    def test_foreign_loaded_first_rejects_either_module_without_mutation(self) -> None:
+        probe = (
+            "import json, sys\n"
+            "import zava_forward.core.store as foreign\n"
+            "def family():\n"
+            "    return {{n: id(m) for n, m in sys.modules.items()\n"
+            "            if n == 'zava_forward' or n.startswith('zava_forward.')}}\n"
+            "before, snap = list(sys.path), family()\n"
+            "try:\n"
+            "    __import__({name!r})\n"
+            "    outcome = 'imported'\n"
+            "except ImportError as exc:\n"
+            "    outcome = str(exc)\n"
+            "print(json.dumps({{'outcome': outcome, 'path': sys.path == before,\n"
+            "    'family': family() == snap,\n"
+            "    'kept': sys.modules['zava_forward.core.store'] is foreign,\n"
+            "    'loaded': {name!r} in sys.modules}}))\n"
+        )
+        for name in ("test_bulk_edits", "test_nomination_route"):
+            with self.subTest(module=name), tempfile.TemporaryDirectory() as tmp:
+                result = self._run(
+                    probe.format(name=name), self._foreign_root(tmp), _TESTS, _CORE_SRC, _AGENTS_SRC
+                )
+            self.assertTrue(str(result["outcome"]).startswith("unsupported layout"), result)
+            for key in ("path", "family", "kept"):
+                self.assertTrue(result[key], key)
+            self.assertFalse(result["loaded"])
 
     def test_original_purge_bootstrap_splits_identity_measured(self) -> None:
         # Measures the pre-fix bootstrap (whole-family sys.modules purge) after a foreign import,

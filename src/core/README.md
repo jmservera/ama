@@ -873,6 +873,20 @@ anything from `sys.modules`, so `ConflictError`, `GateError`, `Store` and patch 
 one identity. A post-import check repeats the foreign-module test. Fresh-process coverage in
 both import orders is in `src/core/tests/test_nomination_bootstrap.py`.
 
+| Layout | Requirement | Result |
+| --- | --- | --- |
+| Editable install | `src/core/src` and `src/agents/src` exposed by a `.pth` or finder, plus `zava-forward-core` distribution metadata (`.dist-info`) | Supported, both orders |
+| Source roots on `PYTHONPATH` | `src/core/src`, `src/agents/src`, `src/core/tests`; no distribution metadata needed for the tests | Supported, both orders |
+| Noneditable copy on the path | Copy not imported before either test module | Supported, source roots win |
+| Any `zava_forward` module already imported from outside `src/` | None can satisfy this | Rejected with `ImportError: unsupported layout`, from either test module, with `sys.path` and `sys.modules` unchanged |
+
+`test_nomination_bootstrap.py` runs each supported layout in both module orders in fresh
+subprocesses and records the file and object id of `ConflictError`, `GateError`, `Store` and the
+`bulk_edits` patch target as seen from both test modules; every symbol must have one id and a file
+under `src/`. A separate test imports a foreign module first and requires either test module to be
+rejected without mutation. A measured copy of the original whole-family purge shows the split
+identities that the rejection prevents.
+
 ## Formal-complaints route boundary (#86)
 
 `complaints_route.py` defines a small receiver boundary and the
