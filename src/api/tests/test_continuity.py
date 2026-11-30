@@ -92,7 +92,7 @@ class Suspension(Base):
             self.service.stop_event.set()
             raise LockFailure("secret detail 50002")
 
-        with mock.patch.object(self.service, "transaction", failing), self.assertLogs(
+        with mock.patch.object(self.service, "_read_connection", failing), self.assertLogs(
             "zava_forward.core.assistants", "WARNING"
         ) as logs:
             self.service._worker()
