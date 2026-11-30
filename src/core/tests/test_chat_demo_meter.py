@@ -81,7 +81,7 @@ class ChatDemoMeterTests(unittest.TestCase):
         self.assertEqual(authority["capability"], chat_demo_meter.TASK)
         self.assertEqual(authority["max_calls"], 1)
         (budget,) = authority["budgets"]
-        self.assertEqual((budget["calls"], budget["tokens"], budget["amount"]), (20, 100000, "1"))
+        self.assertEqual((budget["calls"], budget["tokens"], budget["amount"]), (1000, 10000000, "100"))
         self.assertIn(chat_demo_meter.TASK, target.ai.synthetic_price_capabilities)
         self.assertIn("other", target.ai.synthetic_price_capabilities)
 

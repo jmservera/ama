@@ -21,7 +21,7 @@ TASK = ai_registry.CHAT_TASK
 QUALITY_TASK = "quality-evidence"
 OWNER = "synthetic-demo-owner-" + ai_registry.DEMO_ACTIVATION["accountable_owner"]
 PRICE_SOURCE = "https://azure.microsoft.com/pricing/details/azure-openai/"
-CALLS, TOKENS, AMOUNT = 20, 100000, "1"
+CALLS, TOKENS, AMOUNT = 1000, 10000000, "100"  # generous; chat warns at the limit
 SLOT = timedelta(minutes=15)  # an unsettled reservation holds the model only until its slot ends
 TEMPERATURE = 0  # the evidence call the employee assistant uses
 

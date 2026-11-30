@@ -75,8 +75,9 @@ ALLOWANCE_FALLBACK = (
     "nothing is lost and nothing has been changed."
 )
 SPEND_HELD_FALLBACK = (
-    "The demo spending control is holding AI answers, so no model was called. "
-    "Continue with the ordinary case workflow; nothing is lost and nothing has been changed."
+    "Warning: the demo AI usage limit has been reached, so no model was called for this answer. "
+    "AI resumes when the current 15-minute window ends. Continue with the ordinary case "
+    "workflow; nothing is lost and nothing has been changed."
 )
 UNSTORED_NOTE = (
     "This reply uses rules only. Nothing you typed was saved and no record was changed. "
@@ -96,8 +97,9 @@ ALLOWANCE_NOTE = (
     "A person decides next steps."
 )
 SPEND_HELD_NOTE = (
-    "This reply uses rules only because the demo spending control is holding AI answers, "
-    "so no model was called. No record was changed. A person decides next steps."
+    "Warning: this reply uses rules only because the demo AI usage limit has been reached, "
+    "so no model was called. AI resumes when the current 15-minute window ends. "
+    "No record was changed. A person decides next steps."
 )
 WITHHELD = (
     "That reply was withheld because it asked for an action or exposed content "

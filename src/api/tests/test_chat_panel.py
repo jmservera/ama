@@ -304,7 +304,7 @@ class PanelTests(roles.Matrix):
         self.assertNotIn("assistant is not available", d["reply"])
         self.model = lambda _p: dict(envelope(None, "financial-held"), reason="liability-unknown")
         d = self.ask(tid)[1]
-        self.assertIn("spending control is holding AI answers", d["reply"])
+        self.assertIn("demo AI usage limit has been reached", d["reply"])
         self.assertNotIn("assistant is not available", d["reply"])
         self.assertNotIn("allowance", d["reply"])
 
