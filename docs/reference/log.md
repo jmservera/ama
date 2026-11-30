@@ -15753,3 +15753,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] add | Issue 2311 live-run evidence (Refs #2311)
 
 * Added [issue-2311-live-evidence-2026-11-30.md](research/issue-2311-live-evidence-2026-11-30.md): a task without a data contract is no longer registered; criteria re-proven by 12 focused tests.
+## [2026-11-30] add | Frozen evaluation harness and per-criterion proof (Refs #2312)
+
+* Added [issue-2312-eval-harness-2026-11-30.md](research/issue-2312-eval-harness-2026-11-30.md) for the standalone `eval_harness` module, synthetic manifest and offline runner; criteria 1 to 3 proven by tests, no threshold approval claimed (stays under #108).
