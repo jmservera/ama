@@ -15767,3 +15767,13 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] add | Frozen evaluation harness and per-criterion proof (Refs #2312)
 
 * Added [issue-2312-eval-harness-2026-11-30.md](research/issue-2312-eval-harness-2026-11-30.md) for the standalone `eval_harness` module, synthetic manifest and offline runner; criteria 1 to 3 proven by tests, no threshold approval claimed (stays under #108).
+
+## [2026-11-30] update | Foundry attribution and external ACA catalogue
+
+* Recorded the [project-attribution diagnosis and external registration contract](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue): 18 stored spans with zero project tags failed the actual viewer filter. Corrected trace-only collectors were verified at revisions 255/12 with primary containers and standby controls unchanged.
+* Created and read back five metadata-only external-agent records under D16; rerun reused them without new versions and the actual Foundry catalogue displayed all five. Documented conditional post-deploy initialization, direct-ARM use, explicit failure handling and preview feature limits in the [deployment guide](../../infra/README.md#foundry-trace-queries).
+* A fresh bounded synthetic operation contains actual project/agent-attributed workflow and model spans; its first attempt failed. Detail-view acceptance, a successful proposal and publication gates are not yet claimed. ACA execution remains; no hosted runtime, message capture or new provider authority was introduced.
+
+## [2026-11-30] update | Actual external-agent trace detail verified
+
+* Opened operation `864edc163e6c4cdd8d847bcf0515e29e` in the signed-in Foundry agent trace detail and verified trajectory, stable agent ID, exact project ID and timeout metadata. A point-in-time Insights query found 18 stored spans, all project-tagged, two agent-ID matches and two model spans. The task failed after two permitted attempts; the portal's Completed aggregate, zero displayed tokens and No price do not establish a successful proposal, zero consumption or cost. Updated the [runbook](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue) and index; publication evidence remains pending.

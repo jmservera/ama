@@ -17,6 +17,7 @@ param storageAccountName string
 param foundryEndpoint string
 param openAiEndpoint string
 param foundryProjectName string
+param foundryProjectResourceId string
 param modelDeploymentNames object
 param modelVersions object
 param keyVaultUri string
@@ -179,6 +180,24 @@ var telemetryEnv = enableAgentTelemetry ? [
 ] : []
 var collectorConfig = {
   receivers: { otlp: { protocols: { http: { endpoint: '127.0.0.1:4318' } } } }
+  processors: {
+    'resource/foundry': {
+      attributes: [
+        { key: 'microsoft.foundry.project.id', value: foundryProjectResourceId, action: 'upsert' }
+      ]
+    }
+    'transform/foundry': {
+      error_mode: 'propagate'
+      trace_statements: [{
+        context: 'span'
+        statements: [
+          'set(attributes["gen_ai.agent.id"], attributes["gen_ai.agent.name"]) where attributes["gen_ai.operation.name"] == "invoke_workflow" and IsString(attributes["gen_ai.agent.name"])'
+          'set(name, Concat(["invoke_agent", attributes["gen_ai.agent.name"]], " ")) where attributes["gen_ai.operation.name"] == "invoke_workflow" and IsString(attributes["gen_ai.agent.name"])'
+          'set(attributes["gen_ai.operation.name"], "invoke_agent") where attributes["gen_ai.operation.name"] == "invoke_workflow" and IsString(attributes["gen_ai.agent.name"])'
+        ]
+      }]
+    }
+  }
   exporters: {
     azuremonitor: {
       connection_string: appInsightsConnectionString
@@ -188,7 +207,7 @@ var collectorConfig = {
   service: {
     extensions: ['azureauth']
     pipelines: {
-      traces: { receivers: ['otlp'], exporters: ['azuremonitor'] }
+      traces: { receivers: ['otlp'], processors: ['resource/foundry', 'transform/foundry'], exporters: ['azuremonitor'] }
       metrics: { receivers: ['otlp'], exporters: ['azuremonitor'] }
     }
   }

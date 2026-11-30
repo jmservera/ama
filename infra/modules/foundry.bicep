@@ -168,3 +168,4 @@ output modelVersions object = {
   capable: '${deployments[length(deployments) > 1 ? 1 : 0].model}-${deployments[length(deployments) > 1 ? 1 : 0].version}'
 }
 output projectName string = project.name
+output projectId string = project.id

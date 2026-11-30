@@ -36,6 +36,7 @@ private production profile. They do not authorize deployment.
 * `scripts/configure-m365-provisioner-app.sh`: delegated Graph permissions for the app the m365 CLI uses to set up SharePoint and Teams.
 * `scripts/grant-sharepoint-access.sh`: optional Graph `Sites.Selected` grant for the SharePoint evidence store.
 * `scripts/deploy.py`: image-preserving infrastructure what-if/deploy wrapper; see [Orchestrator image selection](#orchestrator-image-selection-322).
+* `scripts/foundry_agents.py`: idempotent metadata-only registration of the five ACA assistants in Foundry; no hosted runtime or agent invocation.
 * `scripts/private-cutover-proof.py`, `cutover-proof.Dockerfile`: bounded
   synthetic SQL/private-ingress proof inside the ama VNet and explicit public
   direct-ingress acceptance probes.
@@ -86,8 +87,43 @@ for the content exclusions, private ingestion path and unchanged worker gates.
 On 2026-11-30 the owner approved retaining public access on
 `aif-cutover-test-rzsrg` for the demo. Azure readback confirmed `Enabled`,
 ACL `Allow` and `disableLocalAuth: true`; the authenticated project agent-list
-request succeeded. The project currently returned an empty agent list, which
-does not prove that application-managed agents are sending traces.
+request succeeded. Its initially empty catalogue was subsequently populated
+with five metadata-only external-agent records under D16; all five appeared
+in the signed-in Foundry Agents page. The catalogue does not prove execution.
+
+The collectors add the exact Foundry project ARM ID to traces and adapt
+existing named workflow spans to `invoke_agent` with a stable `gen_ai.agent.id`.
+This ID matches each external registration's `otel_agent_id`. Application
+instrumentation, metrics and execution controls are unchanged. An actual
+operation excluded by the viewer had 18 stored spans but zero project tags;
+enabling transport alone was insufficient. See
+[attribution and catalogue evidence](monitoring-runbooks.md#foundry-attribution-and-external-catalogue).
+
+`scripts/deploy.py --apply` queries the deployment output
+`foundryExternalAgentProjectEndpoint` after a successful ARM deployment and
+initializes matching external records. The output is empty unless applications,
+API AI and agent telemetry are all enabled. What-if and dry-run do not register.
+Matching external records are reused; mismatched kind/ID records are never
+overwritten. If registration fails, the wrapper exits with failure and explains
+that infrastructure remains deployed. Correct permissions/network access and
+retry the idempotent helper; this is not an automatic rollback.
+
+For a direct ARM deployment, perform the same post-deployment initialization:
+
+```bash
+FOUNDRY_PROJECT_ENDPOINT=$(az deployment group show --resource-group ama \
+  --name main --query properties.outputs.foundryExternalAgentProjectEndpoint.value -o tsv)
+python3 infra/scripts/foundry_agents.py --project-endpoint "$FOUNDRY_PROJECT_ENDPOINT"
+```
+
+Run only when that output is nonempty and registration is intended. The helper
+restricts endpoints to HTTPS Azure AI Services project URLs and uses Azure CLI
+Entra authentication with API `v1` and `ExternalAgents=V1Preview`. It creates
+metadata only; the existing workbench retains invocation and approval authority.
+Current [external-agent limitations](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent)
+exclude human evaluation and AI red teaming. Retaining ACA is sufficient for
+catalogue/traces; hosted-agent lifecycle or other evaluation requirements need
+separate assessment.
 
 Fresh projects use connection name `application-insights`. Before redeploying
 a project with a portal-created connection, discover its name and set
@@ -335,7 +371,10 @@ python3 infra/scripts/deploy.py --resource-group ama --registry <registry-name> 
 Review the printed choice and what-if, then repeat with `--apply`. Discovery
 runs again before applying; it is not an atomic lock on changing jobs/tags.
 For a reviewed rollout, pin the same explicit digest in both commands.
-The helper neither builds images nor creates/deletes resource groups.
+The helper neither builds images nor creates/deletes resource groups. A successful
+`--apply` also runs the conditional Foundry metadata initialization described
+[above](#foundry-trace-queries); failure there preserves the deployed infrastructure
+but fails initialization.
 Application image builds still use only `src/` as context. Pipeline #138
 integration remains separate; these are offline-tested semantics, not evidence
 of an Azure rollout.

@@ -18,7 +18,7 @@ Make Foundry reachable for the owner's demo through a separate default-off Bicep
 
 Planning is complete. The owner-approved D10 collector updates are deployed and verified. Actual correlated agent spans are stored; the signed-in Foundry detail view remains an acceptance check.
 
-Actual correlated workflow/model spans are now stored for one bounded synthetic invocation, which ended with two timeout attempts. The owner requires merging current main before any further Azure deployment; Foundry detail-view proof and publication remain.
+Main integration is complete at merge `9f637d7bd`. Under D16, corrected collectors are ready at API revision 255 and worker revision 12, preserving primary containers. Five external registrations are visible. The new exact operation appears in both project and agent Traces; its detail shows matching metadata and two timeout attempts. All 119 affected source checks passed. Publication remains; no runtime migration occurred.
 
 ### What You May Not Know
 
@@ -49,7 +49,7 @@ flowchart LR
     class collector,foundry,insights changed
 ```
 
-Existing application spans remain unchanged. P04 alters Foundry reachability only. P05 makes the collector route and the actual publisher scopes explicit; P06 proves the result.
+Application instrumentation remains unchanged. P04 alters Foundry reachability only. P05 makes the collector route and publisher scopes explicit. P06 adds sink-side project attribution, maps bounded workflow spans to external-agent conventions, registers metadata and proves the result.
 
 <!-- rpi:phase id=P04 -->
 ### [x] P04: Make demo Foundry access explicit
@@ -164,6 +164,9 @@ Requirements:
 Details:
 * Use an existing registered demo assistant through its authorized path, with one bounded invocation and no new queue/model authority. Do not substitute fabricated spans for an actual agent execution.
 * Query requests/dependencies for the actual correlation ID; report log-table counts separately. Inspect Foundry after user browser sign-in, allowing bounded ingestion delay. Do not claim portal acceptance from CLI queries alone.
+* The completed hosting research W17/W19 proves a project-attribution gap: the actual operation has 18 stored spans, zero project-tagged, four GenAI and two agent-named. Correct attribution must be reproducible in the existing collector path without content capture or application/worker authority changes.
+* D16 is approved for a new tracing-only live rollout, external registrations of the five actual released API assistants and one bounded synthetic verification. Preserve primary containers, current controls and fresh shared-app concurrency checks; do not create hosted/prompt runtimes.
+* The deployment CLI conditionally initializes external registrations after successful ARM deployment. Matching records are reused; non-external or mismatched records fail without overwrite. Direct ARM users run the same registration helper explicitly. Registration failure does not roll back infrastructure and must fail initialization.
 * Preserve [docs/prds/zava-forward-retrofit-programme-demonstrator.md](../../../docs/prds/zava-forward-retrofit-programme-demonstrator.md) `FR-036`, `CON-009/AC-057`; trace proof does not satisfy all full-workflow requirements or human review.
 * Commit implementation and original evidence, run the full gate on a clean exact-head worktree with the restored pinned tools and fresh external output, then fetch main and verify its receipt. Obtain independent exact-head review before the approved push; create the origin PR and observe applicable hosted checks. No merge is authorized.
 * If current main advances without source overlap, use only the runner's documented receipt-validation protocol; never silently rebase or force-push.
@@ -171,6 +174,7 @@ Details:
 References:
 * [src/README.md](../../../src/README.md) local RPI gate and hosted coverage.
 * Original parent Review and this research; user push/PR authorization.
+* [.copilot-tracking/research/2026-11-30/agent-hosting-options-research.md](../../research/2026-11-30/agent-hosting-options-research.md), C7-C9 and W12-W20: current project filter, stable external-agent matching and hosting boundaries.
 
 Dependencies:
 * `P04-T01`, `P05-T02`; browser sign-in and authorized agent execution.
@@ -193,16 +197,17 @@ Dependencies:
 | D10 | Tracing-only update of collectors on the two shared demo apps | Approved | User | Owner approved the exact two-app collector rollout after source validation and a fresh concurrency check | Preserve application images/settings and avoid overlapping concurrent deployments |
 | D11 | Default-off, development-profile-only public Foundry flag | Selected | Agent | Explicit demo-only request and existing guard patterns | Preserve private production/pilot defaults |
 | D12 | Existing OTLP pipeline with supported managed-identity authenticator | Selected | Agent | Research W10 image/config validation and W6 missing publisher scopes | No new direct SDK enrichment, prompt capture or queue activation |
+| D16 | Corrected tracing-only live metadata rollout and real external registrations | Approved | User | Owner selected repair-and-register | Retain ACA images/task controls; no runtime migration, then verify one bounded real synthetic run |
 
 ## Planning Readiness and Next Step
 
 | Field | Record |
 |---|---|
-| Planning execution and readiness | Complete; P04/P05 implemented. P06 waits for actual correlated agent spans and Foundry detail-view evidence |
+| Planning execution and readiness | P04/P05 implemented. D16 collectors, five registrations and actual project/agent trace detail are verified; full/independent/hosted publication evidence remains |
 | Decision participation | Agent-owned automatic session; exceptional live changes remain user-owned |
 | Latest critique | Skipped, inherited child default; original critique preserved |
 | Relevant research | [.copilot-tracking/research/2026-11-30/agent-trace-ingestion-research.md](../../research/2026-11-30/agent-trace-ingestion-research.md) |
-| Next action | Automatic parent continues P06-T01; verify real traffic, Foundry rendering and publication gates |
+| Next action | Commit the final candidate and original evidence, run the full exact-head gate, obtain independent assessment, then perform the authorized push/PR and observe hosted checks |
 
 ## Goals
 

@@ -207,6 +207,8 @@ def deployment_command(args: argparse.Namespace, image: str, verb: str) -> list[
         args.resource_group,
         "--template-file",
         str(INFRA / "main.bicep"),
+        "--name",
+        "main",
         "--parameters",
         args.parameters,
     ]
@@ -310,7 +312,33 @@ def main() -> int:
                 flush=True,
             )
         command = deployment_command(args, image, "create" if args.apply else "what-if")
-        return subprocess.run(command, check=False).returncode
+        result = subprocess.run(command, check=False)
+        if result.returncode or not args.apply:
+            return result.returncode
+        endpoint = az_json(
+            "deployment",
+            "group",
+            "show",
+            "--resource-group",
+            args.resource_group,
+            "--name",
+            "main",
+            "--query",
+            "properties.outputs.foundryExternalAgentProjectEndpoint.value",
+        )
+        if not isinstance(endpoint, str):
+            raise DeploymentError("Missing Foundry registration output after deployment.")
+        if endpoint:
+            from foundry_agents import RegistrationError, register
+
+            try:
+                register(endpoint)
+            except RegistrationError as exc:
+                raise DeploymentError(
+                    f"Post-deployment Foundry metadata initialization failed: {exc}. "
+                    "Infrastructure remains deployed; retry the idempotent registration CLI."
+                ) from exc
+        return 0
     except (DeploymentError, OSError) as exc:
         print(f"Deployment stopped: {exc}", file=sys.stderr)
         return 1

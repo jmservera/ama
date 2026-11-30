@@ -477,6 +477,7 @@ module apps 'modules/containerapps.bicep' = if (deployApplications || deployEnvi
     foundryEndpoint: foundry.outputs.endpoint
     openAiEndpoint: foundry.outputs.openAiEndpoint
     foundryProjectName: foundry.outputs.projectName
+    foundryProjectResourceId: foundry.outputs.projectId
     modelDeploymentNames: foundry.outputs.modelDeploymentNames
     modelVersions: foundry.outputs.modelVersions
     keyVaultUri: 'https://${keyvault.outputs.name}${environment().suffixes.keyvaultDns}'
@@ -814,6 +815,10 @@ output iotHubEventHubNamespaceFqdn string = iotHub.outputs.eventHubNamespaceFqdn
 output iotHubEventHubName string = iotHub.outputs.eventHubCompatibleName
 output iotHubRoutingEnabled bool = iotHub.outputs.routingEnabled
 output foundryEndpoint string = foundry.outputs.endpoint
+@description('Nonempty only for deployed AI-enabled apps with telemetry. The deployment CLI initializes external-agent metadata, never hosted runtimes.')
+output foundryExternalAgentProjectEndpoint string = enableAgentTelemetry && enableApiAi && deployApplications
+  ? 'https://aif-${prefix}-${unique}.services.ai.azure.com/api/projects/${foundry.outputs.projectName}'
+  : ''
 output identityPrincipalIds object = identity.outputs.principalIds
 output logAnalyticsWorkspace string = monitoring.outputs.workspaceName
 output operationsWorkbookId string = operationalMonitoring.outputs.workbookId

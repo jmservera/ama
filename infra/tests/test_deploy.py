@@ -13,6 +13,14 @@ PLACEHOLDER = "mcr.microsoft.com/k8se/quickstart:latest"
 CURRENT = "example.azurecr.io/zava-forward-orchestrator@sha256:abc123"
 REGISTRY = [{"name": "example", "loginServer": "example.azurecr.io"}]
 REPOSITORIES = ["zava-forward-orchestrator"]
+PROJECT = "https://fixture.services.ai.azure.com/api/projects/project"
+AGENTS = (
+    "assessment-preparation",
+    "funding-evidence",
+    "quality-evidence",
+    "stock-prioritisation",
+    "works-resident-coordination",
+)
 
 FAKE_AZ = """
 import json
@@ -50,6 +58,90 @@ def job(suffix: str, image: str, prefix: str = "forward-test") -> dict:
 
 
 class DeployTests(unittest.TestCase):
+    def test_apply_reuses_matching_external_registrations_without_writes(self):
+        responses = [reply("deployment group create"), reply("deployment group show", PROJECT)]
+        responses += [
+            reply("rest", {"name": name, "kind": "external", "otel_agent_id": name})
+            for name in AGENTS
+        ]
+        result, calls = self.run_deploy(responses, "--apply", "--orchestrator-image", CURRENT)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rest = [call for call in calls if call[0] == "rest"]
+        self.assertEqual(len(rest), 5)
+        self.assertTrue(all(call[call.index("--method") + 1] == "get" for call in rest))
+        self.assertTrue(all("--body" not in call for call in rest))
+
+    def test_apply_creates_only_external_metadata_and_reads_it_back(self):
+        responses = [reply("deployment group create"), reply("deployment group show", PROJECT)]
+        for name in AGENTS:
+            record = {"name": name, "kind": "external", "otel_agent_id": name}
+            responses.extend(
+                [
+                    reply("rest", error="ERROR: Not Found", code=1),
+                    reply("rest", record),
+                    reply("rest", record),
+                ]
+            )
+        result, calls = self.run_deploy(responses, "--apply", "--orchestrator-image", CURRENT)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        posts = [
+            call
+            for call in calls
+            if call[0] == "rest" and call[call.index("--method") + 1] == "post"
+        ]
+        self.assertEqual(len(posts), 5)
+        for call, name in zip(posts, AGENTS, strict=True):
+            body = json.loads(call[call.index("--body") + 1])
+            self.assertEqual(body["definition"], {"kind": "external", "otel_agent_id": name})
+            self.assertEqual(set(body), {"description", "definition"})
+            self.assertIn("Foundry-Features=ExternalAgents=V1Preview", call)
+            self.assertIn("/versions?api-version=v1", call[call.index("--url") + 1])
+
+    def test_registration_failure_or_collision_never_overwrites_an_agent(self):
+        failures = [
+            reply("rest", error="ERROR: Forbidden", code=1),
+            reply("rest", {"name": AGENTS[0], "kind": "prompt", "otel_agent_id": None}),
+            reply("rest", {"name": AGENTS[0], "kind": "external", "otel_agent_id": "other"}),
+            reply("rest", [None]),
+        ]
+        for failure in failures:
+            with self.subTest(failure=failure):
+                result, calls = self.run_deploy(
+                    [
+                        reply("deployment group create"),
+                        reply("deployment group show", PROJECT),
+                        failure,
+                    ],
+                    "--apply",
+                    "--orchestrator-image",
+                    CURRENT,
+                )
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("Infrastructure remains deployed", result.stderr)
+                self.assertFalse(any("--body" in call for call in calls if call[0] == "rest"))
+
+    def test_disabled_registration_output_does_not_call_foundry(self):
+        result, calls = self.run_deploy(
+            [reply("deployment group create"), reply("deployment group show", "")],
+            "--apply",
+            "--orchestrator-image",
+            CURRENT,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(any(call[0] == "rest" for call in calls))
+
+    def test_invalid_project_endpoint_never_receives_credentials(self):
+        for endpoint in ("https://example.invalid/api/projects/project", PROJECT + "?token=x"):
+            with self.subTest(endpoint=endpoint):
+                result, calls = self.run_deploy(
+                    [reply("deployment group create"), reply("deployment group show", endpoint)],
+                    "--apply",
+                    "--orchestrator-image",
+                    CURRENT,
+                )
+                self.assertEqual(result.returncode, 1)
+                self.assertFalse(any(call[0] == "rest" for call in calls))
+
     def run_deploy(
         self,
         responses: list[dict],
@@ -273,24 +365,32 @@ class DeployTests(unittest.TestCase):
                         if image == PLACEHOLDER:
                             responses.append(reply("acr list", []))
                         options = ("--apply",) if action == "create" else ()
+                        requested = [*responses, reply(f"deployment group {action}")]
+                        if action == "create":
+                            requested.append(reply("deployment group show", ""))
                         result, calls = self.run_deploy(
-                            [*responses, reply(f"deployment group {action}")],
+                            requested,
                             "--orchestrator-image",
                             explicit,
                             *options,
                         )
                         self.assertEqual(result.returncode, 0, result.stderr)
+                        deployment_calls = calls[:-1] if action == "create" else calls
+                        if action == "create":
+                            self.assertEqual(calls[-1][:3], ["deployment", "group", "show"])
                         self.assertEqual(
                             [
                                 call[: len(response["command"])]
-                                for call, response in zip(calls[:-1], responses, strict=True)
+                                for call, response in zip(
+                                    deployment_calls[:-1], responses, strict=True
+                                )
                             ],
                             [response["command"] for response in responses],
                         )
-                        self.assertEqual(len(calls), len(responses) + 1)
-                        self.assertEqual(calls[-1][:3], ["deployment", "group", action])
+                        self.assertEqual(len(calls), len(requested))
+                        self.assertEqual(deployment_calls[-1][:3], ["deployment", "group", action])
                         self.assertEqual(
-                            calls[-1][-2:],
+                            deployment_calls[-1][-2:],
                             ["--parameters", f"orchestratorImage={image}"],
                         )
                         source = (

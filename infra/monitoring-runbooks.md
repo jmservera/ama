@@ -1,7 +1,7 @@
 ---
 title: Monitoring candidates and operator runbooks
 description: Source-only alert catalogue, proposed routing, safe responses and unresolved monitoring acceptance
-ms.date: 2026-11-18
+ms.date: 2026-11-30
 ms.topic: how-to
 ---
 
@@ -82,8 +82,9 @@ Public Foundry browsing and public monitoring queries have separate switches;
 ingestion still uses private connectivity. Deployment configuration and an
 empty successful query are not proof of stored agent spans or portal rendering.
 
-Only service/version/environment/SDK resources and closed operation, capability,
-method, status and error classifications are emitted. No host/user/process
+Only service/version/environment/SDK resources, the deployment's Foundry project
+resource ID and closed operation, capability, method, status and error
+classifications are emitted. No host/user/process
 detectors, SQL text, dynamic HTTP paths, payloads, prompts, completions, model
 reasoning, exception events, business identifiers or hashes of them are added.
 W3C propagation accepts bounded version-00 `traceparent` only; no baggage or
@@ -99,6 +100,55 @@ traffic separate from the supplied resource. No exporter was started in that
 inspection. Do not patch private vendor globals or assert that deleting resource
 attributes suppresses its envelope metadata. An Azure collector/backend route
 needs separate compatibility and privacy verification.
+
+### Foundry attribution and external catalogue
+
+ACA execution can remain on ACA. Foundry
+[external registration](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent)
+links agent metadata and telemetry; it does not host, proxy or invoke the runtime.
+The five catalogue records identify the actual assistant capabilities, not the
+research role agents. Foundry's catalogue status is not worker activation,
+release approval or a successful model result.
+
+The trace-only collector processor adds the exact
+`microsoft.foundry.project.id` ARM resource ID. For named application workflow
+spans it sets `gen_ai.agent.id` to the capability, changes the span name to
+`invoke_agent <capability>` and sets `gen_ai.operation.name=invoke_agent`.
+The registration's `otel_agent_id` must match that stable ID. Metrics retain
+their existing conventions. Processor errors propagate rather than silently
+discarding attribution.
+
+On 2026-11-30, the actual Foundry viewer query excluded an existing operation
+with 18 stored spans because none carried project attribution; four were
+GenAI and two carried an agent name. Query permissions, transport, project
+matching and agent matching are separate checks. Historical spans are not
+retroactively corrected by a collector update.
+
+Under owner-approved D16, corrected collectors were read back at API revision
+255 and standby worker revision 12 with primary containers unchanged. All five
+external records were created, read back and reused without new versions on
+rerun. They are visible in the Foundry Agents catalogue. A new bounded synthetic
+operation `864edc163e6c4cdd8d847bcf0515e29e` contains actual project-attributed
+`invoke_agent stock-prioritisation` and `chat` spans. A point-in-time query found
+18 stored spans, all 18 project-tagged, two agent-ID matches and two model spans.
+The signed-in Foundry agent trace detail opened its trajectory and metadata:
+matching project/agent IDs, two chat calls and timeout errors were visible.
+The task ended failed after two permitted attempts. The viewer's aggregate
+Completed label and zero displayed tokens do not prove a successful proposal,
+zero consumption or measured cost; it displayed No price.
+
+The existing deployment wrapper performs conditional, idempotent registration
+after successful deployment. See [the deployment guide](README.md#foundry-trace-queries)
+for the direct-ARM command and failure behavior. The REST contract uses API
+`v1` and explicitly opts into `ExternalAgents=V1Preview`; conflicts with existing
+non-external records fail without overwrite.
+
+External registration supports agent traces and eligible trace-based evaluation.
+It does not currently support Foundry human evaluation or AI red teaming
+(Microsoft guide checked 2026-11-30). Message content remains excluded, so these
+traces alone do not prove conversational quality. Native hosted sessions,
+runtime endpoints or other evaluation requirements need a separate hosting
+decision; they are not required to populate this catalogue and trace viewer.
 
 ### Coverage and evidence matrix
 

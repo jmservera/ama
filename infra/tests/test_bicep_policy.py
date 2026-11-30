@@ -1398,6 +1398,8 @@ class BicepPolicyTests(unittest.TestCase):
                 enableAgentTelemetry=enabled,
                 identityClientIds={"api": "api-client", "agents": "worker-client"},
                 appInsightsConnectionString="InstrumentationKey=synthetic",
+                foundryProjectResourceId="/subscriptions/fixture/resourceGroups/fixture/providers/"
+                "Microsoft.CognitiveServices/accounts/fixture/projects/fixture",
             )
             self.assertEqual(len(rendered["containers"]), 2 if enabled else 1)
             primary = rendered["containers"][0]
@@ -1428,6 +1430,49 @@ class BicepPolicyTests(unittest.TestCase):
                 {"http": {"endpoint": "127.0.0.1:4318"}},
             )
             self.assertEqual(set(config["service"]["pipelines"]), {"traces", "metrics"})
+            self.assertEqual(
+                config["processors"]["resource/foundry"]["attributes"],
+                [
+                    {
+                        "key": "microsoft.foundry.project.id",
+                        "value": "/subscriptions/fixture/resourceGroups/fixture/providers/"
+                        "Microsoft.CognitiveServices/accounts/fixture/projects/fixture",
+                        "action": "upsert",
+                    }
+                ],
+            )
+            self.assertEqual(
+                config["service"]["pipelines"]["traces"]["processors"],
+                ["resource/foundry", "transform/foundry"],
+            )
+            self.assertNotIn("processors", config["service"]["pipelines"]["metrics"])
+            self.assertEqual(config["processors"]["transform/foundry"]["error_mode"], "propagate")
+
+    def test_external_registration_output_requires_deployed_ai_and_telemetry(self) -> None:
+        value = self.main["outputs"]["foundryExternalAgentProjectEndpoint"]["value"]
+        context = {
+            "resourceGroup": lambda: SimpleNamespace(
+                id="/subscriptions/fixture/resourceGroups/ama"
+            ),
+            "uniqueString": lambda *args: "fixture",
+            "reference": lambda *args: SimpleNamespace(
+                outputs=SimpleNamespace(projectName=SimpleNamespace(value="project"))
+            ),
+        }
+        for telemetry, ai, deployed in product((False, True), repeat=3):
+            parameters = {
+                **self.defaults,
+                "enableAgentTelemetry": telemetry,
+                "enableApiAi": ai,
+                "deployApplications": deployed,
+            }
+            endpoint = evaluate(value, parameters, self.main["variables"], context)
+            if telemetry and ai and deployed:
+                self.assertRegex(
+                    endpoint, r"^https://aif-.+\.services\.ai\.azure\.com/api/projects/project$"
+                )
+            else:
+                self.assertEqual(endpoint, "")
 
     def test_runtime_publisher_scopes_follow_enabled_workloads_only(self) -> None:
         foundry = module_template(self.main, "foundry")

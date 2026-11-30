@@ -11,7 +11,7 @@ ms.date: 2026-11-30
 * Declared invocation scope: full plan.
 * Completed scope markers: `P04`, `P04-T01`, `P05`, `P05-T01`, `P05-T02`.
 * All remaining active-plan markers: `P06`, `P06-T01`.
-* Status basis: live Foundry access, authenticated collectors and actual correlated GenAI spans are verified. The assistant exhausted its two permitted attempts with timeouts; Foundry detail-view evidence and publication remain.
+* Status basis: live Foundry access, authenticated collectors, five external registrations and actual correlated project/agent trace detail are verified. The assistant exhausted its two permitted attempts with timeouts; publication remains.
 
 ## Metadata
 
@@ -21,7 +21,7 @@ ms.date: 2026-11-30
 
 ## Execution Summary
 
-Foundry allows public access under Entra. The authenticated collectors and scoped workload publisher roles are deployed; API revision 253 and worker revision 11 are ready with unchanged primary containers. A normal health request produced a matching stored span. The signed-in Foundry Traces page queries without an access error but has no project traces. Actual agent ingestion remains unverified.
+Foundry allows public access under Entra. Main is merged. The first actual assistant operation lacked project attribution and ended with two timeouts. D16 subsequently authorized metadata correction. Source-derived collectors are ready at API revision 255 and worker revision 12, preserving primary containers; five external-agent records are visible. A fresh real invocation now appears in Foundry's agent trace detail with matching project/agent IDs and two timeout attempts. All 119 affected infrastructure/deployment checks passed; publication remains.
 
 ## Completed Work
 
@@ -69,6 +69,34 @@ Foundry allows public access under Entra. The authenticated collectors and scope
 * The Foundry project view still needs detail-view proof. Its query request has `query` and `params` fields; inspect its actual filtering before changing trace metadata.
 * Owner requested merging current main before any further Azure deployment. Commit the session-owned work, merge latest `origin/main` without rebasing or force-pushing, preserve both sides of knowledge-base updates, and rerun affected validation before another rollout.
 
+### Main integration and hosting findings (`P06-T01`, incomplete)
+
+* The session-owned implementation/evidence was committed as `e9cc0cd90`. Regular merge `9f637d7bd` includes main `25b617e12`; the index conflict retained both tracing and employee-led demo entries. No history rewrite or subsequent Azure deployment occurred.
+* One post-merge run of Bicep policy, container contract, network posture and monitoring tests passed all 100 cases in 86.822 seconds. This is focused integration evidence, not a full publication receipt.
+* [.copilot-tracking/research/2026-11-30/agent-hosting-options-research.md](../../research/2026-11-30/agent-hosting-options-research.md) completed the ACA/Foundry comparison. Microsoft documents metadata-only external registration; the actual project menu exposes it. Keep existing ACA execution, SQL fences and standby controls.
+* A successful count-only query of the prior exact operation returned 18 stored spans, zero exact project-attributed, four GenAI and two agent-named spans. The captured project query requires positive project/GenAI/matching-agent counts. Stable external-agent IDs and the documented operation convention are separately needed for agent-scoped registration.
+* At advisory closeout, P06 included the measured gap and completed main merge; D16 was still pending. No registration, runtime, evaluation or additional inference had then been created.
+
+### Approved project attribution and external registrations (`P06-T01`, incomplete)
+
+* The owner selected `repair-and-register` for D16. This authorized metadata-only collector correction, five real external registrations and one bounded synthetic check, not hosted execution or new provider authority.
+* Collector traces now carry the exact `microsoft.foundry.project.id`. Existing named workflow spans receive a stable capability ID, `invoke_agent` operation and matching span name. Metrics are unchanged; transformation errors propagate. No message content or new SDK instrumentation is enabled.
+* [infra/scripts/foundry_agents.py](../../../infra/scripts/foundry_agents.py) performs conditional, idempotent metadata initialization. It verifies name/kind/ID, creates only after a confirmed missing-record response and refuses mismatched existing records. [infra/scripts/deploy.py](../../../infra/scripts/deploy.py) calls it only after a successful enabled deployment; initialization errors fail explicitly while infrastructure remains deployed.
+* Offline validation with the pinned real collector passed. The first combined 95-test run failed one old deployment fixture in six subcases; the corrected deployment suite passed 26 tests. Two long helper strings failed E501, then were corrected without changing behavior. Final CI-style lint passed; 28 deployment/output cases passed in 15.532 seconds.
+* Fresh guarded rollout found API revision 254 and worker revision 11 ready. Scoped publisher grants remained present. Corrected collectors read back exactly at API revision 255 and worker revision 12; both primary containers were unchanged. No network opening or full-template deployment was needed.
+* The actual project accepted and returned all five metadata-only external registrations: assessment-preparation, funding-evidence, quality-evidence, stock-prioritisation and works-resident-coordination. Each POST and subsequent GET matched the intended external kind and stable ID.
+* Browser request-context inspection encountered an unsupported cookie protocol method. In-page fetch remains the ordinary authenticated path; its first inspection had an `ok` property/method mismatch. These tooling failures do not establish an expired session or missing registry permissions. No new synthetic invocation has yet occurred.
+
+### Real post-fix trace and detail view (`P06-T01`, publication incomplete)
+
+* Fresh authenticated registry read confirmed the five releases in force, no global disablement, two maximum calls per request and depth one. Existing proposals on the original case were not reset or retried.
+* One D16-authorized `stock-prioritisation` invocation used the existing synthetic case `ZF-2025-0147`: HTTP 202, task `9fce8a453972cd390f24b47fbb6bcad4de3ea1316ab300d9d6851147fc75db28`, correlation `864edc163e6c4cdd8d847bcf0515e29e`. Its terminal state is failed after two attempts; no further invocation or authority change occurred.
+* The first metadata query failed because its projection used a reserved Kusto alias. The corrected bounded query succeeded. A subsequent count query found 18 stored spans, all 18 project-attributed, two matching agent IDs and two model-call spans.
+* The actual Foundry external-agent Traces table lists that exact correlation. Its detail dialog displayed the trajectory, two chat calls and four errors. Selecting a failed workflow span showed `error.type=timeout`, matching agent name/ID, `invoke_agent`, exact project ID and empty events. This verifies actual collector transformation and viewer rendering, not just configuration.
+* The actual project Traces page also lists the exact correlation and `stock-prioritisation`. Its zero-token/$0.00 display is not reconciled billing evidence, just as the agent view's No price is not actual cost.
+* The portal builds a completed aggregate root and displayed zero tokens/No price. These are not evidence of a successful proposal, zero provider consumption or measured cost. Stored-count and viewer-count observations remain separate.
+* The final affected Bicep/deployment/container/network/monitoring suite passed all 119 cases in 110.902 seconds. Main remained `25b617e12` on fresh fetch. The original critique/Review and all prior failed outcomes are preserved.
+
 ## Business Alignment
 
 * None.
@@ -91,7 +119,17 @@ Foundry allows public access under Entra. The authenticated collectors and scope
 | Authorized assistant enablement | P06-T01 prerequisite | Passed | Owner signed in; five releases in force and existing bounded authority retained for the completed invocation |
 | Actual correlated GenAI ingestion | P06-T01 partial acceptance | Passed | Exact operation contains two workflow and two model-call spans; terminal task failed after two timeout attempts |
 | Successful assistant proposal | P06-T01 invocation outcome | Failed | Existing bounded task exhausted two attempts with timeout; no controls changed or further invocation made |
-| Agent ingestion and full publication gate | P06 | Unavailable | Not yet executed; subsequent plan task |
+| Post-merge affected infrastructure checks | P06 integration | Passed | 100 Bicep/collector/network/monitoring tests; 86.822 seconds |
+| Exact operation eligibility counts | P06 attribution diagnosis | Passed | 18 stored, 0 project-tagged, 4 GenAI, 2 agent-named; fails observed project-view condition |
+| Corrected collector config | P06 metadata | Passed | Real pinned collector offline validation; trace-only processors and propagated errors |
+| Registration/deployment/output checks | P06 metadata | Passed | 28 cases; CI-style Ruff passed after two E501 corrections |
+| Guarded metadata rollout | P06 metadata | Passed | Ready revisions 255/12; exact collector readback and preserved primary containers |
+| External registrations | P06 catalogue | Passed | Five create responses and GET readbacks matched external kind and capability IDs |
+| Final affected infrastructure/deployment suite | P06 source | Passed | 119 cases; 110.902 seconds |
+| Fresh correlated attribution | P06 live | Passed | 18 stored and project-tagged spans; two agent-ID matches and two model spans |
+| Actual Foundry agent detail | P06 viewer | Passed | Exact trace, trajectory and project/agent/timeout metadata displayed |
+| Fresh assistant proposal | P06 execution outcome | Failed | Two permitted attempts; actual timeout errors visible, no successful proposal claimed |
+| Full publication gate | P06 publication | Unavailable | No final full receipt, independent assessment or hosted result yet |
 | Prose detector | Updated Markdown evidence | Unavailable | Configured detector root unset; no installed sloptrim detector found |
 
 ## Pre-Review Reconciliation
@@ -103,7 +141,7 @@ Foundry allows public access under Entra. The authenticated collectors and scope
 
 ## Blockers
 
-* `P06-T01`: actual stored agent spans are verified; Foundry detail-view acceptance remains unverified. Merge current main before any further Azure deployment.
+* `P06-T01`: actual corrected trace/detail view is verified; full receipt, independent assessment and authorized push/PR/hosted evidence remain incomplete.
 
 ## Remaining Work
 
@@ -115,8 +153,8 @@ Public Foundry access is explicitly approved for this demo. Local authentication
 
 ## Follow-Up Items
 
-* After merging main, assess ACA versus Foundry hosting/registration against current official capabilities and this repository's actual control boundaries. No migration, decorative agent creation or new provider authority is approved.
+* Hosting assessment completed: ACA execution is retained and truthful external registrations are verified under D16. Native Foundry invocation, managed sessions or excluded evaluation features would need separate requirements/hosting validation; no migration is approved.
 
 ## Return-to-Caller State
 
-Implementation partial; automatic parent retains continuation. Actual correlated agent/model spans are stored; the bounded invocation ended with timeouts. Merge main before another deployment. Foundry detail-view proof and publication gates remain.
+Implementation partial; automatic parent retains continuation. Main, D16 collectors, external registrations and actual trace/detail-view proof are verified. Full/independent/hosted publication evidence remains; both bounded invocations ended with timeouts.
