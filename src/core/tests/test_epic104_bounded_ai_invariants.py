@@ -1,6 +1,6 @@
 """Epic #104 cross-capability bounded-AI invariant enforcement and audit tests (`src/core`).
 
-Covers all 13 registered capabilities across `Store` and `SqlStore`:
+Covers all 14 registered capabilities across `Store` and `SqlStore`:
 1. AI never approves, executes, ranks, or mutates controlled records.
 2. No registered AI capability is enabled beyond the exercise without finite
    call, token, and budget limits approved by a named human (and an owned alert).
@@ -70,10 +70,10 @@ def _human_task_entry(task_id: str) -> dict[str, Any]:
 
 
 class RegistryAndAuditContractTest(unittest.TestCase):
-    def test_capability_inventory_matches_all_thirteen_registered_capabilities(self) -> None:
+    def test_capability_inventory_matches_all_fourteen_registered_capabilities(self) -> None:
         inventory = bounded_ai.capability_inventory()
         self.assertEqual(frozenset(inventory), bounded_ai.EXPECTED_CAPABILITIES)
-        self.assertEqual(len(inventory), 13)
+        self.assertEqual(len(inventory), 14)
         drifted = {k: v for k, v in inventory.items() if k != "briefing"}
         with (
             patch.object(AI_REGISTRY, "tasks", return_value=drifted),
@@ -86,7 +86,7 @@ class RegistryAndAuditContractTest(unittest.TestCase):
     ) -> None:
         audit = bounded_ai.audit_registered_capabilities({})
         self.assertTrue(audit["ok"], audit["violations"])
-        self.assertEqual(audit["count"], 13)
+        self.assertEqual(audit["count"], 14)
         for cap_id, row in audit["capabilities"].items():
             with self.subTest(capability=cap_id):
                 self.assertTrue(row["propose_only"])

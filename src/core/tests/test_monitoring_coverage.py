@@ -406,7 +406,7 @@ class DeclarationTests(unittest.TestCase):
 
     def test_all_registered_task_declarations_cover_harm_and_complete_review_effort(self) -> None:
         declarations = mc.task_declarations()
-        self.assertEqual(len(declarations), 13)
+        self.assertEqual(len(declarations), 14)
         for task_id, decl in declarations.items():
             enabled = task_id not in ("chat-case-conversation", "aftercare-concern-pack")
             with self.subTest(task=task_id):

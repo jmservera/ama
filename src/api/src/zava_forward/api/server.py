@@ -2346,6 +2346,8 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                                 necessity_exception=body.get("necessity_exception"),
                             ),
                         )
+                    elif act == "gap-check":
+                        return self._json(200, s.gap_check(u, cid))
                     elif act == "resident":
                         from zava_forward.api import nomination_routes
                         from zava_forward.core.resident_decisions import ResidentCommittedError
