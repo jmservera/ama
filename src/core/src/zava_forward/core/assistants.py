@@ -2195,6 +2195,9 @@ class Assistants:
             )
         if row is not None and mode != "proactive":
             self._mark_requested(db, tid)
+        if row is not None and mode == "proactive" and self._proactive_recorded(db, tid):
+            # A scan that meets its own unchanged task is not a new invocation; repeating it floods the audit ledger.
+            return tid
         denied = self.admission(db, capability)
         self.event(
             db,
@@ -2208,6 +2211,13 @@ class Assistants:
             release_denial=denied,
         )
         return tid
+
+    def _proactive_recorded(self, db, tid):
+        for (body,) in db.execute("SELECT body FROM assistant_events WHERE task_id=?", (tid,)).fetchall():
+            event = json.loads(body)
+            if event.get("kind") == "invocation" and event.get("mode") == "proactive":
+                return True
+        return False
 
     def _serviced_proactive_slot(self, db, capability, case_id):
         """True when a Quality slot of the current scope is held by a task the assistant already dispatched on its own."""
@@ -4632,7 +4642,8 @@ class Assistants:
         while not self.stop_event.is_set():
             delay = 1
             try:
-                with self.transaction() as db:
+                # Idle polling reads without the application-wide write lock; claim() re-checks under it.
+                with self._read_connection() as db:
                     now = self.now(db)
                     query = "SELECT id FROM assistant_tasks WHERE (state='pending' AND not_before<=?) OR (state='leased' AND lease_until<=?) ORDER BY id"
                     query += " OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY" if self.mssql else " LIMIT 1"
