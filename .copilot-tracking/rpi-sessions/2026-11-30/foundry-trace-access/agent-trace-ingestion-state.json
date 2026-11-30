@@ -1,0 +1,54 @@
+{
+  "task_id": "agent-trace-ingestion",
+  "task_slug": "agent-trace-ingestion",
+  "session_name": "Foundry trace access",
+  "parent_task": {
+    "task_id": "foundry-trace-access",
+    "task_slug": "foundry-trace-access",
+    "state_path": ".copilot-tracking/rpi-sessions/2026-11-30/foundry-trace-access/foundry-trace-access-state.json"
+  },
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Implement",
+  "status": "active",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-11-30/agent-trace-ingestion-research.md",
+    "plan": ".copilot-tracking/plans/2026-11-30/agent-trace-ingestion-plan.md",
+    "critique": null,
+    "changes": ".copilot-tracking/changes/2026-11-30/agent-trace-ingestion-changes.md",
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-11-30/agent-trace-ingestion-research.md"],
+    "plan": [".copilot-tracking/plans/2026-11-30/agent-trace-ingestion-plan.md"],
+    "critique": [],
+    "changes": [".copilot-tracking/changes/2026-11-30/agent-trace-ingestion-changes.md"],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "Root foundry-trace-access plus owner-approved agent emission and Foundry visibility extension on 2026-11-30. Acceptance requires an actual synthetic agent execution and correlated ingested trace evidence, not a successful empty query. No real resident data or unrelated infrastructure changes."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "Inherited original end-to-end authorization."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "Inherited original end-to-end authorization."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "Inherited original end-to-end authorization."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "Inherited original end-to-end authorization."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "Inherited original end-to-end authorization."},
+    {"decision": "Planning critique", "status": "skip", "evidence": "Child default; original critique preserved."},
+    {"decision": "Review step", "status": "skip", "evidence": "Child default; original Review preserved. Independent exact-head publication review is still required."},
+    {"decision": "Validation tier", "status": "full", "evidence": "Inherited infrastructure/security-sensitive workstream; final combined candidate requires a full receipt."},
+    {"decision": "Push authority", "status": "approved", "evidence": "User requested push and generate a PR on 2026-11-30; publication gates unchanged."},
+    {"decision": "Network boundary", "status": "current", "evidence": "Private deployment defaults remain; approved demo opt-ins are public monitoring queries and Foundry-only public account access. Live Foundry account readback and project endpoint succeeded; unrelated services remain unchanged."},
+    {"decision": "Temporary network access", "status": "approved", "evidence": "User: if you need to open access temporarily you have my permnission to do it. Use only necessary settings, retain Entra authentication, capture prior state and restore after verification."},
+    {"decision": "Demo Foundry public access", "status": "approved", "evidence": "User requests public Foundry access configurable in Bicep for the demo. Scoped to Foundry, private default outside development/demo, Entra authentication retained."},
+    {"decision": "D10 tracing-only shared collector rollout", "status": "approved", "evidence": "Owner selected approve for ca-cutover-test-demo-api and ca-cutover-test-demo-agents after source validation and fresh concurrency check; retain application images, settings, secrets and standby controls."},
+    {"decision": "Authorized workbench execution", "status": "current", "evidence": "Owner selected Signed in. One stock-prioritisation invocation produced actual correlated workflow/model spans at operation e264050648c642649bd65b77a2f6abc9. It exhausted two allowed attempts with timeout; no further invocation or control changes."},
+    {"decision": "Merge main before further deployment", "status": "approved", "evidence": "User: merge changes from main before deploying again to Azure. Preserve session-owned work, merge latest origin/main without history rewrite and validate affected integration before any new Azure write."},
+    {"decision": "Agent hosting assessment", "status": "requested", "evidence": "After main integration, user requests considering Foundry hosting versus ACA to use monitoring capabilities. Research and recommendation only; no runtime migration, placeholder agents or control changes authorized."}
+  ],
+  "blockers": [],
+  "next_action": {"phase": "Implement", "action": "Commit session-owned source/evidence and merge latest origin/main before any further Azure deployment. Then assess ACA versus Foundry hosting/registration using current official evidence and actual control boundaries; preserve the outstanding Foundry detail-view and publication gates."},
+  "prioritized_follow_ups": [
+    {"rank": 1, "task": "Prove real agent trace ingestion and Foundry visibility", "rationale": "Explicit owner acceptance extension", "evidence": "User request 2026-11-30"},
+    {"rank": 2, "task": "Full gate and independent exact-head review before authorized push and PR", "rationale": "Inherited publication gates", "evidence": "Root Review and repository validation policy"}
+  ]
+}

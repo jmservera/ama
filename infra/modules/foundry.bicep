@@ -8,6 +8,8 @@ param workspaceId string
 param appInsightsName string
 @description('Use the existing AppInsights connection name when adopting a portal-created connection; each project permits only one.')
 param appInsightsConnectionName string = 'application-insights'
+@description('Runtime workload principals with enabled collectors. Empty by default; scoped only to the connected Application Insights component.')
+param telemetryPublisherPrincipalIds array = []
 param peSubnetId string
 param zoneIds object
 @description('Principals that may invoke models and agents. Agent runner by default; the MVP API is included only when enableApiAi is explicitly set.')
@@ -62,6 +64,16 @@ resource telemetryPublisher 'Microsoft.Authorization/roleAssignments@2022-04-01'
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '3913510d-42f4-4e42-8a64-420c390055eb')
   }
 }
+
+resource runtimeTelemetryPublishers 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for principalId in telemetryPublisherPrincipalIds: {
+  scope: appInsights
+  name: guid(appInsights.id, principalId, 'monitoring-metrics-publisher')
+  properties: {
+    principalId: principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '3913510d-42f4-4e42-8a64-420c390055eb')
+  }
+}]
 
 resource appInsightsConnection 'Microsoft.CognitiveServices/accounts/projects/connections@2025-06-01' = {
   parent: project

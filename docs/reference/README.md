@@ -30,6 +30,13 @@ development query exception recorded in the
 [network posture](../architecture/network-posture.md#recorded-exercise-exceptions).
 Private ingestion is unchanged; a successful zero-row query does not prove
 new traces are being collected.
+The separate `allowPublicFoundryAccess` demo setting now makes the Foundry
+account reachable from a public browser while retaining Entra authentication.
+The live account and authenticated agent-list endpoint were verified on
+2026-11-30; actual agent trace ingestion remains unproven.
+The Bicep collector route is now explicit through `enableAgentTelemetry`,
+with per-workload managed identity and scoped publisher grants. Offline
+configuration, image and policy checks do not establish live ingestion.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,

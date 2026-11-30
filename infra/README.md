@@ -68,6 +68,27 @@ pilot examples retain the private-query default.
 Private production queries require a client with private-endpoint connectivity
 and appropriate DNS. `AMPLS` access modes remain `PrivateOnly`.
 
+Foundry's account endpoint has a separate demo setting:
+`allowPublicFoundryAccess = true`. It enables public account access and sets
+the account ACL default action to `Allow`, while keeping local authentication
+disabled and private endpoints in place. It does not open Storage, SQL,
+Key Vault, ACR or monitoring ingestion. The template defaults to `false` and
+rejects this setting outside the development profile; the development example
+explicitly opts in. Public Foundry access alone does not enable trace export.
+
+For application-managed agents, `enableAgentTelemetry = true` provisions
+managed-identity OTLP collectors and grants only their deployed workload
+identities permission to publish to the connected Application Insights
+component. It defaults to `false`; the development example opts in. See the
+[instrumentation runbook](monitoring-runbooks.md#enablement-and-privacy-boundary)
+for the content exclusions, private ingestion path and unchanged worker gates.
+
+On 2026-11-30 the owner approved retaining public access on
+`aif-cutover-test-rzsrg` for the demo. Azure readback confirmed `Enabled`,
+ACL `Allow` and `disableLocalAuth: true`; the authenticated project agent-list
+request succeeded. The project currently returned an empty agent list, which
+does not prove that application-managed agents are sending traces.
+
 Fresh projects use connection name `application-insights`. Before redeploying
 a project with a portal-created connection, discover its name and set
 `foundryAppInsightsConnectionName` to that existing name. Foundry permits only

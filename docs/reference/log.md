@@ -15738,3 +15738,11 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] update | Foundry trace-query access
 
 * Recorded the [live query repair and deployment configuration](../../infra/README.md#foundry-trace-queries): Owner queries reproduced `InsufficientAccessError` with Application Insights public queries disabled, then succeeded with zero traces after query-only enablement. Added the project telemetry publisher role and declarative connection, plus the default-off development query exception in the [network posture](../architecture/network-posture.md#recorded-exercise-exceptions). Public ingestion and unrelated backing services remain private; ingestion and portal acceptance are not claimed.
+
+## [2026-11-30] update | Foundry demo network access
+
+* Enabled the owner's approved public Foundry account access and verified an authenticated project data-plane request. Added the separate default-off, development-only `allowPublicFoundryAccess` deployment setting and [NP-EX-009](../architecture/network-posture.md#recorded-exercise-exceptions). Entra authentication, private endpoints and unrelated services remain unchanged; actual agent trace ingestion is still unproven.
+
+## [2026-11-30] update | Authenticated application-agent collector configuration
+
+* Declared the opt-in per-workload managed-identity collector route and component-scoped publisher roles in Bicep; retained the content exclusions and standby worker boundary in the [instrumentation runbook](../../infra/monitoring-runbooks.md#enablement-and-privacy-boundary). Configuration/image and focused policy checks passed after correcting conditional-array fixtures. Live agent spans and Foundry rendering remain unproven.

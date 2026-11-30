@@ -29,6 +29,7 @@ Based on RD-001-RD-006: Review execution Complete; full-task outcome Not accepte
 | RD-004 | Outcome and continuation | Agent | Not accepted for publication | Full-gate prerequisite recovery | Missing full receipt and independent/hosted evidence; no implementation defect established |
 | RD-005 | Follow-up selection | Agent | Required in-scope | Commit candidate and attempt full integration gate | Preserve original Review; no new research or code correction needed |
 | RD-006 | Gate follow-up and stop | Agent observed command results | Blocked | Restore gate prerequisites, then rerun on final exact head | Candidate 46c9f4f14 committed; original checkout blocked by ignored inputs, clean worktree blocked by missing actionlint after using Azure-installed Bicep. No full receipt; no push |
+| RD-007 | Authorized publication and scope extension | User request 2026-11-30 | Accepted, gates retained | Continue in agent-trace-ingestion child before final combined publication | User approved push/PR, then requested proof of actual agent trace emission and Foundry visibility. Child state: .copilot-tracking/rpi-sessions/2026-11-30/foundry-trace-access/agent-trace-ingestion-state.json |
 
 ## Validation Evidence
 

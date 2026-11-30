@@ -64,9 +64,23 @@ consumers require only the API and are not newly initialized.
 
 The exporter adds `/v1/traces` and `/v1/metrics` to the base URL. Approve
 collector identity, TLS/network restrictions, destination region, access,
-retention, volume/cost and deletion before enabling it. This change provisions
-no collector, credentials, permissions or routing. Plaintext HTTP is local-only.
+retention, volume/cost and deletion before enabling it. Plaintext HTTP is local-only.
 Disable the setting and restart to roll back exports; do not remove audit records.
+
+The separate Bicep `enableAgentTelemetry` setting defaults to `false`.
+When enabled, deployed API/worker apps receive a loopback collector and explicit
+OTLP settings. Each collector selects only its app's user-assigned identity;
+`Monitoring Metrics Publisher` is granted at the connected Application Insights
+component only for provisioned collectors. The collector uses `azureauth` and
+the `https://monitor.azure.com/.default` scope, not local-key authentication.
+The immutable contrib `0.166.0` image was configuration-validated and scanned
+for fixable HIGH/CRITICAL vulnerabilities on 2026-11-30 with no findings.
+
+The development parameter example opts in; other examples retain the disabled
+default. This does not activate tasks, model access or the standby queue worker.
+Public Foundry browsing and public monitoring queries have separate switches;
+ingestion still uses private connectivity. Deployment configuration and an
+empty successful query are not proof of stored agent spans or portal rendering.
 
 Only service/version/environment/SDK resources and closed operation, capability,
 method, status and error classifications are emitted. No host/user/process

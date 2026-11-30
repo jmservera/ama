@@ -610,6 +610,20 @@
         "Entra/RBAC required; local authentication and public ingestion remain disabled",
         "No changes to AMPLS PrivateOnly modes or other backing-service public access"
       ]
+    },
+    {
+      "id": "NP-EX-009",
+      "storeCategory": "AI Services (Foundry Demo Access)",
+      "bicepPath": "infra/main.bicep",
+      "resourceType": "parameter:allowPublicFoundryAccess",
+      "owner": "Juan Manuel Servera (@jmservera)",
+      "policyExceptionRef": "infra/README.md#foundry-trace-queries",
+      "rationale": "Owner-approved 2026-11-30 public Foundry account access for the demo; the browser otherwise reported Network access unavailable.",
+      "compensatingControls": [
+        "Default false and parameter-guard rejects the opt-in outside the development profile",
+        "Entra/RBAC required; local authentication remains disabled and private endpoints remain",
+        "Only Foundry account network access changes; unrelated backing-service access stays unchanged"
+      ]
     }
   ],
   "secretBindings": [

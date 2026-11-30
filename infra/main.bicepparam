@@ -39,5 +39,7 @@ param enableLocks = false
 param deploymentProfile = 'development'
 param allowPublicNetworkAccess = false // SQL is private even if other services opt in
 param allowPublicMonitoringQueries = true // Owner-approved synthetic development queries only; ingestion stays private.
+param allowPublicFoundryAccess = true // Owner-approved demo access; Entra authentication stays required.
+param enableAgentTelemetry = true
 param keyVaultPurgeProtection = false
 param registryQuarantineEnabled = false
