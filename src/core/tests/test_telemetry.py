@@ -267,6 +267,34 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(attrs["gen_ai.provider.name"], "microsoft.decision")
         self.assertEqual(attrs["gen_ai.usage.input_tokens"], 11)
         self.assertEqual(attrs["gen_ai.usage.output_tokens"], 3)
+        self.assertRegex(str(attrs.get("gen_ai.response.id", "")), r"^[0-9a-f]{16}$")
+        self.assertNotIn("PRIVATE_PAYLOAD", "".join(s.to_json() for s in spans))
+
+    def test_error_details_are_specific_bounded_and_suppressed_in_eval_harness(self) -> None:
+        from zava_forward.core.ai import InputRefused
+        from zava_forward.core.chat_isolation import ChatForbidden
+
+        with capture_telemetry() as captured:
+            with (
+                self.assertRaises(ChatForbidden),
+                telemetry.operation("invoke_workflow", capability="employee-assistant"),
+            ):
+                raise ChatForbidden(CANARY)
+            with self.assertRaises(InputRefused), telemetry.operation("chat"):
+                raise InputRefused("input-too-large")
+            with (
+                telemetry.suppress(),
+                telemetry.operation("invoke_workflow", capability="employee-assistant"),
+            ):
+                self.assertEqual(telemetry.correlation(), {})
+                self.assertIsNone(telemetry.carrier())
+            spans = captured.spans.get_finished_spans()
+        self.assertEqual(len(spans), 2)
+        forbidden_span, input_span = spans
+        self.assertEqual((forbidden_span.attributes or {})["error.type"], "rejected")
+        self.assertEqual(forbidden_span.status.description, "ChatForbidden:access_denied")
+        self.assertEqual((input_span.attributes or {})["error.type"], "rejected")
+        self.assertEqual(input_span.status.description, "InputRefused:input-too-large")
         self.assertNotIn("PRIVATE_PAYLOAD", "".join(s.to_json() for s in spans))
 
 

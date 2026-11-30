@@ -460,14 +460,20 @@ def main(
                 print(f"heldout_batch: {error}; no live call was made.", file=sys.stderr)
                 return NOT_CONFIGURED
             provider = heldout_aoai.make_provider(args.endpoint, args.deployment, args.model, token)
-    report = run_batch(
-        authorization,
-        _load(args.manifest),
-        _load(args.proposals),
-        provider if args.execute_live and provider else dry_run_call,
-        mode="live" if args.execute_live else "dry-run",
-        provider_model=provider_model,
-    )
+    if args.execute_live:
+        telemetry.initialize("zava-forward-agents")
+    try:
+        report = run_batch(
+            authorization,
+            _load(args.manifest),
+            _load(args.proposals),
+            provider if args.execute_live and provider else dry_run_call,
+            mode="live" if args.execute_live else "dry-run",
+            provider_model=provider_model,
+        )
+    finally:
+        if args.execute_live:
+            telemetry.shutdown()
     if args.json_out:
         Path(args.json_out).write_text(render_json(report), encoding="utf-8")
     print(render_markdown(report) if args.markdown else render_json(report), end="")

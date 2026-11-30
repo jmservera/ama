@@ -65,6 +65,16 @@ resource telemetryPublisher 'Microsoft.Authorization/roleAssignments@2022-04-01'
   }
 }
 
+resource telemetryReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: appInsights
+  name: guid(appInsights.id, project.id, 'monitoring-reader')
+  properties: {
+    principalId: project.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '43d0d8ad-25c7-4714-9337-8ba259a9fe05')
+  }
+}
+
 resource runtimeTelemetryPublishers 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for principalId in telemetryPublisherPrincipalIds: {
   scope: appInsights
   name: guid(appInsights.id, principalId, 'monitoring-metrics-publisher')
@@ -78,7 +88,7 @@ resource runtimeTelemetryPublishers 'Microsoft.Authorization/roleAssignments@202
 resource appInsightsConnection 'Microsoft.CognitiveServices/accounts/projects/connections@2025-06-01' = {
   parent: project
   name: appInsightsConnectionName
-  dependsOn: [telemetryPublisher]
+  dependsOn: [telemetryPublisher, telemetryReader]
   properties: {
     category: 'AppInsights'
     // The provider supports ProjectManagedIdentity; the published connection type schema omits it.

@@ -826,12 +826,15 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 super().handle_one_request()
             except Exception as exc:
                 if self._telemetry_observation:
-                    self._telemetry_observation.fail()
+                    safe = telemetry.safe_class_name(exc)
+                    self._telemetry_observation.fail("error", detail=f"{safe}:unhandled_http_error")
                 self._unhandled(exc)
             finally:
                 if self._telemetry_scope is not None:
                     if "http.response.status_code" not in self._telemetry_observation.attributes:
-                        self._telemetry_observation.fail()
+                        self._telemetry_observation.fail(
+                            "cancelled", detail="Cancelled:http_response_incomplete"
+                        )
                     self._telemetry_scope.__exit__(None, None, None)
                 self._telemetry_observation = None
                 self._telemetry_scope = None

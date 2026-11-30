@@ -28,7 +28,6 @@ AGENTS = (
     "funding-draft",
     "read-document",
     "gap-check",
-    "resident-assistant",
 )
 
 FAKE_AZ = """

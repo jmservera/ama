@@ -36,7 +36,7 @@ private production profile. They do not authorize deployment.
 * `scripts/configure-m365-provisioner-app.sh`: delegated Graph permissions for the app the m365 CLI uses to set up SharePoint and Teams.
 * `scripts/grant-sharepoint-access.sh`: optional Graph `Sites.Selected` grant for the SharePoint evidence store.
 * `scripts/deploy.py`: image-preserving infrastructure what-if/deploy wrapper; see [Orchestrator image selection](#orchestrator-image-selection-322).
-* `scripts/foundry_agents.py`: idempotent metadata-only registration of the five ACA proposal capabilities, Employee assistant, Resident assistant, and the seven workbench AI/decision workflows (`briefing`, `message`, `summary`, `priority`, `funding-draft`, `read-document`, `gap-check`) in Foundry; no hosted runtime or agent invocation.
+* `scripts/foundry_agents.py`: idempotent metadata-only registration of the five ACA proposal capabilities, Employee assistant, and the seven workbench AI/decision workflows (`briefing`, `message`, `summary`, `priority`, `funding-draft`, `read-document`, `gap-check`) in Foundry; no hosted runtime or agent invocation. The standalone `resident-demo.bicep` app is instrumented for OTel in code but retains its isolated five-resource deployment boundary until collector wiring is separately requested.
 * `scripts/private-cutover-proof.py`, `cutover-proof.Dockerfile`: bounded
   synthetic SQL/private-ingress proof inside the ama VNet and explicit public
   direct-ingress acceptance probes.
@@ -54,10 +54,14 @@ SQL tier, auto-pause, vCores, backup redundancy and retention are `sql*` paramet
 ### Foundry trace queries
 
 The Foundry module creates an `AppInsights` connection using
-`ProjectManagedIdentity` and grants the project identity `Monitoring Metrics
-Publisher` on the connected Application Insights resource. The connection
-reads its telemetry connection string from that resource; local authentication
-remains disabled. This grant permits ingestion, not viewing traces.
+`ProjectManagedIdentity`. The connection reads its telemetry connection string
+from that resource while local authentication remains disabled. The project
+managed identity receives both `Monitoring Metrics Publisher` and
+`Monitoring Reader` scoped to the Application Insights component. `Monitoring
+Metrics Publisher` permits trace/metric ingestion, while `Monitoring Reader`
+satisfies Foundry's `Monitor settings` connection check and trace-based
+evaluation access without granting wider workspace permissions. Human viewers
+still require their own Entra query role and network access.
 
 For a development demo viewed outside the private network, explicitly set
 `allowPublicMonitoringQueries = true`. This enables authenticated public queries

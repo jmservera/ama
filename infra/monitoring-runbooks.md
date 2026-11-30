@@ -106,10 +106,10 @@ needs separate compatibility and privacy verification.
 ACA execution can remain on ACA. Foundry
 [external registration](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent)
 links agent metadata and telemetry; it does not host, proxy or invoke the runtime.
-The five capability records, `employee-assistant`, `resident-assistant`, and the seven
+The five capability records, `employee-assistant`, and the seven
 workbench AI/decision workflows (`briefing`, `message`, `summary`, `priority`,
 `funding-draft`, `read-document`, `gap-check`) identify actual application
-workflows, not the research role agents. Foundry's catalogue status is not worker activation,
+workflows hosted by `containerapps.bicep`, not the research role agents. Foundry's catalogue status is not worker activation,
 release approval or a successful model result.
 
 The trace-only collector processor adds the exact

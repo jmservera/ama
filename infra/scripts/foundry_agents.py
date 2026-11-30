@@ -21,7 +21,6 @@ AGENTS = (
     "funding-draft",
     "read-document",
     "gap-check",
-    "resident-assistant",
 )
 FEATURE = "Foundry-Features=ExternalAgents=V1Preview"
 PROJECT = re.compile(

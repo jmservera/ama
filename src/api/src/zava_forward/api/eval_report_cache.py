@@ -16,6 +16,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from zava_forward.core import telemetry
+
 MAX_ENTRIES = 8
 _lock = threading.Lock()
 _entries: OrderedDict[tuple[Any, str], Any] = OrderedDict()
@@ -26,7 +28,8 @@ def cached(func: Callable[[], Any], golden: Path | str) -> Any:
     key = (func, digest)
     with _lock:
         if key not in _entries:
-            _entries[key] = func()
+            with telemetry.suppress():
+                _entries[key] = func()
             while len(_entries) > MAX_ENTRIES:
                 _entries.popitem(last=False)
         return copy.deepcopy(_entries[key])

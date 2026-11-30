@@ -1378,6 +1378,18 @@ class BicepPolicyTests(unittest.TestCase):
         self.assertTrue(
             any("monitoring-metrics-publisher" in item for item in connection["dependsOn"])
         )
+        reader = next(
+            item
+            for item in resources(foundry)
+            if item["type"] == "Microsoft.Authorization/roleAssignments"
+            and "43d0d8ad-25c7-4714-9337-8ba259a9fe05" in item["properties"]["roleDefinitionId"]
+        )
+        self.assertEqual(reader["scope"], properties["target"])
+        self.assertEqual(
+            reader["properties"]["principalId"], publisher["properties"]["principalId"]
+        )
+        self.assertEqual(reader["properties"]["principalType"], "ServicePrincipal")
+        self.assertTrue(any("monitoring-reader" in item for item in connection["dependsOn"]))
         passed = module(self.main, "foundry")["properties"]["parameters"]
         self.assertEqual(
             passed["appInsightsName"]["value"],

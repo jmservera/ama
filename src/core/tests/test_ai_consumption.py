@@ -1016,6 +1016,18 @@ class ConsumptionTests(unittest.TestCase):
             with self.assertRaises(DispatchHeld):
                 self.reread(Consumption(self.port))
 
+    def test_authorize_replay_is_idempotent_when_recorded_with_trace_context(self) -> None:
+        original = self.port.event
+
+        def traced_event(db: sqlite3.Connection, tid: str, **body: Any) -> None:
+            body["trace_context"] = {"trace_id": "a" * 32, "span_id": "b" * 16}
+            original(db, tid, **body)
+
+        with patch.object(self.port, "event", side_effect=traced_event):
+            aid = self.authorize()
+        self.ledger = Consumption(self.port)
+        self.assertEqual(self.authorize(), aid)
+
 
 if __name__ == "__main__":
     unittest.main()
