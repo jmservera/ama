@@ -15799,3 +15799,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] add | Issue 2600 release records and role decision (Refs #2600)
 
 * Added [issue-2600-release-records-live-2026-11-30.md](research/issue-2600-release-records-live-2026-11-30.md): live admission denies constructed-fixture records, so none were seeded; `demo_release` builder and tests added; Programme Manager not added to briefing or read_document; OTLP spans proven in the workspace tables.
+
+## [2026-11-30] add | Issue 2202 evening live proof (Refs #2202)
+
+* Added [issue-2202-live-2026-11-30-r2.md](research/issue-2202-live-2026-11-30-r2.md): read-only re-proof on the head-commit API image; per-criterion table; simulator job failing since 21:52 UTC and write-lock stalls recorded as open items.
