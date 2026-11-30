@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextvars
+import hashlib
 import json
 import logging
 import math
@@ -10,8 +11,9 @@ import os
 import re
 import threading
 import time
+import traceback
 import urllib.error
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
 from importlib.metadata import version
@@ -58,6 +60,14 @@ _TRACEPARENT = re.compile(r"00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})")
 _SAFE_CODE = re.compile(r"[a-z0-9_-]{1,48}")
 _SAFE_DETAIL = re.compile(r"[A-Za-z0-9_.:-]{1,96}")
 _SAFE_CLASS = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,47}")
+_SAFE_HEX = re.compile(r"[0-9a-f]{16}|[0-9a-f]{64}")
+_TABLE = re.compile(
+    r"\b(?:FROM|JOIN|INTO|UPDATE)\s+\[?(?:dbo\.|\[dbo\]\.)?\[?([A-Za-z_][A-Za-z0-9_]{0,63})", re.I
+)
+_MAX_TABLES = 16
+_CURRENT: contextvars.ContextVar[Observation | None] = contextvars.ContextVar(
+    "zf_telemetry_observation", default=None
+)
 _SUPPRESSED: contextvars.ContextVar[bool] = contextvars.ContextVar(
     "zf_telemetry_suppressed", default=False
 )
@@ -358,11 +368,58 @@ def _exception_error(exc: BaseException) -> tuple[str, str]:
     return "error", f"{safe_cls}:unhandled_exception"
 
 
+_ANNOTATIONS = {
+    "user_hash": ("hex", "enduser.pseudo.id"),
+    "user_role": ("code", "zf.user.role"),
+    "skill": ("code", "zf.chat.skill"),
+    "prompt_id": ("code", "zf.prompt.id"),
+    "prompt_version": ("detail", "zf.prompt.version"),
+    "prompt_sha256": ("hex", "zf.prompt.sha256"),
+    "model": ("detail", "gen_ai.request.model"),
+    "outcome": ("code", "zf.outcome"),
+    "provider_outcome": ("code", "zf.provider.outcome"),
+    "source_count": ("count", "zf.sources.count"),
+    "error_branch": ("detail", "zf.error.branch"),
+    "exception_type": ("detail", "exception.type"),
+}
+
+
+def _raising_frame(exc: BaseException) -> str:
+    """File, line and function of the deepest frame, never the message."""
+    frames = traceback.extract_tb(exc.__traceback__)
+    if not frames:
+        return "unknown"
+    last = frames[-1]
+    where = f"{os.path.basename(last.filename)}:{last.lineno}:{last.name}"
+    return where if _SAFE_DETAIL.fullmatch(where) else "unknown"
+
+
+def current() -> Observation | None:
+    """The innermost active operation on this thread, or None when telemetry is off."""
+    return None if _SUPPRESSED.get() else _CURRENT.get()
+
+
+def pseudonym(value: str) -> str:
+    """Stable 16-hex user label. It is a hash of the sign-in, not the sign-in itself."""
+    return hashlib.sha256(value.strip().lower().encode()).hexdigest()[:16]
+
+
+def sql_tables(sql: str) -> list[str]:
+    return _TABLE.findall(sql[:20000])
+
+
+def record_sql(sql: str) -> None:
+    observation = current()
+    if observation is not None and observation.span is not None:
+        observation.tables(sql_tables(sql))
+
+
 @dataclass
 class Observation:
     span: trace.Span | None
     attributes: dict[str, str | int]
     runtime: Runtime | None = field(repr=False)
+    _tables: set[str] = field(default_factory=set, repr=False)
 
     def fail(self, reason: str = "error", *, detail: str | None = None) -> None:
         error = reason if reason in {"error", "timeout", "cancelled", "rejected"} else "error"
@@ -373,6 +430,39 @@ class Observation:
             safe_detail = detail if detail and _SAFE_DETAIL.fullmatch(detail) else error
             self.span.set_attribute("error.type", error)
             self.span.set_status(StatusCode.ERROR, description=safe_detail)
+
+    def annotate(self, **values: object) -> None:
+        """Span-only context for evals and diagnosis: closed keys, bounded values, no free text.
+
+        Metric labels stay untouched.
+        """
+        if self.span is None:
+            return
+        for key, value in values.items():
+            name = _ANNOTATIONS.get(key)
+            if name is None:
+                continue
+            kind, attribute = name
+            if kind == "code" and isinstance(value, str) and _SAFE_CODE.fullmatch(value):
+                self.span.set_attribute(attribute, value)
+            elif kind == "detail" and isinstance(value, str) and _SAFE_DETAIL.fullmatch(value):
+                self.span.set_attribute(attribute, value)
+            elif kind == "hex" and isinstance(value, str) and _SAFE_HEX.fullmatch(value):
+                self.span.set_attribute(attribute, value)
+            elif kind == "count" and type(value) is int and 0 <= value <= 10**9:
+                self.span.set_attribute(attribute, value)
+
+    def tables(self, names: Iterable[str]) -> None:
+        """Record the SQL tables touched so far, as a sorted, bounded, identifier-only list."""
+        if self.span is None:
+            return
+        seen = self._tables
+        for name in names:
+            if isinstance(name, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}", name):
+                if len(seen) < _MAX_TABLES:
+                    seen.add(name.lower())
+        if seen:
+            self.span.set_attribute("db.collection.names", sorted(seen))
 
     def http_status(self, status: int) -> None:
         code = status if 100 <= status <= 599 else 500
@@ -475,12 +565,17 @@ def operation(
             if ctx.is_valid:
                 span.set_attribute("gen_ai.response.id", f"{ctx.span_id:016x}")
         observation = Observation(span, attributes, runtime)
+        token = _CURRENT.set(observation)
         try:
             yield observation
         except BaseException as exc:
             metric_reason, detail = _exception_error(exc)
             observation.fail(metric_reason, detail=detail)
+            observation.annotate(
+                exception_type=safe_class_name(exc), error_branch=_raising_frame(exc)
+            )
             raise
         finally:
+            _CURRENT.reset(token)
             if runtime and name in runtime.durations:
                 runtime.durations[name].record(time.perf_counter() - started, attributes)

@@ -335,6 +335,26 @@ MAX_SOURCES = 60
 MAX_VALUE = 200
 MAX_CITATIONS = 12
 TASK = "chat-case-conversation"
+
+
+def _annotate_user(user: dict[str, Any]) -> None:
+    observation = telemetry.current()
+    if observation is None:
+        return
+    email = str(user.get("email") or "")
+    role = str(user.get("role") or "").lower().replace(" ", "-")
+    observation.annotate(user_role=role, user_hash=telemetry.pseudonym(email) if email else None)
+
+
+def _annotate_outcome(outcome: str, receipt: dict[str, Any]) -> None:
+    observation = telemetry.current()
+    if observation is None:
+        return
+    provider = receipt.get("provider_outcome")
+    observation.annotate(
+        outcome=outcome.replace("_", "-"),
+        provider_outcome=provider if isinstance(provider, str) else None,
+    )
 MAX_INPUT_CHARS = 16000
 MAX_HISTORY_CHARS = 4000
 SAVE_LOCK_RETRIES = 2
@@ -783,15 +803,21 @@ class ChatPanel:
             self.record_rejected(user, tid)
             raise
         receipt = self._receipt(tid, user.get("role"))
+        _annotate_user(user)
         try:
             with ExitStack() as trace_scope:
                 reply = self._ask(
                     user, tid, question, receipt, skill=skill, trace_scope=trace_scope
                 )
             receipt["outcome"] = reply["kind"]
+            _annotate_outcome(reply["kind"], receipt)
             return dict(reply, consumption=receipt)
         except (PermissionError, LookupError):
             receipt["outcome"] = "access-rejected"
+            _annotate_outcome("access-rejected", receipt)
+            raise
+        except BaseException:
+            _annotate_outcome("error", receipt)
             raise
         finally:
 
@@ -1070,6 +1096,14 @@ class ChatPanel:
                 receipt["model_calls"] = 0
                 return finish("fallback", FALLBACK, [], model_name)
             receipt.update(context_chars=len(system) + len(prompt), history_chars=len(history))
+            observation = telemetry.current()
+            if observation is not None:
+                observation.annotate(
+                    skill=skill if isinstance(skill, str) else None,
+                    prompt_id=TASK,
+                    prompt_sha256=reference(system),
+                    source_count=len(sources),
+                )
             if len(system) + len(prompt) > MAX_INPUT_CHARS:
                 return finish("fallback", LIMIT_REACHED, [], model_name)
             try:
@@ -1093,6 +1127,8 @@ class ChatPanel:
                     raw = str(result)
                     receipt["provider_outcome"] = "returned"
                 model_name = getattr(self.model, "name", "") or "model"
+                if observation is not None:
+                    observation.annotate(model=model_name)
             except ModelUnavailable as exc:
                 receipt.update(
                     model_calls=exc.calls,
