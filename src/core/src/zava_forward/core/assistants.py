@@ -2996,8 +2996,10 @@ class Assistants:
                 rows = db.execute(query, (self.scan_cursor, self.limits.scan_size)).fetchall()
                 self.scan_cursor = rows[-1][0] if len(rows) == self.limits.scan_size else ""
                 today = datetime.fromtimestamp(self.now(db), timezone.utc).date().isoformat()
-                result = []
-                for cid, raw in rows:
+            result = []
+            for cid, raw in rows:
+                # One short transaction per case, so the write lock is never held across the batch.
+                with self.transaction() as db:
                     c = json.loads(raw)
                     for cap in REGISTRY:
                         if self.suspended(db, cap):
@@ -3012,9 +3014,9 @@ class Assistants:
                         s = self.snapshot(db, cap, c)
                         if self._due(db, cap, c, s, today):
                             result.append(self._enqueue(db, cap, c, "proactive", PURPOSE))
-                held = sorted(f"{cap}:{cid}" for cap, cid in self.incomplete)
-                self.incomplete.clear()
-                return dict(enqueued=result, disabled=None, incomplete_history=held)
+            held = sorted(f"{cap}:{cid}" for cap, cid in self.incomplete)
+            self.incomplete.clear()
+            return dict(enqueued=result, disabled=None, incomplete_history=held)
         finally:
             self.scan_lock.release()
 
