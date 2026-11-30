@@ -94,7 +94,11 @@ print(json.dumps({
 _ORIGINAL_PURGE = """
 import json, sys
 from pathlib import Path
-import test_bulk_edits as b
+from types import SimpleNamespace
+import zava_forward.core.bulk_edits as foreign_bulk
+from zava_forward.core import store as foreign_store
+b = SimpleNamespace(ConflictError=foreign_store.ConflictError, Store=foreign_store.Store,
+                    bulk_edits=foreign_bulk)
 src_root = Path({src!r})
 old_store = sys.modules["zava_forward.core.store"]
 
@@ -260,17 +264,23 @@ class NominationBootstrapIdentityTests(unittest.TestCase):
             self._assert_source_identity(self._run(nomination_first, *roots))
             result = self._run(_COPY_BULK_FIRST, *roots)
             self.assertNotIn("bulk_rejected", result)
-            self.assertTrue(str(result["outcome"]).startswith("rejected: unsupported layout"))
+            # Bulk edits now bootstraps source-first too, so the copy is never loaded.
+            self.assertEqual(result["outcome"], "imported")
             for key in ("store_file", "conflict_file"):
-                self.assertTrue(Path(str(result[key])).is_relative_to(site), key)
+                self.assertTrue(Path(str(result[key])).is_relative_to(_TESTS.parents[1]), key)
             self.assertTrue(result["foreign_kept"])
             self.assertTrue(result["family_unchanged"])
-            self.assertTrue(result["path_unchanged"])
-            self.assertFalse(result["nomination_loaded"])
+            self.assertTrue(result["nomination_loaded"])
+
+    def test_bulk_edits_first_ignores_foreign_root_ahead_on_path(self) -> None:
+        code = _IDENTITY.format(first="")
+        with tempfile.TemporaryDirectory() as tmp:
+            roots = (self._foreign_root(tmp), _TESTS, _CORE_SRC, _AGENTS_SRC)
+            self._assert_source_identity(self._run(code, *roots))
 
     def test_original_purge_bootstrap_splits_identity_measured(self) -> None:
-        # Measures the pre-fix bootstrap (whole-family sys.modules purge) so the identity split
-        # behind the second-apply ConflictError failure is an observation, not a hypothesis.
+        # Measures the pre-fix bootstrap (whole-family sys.modules purge) after a foreign import,
+        # so the identity split behind the second-apply ConflictError failure is observed.
         code = _ORIGINAL_PURGE.format(
             src=str(_TESTS.parents[1]),
             agents=str(_AGENTS_SRC),
