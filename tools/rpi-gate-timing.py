@@ -94,6 +94,7 @@ def commands_of(receipt: dict[str, Any]) -> list[dict[str, Any]]:
             not isinstance(item, dict)
             or not isinstance(item.get("group"), str)
             or not isinstance(item.get("argv"), list)
+            or not all(isinstance(part, str) for part in item["argv"])
         ):
             raise TimingError(EXIT_INPUT, "Receipt command lacks a group or argv list")
         start = aware_timestamp(item.get("started"), "started")
@@ -177,6 +178,8 @@ def repeated_commands(commands: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def analyse(receipt: dict[str, Any], log: Path | None, gap: float) -> dict[str, Any]:
     commands = commands_of(receipt)
     retries = receipt.get("retries") or []
+    if not isinstance(retries, list) or not all(isinstance(row, dict) for row in retries):
+        raise TimingError(EXIT_INPUT, "Receipt retries must be a list of objects")
     origin = min(c["start"] for c in commands)
     finish = max(c["end"] for c in commands)
     groups: dict[str, dict[str, Any]] = {}

@@ -189,6 +189,7 @@ class ReportTests(unittest.TestCase):
             "naive time": [{**good, "started": "2026-11-16T10:00:00"}],
             "reversed": [{**good, "started": stamp(5), "finished": stamp(0)}],
             "not a list": "nope",
+            "argv with an object": [{**good, "argv": [{"a": 1}]}],
         }
         for name, commands in bodies.items():
             with self.subTest(name):
@@ -198,6 +199,14 @@ class ReportTests(unittest.TestCase):
                 path.write_text(json.dumps(receipt))
                 digest = hashlib.sha256(path.read_bytes()).hexdigest()
                 (path.parent / "receipt.sha256").write_text(digest + "\n")
+                code, _out, err = run("report", str(path))
+                self.assertEqual(code, 2)
+                self.assertIn("REFUSED", err)
+
+    def test_malformed_retries_are_refused_not_a_traceback(self) -> None:
+        for name, retries in {"ints": [1], "mapping": {"a": 1}, "strings": ["x"]}.items():
+            with self.subTest(name):
+                path = write_receipt(self.root / name, [("g", 0, 5)], retries=retries)
                 code, _out, err = run("report", str(path))
                 self.assertEqual(code, 2)
                 self.assertIn("REFUSED", err)
