@@ -6,7 +6,7 @@
   "child_tasks": [],
   "mode": "automatic",
   "active_phase": "Implement",
-  "status": "active",
+  "status": "blocked",
   "session_status": "running",
   "artifact_paths": {
     "research": ".copilot-tracking/research/2026-11-30/sql-latency-research.md",
@@ -33,9 +33,14 @@
     {"decision": "Review step", "status": "run", "evidence": "Session default."},
     {"decision": "Subagent use", "status": "auto", "evidence": "Default direct investigation; use helpers only for substantial independent context."},
     {"decision": "Canvas", "status": "current", "evidence": "instanceId rpi-sql-latency; handle 2MPA; extensionId plugin:hve-core:rpi-workflow."},
-    {"decision": "Correction scope", "status": "indexed-sql", "evidence": "User selected indexed-sql after the 8.249-second live witness query reproduction; defer storage separation."}
+    {"decision": "Correction scope", "status": "indexed-sql", "evidence": "User selected indexed-sql after the 8.249-second live witness query reproduction; defer storage separation."},
+    {"decision": "Main integration", "status": "authorized", "evidence": "User selected merge latest origin/main into this topic and continue validation; no push or live migration authorization."},
+    {"decision": "Full local gate", "status": "do-not-run", "evidence": "User explicitly said don't run the full gate locally by now; rely in ci/cd. No full gate started."}
   ],
-  "blockers": [],
-  "next_action": {"phase": "Implement", "action": "Commit validated correction and original evidence; obtain owner direction before merging advanced origin/main for the full gate. Pre-existing core mypy failure remains."},
+  "blockers": [
+    {"id": "B1", "summary": "origin/main advanced to b39c7e5ca; the full gate requires that current base as an ancestor.", "resolution": "Owner decides whether to merge main into the topic without rewriting history."},
+    {"id": "B2", "summary": "Bare core mypy reports a pre-existing unused-ignore in synthetic/device_provision.py.", "resolution": "Separate baseline correction and fresh successful validation; not fixed in this SQL scope."}
+  ],
+  "next_action": {"phase": "Implement", "action": "Perform authorized non-rewriting main integration, preserve targeted evidence and prepare hosted CI/CD. Do not start the full local gate."},
   "prioritized_follow_ups": []
 }

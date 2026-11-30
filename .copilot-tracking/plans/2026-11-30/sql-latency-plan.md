@@ -27,7 +27,9 @@ telemetry to a different service.
 
 An application deployment alone may not migrate an already configured sensor
 store. The additive index must be installed explicitly. SQL changes require the
-full repository gate; passing unit tests alone does not authorize publication.
+full validation tier. The owner now directs that the full local gate must not
+run; hosted CI/CD is the remaining validation path. Focused local results are
+not represented as a full receipt.
 
 ## Phase Checklist
 
@@ -124,8 +126,10 @@ Details:
   append-only log. Record actual measured latency and limits of attribution.
 * Explain migration, verification, rollback without deleting history, and the
   deferred Table/Blob alternative.
-* Run focused tests, ruff and bare core mypy, independent exact-head review,
-  then commit dated original evidence and run the complete external local gate.
+* Preserve focused tests, ruff and bare core mypy results and independent
+  exact-head review requirements. Commit dated original evidence; do not run
+  the full local gate under the owner's later direction. Observe applicable
+  hosted CI/CD on the exact published head and state any coverage gaps.
 * Do not push or change the shared demo without explicit owner consent.
 
 References:
@@ -151,6 +155,7 @@ Dependencies:
 | D3 | Indexed SQL correction, not storage migration | Confirmed | User | Intake follow-up selection | P01 scope |
 | D4 | Full validation tier | Confirmed | Repository | SQL query/schema impact | Publication requires verified full receipt |
 | D5 | Preserve full integrity semantics | Confirmed | Agent | Existing malformed/orphan witness tests | P01-T01/T02 cannot substitute an unchecked MAX |
+| D6 | Do not run full gate locally now; rely on CI/CD | Confirmed | User | Later explicit instruction | P01-T03 uses hosted validation; no full local receipt is claimed |
 
 ## Planning Readiness and Next Step
 
@@ -162,7 +167,7 @@ Dependencies:
 | Latest critique | [.copilot-tracking/reviews/plans/2026-11-30/sql-latency-plan-critique.md](../../reviews/plans/2026-11-30/sql-latency-plan-critique.md), Complete / Pass |
 | Relevant research | [.copilot-tracking/research/2026-11-30/sql-latency-research.md](../../research/2026-11-30/sql-latency-research.md) |
 | Continuation owner | Automatic RPI Agent |
-| Required gates or confirmations | Full-tier validation and independent exact-head review; live changes and push separately gated |
+| Required gates or confirmations | Hosted CI/CD and independent exact-head review; owner explicitly deferred full local gate; live changes and push separately gated |
 | Next action | Complete P01-T03 validation and preserve any publication blockers |
 
 ## Functional Requirements
@@ -180,8 +185,9 @@ Dependencies:
   a whole-delivery-table scan on supported SQLite and SQL Server.
 * NFR-002: Existing corruption, replay, consent, out-of-order and failure
   semantics remain unchanged; malformed payloads cannot break index creation.
-* NFR-003: SQL impact takes the full tier. No publication or live performance
-  success claim without the required exact-head evidence and confirmations.
+* NFR-003: SQL impact remains full-tier, with the owner's explicit instruction
+  not to run the full local gate now. Use exact-head hosted CI/CD evidence,
+  disclose gaps, and retain separate publication and live-change confirmations.
 
 ## Risks and Open Questions
 

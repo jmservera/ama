@@ -50,7 +50,21 @@ validation. No live migration or deployment has been performed.
 
 ## Implementation-Time Plan Updates
 
-None.
+### Owner-authorized main integration
+
+* P01-T03: after #2636 advanced main, the user explicitly selected merging
+  latest `origin/main` into this topic and continuing validation.
+* This is ancestry reconciliation without rewriting history. It grants no
+  push, deployment or live schema-migration permission.
+
+### Owner-directed CI/CD validation instead of a full local run
+
+* P01-T03 and NFR-003: the owner explicitly said not to run the full gate locally
+  now and to rely on CI/CD. No full local gate had started.
+* The plan keeps SQL's full-tier classification, retains targeted evidence and
+  requires exact-head hosted status with any coverage gaps stated. This is an
+  explicit local-gate deferral, not a successful full receipt.
+* Push, live migration and deployment still need separate confirmation.
 
 ## Business Alignment
 
@@ -65,7 +79,7 @@ None.
 | Real SQL Server query plan and write regression | Passed | 58 tests, disposable SQL Server 2022, native mssql-python |
 | Ruff and format | Passed | Both modified Python files |
 | Bare core mypy | Failed | Pre-existing device_provision.py unused-ignore; new source/tests have no remaining findings |
-| Full local gate | Blocked | Latest origin/main advanced by #2636; current topic does not descend from it |
+| Full local gate | Skipped | Explicit owner instruction: do not run locally now; rely on CI/CD. Never started |
 | Live query improvement | Not run | Additive migration not authorized or applied |
 | Hosted CI and independent exact-head approval | Not run | No branch publication authorized |
 
@@ -82,7 +96,8 @@ pip restored declared tools after the missing-tool failure.
 Bare core mypy fails on a pre-existing unused-ignore in
 `src/core/src/zava_forward/core/synthetic/device_provision.py`. It remains
 outside this correction. Full-tier and independent exact-head evidence remain
-required; no live changes or remote push are authorized.
+required except for the explicitly deferred full local run; no live changes or
+remote push are authorized.
 
 After fetching, `origin/main` advanced from `b360453d5` to `b39c7e5ca`
 (#2636, simulator cache sizing). None of this correction's source or tests,
