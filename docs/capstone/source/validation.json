@@ -292,10 +292,32 @@
     "reserve_seconds": 120,
     "demo_window": "00:30-02:20",
     "question_reserve": "13:00-15:00",
-    "speaker_script_sha256": "6c3d7578ed44abeb44fe360425462fd1e229b77c1b60246ec1855a056dc9f80b",
+    "speaker_script_sha256": "69766c2bf1eb56fb4738305df60ce162e6518d64a4fd0fd2114913f213c333a3",
     "questions_and_answers_sha256": "ce2f649849716b016e0ff005e6a1d93d14d4e2f9d01daa773776c0d9834adc34",
-    "runbook_sha256": "31deb5a6f423460280b480aef7993ab87b4c0a163bbefbf58c4e3f02bd12500f",
+    "runbook_sha256": "77031982f22a67ed2c407aa37dc1ba63c3b134b2fea49e1325721592da092b87",
     "rehearsal_performed": false,
+    "runbook_refresh": {
+      "date": "2026-11-30",
+      "scope": "Focused documentation tier: employee-led walkthrough and generated presenter copy; no application, infrastructure, SQL, gate, dependency-manifest or security-control changes.",
+      "extended_demo_seconds": 720,
+      "extended_reserve_seconds": 120,
+      "extended_route_requires_separate_confirmed_slot": true,
+      "deck_and_manifest_unchanged": true,
+      "existing_builder_verify": "pass; 56 slides and notes verified against the current manifest; presenter copy regenerated with native Linux PowerShell",
+      "focused_local_checks": "pass; 19 capstone pitch-document tests and two historical runbook-cohort regressions; added local Markdown links/fragments and git diff --check",
+      "new_rendering_performed": false,
+      "live_readiness": "partial; queue, progress, map-to-case, telemetry, resident AI summary/permission and contractor read-only scope/denials checked",
+      "employee_identity_followup": "Existing enabled Aadi Kapoor Programme Manager account confirmed through Azure CLI and interactive sign-in; 133 assigned open cases. Main case ZF-2025-0031 is fifth in his fixed queue, rank 26. Priority comparison returned in UI with a rules origin; no review or access/release-control changes.",
+      "live_blockers": [
+        "Priority model task not admitted: UI reported no matching approved, unexpired release and displayed a rules-written comparison; subsequent GET readback timed out",
+        "Document reader and employee quality-evidence chat returned HTTP 500",
+        "Assistant proposal reads timed out or reported unavailable",
+        "Resident sensor-sharing save returned HTTP 503; remained unchecked on reload",
+        "No deployed Decision 1 task binding or comparative cost/latency result established"
+      ],
+      "independent_review": "not performed",
+      "hosted_ci": "not run for this uncommitted documentation change"
+    },
     "optional_story": {
       "name": "Discovery and UK sovereignty",
       "codes": [

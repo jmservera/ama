@@ -37,16 +37,16 @@ SAY: This is constructed data, not residents' personal information. Watch the mi
 
 The clock below starts at demo 00:00 (pitch 00:30). Speak the quotations; the screen/action column is an operator aid.
 
-These four beats form a complete 1:50 demo. Pre-open the views and use one
-fictional home. Read only the quoted lines; action and fallback instructions
-are presenter notes. State route E or L before starting the clock.
+These four beats form the complete 1:50 panel cut. Pre-open the views.
+Read only the quoted lines; action and fallback instructions are presenter
+notes. State route E or L before starting the clock.
 
 | Clock | Show | Say |
 | --- | --- | --- |
-| 00:00-00:20 | Employee homepage: "Every home has an owner"; "Who does what", Programme Manager and Quality Inspector. Workbench already signed in | "This is a not-for-profit's workflow, illustrated with constructed data. The programme manager owns delivery; an independent inspector accepts work. AI prepares evidence. People retain the decisions." |
-| 00:20-00:50 | Open the preflight-selected actual case; show its own reference, unresolved check and next responsible role | "Now this is the actual synthetic case. Here is the check that cannot pass and the next responsible person. Other useful work can continue. Progress means resolving an owned handoff, not hiding the missing evidence." |
-| 00:50-01:20 | Same-case prepared model answer or proposal beside its source, only if one exists. Otherwise show the actual rules/held state and ordinary next action | "I check the answer's origin, source and what it cannot verify. Accepting a draft doesn't accept the works. A held or unavailable model doesn't clear the check or stop the person following the ordinary action." |
-| 01:20-01:50 | Verified same-case resident view, or stay on the case's recorded resident-answer field if the resident showcase is a different home. Return to the owned action | "The resident controls works consent and monitoring choice, with assisted help available. Own-case access protects other households. Data use still needs a lawful basis. We are testing less handling effort and fewer lost handoffs, not claiming it." |
+| 00:00-00:20 | Aadi's My cases, Most urgent first; ZF-2025-0148 and its reasons | "An employee starts with assigned work needing attention. Safety comes first in this explainable rules queue. A second-opinion draft cannot change the order or approve work; its origin tells us whether a model actually ran." |
+| 00:20-00:50 | Pre-opened ZF-2025-0031, Survey and assessment; Need: Design, Need: Consent, owner and next action | "Here is Kevin's synthetic case. Design and consent evidence are missing, and Aadi still owns the handoff. The next employee can see what to chase without reading every spreadsheet." |
+| 00:50-01:20 | Same-case source-checked model output if prepared; otherwise show the actual unavailable state and checklist | "Rules find the known checklist gaps without a model call. AI can help read an uploaded document and draft the next request. I check its source before using it. Today's unavailable reader is not a successful AI analysis." |
+| 01:20-01:50 | Resident ZF-2025-0029, explicitly Flat 1 rather than Kevin's Flat 3; summary permission and monitoring choice | "This is the adjacent flat's resident view. AI use needs an explicit choice, separate from sensor sharing and works consent. The employee keeps the decision; the resident keeps their choice." |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
 a prepared model output as recorded evidence, with its actual date and source.
@@ -163,10 +163,18 @@ Let the question finish. Restate the concern, answer directly, then open one app
 
 ## Outcome And Timing
 
-Begin the demo at pitch 00:30, immediately after the recommendation and a
-ten-second handoff on S22/page 26. Show one fictional home's unresolved check,
-the next responsible role and the difference between a draft and a decision.
-The complete demo lasts 1:50. Its first minute must land the business point.
+Follow an employee deciding which home needs attention, finding its missing
+evidence and preparing the next action. Then show how the resident controls
+data use and how the contractor receives a narrower view of the work.
+AI's business role is to reduce reading and drafting effort while keeping
+the evidence and accountable person visible.
+
+Use the [employee-led walkthrough](#complete-the-prepared-flow) for this full
+story: twelve planned minutes plus two minutes for questions or recovery.
+It is a standalone extended demo, not an addition to the fifteen-minute pitch.
+The [checked case list](#checked-cases-and-readiness-2026-11-30) supplies the
+actual homes and links. Several AI/data-sharing steps failed preflight;
+the complete all-AI route is not ready to promise.
 
 The [assessment guide](../../reference/method/ama-capstone-assessment-guide.md)
 does not allocate a ten-minute demo slot. B3 requires the outcome to land in
@@ -178,11 +186,11 @@ The native custom show "Demo-first pitch" starts on page 1, moves to page 26,
 then returns to page 4 after the demo. The physical deck remains a reference
 package; do not present all 56 pages in sequence.
 
-Use the four rows in [Executive Hook](#executive-hook) as the complete default
-demo. Continue into the deeper route only when a longer slot is confirmed.
-That route finishes navigation at 08:00, reserving 02:00 for questions or one
-recovery. It includes the short demo and replaces it; it is never added silently
-to the 15-minute pitch.
+For the panel pitch, begin at pitch 00:30 after the ten-second handoff on
+S22/page 26. Use only the four rows in [Executive Hook](#executive-hook).
+This complete 1:50 cut returns to S04/page 4 at pitch 02:20. The extended
+walkthrough starts its own clock at 00:00 and replaces that cut when a longer
+slot is confirmed. Its timings are targets, not a performed rehearsal.
 
 The [speaker script](speaker-script.md) embeds this entire runbook,
 with relative links rebased by the builder. Edit this source, not its embedded
@@ -193,17 +201,73 @@ on synthetic demo data; that does not authorise deployment, new spending limits,
 real resident data or consequential case actions. Record the effective task
 release, finite admission and model origin in preflight, rather than describing
 all AI as awaiting a new generic owner approval.
-The [live demo status](#live-demo-status-2026-11-21) below records what was
-observed on the synthetic demo on 2026-11-21 and what was not verified. It
-records a historical cohort, not today's guaranteed simulator or sensor state.
+The 30 November checks below are the latest observations in this runbook.
+The [21 November status](#live-demo-status-2026-11-21) and five-home cohort
+remain historical evidence, not today's guaranteed sensor state.
+
+## Checked cases and readiness (2026-11-30)
+
+Checked through the signed-in desktop employee and resident sites on
+30 November, approximately 09:00-09:20 UTC. The source checkout was
+`199516c8570cfca06f52695074fd2cb2afe3fff1`. At 09:04 UTC Azure reported employee
+revision `0000229` and resident revision `0000038`, both also the latest ready
+revision. That readback does not bind every browser request to one replica
+or establish image equality with the source checkout.
+
+A same-day follow-up used Azure CLI to identify an existing enabled Programme
+Manager account for Aadi Kapoor. After normal interactive sign-in, his My cases
+queue returned 133 open cases, including ZF-2025-0031. Use Aadi for the employee
+route, not the initial MOD account with no assigned cases. Karin Blair also
+has the Quality Inspector app role if a separate quality-role check is needed;
+that identity was not signed in during this follow-up. Keep sign-in addresses
+and directory identifiers out of the published script.
+
+All people and case records below are synthetic. Treat a change of flat as a
+change of household, even within the same building.
+
+| Purpose | Exact case and direct view | What was actually checked |
+| --- | --- | --- |
+| First home in Aadi's queue | [ZF-2025-0148, Malcolm Lamb](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0148) | First item in his My cases queue, fixed rank 4: safety issue open, extra support, 215 days at Waiting for block programme |
+| Compare another assigned priority | [ZF-2025-0331, Wendy Robson](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0331) | Second item in his queue, fixed rank 5: safety issue open, extra support, 116 days at Waiting for block programme. Queue position and the displayed fixed rank are different numbers |
+| Optional All cases comparison | [ZF-2025-0122, Angela Dunn](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0122) and [ZF-2025-0257, Rebecca Brown](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0257) | Ranks 1 and 2 in the 443-case permitted open queue, both safety/extra-support flags, 372 and 253 days at Final checks before ordering. These are policy 1.0.0 queue observations, not completed case inspections |
+| Main employee case: missing evidence and handoff | [ZF-2025-0031, Kevin Bell, Survey and assessment](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0031?tab=survey) | Flat 3, 157,159,161,163,165,167 Tebay Drive, NE5 2XH. Waiting for block programme, 212 recorded days. Need: Design; Need: Consent. Funding and resident agreement blocked. Aadi Kapoor remains accountable for an overdue handoff offered to Miguel Garcia |
+| Map-to-case navigation | [Overview map](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/overview) | Kevin Bell's marker opened the ZF-2025-0031 summary. Expand map and Open home worked. The card showed reference, address, stage, Waiting 60+ days and consent-withheld sensor status |
+| Quality and telemetry | [ZF-2025-0355, Liam Brewis, Home sensors](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0355?tab=sensors) | 22 Logan Terrace, South Hetton, DH6 2UG; Quality check, Karin Blair, Quality Inspector. Twelve readings, two-axis chart and table. Latest at 08:35 UTC: 7.92 degC, 88.76 %RH. At 09:06 it raised Reading out of date, owned by the quality team. No quality evidence record existed for a before/after comparison |
+| Newer-reading alternative | [ZF-2025-0030, Angela Dixon, Home sensors](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0030?tab=sensors) | Flat 2, Tebay Drive. The authorised sensors API returned twelve readings, latest at 09:00 UTC: 8.17 degC, 89.24 %RH. This was an API check, not a second chart walkthrough; recheck freshness before use |
+| Resident's own home | [Resident showcase](https://ca-resident-demo.happyriver-ace49996.uksouth.azurecontainerapps.io/) and [employee ZF-2025-0029](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0029?tab=sensors) | The signed-in resident saw Flat 1, Tebay Drive, matching ZF-2025-0029, at Contact paused. This is the adjacent flat, not Kevin's case. Own-record AI summary worked after explicit permission; employee readings were withheld |
+
+Use these results when deciding what to present:
+
+| Feature | Result on this pass | Required action before calling the full route ready |
+| --- | --- | --- |
+| Prioritisation | Identity blocker resolved: Aadi has 133 assigned open cases. Suggest my top 5 produced an unreviewed comparison with ZF-2025-0031 second in the draft and fifth in his fixed queue, rank 26. The actual origin was Written by rules, reporting no matching approved, unexpired release | Use Aadi and show the actual origin. Diagnose the task's release-match failure before promising a model-generated recommendation; do not change release controls or call the displayed rules draft an AI success |
+| Progress | Dashboard loaded for 2026-09-17 to 2026-10-16: 980 synthetic cases, 443 open, 71 stalled, 17 with overdue tasks, 42 closure episodes | Keep the dataset date visible. These figures are generated scenario history, not current company performance |
+| Document reading | ZF-2025-0031 has real uploaded synthetic probe files as well as generated placeholders. Read with AI on `epic113-probe-clean.txt` returned HTTP 500 | Application support must resolve the failure. Prepare and source-check the narrative fixture below; the existing probe is not a retrofit assessment |
+| Assistant proposals | Registry and case proposal reads timed out at a ten-second probe bound; case panels later reported 503/unavailable | Restore the service and capture a source-linked proposal before promising a live recommendation or autonomous flag |
+| Funding draft | The separate Draft application with AI control and human-approval contract were checked in source; no successful live funding draft was checked | Preflight the actual unapproved draft on ZF-2025-0031 before describing this feature as demonstrated |
+| Employee chat | Five advisory skills loaded. The read-only quality-evidence question on ZF-2025-0355 returned HTTP 500 and Chat unavailable | Application support must resolve the failure. No successful employee answer or model-call count was established |
+| Resident AI | Unchecked summary permission blocked generation. After checking it, the page returned AI suggestion, not approved, with status/next-step sources. Withdrawing permission restored the rules summary. Chat separately refused a question without its own permission | Recheck immediately before the demo. This pass verified the UI-labelled answer, not the serving model/version or token cost |
+| Sensor sharing | The checkbox was present and initially unchecked. An opt-in save returned 503 and reverted. After reload it remained unchecked, and employee readings stayed withheld | Application support must restore saving. A checked box while Saving your choice is not persisted permission |
+| Contractor | Actual account switch resolved Contractor, Northern Facade Systems Ltd. Your jobs showed 187 jobs and only My jobs/Specialist screens in primary navigation. ZF-2025-0031 opened with job scope, visit notice, Aadi Kapoor contact and visits; no case edit buttons or inputs. `/api/stats` returned 403; other-company ZF-2025-0355 returned 404 | Recheck the roster identity and job before presenting. These are read-only capabilities, not proof of contractor submission or quality acceptance |
+| Decision 1 and savings | No deployed Decision 1 task binding or comparative speed/cost result was established | Explain the rules-first design below. Do not call generative document reading Decision 1 or claim a measured saving |
+
+No case was advanced, approved or assigned for this preparation. No resident
+contact pause was lifted. The failed sensor-sharing save did not establish
+an opt-in; its unchecked state was read back after reload.
+One priority suggestion was requested under Aadi. Its two columns and rules
+origin were observed in the UI; Accept, Edit and Reject were not used.
+A subsequent recommendation GET readback timed out at ten seconds, so no
+additional API provenance or persistence claim follows from that read.
 
 ## Presenter setup
 
-Pre-open the employee home page, Workbench case and, if available, an actual
-source-linked prepared answer for that case. The employee home explains the product, role
-responsibilities and limits; use it as the pitch surface, not a page-by-page
-feature tour. Complete staff sign-in before sharing. Login is a prerequisite,
-not the opening demonstration.
+Sign in as Aadi Kapoor, Retrofit Programme Manager. Confirm My cases shows
+assigned work before sharing. Pre-open My cases, optional All cases,
+Progress dashboard, the Overview map, ZF-2025-0031's
+Survey and assessment tab, ZF-2025-0355's Home sensors tab and the separate
+resident site. Keep a source-linked prepared answer beside its original if
+one exists. Complete initial staff and resident sign-in before sharing.
+The later contractor account change is part of the full story.
 
 The homepage is an authored product explanation. Its
 `EXAMPLE-HOME-0412` card and "Workflow only" checkbox are an interactive
@@ -232,12 +296,10 @@ lawful purpose, case-scoped access, retention and rights on S17/page 21; S11A/pa
 13 covers the UK target and S15/page 17 covers Responsible AI. Fully local
 sovereignty stays in the optional appendix.
 
-* Choose one synthetic case with an inspectable missing check and next role.
-  A Quality-stage case fits the installer/inspection example only if its
-  actual records show that gap. Otherwise use the real blocker in the chosen
-  case; do not narrate a fictional defect over a different record.
-* Pre-open the same-case resident fixture only after verifying its linkage.
-  If it is a separate showcase, label that before switching. Status lookup,
+* Use ZF-2025-0031 for the missing Design and Consent checks. Switch explicitly
+  to ZF-2025-0355 for quality telemetry. Do not describe the cases as one home.
+* The resident fixture checked here is ZF-2025-0029. Label the adjacent-flat
+  switch before showing it. Status lookup,
   permission to use records, sensor-monitoring choice and works consent are
   distinct.
 * Keep the original source and a dated prepared AI output side by side. A
@@ -289,11 +351,13 @@ observed readings for two homes but blocked the Quality model at release admissi
 Source capability, dated observations and live-ready authority remain distinct.
 Refresh the progress and activation snapshot before the final demo.
 
-The later [26 November audit](../../reference/research/issue-1288-live-r15-quality-sensor-evidence-2026-11-26.md)
-found releases in force, but the assistants suspension path still blocked the
-model leg: zero tokens during the finite walkthrough. Its override correction
-was source-only in that record. Do not say the release is still missing, or
-claim a live Quality model flag because the release is present.
+The [29 November audit](../../reference/research/issue-1288-live-r16-quality-sensor-evidence-2026-11-29.md)
+supersedes the 26 November zero-token finding for that dated execution: one
+human-requested Quality run on ZF-2025-0030 used
+`gpt-4.1-nano-2025-04-14`, 3,902 input and 287 output tokens. The finding text
+was role-withheld, not a visible autonomous flag. Temporary opt-ins were
+removed afterwards. It does not establish a flag available to today's
+presenter or authorise restoring those settings.
 
 ## Live Demo Status (2026-11-21)
 
@@ -441,16 +505,16 @@ private access or discover a new live feature in front of the audience.
 
 ## Executive Hook
 
-These four beats form a complete 1:50 demo. Pre-open the views and use one
-fictional home. Read only the quoted lines; action and fallback instructions
-are presenter notes. State route E or L before starting the clock.
+These four beats form the complete 1:50 panel cut. Pre-open the views.
+Read only the quoted lines; action and fallback instructions are presenter
+notes. State route E or L before starting the clock.
 
 | Clock | Show | Say |
 | --- | --- | --- |
-| 00:00-00:20 | Employee homepage: "Every home has an owner"; "Who does what", Programme Manager and Quality Inspector. Workbench already signed in | "This is a not-for-profit's workflow, illustrated with constructed data. The programme manager owns delivery; an independent inspector accepts work. AI prepares evidence. People retain the decisions." |
-| 00:20-00:50 | Open the preflight-selected actual case; show its own reference, unresolved check and next responsible role | "Now this is the actual synthetic case. Here is the check that cannot pass and the next responsible person. Other useful work can continue. Progress means resolving an owned handoff, not hiding the missing evidence." |
-| 00:50-01:20 | Same-case prepared model answer or proposal beside its source, only if one exists. Otherwise show the actual rules/held state and ordinary next action | "I check the answer's origin, source and what it cannot verify. Accepting a draft doesn't accept the works. A held or unavailable model doesn't clear the check or stop the person following the ordinary action." |
-| 01:20-01:50 | Verified same-case resident view, or stay on the case's recorded resident-answer field if the resident showcase is a different home. Return to the owned action | "The resident controls works consent and monitoring choice, with assisted help available. Own-case access protects other households. Data use still needs a lawful basis. We are testing less handling effort and fewer lost handoffs, not claiming it." |
+| 00:00-00:20 | Aadi's My cases, Most urgent first; ZF-2025-0148 and its reasons | "An employee starts with assigned work needing attention. Safety comes first in this explainable rules queue. A second-opinion draft cannot change the order or approve work; its origin tells us whether a model actually ran." |
+| 00:20-00:50 | Pre-opened ZF-2025-0031, Survey and assessment; Need: Design, Need: Consent, owner and next action | "Here is Kevin's synthetic case. Design and consent evidence are missing, and Aadi still owns the handoff. The next employee can see what to chase without reading every spreadsheet." |
+| 00:50-01:20 | Same-case source-checked model output if prepared; otherwise show the actual unavailable state and checklist | "Rules find the known checklist gaps without a model call. AI can help read an uploaded document and draft the next request. I check its source before using it. Today's unavailable reader is not a successful AI analysis." |
+| 01:20-01:50 | Resident ZF-2025-0029, explicitly Flat 1 rather than Kevin's Flat 3; summary permission and monitoring choice | "This is the adjacent flat's resident view. AI use needs an explicit choice, separate from sensor sharing and works consent. The employee keeps the decision; the resident keeps their choice." |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
 a prepared model output as recorded evidence, with its actual date and source.
@@ -460,61 +524,180 @@ has not been demonstrated live." An animation or invented answer is never infere
 
 ## Complete The Prepared Flow
 
-Continue from 01:50 only for the confirmed extended slot. Each window includes
-navigation and response time; stop at its boundary even if a model is still
-waiting. A missing capability takes its fallback within the same window.
-Do not spend the question reserve completing more clicks.
+Start at 00:00 for the separately confirmed extended slot; do not first perform
+the panel cut. Each window includes navigation and response time. Preload
+source-checked outputs, stop at each boundary and use the stated fallback.
+Do not spend the question reserve waiting for inference or signing in.
 
-### 01:50-02:35 | Prioritise the employee's work
+### 00:00-01:00 | Start the employee's day and choose the work
 
-Action: return to Today's briefing and the same case. Point to its recorded
-blocker, owner and next action. If a reviewed AI priority proposal exists,
-contrast it with the rule-based queue; do not change ranking during the demo.
+Action: open My cases as Aadi Kapoor and confirm 133 assigned open cases.
+Keep Sort by set to Most urgent first. Point to ZF-2025-0148 and ZF-2025-0331
+and read their first two queue reasons. These are first and second in Aadi's
+queue but retain fixed ranks 4 and 5. ZF-2025-0031 is fifth, fixed rank 26,
+so the main walkthrough follows a home already in his visible work list.
+The [All cases](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/all)
+view is an optional 443-case portfolio comparison, not his personal workload.
+Open Queue definitions, then show
+the Work queue choices Blockers, Stale evidence and Unowned handoffs without
+claiming that a filter changes access or policy.
 
-Say: "The employee starts with work that needs attention, rather than searching
-each spreadsheet. The rules explain the current queue. AI may recommend another
-priority from permitted evidence, but a suggestion is not a new ranking or an
-approval. On this case, I can see what needs checking and the responsible role."
+Show Today's briefing and Which cases first? A second opinion. Use the
+preflighted comparison; choose Suggest my top 5 once only if no comparison
+exists and the request is admitted. On Aadi's checked run:
 
-Fallback: show the source-linked queue/proposal contract. Do not manufacture
-a rank change or claim that the queue itself is generated by AI.
+* Rule-based order: ZF-2025-0148, ZF-2025-0331, ZF-2025-0150,
+  ZF-2025-0151, ZF-2025-0031.
+* Suggestion: ZF-2025-0331, ZF-2025-0031, ZF-2025-0032,
+  ZF-2025-0148, ZF-2025-0150. Four of five matched the rule-based set.
+* Origin: Written by rules: Release admission denied: no approved release
+  matches (approved, unexpired release record). The panel's AI suggestion
+  heading does not establish model origin. This is the observed task-specific
+  admission result, not a finding that all synthetic AI lacks owner approval.
 
-### 02:35-03:35 | Upload evidence and check the AI reading
+Point to Kevin in both columns: second in this rules-written draft, still
+fifth in the personal fixed queue, rank 26. Read only the permitted reasons.
+Do not Accept/Edit/Reject merely for the demo: reviews are retained. No case
+was reassigned to make this comparison possible.
 
-Action: on Documents, use Add document with a short, pre-approved synthetic
-text fixture, then select Read with AI only if that task is authorized. Upload
-and AI reading are separate actions. Compare the returned text with the source
-and the case checklist. A text fixture avoids assuming PDF extraction or OCR.
+Say: "I can see the urgent work and why it is here. These first two homes have
+an open safety issue and need extra support. The fixed policy gives the queue
+its order. Here is a different proposed order to review. This run says it
+was written by rules because the model task was not admitted. It has not
+changed my queue or replaced the safety response."
 
-The rehearsal fixture can contain the following, with the selected fictional
-reference substituted before approval. This is invented demonstration evidence,
-not a report about the retained case:
+Fallback: show the rules queue and the absent/unavailable recommendation.
+Do not call the queue AI-generated. The ordinary human safety route stays
+independent; never wait for a model to address a reported hazard.
+
+### 01:00-01:45 | Check whether the programme is moving
+
+Action: choose [Progress dashboard](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/progress).
+Keep the checked 17 September-16 October 2026 UTC range, or label a different
+range before reading it. Point to Cases open now, Stalled cases and Cases with
+recorded overdue tasks. Show backlog trend and opened/closed per week, then
+one Show ... as a table control. The six charts also include journey step,
+team workload and AI briefing review outcomes.
+
+Say: "Before choosing the next home, I check the backlog and where work is
+waiting. This generated scenario has 443 open cases and 71 stalled cases.
+The charts help a manager find the bottleneck. They do not prove that AI
+has improved delivery."
+
+The checked range had zero eligible AI briefing review records. An empty
+AI-outcomes chart is not evidence that no AI was used elsewhere. Closure
+episodes, draft reviews, handovers and financial closure are different measures.
+
+### 01:45-02:40 | Find the home on the map
+
+Transition: "Those safety flags still need their human safety response. For
+the follow-up example, I am switching to Kevin's blocked retrofit handoff at
+Tebay Drive." Do not imply this is rank 1 or that opening a map dispatches
+the safety work.
+
+Action: choose [Overview](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/overview),
+then Expand map. Choose Newcastle upon Tyne in Show map for if needed.
+Find the marker labelled Kevin Bell, Waiting 60+ days; keyboard focus and
+Enter also open it. Read the reference ZF-2025-0031 before continuing,
+because several flats share these coordinates.
+
+Point to the resident label, address/postcode, reference, current stage and
+map status. The key uses Normal, Waiting 60+ days and Safety issue open with
+words/shapes as well as colour. The card loads its sensor summary only when a
+home is selected: latest values/time/source if permitted, or a withheld,
+missing, stale or unavailable state. Kevin's checked card withheld readings.
+History belongs on Home sensors, not in this map card.
+
+Say: "The map puts the work in its local context. Selecting a marker gives
+me enough to identify the home and its status. It also tells me whether sensor
+information can be shown. I choose Open home to work on that case."
+
+Choose Open home and confirm ZF-2025-0031. Escape closes a summary; Exit
+expanded map returns to the smaller map. Show these as a list is the alternative
+when map gestures or basemap tiles are unavailable. The stale/offline checkbox
+filters loaded individual homes; zoom in if the view shows clusters.
+
+### 02:40-03:20 | Read the handoff before doing more work
+
+Action: on ZF-2025-0031 point to the owner, next action, Funding blocked and
+Resident agreement blocked. Choose Survey and assessment to show Need: Design
+and Need: Consent. The current next action asks Aadi Kapoor to escalate/chase
+the overdue handoff to Miguel Garcia; an offer has not transferred ownership.
+
+Say: "The home is waiting for its block programme, but the case still has
+missing checks. Aadi remains accountable until the receiving person accepts
+the handoff. I can prepare the evidence request without pretending the
+funding or resident decision is complete."
+
+The journey strip groups stages; its Done labels do not certify every
+underlying document or professional sign-off. Here No design recorded yet
+and the missing Design checklist entry remain visible.
+
+### 03:20-05:00 | Read a document, check the gaps and explain model cost
+
+Action: stay on Survey and assessment, Documents. The existing
+`epic113-probe-clean.txt` is an uploaded synthetic scan probe with a Read with AI
+button. The seeded PDF-labelled records are generated placeholders and have
+no such button; do not describe them as analysed PDFs.
+
+For a successful analysis example, prepare this short narrative as
+`demo-assessment-ZF-2025-0031.txt` before rehearsal. File it as Other, with
+Source reference `Synthetic demo narrative`, Source version `demo-2026-11-30`,
+and Reason `Illustrate evidence gaps; not approval or a completed assessment`.
+This fixture is proposed text, not an uploaded or analysed result from this pass:
 
 ```text
-Synthetic demonstration record. Not operational evidence.
-Case: selected fictional case reference.
-Installer statement: work is complete.
-Independent inspection: not recorded.
-Next evidence required: an independent inspection record.
+Synthetic demonstration narrative. Not operational evidence.
+Case: ZF-2025-0031.
+Proposed scope: external wall insulation.
+This draft discusses the scope; it is not the final design.
+Final design document: not supplied in this narrative.
+Resident agreement to this scope: not supplied in this narrative.
+Funding confirmation: not supplied in this narrative.
+This note does not record a resident decision or authorise work.
 ```
 
-Say: "Storing a document does not make it approved evidence. The reader can
-summarise this permitted text; I compare its account with the original. Here the
-installer statement and the missing inspection are different facts. If the model
-misses the gap or adds a claim, I correct the draft or use the manual route.
-We do not claim it finds every fact or every possible issue."
+Wait for the real clean-scan result; do not override or relabel it. Then choose
+Read with AI once. Compare the returned document type, facts and unclear items
+with the text. Point separately to the case's rule-derived Need: Design and
+Need: Consent and the Funding blocker. The reader sees the permitted file;
+it cannot establish every missing fact across the whole case.
 
-Fallback: use an actual dated reading from the same approved fixture, if one
-exists. Otherwise show the reader contract and the manual note. A clean file
-scan is not evidence acceptance. Do not label this Decision 1 without verified
-task/model provenance.
+Say: "The known checks run without spending model tokens. They tell me which
+required records are absent. AI reads the permitted narrative and helps me
+understand what it says and leaves unclear. I compare that account with the
+checklist before asking for the design and resident agreement."
 
-### 03:35-04:25 | Use the assistant to prepare the next action
+Point to the answer's actual source/model label and review controls. Correct
+an unsupported statement in the draft or choose the manual route. Neither a
+clean scan nor an accepted AI draft approves the evidence or advances the case.
 
-Action: open Ask the assistant on the case, select the appropriate advisory
-skill and use the approved question below. Inspect answer origin and citations.
-Do not assume chat can read the uploaded document: only its permitted case
-projection and sources are available. Use the document reader for document text.
+Explain the task split beside this example:
+
+| Mechanism | What it does here | Safe cost/speed explanation |
+| --- | --- | --- |
+| Coded decision rules | Queue order, required-document checks, scan gate, consent and freshness checks | These checks make no generative-model call. Ordinary computing and maintenance still cost money |
+| Decision 1 semantic scoring | Historical source-bound candidate selection/support work, with rebuild/adoption still separate | Do not claim it powers this reader or the five current helpers; no live task/model binding was verified |
+| Generative AI | Permitted document description, recommendations and narrative drafts | Record the actual origin, model, calls and usage. Compare total reviewed-task time and cost with rules/manual work before claiming an advantage |
+
+Say: "We keep predictable decisions in code and reserve model calls for
+reading and drafting where language is useful. That is the cost-control
+design. We have not measured an end-to-end speed or cost saving."
+
+Fallback on this pass: the existing clean probe's read returned HTTP 500.
+Show that failure and the working checklist; do not repeat it in front of the
+room. A saved, dated, same-fixture model result can replace a live wait only
+after it exists and has been source-checked. The current reader prompt lists
+at most six facts and flags unclear content; never say it finds everything
+that is missing.
+
+### 05:00-06:10 | Prepare the next action with the employee assistant
+
+Action: open Chat on the case. Its dialog is Employee assistant; choose Agent
+skill assessment-preparation for ZF-2025-0031, or quality-evidence on the
+separately labelled quality case. Use the question below, inspect its route,
+answer origin, model-call count and citations, then return to the ordinary
+next action. Selecting a skill alone is not a proposal-task execution.
 
 ```text
 Using only the sources available to you, explain the unresolved checks,
@@ -528,124 +711,176 @@ A useful suggestion helps prepare a correction or an evidence request. It
 does not fix the underlying inspection gap. The task owner still obtains the
 evidence and records the decision."
 
-Fallback: show the actual refused, withheld or workflow-only answer and continue
-manually. A reversible draft correction may be demonstrated only on the
-authorized disposable fixture; do not save a review or send a request merely
-to make the screen look complete.
+Do not assume chat can read the uploaded document: use Read with AI for file
+content. A case question receives only its permitted case projection and sources.
+On Funding, Draft application with AI is a separate narrative task with its
+own returned origin; it does not submit to a funder. Open
+[ZF-2025-0031, Funding](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0031?tab=funding)
+only for that prepared comparison. Use a prechecked output
+for this window, not a series of five new model calls.
 
-### 04:25-05:15 | Inspect what happened behind the interaction
+### Lifecycle cue card for the employee assistant
 
-Action: immediately after the preceding question, open the pre-arranged Azure
-monitoring view only if its correlation to that exact interaction was verified
-in preflight. Use an existing monitoring button if the chosen build has one;
-otherwise switch to the prepared portal tab. Do not promise a button: no
-in-app deep link or conversation-to-Azure receipt was established by this review.
+Show the five actual skill choices and one source-checked output. Explain
+the other tasks from this card without implying they all ran:
 
-With verified correlation, say: "This trace belongs to the interaction we just
-ran. It shows the instrumented request, any linked execution and provider call,
-elapsed time and recorded failure state. Where settled token usage is available,
-we can inspect it. Tracing does not show the model's private reasoning or prove
-that its answer is correct."
-
-Point only to spans actually present. Show the actual window, sampling and
-missing data. Tokens are not a monetary cost without applicable price and
-billing evidence; Unknown is not zero.
-
-Fallback, required until the Azure path is verified: "The source has opt-in,
-content-free tracing, but this conversation's Azure trace is not verified.
-Here is the instrumentation contract and the protected audit-to-trace join.
-I cannot claim that Azure captured the conversation we just had."
-
-The [monitoring runbook](../../../infra/monitoring-runbooks.md#explicit-otlp-instrumentation-2026-11-16)
-documents API/proposal/core-provider coverage, not universal chat or resident
-coverage. A permitted investigator locates the protected audit trace ID and
-filters the authorized collector; business identifiers and conversation text
-are not exported. If chat is uninstrumented, a separately verified proposal
-trace can illustrate operations, but it is not this conversation's trace.
-
-### 05:15-06:10 | Read sensors and investigate an alert
-
-Action: open Home sensors as Quality Inspector or Retrofit Programme Manager.
-Read the displayed temperature, humidity, observation time, freshness and source
-classification. Show a pre-existing authorized alert, its reason, owner and next
-action. Do not wait for a new reading or start a simulator.
-
-Say: "These values come from retained synthetic readings. Their time and source
-matter: outdoor weather-derived data is not an indoor measurement. An alert
-such as a stale reading tells the employee what to check and who owns it.
-It does not diagnose damp or prove retrofit success. Quality AI can prepare a
-source-cited review finding when released; acceptance belongs to the independent
-inspector."
-
-If an actual current AI finding exists, compare its cited reading references
-with the authorized capture and identify its model/version and unapproved
-status. A rule-derived sensor review draft is not a model-generated L4 flag.
-
-Fallback: show missing, stale, withheld or blocked state honestly. If no alert
-exists, use a labelled synthetic alert fixture or the source contract, not
-a claim that one fired. The live demo status records that no home was offline
-on 2026-11-21. The retained 21 November audit blocked the Quality model; it
-cannot establish today's cohort or authorize a live trigger.
-
-### 06:10-07:00 | Trace the full retrofit lifecycle
-
-Action: follow the same-home journey strip and relevant records. Use the
-following map as narration prompts, not as six new calls. Show actual recorded
-stage evidence where it exists; otherwise identify the missing record or show
-a labelled source contract. Never fabricate a completed timeline.
-
-| Lifecycle stage | AI contribution to explain or show | Decision retained |
+| Skill/task | Employee help and intended reduction in handling | Decision retained |
 | --- | --- | --- |
-| Stock prioritisation | Evidence-based priority proposal alongside deterministic ranking | Authorized human ranking review |
-| Assessment | Document reading and assessment-preparation proposal | Competent assessor/coordinator review |
-| Funding | Evidence preparation or an actual unapproved application draft | Finance approval and external submission |
-| Resident and contractor coordination | Proposed communication, constraints and next actions | Resident choice and authorized booking/communication |
-| Quality | Source-cited evidence proposal; eligible proactive findings only when released | Independent inspection and defect/reinspection decision |
-| Handover and aftercare | Grounded explanation of recorded status and unresolved checks | Human acceptance, handover and independent safety response |
+| stock-prioritisation | Explain stock facts and prepare a data-owner query; an AI priority suggestion is a separate feature | Human priority review; deterministic ranking unchanged |
+| assessment-preparation | Prepare a survey/design evidence checklist beside document reading | Competent assessor/coordinator review |
+| funding-evidence; separate funding draft | Gather application/claim gaps and prepare narrative wording | Finance approval and external submission |
+| works-resident-coordination | Draft an update or a committed-capacity option | Resident choice and authorised communication/booking |
+| quality-evidence | Compare per-measure evidence and, when admitted, retained sensor references | Independent inspection, defect and reinspection decisions |
 
-Say: "This follows the whole lifecycle, not a collection of unrelated screens.
-AI has a preparation role at each applicable stage; known rules and human
-decisions stay visible. Funding approval is not an award, an offered slot is
-not a booking, and contractor completion is not independent acceptance.
-We are tracing records and controls, not completing real works in ten minutes.
-Any missing stage evidence remains a disclosed gap."
+Fallback: show the refused, withheld or rules-only answer and its stated
+reason. Current proposal-service failures prevent a promise of five live
+recommendations. Do not save a review or send a request just to fill the screen.
 
-Fallback: use the same-home process blueprint and name unimplemented or
-unverified capabilities. Do not call a proposal-only path delivered L3 action.
+### 06:10-07:20 | Check telemetry before relying on it
 
-### 07:00-07:45 | Let the resident answer a routine question
+Action: announce a switch to the quality example, then open
+[ZF-2025-0355, Home sensors](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0355?tab=sensors)
+as Quality Inspector or Retrofit Programme Manager. Show the latest values,
+observation time and source, the temperature/humidity chart and its twelve-row
+table. Read Reading out of date, the quality-team owner and ordinary-quality-check
+next action if that alert still exists. Do not wait for a new reading.
 
-Action: switch to the separately signed-in synthetic resident view. Verify
-in advance that it represents the same home; if not, label it a separate
-fixture rather than implying a shared case. Show own-record status and document
-facts. For an authorized assistant interaction, obtain the explicit record-use
-permission and ask: "Where is my retrofit up to?"
+Say: "This is a different home, now at quality check. The readings give the
+employee more evidence to investigate, but their age and origin matter. These
+are synthetic values derived from outdoor weather, not calibrated indoor
+measurements. The freshness rule tells the quality team when to use the ordinary
+check instead. AI can help assemble a review finding when that task is available."
 
-Say: "The resident can look up their own status and document information.
-A routine answer can avoid an employee lookup; we still need to measure whether
-it reduces contacts and total effort. This is a synthetic showcase, not real
-resident enrolment. Record use is optional, login is not works consent, and
-phone, letters and officer support remain available."
+Explain the influence precisely: retained readings change the sensor
+summary/chart and freshness alert; consent determines staff visibility.
+Authorised captured readings can become cited Quality-task evidence. They do
+not automatically change the case's EPC, ranking, consent, stage or quality
+acceptance. No model is required for every reading or map refresh.
 
-Fallback: show the read-only resident source contract or the rules answer.
-Identify answer origin; do not promise a generated reply, live appointments,
-document upload through chat or that a safety report was sent.
+If a current AI finding exists, match its cited reading IDs to the authorised
+capture and show model/version and unapproved status. A freshness alert or
+rule-derived review draft is not a model-origin autonomous flag. No quality
+evidence record existed on the checked home, so no before/after retrofit
+improvement was demonstrated.
 
-### 07:45-08:00 | Close on the business test
+Fallback: use the actual stale, missing, withheld or unavailable state. The
+newer-reading alternative ZF-2025-0030 needs its own freshness check. Do not
+start/stop the shared simulator or label missing readings as zero.
 
-Return to the owned next action.
+### 07:20-09:20 | Let the resident control data use and get an answer
 
-Say: "Test whether reviewed next actions take less total effort and residents
-avoid routine contacts. This demo does not establish savings."
+Action: switch to the separately signed-in
+[resident site](https://ca-resident-demo.happyriver-ace49996.uksouth.azurecontainerapps.io/).
+Say "This is Flat 1, ZF-2025-0029, the adjacent household, not Kevin's Flat 3."
+Show Contact paused and What happens next. Do not lift the contact pause.
 
-### 08:00-10:00 | Questions or one recovery
+1. Choose Sensors. Show Share my home sensor readings with Zava North Homes
+   staff, initially unchecked. Read the explanation of purpose and the
+   no-detriment statement. Check it only on the agreed synthetic fixture.
+   Wait for a successful save, reload, then verify the same ZF-2025-0029 in
+   the employee Home sensors view. On this pass the save failed with 503;
+   show that failure and keep readings withheld. Never treat an unsaved
+   checkbox as permission or show another flat's readings as the result.
+2. Return to Summary. Leave Use my own case record to generate an AI summary
+   unchecked and choose Generate AI summary: it must ask for permission.
+   Check that optional permission, choose Generate AI summary once, then
+   compare the answer's AI suggestion label and Record facts the AI used
+   with the linked status and next-step sections.
+3. Uncheck summary permission. The page returns to Summary by rules. For a
+   conversational follow-up, open Chat: its Use my question and limited
+   own-case details ... including AI when enabled permission is separate.
+   A question without that permission was refused in this pass. If an
+   authorised answer is prechecked, ask Where is my retrofit up to? and
+   inspect its actual origin/call count; do not assume it must use a model.
 
-Stop prepared navigation at eight minutes. Restate the question, answer from
+Say: "The resident can read their progress without asking an employee to look
+it up. Sharing sensor data is optional. Using their case for an AI summary
+needs a separate explicit choice, and chat asks for its own permission.
+None of those choices agrees to the works. Phone, letters and officer help
+remain available."
+
+The checked resident history had 48 stored readings, latest 24 November at
+17:45 UK time; the forecast was withheld because it was over 24 hours old.
+Do not promise a current forecast. Uploads, downloads, operational appointments,
+works-consent changes and messages were unavailable in this showcase.
+
+The shared showcase sign-in is not real resident identity or enrolment.
+Optional AI permission is an application control, not a finding that the legal
+basis, DPIA, retention or production consent requirements are satisfied.
+
+### 09:20-11:15 | Return as the contractor
+
+Action: return to the employee host. Use the account menu's Switch account,
+or [employee sign-in with account selection](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/sign-in?switch=1).
+Sign in as the approved contractor identity. This is a real account change,
+not a UI perspective filter. The account needs a matching enabled contractor
+roster binding as well as its app role; do not edit roles or the roster on stage.
+
+Check the displayed role and company. The verified Northern Facade Systems Ltd
+sign-in had 187 jobs and ZF-2025-0031 in its first page. Open that listed
+Flat 3, Tebay Drive job to preserve continuity with the employee example.
+For another company, choose an actually listed job and say which case changed.
+
+Show Your jobs, Assigned jobs and Your work orders. On ZF-2025-0031, point to
+Before you visit: Needs notice, with the reason withheld; named contact Aadi
+Kapoor; The job: external wall insulation (block), dMEV ventilation and Low-rise
+flat; and the recorded Visits. Historical visit dates are not a new booking.
+The contractor can navigate and look up this information, then use the named
+human contact. The checked case view had no edit buttons or form inputs.
+Staff-mediated job-pack intake is not a contractor portal; source routes for
+job-pack and field capture deny contractor identities.
+
+Say: "The contractor signs in through the same employee entrance, but gets
+their own jobs and permitted work information. They do not inherit the
+programme manager's portfolio, finances or resident reasons. A completion
+report still needs independent quality acceptance."
+
+Show the checked denial record: manager `/api/stats` returned 403, Your role
+does not include this; Tyne Fabric Insulation's ZF-2025-0355 returned 404,
+Case not found. The latter does not disclose another supplier's case.
+A missing menu item alone is not proof of server-side denial. Do not claim upload, work-order
+editing, appointment changes or acceptance unless the signed-in role's actual
+working control was checked.
+
+Fallback: if sign-in or assignment fails, show the recorded failure and the
+[dated contractor proof](../../reference/research/issue-2204-contractor-capability-combos-live-2026-11-22.md).
+Label that as 22 November evidence, not today's contractor session.
+
+### 11:15-12:00 | Close on the employee's next action and business test
+
+Return to the prepared employee case view only after restoring the employee
+account, or use its clearly labelled pre-opened evidence. Point again to the
+Design/Consent gap and accountable handoff; do not imply the demonstration
+resolved either.
+
+Say: "The employee can find the priority work, inspect the evidence and prepare
+the next request in one place. The resident controls optional data use and
+the contractor sees a limited job view. We will measure total time per reviewed
+next action, rework and avoidable status contacts. Those results will tell us
+whether the AI saves effort after checking and correcting its output."
+
+### 12:00-14:00 | Questions or one recovery
+
+Stop prepared navigation at twelve minutes. Restate the question, answer from
 the shown evidence and use at most one prepared appendix. If a step failed,
 name the failure and the manual route. Do not add a feature, retry inference
 or increase scope to consume the reserve.
 
-## Six-Point Rehearsal Acceptance
+### Optional technology question: inspect an interaction's trace
+
+Use the account menu's AI observability entry only after checking access.
+Its model-call metrics and Azure portal link do not by themselves correlate
+this conversation to a trace. Use the authorised Azure view only with the
+protected audit trace ID, verified collector ingestion, sampling and window.
+Show request/provider spans and settled usage actually present, never private
+model reasoning. A proposal trace is not automatically a chat trace.
+
+The [monitoring runbook](../../../infra/monitoring-runbooks.md#explicit-otlp-instrumentation-2026-11-16)
+defines the content-free instrumentation and protected join. No exact
+interaction-to-Azure trace was verified in this pass. Say so if that remains
+the case. Tokens are not monetary cost without applicable pricing and billing.
+
+## Rehearsal acceptance
 
 This is a rehearsal checklist, not a completed result. Record each item as
 Pass, Fail, Blocked or Not run, with the build, time and evidence reference.
@@ -653,29 +888,35 @@ The planned timings have not been validated by a rehearsal.
 
 | Requested proof | Script window | Evidence needed before claiming it was demonstrated |
 | --- | --- | --- |
-| AI across the applicable lifecycle stages and document analysis | 02:35-04:25 and 06:10-07:00 | Actual model-origin output, source comparison and task/model provenance per shown example; contracts alone do not prove execution |
-| Observability of the conversation just held | 04:25-05:15 | Exact interaction-to-trace correlation and receipt in the authorized Azure view; monitoring button separately verified or disclosed absent |
-| Sensor readings and alerts | 05:15-06:10 | Authorized retained readings and an actual alert, or an explicitly labelled fixture; rule alerts and AI findings distinguished |
-| Employee prioritisation and issue resolution | 01:50-04:25 | Explainable queue, source-checked assistance and an authorized correction/next action; no claim of a fixed issue while evidence is outstanding |
-| Full process | 06:10-07:00 | Same-home stage records or labelled contracts with missing stages disclosed; a completed live lifecycle requires separate proof |
-| Resident self-service and potential staff time saved | 07:00-07:45 | Own-record access and a grounded routine answer; observed savings require a separate total-effort/contact comparison |
+| Prioritisation and AI second opinion | 00:00-01:00 | Aadi's 133-case queue and rules-written comparison checked; model-origin output still requires a matching task release and source check. Do not describe the rules fallback as AI |
+| Programme progress | 01:00-01:45 | Correct date range, coverage/denominators and table alternative; synthetic history labelled |
+| Map-to-case navigation | 01:45-02:40 | Correct flat/reference, permitted card fields, sensor state and working Open home path |
+| Missing evidence and document reading | 02:40-05:00 | Actual clean uploaded narrative, returned model-origin reading and source comparison; the current HTTP 500 must be resolved |
+| Rules, Decision 1 and generation | 03:20-05:00 | Actual task/model provenance; coded rules are not relabelled Decision 1, and no unmeasured saving is claimed |
+| Five advisory skills and funding wording | 05:00-06:10 | Skill list plus source-checked output for each feature claimed as run; menu visibility alone does not establish five executions |
+| Sensors and Quality AI | 06:10-07:20 | Retained readings, age/source, chart/table and actual rule alert; a model-origin flag needs its own attributed finding and permitted cited IDs |
+| Resident monitoring choice | 07:20-09:20 | Successful save, reload and same-case staff projection; currently blocked by 503 |
+| Explicit AI permission and self-service | 07:20-09:20 | Refusal without permission, source-labelled answer after permission and rules/manual route on withdrawal |
+| Contractor access and actions | 09:20-11:15 | Actual sign-in, matching company/jobs, checked controls and server-side wrong-role/other-company denials |
+| Business value | 11:15-12:00 | Intended handling reductions separated from observed total-effort/contact results, which remain unmeasured |
+| Optional Azure trace | Questions only | Exact interaction correlation and Reader access to Application Insights/Log Analytics; not verified on this pass |
 
 ### Prepare the views, not a new deployment
 
-* Rehearse 1:50 separately, then the eight-minute prepared route. Count clicks
+* Rehearse 1:50 separately, then the twelve-minute prepared route. Count clicks
   and waits inside the windows. Cut explanation before using the reserve.
-* Pre-open the staff queue, Documents/source comparison, case assistant,
-  Home sensors, journey and authorized resident view. Keep portal access in a
+* Pre-open the staff queue, progress, map, Documents/source comparison,
+  case assistant, Home sensors and authorised resident view. Prepare the real
+  contractor sign-in and restore route. Keep portal access in a
   separate clean sharing tab, without exposing tenant identities or raw logs.
-* Select one current authorized home with appropriate readings and linked
-  resident fixture if available. Prefer a granted home from the 20-home live
-  cohort in the live demo status; a different fixture needs explicit demo scope
-  and must not silently redefine the cohort.
+* Recheck the named cases and each household switch above. The old 20-home
+  cohort is historical; do not force today's demo to match its expired controls.
+  Keep the original synthetic case records and their approval gaps intact.
 * Prepare the short text fixture, one expected evidence gap and a manual route.
   A model can miss the gap; retain that failure instead of replacing its answer.
 * Verify separate admission and finite call/token/time/spend authority for
   document reading, employee chat, Quality and resident advice. The extended
-  script is not permission for four calls or a background scan.
+  script is not permission to increase an allowance or enable a background scan.
 * Record actual model/task/version and source references for any prepared
   output. If none exists, use the source contract, not an invented transcript.
 * Verify collector ingestion, sampling and exact interaction correlation before

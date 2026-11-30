@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-11-28
+ms.date: 2026-11-30
 ms.topic: overview
 ---
 
@@ -20,6 +20,17 @@ Topic hubs work like the Maps of Content used in personal knowledge
 management: short pages that point to clusters of related material.
 
 ## How to Use This Knowledge Base
+
+The [30 November employee-led demo](../capstone/demo/runbook.md#checked-cases-and-readiness-2026-11-30)
+records actual priority cases, programme progress, map-to-case navigation,
+missing Design/Consent evidence, sensor freshness, explicit resident AI choices
+and a signed-in contractor's job view and server-side denials. A later
+sign-in as Aadi Kapoor found 133 assigned cases and a priority comparison
+explicitly written by rules after task-release admission failed. Resident AI
+summary worked; employee document/chat calls and sensor-sharing save failed.
+The extended twelve-minute route keeps those blockers visible and separates
+coded rules, historical Decision 1 and current generative tasks. The 1:50
+panel cut and fifteen-minute pitch allocation remain unchanged.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,
