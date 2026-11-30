@@ -174,6 +174,7 @@ class ReportTests(unittest.TestCase):
         for line in (
             "Lock queued not-a-time; acquired also-not; jobs=2",
             f"Lock queued {stamp(-2)}; acquired {stamp(-5)}; jobs=2",
+            f"Lock queued {stamp(-5)[:19]}; acquired {stamp(-2)[:19]}; jobs=2",
         ):
             log.write_text(line + "\n")
             code, _out, err = run("report", str(path), "--log", str(log))

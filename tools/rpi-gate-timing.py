@@ -232,12 +232,12 @@ def analyse(receipt: dict[str, Any], log: Path | None, gap: float) -> dict[str, 
         match = re.match(r"Lock queued (\S+); acquired (\S+);", first)
         if match:
             try:
-                queued, acquired = (datetime.fromisoformat(v).timestamp() for v in match.groups())
-            except ValueError as error:
-                raise TimingError(EXIT_INPUT, f"Unparseable lock line in {log}: {error}") from error
+                queued, acquired = (aware_timestamp(v, "lock") for v in match.groups())
+            except TimingError as error:
+                raise TimingError(EXIT_INPUT, f"Bad lock line in {log}: {error}") from error
             if acquired < queued:
                 raise TimingError(EXIT_INPUT, f"Lock acquired before it was queued in {log}")
-            sealed = datetime.fromisoformat(receipt["sealed"]).timestamp()
+            sealed = aware_timestamp(receipt["sealed"], "sealed")
             result["queue_wait_seconds"] = round(acquired - queued, 3)
             result["lock_to_seal_seconds"] = round(sealed - acquired, 1)
         else:
