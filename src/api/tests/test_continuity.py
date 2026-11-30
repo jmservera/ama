@@ -451,6 +451,9 @@ class ChatDemoMeterOnSqlStore(Base):
         store, service, _ = self.chat_model(self.DEMO_ON)
         outcomes = []
         with mock.patch.dict(os.environ, self.DEMO_ON), \
+                mock.patch.object(chat_demo_meter, "CALLS", 20), \
+                mock.patch.object(chat_demo_meter, "TOKENS", 100000), \
+                mock.patch.object(chat_demo_meter, "AMOUNT", "1"), \
                 mock.patch("urllib.request.urlopen", return_value=self.Response()) as opened:
             chat_admission(store)
             for number in range(chat_demo_meter.CALLS + 1):
@@ -458,8 +461,8 @@ class ChatDemoMeterOnSqlStore(Base):
                 context = CallContext(root, root, CHAT_TASK, "retrofit-case", reference(CHAT_TASK), reference("s"))
                 with call_context(context):
                     outcomes.append(store.ai.evidence("system", "q", 600)["outcome"])
-        self.assertEqual(outcomes, ["returned"] * chat_demo_meter.CALLS + ["financial-held"])
-        self.assertEqual(opened.call_count, chat_demo_meter.CALLS)
+        self.assertEqual(outcomes, ["returned"] * 20 + ["financial-held"])
+        self.assertEqual(opened.call_count, 20)
         with service.transaction() as db:
             alerts = [json.loads(row[0]) for row in db.execute("SELECT body FROM assistant_events")]
         self.assertEqual([a["reason"] for a in alerts if a["kind"] == "alert"], ["call-budget-limit"])

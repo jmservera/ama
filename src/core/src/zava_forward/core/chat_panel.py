@@ -35,7 +35,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from zava_forward.core import task_contracts
+from zava_forward.core import chat_demo_meter, task_contracts
 from zava_forward.core.ai_consumption import CallContext, call_context, reference, usage
 from zava_forward.core.assistants import REGISTRY
 from zava_forward.core.chat_case_answers import AI_CONSENT, RULES_FIRST
@@ -75,8 +75,9 @@ ALLOWANCE_FALLBACK = (
     "nothing is lost and nothing has been changed."
 )
 SPEND_HELD_FALLBACK = (
-    "The demo spending control is holding AI answers, so no model was called. "
-    "Continue with the ordinary case workflow; nothing is lost and nothing has been changed."
+    "Warning: the demo AI usage limit has been reached, so no model was called for this answer. "
+    "AI resumes when the current 15-minute window ends. Continue with the ordinary case "
+    "workflow; nothing is lost and nothing has been changed."
 )
 UNSTORED_NOTE = (
     "This reply uses rules only. Nothing you typed was saved and no record was changed. "
@@ -96,8 +97,9 @@ ALLOWANCE_NOTE = (
     "A person decides next steps."
 )
 SPEND_HELD_NOTE = (
-    "This reply uses rules only because the demo spending control is holding AI answers, "
-    "so no model was called. No record was changed. A person decides next steps."
+    "Warning: this reply uses rules only because the demo AI usage limit has been reached, "
+    "so no model was called. AI resumes when the current 15-minute window ends. "
+    "No record was changed. A person decides next steps."
 )
 WITHHELD = (
     "That reply was withheld because it asked for an action or exposed content "
@@ -910,6 +912,10 @@ class ChatPanel:
                     kind, text, cites, model_name = "fallback", FALLBACK, [], "workflow-only"
                     message.update(content=text, evidence=[], model=model_name)
 
+            if receipt.get("model_calls") and kind == "answer":
+                warning = chat_demo_meter.usage_warning(store)
+                if warning:
+                    text = f"{text}\n{warning}"
             sql = hasattr(store, "assistant_connection")
 
             def save_answer() -> dict[str, Any]:

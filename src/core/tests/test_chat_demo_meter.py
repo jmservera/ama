@@ -81,9 +81,22 @@ class ChatDemoMeterTests(unittest.TestCase):
         self.assertEqual(authority["capability"], chat_demo_meter.TASK)
         self.assertEqual(authority["max_calls"], 1)
         (budget,) = authority["budgets"]
-        self.assertEqual((budget["calls"], budget["tokens"], budget["amount"]), (20, 100000, "1"))
+        self.assertEqual(
+            (budget["calls"], budget["tokens"], budget["amount"]), (1000, 10000000, "100")
+        )
         self.assertIn(chat_demo_meter.TASK, target.ai.synthetic_price_capabilities)
         self.assertIn("other", target.ai.synthetic_price_capabilities)
+
+    def test_usage_warning_appears_only_past_the_soft_limit(self) -> None:
+        ledger = FakeLedger()
+        target = store(ledger)
+        chat_demo_meter.ensure(target, 600, DEMO_ENV, NOON)
+        ledger.window_use = lambda start, end: (199, 999999)  # type: ignore[attr-defined]
+        self.assertIsNone(chat_demo_meter.usage_warning(target, NOON))
+        ledger.window_use = lambda start, end: (200, 10)  # type: ignore[attr-defined]
+        self.assertIn("Warning", chat_demo_meter.usage_warning(target, NOON) or "")
+        ledger.window_use = lambda start, end: (1, 1000000)  # type: ignore[attr-defined]
+        self.assertIn("1000 calls", chat_demo_meter.usage_warning(target, NOON) or "")
 
     def test_same_slot_is_idempotent_and_the_next_slot_renews_the_authority(self) -> None:
         ledger = FakeLedger()
