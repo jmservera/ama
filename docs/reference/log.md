@@ -15730,3 +15730,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-29] add | Issue 2202 live proof and chat message audit retry (Refs #2202)
 
 * Added [issue-2202-live-2026-11-29.md](research/issue-2202-live-2026-11-29.md): read-only live re-proof of revisions, hardening, charts, gauges, consent, routing and 58.9% readings coverage; a chat 400 under write-lock contention traced to a repeated committed save and fixed in `chat_add_message` (not deployed). Provenance and rollback drill stay unproven.
+
+## [2026-11-30] update | Live demo rollout of main 436d85c7d and simulator image e0f5541d1 (Refs #2202)
+
+* Rolled `zava-forward-api`, `zava-forward-agents` and `zava-resident-demo` at `436d85c7d` to ca-cutover-test-demo-api (revision 0000217), ca-cutover-test-demo-agents (0000008) and ca-resident-demo (0000037); `/healthz` returned 200 on both public apps. Rolled `zava-live-simulator:e0f5541d1` (digest `sha256:9d2baa624110970b0b4a5458d157adb019650752676a6067d3cbe88f07c5d0af`) to job-live-simulator and job-live-receiver and started execution job-live-simulator-eua1p77 (Running at 2026-11-30T04:41:51Z). The registry window was closed afterwards (public access Disabled, default action Deny, no IP rules). A live telemetry receipt is not yet recorded.
