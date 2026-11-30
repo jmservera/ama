@@ -2572,3 +2572,5 @@ The [issue 2320 slow-GET cause note](./research/issue-2320-live-r8-2026-11-25.md
 The [issue 2256 revision 0000068 re-proof](./research/issue-2256-live-2026-11-24b.md) records the live waiting list, queues and case card on revision 0000068, with a per-criterion proven and unproven table.
 
 AI consumption economics: [issue 2302 live proof](./research/issue-2302-live-20261126T232328Z.md) shows the Overview card, with denominators, rendering Unknown rather than zero on the demo, tied to the existing core and API tests.
+
+The [issue 2627 ledger read note](./research/issue-2627-perf-ledger-read-2026-11-30.md) records live `http-slow` timings, the ledger read root cause, the incremental read and index fix, and a per-criterion table (live speed-up unproven until deploy).
