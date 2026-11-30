@@ -11,6 +11,7 @@ import hashlib
 import json
 import logging
 import re
+import threading
 import uuid
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from contextlib import contextmanager
@@ -501,23 +502,56 @@ def bounded_model(value: object) -> str | None:
 class Consumption:
     def __init__(self, port: LedgerPort) -> None:
         self.port = port
+        self._cache_lock = threading.Lock()
+        self._rows: list[tuple[float, str, dict[str, Any]]] = []
 
-    def _read(self, db: Any) -> list[dict[str, Any]]:
-        query = "SELECT body FROM assistant_events WHERE task_id=? ORDER BY at,id"
+    def _fetch(self, db: Any, since: float | None) -> list[tuple[float, str, dict[str, Any]]]:
+        query = "SELECT at, id, body FROM assistant_events WHERE task_id=?"
+        params: tuple[Any, ...] = (PARTITION,)
+        if since is not None:
+            query += " AND at>=?"
+            params += (since,)
+        query += " ORDER BY at,id"
         query += " OFFSET 0 ROWS FETCH NEXT ? ROWS ONLY" if self.port.mssql else " LIMIT ?"
-        rows = db.execute(query, (PARTITION, MAX_EVENTS + 1)).fetchall()
+        rows = db.execute(query, params + (MAX_EVENTS + 1,)).fetchall()
         if len(rows) > MAX_EVENTS:
             raise DispatchHeld("meter-capacity-reached")
-        records = [json.loads(row[0]) for row in rows]
-        if not all(_event_shape_valid(r) for r in records):
+        parsed = [(float(r[0]), str(r[1]), json.loads(r[2])) for r in rows]
+        if not all(_event_shape_valid(r[2]) for r in parsed):
             raise DispatchHeld("meter-evidence-invalid")
-        return records
+        return parsed
+
+    def _read(self, db: Any) -> list[dict[str, Any]]:
+        """The partition in order. The ledger is append-only, so rows already parsed are kept and
+        only rows at or after the last cursor are fetched; a row count that disagrees with the
+        cache (a rolled-back write or an out-of-order insert) reloads the whole partition."""
+        with self._cache_lock:
+            rows = self._rows
+            if rows:
+                fresh = self._fetch(db, rows[-1][0])
+                known = {r[1] for r in rows}
+                added = [r for r in fresh if r[1] not in known]
+                merged = sorted(rows + added, key=lambda r: (r[0], r[1])) if added else rows
+                total = db.execute(
+                    "SELECT COUNT(*) FROM assistant_events WHERE task_id=?", (PARTITION,)
+                ).fetchone()[0]
+                if int(total) != len(merged):
+                    merged = self._fetch(db, None)
+            else:
+                merged = self._fetch(db, None)
+            self._rows = merged
+            if len(merged) > MAX_EVENTS:
+                raise DispatchHeld("meter-capacity-reached")
+            return [r[2] for r in merged]
 
     def window_use(self, start: str, end: str) -> tuple[int, int]:
         """Reserved calls and settled tokens whose reservation falls in [start, end)."""
-        with self.port.transaction() as db:
+        reading = getattr(self.port, "reading", None)
+        # A read-only query needs no write transaction, so it does not take the exclusive lock.
+        with reading() if reading else self.port.transaction() as db:
             records = self._read(db)
-        calls = [r for r in records if r["kind"] == "reserved" and start <= r["at"] < end]
+        low, high = timestamp(start), timestamp(end)
+        calls = [r for r in records if r["kind"] == "reserved" and low <= r["at"] < high]
         ids = {r["id"] for r in calls}
         tokens = 0
         for r in records:

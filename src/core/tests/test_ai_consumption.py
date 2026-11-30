@@ -948,6 +948,74 @@ class ConsumptionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.ledger.report(start=START, end=END, as_of=NOW)
 
+    def reread(self, ledger: Consumption) -> list[dict[str, Any]]:
+        with self.port.transaction() as db:
+            return ledger._read(db)
+
+    def test_reads_fetch_only_new_rows_and_match_a_cold_read(self) -> None:
+        self.authorize()
+        self.ledger.reserve(self.context("first"), MODEL, 1000, 100)
+        with self.port.transaction() as db:
+            self.assertEqual(len(self.ledger._read(db)), 3)
+        self.port.clock += 1
+        other = self.context("second", root=reference("other-root"))
+        rid = self.ledger.reserve(other, MODEL, 1000, 100)
+        self.assertEqual(self.reread(self.ledger), self.reread(Consumption(self.port)))
+        tokens = dict(prompt_tokens=10, completion_tokens=2, total_tokens=12)
+        with patch.object(self.ledger, "_fetch", wraps=self.ledger._fetch) as fetch:
+            self.ledger.complete(rid, tokens, MODEL, "returned")
+            self.assertEqual(self.reread(self.ledger), self.reread(Consumption(self.port)))
+        self.assertTrue(all(call.args[1] is not None for call in fetch.call_args_list))
+
+    def test_a_rolled_back_write_does_not_leave_a_phantom_row(self) -> None:
+        self.authorize()
+        before = self.reread(self.ledger)
+        try:
+            with self.port.transaction() as db:
+                self.port.event(
+                    db,
+                    "ai-consumption",
+                    schema="ai-consumption-v1",
+                    kind="alert",
+                    owner="o",
+                    root="r",
+                    attempt="a",
+                    reason="x",
+                    route="workflow-only",
+                    at=1.0,
+                )
+                self.ledger._read(db)
+                raise RuntimeError("rollback")
+        except RuntimeError:
+            pass
+        self.assertEqual(self.reread(self.ledger), before)
+
+    def test_window_use_prefers_the_port_read_connection(self) -> None:
+        self.authorize()
+        self.ledger.reserve(self.context("first"), MODEL, 1000, 100)
+        opened: list[str] = []
+        port = self.port
+
+        @contextmanager
+        def reading() -> Iterator[sqlite3.Connection]:
+            opened.append("read")
+            db = sqlite3.connect(port.path, isolation_level=None)
+            try:
+                yield db
+            finally:
+                db.close()
+
+        port.reading = reading  # type: ignore[attr-defined]
+        self.assertEqual(self.ledger.window_use(START, END), (1, 0))
+        self.assertEqual(self.ledger.window_use(END, "2026-11-02T00:00:00Z"), (0, 0))
+        self.assertEqual(opened, ["read", "read"])
+
+    def test_oversize_partition_is_still_held(self) -> None:
+        with patch("zava_forward.core.ai_consumption.MAX_EVENTS", 1):
+            self.authorize()
+            with self.assertRaises(DispatchHeld):
+                self.reread(Consumption(self.port))
+
 
 if __name__ == "__main__":
     unittest.main()

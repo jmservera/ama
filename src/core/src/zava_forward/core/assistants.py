@@ -1150,6 +1150,7 @@ SQLITE_DDL = (
     "CREATE TABLE IF NOT EXISTS assistant_allowance (id TEXT PRIMARY KEY, calls INTEGER NOT NULL, tokens INTEGER NOT NULL, expires REAL NOT NULL, used_calls INTEGER NOT NULL, reserved_tokens INTEGER NOT NULL)",
     "CREATE TABLE IF NOT EXISTS assistant_attempts (id TEXT PRIMARY KEY, task_id TEXT NOT NULL, fence INTEGER NOT NULL, pool TEXT NOT NULL, reserved INTEGER NOT NULL, actual INTEGER, outcome TEXT NOT NULL, active_until REAL NOT NULL DEFAULT 0, capability TEXT NOT NULL DEFAULT '', gate_version TEXT NOT NULL DEFAULT '', send_gate_version TEXT NOT NULL DEFAULT '')",
     "CREATE TABLE IF NOT EXISTS assistant_events (id TEXT PRIMARY KEY, task_id TEXT NOT NULL, at REAL NOT NULL, body TEXT NOT NULL)",
+    "CREATE INDEX IF NOT EXISTS ix_assistant_events_task ON assistant_events (task_id, at)",
     "CREATE INDEX IF NOT EXISTS ix_assistant_pending ON assistant_tasks (state, not_before, lease_until)",
     "CREATE TABLE IF NOT EXISTS assistant_schedule (capability TEXT NOT NULL, case_id TEXT NOT NULL, scope TEXT NOT NULL, signature TEXT NOT NULL, task_id TEXT NOT NULL, at REAL NOT NULL, replaced INTEGER NOT NULL DEFAULT 0, seen TEXT NOT NULL DEFAULT '', paused_at REAL NOT NULL DEFAULT 0, PRIMARY KEY (capability, case_id))",
     "CREATE INDEX IF NOT EXISTS ix_assistant_case ON assistant_tasks (capability, case_id)",
@@ -1437,6 +1438,9 @@ class Assistants:
                 db.execute(
                     "IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name='ix_assistant_case' AND object_id=OBJECT_ID(N'assistant_tasks')) CREATE INDEX ix_assistant_case ON assistant_tasks (capability, case_id)"
                 )
+                db.execute(
+                    "IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name='ix_assistant_events_task' AND object_id=OBJECT_ID(N'assistant_events')) CREATE INDEX ix_assistant_events_task ON assistant_events (task_id, at)"
+                )
                 if ledger:
                     kind = db.execute(
                         "SELECT ledger_type_desc FROM sys.tables WHERE name=N'assistant_events'"
@@ -1576,6 +1580,12 @@ class Assistants:
                     db.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
             finally:
                 db.close()
+
+    @contextmanager
+    def reading(self):
+        """Public lock-free read connection for the consumption ledger's read-only queries."""
+        with self._read_connection() as db:
+            yield db
 
     @contextmanager
     def _read_connection(self):
