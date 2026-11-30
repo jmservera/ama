@@ -973,8 +973,16 @@ class ConsumptionTests(unittest.TestCase):
         try:
             with self.port.transaction() as db:
                 self.port.event(
-                    db, "ai-consumption", schema="ai-consumption-v1", kind="alert", owner="o",
-                    root="r", attempt="a", reason="x", route="workflow-only", at=1.0,
+                    db,
+                    "ai-consumption",
+                    schema="ai-consumption-v1",
+                    kind="alert",
+                    owner="o",
+                    root="r",
+                    attempt="a",
+                    reason="x",
+                    route="workflow-only",
+                    at=1.0,
                 )
                 self.ledger._read(db)
                 raise RuntimeError("rollback")
