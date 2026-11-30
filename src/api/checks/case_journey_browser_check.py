@@ -43,6 +43,15 @@ def tab_buttons(page: Page) -> list[Locator]:
     return [tabs.nth(index) for index in range(tabs.count())]
 
 
+def routed(page: Page, held: list[Route], count: int = 1) -> bool:
+    """True once `count` routes are held; the request event can fire before the route handler runs."""
+    for _ in range(100):
+        if len(held) >= count:
+            break
+        page.wait_for_timeout(50)
+    return len(held) == count
+
+
 def refresh_proposals(page: Page) -> None:
     workspace = page.locator("[data-case-workspace]").element_handle()
     page.get_by_role("button", name="Refresh proposals", exact=True).click()
@@ -206,7 +215,7 @@ def quality_outcome_history(page: Page, base: str, axe: str, reports: list[dict[
                 page.evaluate("Boolean(caseSession.historyBarrier)"),
             )
             page.wait_for_function("() => document.querySelector('[data-quality-save]').disabled")
-            check(f"quality old read was dispatched/{status}/{outcome}", len(reads) == 1)
+            check(f"quality old read was dispatched/{status}/{outcome}", routed(page, reads))
             workspace = page.locator("[data-case-workspace]").element_handle()
             with page.expect_response("**/api/cases/ZF-1"):
                 old = reads.pop()
@@ -224,7 +233,7 @@ def quality_outcome_history(page: Page, base: str, axe: str, reports: list[dict[
             tab(page, "AI assistance")
             with page.expect_request("**/api/cases/ZF-1"):
                 page.get_by_role("button", name="Refresh proposals", exact=True).click()
-            check(f"quality recovery read dispatched/{status}/{outcome}", len(reads) == 1)
+            check(f"quality recovery read dispatched/{status}/{outcome}", routed(page, reads))
             reads.pop().fulfill(status=503, json={"error": "Synthetic recovery read failure"})
             expect(page.locator("#app")).to_contain_text("Synthetic recovery")
             tab(page, "Quality and handover")

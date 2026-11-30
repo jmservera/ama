@@ -827,8 +827,7 @@ class SensorConsumer:
                 # Legacy generator rows predate consumer witnesses.
                 return observed
             raise ConsumerError("SENSOR_OUTCOME_MALFORMED")
-        if self._shape(expected) is not None:
-            raise ConsumerError("SENSOR_OUTCOME_MALFORMED")
+        # `expected` always comes from _accepted_witness, which already enforced _shape.
         for name in READING_COLUMNS:
             if name == "observed_at":
                 matches = observed == utc(str(expected[name]))
