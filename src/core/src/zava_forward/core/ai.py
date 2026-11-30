@@ -169,6 +169,7 @@ class Ai:
         self.release = None  # Per-invocation selected record; never mutable shared request state.
         self.consumption = None
         self.simulation_verifier = None  # set only by trusted composition: (seal, body bytes) -> raises SimulationRefused
+        self.demo_meter = None  # demo-only: (task, deployment, temperature, max_tokens) seeds the synthetic meter before a retained-task call
         self.synthetic_price_capabilities = frozenset()  # demo-only: capabilities whose synthetic price may admit a live call
 
     @property
@@ -369,6 +370,8 @@ class Ai:
             return out(text=template, source="template", model=None, validated=True,
                        reason="Release changed before dispatch; use the manual route.")
         try:
+            if self.demo_meter is not None and ai_consumption.CURRENT.get() is None:
+                self.demo_meter(task, dep, 0.3, 700)
             if ai_consumption.CURRENT.get() is None:
                 root = ai_consumption.reference(uuid.uuid4().hex)
                 context = ai_consumption.CallContext(root, root, ai_registry.consumption_capability(task), "retrofit-case",
@@ -448,6 +451,8 @@ class Ai:
                 return dict(text="The file is stored. Add a short note about what it is.",
                             source="template", model=None, validated=True, task="read_document",
                             reason="Release changed before dispatch; use the manual route.")
+            if self.demo_meter is not None and ai_consumption.CURRENT.get() is None:
+                self.demo_meter("read_document", self.strong, 0.3, 500)
             if ai_consumption.CURRENT.get() is None:
                 root = ai_consumption.reference(uuid.uuid4().hex)
                 context = ai_consumption.CallContext(root, root, ai_registry.consumption_capability("read_document"), "document",

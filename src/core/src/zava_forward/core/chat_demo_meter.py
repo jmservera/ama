@@ -63,6 +63,9 @@ def _seed(
     now: datetime | None,
     kind: str,
     flag: str,
+    deployment: str | None = None,
+    temperature: float = TEMPERATURE,
+    model: str | None = None,
 ) -> bool:
     ai = store.ai
     ai.synthetic_price_capabilities = (
@@ -78,7 +81,7 @@ def _seed(
     # windows may not overlap, so each slot abuts the next.
     start, end = moment.isoformat(), (moment + SLOT).isoformat()
     label = f"synthetic-demo-{kind}-{moment.strftime('%Y-%m-%dT%H%M')}"
-    configuration = ai.configuration(ai.fast, TEMPERATURE, max_tokens)
+    configuration = ai.configuration(deployment or ai.fast, temperature, max_tokens)
     # Each ledger write opens a new SQL connection, takes the exclusive write lock and rereads it.
     seeded = (label, configuration, CALLS, TOKENS, AMOUNT)
     if getattr(ledger, flag, None) == seeded:
@@ -89,7 +92,7 @@ def _seed(
             source_hash=reference(label + "-price"),
             retrieved=start,
             version=label,
-            model=ai.model_version,
+            model=model or ai.model_version,
             currency="USD",
             start=start,
             end=end,
@@ -121,3 +124,35 @@ def _seed(
         return False
     setattr(ledger, flag, seeded)
     return True
+
+
+def ensure_legacy(
+    store: Any,
+    task: str,
+    deployment: str,
+    temperature: float,
+    max_tokens: int,
+    env: Mapping[str, str] | None = None,
+    now: datetime | None = None,
+) -> bool:
+    """The same synthetic slotted meter for a retained task, under the owner demo override only.
+
+    The authority is bound to the exact deployment, temperature and output bound the call will use,
+    so a call with any other configuration is still held by the ledger.
+    """
+    if task not in ai_registry.LEGACY:
+        return False
+    ai = store.ai
+    model = ai.model_version_strong if deployment == ai.strong else ai.model_version
+    return _seed(
+        store,
+        task.replace("_", "-"),
+        continuity.demo_owner_override(env),
+        max_tokens,
+        now,
+        f"legacy-{task}",
+        f"demo_legacy_{task}_seeded",
+        deployment,
+        temperature,
+        model,
+    )

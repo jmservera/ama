@@ -202,6 +202,7 @@ class SqlStore(Store):
         self.ai = Ai()
         self.ai.gate = lambda task, deployment=None: self.continuity_block(task) or self.release_block(task, deployment)
         self.ai.release = self.release_context
+        self.ai.demo_meter = self._demo_legacy_meter
         self.version = 0
         self._briefings = {}
         self._briefing_busy: dict = {}
@@ -261,6 +262,11 @@ class SqlStore(Store):
             return rel.assessment(db, f"legacy:{task}", binding, now, live=True)
         finally:
             db.close()
+
+    def _demo_legacy_meter(self, task, deployment, temperature, max_tokens):
+        from . import chat_demo_meter  # deferred: ai_registry imports this module
+
+        chat_demo_meter.ensure_legacy(self, task, deployment, temperature, max_tokens)
 
     def release_context(self, task, deployment=None):
         from . import rai_release

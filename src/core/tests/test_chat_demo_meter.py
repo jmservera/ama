@@ -35,7 +35,9 @@ class FakeLedger:
 
 class FakeAi:
     fast = "fast-model"
+    strong = "strong-model"
     model_version = "v1"
+    model_version_strong = "v2"
 
     def __init__(self, ledger: FakeLedger | None) -> None:
         self.consumption = ledger
@@ -121,6 +123,39 @@ class ChatDemoMeterTests(unittest.TestCase):
         self.assertEqual(
             target.ai.synthetic_price_capabilities,
             frozenset({"other", chat_demo_meter.QUALITY_TASK}),
+        )
+
+    def test_retained_task_meter_follows_the_owner_override_and_binds_the_call(self) -> None:
+        ledger = FakeLedger()
+        target = store(ledger)
+        self.assertFalse(
+            chat_demo_meter.ensure_legacy(
+                target, "briefing", "fast-model", 0.3, 700, DEMO_ENV, NOON
+            )
+        )
+        self.assertFalse(
+            chat_demo_meter.ensure_legacy(
+                target, "not-a-task", "fast-model", 0.3, 700, OVERRIDE_ENV, NOON
+            )
+        )
+        self.assertEqual(ledger.authorities, [])
+        self.assertTrue(
+            chat_demo_meter.ensure_legacy(
+                target, "read_document", "strong-model", 0.3, 500, OVERRIDE_ENV, NOON
+            )
+        )
+        (price,), (authority,) = ledger.prices, ledger.authorities
+        self.assertEqual(authority["capability"], "read-document")
+        self.assertTrue(authority["configuration"].startswith("strong-model|0.3|500|"))
+        self.assertEqual(price["model"], "v2")
+        self.assertIn("read-document", target.ai.synthetic_price_capabilities)
+        self.assertTrue(
+            chat_demo_meter.ensure_legacy(
+                target, "funding_draft", "fast-model", 0.3, 700, OVERRIDE_ENV, NOON
+            )
+        )
+        self.assertEqual(
+            [a["capability"] for a in ledger.authorities], ["read-document", "funding-draft"]
         )
 
 
