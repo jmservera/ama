@@ -8,10 +8,16 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
-from dataset import DATA, change_metadata
-from zava_forward.core import bulk_edits
-from zava_forward.core.sqlstore import SqlStore
-from zava_forward.core.store import ConflictError, Store
+from source_isolation import assert_source_isolated, prepare_source_paths
+
+prepare_source_paths("test_bulk_edits")
+
+from dataset import DATA, change_metadata  # noqa: E402
+from zava_forward.core import bulk_edits  # noqa: E402
+from zava_forward.core.sqlstore import SqlStore  # noqa: E402
+from zava_forward.core.store import ConflictError, Store  # noqa: E402
+
+assert_source_isolated()
 
 FORBIDDEN = (
     "technical",

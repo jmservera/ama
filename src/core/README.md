@@ -856,13 +856,15 @@ python3 -m unittest discover -s tests -p test_resident_decisions.py -q
 ### Nomination test layouts (#1847)
 
 `zava_forward` is a namespace package split across `src/core/src` and `src/agents/src`
-(no `zava_forward/__init__.py`). `src/core/tests/test_nomination_route.py` supports:
+(no `zava_forward/__init__.py`). `test_nomination_route.py` and `test_bulk_edits.py` share
+the source-first bootstrap in `src/core/tests/source_isolation.py`, so either module can be
+imported first, even with another checkout's editable install on the path. They support:
 
 * an editable install of `src/core` and `src/agents`, which supplies the distribution
   metadata and resolves every module under `src/`;
 * the source roots (`src/core/src`, `src/agents/src`, `src/core/tests`) on `PYTHONPATH`;
 * a noneditable copy elsewhere on the path, provided no `zava_forward` module from it is
-  imported before the nomination module, because the source roots are then prepended first.
+  imported before either module, because the source roots are then prepended first.
 
 It rejects any layout where a `zava_forward` module outside `src/` was already imported
 (for example a site-packages install loaded by an earlier test module). The module raises
