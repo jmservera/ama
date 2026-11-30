@@ -3,7 +3,7 @@
 The meter admits a model call only when the ledger holds an authority and a
 price for the exact chat configuration. Under the owner-approved demo switch
 (ZF_CHAT_DEMO_ACTIVATION with ZF_DEPLOYMENT_PROFILE=demo) this module records
-a synthetic, low-cap authority for each UTC hour and price so the demonstration can make
+a synthetic, low-cap authority for each 15 minute UTC slot and price so the demonstration can make
 one call per question. Nothing is recorded without the switch, and the records
 are labelled synthetic: they are not a finance approval, a real price or a
 budget decision.
@@ -22,6 +22,7 @@ QUALITY_TASK = "quality-evidence"
 OWNER = "synthetic-demo-owner-" + ai_registry.DEMO_ACTIVATION["accountable_owner"]
 PRICE_SOURCE = "https://azure.microsoft.com/pricing/details/azure-openai/"
 CALLS, TOKENS, AMOUNT = 20, 100000, "1"
+SLOT = timedelta(minutes=15)  # an unsettled reservation holds the model only until its slot ends
 TEMPERATURE = 0  # the evidence call the employee assistant uses
 
 
@@ -31,7 +32,7 @@ def ensure(
     env: Mapping[str, str] | None = None,
     now: datetime | None = None,
 ) -> bool:
-    """Idempotently seed this hour's synthetic authority; a no-op without the demo switch."""
+    """Idempotently seed this slot's synthetic authority; a no-op without the demo switch."""
     honoured = ai_registry.demo_activation_honoured(TASK, env)  # type: ignore[no-untyped-call]
     return _seed(store, TASK, honoured, max_tokens, now, "chat", "demo_chat_seeded")
 
@@ -42,7 +43,7 @@ def ensure_quality(
     env: Mapping[str, str] | None = None,
     now: datetime | None = None,
 ) -> bool:
-    """The same synthetic hourly meter for Quality, under the owner demo override only."""
+    """The same synthetic slotted meter for Quality, under the owner demo override only."""
     return _seed(
         store,
         QUALITY_TASK,
@@ -70,11 +71,13 @@ def _seed(
     ledger = getattr(ai, "consumption", None)
     if not honoured or ledger is None:
         return False
-    moment = (now or datetime.now(UTC)).replace(minute=0, second=0, microsecond=0)
-    # One budget per hour: a settlement the ledger holds as liability-unknown stops the model for
-    # the rest of that hour only. Authority windows may not overlap, so each slot abuts the next.
-    start, end = moment.isoformat(), (moment + timedelta(hours=1)).isoformat()
-    label = f"synthetic-demo-{kind}-{moment.strftime('%Y-%m-%dT%H')}"
+    current = now or datetime.now(UTC)
+    moment = current.replace(minute=current.minute // 15 * 15, second=0, microsecond=0)
+    # One budget per slot: a settlement the ledger holds as liability-unknown (for example a
+    # reservation orphaned by a restart) stops the model for the rest of that slot only. Authority
+    # windows may not overlap, so each slot abuts the next.
+    start, end = moment.isoformat(), (moment + SLOT).isoformat()
+    label = f"synthetic-demo-{kind}-{moment.strftime('%Y-%m-%dT%H%M')}"
     configuration = ai.configuration(ai.fast, TEMPERATURE, max_tokens)
     # Each ledger write opens a new SQL connection, takes the exclusive write lock and rereads it.
     seeded = (label, configuration, CALLS, TOKENS, AMOUNT)
