@@ -1234,6 +1234,26 @@ class HybridAttributionTests(unittest.TestCase):
         self.assertIs(kwargs["eligible"], False)
         self.assertEqual(reply["consumption"]["meter_root"], "root1")
 
+    def test_spend_held_note_shows_only_a_known_hold_reason(self) -> None:
+        def held(reason: str | None) -> Callable[[str, str], str]:
+            def model(system: str, prompt: str) -> str:
+                raise ModelUnavailable("spend-held", reason=reason)
+
+            return model
+
+        for case_id in ("ZF-4", None):
+            tid = self.store.chat_create_thread(self.user, case_id=case_id)["id"]
+            known = self.panel(held("meter-evidence-invalid")).ask(
+                self.user, tid, "why is this case blocked?", skill="general"
+            )
+            self.assertIn("Hold reason: meter-evidence-invalid.", known["reply"])
+            tid = self.store.chat_create_thread(self.user, case_id=case_id)["id"]
+            free = self.panel(held("PRIVATE text")).ask(
+                self.user, tid, "why is this case blocked?", skill="general"
+            )
+            self.assertNotIn("Hold reason", free["reply"])
+            self.assertNotIn("PRIVATE", free["reply"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -604,6 +604,38 @@ class ConsumptionTests(unittest.TestCase):
             with self.assertRaisesRegex(DispatchHeld, "meter-capacity-reached"):
                 self.ledger.reserve(self.context(), MODEL, 1000, 100)
 
+    def test_trace_context_is_accepted_only_in_its_bounded_shape(self) -> None:
+        good = {"trace_id": "a" * 32, "span_id": "b" * 16}
+        with self.port.transaction() as db:
+            self.ledger._event(
+                db,
+                "alert",
+                owner="o",
+                root="r",
+                attempt="a",
+                reason="authority-unknown",
+                route="workflow-only",
+                trace_context=good,
+            )
+        with self.assertRaisesRegex(DispatchHeld, "authority-unknown"):
+            self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        for bad in ({"trace_id": "a" * 32}, {"trace_id": "x", "span_id": "y"}, "free text"):
+            with self.subTest(bad=bad):
+                with self.port.transaction() as db:
+                    self.ledger._event(
+                        db,
+                        "alert",
+                        owner="o",
+                        root="r",
+                        attempt="a",
+                        reason="x",
+                        route="workflow-only",
+                        trace_context=bad,
+                    )
+                with self.assertRaisesRegex(DispatchHeld, "meter-evidence-invalid"):
+                    self.ledger.reserve(self.context(), MODEL, 1000, 100)
+                break
+
     def test_decimal_validation_and_unreconciled_zero_denominator(self) -> None:
         invalid: list[Any] = ["NaN", "-1", "Infinity", "1e3", 0.1, "0." + "1" * 25]
         for value in invalid:

@@ -15777,3 +15777,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] update | Actual external-agent trace detail verified
 
 * Opened operation `864edc163e6c4cdd8d847bcf0515e29e` in the signed-in Foundry agent trace detail and verified trajectory, stable agent ID, exact project ID and timeout metadata. A point-in-time Insights query found 18 stored spans, all project-tagged, two agent-ID matches and two model spans. The task failed after two permitted attempts; the portal's Completed aggregate, zero displayed tokens and No price do not establish a successful proposal, zero consumption or cost. Updated the [runbook](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue) and index; publication evidence remains pending.
+## [2026-11-30] add | Live chat spend-held diagnosis and fix (Refs #2619)
+
+* Added [issue-2619-live-chat-spend-held-2026-11-30.md](research/issue-2619-live-chat-spend-held-2026-11-30.md): live reason `meter-evidence-invalid` (trace_context key rejected by the meter validator), fix, deployed revision and live chat proof.
