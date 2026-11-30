@@ -34,7 +34,7 @@ flowchart LR
     accDescr: The browser reaches Foundry while API spans pass through a managed-identity collector into connected Application Insights.
     subgraph demo["Demo"]
         browser["Browser"]
-        app["API and existing agent spans"]
+        app["API and Employee assistant spans; P07"]
         collector["Collector authenticates export; P05"]
     end
     subgraph azure["Azure services"]
@@ -46,7 +46,7 @@ flowchart LR
     collector -->|sends authenticated spans| insights
     foundry -->|queries stored spans| insights
     classDef changed stroke-width:3px
-    class collector,foundry,insights changed
+    class app,collector,foundry,insights changed
 ```
 
 Application instrumentation remains unchanged. P04 alters Foundry reachability only. P05 makes the collector route and publisher scopes explicit. P06 adds sink-side project attribution, maps bounded workflow spans to external-agent conventions, registers metadata and proves the result.
@@ -141,6 +141,42 @@ References:
 Dependencies:
 * `P05-T01`; direct collector scan and explicit D10 approval.
 
+<!-- rpi:phase id=P07 -->
+### [ ] P07: Trace the Employee assistant turn
+
+Goals:
+* General chat and routed skills have a truthful Employee assistant workflow trace, including zero-model-call rules replies.
+
+Dependencies:
+* `P04`, `P05`; approved D17.
+
+Changes in the map: The application adds a content-free Employee assistant workflow boundary before the existing collector.
+
+<!-- rpi:task id=P07-T01 -->
+#### [ ] P07-T01: Instrument and register the Employee assistant
+
+Goals:
+* The Employee assistant runtime appears in Foundry without promoting rules replies to model calls.
+
+Requirements:
+* `FR-008`, `NFR-004`, `NFR-006`; D17 confirmation.
+
+Details:
+* Merge current main before its authorized API rollout, retaining the metering correction already deployed by another session.
+* Use the existing OTel operation and SDK test helpers around stored and unapproved-storage rules-only chat turns. Give the actual Employee assistant runtime one stable bounded name/ID; General is a selectable/routed skill, not a newly hosted runtime.
+* Within the Employee assistant turn, trace the validated selected/routed specialist with its existing capability identity. The owner's Quality screenshot reports one model call and 789 tokens despite a rules-based final answer after source-check withholding; preserve attempted generation and final rules output as separate facts.
+* Preserve source filtering, role checks, resident consent, storage approval, model admission, spend controls and existing outcome/meter reporting. Never capture messages or fabricate chat/model spans for zero-call replies.
+* Add its metadata-only external registration to the idempotent deployment initialization and test that existing five-capability registration still works.
+* Run focused real-SDK chat/privacy/parent-context tests, relevant chat tests and CI-style lint/types. Update the operator documentation and retained evidence.
+* Under D17, update only the API image and necessary metadata after fresh shared-app checks. Preserve collector configuration, all other settings and standby worker; verify one bounded synthetic rules-only turn in actual Foundry detail.
+
+References:
+* [src/core/src/zava_forward/core/chat_panel.py](../../../src/core/src/zava_forward/core/chat_panel.py), [src/core/src/zava_forward/core/telemetry.py](../../../src/core/src/zava_forward/core/telemetry.py), [src/core/tests/test_telemetry.py](../../../src/core/tests/test_telemetry.py).
+* [infra/scripts/foundry_agents.py](../../../infra/scripts/foundry_agents.py), [docs/prds/zava-forward-retrofit-programme-demonstrator.md](../../../docs/prds/zava-forward-retrofit-programme-demonstrator.md) `FR-036`: authority remains unchanged.
+
+Dependencies:
+* `P04-T01`, `P05-T02`; D17; current-main integration.
+
 <!-- rpi:phase id=P06 -->
 ### [ ] P06: Prove traces and publish the reviewed candidate
 
@@ -177,7 +213,7 @@ References:
 * [.copilot-tracking/research/2026-11-30/agent-hosting-options-research.md](../../research/2026-11-30/agent-hosting-options-research.md), C7-C9 and W12-W20: current project filter, stable external-agent matching and hosting boundaries.
 
 Dependencies:
-* `P04-T01`, `P05-T02`; browser sign-in and authorized agent execution.
+* `P04-T01`, `P05-T02`, `P07-T01`; browser sign-in and authorized agent execution.
 
 ## User Decisions and Requirements
 
@@ -198,6 +234,8 @@ Dependencies:
 | D11 | Default-off, development-profile-only public Foundry flag | Selected | Agent | Explicit demo-only request and existing guard patterns | Preserve private production/pilot defaults |
 | D12 | Existing OTLP pipeline with supported managed-identity authenticator | Selected | Agent | Research W10 image/config validation and W6 missing publisher scopes | No new direct SDK enrichment, prompt capture or queue activation |
 | D16 | Corrected tracing-only live metadata rollout and real external registrations | Approved | User | Owner selected repair-and-register | Retain ACA images/task controls; no runtime migration, then verify one bounded real synthetic run |
+| D17 | Employee assistant turn tracing, metadata registration and guarded API image rollout | Approved | User | Owner selected implement-and-deploy | Include General/rules-only outcomes without content capture, invented model calls or control changes |
+| D18 | Wrap the single pre-existing browser-harness E501 docstring | Approved | User | Owner selected true | No browser behavior or test assertion change; unblock the required full gate |
 
 ## Planning Readiness and Next Step
 
@@ -216,7 +254,7 @@ Dependencies:
 
 ## Scope and Non-Goals
 
-Only Foundry access, telemetry collector wiring, scoped publisher grants and directly related tests/documentation. No new queue activation, resident data, uncontrolled provider calls, auth bypass or unrelated service exposure.
+Foundry access, telemetry collector wiring, scoped publisher grants, approved Employee assistant turn instrumentation and directly related tests/documentation. D18 additionally permits one docstring wrap to unblock lint. No new queue activation, resident data, uncontrolled provider calls, auth bypass or unrelated service exposure. The app's separate 24-hour counter aggregation limit is not included in D17.
 
 ## Functional Requirements
 
@@ -224,6 +262,7 @@ Only Foundry access, telemetry collector wiring, scoped publisher grants and dir
 * `FR-005`: Configured application traces use the supported managed-identity collector and correctly scoped runtime publisher grants, reproducible in Bicep.
 * `FR-006`: An actual registered synthetic demo assistant invocation has correlated stored spans and a verified Foundry view; missing data/view access remains explicit.
 * `FR-007`: Push the branch and create the origin PR after required final exact-head evidence; no merge.
+* `FR-008`: The actual Employee assistant runtime, including General/rules-only turns, has a stable external identity and verified Foundry workflow detail; zero-call replies produce no invented model-call span.
 
 ## Non-Functional Requirements
 

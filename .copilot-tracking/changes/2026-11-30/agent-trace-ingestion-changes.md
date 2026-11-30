@@ -10,7 +10,7 @@ ms.date: 2026-11-30
 * Status: Partial.
 * Declared invocation scope: full plan.
 * Completed scope markers: `P04`, `P04-T01`, `P05`, `P05-T01`, `P05-T02`.
-* All remaining active-plan markers: `P06`, `P06-T01`.
+* All remaining active-plan markers: `P07`, `P07-T01`, `P06`, `P06-T01`.
 * Status basis: live Foundry access, authenticated collectors, five external registrations and actual correlated project/agent trace detail are verified. The assistant exhausted its two permitted attempts with timeouts; publication remains.
 
 ## Metadata
@@ -97,6 +97,13 @@ Foundry allows public access under Entra. Main is merged. The first actual assis
 * The portal builds a completed aggregate root and displayed zero tokens/No price. These are not evidence of a successful proposal, zero provider consumption or measured cost. Stored-count and viewer-count observations remain separate.
 * The final affected Bicep/deployment/container/network/monitoring suite passed all 119 cases in 110.902 seconds. Main remained `25b617e12` on fresh fetch. The original critique/Review and all prior failed outcomes are preserved.
 * Candidate `41dd2aa99` committed source and original evidence. The first final-gate preflight stopped before checks because the runner's default `/var/run/docker.sock` was inaccessible. Native Docker already uses the local rootless socket `unix:///run/user/1000/docker.sock`; select it explicitly with `DOCKER_HOST` for both execution and receipt verification, as the gate guide requires. No daemon permissions or context were changed.
+* Final candidate `dff7db1b589431924c873435f554aa9bc79a6382` received an independent read-only implementation approval with no significant findings. Publication remained pending. The full rootless gate subsequently failed after 2233.5 seconds: browser lint rejected an unchanged 102-character docstring; infra discovery reported 20 failures and one error, principally source-text fixtures that do not follow the newly extracted API/worker container variables and two added guard parameters. Dependent SQL, migration, image and logo groups were blocked, not passed. The failed full receipt remains external at `/home/jmservera/fg-c48a-2/receipt.json`; it cannot authorize publication.
+* A later readback found ready API revision 256 on image `ca27f6059`, with the corrected collector retained. In 30 minutes, 2748 stored spans were all project-tagged. This separate shared-app deployment was not performed by this session.
+* The app's AI observability endpoint returned HTTP 200 with `status=blocked`, missing metrics and 19818 persisted audit events. Its 24-hour reconstruction uses a 10000-event checkpoint; this is a separate application-counter limit, not failed trace export.
+* The owner's screenshot explicitly labels the General reply rules-only with zero model calls. Current OTel agent-name eligibility contains the five standalone assistant capabilities, and the Employee assistant chat path does not create their named workflow wrapper. General chat coverage is a distinct instrumentation gap; zero-call rules output must not be relabelled a model invocation. Any runtime/image and additional live registration extension needs a new owner decision.
+* D17 was subsequently approved: the owner selected `implement-and-deploy` for Employee assistant turn tracing, additional metadata registration and a guarded API image rollout after current-main integration, with one bounded synthetic rules-only verification. Conversation content, invented model calls, standby activation and authority changes remain excluded. The separate app-counter aggregation limit is not included in that approval.
+* The owner's subsequent Quality screenshot reports one model call and 789 tokens, followed by a rules answer because generated wording failed source checks. This confirms the missing chat workflow boundary affects selected/routed specialists too. P07 now explicitly includes the Employee assistant root plus the validated specialist identity; it must not hide an attempted model call merely because the final text comes from rules.
+* D18 was approved for only wrapping the single pre-existing browser-harness docstring. Coupled container fixtures and guard-parameter assertions remain required corrections; no assertions are waived.
 
 ## Business Alignment
 
@@ -130,7 +137,8 @@ Foundry allows public access under Entra. Main is merged. The first actual assis
 | Fresh correlated attribution | P06 live | Passed | 18 stored and project-tagged spans; two agent-ID matches and two model spans |
 | Actual Foundry agent detail | P06 viewer | Passed | Exact trace, trajectory and project/agent/timeout metadata displayed |
 | Fresh assistant proposal | P06 execution outcome | Failed | Two permitted attempts; actual timeout errors visible, no successful proposal claimed |
-| Full publication gate | P06 publication | Unavailable | No final full receipt, independent assessment or hosted result yet |
+| Independent exact-head assessment | P06 publication | Passed | Read-only implementation approval at dff7db1b5, no significant findings; publication gates still pending |
+| Full publication gate | P06 publication | Failed | 2233.5 seconds; infra 20 failures/one error and browser E501; dependent groups blocked; failed external receipt retained |
 | Final-gate initial preflight | P06 publication | Blocked | Default Docker socket denied; existing local rootless socket discovered, no check execution claimed |
 | Prose detector | Updated Markdown evidence | Unavailable | Configured detector root unset; no installed sloptrim detector found |
 
@@ -143,7 +151,7 @@ Foundry allows public access under Entra. Main is merged. The first actual assis
 
 ## Blockers
 
-* `P06-T01`: actual corrected trace/detail view is verified; full receipt, independent assessment and authorized push/PR/hosted evidence remain incomplete.
+* `P06-T01`: full gate failed on coupled infra fixtures and unchanged browser lint. Correct coupled regressions; the unrelated lint correction needs owner direction. Source corrections invalidate the prior exact-head assessment and require new final evidence. No push or PR occurred.
 
 ## Remaining Work
 

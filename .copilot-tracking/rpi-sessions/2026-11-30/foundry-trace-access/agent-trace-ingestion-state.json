@@ -27,7 +27,7 @@
     "review": []
   },
   "confirmed_decisions": [
-    {"decision": "Automatic session scope", "status": "current", "evidence": "Root foundry-trace-access plus owner-approved agent emission and Foundry visibility extension on 2026-11-30. Acceptance requires an actual synthetic agent execution and correlated ingested trace evidence, not a successful empty query. No real resident data or unrelated infrastructure changes."},
+    {"decision": "Automatic session scope", "status": "current", "evidence": "Root foundry-trace-access plus owner-approved agent emission and Foundry visibility extension on 2026-11-30, including approved D17 Employee assistant and selected/routed specialist turn tracing and guarded API rollout. Acceptance requires actual bounded synthetic executions and Foundry detail evidence, not empty queries. D18 permits one pre-existing docstring wrap; no real resident data, content capture, invented model calls or unrelated infrastructure changes."},
     {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "Inherited original end-to-end authorization."},
     {"decision": "Research decision participation", "status": "agent-owned", "evidence": "Inherited original end-to-end authorization."},
     {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "Inherited original end-to-end authorization."},
@@ -48,10 +48,14 @@
     {"decision": "D16 live metadata deployment", "status": "verified", "evidence": "Guarded source-derived rollout completed at API revision 255 and worker revision 12; collector readback matched and primary containers were unchanged. Five external-agent creates and GET readbacks matched actual capability IDs; rerun reused existing records."},
     {"decision": "D16 real trace visibility", "status": "verified", "evidence": "One stock-prioritisation invocation on synthetic case ZF-2025-0147 produced operation 864edc163e6c4cdd8d847bcf0515e29e. Query: 18 stored/project-tagged, two agent-ID matches and two model spans. Actual Foundry agent detail shows trajectory and project/agent/timeout metadata. Task failed after two attempts; no successful proposal, consumption or cost claim."},
     {"decision": "Final affected source checks", "status": "passed", "evidence": "119 Bicep/deployment/container/network/monitoring tests passed in 110.902 seconds; CI-style Ruff passed. Full publication receipt remains required."},
-    {"decision": "Full-gate Docker endpoint", "status": "selected", "evidence": "Initial preflight on 41dd2aa99 stopped on inaccessible default socket. Native context rootless uses unix:///run/user/1000/docker.sock; set explicit DOCKER_HOST for both gate and verification. No daemon/context permissions changed."}
+    {"decision": "Full-gate Docker endpoint", "status": "selected", "evidence": "Initial preflight on 41dd2aa99 stopped on inaccessible default socket. Native context rootless uses unix:///run/user/1000/docker.sock; set explicit DOCKER_HOST for both gate and verification. No daemon/context permissions changed."},
+    {"decision": "D17 Employee assistant tracing extension", "status": "approved", "evidence": "Owner selected implement-and-deploy: trace Employee assistant turns including General/rules-only outcomes, register its external metadata, update the API image after merging current main and checking shared readiness, and verify one bounded synthetic rules-only turn. No invented model calls, message capture, worker activation or expanded approval/spend authority."},
+    {"decision": "D18 browser lint correction", "status": "approved", "evidence": "Owner selected true for wrapping only the pre-existing 102-character case-journey harness docstring, without behavior or assertion changes."}
   ],
-  "blockers": [],
-  "next_action": {"phase": "Implement", "action": "Commit final source and original evidence, run the full exact-head gate in a clean validation worktree, obtain independent publication assessment, then perform the authorized origin push/PR and observe hosted checks."},
+  "blockers": [
+    {"id": "full-gate-regressions", "summary": "Full gate on dff7db1b5 failed: coupled infra source-text fixtures and unchanged browser E501; dependent SQL/image/browser coverage incomplete.", "resolution": "Correct coupled fixtures, obtain direction for the unrelated browser lint line, then run a fresh exact-head full gate and independent assessment. No publication yet."}
+  ],
+  "next_action": {"phase": "Implement", "action": "Incorporate approved D17 Employee assistant tracing into the plan, merge current main before its API rollout, and correct coupled infra fixtures. Obtain permission for the unrelated browser E501; final publication gates remain."},
   "prioritized_follow_ups": [
     {"rank": 1, "task": "Prove real agent trace ingestion and Foundry visibility", "rationale": "Explicit owner acceptance extension", "evidence": "User request 2026-11-30"},
     {"rank": 2, "task": "Full gate and independent exact-head review before authorized push and PR", "rationale": "Inherited publication gates", "evidence": "Root Review and repository validation policy"}
