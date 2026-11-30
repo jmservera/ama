@@ -22,7 +22,7 @@ import threading
 import time
 
 from .chatthreads import MEMORY_ADDED as CHAT_MEMORY_ADDED, MSSQL_DDL as CHAT_DDL, MSSQL_INDEX as CHAT_INDEX
-from . import continuity, ranking, stock
+from . import continuity, ranking, stock, telemetry
 from .sqlstore import CASE_COLS, INDEXES, QUEUE_COLS, SqlStore
 
 COLLATE = "COLLATE Latin1_General_100_BIN2"
@@ -271,6 +271,7 @@ class _Conn:
             finally:
                 self.in_tran = False
             return None
+        telemetry.record_sql(sql)
         return self._run(self._rewrite(sql), tuple(args))
 
     def _begin_sql(self):

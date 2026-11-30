@@ -297,6 +297,40 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(input_span.status.description, "InputRefused:input-too-large")
         self.assertNotIn("PRIVATE_PAYLOAD", "".join(s.to_json() for s in spans))
 
+    def test_unexpected_failure_records_type_branch_and_safe_context_only(self) -> None:
+        with capture_telemetry() as captured:
+            with (
+                self.assertRaises(KeyError),
+                telemetry.operation("invoke_workflow", capability="employee-assistant"),
+            ):
+                observation = telemetry.current()
+                assert observation is not None
+                observation.annotate(
+                    user_hash=telemetry.pseudonym("Someone@Example.invalid"),
+                    user_role="housing-officer",
+                    prompt_id="chat-case-conversation",
+                    prompt_sha256="a" * 64,
+                    outcome=CANARY,
+                    skill="not valid!",
+                    unknown_key="x",
+                )
+                telemetry.record_sql(
+                    "SELECT * FROM dbo.cases c JOIN [chat_messages] m ON 1=1 WHERE x = 'users'"
+                )
+                raise KeyError(CANARY)
+            (span,) = captured.spans.get_finished_spans()
+        attrs = span.attributes or {}
+        self.assertEqual(attrs["exception.type"], "KeyError")
+        self.assertRegex(str(attrs["zf.error.branch"]), r"^test_telemetry\.py:\d+:test_")
+        self.assertEqual(attrs["db.collection.names"], ("cases", "chat_messages"))
+        self.assertEqual(attrs["zf.user.role"], "housing-officer")
+        self.assertRegex(str(attrs["enduser.pseudo.id"]), r"^[0-9a-f]{16}$")
+        self.assertNotIn("zf.outcome", attrs)
+        self.assertNotIn("zf.chat.skill", attrs)
+        self.assertNotIn("someone@example.invalid", span.to_json().lower())
+        self.assertNotIn("PRIVATE_PAYLOAD", span.to_json())
+        self.assertIsNone(telemetry.current())
+
 
 if __name__ == "__main__":
     unittest.main()
