@@ -896,7 +896,7 @@ class TestNetworkPosture(unittest.TestCase):
         cls.infra_readme_text = INFRA_README_PATH.read_text(encoding="utf-8")
 
     def test_ac1_every_data_store_has_private_endpoint_or_owned_exception(self) -> None:
-        self.assertEqual(len(self.bicep_tree.files), 30)
+        self.assertEqual(len(self.bicep_tree.files), 31)
         required_ids = {c.component_id for c in self.bicep_mod.REQUIRED_ARCHITECTURE_COMPONENTS}
         for expected_component in (
             "network-vnet-nsg-dns-pe",

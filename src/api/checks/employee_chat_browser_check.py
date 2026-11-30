@@ -297,6 +297,7 @@ def run_browser(base: str, axe: str, output: Path) -> None:
             sign.hover()
             expect(note).to_be_visible()
             expect(note).to_contain_text("No DPO, Legal or RAI approval exists")
+            page.mouse.move(0, 0)
             page.locator("#employee-chat-question").focus()
             expect(note).to_be_hidden()
             sign.focus()

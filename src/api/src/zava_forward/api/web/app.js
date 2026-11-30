@@ -2459,12 +2459,31 @@ function documentsPanel(c, id, refresh) {
       else out.replaceChildren(error);
     }
   };
+  const gapOut = h("div", { role: "status", "aria-live": "polite", "data-gap-check": "" });
+  const gapCheck = async () => {
+    gapOut.replaceChildren(h("p", { class: "muted" }, "Checking…"));
+    try {
+      const r = await api(`/api/cases/${encodeURIComponent(id)}/gap-check`, {});
+      const rows = r.items.map((i) => h("li", {},
+        `${i.kind}: ${i.status}${i.probability === null ? "" : `, probability ${i.probability.toFixed(2)}`}. `,
+        i.source ? h("a", { href: i.source.url }, `Source: ${i.source.name}`) : "No source document. A person checks."));
+      gapOut.replaceChildren(
+        h("p", { class: "muted" }, r.source === "decision"
+          ? `Source: Microsoft Decision model (${r.model}). Model calls: ${r.model_calls}. Unapproved. No record changed.`
+          : `Source: no model answer (${r.reason}). Model calls: ${r.model_calls}. ${r.manual_route}`),
+        h("ul", { class: "list" }, rows));
+    } catch (e) {
+      gapOut.replaceChildren(h("p", { class: "err", role: "alert" }, `${e.message} Use the checklist above and read the documents.`));
+    }
+  };
   return h("section", { class: "card" }, h("h2", {}, "Documents"),
     h("p", {}, c.checklist.map((x) => h("span", { class: `flag${x.present ? "" : " danger"}` }, `${x.present ? "Have" : "Need"}: ${x.kind}`))),
     c.documents.length ? h("ul", { class: "list" }, c.documents.map((d) => h("li", { class: "row between" },
       h("span", {}, h("a", { href: `/api/docs/${encodeURIComponent(id)}/${d.id}` }, d.name), ` ${d.kind}, ${fmtDate(d.at)}, ${d.by}`,
         h("span", { class: "muted" }, ` Source: ${d.source || "Unknown (legacy)"}; source version: ${d.source_version || "Unknown (legacy)"}; reason: ${d.reason || "Unknown (legacy)"}.`)),
       !d.generated && h("button", { class: "alt", onclick: () => read(d) }, "Read with AI")))) : h("p", {}, "No documents yet."),
+    h("div", { class: "row" }, h("button", { class: "alt", onclick: gapCheck }, "Check Documents for Gaps")),
+    gapOut,
     recordedChangeForm("doc-upload", "Add document", [h("div", { class: "row" }, kind, file)], upload), out);
 }
 

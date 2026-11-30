@@ -48,7 +48,7 @@ RETAINED_CAPABILITIES: frozenset[str] = frozenset(
 EXPECTED_CAPABILITIES: frozenset[str] = (
     ASSISTANT_CAPABILITIES
     | RETAINED_CAPABILITIES
-    | frozenset({"chat-case-conversation", "aftercare-concern-pack"})
+    | frozenset({"chat-case-conversation", "aftercare-concern-pack", "gap_check"})
 )
 
 CONTROLLED_CASE_FIELDS: tuple[str, ...] = (
@@ -422,7 +422,7 @@ def verify_non_exercise_enablement(
 def audit_registered_capabilities(
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Audit all 13 registered capabilities against Issue #104 Invariants 1 and 2."""
+    """Audit all 14 registered capabilities against Issue #104 Invariants 1 and 2."""
     effective_env: Mapping[str, str] = {} if env is None else env
     tasks = capability_inventory()
     report: dict[str, dict[str, Any]] = {}

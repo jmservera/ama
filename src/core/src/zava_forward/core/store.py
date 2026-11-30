@@ -1865,6 +1865,12 @@ class Store(
             self.save()
         return dict(r, manual_available=True)
 
+    def gap_check(self, user, case_id):
+        """Read-only check of which required items the filed documents support; see gap_check.py."""
+        from . import gap_check
+
+        return gap_check.run(self, user, case_id)
+
     def get_document(self, case_id, doc_id, user=None):
         """Bytes of one document. Pass the signed-in user so the role is checked and the download is audited."""
         self._doc_role(user, "download")

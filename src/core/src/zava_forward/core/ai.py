@@ -22,6 +22,8 @@ from dataclasses import replace
 from . import ai_consumption, ai_prompts, ai_transport, data_protection, export_fields, task_contracts, telemetry
 
 SCOPE = "https://cognitiveservices.azure.com"
+DECISION_SCOPE = "https://ai.azure.com"
+DECISION_MAX_BYTES = 16 * 1024
 _ACTIONS = (r"sent|approved|authori[sz]ed|signed off|rejected|declined|updated|changed|amended|edited|"
             r"modified|re-?ranked|ranked|recorded|submitted|released|closed|reopened|assigned|escalated|"
             r"booked|cancelled|canceled|deleted|saved|published|awarded|paid|committed")
@@ -37,6 +39,14 @@ FORBIDDEN = re.compile(
 
 class DispatchDenied(RuntimeError):
     pass
+
+
+class DecisionUnavailable(RuntimeError):
+    """A Decision request that did not return a usable answer; the reason is a short bounded label."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(reason)
+        self.reason = reason
 
 
 DEMO_SENSOR_DISPATCH_ENV = "ZF_DEMO_SENSOR_MODEL_DISPATCH"
@@ -165,6 +175,7 @@ class Ai:
         self.model_version_strong = os.environ.get("AI_MODEL_VERSION_STRONG", self.model_version)
         self.token = None
         self.expires = 0
+        self._decision_cache = None  # (token, expiry) for the Decision audience
         self.gate = None  # (task, deployment) -> reason the task is suspended, or None
         self.release = None  # Per-invocation selected record; never mutable shared request state.
         self.consumption = None
@@ -180,8 +191,14 @@ class Ai:
         import time
         if self.token and time.time() < self.expires - 120:
             return self.token
+        self.token, self.expires = self._mi_token(SCOPE)
+        return self.token
+
+    @staticmethod
+    def _mi_token(scope):
+        import time
         ep, hdr = os.environ.get("IDENTITY_ENDPOINT"), os.environ.get("IDENTITY_HEADER")
-        parameters = {"resource": SCOPE, "api-version": "2019-08-01" if ep else "2018-02-01"}
+        parameters = {"resource": scope, "api-version": "2019-08-01" if ep else "2018-02-01"}
         client_id = os.environ.get("AZURE_CLIENT_ID")
         if client_id:
             parameters["client_id"] = client_id
@@ -193,9 +210,54 @@ class Ai:
                                          headers={"Metadata": "true"})
         with urllib.request.urlopen(req, timeout=5) as r:
             data = json.load(r)
-        self.token = data["access_token"]
-        self.expires = float(data.get("expires_on", time.time() + 1800))
-        return self.token
+        return data["access_token"], float(data.get("expires_on", time.time() + 1800))
+
+    def decision_endpoint(self):
+        """Foundry host for the Decision API: explicit setting, else the account host derived from AI_ENDPOINT."""
+        explicit = os.environ.get("AI_DECISION_ENDPOINT", "").rstrip("/")
+        if explicit:
+            return explicit
+        return self.endpoint.replace(".openai.azure.com", ".cognitiveservices.azure.com")
+
+    def decision(self, state, questions, timeout=20):
+        """One Microsoft-Decision systemone request. Returns bounded answers and usage; any failure raises.
+
+        Uses its own token audience and is not metered by the chat budget. The caller owns the call bound.
+        """
+        import time
+        endpoint = self.decision_endpoint()
+        if not endpoint:
+            raise DecisionUnavailable("not-configured")
+        protected = data_protection.dispatch_hold("prompt_output", os.environ)
+        if protected:
+            raise DispatchDenied(protected)
+        body = json.dumps(dict(model=os.environ.get("AI_DECISION_DEPLOYMENT", "decision"), state=state,
+                               questions=questions)).encode()
+        if len(body) > DECISION_MAX_BYTES:
+            raise InputRefused("input-too-large")
+        cached = self._decision_cache
+        if not cached or time.time() >= cached[1] - 120:
+            cached = self._decision_cache = self._mi_token(DECISION_SCOPE)
+        req = urllib.request.Request(f"{endpoint}/providers/microsoft/v1/systemone", data=body,
+                                     headers={"Authorization": f"Bearer {cached[0]}", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                raw = response.read(64001)
+        except urllib.error.HTTPError as error:
+            error.close()
+            raise DecisionUnavailable("rate-limited" if error.code == 429 else f"http-{error.code}") from None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            raise DecisionUnavailable("unavailable") from None
+        if len(raw) > 64000:
+            raise DecisionUnavailable("oversized-response")
+        try:
+            result = json.loads(raw)
+            answers = {k: v["noul"] for k, v in result["answers"].items()}
+            usage = result.get("usage") or {}
+            tokens = int(usage.get("input_tokens", 0)) + int(usage.get("output_tokens", 0))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            raise DecisionUnavailable("malformed-response") from None
+        return dict(model=ai_consumption.bounded_model(result.get("model")), answers=answers, tokens=tokens)
 
     def configuration(self, deployment, temperature, max_tokens):
         model = self.model_version_strong if deployment == self.strong else self.model_version

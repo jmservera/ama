@@ -471,6 +471,13 @@
       "purpose": "WAF diagnostic settings sink on existing AMPLS-scoped Log Analytics Workspace"
     },
     {
+      "bicepPath": "infra/decision-model.bicep",
+      "resourceType": "Microsoft.CognitiveServices/accounts",
+      "coveredBy": "foundry",
+      "coverageKind": "dataStore",
+      "purpose": "Adds the Microsoft-Decision-1.1 model deployment to the existing private Foundry account; no network or role change (#2618)"
+    },
+    {
       "bicepPath": "infra/iot-hub-live.bicep",
       "resourceType": "Microsoft.Devices/IotHubs",
       "coveredBy": "NP-EX-003",

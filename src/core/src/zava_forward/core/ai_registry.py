@@ -10,6 +10,7 @@ is not registered gets no model call.
 import hashlib
 import json
 import os
+from typing import Any
 from . import ai_prompts, rai_release, ranking, task_contracts
 
 from .assistants import REGISTRY as ASSISTANTS, VERSION as ASSISTANT_VERSION
@@ -19,6 +20,7 @@ UNKNOWN = "unknown"
 UNAPPROVED = "unapproved"
 PROVIDER = "azure-openai"
 CHAT_TASK = "chat-case-conversation"
+GAP_CHECK_TASK = "gap_check"
 CONCERN_PACK_TASK = "aftercare-concern-pack"
 DEMO_SWITCH = "ZF_CHAT_DEMO_ACTIVATION"
 DEMO_PROFILE = "ZF_DEPLOYMENT_PROFILE"
@@ -148,6 +150,22 @@ def tasks():
         out[k] = _entry(k, "retained-path", REGISTRY_VERSION, v["purpose"], v["roles"], v["categories"], v["influence"],
                         v["affected"], v["reviewer"])
     out[CHAT_TASK] = chat_entry()
+    out[GAP_CHECK_TASK] = _entry(
+        GAP_CHECK_TASK, "retrieval-check", REGISTRY_VERSION,
+        "Check which required assessment items filed documents support; missing or uncertain items go to a person",
+        ("Retrofit Coordinator", "Grants and Evidence Officer", "Quality Inspector"), ("documents", "checklist"),
+        "Read-only reading aid; item list with probabilities and source links; no record change",
+        ("staff", "providers"), "Retrofit Programme Manager")
+    out[GAP_CHECK_TASK].update(
+        manual_route="Use the document checklist and read the filed documents; no model call.",
+        provider="microsoft-decision", model_family="Microsoft-Decision-1.1",
+        enabled=False, state="disabled",
+        activation="disabled; the owner-approved synthetic demo switch is the only activation, and the bounded "
+                   "constructed-fixture release record grants no live reliance",
+        demo_activation=dict(DEMO_ACTIVATION, disclaimer=(
+            "Demonstration only. The gap check asks a Microsoft Decision model one question per required item "
+            "about synthetic documents. Probabilities are proposals for a person, may be wrong and are not reviewed "
+            "or approved. No DPO, Legal or RAI approval exists.")))
     pack = _entry(
         CONCERN_PACK_TASK, "proposal-pack", REGISTRY_VERSION,
         "Draft an optional aftercare concern pack for the named owner to review; no outcome, remedy or dismissal",
@@ -202,7 +220,7 @@ def missing_fields(entry):
     return missing
 
 
-def get(task_id):
+def get(task_id: Any) -> Any:
     return tasks().get(task_id)
 
 
@@ -231,7 +249,7 @@ def demo_activation_honoured(task_id, env=None):
         and (env.get(DEMO_PROFILE) or "") == DEMO_PROFILE_VALUE
 
 
-def is_dispatch_enabled(task_id, env=None):
+def is_dispatch_enabled(task_id: Any, env: Any = None) -> bool:
     """True only when registered and enabled for dispatch (or synthetic demo activation is honoured)."""
     if not is_registered(task_id):
         return False
