@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-11-30T07:14:01+00:00",
-  "commit": "1c00bcc40b448e8545f769137e3b39c3a3a3b113",
+  "scored_at": "2026-11-30T10:02:28+00:00",
+  "commit": "6ca263a989812a34eef68fc3d854fb6c6f8504f7",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46371439271",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46394647394",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "3b717232caca5b5cfb58e44346fa9e5645e8bdd66de3eff9d4ce2dc3636ffeab",
+    "solution-code": "01968122825700a231236d3193d9bb1b5fc388c6453b5ef789ae1d75f94c3ba8",
     "infrastructure": "a2c2db8199633eb3549ba4d9b48919536a17f496db91c19bff18f79f87ad907e",
     "capstone-deck": "10f3a507178a791c9fc10575a51231629e3485c627bff76a0101a46ce8973f67",
     "pitch": "7273ddb60a51a1635c943c6a4e3007246dc48009df4eef7eccc0608c6755a275",
@@ -44,20 +44,18 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/governance.py:759-773",
-        "src/core/tests/test_governance.py:308-325"
+        "src/core/src/zava_forward/core/ai_registry.py:190-193",
+        "src/core/tests/test_task_contracts.py:127-136"
       ],
-      "rationale": "pilot_enrol is manager-only, reason-required, audited and one-way; test proves permission, validation and audit behaviour. Reinforces existing RBAC/audit controls; ceiling (5) unchanged."
+      "rationale": "ai_registry.missing_fields now requires a registered data_contract for a task to count as registered, with a test proving a contract-less task is flagged and de-registered. Incremental governance tightening on an already-controlled surface; Good (4) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/governance.py:759-773",
-        "src/core/tests/test_governance.py:308-325",
-        "src/core/src/zava_forward/core/ai_tasks.py:626-671",
-        "src/api/tests/test_ai_tasks.py:547-558"
+        "src/core/src/zava_forward/core/eval_harness.py:1-164",
+        "src/core/tests/test_eval_harness.py:1-85"
       ],
-      "rationale": "Both additions (pilot cohort enrolment, fast-accept review metric) are implemented end to end with tests covering permission errors, missing case, empty reason and double enrolment. Genuine completeness improvement; ceiling (5) unchanged."
+      "rationale": "New eval_harness module (validate_manifest, run_evaluation, verify_result) is implemented end to end with a full test suite covering valid and invalid manifests, deterministic scoring, threshold and critical-error reporting and version invalidation. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
@@ -71,10 +69,11 @@
     "A6": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/ai_tasks.py:626-671",
-        "src/api/tests/test_ai_tasks.py:547-558"
+        "src/core/src/zava_forward/core/eval_harness.py:1-164",
+        "src/core/tests/test_eval_harness.py:1-85",
+        "src/core/evals/synthetic_eval_manifest.json:1-28"
       ],
-      "rationale": "Fast-accept detection surfaces a rubber-stamp/automation-bias failure mode in AI review, strengthening the existing evaluation harness with a documented metric. Ceiling (5) unchanged."
+      "rationale": "New frozen, versioned offline evaluation harness in core mirrors the agents-project pattern: schema-validated manifest, deterministic pass/fail scoring per threshold and critical error, digest-based invalidation on frozen-field change; six tests cover these cases. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
