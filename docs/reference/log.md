@@ -15767,3 +15767,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] add | Gap check with Microsoft-Decision-1.1 (Refs #2618)
 
 * Added [issue-2618-gap-check-2026-11-30.md](research/issue-2618-gap-check-2026-11-30.md): Bicep deployment of the model, read-only `gap_check` task with abstain and manual fallback, one live client call, and a per-criterion table. Live app proof stays unproven (needs a push).
+## [2026-11-30] add | Demo chat and slow endpoints ledger read (Refs #2627)
+
+* Added [issue-2627-perf-ledger-read-2026-11-30.md](research/issue-2627-perf-ledger-read-2026-11-30.md): live slow-request baseline, ledger read cause, local fix and per-criterion table. Live speed-up stays unproven until a deploy.
