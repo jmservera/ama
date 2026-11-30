@@ -2,7 +2,7 @@
 title: Tokenomics Timing and Rehearsal Notes for the Capstone Pitch
 description: Prepared 15-minute planning route with the 20-second Slide 22 Tokenomics cue, the CFO answer script for B25 and B27, labelled figures and a blank rehearsal record; prepared for #435 criterion 3, no rehearsal performed
 author: AMA programme
-ms.date: 2026-11-13
+ms.date: 2026-11-30
 ms.topic: how-to
 ---
 
@@ -10,8 +10,9 @@ ms.topic: how-to
 
 The [27 November demo-first speaker script](./speaker-script.md) supersedes
 the planning cut below. It includes the 1:50 demo within a 15-minute slot,
-with B28's 55-second measurement/method answer and S18's 35-second scenario
-answer. Rehearse that script; preserve the blank record below until a real
+with B28's 55-second measurement/method answer, B27's 55-second budget and
+right-model answer (Decision 1.1 `gap_check`, 30 November) and S18's 30-second
+scenario answer. Rehearse that script; preserve the blank record below until a real
 run. The old cut and its arithmetic are historical, not the operative route.
 
 Prepared for [#435](https://github.com/jmservera/ama/issues/435) criterion 3.

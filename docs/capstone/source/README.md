@@ -1,7 +1,7 @@
 ---
 title: Capstone Authoring Source
 description: Complete native-template and JSON editing contract, retained media and technology-decision evidence
-ms.date: 2026-11-27
+ms.date: 2026-11-30
 ms.topic: how-to
 ---
 
@@ -135,6 +135,12 @@ provides proposed slide/Q&A wording for the existing ledger extension, finite
 dispatch limits, recoverable human review and billing-led accepted-outcome
 report. It is not an applicable price, bill, measured cash value or live approval.
 OD-51, actual reconciliation and an authorised held-out batch remain missing.
+
+30 November (#2623): B27's spoken step and DOCUMENT JUDGING card, and B26's
+answer, add the Decision 1.1 `gap_check` point (small typed decision model for
+yes/no document checks, chat model for narrative; measured tokens only, Cost
+Unknown). B25 is a protected financial page and keeps its notes. Route seconds
+moved B27 +10, S18 -5, B28 -5, so the 13:00 budget is unchanged.
 
 The old brief is now historical. Integrate approved wording through
 `slides.json` and regenerate the deck/notes/question bank under this guide;

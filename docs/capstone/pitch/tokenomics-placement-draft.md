@@ -2,7 +2,7 @@
 title: DRAFT Tokenomics Placement and Rehearsal Outline for the Capstone Pitch
 description: Draft of where AI Tokenomics sits in the current deck, the segment wording and a rehearsal outline; records the owner placement and batch decisions of 2026-11-13 for #435 AC1 and AC4; no rehearsal or measurement is recorded
 author: AMA programme
-ms.date: 2026-11-17
+ms.date: 2026-11-30
 ms.topic: how-to
 ---
 
@@ -30,6 +30,7 @@ format applies to the capstone before timing is judged.
 | --- | --- | --- |
 | Page 22, S18 (50 s, 18:40-19:30) | Model inference, "Measure accepted value". Gives a modelled inference figure of about USD 0.44 per home and about USD 6,873 across 15,600 homes, labelled a planning calculation on a dated secondary-source rate | [speaker script](./speaker-script.md) |
 | Pages 32, 52-55 (B05, B25, B26, B27) | Optional appendix answers on technology cost, the Tokenomics unit, cache and cheapest-model routing | [question bank](./questions-and-answers.md) |
+| Page 55, B27 (55 s) | Budget allocation plus the right-model point: rules first, small typed Decision 1.1 `gap_check` model for yes/no document questions, chat for narrative; Cost Unknown. See the [model-tier comparison](./tokenomics-model-tier-comparison.md#decision-11-gap_check-on-the-main-route-30-november-2623) | [speaker script](./speaker-script.md) |
 | Page 21, S17 (60 s) | Bounded call with finite allowance and expiry as one of seven checkpoints | [speaker script](./speaker-script.md) |
 
 So the placement question is no longer "add to slide 16". Slide S18 already
