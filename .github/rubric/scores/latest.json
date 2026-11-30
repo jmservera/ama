@@ -2,18 +2,18 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-11-30T14:43:24+00:00",
-  "commit": "ca27f60597a4563a69b4eda36ec82850c03ae934",
+  "scored_at": "2026-11-30T15:36:47+00:00",
+  "commit": "5b380009e5f0ae1c3d848713b3a7ed24734a6776",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46440902389",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46450578035",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
     "solution-code": "cdb68ad2f3b50296d49548e078fecd50a5395315ba9100b65ca3ce9ee5eba0c0",
     "infrastructure": "1dcf1cbcb26c74fe7bd7c4a266c7a9cae455cb2cf9e2dee093e9246ce4a174bc",
-    "capstone-deck": "10f3a507178a791c9fc10575a51231629e3485c627bff76a0101a46ce8973f67",
-    "pitch": "37e3c6adbb5e7cbfdae4d51f1f1357caea3f418a2977c0eb60e1cecf85a3ff10",
+    "capstone-deck": "6daee37277a02b7db26ab7af37efbfef6daed46f2599997238bec319b44f216c",
+    "pitch": "176bfb18361dbdb101d3f4971c67814e9699952281d0fad79b3170acf89c398d",
     "thought-leadership": "19f93b8a96b7b99b5ebb5da3e2ce974c2e2751bc1bd54d4781813f13b417a08b"
   },
   "total": 81,
@@ -85,44 +85,43 @@
     "B1": {
       "score": 3,
       "evidence": [],
-      "rationale": "Diff touches solution-code test fixes and a retention fail-closed fallback plus a deck binary update; no narrative-arc or argument-structure evidence changed. Baseline retained."
+      "rationale": "Diff adds a Decision 1.1 cross-reference row and SHA/timing metadata updates; no narrative-arc or argument-structure change. Baseline (3) retained; no live evidence."
     },
     "B2": {
       "score": 4,
       "evidence": [
-        "docs/capstone/pitch/README.md:27-33"
+        "docs/capstone/pitch/README.md:53-62"
       ],
-      "rationale": "Archetype/register-calibration table unchanged in substance; new table row is a Tokenomics placement cross-reference, not register calibration. Readiness retained."
+      "rationale": "New paragraph is a model-tier cross-reference, not register calibration. No live delivery evidence of audience pitching. Readiness (4) retained."
     },
     "B3": {
       "score": 2,
       "evidence": [],
-      "rationale": "No demo/executive-hook content changed in this diff; code change is a backend retention-listing resilience fix, not demo material. Needs Improvement retained."
+      "rationale": "No demo/executive-hook content changed in this diff; changes are Tokenomics appendix/budget-slide documentation. Needs Improvement (2) retained."
     },
     "B4": {
       "score": 3,
       "evidence": [],
-      "rationale": "No Q&A transcript or live-challenge evidence changed; draft only records an owner decision on B25/B27 placement, not a performed exchange. Readiness unchanged at 3."
+      "rationale": "No Q&A transcript or live-challenge evidence changed; new Q&A entries are prepared written answers, not a performed exchange. Readiness (3) retained."
     },
     "B5": {
       "score": 2,
       "evidence": [],
-      "rationale": "Diff contains no pacing/delivery or rehearsal evidence; deck binary differs but no slide-count or timing-page change is cited in this run. Unrehearsed pacing retained."
+      "rationale": "Diff recomputes slide timing (B27 55s, S18 30s, B28 55s) but contains no rehearsal/pacing/delivery recording. Unrehearsed pacing (2) retained."
     },
     "B6": {
       "score": 4,
       "evidence": [
         "src/core/README.md:4893-4896"
       ],
-      "rationale": "README still documents pilot_enrol/pilot-flag with unresolved open items; this diff (shared test-bootstrap helper, not pilot_enrol doc) does not touch that section. Materials still thin; Good (4) unchanged."
+      "rationale": "README still documents pilot_enrol/pilot-flag with unresolved open items; this diff does not touch that section. Materials still thin; Good (4) unchanged."
     },
     "B7": {
       "score": 5,
       "evidence": [
-        "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx:slide40",
-        "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx:slide41"
+        "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx:slide54"
       ],
-      "rationale": "Slides retain claims backed by specific actionable numbers with visuals built to make the point. Excellent discipline preserved on unchanged deck evidence."
+      "rationale": "Slide 54/B27 retains claims backed by specific actionable numbers (budget allocations, measured 44-token call) with visuals built to make the point. Excellent discipline preserved."
     },
     "C1": {
       "score": 5,
@@ -134,15 +133,15 @@
       "evidence": [
         "docs/capstone/pitch/README.md:79-86"
       ],
-      "rationale": "No live Q&A/disagreement-navigation transcript evidence changed in this diff; the Tokenomics draft documents a written owner decision, not a live exchange. Readiness unchanged."
+      "rationale": "No live Q&A/disagreement-navigation transcript evidence changed; new content documents a written owner decision, not a live exchange. Readiness (2) unchanged."
     },
     "C3": {
       "score": 5,
       "evidence": [
         "docs/capstone/pitch/tokenomics-placement-draft.md:11-17",
-        "docs/capstone/pitch/tokenomics-placement-draft.md:108-114"
+        "docs/capstone/pitch/tokenomics-model-tier-comparison.md:56-82"
       ],
-      "rationale": "Draft continues explicit, unprompted disclosure discipline: records owner decisions while stating plainly which acceptance criteria remain unmet and that no rehearsal/measurement result is claimed or may be fabricated. Reinforces existing Excellent (5); ceiling unchanged."
+      "rationale": "Updated draft continues explicit disclosure discipline: new section states measured/unmeasured items plainly (accuracy, price, saving unmeasured). Reinforces existing Excellent (5); ceiling unchanged."
     },
     "D1": {
       "score": 5,
