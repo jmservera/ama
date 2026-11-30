@@ -292,10 +292,33 @@
     "reserve_seconds": 120,
     "demo_window": "00:30-02:20",
     "question_reserve": "13:00-15:00",
-    "speaker_script_sha256": "6c3d7578ed44abeb44fe360425462fd1e229b77c1b60246ec1855a056dc9f80b",
+    "speaker_script_sha256": "9cb0822ffe555a33cf23b5324727279ed45e61545c4f6587c5cd0818409982b3",
     "questions_and_answers_sha256": "ce2f649849716b016e0ff005e6a1d93d14d4e2f9d01daa773776c0d9834adc34",
-    "runbook_sha256": "31deb5a6f423460280b480aef7993ab87b4c0a163bbefbf58c4e3f02bd12500f",
+    "runbook_sha256": "b84dcfdd70ab0f5a94d8414adab1b889154b8590e53ac093e91afa8bba9f14c6",
     "rehearsal_performed": false,
+    "runbook_refresh": {
+      "date": "2026-11-30",
+      "scope": "Focused documentation tier: employee-led walkthrough and generated presenter copy; no application, infrastructure, SQL, gate, dependency-manifest or security-control changes.",
+      "extended_demo_seconds": 720,
+      "extended_reserve_seconds": 120,
+      "extended_route_requires_separate_confirmed_slot": true,
+      "deck_and_manifest_unchanged": true,
+      "existing_builder_verify": "pass; 56 slides and notes verified against the current manifest; presenter copy regenerated with native Linux PowerShell",
+      "focused_local_checks": "pass; 19 capstone pitch-document tests and two historical runbook-cohort regressions; added local Markdown links/fragments and git diff --check",
+      "new_rendering_performed": false,
+      "live_readiness": "partial on revision 0000233; #wf-mode AI/rules switch, queue, progress, map-to-case, Employee assistant decision_rule (0 calls) + azure-openai generation (1 call, 767 tokens) + groundedness withhold (1,504 tokens), HTTP 200 Read with AI derivative guard and Funding template draft, #/ai-observability page + Log Analytics logs, telemetry, resident AI summary/permission and contractor read-only scope/denials checked",
+      "employee_identity_followup": "Existing enabled Aadi Kapoor Programme Manager account confirmed through Azure CLI and interactive sign-in; 133 assigned open cases. Main case ZF-2025-0031 is fifth in his fixed queue, rank 26. Priority comparison, funding draft and Employee assistant checked on 0000233 without saving reviews or mutating access/release controls.",
+      "live_blockers": [
+        "Legacy AI tasks (priority, funding_draft, read_document) report Release admission denied because no active assistant_releases row matches revision 0000233",
+        "read_document also requires synthetic_safe/reviewed_redacted derivative metadata and Coordinator/Grants/Quality Inspector role unless PM is added",
+        "SQL sql-write-lock-busy worker retries slow /api/assistants/proposals (45-58s vs 10s UI timeout) and pushed 24h assistant_events to 18,444 > MAX_CHECKPOINT (10,000), blocking the #/ai-observability counter table",
+        "OTLP trace export (ZF_OTEL_ENDPOINT) is not populating AppTraces/AppRequests in appi-cutover-test",
+        "Resident sensor-sharing save (/demo/sensor-consent) returned HTTP 503",
+        "Historical Decision 1 candidate scoring remains separate from live coded decision_rule and azure-openai paths"
+      ],
+      "independent_review": "not performed",
+      "hosted_ci": "not run for this uncommitted documentation change"
+    },
     "optional_story": {
       "name": "Discovery and UK sovereignty",
       "codes": [
