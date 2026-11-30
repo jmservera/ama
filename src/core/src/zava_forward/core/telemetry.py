@@ -343,6 +343,34 @@ def safe_class_name(exc: BaseException) -> str:
     return cls if _SAFE_CLASS.fullmatch(cls) else "Exception"
 
 
+_DRIVER_PREFIX = re.compile(r"(?:Driver|DDBC) Error: |\[[^\]]*\]")
+_QUOTED = re.compile(r"'([^']*)'")
+_NATIVE = re.compile(r"\((\d{1,6})\)")
+_SQLSTATE = re.compile(r"\b([0-9A-Z]{5})\b(?=\])|SQLSTATE[ =:]+([0-9A-Z]{5})")
+
+
+def _is_db_error(exc: BaseException) -> bool:
+    return type(exc).__module__.split(".")[0] in {"mssql_python", "pyodbc"}
+
+
+def _db_error(exc: BaseException) -> dict[str, object]:
+    """Driver error number, state and a sanitized message: identifiers kept, literals dropped."""
+    raw = " ".join(str(a) for a in exc.args)[:2000]
+    native = _NATIVE.findall(raw)
+    state = _SQLSTATE.search(raw)
+    text = _DRIVER_PREFIX.sub("", raw)
+    text = _QUOTED.sub(
+        lambda m: m.group(0) if re.fullmatch(r"[A-Za-z_][\w.]{0,60}", m.group(1)) else "'?'", text
+    )
+    text = re.sub(r"\((?!\d+\))[^()]*\)", "(?)", text)
+    text = re.sub(r"\s+", " ", text).strip()[:300]
+    return {
+        "db_native_error": int(native[0]) if native else None,
+        "db_sqlstate": (state.group(1) or state.group(2)) if state else None,
+        "db_error_message": text or None,
+    }
+
+
 def _exception_error(exc: BaseException) -> tuple[str, str]:
     """Derive (metric_reason, bounded_span_detail) without reading arbitrary exception text."""
     safe_cls = safe_class_name(exc)
@@ -367,6 +395,9 @@ def _exception_error(exc: BaseException) -> tuple[str, str]:
         sub = getattr(exc, "reason", None)
         suffix = f":{sub}" if isinstance(sub, str) and _SAFE_CODE.fullmatch(sub) else ""
         return ("timeout" if code == "timeout" else "error"), f"ModelUnavailable:{code}{suffix}"
+    if _is_db_error(exc):
+        native = _db_error(exc)["db_native_error"]
+        return "error", f"{safe_cls}:sql_{native}" if native else f"{safe_cls}:sql_error"
     if isinstance(exc, ValueError) or safe_cls == "ModelMismatch":
         return "rejected", f"{safe_cls}:validation_failed"
     return "error", f"{safe_cls}:unhandled_exception"
@@ -388,6 +419,9 @@ _ANNOTATIONS = {
     "output_tokens": ("count", "gen_ai.usage.output_tokens"),
     "error_branch": ("detail", "zf.error.branch"),
     "exception_type": ("detail", "exception.type"),
+    "db_native_error": ("count", "db.response.status_code"),
+    "db_sqlstate": ("code5", "zf.db.sqlstate"),
+    "db_error_message": ("text", "exception.message"),
 }
 
 
@@ -396,7 +430,12 @@ def _raising_frame(exc: BaseException) -> str:
     frames = traceback.extract_tb(exc.__traceback__)
     if not frames:
         return "unknown"
-    last = frames[-1]
+    own = [
+        f
+        for f in frames
+        if f"{os.sep}zava_forward{os.sep}" in f.filename and not f.filename.endswith("telemetry.py")
+    ]
+    last = own[-1] if own else frames[-1]
     where = f"{os.path.basename(last.filename)}:{last.lineno}:{last.name}"
     return where if _SAFE_DETAIL.fullmatch(where) else "unknown"
 
@@ -457,6 +496,10 @@ class Observation:
             elif kind == "id" and isinstance(value, str) and _SAFE_ID.fullmatch(value):
                 self.span.set_attribute(attribute, value)
             elif kind == "hex" and isinstance(value, str) and _SAFE_HEX.fullmatch(value):
+                self.span.set_attribute(attribute, value)
+            elif kind == "code5" and isinstance(value, str) and re.fullmatch(r"[0-9A-Z]{5}", value):
+                self.span.set_attribute(attribute, value)
+            elif kind == "text" and isinstance(value, str) and 0 < len(value) <= 300:
                 self.span.set_attribute(attribute, value)
             elif kind == "count" and type(value) is int and 0 <= value <= 10**9:
                 self.span.set_attribute(attribute, value)
@@ -610,6 +653,8 @@ def operation(
             observation.annotate(
                 exception_type=safe_class_name(exc), error_branch=_raising_frame(exc)
             )
+            if _is_db_error(exc):
+                observation.annotate(**_db_error(exc))
             raise
         finally:
             _CURRENT.reset(token)
