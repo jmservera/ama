@@ -476,13 +476,13 @@ class ChatDemoMeterOnSqlStore(Base):
             self.assertEqual(price.call_count, 2)
         self.assertEqual(self.kinds(service).count("price"), 1)
 
-    def test_each_hour_gets_its_own_budget_so_a_held_hour_does_not_hold_the_day(self):
+    def test_each_slot_gets_its_own_budget_so_a_held_slot_does_not_hold_the_day(self):
         store, service, _ = self.chat_model(self.DEMO_ON)
         first = datetime(2026, 11, 25, 9, 40, tzinfo=UTC)
         with mock.patch.dict(os.environ, self.DEMO_ON):
             chat_demo_meter.ensure(store, 600, now=first)
-            chat_demo_meter.ensure(store, 600, now=first.replace(minute=5))
-            chat_demo_meter.ensure(store, 600, now=first + timedelta(hours=1))
+            chat_demo_meter.ensure(store, 600, now=first.replace(minute=44))
+            chat_demo_meter.ensure(store, 600, now=first + timedelta(minutes=15))
         with service.transaction() as db:
             records = [json.loads(row[0]) for row in db.execute("SELECT body FROM assistant_events")]
         authorities = sorted((r for r in records if r["kind"] == "authority"), key=lambda r: r["start"])

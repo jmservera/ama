@@ -67,14 +67,14 @@ class ChatDemoMeterTests(unittest.TestCase):
             self.assertFalse(chat_demo_meter.ensure(store(ledger), 600, env, NOON))
             self.assertEqual(ledger.authorities, [])
 
-    def test_switch_seeds_one_bounded_synthetic_authority_for_the_hour(self) -> None:
+    def test_switch_seeds_one_bounded_synthetic_authority_for_the_slot(self) -> None:
         ledger = FakeLedger()
         target = store(ledger)
         self.assertTrue(chat_demo_meter.ensure(target, 600, DEMO_ENV, NOON))
         (price,), (authority,) = ledger.prices, ledger.authorities
         self.assertTrue(price["synthetic"])
-        self.assertEqual(price["start"], "2031-05-04T12:00:00+00:00")
-        self.assertEqual(price["end"], "2031-05-04T13:00:00+00:00")
+        self.assertEqual(price["start"], "2031-05-04T12:30:00+00:00")
+        self.assertEqual(price["end"], "2031-05-04T12:45:00+00:00")
         self.assertEqual((authority["start"], authority["end"]), (price["start"], price["end"]))
         self.assertEqual(authority["capability"], chat_demo_meter.TASK)
         self.assertEqual(authority["max_calls"], 1)
@@ -83,10 +83,10 @@ class ChatDemoMeterTests(unittest.TestCase):
         self.assertIn(chat_demo_meter.TASK, target.ai.synthetic_price_capabilities)
         self.assertIn("other", target.ai.synthetic_price_capabilities)
 
-    def test_same_hour_is_idempotent_and_a_new_hour_seeds_again(self) -> None:
+    def test_same_slot_is_idempotent_and_the_next_slot_renews_the_authority(self) -> None:
         ledger = FakeLedger()
         target = store(ledger)
-        for moment in (NOON, NOON.replace(minute=59), NOON.replace(hour=13)):
+        for moment in (NOON, NOON.replace(minute=44), NOON.replace(minute=45)):
             self.assertTrue(chat_demo_meter.ensure(target, 600, DEMO_ENV, moment))
         self.assertEqual(len(ledger.authorities), 2)
         self.assertEqual(ledger.authorities[0]["end"], ledger.authorities[1]["start"])
