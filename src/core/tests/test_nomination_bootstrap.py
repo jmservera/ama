@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import cast
 
 _TESTS = Path(__file__).resolve().parent
 _CORE_SRC = _TESTS.parent / "src"
@@ -326,7 +327,7 @@ class NominationBootstrapIdentityTests(unittest.TestCase):
                     code = preamble + self._RECORD.format(order=order)
                     result = self._run(code, *roots, isolated=isolated)
                     self.assertIs(result.pop("patch_target"), True)
-                    for symbol, records in result.items():
+                    for symbol, records in cast(dict[str, list[dict[str, object]]], result).items():
                         self.assertEqual(len({r["id"] for r in records}), 1, symbol)
                         for r in records:
                             self.assertTrue(
