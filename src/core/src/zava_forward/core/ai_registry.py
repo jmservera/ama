@@ -189,6 +189,8 @@ def missing_fields(entry):
     """Required register fields that are absent or empty, including a valid monitoring declaration."""
     missing = [f for f in REQUIRED_FIELDS if not (entry or {}).get(f)]
     if entry is not None:
+        if task_contracts.get(entry.get("id")) is None:
+            missing.append("data_contract")
         from . import monitoring_coverage
 
         decl = monitoring_coverage.check_monitoring_declaration(

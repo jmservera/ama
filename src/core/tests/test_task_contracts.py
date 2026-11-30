@@ -3,6 +3,7 @@
 import string
 import unittest
 from typing import Any
+from unittest import mock
 
 from zava_forward.core import ai_prompts, ai_registry, assistants, task_contracts
 
@@ -122,6 +123,17 @@ class TaskContractTests(unittest.TestCase):
             clean = ai.look_at("n.txt", b"Loft survey booked for Tuesday", "text/plain")
         self.assertEqual(clean["source"], "ai")
         chat.assert_called_once()
+
+    def test_task_without_a_contract_is_not_registered(self) -> None:
+        contracts = {k: v for k, v in task_contracts.CONTRACTS.items() if k != "briefing"}
+        with mock.patch.dict(task_contracts.CONTRACTS, contracts, clear=True):
+            self.assertIn(
+                "data_contract",
+                ai_registry.missing_fields(ai_registry.get("briefing")),  # type: ignore[no-untyped-call]
+            )
+            self.assertFalse(ai_registry.is_registered("briefing"))  # type: ignore[no-untyped-call]
+            self.assertTrue(ai_registry.is_registered("message"))  # type: ignore[no-untyped-call]
+        self.assertTrue(ai_registry.is_registered("briefing"))  # type: ignore[no-untyped-call]
 
     def test_contract_does_not_claim_approval(self) -> None:
         for contract in task_contracts.CONTRACTS.values():
