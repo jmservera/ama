@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-11-30T22:23:35+00:00",
-  "commit": "2e16387b79ce67b8a374be5955e20e75b5e8743e",
+  "scored_at": "2026-11-30T22:40:24+00:00",
+  "commit": "25d1bd3b4375b87a954fed4d35a04a425203b6bf",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46525377307",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46528273394",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "e7d9d12772f1a0230f17971840fb285e274a5367190d4bf21160304d416147bd",
+    "solution-code": "35787c123f21bd0c01e4c850f076b0b4e22076de0c6627de247e34ebbbd290e7",
     "infrastructure": "79f1f33547967449c837d5519356fb3406023d9e7b3088f735258972ad63068e",
     "capstone-deck": "6daee37277a02b7db26ab7af37efbfef6daed46f2599997238bec319b44f216c",
     "pitch": "f152fb8cece778c00172aee4acba240561d6705763d081295cc4b77763373394",
@@ -32,7 +32,7 @@
         "infra/modules/foundry.bicep:54-56",
         "infra/modules/containerapps.bicep:176-260"
       ],
-      "rationale": "New Foundry AppInsights connection and OTel collector sidecars follow the existing param-module-output decoupled pattern (apiContainers/agentsCollector vars, foundry project connection resource). Extension, not architectural change. Ceiling (5) unchanged."
+      "rationale": "New Foundry AppInsights connection and OTel collector sidecars follow the existing param-module-output decoupled pattern. Extension, not architectural change. Ceiling (5) unchanged."
     },
     "A2": {
       "score": 5,
@@ -47,7 +47,7 @@
         "infra/modules/guard.bicep:27-32",
         "infra/tests/test_bicep_policy.py:1300-1340"
       ],
-      "rationale": "New public-access opt-ins are scoped, default-false and guard-rejected outside development, with roles scoped only to Application Insights and compile-time tests proving production rejection. Reinforces existing ceiling (5); unchanged."
+      "rationale": "Diff adds opt-in (default-off), bounded, already-masked telemetry capture; reinforces rather than weakens existing scoped, guard-rejected access-control posture. Ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
@@ -55,7 +55,7 @@
         "infra/scripts/deploy.py:312-340",
         "infra/tests/test_deploy.py:69-140"
       ],
-      "rationale": "Foundry trace wiring and external-agent registration are implemented end to end (collector config, deploy wrapper, idempotent registration script) with tests covering reuse, creation, failure and disabled-output paths. Ceiling (5) unchanged."
+      "rationale": "Diff only adds telemetry annotation calls and tests to an already end-to-end-working chat path; no capability gap opened or closed. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
@@ -63,21 +63,21 @@
         "src/core/src/zava_forward/core/telemetry.py:320-480",
         "infra/monitoring-runbooks.md:67-170"
       ],
-      "rationale": "Diff adds bounded, content-free workflow/chat spans with specific error classification across core modules, a scanned/pinned collector image, and dated owner-approved Foundry trace evidence in the runbook. Strengthens already-ceiling (5) observability instrumentation; unchanged."
+      "rationale": "Diff adds bounded, content-free-by-default GenAI-convention spans (token counts, source refs, opt-in masked exchange) with new unit test coverage. Strengthens already-ceiling (5) observability instrumentation; unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
         "src/core/src/zava_forward/core/telemetry.py:409-420"
       ],
-      "rationale": "Diff adds provider-labeled token usage (azure.ai.openai vs microsoft.decision) but does not add new evaluation harness or metrics coverage; evaluation evidence is unchanged from baseline. Ceiling (5) unchanged."
+      "rationale": "Diff adds provider-labelled token usage attributes but no new evaluation harness or metrics coverage; evaluation evidence unchanged from baseline. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assistants.py:1474-1494"
+        "src/core/src/zava_forward/core/chat_panel.py:1052"
       ],
-      "rationale": "Dispatch/heldout changes in this diff only add telemetry detail codes to existing failure paths; no new autonomy, handoff or orchestration pattern. Ceiling (5) unchanged."
+      "rationale": "New _annotate_exchange call only adds telemetry to an existing dispatch path; no new autonomy, handoff or orchestration pattern. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 3,
@@ -112,7 +112,7 @@
         "infra/README.md:51-55",
         "src/core/README.md:4893-4896"
       ],
-      "rationale": "infra/README.md and monitoring-runbooks.md gained clear, well-structured technical sections, but this is infrastructure documentation, not the capstone deck/documentation package, and the previously noted thin/unresolved items remain untouched. Good (4) unchanged."
+      "rationale": "Diff is backend telemetry code, not capstone deck/documentation content; no change to documentation package. Good (4) unchanged."
     },
     "B7": {
       "score": 5,
