@@ -452,7 +452,11 @@ class BicepPolicyTests(unittest.TestCase):
             probes = {probe["type"]: probe for probe in body["probes"]}
             self.assertEqual(set(probes), {"Startup", "Readiness", "Liveness"}, name)
             for probe in probes.values():
-                self.assertEqual(probe["httpGet"]["path"], "/healthz", name)
+                self.assertEqual(
+                    probe["httpGet"]["path"],
+                    "/livez" if probe["type"] == "Liveness" and port == 8088 else "/healthz",
+                    name,
+                )
                 self.assertEqual(probe["httpGet"]["port"], port, name)
                 self.assertGreaterEqual(probe["timeoutSeconds"], 3, name)
             startup = probes["Startup"]
@@ -848,7 +852,7 @@ class BicepPolicyTests(unittest.TestCase):
                 },
                 {
                     "type": "Liveness",
-                    "httpGet": {"path": "/healthz", "port": 8088},
+                    "httpGet": {"path": "/livez", "port": 8088},
                     "periodSeconds": 10,
                     "timeoutSeconds": 5,
                     "failureThreshold": 6,

@@ -104,6 +104,26 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(self.run_main("--image", f"r/x:demo-{side}"), 1)
         self.assertEqual(self.run_main("--image", f"r/x:demo-{side}", "--ref", "side"), 0)
 
+    def test_logged_commit_verifies_a_digest_pin_but_cannot_rescue_a_bad_one(self) -> None:
+        sha = commit(self.root, {DOCKERFILE: "FROM scratch\n"})
+        pin = "r/x@sha256:" + "a" * 64
+        status, detail = tool.check_image(self.root, pin, "HEAD", DOCKERFILE, sha)
+        self.assertEqual(status, "verified")
+        self.assertIn("asserted by the container", detail)
+        self.assertEqual(
+            tool.check_image(self.root, pin, "HEAD", DOCKERFILE, "unknown")[0], "unverifiable"
+        )
+        self.assertEqual(
+            tool.check_image(self.root, pin, "HEAD", DOCKERFILE, "deadbeef12")[0], "failed"
+        )
+
+    def test_job_image_is_read_from_the_job_command(self) -> None:
+        sha = commit(self.root, {DOCKERFILE: "FROM scratch\n"})
+        pin = "r/x@sha256:" + "a" * 64
+        with mock.patch.object(tool, "image_from_azure", return_value=pin) as az:
+            self.assertEqual(self.run_main("--job", "job-x", "--build-commit", sha), 0)
+        az.assert_called_once_with("ama", "job-x", "job")
+
     def test_main_exit_codes(self) -> None:
         sha = commit(self.root, {DOCKERFILE: "FROM scratch\n"})
         good = f"r/x:demo-{sha}"

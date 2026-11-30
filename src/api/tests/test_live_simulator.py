@@ -688,6 +688,18 @@ class CliTests(unittest.TestCase):
         self.assertIn("HOME_LIST_UNAVAILABLE", text)
         self.assertNotIn("Traceback", text)
 
+    def test_start_logs_the_baked_build_commit_on_stderr_only(self) -> None:
+        err = io.StringIO()
+        with (
+            patch.object(ls, "store_home_ids", lambda env=None: HOMES[:1]),
+            redirect_stdout(io.StringIO()) as out,
+            patch("sys.stderr", err),
+        ):
+            code = ls.main(["--once"], env={"ZF_BUILD_COMMIT": "abc1234def"})
+        self.assertEqual(code, 0)
+        self.assertIn("build: commit=abc1234def", err.getvalue())
+        self.assertNotIn("build:", out.getvalue())
+
     def test_dry_run_prints_labelled_messages_and_sends_nothing(self) -> None:
         original = ls.store_home_ids
         ls.store_home_ids = lambda env=None: HOMES[:3]

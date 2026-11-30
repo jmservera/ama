@@ -80,6 +80,11 @@ class BuildingHttpTests(unittest.TestCase):
         self.assertEqual(code, 200)
         return cookie.split(";")[0]
 
+    def test_livez_ignores_database_state_but_healthz_does_not(self) -> None:
+        self.store.ready = lambda: False
+        self.assertEqual(self.call("/livez")[0], 200)
+        self.assertEqual(self.call("/healthz")[0], 503)
+
     def test_local_app_and_bidirectional_navigation(self) -> None:
         self.assertEqual(self.call("/healthz")[0], 200)
         self.assertEqual(self.call("/app")[0], 200)

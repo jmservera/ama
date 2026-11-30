@@ -106,7 +106,9 @@ class ContainerContractTests(unittest.TestCase):
         self.assertNotIn("probes:", agents)
         self.assertNotIn("port:", agents)
         for kind in ("Startup", "Readiness", "Liveness"):
-            self.assertRegex(api, rf"type: '{kind}', httpGet: \{{ path: '/healthz', port: 8088 \}}")
+            # Liveness must not depend on the database, or a slow one restarts healthy replicas.
+            path = "/livez" if kind == "Liveness" else "/healthz"
+            self.assertRegex(api, rf"type: '{kind}', httpGet: \{{ path: '{path}', port: 8088 \}}")
         for expected in (
             "activeRevisionsMode: 'Single'",
             "resources: { cpu: json('0.5'), memory: '1Gi' }",

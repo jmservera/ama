@@ -932,6 +932,8 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
 
         def do_GET(self):
             url = urlparse(self.path)
+            if url.path == "/livez":
+                return self._send(200, "ok", "text/plain")
             if url.path == "/healthz":
                 if not app.store.ready():
                     return self._send(503, "database unavailable", "text/plain")

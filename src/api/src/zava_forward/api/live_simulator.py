@@ -38,7 +38,7 @@ from zava_forward.core.synthetic.run_plan import (
 from zava_forward.core.synthetic.sensor_identity import demo_homes
 from zava_forward.core.synthetic.sensor_stream import StreamError
 
-from . import live_control
+from . import build_info, live_control
 
 if TYPE_CHECKING:
     from .iot_stream import DeviceActivation
@@ -585,6 +585,7 @@ def main(argv: Sequence[str], env: Mapping[str, str] | None = None) -> int:
     args = parser.parse_args(list(argv))
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     install_diagnostic_redaction()
+    print(build_info.startup_line(env), file=sys.stderr, flush=True)
     limits = Limits(max_per_second=args.max_per_second, batch_size=args.batch_size)
     try:
         sink = _sink(args, env)
