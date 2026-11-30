@@ -104,7 +104,8 @@ INTENTS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
         ("sensor", r"\b(temperatures?|humidity|moisture|thresholds?)\b"),
         (
             "status",
-            r"\b(status|stage|where|progress|update|state|how\s+is|how\s+far|going\s+on)\b",
+            r"\b(status|stage|where|progress|update|state|how\s+is|how\s+far|going\s+on|"
+            r"su?mm?ar(?:y|ie?s|i[sz]e?d?)|overview|brief\s+me|tell\s+me\s+about)\b",
         ),
     )
 )

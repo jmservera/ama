@@ -126,6 +126,11 @@ class UnblockTests(unittest.TestCase):
         self.assertEqual(intent("Who owns the safety visit?"), "owner")
         self.assertEqual(intent("What is the status of the scheduled visit?"), "status")
 
+    def test_summary_requests_including_typos_get_the_case_status(self) -> None:
+        for q in ("sumarize the case", "Summarise this case", "give me an overview"):
+            with self.subTest(q=q):
+                self.assertEqual(intent(q), "status")
+
     def test_plain_blocked_question_is_unchanged(self) -> None:
         _, text, _ = answer("ZF-1", "Why is this case blocked?", self._facts())
         self.assertNotIn("cannot book a visit", text)
