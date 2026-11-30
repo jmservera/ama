@@ -276,6 +276,10 @@ appear in `detail["safeguarding_items"]` and `detail["hazards"]` with
 `hold_notes` redaction for non-reason staff and default-deny withholding for
 contractors (`PR-002`).
 
+## Frozen evaluation harness (2026-11-30, Refs #2312)
+
+`eval_harness` provides a small standard-library manifest schema (`eval-harness-manifest-v1`), the synthetic example `evals/synthetic_eval_manifest.json` and a deterministic offline runner reporting pass or fail per threshold and critical error. A result records the manifest digest and versions, so `verify_result` rejects it after any frozen change. Manifests must stay `unapproved`; threshold approval remains under #108. Tests: `PYTHONPATH=src:tests python3 -m unittest test_eval_harness -q`.
+
 ## Offline RAI held-out evaluation and tokenomics candidate comparison (2026-11-15, Refs #108)
 
 `heldout_eval` freezes task, model, prompt, policy and source versions across all
