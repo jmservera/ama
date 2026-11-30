@@ -85,7 +85,8 @@ validation. No live migration or deployment has been performed.
 | Bare core mypy | Failed | Pre-existing device_provision.py unused-ignore; new source/tests have no remaining findings |
 | Full local gate | Skipped | Explicit owner instruction: do not run locally now; rely on CI/CD. Never started |
 | Live query improvement | Not run | Additive migration not authorized or applied |
-| Hosted CI and independent exact-head approval | Not run | No branch publication authorized |
+| Hosted CI/CD | In progress | Draft PR #2638, ce0036e1f; Source projects CI, image build and rubric running; legacy guard passed |
+| Independent exact-head approval | Not run | Required before merge readiness |
 
 ## Pre-Review Reconciliation
 
@@ -112,7 +113,10 @@ cannot honestly run against this topic until ancestry is reconciled. The owner a
 ## Remaining Work
 
 P01-T03 release validation, followed by eligible Review and any authorized
-publication/live migration. Documentation is written but live speedup is unproven.
+live migration. Draft [PR #2638](https://github.com/jmservera/ama/pull/2638)
+is published against main at `ce0036e1f`. GitHub CLI GraphQL creation failed
+with a rate limit; REST lookup confirmed no PR existed and REST creation
+succeeded. Documentation is written but live speedup is unproven.
 
 ## Follow-Up Items
 

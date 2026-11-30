@@ -39,8 +39,9 @@
     {"decision": "PR publication", "status": "authorized", "evidence": "User explicitly requested create a PR for it. Publish this topic to origin/main for CI/CD; no live migration, deployment or merge authority."}
   ],
   "blockers": [
-    {"id": "B2", "summary": "Bare core mypy reports a pre-existing unused-ignore in synthetic/device_provision.py.", "resolution": "Separate baseline correction and fresh successful validation; not fixed in this SQL scope."}
+    {"id": "B2", "summary": "Bare core mypy reports a pre-existing unused-ignore in synthetic/device_provision.py.", "resolution": "Await exact-head hosted results and separate baseline correction if confirmed; not fixed in this SQL scope."},
+    {"id": "B3", "summary": "Draft PR #2638 awaits hosted CI/CD and independent review.", "resolution": "Observe runs for ce0036e1fe40c91a2891ce7b5f52b95581dd32e2, then independent exact-head review and owner merge decision. No local full gate."}
   ],
-  "next_action": {"phase": "Implement", "action": "Main integration completed at d9f7846fe. Publish owner-requested draft PR and observe exact-head CI/CD, with baseline type failure and independent review outstanding. Do not run full local gate."},
+  "next_action": {"phase": "Implement", "action": "Draft PR https://github.com/jmservera/ama/pull/2638 created against main at ce0036e1fe40c91a2891ce7b5f52b95581dd32e2. Source projects CI, image builds and rubric are running; legacy guard passed. Continue P01-T03 from hosted results and independent review, without a full local gate or live changes."},
   "prioritized_follow_ups": []
 }
