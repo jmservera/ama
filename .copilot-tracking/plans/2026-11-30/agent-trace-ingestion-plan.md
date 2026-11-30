@@ -236,6 +236,7 @@ Dependencies:
 | D16 | Corrected tracing-only live metadata rollout and real external registrations | Approved | User | Owner selected repair-and-register | Retain ACA images/task controls; no runtime migration, then verify one bounded real synthetic run |
 | D17 | Employee assistant turn tracing, metadata registration and guarded API image rollout | Approved | User | Owner selected implement-and-deploy | Include General/rules-only outcomes without content capture, invented model calls or control changes |
 | D18 | Wrap the single pre-existing browser-harness E501 docstring | Approved | User | Owner selected true | No browser behavior or test assertion change; unblock the required full gate |
+| D19 | Open a draft PR now and stop new local full-gate execution | Approved | User | Owner selected draft now, then requested PR gates only | Keep absent local-only evidence, live chat proof and acceptance explicit; no merge authorization |
 
 ## Planning Readiness and Next Step
 
@@ -245,7 +246,7 @@ Dependencies:
 | Decision participation | Agent-owned automatic session; exceptional live changes remain user-owned |
 | Latest critique | Skipped, inherited child default; original critique preserved |
 | Relevant research | [.copilot-tracking/research/2026-11-30/agent-trace-ingestion-research.md](../../research/2026-11-30/agent-trace-ingestion-research.md) |
-| Next action | Complete P07 chat tracing and its authorized live proof, correct the coupled full-gate fixtures, then run fresh final publication evidence |
+| Next action | Open the owner-approved draft PR with absent evidence explicit; read exact-head hosted checks. Local full-gate execution is stopped by the owner; P07 live proof remains |
 
 ## Goals
 
