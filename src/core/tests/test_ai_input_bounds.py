@@ -64,6 +64,20 @@ class InputBounds(unittest.TestCase):
         self.ai.run("funding_draft", "sys", "short", "TEMPLATE")
         self.assertEqual(self.meter.reserved, 1)
 
+    def test_demo_meter_hook_runs_before_the_meter_with_the_call_configuration(self) -> None:
+        calls: list[tuple[Any, ...]] = []
+        self.ai.demo_meter = lambda *args: calls.append(args)
+        self.ai.run("funding_draft", "sys", "short", "TEMPLATE", strong=True)
+        self.ai.look_at("a.txt", b"short", "text/plain")
+        self.assertEqual(
+            calls,
+            [
+                ("funding_draft", self.ai.strong, 0.3, 700),
+                ("read_document", self.ai.strong, 0.3, 500),
+            ],
+        )
+        self.assertEqual(self.meter.reserved, 2)
+
     def test_oversized_image_is_stored_not_sent(self) -> None:
         out = self.ai.look_at("a.png", b"\0" * (MAX_IMAGE_BYTES + 1), "image/png")
         self.assertEqual(out["source"], "template")
