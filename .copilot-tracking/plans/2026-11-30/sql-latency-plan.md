@@ -163,12 +163,12 @@ Dependencies:
 |---|---|
 | Planning execution and readiness | Complete; Ready |
 | Decision participation | agent-owned, user-selected automatic session |
-| Blockers | Pre-existing unused-ignore in device_provision.py; origin/main advanced to b39c7e5ca and ancestry reconciliation requires owner confirmation before full gate |
+| Blockers | Pre-existing unused-ignore in device_provision.py; hosted CI and independent review remain. Owner-authorized main integration is complete |
 | Latest critique | [.copilot-tracking/reviews/plans/2026-11-30/sql-latency-plan-critique.md](../../reviews/plans/2026-11-30/sql-latency-plan-critique.md), Complete / Pass |
 | Relevant research | [.copilot-tracking/research/2026-11-30/sql-latency-research.md](../../research/2026-11-30/sql-latency-research.md) |
 | Continuation owner | Automatic RPI Agent |
 | Required gates or confirmations | Hosted CI/CD and independent exact-head review; owner explicitly deferred full local gate; live changes and push separately gated |
-| Next action | Complete P01-T03 validation and preserve any publication blockers |
+| Next action | Publish owner-requested PR and observe hosted CI/CD; full local gate explicitly deferred |
 
 ## Functional Requirements
 

@@ -56,6 +56,7 @@ validation. No live migration or deployment has been performed.
   latest `origin/main` into this topic and continuing validation.
 * This is ancestry reconciliation without rewriting history. It grants no
   push, deployment or live schema-migration permission.
+* Completed at merge commit `d9f7846fe`; no source conflict or history rewrite.
 
 ### Owner-directed CI/CD validation instead of a full local run
 
@@ -65,6 +66,9 @@ validation. No live migration or deployment has been performed.
   requires exact-head hosted status with any coverage gaps stated. This is an
   explicit local-gate deferral, not a successful full receipt.
 * Push, live migration and deployment still need separate confirmation.
+* The owner subsequently requested a PR, authorizing publication of this
+  topic to origin for CI/CD. Live migration, deployment and merge remain
+  unauthorized. A draft preserves the known validation/review holds.
 
 ## Business Alignment
 
@@ -103,8 +107,7 @@ After fetching, `origin/main` advanced from `b360453d5` to `b39c7e5ca`
 (#2636, simulator cache sizing). None of this correction's source or tests,
 the baseline type-error file or the gate changed in that commit.
 `clean_identity()` requires the current main base as an ancestor; the gate
-cannot honestly run against this topic until ancestry is reconciled. Owner
-confirmation is required before merging main or rewriting branch lineage.
+cannot honestly run against this topic until ancestry is reconciled. The owner authorized and completed a non-rewriting main integration.
 
 ## Remaining Work
 
