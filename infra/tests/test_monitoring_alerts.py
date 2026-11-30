@@ -114,6 +114,74 @@ class AlertOwnerAndRunbookTests(unittest.TestCase):
                 self.assertEqual(coverage_by_id[rule_id].status, monitoring_coverage.INSTALLED)
 
 
+def _compiled_resources(path: Path) -> list[dict]:
+    result = subprocess.run(
+        ["az", "bicep", "build", "--file", str(path), "--stdout"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise unittest.SkipTest("az bicep unavailable")
+    found: list[dict] = []
+
+    def walk(resources: list[dict]) -> None:
+        for resource in resources:
+            found.append(resource)
+            nested = resource.get("properties", {}).get("template", {})
+            walk(nested.get("resources", []))
+
+    walk(json.loads(result.stdout)["resources"])
+    return found
+
+
+class CompiledMainTemplateTests(unittest.TestCase):
+    """Compile main.bicep (all nested modules) and check the issue #2314 alert set."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.resources = _compiled_resources(INFRA / "main.bicep")
+
+    def _ours(self, needle: str) -> list[dict]:
+        return [
+            r
+            for r in self.resources
+            if r["type"].startswith("Microsoft.Insights/") and needle in json.dumps(r["name"])
+        ]
+
+    def test_job_failure_poison_and_ledger_digest_rules_compile(self) -> None:
+        for kind, needle in (
+            ("Microsoft.Insights/metricAlerts", "failed"),
+            ("Microsoft.Insights/scheduledQueryRules", "job-failure-events"),
+            ("Microsoft.Insights/scheduledQueryRules", "agent-tasks-poison"),
+            ("Microsoft.Insights/scheduledQueryRules", "ledger-digest-mismatch"),
+            ("Microsoft.Insights/scheduledQueryRules", "ledger-verify-missing"),
+        ):
+            with self.subTest(rule=needle):
+                self.assertTrue([r for r in self._ours(needle) if r["type"] == kind])
+
+    def test_every_compiled_alert_description_names_owner_and_runbook(self) -> None:
+        rules = [
+            r
+            for r in self.resources
+            if r["type"]
+            in ("Microsoft.Insights/metricAlerts", "Microsoft.Insights/scheduledQueryRules")
+        ]
+        self.assertGreaterEqual(len(rules), 10)
+        for rule in rules:
+            with self.subTest(rule=str(rule["name"])[:60]):
+                description = json.dumps(rule["properties"].get("description", ""))
+                self.assertIn("wner", description)
+                self.assertIn("unbook", description)
+
+    def test_saved_query_compiles_with_capability_period_and_variance(self) -> None:
+        saved = [r for r in self.resources if r["type"].endswith("/savedSearches")]
+        self.assertEqual(len(saved), 1)
+        query = saved[0]["properties"]["query"]
+        for text in ("by Capability, Period", "UnreconciledVariance", "AzureCostRecord"):
+            self.assertIn(text, query)
+
+
 class WorkbookPanelTests(unittest.TestCase):
     def test_cost_vs_budget_shows_unreconciled_variance(self) -> None:
         query = _workbook_queries()["cost-vs-budget"]

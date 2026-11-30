@@ -917,6 +917,8 @@ The [third 2026-11-27 live proof](./research/issue-2202-live-2026-11-27-r3.md) r
 
 The [29 November live proof](./research/issue-2202-live-2026-11-29.md) re-proves the criteria, traces a chat 400 under SQL write-lock contention to a repeated committed save and fixes it in source (not deployed); provenance and a rollback drill remain unproven.
 
+The [30 November live proof](./research/issue-2202-live-2026-11-30.md) re-proves revisions, hardening, charts, gauges, consent, routing (no chat 400 after the deployed audit-retry fix) and 58.9% readings coverage, and fixes the demo preflight so commit-tagged images pass; the rollback drill and job image provenance stay unproven.
+
 The [second 2026-11-24 live re-proof](./research/issue-2202-live-r2-2026-11-24.md) repeats the revision, hardening, chart, gauge, consent, chat routing and coverage proofs (58.9% of homes with readings), diagnoses one Failed receiver execution at its window edge, records the fix, and corrects the job image digest statement, with a per-criterion table.
 
 The [gates recheck](./research/issue-2202-gates-recheck-2026-11-22.md) re-reads API revision 0000054 and resident revision 0000026 and records the two owner gates for generative AI answers: the open suspension (scope all, 2026-11-18) and the resident ledger budget expiry.
@@ -1869,6 +1871,7 @@ or infra acceptance claimed.
 | [Issue 2257 map retry control and re-probe on revision 0000055 (#2257)](./research/issue-2257-retry-control-2026-11-23.md) | Visible retry button and bounded redraw; 8 of 8 fresh sessions loaded; per-criterion table |
 | [Issue 2302 AI consumption economics in the management view (#2302)](./research/issue-2302-ai-economics-live-2026-11-23.md) | Live Overview card on revision 0000055, focused Unknown-not-zero tests, per-criterion table |
 | [Issue 2303 chat golden file in the API image (#2303)](./research/issue-2303-chat-golden-image-2026-11-23.md) | Local container reproduction and fix, contract test, per-criterion table |
+| [Issue 2312 frozen evaluation harness (#2312)](./research/issue-2312-eval-harness-2026-11-30.md) | Standalone manifest schema, synthetic example and offline runner; per-criterion proven table |
 | [Issue 2310 anonymous API 401 on revision 0000072 (#2310)](./research/issue-2310-live-2026-11-25-r72.md) | Code and tests pass; live browser-style API calls get 302 from platform auth; per-criterion table |
 | [Issue 2303 live rerun (#2303)](./research/issue-2303-live-2026-11-23/README.md) | Live 500 on revision 0000057, per-criterion table |
 | [Issue 2303 report latency profile and fix (#2303)](./research/issue-2303-report-latency-2026-11-25.md) | Handler profile, evaluation cache, local proof, per-criterion table |
@@ -1880,6 +1883,7 @@ or infra acceptance claimed.
 | [Issue 2310 anonymous protected API 401 (#2310)](./research/issue-2310-anon-401-live-2026-11-23.md) | Code and tests already return 401; deployed edge returns 302, per-criterion table |
 | [Issue 2310 live re-proof on revision 0000067 (#2310)](./research/issue-2310-live-r67-2026-11-24.md) | Auth suites 93 OK; edge still 302 for anonymous API, page redirect proven, per-criterion table |
 | [Issue 2311 per-task data contracts (#2311)](./research/issue-2311-task-contracts-2026-11-23.md) | Contract per AI task enforced before prompt build, tests, per-criterion table |
+| [Issue 2311 live-run evidence (#2311)](./research/issue-2311-live-evidence-2026-11-30.md) | Contract required for registration; criteria re-proven for the demo |
 | [Issue 2304 assistants forecast did not answer on live data (#2304)](./research/issue-2304-forecast-live-2026-11-23.md) | Live 200 s hang reproduced, statement-count profile, bulk-read fix with a 10 s named state; live re-check blocked by the private registry; per-criterion table |
 | [Issue 2304 forecast live re-proof on revision 0000064 (#2304)](./research/issue-2304-live-r64-2026-11-24.md) | Live forecast timings (named state or 200 within 10 s, one 27 s outlier), briefing, AI report and retention, per-criterion table |
 | [Issue 2304 forecast still 503 on revision 0000061 (#2304)](./research/issue-2304-live-2026-11-24.md) | Live 503 after 10 to 17 s explained (clock started after the connection, work discarded on timeout); background job with a last-good stale answer; per-criterion table |
