@@ -20,7 +20,9 @@ ms.date: 2026-11-30
 
 Implementation starts from the Ready plan and Complete/Pass standard critique. Owner approved authenticated public queries only, preserving private ingestion and other backing services.
 
-## P01-T01: Live query repair
+## Completed Work
+
+### P01-T01: Live query repair
 
 Application Insights public queries are now Enabled. Public ingestion remains Disabled and DisableLocalAuth remains true. The project identity now has Monitoring Metrics Publisher at appi-cutover-test only, with the deterministic role name `814b2fa7-7d50-5035-9e84-1a9efde40842`.
 
@@ -28,7 +30,7 @@ The initial assignment created by this session was replaced by that stable proje
 
 The identical `traces | summarize count()` query now succeeds, returning zero. Before the change it returned the exact reported InsufficientAccessError under the same Owner credentials. No user reader grant, workspace mutation or AMPLS change was made.
 
-## P02-T01: Reproducible monitoring configuration
+### P02-T01: Reproducible monitoring configuration
 
 Bicep now declares the project telemetry connection and publisher. The new default-false development query-only parameter has a minLength guard and does not change ingestion or AMPLS modes. The development example explicitly enables this approved query exception; test and pilot examples remain private by default. Existing connection names can be supplied for singleton adoption. Role/network inventories and operator guidance record the behavior and its limits.
 
@@ -40,7 +42,9 @@ All 119 focused infrastructure tests pass: compiled Bicep policy, role matrix, m
 
 The missing orchestrator distribution was installed in a session-owned no-pip venv using pip's `--python` support, without changing system Python. Validation ran on Python 3.14.4, not the full gate's required Python 3.12.
 
-Review is Complete with no implementation findings; full-task publication outcome is Not accepted because required integration/independent/hosted evidence is missing. Full external integration gate is pending. No branch push or PR creation is authorized yet. Python 3.12, Trivy, actionlint and ShellCheck are not on PATH. No system protections were overridden. The prose detector is unavailable; wording and links are reviewed manually.
+Review is Complete with no implementation findings; full-task publication outcome is Not accepted because required integration/independent/hosted evidence is missing. Source and original evidence were committed at `46c9f4f14`. The full gate rejected ignored inputs in the shared checkout; no existing caches were moved or deleted. A clean detached worktree retried the same candidate. Adding the existing Azure-installed Bicep directory to PATH cleared its Bicep prerequisite, then the gate stopped at missing `actionlint`. No full receipt was produced; Python 3.12, Trivy and ShellCheck are also not on PATH.
+
+No branch push or PR creation occurred. No system protections were overridden. The prose detector is unavailable; wording and links are reviewed manually.
 
 ## Business Alignment
 

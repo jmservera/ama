@@ -175,7 +175,7 @@ Dependencies:
 
 ## Planning Readiness and Next Step
 
-Planning is Complete and Ready; standard critique is Complete/Pass with no findings. Automatic parent continues to Implement. Full integration receipt and push approval remain publication gates.
+Planning is Complete and Ready; standard critique is Complete/Pass with no findings. P01/P02 implementation and 119 focused tests are complete. Review is Complete with publication Not accepted. P03-T01 is blocked by full-gate prerequisites, independent exact-head/hosted evidence and missing push authorization.
 
 ## Scope and Non-Goals
 
@@ -199,6 +199,7 @@ Change only Foundry monitoring configuration, the query-specific demo exception 
 * P02-T01: existing singleton connection requires its current name on redeploy; document the discovery command and parameter.
 * P02-T01: published Bicep types omit ProjectManagedIdentity; a narrowly justified BCP036 suppression may be required.
 * P03-T01: full gate prerequisites may be absent; return the actual blocker and do not publish.
+* P03-T01 observed blocker: clean-worktree full gate stops at missing `actionlint`; Python 3.12, Trivy and ShellCheck are also not on PATH. Shared-checkout ignored caches remain untouched.
 
 ## Sources
 
