@@ -99,13 +99,17 @@ class StdoutSink:
 
 
 class IotHubSink:
-    """Per-home simulated device over X.509; at most `max_open` connections are kept open."""
+    """Per-home simulated device over X.509; at most `max_open` connections are kept open.
+
+    The default exceeds the 288 simulated homes, so a slot reuses connections instead of
+    reconnecting and evicting on nearly every message.
+    """
 
     def __init__(
         self,
         activation: "DeviceActivation",
         cert_dir: Path,
-        max_open: int = 100,
+        max_open: int = 400,
         client_factory: Callable[[str, str, Path, Path], Any] | None = None,
     ) -> None:
         activation.validate()
