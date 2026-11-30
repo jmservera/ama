@@ -127,7 +127,7 @@ class UnblockTests(unittest.TestCase):
         self.assertEqual(intent("What is the status of the scheduled visit?"), "status")
 
     def test_summary_requests_including_typos_get_the_case_status(self) -> None:
-        for q in ("sumarize the case", "Summarise this case", "give me an overview"):
+        for q in ("sumarize the case", "Summarise this case", "case overview"):
             with self.subTest(q=q):
                 self.assertEqual(intent(q), "status")
 

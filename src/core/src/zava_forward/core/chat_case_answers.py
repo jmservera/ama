@@ -105,7 +105,8 @@ INTENTS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
         (
             "status",
             r"\b(status|stage|where|progress|update|state|how\s+is|how\s+far|going\s+on|"
-            r"su?mm?ar(?:y|ie?s|i[sz]e?d?)|overview|brief\s+me|tell\s+me\s+about)\b",
+            r"su?mm?ar\w*\s+(?:of\s+)?(?:this\s+|the\s+|my\s+)?case|case\s+(?:summary|overview)|"
+            r"overview\s+of\s+(?:this\s+|the\s+)?case|brief\s+me)\b",
         ),
     )
 )
