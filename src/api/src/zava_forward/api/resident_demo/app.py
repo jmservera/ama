@@ -850,7 +850,7 @@ def make_handler(app: ResidentDemo) -> type[BaseHTTPRequestHandler]:
                     f"sensor consent write failed: {type(error).__name__} {code[:40]}",
                     file=sys.stderr,
                 )
-                self._json(503, dict(error=sc.ERROR_TEXT))
+                self._json(503, dict(error=sc.BUSY_TEXT if sc.is_busy(error) else sc.ERROR_TEXT))
                 return
             self._json(200, dict(sensor_consent=sc.card(app.sensor_consent, row.sensor_home_id)))
 

@@ -12,7 +12,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Protocol, cast
 
-from .mssqlstore import MssqlStore
+from .mssqlstore import MssqlStore, is_write_lock_busy
 from .sensor_sql import SensorMssqlConnector
 from .sensor_view import home_digest
 from .sqlstore import SqlStore
@@ -433,10 +433,14 @@ class SensorConsumer:
             committing = True
             db.execute("COMMIT")
             began = False
-        except self.store.dberror:
-            raise ConsumerError(
-                "SENSOR_COMMIT_UNCERTAIN" if committing else "SENSOR_SQL_UNAVAILABLE", reference
-            ) from None
+        except self.store.dberror as error:
+            if committing:
+                code = "SENSOR_COMMIT_UNCERTAIN"
+            elif is_write_lock_busy(error):
+                code = "SENSOR_WRITE_LOCK_BUSY"
+            else:
+                code = "SENSOR_SQL_UNAVAILABLE"
+            raise ConsumerError(code, reference) from None
         finally:
             try:
                 if began:

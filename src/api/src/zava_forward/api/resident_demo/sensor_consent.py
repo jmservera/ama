@@ -6,6 +6,7 @@ together. The notice text is the issue 151 notice; withdrawing never touches rep
 tenancy or safety duties.
 """
 
+import time
 from collections.abc import Mapping
 from typing import Protocol
 
@@ -21,6 +22,13 @@ STATE_TEXT = {
     "unknown": "No choice is recorded yet. Staff cannot see your readings.",
 }
 ERROR_TEXT = "We could not save your choice. Try again, or ask your housing officer to record it."
+BUSY_TEXT = (
+    "We are busy saving other changes. Wait a moment and try again,"
+    " or ask your housing officer to record it."
+)
+LOCK_BUSY = "SENSOR_WRITE_LOCK_BUSY"
+ATTEMPTS = 3
+PAUSE_SECONDS = 0.5
 
 
 class ConsentPort(Protocol):
@@ -50,17 +58,29 @@ def port_from_env(env: Mapping[str, str]) -> ConsentPort | None:
     return SensorConsentPort(SensorConsumer(SensorMssqlConnector(sql)))
 
 
+def is_busy(error: BaseException) -> bool:
+    return bool(error.args) and error.args[0] == LOCK_BUSY
+
+
 def apply(port: ConsentPort, home_id: str, case_id: str, granted: bool) -> None:
     """Change the resident's sensor home, then the case-id home the employee view reads.
 
     The employee sensor view keys readings by case id, so the choice must reach that home
-    too; a case without controls under its own id is skipped."""
-    port.set(home_id, granted)
-    if case_id != home_id:
+    too; a case without controls under its own id is skipped. Setting the same choice again
+    changes nothing, so a write-lock timeout is retried a few times before it is reported."""
+    for attempt in range(ATTEMPTS):
         try:
-            port.set(case_id, granted)
-        except ValueError:
-            pass
+            port.set(home_id, granted)
+            if case_id != home_id:
+                try:
+                    port.set(case_id, granted)
+                except ValueError:
+                    pass
+            return
+        except Exception as error:
+            if not is_busy(error) or attempt == ATTEMPTS - 1:
+                raise
+            time.sleep(PAUSE_SECONDS)
 
 
 def card(port: ConsentPort | None, home_id: str | None) -> dict[str, object]:
