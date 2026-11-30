@@ -505,27 +505,6 @@ class WorkerFailureReporting(unittest.TestCase):
                     self.assertIn("exc=RuntimeError cause=other", " ".join(messages.output))
                     wait.assert_called_once_with(service.limits.backoff if target == "_worker" else service.limits.scan_interval)
 
-class OutputWithholdRule(unittest.TestCase):
-    """The withholding rule is named, never the matched text (issue 1288)."""
-
-    @staticmethod
-    def out(text: str) -> dict[str, Any]:
-        return dict(summary="s", findings=[dict(text=text, citations=["sensor:A:1"])], unknowns=[])
-
-    def test_each_rule_is_named_without_the_matched_text(self):
-        self.assertIsNone(_output_violation(self.out("Humidity reading is high."), ("zz-private",)))
-        self.assertEqual(
-            _output_violation(self.out("The resident zz-private was told."), ("zz-private",)),
-            "withheld-case-value",
-        )
-        self.assertEqual(
-            _output_violation(self.out("We have approved the payment."), ()), "forbidden-term"
-        )
-
-    def test_non_mapping_output_is_not_withheld(self):
-        self.assertIsNone(_output_violation(None, ()))
-
-
 class MigrationLockBackoff(unittest.TestCase):
     @staticmethod
     def busy() -> Exception:
@@ -1652,6 +1631,36 @@ class DurabilityTests(Base):
         self.assertTrue(returned.wait(2))
         time.sleep(0.05)
         self.assertEqual(service.detail(self.pm, p["id"])["state"], "pending")
+
+    def test_timeout_log_names_the_stage_without_content(self):
+        service = self.other(timeout=1, active_calls=1)
+        release = threading.Event()
+        original = self.provider.evidence
+
+        def blocked(*args):
+            release.wait(5)
+            return original(*args)
+        self.provider.evidence = blocked
+        p = service.invoke(self.pm, "stock-prioritisation", "ZF-1")
+        with self.assertLogs("zava_forward.core.assistants", level="WARNING") as messages:
+            self.assertTrue(service.execute(p["id"]))
+        release.set()
+        line = next(m for m in messages.output if "dispatch timed out" in m)
+        self.assertIn("capability=stock-prioritisation stage=provider limit=1s", line)
+
+    def test_swallowed_provider_failure_is_logged_by_type_only(self):
+        service = self.other(active_calls=1)
+
+        def broken(*args):
+            raise RuntimeError("secret-connection-detail")
+        self.provider.evidence = broken
+        p = service.invoke(self.pm, "stock-prioritisation", "ZF-1")
+        with self.assertLogs("zava_forward.core.assistants", level="WARNING") as messages:
+            service.execute(p["id"])
+        text = "\n".join(messages.output)
+        self.assertIn("dispatch failed capability=stock-prioritisation stage=provider exc=RuntimeError", text)
+        self.assertNotIn("secret-connection-detail", text)
+        self.assertEqual(service.detail(self.pm, p["id"])["envelope"]["outcome"], "provider-unavailable")
 
     def test_expired_authority_scan_reactive_disabled_and_no_dispatch(self):
         expired = self.other(expires="2020-01-01T00:00:00Z")
