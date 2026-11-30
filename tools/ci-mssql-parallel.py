@@ -27,7 +27,7 @@ HEAVY_MULTIPLIERS: dict[str, int] = {
     "test_assistants.MssqlLedgerTests": 8,
     "test_mssqlstore.MssqlLedgerMigration": 4,
     "test_assistants.MssqlApiTests": 3,
-    "test_assistants.MssqlDurabilityTests": 2,
+    "test_assistants.MssqlDurabilityTests": 5,
     "test_resident_aoai_sql.AccountingSqlTests": 2,
 }
 
