@@ -2259,11 +2259,20 @@ class Assistants:
         )
         return body
 
-    def _view(self, db, user, tid, history_offset=0):
+    def _view(self, db, user, tid, history_offset=0, memo=None):
+        """memo lets one listing transaction compute each per-case and per-capability read once, not once per task."""
+        memo = {} if memo is None else memo
+
+        def once(key, read):
+            if key not in memo:
+                memo[key] = read()
+            return memo[key]
+
         body = self._row(db, tid)
-        c = self.authorize(db, user, body["capability"], body["case_id"])
-        viewer = self.authorize(db, user, body["capability"])
-        current = self.snapshot(db, body["capability"], c)
+        cap, case = body["capability"], body["case_id"]
+        c = once(("case", cap, case), lambda: self.authorize(db, user, cap, case))
+        viewer = once(("viewer", cap), lambda: self.authorize(db, user, cap))
+        current = once(("current", cap, case), lambda: self.snapshot(db, cap, c))
         source_stale = signature(current) != body["source_signature"]
         challenged_stale = bool(body.get("challenged_stale"))
         body["stale"] = source_stale or challenged_stale
@@ -2291,13 +2300,16 @@ class Assistants:
         )
         body["history_count"] = total
         body["display_state"] = "stale" if body["stale"] else body["state"]
-        held = continuity.gate_hold(db, mssql=self.mssql) or self.open_suspension(
-            db, body["capability"]
+        held = once(
+            ("held", cap),
+            lambda: continuity.gate_hold(db, mssql=self.mssql) or self.open_suspension(db, cap),
         )
-        body["epoch_current"] = continuity.epoch_current(body, self.continuity(db))
-        body["release_denial"] = self.admission(db, body["capability"])
-        if not body["release_denial"] and body.get("release") != self.release_reference(
-            db, body["capability"]
+        body["epoch_current"] = continuity.epoch_current(
+            body, once(("continuity",), lambda: self.continuity(db))
+        )
+        body["release_denial"] = once(("admission", cap), lambda: self.admission(db, cap))
+        if not body["release_denial"] and body.get("release") != once(
+            ("release", cap), lambda: self.release_reference(db, cap)
         ):
             body["release_denial"] = rel.denial(
                 "activation release changed", ["original activation release"], body["capability"]
@@ -2597,11 +2609,12 @@ class Assistants:
             else:
                 query += " LIMIT 50"
             results = []
+            memo: dict[Any, Any] = {}
             rows = db.execute(query, args).fetchall()
             for tid, cap in rows:
                 if cap in permitted:
                     try:
-                        results.append(self._view(db, user, tid))
+                        results.append(self._view(db, user, tid, memo=memo))
                     except PermissionError:
                         continue
             return dict(
