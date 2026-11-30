@@ -15750,3 +15750,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] update | Issue 2202 live re-proof and preflight commit-tag fix (Refs #2202)
 
 * Added [issue-2202-live-2026-11-30.md](research/issue-2202-live-2026-11-30.md): read-only live proof of revisions, hardening on three apps and five jobs, charts, gauges, consent, routing (all chat POSTs 200) and 58.9% readings coverage, with a per-criterion table. `tools/demo_preflight.py` now accepts an immutable commit-hash image tag as well as a digest. Rollback drill and job image provenance stay unproven.
+## [2026-11-30] add | Issue 2311 live-run evidence (Refs #2311)
+
+* Added [issue-2311-live-evidence-2026-11-30.md](research/issue-2311-live-evidence-2026-11-30.md): a task without a data contract is no longer registered; criteria re-proven by 12 focused tests.
