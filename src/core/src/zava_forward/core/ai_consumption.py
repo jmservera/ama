@@ -540,13 +540,15 @@ class Consumption:
             else:
                 merged = self._fetch(db, None)
             self._rows = merged
+            if len(merged) > MAX_EVENTS:
+                raise DispatchHeld("meter-capacity-reached")
             return [r[2] for r in merged]
 
     def window_use(self, start: str, end: str) -> tuple[int, int]:
         """Reserved calls and settled tokens whose reservation falls in [start, end)."""
         reading = getattr(self.port, "reading", None)
         # A read-only query needs no write transaction, so it does not take the exclusive lock.
-        with (reading() if reading else self.port.transaction()) as db:
+        with reading() if reading else self.port.transaction() as db:
             records = self._read(db)
         low, high = timestamp(start), timestamp(end)
         calls = [r for r in records if r["kind"] == "reserved" and low <= r["at"] < high]
