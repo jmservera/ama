@@ -3657,8 +3657,8 @@ def preflight(root: Path, values: list[str]) -> None:
         try:
             preflight_unit(root, value)
             rows.append((value, time.monotonic() - begin, None))
-        except GateError as error:
-            rows.append((value, time.monotonic() - begin, str(error)))
+        except GateError as failure:
+            rows.append((value, time.monotonic() - begin, str(failure)))
     print("Preflight timing (non-receipt development feedback):")
     for value, seconds, error in rows:
         print(f"  {'FAIL' if error else 'PASS'}  {seconds:8.2f} s  {value}")
