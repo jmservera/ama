@@ -490,10 +490,12 @@ def run_document(store, user, case_id, doc, data, mode=None, *, derivative=None,
         else None
     )
     if hold:
-        r = dict(
-            text="The file is stored. It is not sent to AI; add a short note about what it is.",
-            source="template", model=None, validated=True, task="read_document", reason=hold,
-        )
+        from . import telemetry
+        with telemetry.operation("invoke_workflow", capability="read-document"):
+            r = dict(
+                text="The file is stored. It is not sent to AI; add a short note about what it is.",
+                source="template", model=None, validated=True, task="read_document", reason=hold,
+            )
     else:
         try:
             r = store.ai.look_at(doc["name"], data, eff_mime, off=off,

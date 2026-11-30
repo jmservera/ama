@@ -14,7 +14,7 @@ import time
 from copy import deepcopy
 from typing import Any
 
-from . import ai_registry, data_protection, rai_release, task_contracts
+from . import ai_registry, data_protection, rai_release, task_contracts, telemetry
 from .ai import DecisionUnavailable, DispatchDenied, InputRefused
 from .doc_controls import is_available_case_document
 
@@ -169,6 +169,7 @@ def _abstain(reason: str, documents: list[dict[str, Any]], calls: int = 0) -> di
     )
 
 
+@telemetry.operation("invoke_workflow", capability="gap-check")
 def run(
     store: Any,
     user: dict[str, Any],

@@ -36,7 +36,7 @@ private production profile. They do not authorize deployment.
 * `scripts/configure-m365-provisioner-app.sh`: delegated Graph permissions for the app the m365 CLI uses to set up SharePoint and Teams.
 * `scripts/grant-sharepoint-access.sh`: optional Graph `Sites.Selected` grant for the SharePoint evidence store.
 * `scripts/deploy.py`: image-preserving infrastructure what-if/deploy wrapper; see [Orchestrator image selection](#orchestrator-image-selection-322).
-* `scripts/foundry_agents.py`: idempotent metadata-only registration of the five ACA capabilities and Employee assistant in Foundry; no hosted runtime or agent invocation.
+* `scripts/foundry_agents.py`: idempotent metadata-only registration of the five ACA proposal capabilities, Employee assistant, Resident assistant, and the seven workbench AI/decision workflows (`briefing`, `message`, `summary`, `priority`, `funding-draft`, `read-document`, `gap-check`) in Foundry; no hosted runtime or agent invocation.
 * `scripts/private-cutover-proof.py`, `cutover-proof.Dockerfile`: bounded
   synthetic SQL/private-ingress proof inside the ama VNet and explicit public
   direct-ingress acceptance probes.

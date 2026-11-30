@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 
 from zava_forward.core import resident_journey_design as rjd
 from zava_forward.core import resident_showcase as rs
+from zava_forward.core import telemetry
 from zava_forward.core.resident_assistant import (
     Advisor,
     AssistantUnavailable,
@@ -382,6 +383,7 @@ def make_handler(app: ResidentDemo) -> type[BaseHTTPRequestHandler]:
         server_version = "ZavaResidentDemo"
         sys_version = ""
         timeout = SOCKET_TIMEOUT
+        _telemetry_observation: telemetry.Observation | None = None
 
         def log_message(self, format: str, *args: Any) -> None:
             return
@@ -394,6 +396,8 @@ def make_handler(app: ResidentDemo) -> type[BaseHTTPRequestHandler]:
             cookies: tuple[str, ...] = (),
             extra: Mapping[str, str] | None = None,
         ) -> None:
+            if self._telemetry_observation is not None:
+                self._telemetry_observation.http_status(status)
             self.send_response(status)
             self.send_header("Content-Type", ctype)
             if status != 304:
@@ -472,24 +476,31 @@ def make_handler(app: ResidentDemo) -> type[BaseHTTPRequestHandler]:
             return token, _set_cookie(CSRF_COOKIE, token, rs.SESSION_SECONDS, False)
 
         def _route(self) -> None:
-            if not app.slots.acquire(blocking=False):
-                wait = app.retry_after_seconds
-                self._send(
-                    503,
-                    json.dumps(dict(error=BUSY, retry_after_seconds=wait)).encode(),
-                    "application/json; charset=utf-8",
-                    extra={"Retry-After": str(wait)},
-                )
-                return
-            try:
-                self._dispatch()
-            except (OSError, ValueError):
-                pass
-            except Exception as error:
-                print(f"request failed: {type(error).__name__}", file=sys.stderr)
-                self._json(503, dict(error=UNAVAILABLE))
-            finally:
-                app.slots.release()
+            with telemetry.operation(
+                "http.server",
+                root=True,
+                parent=self.headers.get("traceparent"),
+                method=self.command,
+            ) as observation:
+                self._telemetry_observation = observation
+                if not app.slots.acquire(blocking=False):
+                    wait = app.retry_after_seconds
+                    self._send(
+                        503,
+                        json.dumps(dict(error=BUSY, retry_after_seconds=wait)).encode(),
+                        "application/json; charset=utf-8",
+                        extra={"Retry-After": str(wait)},
+                    )
+                    return
+                try:
+                    self._dispatch()
+                except (OSError, ValueError):
+                    pass
+                except Exception as error:
+                    print(f"request failed: {type(error).__name__}", file=sys.stderr)
+                    self._json(503, dict(error=UNAVAILABLE))
+                finally:
+                    app.slots.release()
 
         def _dispatch(self) -> None:
             if not app.host_allowed(self.headers.get("Host")):

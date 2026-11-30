@@ -9,6 +9,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
+from zava_forward.core import telemetry
 from zava_forward.core.ai_consumption import usage as valid_usage
 from zava_forward.core.resident_assistant import AssistantUnavailable, Topic
 
@@ -112,6 +113,10 @@ class AzureTopicProvider:
         self.transport, self.clock = transport, clock
 
     def select(self, topic: Topic) -> Topic:
+        with telemetry.operation("invoke_workflow", capability="resident-assistant"):
+            return self._select(topic)
+
+    def _select(self, topic: Topic) -> Topic:
         if not isinstance(topic, Topic):
             raise AssistantUnavailable("invalid_topic")
         if (
@@ -148,23 +153,35 @@ class AzureTopicProvider:
                     "stream": False,
                 }
             ).encode("ascii")
-            try:
-                raw = self.transport(self.url, payload, token)
-            except Exception as error:
-                self._close(
-                    "timeout" if isinstance(error, TimeoutError) else "provider-unavailable"
-                )
-                raise
-            if len(raw) > MAX_REPLY:
-                self._close("returned")
-                raise AssistantUnavailable("reply_limit")
-            try:
-                body = json.loads(raw)
-            except ValueError:
-                self._close("returned")
-                raise
-            self._record(body)
-            self._close("returned", body)
+            with telemetry.operation("chat") as observation:
+                try:
+                    raw = self.transport(self.url, payload, token)
+                except Exception as error:
+                    self._close(
+                        "timeout" if isinstance(error, TimeoutError) else "provider-unavailable"
+                    )
+                    raise
+                if len(raw) > MAX_REPLY:
+                    self._close("returned")
+                    raise AssistantUnavailable("reply_limit")
+                try:
+                    body = json.loads(raw)
+                except ValueError:
+                    self._close("returned")
+                    raise
+                self._record(body)
+                self._close("returned", body)
+                parsed_usage = valid_usage(body.get("usage")) if isinstance(body, dict) else None
+                if parsed_usage is not None:
+                    in_tok = parsed_usage.get("prompt_tokens")
+                    out_tok = parsed_usage.get("completion_tokens")
+                    if (
+                        type(in_tok) is int
+                        and type(out_tok) is int
+                        and 0 <= in_tok <= 10**12
+                        and 0 <= out_tok <= 10**12
+                    ):
+                        observation.usage(in_tok, out_tok)
             choices = body["choices"]
             if (
                 len(choices) != 1

@@ -14,7 +14,7 @@ from typing import Any, Protocol
 
 from azure.core.exceptions import AzureError
 from azure.identity import ManagedIdentityCredential
-from zava_forward.core import data_protection
+from zava_forward.core import data_protection, telemetry
 from zava_forward.core.ai_consumption import usage as valid_usage
 from zava_forward.core.resident_assistant import (
     Advice,
@@ -188,19 +188,20 @@ class AzureAdvisor:
     def answer_question(
         self, question: str, case: CaseProgress, resident: str, base: Advice
     ) -> Advice:
-        try:
-            return self._question(question, case, resident, base)
-        except (
-            AssistantUnavailable,
-            AzureError,
-            OSError,
-            ValueError,
-            KeyError,
-            TypeError,
-            AttributeError,
-            IndexError,
-        ) as error:
-            return _fallback(base, error)
+        with telemetry.operation("invoke_workflow", capability="resident-assistant"):
+            try:
+                return self._question(question, case, resident, base)
+            except (
+                AssistantUnavailable,
+                AzureError,
+                OSError,
+                ValueError,
+                KeyError,
+                TypeError,
+                AttributeError,
+                IndexError,
+            ) as error:
+                return _fallback(base, error)
 
     def _question(self, question: str, case: CaseProgress, resident: str, base: Advice) -> Advice:
         if data_protection.dispatch_hold("tenant_identity", os.environ):
@@ -287,20 +288,21 @@ class AzureAdvisor:
         return replace(base, answer=text.strip(), sources=references, label="AI-generated")
 
     def answer(self, topic: Topic, case: CaseProgress, resident: str) -> Advice:
-        base = advise(topic, case, FakeProvider())
-        try:
-            return self._answer(topic, case, resident, base)
-        except (
-            AssistantUnavailable,
-            AzureError,
-            OSError,
-            ValueError,
-            KeyError,
-            TypeError,
-            AttributeError,
-            IndexError,
-        ) as error:
-            return _fallback(base, error)
+        with telemetry.operation("invoke_workflow", capability="resident-assistant"):
+            base = advise(topic, case, FakeProvider())
+            try:
+                return self._answer(topic, case, resident, base)
+            except (
+                AssistantUnavailable,
+                AzureError,
+                OSError,
+                ValueError,
+                KeyError,
+                TypeError,
+                AttributeError,
+                IndexError,
+            ) as error:
+                return _fallback(base, error)
 
     def _answer(self, topic: Topic, case: CaseProgress, resident: str, base: Advice) -> Advice:
         if data_protection.dispatch_hold("tenant_identity", os.environ):
@@ -397,36 +399,38 @@ class AzureAdvisor:
             ):
                 raise AssistantUnavailable("meter_held")
             acquire = meter.token(self.token)
-        # Everything between admission and the network closes the reservation exactly once.
-        try:
+        with telemetry.operation("chat") as observation:
+            # Everything between admission and the network closes the reservation exactly once.
             try:
-                token = acquire()
-            except ValueError:
-                raise AssistantUnavailable("credential_or_expiry") from None
-            if not token or "\r" in token or "\n" in token or self.clock() >= expires_at():
-                raise AssistantUnavailable("credential_or_expiry")
-            raw = self.transport(self.url, payload, token)
-        except Exception as error:
-            self._close(
-                meter,
-                "timeout" if isinstance(error, TimeoutError) else "provider-unavailable",
-            )
-            raise
-        self._close(meter, "returned", raw)
-        if len(raw) > MAX_RESPONSE:
-            raise AssistantUnavailable("reply_limit")
-        body = json.loads(raw)
-        usage = body["usage"]
-        prompt, completion = usage["prompt_tokens"], usage["completion_tokens"]
-        if (
-            type(prompt) is not int
-            or type(completion) is not int
-            or not 0 <= prompt <= MAX_INPUT_TOKENS
-            or not 0 <= completion <= MAX_OUTPUT
-        ):
-            raise AssistantUnavailable("invalid_usage")
-        # Completion never refunds the precommitted conservative reservation.
-        self.accounting.complete(reservation, prompt, completion)
+                try:
+                    token = acquire()
+                except ValueError:
+                    raise AssistantUnavailable("credential_or_expiry") from None
+                if not token or "\r" in token or "\n" in token or self.clock() >= expires_at():
+                    raise AssistantUnavailable("credential_or_expiry")
+                raw = self.transport(self.url, payload, token)
+            except Exception as error:
+                self._close(
+                    meter,
+                    "timeout" if isinstance(error, TimeoutError) else "provider-unavailable",
+                )
+                raise
+            self._close(meter, "returned", raw)
+            if len(raw) > MAX_RESPONSE:
+                raise AssistantUnavailable("reply_limit")
+            body = json.loads(raw)
+            usage = body["usage"]
+            prompt, completion = usage["prompt_tokens"], usage["completion_tokens"]
+            if (
+                type(prompt) is not int
+                or type(completion) is not int
+                or not 0 <= prompt <= MAX_INPUT_TOKENS
+                or not 0 <= completion <= MAX_OUTPUT
+            ):
+                raise AssistantUnavailable("invalid_usage")
+            # Completion never refunds the precommitted conservative reservation.
+            self.accounting.complete(reservation, prompt, completion)
+            observation.usage(prompt, completion)
         LOG.info("resident_assistant prompt_tokens=%d completion_tokens=%d", prompt, completion)
         choices = body["choices"]
         if not isinstance(choices, list) or len(choices) != 1:

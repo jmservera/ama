@@ -31,7 +31,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
-from zava_forward.core import rai_release
+from zava_forward.core import rai_release, telemetry
 
 from zava_forward.agents.heldout_freeze import check_freeze
 
@@ -316,8 +316,15 @@ def run_batch(
         elif len((system + prompt).encode("utf-8")) > auth["max_prompt_tokens"]:
             stop = "prompt-too-large"
         else:
+            cap = str(proposal.get("capability") or "") or None
             try:
-                envelope = call(system, prompt, auth["max_completion_tokens"], TIMEOUT_SECONDS)
+                if live:
+                    with telemetry.operation("invoke_workflow", capability=cap):
+                        envelope = call(
+                            system, prompt, auth["max_completion_tokens"], TIMEOUT_SECONDS
+                        )
+                else:
+                    envelope = call(system, prompt, auth["max_completion_tokens"], TIMEOUT_SECONDS)
             except Exception:
                 envelope = {}
             use = _usage(envelope, auth)

@@ -14,6 +14,7 @@ from pathlib import Path
 
 from zava_forward.core import resident_showcase as rs
 from zava_forward.core import resident_showcase_sql as rsql
+from zava_forward.core import telemetry
 from zava_forward.core.container_hardening import (
     ContainerHardeningError,
     enforce_from_env,
@@ -39,6 +40,7 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO)
     install_diagnostic_redaction()
     try:
+        telemetry.initialize("zava-forward-resident-demo")
         config = rs.config_from_env(os.environ)
         reader = rsql.ShowcaseReader(rsql.connector(config.sql))
         advisor = configured_advisor(os.environ, rsql.connector(config.sql))
@@ -61,9 +63,11 @@ def main() -> int:
                 "The local synthetic chat learning record is invalid."
             ) from None
     except rs.ShowcaseConfigError as error:
+        telemetry.shutdown()
         print(f"Refusing to start: {error}", file=sys.stderr)
         return 2
     except Exception as error:
+        telemetry.shutdown()
         print(f"Refusing to start: SQL read failed ({type(error).__name__}).", file=sys.stderr)
         return 2
     app = ResidentDemo(
@@ -96,6 +100,7 @@ def main() -> int:
         pass
     finally:
         server.server_close()
+        telemetry.shutdown()
     return 0
 
 

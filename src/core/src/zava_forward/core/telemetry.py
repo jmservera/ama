@@ -41,6 +41,14 @@ CAPABILITIES = frozenset(
         "works-resident-coordination",
         "quality-evidence",
         "employee-assistant",
+        "briefing",
+        "message",
+        "summary",
+        "priority",
+        "funding-draft",
+        "read-document",
+        "gap-check",
+        "resident-assistant",
     }
 )
 _METHODS = frozenset({"GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"})
@@ -90,7 +98,11 @@ class Runtime:
 
 
 def _configuration(service: str, env: Mapping[str, str]) -> Configuration:
-    if service not in {"zava-forward-api", "zava-forward-agents"}:
+    if service not in {
+        "zava-forward-api",
+        "zava-forward-agents",
+        "zava-forward-resident-demo",
+    }:
         raise ValueError("Invalid telemetry service.")
     endpoint = env.get("ZF_OTEL_ENDPOINT", "")
     try:
@@ -321,11 +333,12 @@ class Observation:
             if self.span is not None:
                 self.span.set_attribute(f"gen_ai.usage.{direction}_tokens", value)
             if self.runtime is not None:
+                provider = str(self.attributes.get("gen_ai.provider.name", "azure.ai.openai"))
                 self.runtime.tokens[direction].add(
                     value,
                     {
                         "gen_ai.operation.name": "chat",
-                        "gen_ai.provider.name": "azure.ai.openai",
+                        "gen_ai.provider.name": provider,
                     },
                 )
 
@@ -339,6 +352,7 @@ def operation(
     capability: str | None = None,
     method: str | None = None,
     backend: Literal["servicebus", "other_sql"] = "servicebus",
+    provider: Literal["azure.ai.openai", "microsoft.decision"] = "azure.ai.openai",
 ) -> Iterator[Observation]:
     """Emit only closed operation/attribute vocabularies, with no exception events."""
     kinds = {
@@ -371,7 +385,9 @@ def operation(
     elif name in {"invoke_workflow", "chat"}:
         attributes["gen_ai.operation.name"] = name
         if name == "chat":
-            attributes["gen_ai.provider.name"] = "azure.ai.openai"
+            if provider not in {"azure.ai.openai", "microsoft.decision"}:
+                raise ValueError("Invalid telemetry provider.")
+            attributes["gen_ai.provider.name"] = provider
         elif capability in CAPABILITIES:
             attributes["gen_ai.agent.name"] = capability
             span_name = f"invoke_workflow {capability}"
