@@ -96,6 +96,7 @@ Foundry allows public access under Entra. Main is merged. The first actual assis
 * The actual project Traces page also lists the exact correlation and `stock-prioritisation`. Its zero-token/$0.00 display is not reconciled billing evidence, just as the agent view's No price is not actual cost.
 * The portal builds a completed aggregate root and displayed zero tokens/No price. These are not evidence of a successful proposal, zero provider consumption or measured cost. Stored-count and viewer-count observations remain separate.
 * The final affected Bicep/deployment/container/network/monitoring suite passed all 119 cases in 110.902 seconds. Main remained `25b617e12` on fresh fetch. The original critique/Review and all prior failed outcomes are preserved.
+* Candidate `41dd2aa99` committed source and original evidence. The first final-gate preflight stopped before checks because the runner's default `/var/run/docker.sock` was inaccessible. Native Docker already uses the local rootless socket `unix:///run/user/1000/docker.sock`; select it explicitly with `DOCKER_HOST` for both execution and receipt verification, as the gate guide requires. No daemon permissions or context were changed.
 
 ## Business Alignment
 
@@ -130,6 +131,7 @@ Foundry allows public access under Entra. Main is merged. The first actual assis
 | Actual Foundry agent detail | P06 viewer | Passed | Exact trace, trajectory and project/agent/timeout metadata displayed |
 | Fresh assistant proposal | P06 execution outcome | Failed | Two permitted attempts; actual timeout errors visible, no successful proposal claimed |
 | Full publication gate | P06 publication | Unavailable | No final full receipt, independent assessment or hosted result yet |
+| Final-gate initial preflight | P06 publication | Blocked | Default Docker socket denied; existing local rootless socket discovered, no check execution claimed |
 | Prose detector | Updated Markdown evidence | Unavailable | Configured detector root unset; no installed sloptrim detector found |
 
 ## Pre-Review Reconciliation
