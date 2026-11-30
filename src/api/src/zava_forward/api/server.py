@@ -8,6 +8,7 @@ import os
 import secrets
 import sys
 import threading
+import time
 import traceback
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
@@ -780,6 +781,12 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 path = ""
             if code >= 500 or (path.startswith("/vendor/") and code not in (200, 304)):
                 logging.getLogger(__name__).warning("http-response %s %s status=%s", _printable(getattr(self, "command", None)), _printable(path), code)
+            started = getattr(self, "_request_started", None)
+            if started is not None and path.startswith("/api/") and time.monotonic() - started > 1.0:
+                logging.getLogger(__name__).warning(
+                    "http-slow %s %s status=%s seconds=%.1f",
+                    _printable(getattr(self, "command", None)), _printable(path), code, time.monotonic() - started,
+                )
             super().send_response(code, message)
 
         def end_headers(self):
@@ -788,6 +795,7 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
 
         def parse_request(self):
             ok = super().parse_request()
+            self._request_started = time.monotonic()
             self._request_parsed = ok
             self._close_if_body_read = self.close_connection
             if ok and self._has_body():
