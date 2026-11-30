@@ -2,7 +2,7 @@
   "source_as_of": "2026-11-28",
   "status": "partial",
   "revision": "Main merged into feat/zava-site-icons; retained newer not-for-profit, UK privacy and Responsible AI content and native progress grid. Main's regulatory-register date correction is incorporated. Rebuilt 56 pages with unchanged visible slide parts, 13:00 preparation, early 1:50 demo and 2:00 reserve.",
-  "status_limit": "Local source/package/rendering checks passed. Prepared, not rehearsed or human-accepted. Retained diagrams have dated provenance failures; exact-head independent and hosted review are separate PR evidence.",
+  "status_limit": "Local source/package/rendering checks passed. Prepared, not rehearsed or human-accepted. Retained diagrams have dated provenance failures; exact-head independent and hosted review are separate PR evidence. 30 November (#2623): PPTX, script and question bank were rebuilt with Invoke-Capstone Build on Linux; the delivered PDF and native render receipt predate that rebuild (no PowerPoint COM here) and are stale until re-rendered.",
   "package": {
     "status": "pass",
     "slides": 56,
@@ -56,9 +56,9 @@
       37
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "811c0cc17c2a7ce2986891332ff58fb722c11f95c517735648de33f1562e1a7d",
+    "candidate_sha256": "5b91920532f99272323c1bc6722545142d09e5e77e1759d60aac6195212d3454",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
-    "manifest_sha256": "307c87d132d918426202b54a061e6d21290246b4b5e2f78fb569601e99b2322c",
+    "manifest_sha256": "055a0de4d4d0c98350380db28a0a7189c05437a19a0d297b68849c7e80267674",
     "asset_catalog_sha256": "c9743882738e54f90e3332036ff26bfe0898a88091cbe68323bb5b16ce02693c",
     "builder_sha256": "bae8eb2ec82ccb6edd526732dff53cfc18c17da579c416729e65d4fe187f6313",
     "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068",
@@ -123,7 +123,7 @@
     "status": "render_pass",
     "renderer": "Microsoft PowerPoint 16.0 COM",
     "slides": 56,
-    "candidate_sha256": "811c0cc17c2a7ce2986891332ff58fb722c11f95c517735648de33f1562e1a7d",
+    "candidate_sha256": "5b91920532f99272323c1bc6722545142d09e5e77e1759d60aac6195212d3454",
     "render_size": [
       1600,
       900
@@ -292,8 +292,8 @@
     "reserve_seconds": 120,
     "demo_window": "00:30-02:20",
     "question_reserve": "13:00-15:00",
-    "speaker_script_sha256": "9cb0822ffe555a33cf23b5324727279ed45e61545c4f6587c5cd0818409982b3",
-    "questions_and_answers_sha256": "ce2f649849716b016e0ff005e6a1d93d14d4e2f9d01daa773776c0d9834adc34",
+    "speaker_script_sha256": "9b78222e283f61656fe13cb93d478d65a59b2934f000b1a10703109350df8327",
+    "questions_and_answers_sha256": "2a6461f7f7600bc813d2c30fec847418b02a1d2e4c6636b1f40b97cbe6439326",
     "runbook_sha256": "b84dcfdd70ab0f5a94d8414adab1b889154b8590e53ac093e91afa8bba9f14c6",
     "rehearsal_performed": false,
     "runbook_refresh": {

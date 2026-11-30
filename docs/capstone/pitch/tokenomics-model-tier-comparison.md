@@ -2,7 +2,7 @@
 title: Tokenomics Model-Tier Comparison, Placement and Timing for the Capstone Pitch
 description: Dated comparison of a decision model, a small GPT model and a large LLM for yes/no document checks, with evidence labels, a placement recommendation for the decision-model-first point and computed (not rehearsed) timing; supports #435
 author: AMA programme
-ms.date: 2026-11-24
+ms.date: 2026-11-30
 ms.topic: how-to
 ---
 
@@ -55,6 +55,32 @@ The Microsoft Azure OpenAI pricing page was fetched on 2026-11-24 but its
 prices did not render without a browser, so no Azure price is used here. The
 GPT-4.1-mini rate behind the USD 0.44 scenario is a separate, older secondary
 source; do not mix it with this table.
+
+## Decision 1.1 gap_check on the Main Route (30 November, #2623)
+
+Theme: use the right model for the right task. B27 (page 55) now speaks it
+inside the Tokenomics budget slide; B26 (page 54) and B27 notes carry the
+answers. The B25 notes are one of the six protected financial pages and are
+not changed.
+
+| Task | Answered by | Evidence label |
+| --- | --- | --- |
+| Known gap in a filed record (field present, state, scan clean) | Coded rules, no tokens | Observation (`gates.py`, `doc_controls.py`) |
+| Yes/no question about a document's content (EPC, Survey, Design, Consent) | Small typed decision model, Microsoft Decision 1.1: a `noul` probability per question, no prose, one request per evidence kind, so four per readable document; abstains to a person on refusal, hold or rate limit | Observation, [PR #2622 research note](../../reference/research/issue-2618-gap-check-2026-11-30.md) |
+| Narrative answer or draft | Generative chat model, bounded, behind human review | Observation |
+
+Measured: one live probe used 35 input and 1 output token; one call through
+the client used 44 tokens; a rapid second call returned 429 at capacity 1.
+Unknown and kept unknown: price of the decision model, accuracy on held-out
+documents, cost per accepted outcome and any saving against the chat model.
+The 2,522-token chat batch on B28 is a different task, so no ratio is drawn.
+The task is disabled by default, its release record is a constructed fixture,
+the 0.8 and 0.2 thresholds are proposals, and live behaviour on the deployed
+app is not proven (PR #2622 is unmerged at this date).
+
+Timing: B27 55 s (was 45 s), S18 30 s (was 35 s), B28 55 s (was 60 s); the
+route stays 670 s plus the 110 s demo, 13:00 prepared, 2:00 reserve. These are
+computed, not rehearsed.
 
 ## Placement Recommendation
 

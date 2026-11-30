@@ -12,7 +12,7 @@ The 15-minute slot includes 13:00 of planned narration/demo and 2:00 for questio
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.
 The shorter route replaces the former 24:30 narration plan. Original slide TIMING lines are historical reference only.
-Candidate SHA-256: `811c0cc17c2a7ce2986891332ff58fb722c11f95c517735648de33f1562e1a7d`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `5b91920532f99272323c1bc6722545142d09e5e77e1759d60aac6195212d3454`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 
@@ -98,19 +98,19 @@ UK GDPR and Responsible AI: people remain accountable.
 
 SAY: UK GDPR, the UK's General Data Protection Regulation, needs more than UK hosting: lawful purpose, minimal case-scoped data, approved retention and rights handling. A data-protection impact assessment addresses likely high-risk processing; health data needs an additional legal condition. Works consent is separate. A named person checks the model's evidence and owns the consequential decision. Legal and the DPO must approve real-data processing. Missing authority or evidence leaves an owned manual route.
 
-### 07:20-08:20 | page 56 / B28
+### 07:20-08:15 | page 56 / B28
 
 The Azure bill continues when the apps sleep
 
 SAY: Tokens are one line in the Azure bill. Identified persistent services cost about USD 335 a month: SQL, registry, IoT, Event Hubs and private networking. With compute, storage, logs, security and AI, this illustrative envelope is USD 435-1,260 a month. It prices the observed public-cloud configuration; a UK-only model choice needs repricing. Apps can scale to zero, but provisioned SQL and scheduled jobs remain. Five temporary QA databases are extra. The notes hold assumptions; this isn't a maximum bill. The measured synthetic AI batch used 2,522 tokens, without an accepted-outcome denominator. Human implementation, review and support belong in that wider comparison.
 
-### 08:20-09:05 | page 55 / B27
+### 08:15-09:10 | page 55 / B27
 
 Protect business AI when chat reaches its limit
 
-SAY: Model usage can cost zero. This illustrative USD 50 monthly ceiling gives recommendations twenty, document judging ten and chat twenty, with daily limits too. Chat cannot borrow the protected business allocations. Known gap checks use no model tokens; interpretation may need a bounded judge and professional acceptance. Source-coded admission reserves worst-case cost before dispatch. These allocations need configuration and testing; they aren't live spending authority. Known chat exhaustion leaves priority funds, but unknown liability, safety or aggregate holds can stop all model work. Azure budget alerts only notify.
+SAY: Model usage can cost zero. This illustrative USD 50 monthly ceiling gives recommendations twenty, document judging ten and chat twenty, with daily limits too. Chat cannot borrow the protected business allocations. Use the right model for the right task. Rules answer known gaps with no tokens. For a yes-or-no question about a filed document, a small typed decision model returns a probability, never prose, and a person decides; it asks four questions per document, and one measured call used 44 tokens. Chat writes the narrative answer. Price and accuracy are unmeasured, so cost stays unknown. Any unknown liability, safety or aggregate holds can stop all model work. These allocations need configuration and testing; they aren't live spending authority.
 
-### 09:05-09:40 | page 22 / S18
+### 09:10-09:40 | page 22 / S18
 
 Model inference. Measure accepted value.
 

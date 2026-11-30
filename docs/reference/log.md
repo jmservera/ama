@@ -15760,3 +15760,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] add | Live chat spend-held diagnosis and fix (Refs #2619)
 
 * Added [issue-2619-live-chat-spend-held-2026-11-30.md](research/issue-2619-live-chat-spend-held-2026-11-30.md): live reason `meter-evidence-invalid` (trace_context key rejected by the meter validator), fix, deployed revision and live chat proof.
+
+## [2026-11-30] add | Decision 1.1 gap_check in the capstone Tokenomics story (Refs #2623)
+
+* Added [issue-2623-decision-deck-2026-11-30.md](research/issue-2623-decision-deck-2026-11-30.md) and, from PR #2622, [issue-2618-gap-check-2026-11-30.md](research/issue-2618-gap-check-2026-11-30.md); updated the capstone source manifest, regenerated script and question bank, and the Tokenomics pitch pages. B25 left unchanged (protected page).
