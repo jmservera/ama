@@ -21,6 +21,10 @@ standalone part of issue #1830.
   [local RPI gate](../../../src/README.md#local-rpi-gate). The full gate and
   its verified receipt remain required for big features, releases,
   infrastructure, deployment, SQL and security-sensitive changes.
+* `python3 tools/rpi-checks.py --preflight PROJECT:SELECTOR` (repeatable) runs unit
+  selectors only. It de-duplicates repeats, runs every selector even after a
+  failure, prints a per-selector and total wall-time table and exits non-zero
+  naming every failed selector. The table is non-receipt feedback.
 * The tools are standalone and are not wired into the gate or the `src-ci`
   workflow. Their tests are direct local checks: hosted CI does not run them.
 
