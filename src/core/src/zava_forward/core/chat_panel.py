@@ -35,7 +35,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from zava_forward.core import task_contracts
+from zava_forward.core import chat_demo_meter, task_contracts
 from zava_forward.core.ai_consumption import CallContext, call_context, reference, usage
 from zava_forward.core.assistants import REGISTRY
 from zava_forward.core.chat_case_answers import AI_CONSENT, RULES_FIRST
@@ -912,6 +912,10 @@ class ChatPanel:
                     kind, text, cites, model_name = "fallback", FALLBACK, [], "workflow-only"
                     message.update(content=text, evidence=[], model=model_name)
 
+            if receipt.get("model_calls") and kind == "answer":
+                warning = chat_demo_meter.usage_warning(store)
+                if warning:
+                    text = f"{text}\n{warning}"
             sql = hasattr(store, "assistant_connection")
 
             def save_answer() -> dict[str, Any]:

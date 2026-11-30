@@ -21,7 +21,8 @@ TASK = ai_registry.CHAT_TASK
 QUALITY_TASK = "quality-evidence"
 OWNER = "synthetic-demo-owner-" + ai_registry.DEMO_ACTIVATION["accountable_owner"]
 PRICE_SOURCE = "https://azure.microsoft.com/pricing/details/azure-openai/"
-CALLS, TOKENS, AMOUNT = 1000, 10000000, "100"  # generous; chat warns at the limit
+CALLS, TOKENS, AMOUNT = 1000, 10000000, "100"  # hard limit per slot
+WARN_CALLS, WARN_TOKENS = 200, 1000000  # soft limit: the chat shows a warning
 SLOT = timedelta(minutes=15)  # an unsettled reservation holds the model only until its slot ends
 TEMPERATURE = 0  # the evidence call the employee assistant uses
 
@@ -155,4 +156,24 @@ def ensure_legacy(
         deployment,
         temperature,
         model,
+    )
+
+
+def usage_warning(store: Any, now: datetime | None = None) -> str | None:
+    """A warning line once the current slot passes the soft limit; None otherwise or if unknown."""
+    ledger = getattr(getattr(store, "ai", None), "consumption", None)
+    if ledger is None or getattr(ledger, "demo_chat_seeded", None) is None:
+        return None
+    current = now or datetime.now(UTC)
+    moment = current.replace(minute=current.minute // 15 * 15, second=0, microsecond=0)
+    try:
+        calls, tokens = ledger.window_use(moment.isoformat(), (moment + SLOT).isoformat())
+    except Exception:
+        return None
+    if calls < WARN_CALLS and tokens < WARN_TOKENS:
+        return None
+    return (
+        f"Warning: demo AI usage is high ({calls} calls, {tokens} tokens in this 15-minute "
+        f"window). AI answers stop at {CALLS} calls or {TOKENS} tokens and resume in the next "
+        "window."
     )

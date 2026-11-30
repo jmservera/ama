@@ -477,6 +477,19 @@ class Consumption:
             raise DispatchHeld("meter-evidence-invalid")
         return records
 
+    def window_use(self, start: str, end: str) -> tuple[int, int]:
+        """Reserved calls and settled tokens whose reservation falls in [start, end)."""
+        with self.port.transaction() as db:
+            records = self._read(db)
+        calls = [r for r in records if r["kind"] == "reserved" and start <= r["at"] < end]
+        ids = {r["id"] for r in calls}
+        tokens = 0
+        for r in records:
+            if r["kind"] == "completed" and r["id"] in ids and isinstance(r["tokens"], dict):
+                total = r["tokens"].get("total_tokens")
+                tokens += total if type(total) is int else 0
+        return len(calls), tokens
+
     def _event(self, db: Any, kind: str, **fields: Any) -> None:
         if kind == "alert":
             fields["at"] = self.port.now(db)
