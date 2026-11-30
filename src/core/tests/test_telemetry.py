@@ -297,6 +297,29 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(input_span.status.description, "InputRefused:input-too-large")
         self.assertNotIn("PRIVATE_PAYLOAD", "".join(s.to_json() for s in spans))
 
+    def test_exchange_is_opt_in_and_tokens_and_sources_are_bounded(self) -> None:
+        def run() -> dict[str, object]:
+            with capture_telemetry() as captured:
+                with telemetry.operation("invoke_workflow", capability="employee-assistant"):
+                    observation = telemetry.current()
+                    assert observation is not None
+                    observation.annotate(input_tokens=12, output_tokens=3)
+                    observation.sources(["CASE-1/status", "bad value!"])
+                    observation.exchange("What is blocked?", "The funding step.")
+                (span,) = captured.spans.get_finished_spans()
+            return dict(span.attributes or {})
+
+        with patch.dict(os.environ, {"ZF_TRACE_CONTENT": ""}):
+            off = run()
+        with patch.dict(os.environ, {"ZF_TRACE_CONTENT": "1"}):
+            on = run()
+        self.assertNotIn("gen_ai.input.messages", off)
+        self.assertEqual(on["gen_ai.usage.input_tokens"], 12)
+        self.assertEqual(on["gen_ai.usage.output_tokens"], 3)
+        self.assertEqual(on["zf.sources"], ("CASE-1/status",))
+        self.assertIn("What is blocked?", str(on["gen_ai.input.messages"]))
+        self.assertIn("The funding step.", str(on["gen_ai.output.messages"]))
+
     def test_unexpected_failure_records_type_branch_and_safe_context_only(self) -> None:
         with capture_telemetry() as captured:
             with (
