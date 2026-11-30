@@ -15771,3 +15771,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2627-perf-ledger-read-2026-11-30.md](research/issue-2627-perf-ledger-read-2026-11-30.md): live slow-request baseline, ledger read cause, local fix and per-criterion table. Live speed-up stays unproven until a deploy.
 * Added the [issue 2599 note](./research/issue-2599-retry-storm-live-2026-11-30.md): 17,146 of 18,626 24 h assistant events were repeat proactive `invocation` rows from the 60 s scan; source fix local, live proof blocked by the private registry.
+
+## [2026-11-30] add | Issue 2600 release records and role decision (Refs #2600)
+
+* Added [issue-2600-release-records-live-2026-11-30.md](research/issue-2600-release-records-live-2026-11-30.md): live admission denies constructed-fixture records, so none were seeded; `demo_release` builder and tests added; Programme Manager not added to briefing or read_document; OTLP spans proven in the workspace tables.
