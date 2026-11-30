@@ -4,6 +4,7 @@ import copy
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from dataset import DATA, change_metadata
@@ -309,7 +310,7 @@ class JsonHandoffLifecycle(unittest.TestCase):
 
     def test_unaccepted_ageing_needs_an_approved_limit_to_flag(self) -> None:
         self.offer()
-        later = "2026-12-01T00:00:00+00:00"
+        later = (datetime.now(timezone.utc) + timedelta(days=3)).isoformat()
         (row,) = self.store.unaccepted_handoffs(self.sam, later)
         self.assertTrue(row["needs_escalation"])
         self.assertEqual(row["reasons"], ["Handoff due time has passed"])

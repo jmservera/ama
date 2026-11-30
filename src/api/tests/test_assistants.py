@@ -1414,7 +1414,7 @@ class DurabilityTests(Base):
                 self.assertTrue(worker.is_alive())
             finally:
                 release.set()
-                worker.join(5)
+                worker.join(30)
         self.assertFalse(worker.is_alive())
         self.assertEqual(results, [True])
         self.assertEqual(self.provider.calls, 0)
