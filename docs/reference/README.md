@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-11-28
+ms.date: 2026-11-30
 ms.topic: overview
 ---
 
@@ -20,6 +20,16 @@ Topic hubs work like the Maps of Content used in personal knowledge
 management: short pages that point to clusters of related material.
 
 ## How to Use This Knowledge Base
+
+The [Foundry trace-query repair](../../infra/README.md#foundry-trace-queries)
+distinguishes the viewer's query permissions from the project identity's
+ingestion role. The Owner's query failed because Application Insights public
+queries were disabled; the approved query-only change resolved that error.
+Bicep now declares the connection and publisher grant, with a default-off
+development query exception recorded in the
+[network posture](../architecture/network-posture.md#recorded-exercise-exceptions).
+Private ingestion is unchanged; a successful zero-row query does not prove
+new traces are being collected.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,

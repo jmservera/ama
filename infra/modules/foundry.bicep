@@ -5,6 +5,9 @@ param location string
 param endpointLocation string = location
 param tags object
 param workspaceId string
+param appInsightsName string
+@description('Use the existing AppInsights connection name when adopting a portal-created connection; each project permits only one.')
+param appInsightsConnectionName string = 'application-insights'
 param peSubnetId string
 param zoneIds object
 @description('Principals that may invoke models and agents. Agent runner by default; the MVP API is included only when enableApiAi is explicitly set.')
@@ -43,6 +46,37 @@ resource project 'Microsoft.CognitiveServices/accounts/projects@2025-06-01' = {
   properties: {
     displayName: projectName
     description: 'Zava Forward retrofit demonstrator bounded agents'
+  }
+}
+
+resource appInsights 'Microsoft.Insights/components@2020-02-02' existing = {
+  name: appInsightsName
+}
+
+resource telemetryPublisher 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: appInsights
+  name: guid(appInsights.id, project.id, 'monitoring-metrics-publisher')
+  properties: {
+    principalId: project.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '3913510d-42f4-4e42-8a64-420c390055eb')
+  }
+}
+
+resource appInsightsConnection 'Microsoft.CognitiveServices/accounts/projects/connections@2025-06-01' = {
+  parent: project
+  name: appInsightsConnectionName
+  dependsOn: [telemetryPublisher]
+  properties: {
+    category: 'AppInsights'
+    // The provider supports ProjectManagedIdentity; the published connection type schema omits it.
+    #disable-next-line BCP036
+    authType: 'ProjectManagedIdentity'
+    target: appInsights.id
+    metadata: {
+      ResourceId: appInsights.id
+      ApplicationInsightsConnectionString: appInsights.properties.ConnectionString
+    }
   }
 }
 

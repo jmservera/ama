@@ -10,6 +10,8 @@ param peSubnetId string
 param zoneIds object
 @description('Development only. Allows connectivity from external networks in addition to the private endpoints.')
 param allowPublicNetworkAccess bool = false
+@description('Explicit development-only exception for authenticated portal/Foundry queries. Does not enable public ingestion.')
+param allowPublicQueries bool = false
 
 resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: 'log-${prefix}'
@@ -23,7 +25,7 @@ resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
       enableLogAccessUsingOnlyResourcePermissions: true
     }
     publicNetworkAccessForIngestion: allowPublicNetworkAccess ? 'Enabled' : 'Disabled'
-    publicNetworkAccessForQuery: allowPublicNetworkAccess ? 'Enabled' : 'Disabled'
+    publicNetworkAccessForQuery: allowPublicNetworkAccess || allowPublicQueries ? 'Enabled' : 'Disabled'
   }
 }
 
@@ -37,7 +39,7 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
     WorkspaceResourceId: workspace.id
     DisableLocalAuth: true
     publicNetworkAccessForIngestion: allowPublicNetworkAccess ? 'Enabled' : 'Disabled'
-    publicNetworkAccessForQuery: allowPublicNetworkAccess ? 'Enabled' : 'Disabled'
+    publicNetworkAccessForQuery: allowPublicNetworkAccess || allowPublicQueries ? 'Enabled' : 'Disabled'
   }
 }
 
@@ -107,5 +109,6 @@ resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
 output workspaceId string = workspace.id
 output workspaceName string = workspace.name
 output appInsightsId string = appInsights.id
+output appInsightsName string = appInsights.name
 output appInsightsConnectionString string = appInsights.properties.ConnectionString
 output actionGroupId string = actionGroup.id

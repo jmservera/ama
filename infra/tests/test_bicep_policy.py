@@ -1108,7 +1108,7 @@ class BicepPolicyTests(unittest.TestCase):
                 with self.assertRaises(AssertionError):
                     self.assert_orchestrator_image_contract(template)
 
-    def test_every_public_access_setting_follows_the_single_switch(self) -> None:
+    def test_public_access_settings_follow_their_scoped_switches(self) -> None:
         self.assert_network_controls(self.main)
 
     def assert_network_controls(self, template: dict) -> None:
@@ -1120,6 +1120,11 @@ class BicepPolicyTests(unittest.TestCase):
                 {"value": "[variables('publicAccess')]"},
                 name,
             )
+            if name == "monitoring":
+                self.assertEqual(
+                    passed["allowPublicQueries"],
+                    {"value": "[parameters('allowPublicMonitoringQueries')]"},
+                )
             for kind, properties in kinds.items():
                 matches = [r for r in resources(nested) if r["type"] == kind]
                 self.assertEqual(len(matches), 1, f"{name}: missing/duplicate {kind}")
@@ -1129,6 +1134,11 @@ class BicepPolicyTests(unittest.TestCase):
                         if name == "containerapps"
                         else PUBLIC
                     )
+                    if name == "monitoring" and prop == "publicNetworkAccessForQuery":
+                        expected = (
+                            "[if(or(parameters('allowPublicNetworkAccess'), "
+                            "parameters('allowPublicQueries')), 'Enabled', 'Disabled')]"
+                        )
                     self.assertEqual(matches[0]["properties"].get(prop), expected, f"{name}.{prop}")
         environment = resource(
             module_template(template, "containerapps"), "Microsoft.App/managedEnvironments"
@@ -1189,6 +1199,80 @@ class BicepPolicyTests(unittest.TestCase):
         }
         self.assertFalse(
             evaluate(self.main["variables"]["publicAccess"], parameters, self.main["variables"])
+        )
+
+    def test_monitoring_query_opt_in_preserves_ingestion_and_rejects_production(self) -> None:
+        nested = module_template(self.main, "monitoring")
+        self.assertIs(self.defaults["allowPublicMonitoringQueries"], False)
+        gate = "publicMonitoringQueriesRequireDevelopmentProfile"
+        self.assertEqual(self.guard["parameters"][gate]["minLength"], 1)
+        for profile, enabled in product(("development", "production"), (False, True)):
+            parameters = {
+                **self.defaults,
+                "deploymentProfile": profile,
+                "allowPublicMonitoringQueries": enabled,
+                "allowPublicNetworkAccess": False,
+            }
+            passed = module(self.main, "monitoring")["properties"]["parameters"]
+            values = {
+                key: evaluate(passed[key], parameters, self.main["variables"])["value"]
+                for key in ("allowPublicNetworkAccess", "allowPublicQueries")
+            }
+            for kind in NETWORK_RESOURCES["monitoring"]:
+                properties = resource(nested, kind)["properties"]
+                self.assertEqual(
+                    evaluate(properties["publicNetworkAccessForIngestion"], values, {}),
+                    "Disabled",
+                )
+                self.assertEqual(
+                    evaluate(properties["publicNetworkAccessForQuery"], values, {}),
+                    "Enabled" if enabled else "Disabled",
+                )
+            checked = evaluate(
+                self.guard_module["properties"]["parameters"][gate],
+                parameters,
+                self.main["variables"],
+            )["value"]
+            self.assertEqual(checked, "" if enabled and profile == "production" else "ok")
+
+    def test_foundry_connection_uses_project_identity_and_scoped_publisher(self) -> None:
+        foundry = module_template(self.main, "foundry")
+        connection = resource(foundry, "Microsoft.CognitiveServices/accounts/projects/connections")
+        properties = connection["properties"]
+        self.assertEqual(properties["authType"], "ProjectManagedIdentity")
+        self.assertEqual(properties["category"], "AppInsights")
+        self.assertEqual(
+            properties["target"],
+            "[resourceId('Microsoft.Insights/components', parameters('appInsightsName'))]",
+        )
+        self.assertEqual(properties["metadata"]["ResourceId"], properties["target"])
+        self.assertIn(
+            ".ConnectionString", properties["metadata"]["ApplicationInsightsConnectionString"]
+        )
+        publisher = next(
+            item
+            for item in resources(foundry)
+            if item["type"] == "Microsoft.Authorization/roleAssignments"
+            and "3913510d-42f4-4e42-8a64-420c390055eb" in item["properties"]["roleDefinitionId"]
+        )
+        self.assertEqual(publisher["scope"], properties["target"])
+        self.assertIn(
+            "Microsoft.CognitiveServices/accounts/projects", publisher["properties"]["principalId"]
+        )
+        self.assertTrue(publisher["properties"]["principalId"].endswith(".identity.principalId]"))
+        self.assertEqual(publisher["properties"]["principalType"], "ServicePrincipal")
+        self.assertTrue(
+            any("monitoring-metrics-publisher" in item for item in connection["dependsOn"])
+        )
+        passed = module(self.main, "foundry")["properties"]["parameters"]
+        self.assertEqual(
+            passed["appInsightsName"]["value"],
+            "[reference(resourceId('Microsoft.Resources/deployments', 'monitoring'), "
+            "'2025-04-01').outputs.appInsightsName.value]",
+        )
+        self.assertEqual(
+            passed["appInsightsConnectionName"]["value"],
+            "[parameters('foundryAppInsightsConnectionName')]",
         )
 
     def test_ledger_alerts_use_azure_monitor_resource_specific_console_schema(self) -> None:
@@ -1575,7 +1659,9 @@ class BicepPolicyTests(unittest.TestCase):
                 for prop in properties:
                     self.assertEqual(
                         evaluate(
-                            item["properties"][prop], {"allowPublicNetworkAccess": public}, {}
+                            item["properties"][prop],
+                            {"allowPublicNetworkAccess": public, "allowPublicQueries": False},
+                            {},
                         ),
                         "Disabled",
                         f"{name}.{prop}",

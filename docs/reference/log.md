@@ -15734,3 +15734,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] update | Live demo rollout of main 436d85c7d and simulator image e0f5541d1 (Refs #2202)
 
 * Rolled `zava-forward-api`, `zava-forward-agents` and `zava-resident-demo` at `436d85c7d` to ca-cutover-test-demo-api (revision 0000217), ca-cutover-test-demo-agents (0000008) and ca-resident-demo (0000037); `/healthz` returned 200 on both public apps. Rolled `zava-live-simulator:e0f5541d1` (digest `sha256:9d2baa624110970b0b4a5458d157adb019650752676a6067d3cbe88f07c5d0af`) to job-live-simulator and job-live-receiver and started execution job-live-simulator-eua1p77 (Running at 2026-11-30T04:41:51Z). The registry window was closed afterwards (public access Disabled, default action Deny, no IP rules). A live telemetry receipt is not yet recorded.
+
+## [2026-11-30] update | Foundry trace-query access
+
+* Recorded the [live query repair and deployment configuration](../../infra/README.md#foundry-trace-queries): Owner queries reproduced `InsufficientAccessError` with Application Insights public queries disabled, then succeeded with zero traces after query-only enablement. Added the project telemetry publisher role and declarative connection, plus the default-off development query exception in the [network posture](../architecture/network-posture.md#recorded-exercise-exceptions). Public ingestion and unrelated backing services remain private; ingestion and portal acceptance are not claimed.

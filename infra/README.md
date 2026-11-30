@@ -2,7 +2,7 @@
 title: Azure Infrastructure (Bicep)
 description: Bicep deployment of the proposed Zava Forward demonstrator Azure architecture
 author: AMA programme
-ms.date: 2026-11-15
+ms.date: 2026-11-30
 ms.topic: how-to
 ---
 
@@ -49,6 +49,49 @@ Optional parameters: `teamsWebhookUrl`, `evidenceStore`, `sharePointSiteId`, `mo
 SQL tier, auto-pause, vCores, backup redundancy and retention are `sql*` parameters; the pilot example records the provisioned tier. `sqlTier = 'dtu'` selects Standard S0 (10 DTU, no serverless settings) for the cost-capped demo and is rejected outside the development profile; the default is unchanged. The restore and ledger verification procedure, undecided objectives and unperformed evidence are in [sql-recovery-runbook.md](sql-recovery-runbook.md).
 
 ## Monitoring Authoring Candidate (Refs #146)
+
+### Foundry trace queries
+
+The Foundry module creates an `AppInsights` connection using
+`ProjectManagedIdentity` and grants the project identity `Monitoring Metrics
+Publisher` on the connected Application Insights resource. The connection
+reads its telemetry connection string from that resource; local authentication
+remains disabled. This grant permits ingestion, not viewing traces.
+
+For a development demo viewed outside the private network, explicitly set
+`allowPublicMonitoringQueries = true`. This enables authenticated public queries
+on Application Insights and its linked workspace, without enabling public
+ingestion or changing any other backing service. The default is `false`;
+the parameter guard rejects the opt-in outside the development profile.
+The development example in `main.bicepparam` explicitly opts in; test and
+pilot examples retain the private-query default.
+Private production queries require a client with private-endpoint connectivity
+and appropriate DNS. `AMPLS` access modes remain `PrivateOnly`.
+
+Fresh projects use connection name `application-insights`. Before redeploying
+a project with a portal-created connection, discover its name and set
+`foundryAppInsightsConnectionName` to that existing name. Foundry permits only
+one connection in the `AppInsights` category; do not create a second one.
+
+```bash
+az rest --method get \
+  --url "https://management.azure.com${FOUNDRY_PROJECT_RESOURCE_ID}/connections?api-version=2025-06-01" \
+  --query "value[?properties.category=='AppInsights'].name" -o tsv
+```
+
+The person viewing traces needs query access to the connected monitoring
+resource (for example `Log Analytics Reader`); project identity authentication
+does not grant that person access. Do not add redundant reader grants when
+the person already has sufficient inherited permissions. See Microsoft's
+[Foundry Entra trace-ingestion guidance](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-ingestion-entra-authentication).
+
+On 30 November 2026, the Owner CLI query against `appi-cutover-test` reproduced
+the reported `InsufficientAccessError`. Enabling only its public queries
+resolved the error: `traces | summarize count()` returned zero. The linked
+workspace already allowed public queries. The project publisher grant was
+also added; no user reader role was needed. Public ingestion stayed disabled,
+so this check proves query access, not new trace ingestion. The existing
+connection is `appicutovertestcm52j5`; retain that name in deployment parameters.
 
 The [operator runbooks and issue gap matrix](./monitoring-runbooks.md) catalogue
 existing rules/budget notifications and new disabled job/IoT alert candidates.
@@ -4096,7 +4139,7 @@ approvals, `#440` stabilization sign-off or `#144` real worker image defaults.
 | `azure-sql-and-ledger` | Entra-only Azure SQL logical server, `retrofit` database with SQL Ledger, auditing, threat protection, PITR and delete lock | ADR 0001, ADR 0003 | `bicep` | `infra/modules/sql.bicep`, `infra/sql-recovery-runbook.md` | `Microsoft.Sql/servers`, `Microsoft.Sql/servers/databases`, `Microsoft.Sql/servers/auditingSettings`, `Microsoft.Sql/servers/securityAlertPolicies`, `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies`, `Microsoft.Authorization/locks` | Juan Manuel Servera (@jmservera) | Delivered; SQL Ledger enabled on `retrofit` DB (`#145` tracks live PITR drill sign-off) |
 | `sql-contained-users-and-roster` | Contained Entra SQL database users (`api`, `import`) and synthetic staff roster SQL bindings | ADR 0001 | `manual` | `infra/scripts/create-sql-users.py`, `infra/scripts/create-sql-users.sql`, `infra/scripts/initialize-workbench-staff.py` | Azure SQL T-SQL data plane (`CREATE USER ... FROM EXTERNAL PROVIDER`) inside VNet | Juan Manuel Servera (@jmservera) | Intentionally outside ARM because T-SQL principal DDL requires Entra token auth inside the private SQL plane |
 | `ledger-digest-verification` | Immutable `ledger-digests` container, scheduled `ledgerVerify` Container Apps job and mismatch/missing alerts (`#115`) | ADR 0001, ADR 0002 | `bicep` | `infra/modules/storage.bicep`, `infra/modules/containerapps.bicep`, `infra/main.bicep` | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies`, `Microsoft.App/jobs`, `Microsoft.Insights/scheduledQueryRules` | Juan Manuel Servera (@jmservera) | Delivered in Bicep (`#115`, superseding the stale 2026-11-04 'Not built' note) |
-| `microsoft-foundry-models` | Microsoft Foundry AIServices account, project, `gpt-4.1-mini` and `gpt-4.1` model deployments, RBAC and private endpoint | ADR 0001 | `bicep` | `infra/modules/foundry.bicep`, `infra/resident-assistant.bicep` | `Microsoft.CognitiveServices/accounts`, `Microsoft.CognitiveServices/accounts/projects`, `Microsoft.CognitiveServices/accounts/deployments`, `Microsoft.Authorization/roleAssignments`, `Microsoft.Insights/diagnosticSettings` | Juan Manuel Servera (@jmservera) | Delivered; `foundry.bicep` deploys primary account/project/models, `resident-assistant.bicep` supports isolated assistant deployment |
+| `microsoft-foundry-models` | Microsoft Foundry AIServices account, project, `gpt-4.1-mini` and `gpt-4.1` model deployments, RBAC and private endpoint | ADR 0001 | `bicep` | `infra/modules/foundry.bicep`, `infra/resident-assistant.bicep` | `Microsoft.CognitiveServices/accounts`, `Microsoft.CognitiveServices/accounts/projects`, `Microsoft.CognitiveServices/accounts/projects/connections`, `Microsoft.CognitiveServices/accounts/deployments`, `Microsoft.Authorization/roleAssignments`, `Microsoft.Insights/diagnosticSettings` | Juan Manuel Servera (@jmservera) | Delivered; `foundry.bicep` deploys primary account/project/models and its telemetry connection, `resident-assistant.bicep` supports isolated assistant deployment |
 | `container-apps-hosting-and-jobs` | Container Apps Environment, `api` app + EasyAuth config, background jobs (`agents`, `orchestrator`, `import`, maintenance) and resident demo app | ADR 0001, ADR 0003 | `bicep` | `infra/modules/containerapps.bicep`, `infra/resident-demo.bicep`, `infra/private-proof-publisher.bicep` | `Microsoft.App/managedEnvironments`, `Microsoft.App/containerApps`, `Microsoft.App/containerApps/authConfigs`, `Microsoft.App/jobs` | Juan Manuel Servera (@jmservera) | Provisioned in Bicep with explicit worker/job `command`/`args` overrides and hardening mounts; `main.bicep` retains pre-ACR stage-1 bootstrap image defaults while `#144` tracks live Azure rollout and load verification |
 | `iot-hub-and-eventhub-adapter` | Azure IoT Hub (`B1`), Standard Event Hubs keyless consumer adapter, private endpoints and live simulator/receiver jobs | ADR 0002, ADR 0003 | `bicep` | `infra/modules/iothub.bicep`, `infra/iot-hub-live.bicep`, `infra/live-receiver-job.bicep`, `infra/live-simulator-job.bicep` | `Microsoft.Devices/IotHubs`, `Microsoft.Devices/IotHubs/eventHubEndpoints/ConsumerGroups`, `Microsoft.EventHub/namespaces`, `Microsoft.EventHub/namespaces/eventhubs`, `Microsoft.EventHub/namespaces/eventhubs/consumergroups`, `Microsoft.EventHub/namespaces/networkRuleSets`, `Microsoft.App/jobs` | Juan Manuel Servera (@jmservera) | Delivered; `iotHubRoutingReady` gates live route wiring until private endpoint state is approved (`#140`) |
 | `iot-device-identities-and-certs` | Per-device IoT Hub registry identities and X.509/SAS field device credentials (`#185`) | ADR 0003 | `manual` | `infra/iot-hub-live.bicep` | Azure IoT Hub device identity registry data plane (`az iot hub device-identity`) | Juan Manuel Servera (@jmservera) | Intentionally outside ARM templates; per-device credentials are managed in the IoT Hub data plane |
@@ -4120,7 +4163,7 @@ approvals, `#440` stabilization sign-off or `#144` real worker image defaults.
 | `infra/modules/edge-existing-guard.bicep` | `infra/public-edge-existing.bicep` | `none (compile-time guard)` | `delivered-guard` | Compile-time parameter and auth invariant guard for `public-edge-existing.bicep` |
 | `infra/modules/edge.bicep` | `infra/main.bicep`, `infra/public-edge-existing.bicep` | `Microsoft.Cdn/profiles`, `Microsoft.Cdn/profiles/afdEndpoints`, `Microsoft.Cdn/profiles/afdEndpoints/routes`, `Microsoft.Cdn/profiles/customDomains`, `Microsoft.Cdn/profiles/originGroups`, `Microsoft.Cdn/profiles/originGroups/origins`, `Microsoft.Cdn/profiles/securityPolicies`, `Microsoft.Insights/diagnosticSettings`, `Microsoft.Network/FrontDoorWebApplicationFirewallPolicies` | `delivered-conditional` | Optional Front Door Premium + WAF + Private Link origin behind `enablePublicEdge` (`#143`) |
 | `infra/modules/envDns.bicep` | `infra/modules/containerapps.bicep` | `Microsoft.Network/privateDnsZones`, `Microsoft.Network/privateDnsZones/A`, `Microsoft.Network/privateDnsZones/virtualNetworkLinks` | `delivered-conditional` | Internal Container Apps Environment wildcard/root private DNS zone when `internalIngress` is enabled |
-| `infra/modules/foundry.bicep` | `infra/main.bicep` | `Microsoft.Authorization/roleAssignments`, `Microsoft.CognitiveServices/accounts`, `Microsoft.CognitiveServices/accounts/deployments`, `Microsoft.CognitiveServices/accounts/projects`, `Microsoft.Insights/diagnosticSettings` | `delivered` | Microsoft Foundry AIServices account, project, model deployments (`gpt-4.1-mini`, `gpt-4.1`), RBAC and private endpoint |
+| `infra/modules/foundry.bicep` | `infra/main.bicep` | `Microsoft.Authorization/roleAssignments`, `Microsoft.CognitiveServices/accounts`, `Microsoft.CognitiveServices/accounts/deployments`, `Microsoft.CognitiveServices/accounts/projects`, `Microsoft.CognitiveServices/accounts/projects/connections`, `Microsoft.Insights/diagnosticSettings` | `delivered` | Microsoft Foundry AIServices account, project, model deployments (`gpt-4.1-mini`, `gpt-4.1`), RBAC, project telemetry connection and private endpoint |
 | `infra/modules/guard.bicep` | `infra/main.bicep` | `none (compile-time guard)` | `delivered-guard` | Compile-time deployment profile, private-network, budget and Entra parameter guard for `main.bicep` |
 | `infra/modules/identity.bicep` | `infra/main.bicep` | `Microsoft.ManagedIdentity/userAssignedIdentities` | `delivered` | Four workload user-assigned managed identities (`api`, `agents`, `orchestrator`, `import`) |
 | `infra/modules/iothub-scope-guard.bicep` | `infra/iot-hub-live.bicep`, `infra/modules/iothub.bicep` | `none (compile-time guard)` | `delivered-guard` | Enforces SKU, partition and telemetry scope boundaries on IoT Hub templates |

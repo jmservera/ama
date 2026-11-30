@@ -38,5 +38,6 @@ param enableLocks = false
 // Development relaxations (production is the template default).
 param deploymentProfile = 'development'
 param allowPublicNetworkAccess = false // SQL is private even if other services opt in
+param allowPublicMonitoringQueries = true // Owner-approved synthetic development queries only; ingestion stays private.
 param keyVaultPurgeProtection = false
 param registryQuarantineEnabled = false

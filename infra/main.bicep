@@ -33,6 +33,10 @@ param monitoringApprovalReference string = ''
 param enablePoisonQueueAlertCandidate bool = false
 @description('Also enable the AI limit-breach candidate. Needs enableCandidateMonitoringAlerts and monitoringApprovalReference; defaults disabled until owners and limits are approved (OD-51).')
 param enableAiLimitAlertCandidate bool = false
+@description('Development-only opt-in for Entra-authorized Foundry/portal monitoring queries from public networks. Ingestion and other backing services stay private.')
+param allowPublicMonitoringQueries bool = false
+@description('Existing AppInsights connection name to adopt on redeploy. Fresh projects use application-insights; only one AppInsights connection is allowed.')
+param foundryAppInsightsConnectionName string = 'application-insights'
 @description('IoT Hub tier for simulated in-use monitoring (ADR 0003 decision 6, issue 140).')
 @allowed(['B1'])
 param iotHubSku string = 'B1'
@@ -240,6 +244,7 @@ module guard 'modules/guard.bicep' = {
     productionProfileRequiresKeyVaultPurgeProtection: isDev || keyVaultPurgeProtection ? 'ok' : ''
     productionProfileRequiresRegistryQuarantine: isDev || registryQuarantineEnabled ? 'ok' : ''
     productionProfileRequiresImmutableLedgerDigests: isDev || (ledgerDigestImmutableStorage && ledgerDigestRequireRetentionLock && ledgerDigestImmutabilityDays >= 365) ? 'ok' : ''
+    publicMonitoringQueriesRequireDevelopmentProfile: !allowPublicMonitoringQueries || isDev ? 'ok' : ''
     regionCheckMustBeRecorded: regionCheckRecorded ? 'ok' : ''
     quotaCheckMustBeRecorded: quotaCheckRecorded ? 'ok' : ''
     deploymentLocationsMustBeSelected: !empty(normalizedLocation) && location == normalizedLocation && sqlLocationSelected && !empty(aiModelLocation) ? 'ok' : ''
@@ -288,6 +293,7 @@ module monitoring 'modules/monitoring.bicep' = {
   dependsOn: [guard]
   params: {
     allowPublicNetworkAccess: publicAccess
+    allowPublicQueries: allowPublicMonitoringQueries
     prefix: prefix
     location: location
     tags: allTags
@@ -404,6 +410,8 @@ module foundry 'modules/foundry.bicep' = {
     endpointLocation: location
     tags: allTags
     workspaceId: monitoring.outputs.workspaceId
+    appInsightsName: monitoring.outputs.appInsightsName
+    appInsightsConnectionName: foundryAppInsightsConnectionName
     peSubnetId: network.outputs.peSubnetId
     zoneIds: network.outputs.zoneIds
     userPrincipalIds: enableApiAi

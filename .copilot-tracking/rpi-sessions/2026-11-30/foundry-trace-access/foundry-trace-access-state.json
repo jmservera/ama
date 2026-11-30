@@ -1,0 +1,39 @@
+{
+  "task_id": "foundry-trace-access",
+  "task_slug": "foundry-trace-access",
+  "session_name": "Foundry trace access",
+  "parent_task": null,
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-11-30/foundry-trace-access-research.md",
+    "plan": ".copilot-tracking/plans/2026-11-30/foundry-trace-access-plan.md", "critique": ".copilot-tracking/reviews/plans/2026-11-30/foundry-trace-access-plan-critique.md", "changes": ".copilot-tracking/changes/2026-11-30/foundry-trace-access-changes.md", "review": ".copilot-tracking/reviews/logs/2026-11-30/foundry-trace-access-review.md"
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-11-30/foundry-trace-access-research.md"],
+    "plan": [".copilot-tracking/plans/2026-11-30/foundry-trace-access-plan.md"], "critique": [".copilot-tracking/reviews/plans/2026-11-30/foundry-trace-access-plan-critique.md"], "changes": [".copilot-tracking/changes/2026-11-30/foundry-trace-access-changes.md"], "review": [".copilot-tracking/reviews/logs/2026-11-30/foundry-trace-access-review.md"]
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "User requests Azure CLI repair of Foundry Application Insights trace-query authorization and persistent Bicep configuration. Excludes unrelated Azure deployments and user prose files. Root: foundry-trace-access."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "User selected end-to-end on 2026-11-30."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "End-to-end selection."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "End-to-end selection."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "End-to-end selection."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "End-to-end selection."},
+    {"decision": "Planning critique", "status": "standard", "evidence": "First-task default."},
+    {"decision": "Review step", "status": "run", "evidence": "First-task default."},
+    {"decision": "Validation tier", "status": "full", "evidence": "Infrastructure RBAC/security-control change. Full external exact-head receipt required before publication."},
+    {"decision": "Push authority", "status": "confirmation-required", "evidence": "Repository owner preference prohibits automatic push."},
+    {"decision": "Public monitoring query exception", "status": "approved", "evidence": "User selected query-only on 2026-11-30; private ingestion and other backing services remain unchanged."},
+    {"decision": "Canvas", "status": "current", "evidence": "instance rpi-foundry-trace-access, handle EM49, extensionId plugin:hve-core:rpi-workflow"}
+  ],
+  "blockers": [],
+  "next_action": {"phase": "Follow-up", "action": "Commit candidate and original evidence; attempt full integration gate without pushing."},
+  "prioritized_follow_ups": [
+    {"rank": 1, "task": "Complete full integration gate", "rationale": "Required infrastructure publication evidence, pending missing tools", "evidence": "Review RD-004/RD-005, NFR-003"},
+    {"rank": 2, "task": "Independent exact-head review and authorized PR publication", "rationale": "Required after valid full receipt and explicit push approval", "evidence": "Repository branch and validation policy"}
+  ]
+}
