@@ -1,0 +1,7 @@
+job-cutover-test-demo-load	enforced
+job-cutover-test-demo-audit	enforced
+job-cutover-test-demo-orch	enforced
+job-live-simulator	enforced
+job-live-receiver	enforced
+job-184-bodyscan	None
+job-tmp-2244r26-long	None

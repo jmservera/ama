@@ -15825,3 +15825,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added `tools/ci-mssql-parallel.py` and `tools/test_ci_mssql_parallel.py` so
   the `mssql` workflow job runs its 362 SQL Server tests across four isolated
   databases in parallel without changing the workflow check name.
+## [2026-11-30] add | Issue 2202 evening live proof (Refs #2202)
+
+* Added [issue-2202-live-2026-11-30-r2.md](research/issue-2202-live-2026-11-30-r2.md): read-only re-proof on the head-commit API image; per-criterion table; simulator job failing since 21:52 UTC and write-lock stalls recorded as open items.

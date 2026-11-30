@@ -1,0 +1,25 @@
+2026-11-30 22:32:38,706 azure.iot.device.common.mqtt_transport connected with result code: 0	PrimaryResult	2026-11-30T22:32:38.7071375Z
+2026-11-30 22:32:28,521 azure.iot.device.common.mqtt_transport Connect using port 443 (websockets)	PrimaryResult	2026-11-30T22:32:28.5220917Z
+2026-11-30 22:32:28,507 azure.iot.device.iothub.aio.async_clients Connecting to Hub...	PrimaryResult	2026-11-30T22:32:28.5074081Z
+2026-11-30 22:32:28,102 azure.iot.device.iothub.abstract_clients Connection State - Connected	PrimaryResult	2026-11-30T22:32:28.1029456Z
+2026-11-30 22:32:28,102 azure.iot.device.common.mqtt_transport Creating client for connecting using MQTT over websockets	PrimaryResult	2026-11-30T22:32:28.1026009Z
+2026-11-30 22:32:28,101 azure.iot.device.common.pipeline.pipeline_stages_mqtt _on_mqtt_connected called	PrimaryResult	2026-11-30T22:32:28.101728Z
+2026-11-30 22:32:17,610 azure.iot.device.common.mqtt_transport connected with result code: 0	PrimaryResult	2026-11-30T22:32:17.6105107Z
+2026-11-30 22:32:05,715 azure.iot.device.common.mqtt_transport Connect using port 443 (websockets)	PrimaryResult	2026-11-30T22:32:05.7159954Z
+2026-11-30 22:32:05,616 azure.iot.device.iothub.aio.async_clients Connecting to Hub...	PrimaryResult	2026-11-30T22:32:05.6172866Z
+2026-11-30 22:32:05,407 azure.iot.device.common.mqtt_transport Creating client for connecting using MQTT over websockets	PrimaryResult	2026-11-30T22:32:05.4076703Z
+2026-11-30 22:32:05,406 azure.iot.device.iothub.abstract_clients Connection State - Connected	PrimaryResult	2026-11-30T22:32:05.4076629Z
+2026-11-30 22:32:05,406 azure.iot.device.common.pipeline.pipeline_stages_mqtt _on_mqtt_connected called	PrimaryResult	2026-11-30T22:32:05.407507Z
+2026-11-30 22:32:05,303 azure.iot.device.common.mqtt_transport connected with result code: 0	PrimaryResult	2026-11-30T22:32:05.3041988Z
+2026-11-30 22:32:05,213 azure.iot.device.common.mqtt_transport Connect using port 443 (websockets)	PrimaryResult	2026-11-30T22:32:05.2141223Z
+2026-11-30 22:32:05,211 azure.iot.device.iothub.aio.async_clients Connecting to Hub...	PrimaryResult	2026-11-30T22:32:05.2118968Z
+2026-11-30 22:32:05,098 azure.iot.device.common.mqtt_transport Creating client for connecting using MQTT over websockets	PrimaryResult	2026-11-30T22:32:05.0993321Z
+2026-11-30 22:32:05,009 azure.iot.device.iothub.abstract_clients Connection State - Connected	PrimaryResult	2026-11-30T22:32:05.0101857Z
+2026-11-30 22:32:05,009 azure.iot.device.common.pipeline.pipeline_stages_mqtt _on_mqtt_connected called	PrimaryResult	2026-11-30T22:32:05.009468Z
+2026-11-30 22:32:05,004 azure.iot.device.common.mqtt_transport connected with result code: 0	PrimaryResult	2026-11-30T22:32:05.0043432Z
+2026-11-30 22:32:04,817 azure.iot.device.common.mqtt_transport Connect using port 443 (websockets)	PrimaryResult	2026-11-30T22:32:04.8181134Z
+2026-11-30 22:32:04,815 azure.iot.device.iothub.aio.async_clients Connecting to Hub...	PrimaryResult	2026-11-30T22:32:04.8153817Z
+2026-11-30 22:32:04,700 azure.iot.device.iothub.abstract_clients Connection State - Connected	PrimaryResult	2026-11-30T22:32:04.7008783Z
+2026-11-30 22:32:04,700 azure.iot.device.common.mqtt_transport Creating client for connecting using MQTT over websockets	PrimaryResult	2026-11-30T22:32:04.7002771Z
+2026-11-30 22:32:04,699 azure.iot.device.common.pipeline.pipeline_stages_mqtt _on_mqtt_connected called	PrimaryResult	2026-11-30T22:32:04.6995038Z
+2026-11-30 22:32:04,497 azure.iot.device.common.mqtt_transport connected with result code: 0	PrimaryResult	2026-11-30T22:32:04.4978325Z

@@ -1,0 +1,26 @@
+{
+ "title": "Angela Dixon",
+ "latest": "Sensor status\n!\nSensor reading out of date\n. Reading out of date (older than 15 minutes)\nLatest reading\n7.4 \u00b0C, 91.4% relative humidity",
+ "meters": [
+  {
+   "label": "Temperature 7.4 degC, scale 0 to 40",
+   "value": 7.4,
+   "min": 0,
+   "max": 40,
+   "text": "7.4 degC"
+  },
+  {
+   "label": "Relative humidity 91.4 %RH, scale 0 to 100",
+   "value": 91.4,
+   "min": 0,
+   "max": 100,
+   "text": "91.4 %RH"
+  }
+ ],
+ "labels": [
+  "Temperature: 7.4 degC",
+  "Relative humidity: 91.4 %RH"
+ ],
+ "old": true,
+ "animations": 0
+}
