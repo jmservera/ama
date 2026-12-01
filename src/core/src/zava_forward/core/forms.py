@@ -105,6 +105,8 @@ def _actor(store: FormStore, user: Record) -> Record:
     email = user.get("email")
     if identity.is_entra(user):
         actor = identity.verified(user)
+        if actor and actor.get("view_only"):
+            actor = None
     else:
         actor = _registered(store, email) if isinstance(email, str) else None
     if (

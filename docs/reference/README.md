@@ -854,7 +854,7 @@ The [fifteenth audit](./research/issue-1288-live-r15-quality-sensor-evidence-202
 
 The [sixteenth audit](./research/issue-1288-live-r16-quality-sensor-evidence-2026-11-29.md) made the first real model call on retained readings (4189 tokens) and fixed a start-up migration defect; criteria 4 and 8 stay unproven.
 
-A [2026-11-27 re-verification](./research/issue-2164-bound-entra-scope-2026-11-27.md) confirms roster-bound Entra staff inherit roster scope and revocation in `assistants.authorize` (delivered by #2274) and adds a bound view_only denial test.
+A [2026-11-27 re-verification](./research/issue-2164-bound-entra-scope-2026-11-27.md) confirms roster-bound Entra staff inherit roster scope and revocation in `assistants.authorize` (delivered by #2274) and adds a bound view_only denial test. A [2026-12-01 note](./research/issue-2164-view-only-core-actors-2026-12-01.md) adds the view_only refusal to the bulk edit, form and resident recorder actors in core.
 
 The [receiver failure diagnosis](./research/issue-2201-live-receiver-failure-2026-11-21.md) records why `job-live-receiver` failed every run and the bounded-window fix; deployment and the store/map proof stay open (#2201).
 

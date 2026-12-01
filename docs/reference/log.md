@@ -15850,3 +15850,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 1259 unlistable archive directory regression (Refs #1259)
 
 * Added [2026-12-01-ranking-archive-unusable-1259-live-r12.md](research/2026-12-01-ranking-archive-unusable-1259-live-r12.md): a mode-0 archive directory scenario for verify, schedule and publish; mutation red-before; criterion 5 unproven.
+## [2026-12-01] add | Issue 2164 view_only refusal on core write actors (Refs #2164)
+
+* Added [issue-2164-view-only-core-actors-2026-12-01.md](research/issue-2164-view-only-core-actors-2026-12-01.md): `bulk_edits`, `forms` and `resident_recorder` now refuse view_only Entra principals in core, with a regression test; live restricted-row proof stays unproven for the demo.

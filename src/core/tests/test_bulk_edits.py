@@ -13,7 +13,7 @@ from core_source_isolation import assert_source_isolated, prepare_source_paths
 prepare_source_paths("test_bulk_edits")
 
 from dataset import DATA, change_metadata  # noqa: E402
-from zava_forward.core import bulk_edits  # noqa: E402
+from zava_forward.core import bulk_edits, forms, identity  # noqa: E402
 from zava_forward.core.sqlstore import SqlStore  # noqa: E402
 from zava_forward.core.store import ConflictError, Store  # noqa: E402
 
@@ -252,6 +252,23 @@ class JsonBulkEdits(unittest.TestCase):
         with self.assertRaises(ConflictError):
             self.apply(preview)
         self.assertNotIn("edit_history", self.store.cases["ZF-2"])
+
+    def test_view_only_entra_principal_with_eligible_role_is_refused(self) -> None:
+        tid, oid = "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"
+        for view_only in (False, True):
+            with self.subTest(view_only=view_only):
+                user = identity.principal(
+                    tid, oid, self.sam["role"], name="Entra Staff", view_only=view_only
+                )
+                if view_only:
+                    for refuse in (bulk_edits._fresh_actor, forms._actor):
+                        with self.assertRaises(PermissionError):
+                            refuse(self.store, user)
+                    if hasattr(self.store, "resident_recorder"):
+                        with self.assertRaises(PermissionError):
+                            self.store.resident_recorder(user)
+                else:
+                    self.assertEqual(bulk_edits._fresh_actor(self.store, user)["oid"], oid)
 
     def test_edit_history_projection_hides_nested_free_text(self) -> None:
         self.apply(self.preview())
