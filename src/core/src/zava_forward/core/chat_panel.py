@@ -722,11 +722,10 @@ class ChatPanel:
         label = "withheld-unsupported" if kind == "withheld" and text == UNGROUNDED else source
         observation = telemetry.current()
         if observation is not None:
-            observation.annotate(
-                answer_origin=ANSWER_ORIGINS.get(source, "workflow_message"),
-                model_kind=telemetry.model_kind(source),
-                model=model if telemetry.model_kind(source) != "none" else None,
-            )
+            observation.annotate(answer_origin=ANSWER_ORIGINS.get(source, "workflow_message"))
+            # A withheld reply may follow a model call that already recorded its model.
+            if kind != "withheld":
+                observation.model_call(telemetry.model_kind(source))
         return dict(
             kind=kind,
             reply=text,
@@ -1171,8 +1170,6 @@ class ChatPanel:
                     raw = str(result)
                     receipt["provider_outcome"] = "returned"
                 model_name = getattr(self.model, "name", "") or "model"
-                if observation is not None:
-                    observation.annotate(model=model_name)
             except ModelUnavailable as exc:
                 receipt.update(
                     model_calls=exc.calls,

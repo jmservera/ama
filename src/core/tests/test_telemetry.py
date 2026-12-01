@@ -322,10 +322,24 @@ class TelemetryTests(unittest.TestCase):
             )
         self.assertEqual(generative["zf.model.kind"], "generative")
         self.assertEqual(generative["gen_ai.response.model"], "gpt-4.1-mini")
-        self.assertEqual(generative["gen_ai.provider.name"], "azure-openai")
+        self.assertEqual(generative["zf.model.provider"], "azure-openai")
+        self.assertEqual(generative["gen_ai.request.model"], "gpt-fast")
         self.assertEqual(generative["zf.model.deployment"], "gpt-fast")
         self.assertEqual(none["zf.model.kind"], "none")
         self.assertNotIn("gen_ai.response.model", none)
+
+    def test_nested_model_call_reaches_the_agent_invocation_span(self) -> None:
+        with capture_telemetry() as captured:
+            with telemetry.operation("invoke_workflow", capability="employee-assistant"):
+                with telemetry.operation("chat") as chat:
+                    chat.model_call(
+                        "generative", provider="azure-openai", deployment="d1", model="m1"
+                    )
+            finished = captured.spans.get_finished_spans()
+            spans = {s.name: dict(s.attributes or {}) for s in finished}
+        for attrs in spans.values():
+            self.assertEqual(attrs["zf.model.deployment"], "d1")
+            self.assertEqual(attrs["gen_ai.response.model"], "m1")
 
     def test_exchange_is_opt_in_and_tokens_and_sources_are_bounded(self) -> None:
         def run() -> dict[str, object]:

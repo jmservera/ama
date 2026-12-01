@@ -108,6 +108,7 @@ class AzureTopicProvider:
         self.url = (
             f"{endpoint}/openai/deployments/{deployment}/chat/completions?api-version=2024-10-21"
         )
+        self.deployment = deployment
         self.enabled, self.token, self.reserve = enabled, token, reserve
         self.record_usage, self.record_call = record_usage, record_call
         self.transport, self.clock = transport, clock
@@ -171,6 +172,10 @@ class AzureTopicProvider:
                     raise
                 self._record(body)
                 self._close("returned", body)
+                observation.model_call(
+                    "generative", provider="azure-openai", deployment=self.deployment,
+                    model=body.get("model") if isinstance(body, dict) else None,
+                )
                 parsed_usage = valid_usage(body.get("usage")) if isinstance(body, dict) else None
                 if parsed_usage is not None:
                     in_tok = parsed_usage.get("prompt_tokens")

@@ -149,6 +149,9 @@ def make_provider(
             except Exception as exc:
                 observation.fail("timeout" if isinstance(exc, TimeoutError) else "error")
                 return dict(outcome="failed")
+            observation.model_call(
+                "generative", provider="azure-openai", deployment=deployment, model=model
+            )
             if result.get("outcome") == "returned":
                 usage = result.get("usage") or {}
                 in_tok, out_tok = usage.get("prompt_tokens"), usage.get("completion_tokens")

@@ -416,6 +416,7 @@ class AzureAdvisor:
                 )
                 raise
             self._close(meter, "returned", raw)
+            observation.model_call("generative", provider="azure-openai", deployment=DEPLOYMENT)
             if len(raw) > MAX_RESPONSE:
                 raise AssistantUnavailable("reply_limit")
             body = json.loads(raw)
