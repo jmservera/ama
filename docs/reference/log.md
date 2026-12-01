@@ -15829,3 +15829,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2599 listing stage timing and batched reads (Refs #2599)
 
 * Added [issue-2599-proposals-listing-stage-timing-batched-reads-2026-12-01.md](research/issue-2599-proposals-listing-stage-timing-batched-reads-2026-12-01.md): span-only stage timing, batched task, staff, case and history reads (225 to 123 local statements); live criteria left unproven stated.
+
+## [2026-12-01] add | Issue 2599 listing views stage CPU profile (Refs #2599)
+
+* Added [issue-2599-views-stage-cpu-profile-2026-12-01.md](research/issue-2599-views-stage-cpu-profile-2026-12-01.md): cProfile hot paths in the views stage (per-lookup registry rebuild, per-task visibility values), fix and local before/after; live criteria left unproven stated.
