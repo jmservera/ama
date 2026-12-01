@@ -198,6 +198,15 @@ def statement_sources(text: str, sources: Any, bullets: bool = False) -> list[di
     return statements
 
 
+PRIORITY_FAILURE_CODES = {
+    "not JSON": "not_json",
+    "not a list of objects": "not_list_of_objects",
+    "duplicate or unknown case id": "unknown_or_duplicate_case",
+    "missing reason": "missing_reason",
+    "no cited items or too many": "no_cited_items",
+}
+
+
 def priority_items(text, n, sources):
     """Validate priority JSON. Returns (items, dropped, error). Items without resolving citations are dropped."""
     try:
