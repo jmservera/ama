@@ -2656,3 +2656,5 @@ The [issue 2256 revision 0000068 re-proof](./research/issue-2256-live-2026-11-24
 AI consumption economics: [issue 2302 live proof](./research/issue-2302-live-20261126T232328Z.md) shows the Overview card, with denominators, rendering Unknown rather than zero on the demo, tied to the existing core and API tests.
 
 The [issue 2627 ledger read note](./research/issue-2627-perf-ledger-read-2026-11-30.md) records live `http-slow` timings, the ledger read root cause, the incremental read and index fix, and a per-criterion table (live speed-up unproven until deploy).
+
+The [issue 2684 note](./research/issue-2684-live-2026-12-01.md) records why the funding-blocker chat answer on ZF-2025-0029 was withheld (the guard counted the case id digits as unsupported figures), the content-free `withhold_reason` receipt code and regression tests (not deployed), the stray crash-looping container on revision 0000287 that made `/healthz` slow (removed on revision 0000288), and a per-criterion proven/unproven table.

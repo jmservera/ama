@@ -1121,6 +1121,27 @@ class HybridAttributionTests(unittest.TestCase):
         self.assertIn("did not support a stated status or figure", reply["answer_source_label"])
         self.assertEqual(reply["citations"], [])
 
+    def test_restating_own_case_id_is_not_an_unsupported_figure(self) -> None:
+        draft = json.dumps(dict(answer="ZF-4 is at the stage shown.", citations=["ZF-4/stage"]))
+        reply = self.ask(lambda s, p: draft, "Please comment on this")
+        self.assertEqual((reply["kind"], reply["answer_source"]), ("answer", "generative-grounded"))
+        self.assertNotIn("withhold_reason", reply["consumption"])
+
+    def test_other_case_id_is_withheld_with_content_free_reason(self) -> None:
+        draft = json.dumps(dict(answer="ZF-4 and ZF-9731 share a stage.", citations=["ZF-4/stage"]))
+        reply = self.ask(lambda s, p: draft, "Please comment on this")
+        self.assertEqual((reply["kind"], reply["answer_source"]), ("withheld", "withheld"))
+        self.assertEqual(reply["consumption"]["withhold_reason"], "unsupported-number")
+        self.assertNotIn("9731", json.dumps(reply["consumption"]))
+
+    def test_withhold_reason_names_the_failed_check_only(self) -> None:
+        action = json.dumps(dict(answer="I have approved it.", citations=["ZF-4/stage"]))
+        reply = self.ask(lambda s, p: action)
+        self.assertEqual(reply["consumption"]["withhold_reason"], "action-claim")
+        status = json.dumps(dict(answer="The stage is certified.", citations=["ZF-4/stage"]))
+        reply = self.ask(lambda s, p: status, "Please comment on this")
+        self.assertEqual(reply["consumption"]["withhold_reason"], "unsupported-status")
+
     def test_origin_separates_rules_model_and_withheld(self) -> None:
         ctx = ChatIsolation(self.store, env=self.ENV).case_context(self.user, "ZF-4")
         assert ctx is not None
