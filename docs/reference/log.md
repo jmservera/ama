@@ -15936,3 +15936,22 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * The earlier held-out freeze rejects the changed staff prompt fingerprints.
   Its approvals and hashes remain unchanged; no new human approval, serving-model
   acceptance or publication clearance is inferred.
+## [2026-12-01] add | Issue 2600 priority validation class, round 2 (Refs #2600)
+
+* Added [issue-2600-live-round2-2026-12-01.md](./research/issue-2600-live-round2-2026-12-01.md):
+  live re-check on revision `0000284`, the priority rejection cause analysis,
+  the content-free `validation_failure` record field (not deployed) and the
+  per-criterion table with the remaining unproven items.
+
+## [2026-12-01] add | Issue 2684 funding withhold and healthz latency (Refs #2684)
+
+* Added [issue-2684-live-2026-12-01.md](./research/issue-2684-live-2026-12-01.md)
+  with its probe script and screenshot: the withhold cause, the content-free
+  `withhold_reason` code (not deployed), the stray container behind the slow
+  `/healthz` and the per-criterion table.
+
+## [2026-12-01] add | Issue 2600 priority citation defect, round 3 (Refs #2600)
+
+* Added [issue-2600-live-round3-2026-12-01.md](./research/issue-2600-live-round3-2026-12-01.md):
+  live `no_cited_items` on revision `0000290`, the priority prompt that never
+  listed citable labels (local fix, not deployed) and the per-criterion table.

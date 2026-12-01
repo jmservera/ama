@@ -2339,24 +2339,29 @@ class Store(
         tmpl = json.dumps(tmpl_items)
         sysmsg, prompt = ai_prompts.render("priority", n=n, facts=facts)
 
+        failure: dict[str, str] = {}
+
         def valid(text):
             items, _, err = ai_tasks.priority_items(text, n, sources)
-            if err is not None or ai_tasks.critical_misses(
-                [i["case_id"] for i in items], hazard_ids, n
-            ):
+            if err is not None:
+                failure["code"] = ai_tasks.PRIORITY_FAILURE_CODES.get(err, "invalid_shape")
+                return False
+            if ai_tasks.critical_misses([i["case_id"] for i in items], hazard_ids, n):
+                failure["code"] = "critical_miss"
                 return False
             for i in items:
                 cw = withheld_by_cid.get(i["case_id"], all_withheld)
                 if projection.contains_withheld_value(i.get("reason"), cw) or any(
                     projection.contains_withheld_value(ct, cw) for ct in i.get("cites", [])
                 ):
+                    failure["code"] = "withheld_value"
                     return False
             return True
 
         self.audit(user["email"], "ai_run_start", "-", f"priority_recommendation n={n}")
         epoch0 = self.continuity_epoch()
         r = self.ai.run(
-            "priority", sysmsg, prompt, tmpl, True, check=valid, off=ai_tasks.workflow_only(mode)
+            "priority", sysmsg, prompt + ai_tasks.priority_cite_instruction(sources), tmpl, True, check=valid, off=ai_tasks.workflow_only(mode)
         )
         items, dropped = None, 0
         if r["source"] == "ai":
@@ -2374,6 +2379,16 @@ class Store(
             else raw_ai
         )
 
+        # A content-free class for a rejected model output; the text itself stays withheld.
+        validation_failure = None
+        if r["source"] != "ai" and r.get("validated") is False and r.get("model"):
+            if not raw_ai:
+                validation_failure = "empty_output"
+            elif ai_tasks.FORBIDDEN.search(str(raw_ai)):
+                validation_failure = "forbidden_term"
+            else:
+                validation_failure = failure.get("code")
+
         def publish(late):
             rec = dict(
                 id=uuid.uuid4().hex[:12],
@@ -2383,6 +2398,7 @@ class Store(
                 source=r["source"],
                 model=r["model"],
                 validated=r["validated"],
+                validation_failure=validation_failure,
                 n=n,
                 items=items,
                 deterministic=det,
