@@ -108,6 +108,10 @@ Details:
 * Source and regression corrections belong to P04-T01 so independent coverage
   assesses the finalized implementation before this publication task.
   Generated browser evidence is copied, not manually edited.
+* Full-gate admission requires descent from the reviewed main base. Current
+  main advanced after the topic fork; obtain explicit permission to merge it
+  into the topic. No rebase, force-push, older-base substitution or ignored-file
+  cleanup is authorized by the prior grounding request.
 
 References:
 * [src/README.md](../../../src/README.md).
@@ -130,6 +134,10 @@ Dependencies:
   thresholds; preserve the historical freeze". No old approval may be copied
   to the replacement; no new expert labelling or operational clearance is
   implied.
+* Pending P04-T02 decision: authorize merging the latest `origin/main` into
+  `feat/agent-reference-grounding`, preserving published topic commits. The
+  clean-worktree gate rejected ancestry against reviewed main `837b98de4`.
+  The requested action is a topic-branch merge, not a PR merge into main.
 
 ## Planning Readiness and Next Step
 

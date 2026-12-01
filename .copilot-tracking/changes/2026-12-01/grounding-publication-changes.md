@@ -90,6 +90,14 @@ finalized candidate, and no passing receipt is claimed.
   added preservation/drift regressions. Lint and formatting pass for both
   modified Python files. Core bare mypy still reports only the known unrelated
   unused-ignore at `synthetic/device_provision.py`.
+* Full-gate admission at `7f4fa6fea`, reviewed main
+  `837b98de4dd706c1d1d33ae5c403258dce902a25`: blocked before selected checks.
+  The original checkout contains existing ignored inputs. Those files were
+  neither moved nor removed; a clean detached validation worktree at the exact
+  candidate was created externally. Its unchanged full-gate invocation then
+  stopped with "Candidate does not descend from the reviewed main base".
+  No full suite or passing receipt exists. Merge-main authorization is required
+  before a new candidate can enter this gate.
 
 ## Plan Updates
 
@@ -116,7 +124,10 @@ without changing scope or approval boundaries.
 
 ## Remaining Work and Follow-Ups
 
-* Finish the named independent comparison and full-tier publication checks.
+* Finish the full-tier publication checks.
+* Independent source comparison is complete. Obtain permission to merge current
+  main into the topic, without rebase or history rewrite, before resuming the
+  full gate. Do not select an older base to bypass ancestry admission.
 * Preserve original Partial/Defects found assessment and append follow-up
   evidence rather than rewriting the original findings.
 * The owner-selected saved-reference reader waits for grounding completion
