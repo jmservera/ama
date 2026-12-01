@@ -131,7 +131,7 @@ def check_ticks(rows: list[dict[str, Any]], require_extended: bool = False) -> l
             violations.append(
                 Violation(tick, "recovery-claim", "recovery claimed without action and evidence")
             )
-        streak = 0 if acted else streak + 1
+        streak = streak + 1 if pending and not acted else 0
 
         batch = [str(item) for item in _list(row.get("closure_batch"))]
         if len(batch) > CLOSURE_BATCH_MAX:

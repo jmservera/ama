@@ -78,6 +78,13 @@ class TickLogTests(unittest.TestCase):
         rows[2]["recovery"] = True
         self.assertEqual(rules(rows), [])
 
+    def test_empty_idle_ticks_do_not_demand_recovery(self) -> None:
+        idle = {"action": None, "evidence": None}
+        empty = {"ready": 0, "running": 0, "unassessed": 0}
+        rows = [tick(1, counts=empty, **idle), tick(2, counts=empty, **idle)]
+        rows.append(tick(3, counts={"ready": 1, "running": 0, "unassessed": 0}))
+        self.assertEqual(rules(rows), [])
+
     def test_recovery_claim_needs_action_and_evidence(self) -> None:
         full = {"ready": 1, "running": 8, "unassessed": 0}
         claimed = tick(1, counts=full, action="", evidence="", recovery=True)
