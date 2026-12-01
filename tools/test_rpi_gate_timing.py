@@ -150,6 +150,16 @@ class ReportTests(unittest.TestCase):
         self.assertEqual((row["runs"], row["seconds"], row["groups"]), (2, 40.0, ["a", "b"]))
         self.assertFalse(row["setup"])
 
+    def test_non_finite_or_negative_gap_is_refused_not_silently_accepted(self) -> None:
+        path = write_receipt(self.root / "a", [("g", 0, 10), ("g", 30, 40)])
+        for value in ("nan", "inf", "-1", "abc"):
+            with self.subTest(gap=value), redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as raised:
+                    run("report", str(path), "--gap", value)
+                self.assertEqual(raised.exception.code, 2)
+        report = json.loads(run("report", str(path), "--gap", "0")[1])
+        self.assertEqual(report["groups"]["g"]["idle_gaps"], [20.0])
+
     def test_missing_or_empty_log_is_refused_not_a_traceback(self) -> None:
         path = write_receipt(self.root / "a", [("g", 0, 10)])
         empty = self.root / "empty.log"

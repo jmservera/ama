@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import statistics
@@ -526,13 +527,23 @@ def render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def gap_seconds(value: str) -> float:
+    try:
+        gap = float(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(f"not a number: {value!r}") from error
+    if not math.isfinite(gap) or gap < 0:
+        raise argparse.ArgumentTypeError(f"must be a finite number of seconds >= 0: {value!r}")
+    return gap
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     rep = sub.add_parser("report")
     rep.add_argument("receipt", type=Path)
     rep.add_argument("--log", type=Path)
-    rep.add_argument("--gap", type=float, default=5.0)
+    rep.add_argument("--gap", type=gap_seconds, default=5.0)
     sub.add_parser("host-manifest")
     cmp_ = sub.add_parser("compare")
     cmp_.add_argument("--before", nargs="+", required=True)
