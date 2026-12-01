@@ -14,6 +14,7 @@ import urllib.request
 import uuid
 from http.server import ThreadingHTTPServer
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -21,6 +22,7 @@ from unittest.mock import Mock
 
 import release_support
 import test_mvp
+from zava_forward.core import assistant_release as rel
 from zava_forward.core import continuity, identity, mssqlstore, projection, quality
 from zava_forward.core.ai import Ai
 from zava_forward.core.assistants import (
@@ -517,6 +519,43 @@ class ListingReadsOnce(Base):
             self.assertEqual(snap.call_count, 1)
             self.assertEqual(first, second)
             self.assertEqual(first, self.service._view(db, self.pm, tid))
+
+    def test_listing_and_metrics_hold_no_write_lock(self):
+        self.service.scan()
+        with self.service.transaction() as db:
+            expected = self.service._listing(db, self.pm, None, "")
+        with patch.object(self.service, "transaction", side_effect=AssertionError("write lock taken")):
+            self.assertEqual(self.service.listing(self.pm), expected)
+            now = time.time()
+            window = (datetime.fromtimestamp(now - 3600, timezone.utc).isoformat(),
+                      datetime.fromtimestamp(now + 3600, timezone.utc).isoformat())
+            self.assertIn("status", self.service.rai_metrics(self.pm, *window))
+
+    def test_listing_repeats_under_the_write_lock_when_a_revocation_was_skipped(self):
+        self.service.scan()
+        real = self.service._listing
+        calls = []
+
+        def first_skips(db, *args):
+            calls.append(db)
+            if len(calls) == 1:
+                rel.SKIPPED.get().append("release-1")
+            return real(db, *args)
+
+        with patch.object(self.service, "_listing", side_effect=first_skips), \
+                patch.object(self.service, "transaction", wraps=self.service.transaction) as locked:
+            self.service.listing(self.pm)
+        self.assertEqual(len(calls), 2)
+        locked.assert_called_once()
+
+    def test_read_only_release_check_reports_the_revocation_it_did_not_write(self):
+        record = dict(id="release-1", status="active")
+        with patch.object(rel.rai_release, "changed_triggers", return_value=["model"]), \
+                patch.object(rel.rai_release, "missing_contract", return_value=[]), \
+                patch.object(rel.rai_release, "missing_binding", return_value=[]), \
+                rel.read_only() as skipped:
+            kept = rel.invalidate_changed(None, 0, {}, {}, [record], False)
+        self.assertEqual((kept, skipped, record["status"]), ([], ["release-1"], "revoked"))
 
 
 class ScanInvocationEvents(Base):

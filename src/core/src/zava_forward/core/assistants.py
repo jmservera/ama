@@ -2610,57 +2610,66 @@ class Assistants:
             raise PermissionError("Staff assistance only.")
         if not self.sql:
             return dict(proposals=[], disabled=self.disabled())
+        # A listing is a read: it must not hold the application-wide write lock for as long as it takes.
+        # A skipped release revocation is not left unrecorded; the listing then repeats under the write lock.
+        with self._read_connection() as db, rel.read_only() as skipped:
+            result = self._listing(db, user, case_id, after)
+        if not skipped:
+            return result
         with self.transaction() as db:
-            permitted = [k for k, v in REGISTRY.items() if user.get("role") in v["roles"]]
-            current = None
-            for cap in permitted:
-                current = self.authorize(db, user, cap)
-            if not permitted:
-                return dict(proposals=[], disabled="No assistant belongs to this role.")
-            where = "WHERE capability IN (" + ",".join("?" for _ in permitted) + ")"
-            args = tuple(permitted)
-            if case_id:
-                where += " AND case_id=?"
-                args += (case_id,)
-            for field in ("case_ids", "areas"):
-                values = current.get(field)
-                if values is not None:
-                    if not values:
-                        return dict(proposals=[], disabled=self.disabled(db), next_after=None)
-                    if field == "case_ids":
-                        where += " AND case_id IN (" + ",".join("?" for _ in values) + ")"
-                    else:
-                        # assistant_tasks.case_id has the database collation; cases.id is binary.
-                        collate = " COLLATE Latin1_General_100_BIN2" if self.mssql else ""
-                        where += (
-                            f" AND case_id{collate} IN (SELECT id FROM cases WHERE area IN ("
-                            + ",".join("?" for _ in values)
-                            + "))"
-                        )
-                    args += tuple(values)
-            if after:
-                where += " AND id>?"
-                args += (after,)
-            query = f"SELECT id,capability FROM assistant_tasks {where} ORDER BY id"
-            if self.mssql:
-                query += " OFFSET 0 ROWS FETCH NEXT 50 ROWS ONLY"
-            else:
-                query += " LIMIT 50"
-            results = []
-            memo: dict[Any, Any] = {}
-            rows = db.execute(query, args).fetchall()
-            for tid, cap in rows:
-                if cap in permitted:
-                    try:
-                        results.append(self._view(db, user, tid, memo=memo))
-                    except PermissionError:
-                        continue
-            return dict(
-                proposals=results,
-                disabled=self.disabled(db),
-                manual="Open the case for ordinary human work.",
-                next_after=rows[-1][0] if len(rows) == 50 else None,
-            )
+            return self._listing(db, user, case_id, after)
+
+    def _listing(self, db, user, case_id, after):
+        permitted = [k for k, v in REGISTRY.items() if user.get("role") in v["roles"]]
+        current = None
+        for cap in permitted:
+            current = self.authorize(db, user, cap)
+        if not permitted:
+            return dict(proposals=[], disabled="No assistant belongs to this role.")
+        where = "WHERE capability IN (" + ",".join("?" for _ in permitted) + ")"
+        args = tuple(permitted)
+        if case_id:
+            where += " AND case_id=?"
+            args += (case_id,)
+        for field in ("case_ids", "areas"):
+            values = current.get(field)
+            if values is not None:
+                if not values:
+                    return dict(proposals=[], disabled=self.disabled(db), next_after=None)
+                if field == "case_ids":
+                    where += " AND case_id IN (" + ",".join("?" for _ in values) + ")"
+                else:
+                    # assistant_tasks.case_id has the database collation; cases.id is binary.
+                    collate = " COLLATE Latin1_General_100_BIN2" if self.mssql else ""
+                    where += (
+                        f" AND case_id{collate} IN (SELECT id FROM cases WHERE area IN ("
+                        + ",".join("?" for _ in values)
+                        + "))"
+                    )
+                args += tuple(values)
+        if after:
+            where += " AND id>?"
+            args += (after,)
+        query = f"SELECT id,capability FROM assistant_tasks {where} ORDER BY id"
+        if self.mssql:
+            query += " OFFSET 0 ROWS FETCH NEXT 50 ROWS ONLY"
+        else:
+            query += " LIMIT 50"
+        results = []
+        memo: dict[Any, Any] = {}
+        rows = db.execute(query, args).fetchall()
+        for tid, cap in rows:
+            if cap in permitted:
+                try:
+                    results.append(self._view(db, user, tid, memo=memo))
+                except PermissionError:
+                    continue
+        return dict(
+            proposals=results,
+            disabled=self.disabled(db),
+            manual="Open the case for ordinary human work.",
+            next_after=rows[-1][0] if len(rows) == 50 else None,
+        )
 
     def rai_metrics(self, user, window_start, window_end, replay=None):
         """RAI metric counts rebuilt from the persisted audit events, so a restart needs no in-memory state.
@@ -2674,7 +2683,7 @@ class Assistants:
         bounds = rai_metrics.parse_window(window_start, window_end)
         if bounds is None:
             return rai_metrics.reconstruct([], window_start=window_start, window_end=window_end)
-        with self.transaction() as db:
+        with self._read_connection() as db:
             rows = db.execute(
                 "SELECT id,task_id,at,body FROM assistant_events WHERE at>=? AND at<? ORDER BY at,id",
                 (bounds[0].timestamp(), bounds[1].timestamp()),
