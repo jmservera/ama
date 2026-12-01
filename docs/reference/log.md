@@ -15841,3 +15841,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2599 live-size listing profile (Refs #2599)
 
 * Added [issue-2599-realistic-profile-2026-12-01.md](research/issue-2599-realistic-profile-2026-12-01.md) with its evidence folder: generator-built 50-task, 46-case dataset, cProfile hot function in the out-of-scope visibility scan, fix, span-only `listing.views.*` stages; live criteria left unproven stated.
+
+
+## [2026-12-01] add | Issue 2599 live re-measure on revision 0000279 (Refs #2599)
+
+* Added [issue-2599-live-remeasure-0000279-2026-12-01.md](research/issue-2599-live-remeasure-0000279-2026-12-01.md) with its evidence folder: six live proposals calls (2.10 to 2.45 s), App Insights sub-stage timings, rai-metrics still blocked, per-criterion table.
