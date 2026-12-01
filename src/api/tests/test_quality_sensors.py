@@ -1872,6 +1872,35 @@ class ListingReadCount(Seed, ta.Base):
             self.counted_listing()
         self.assertLessEqual(consent.call_count, 2 * len(self.HOMES))
 
+    def test_task_staff_case_and_history_reads_are_batched(self) -> None:
+        self.seed_homes()
+        result, statements = self.counted_listing()
+        tasks = len(result["proposals"])
+        self.assertGreaterEqual(tasks, len(self.HOMES) * 4)
+
+        def count(fragment: str) -> int:
+            return sum(1 for s in statements if fragment in s)
+
+        self.assertEqual(count("FROM assistant_tasks WHERE id="), 0)
+        self.assertEqual(count("FROM assistant_events"), 1)
+        self.assertEqual(count("FROM staff WHERE"), 1)
+        self.assertLessEqual(count("FROM cases WHERE id="), len(self.HOMES))
+        # 225 statements for these 20 tasks before the batching.
+        self.assertLessEqual(len(statements), 140, len(statements))
+
+    def test_batched_views_match_the_single_task_view_including_long_history(self) -> None:
+        self.seed_homes()
+        first = self.service.listing(self.pm)["proposals"][0]
+        with self.service.transaction() as db:
+            for i in range(60):
+                self.service.event(db, first["id"], kind="note", note=f"n{i}")
+        listed = {p["id"]: p for p in self.service.listing(self.pm)["proposals"]}
+        self.assertEqual(len(listed[first["id"]]["provenance"]), 50)
+        self.assertGreater(listed[first["id"]]["history_count"], 60)
+        self.assertIsNotNone(listed[first["id"]]["history_next_offset"])
+        for tid, view in listed.items():
+            self.assertEqual(self.service.detail(self.pm, tid), view, tid)
+
     def test_a_declined_control_still_withholds_that_homes_readings(self) -> None:
         self.seed_homes(declined="ZF-2")
         result, _ = self.counted_listing()
