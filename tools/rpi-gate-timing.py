@@ -510,12 +510,19 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"| {arm} | {len(item['receipts'])} | {item['span_median']} | "
             f"{item['span_min']} | {item['span_max']} | {item['retries']} |"
         )
+    before_groups = report["before"]["group_wall_median"]
+    after_groups = report["after"]["group_wall_median"]
     lines += [
         "",
         f"Median span delta (after minus before): {report['span_median_delta']} s",
         "",
-        report["note"],
+        "| Group | Before median (s) | After median (s) | Delta (s) |",
+        "| --- | --- | --- | --- |",
     ]
+    for group in sorted(before_groups.keys() & after_groups.keys()):
+        delta = round(after_groups[group] - before_groups[group], 1)
+        lines.append(f"| {group} | {before_groups[group]} | {after_groups[group]} | {delta} |")
+    lines += ["", report["note"]]
     return "\n".join(lines)
 
 

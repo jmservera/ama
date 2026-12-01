@@ -385,6 +385,8 @@ class CompareTests(unittest.TestCase):
         self.assertIn("| before | 2 | 110.0 | 100.0 | 120.0 | 0 |", out)
         self.assertIn("| after | 2 | 85.0 | 80.0 | 90.0 | 0 |", out)
         self.assertIn("delta (after minus before): -25.0 s", out)
+        self.assertIn("| Group | Before median (s) | After median (s) | Delta (s) |", out)
+        self.assertIn("| g | 110.0 | 85.0 | -25.0 |", out)
         code, out = markdown(self.arm("b", [100]), self.arm("a", [80, 90]))
         self.assertEqual(code, 3)
         self.assertIn("Verdict: NONCOMPARABLE", out)
