@@ -15,7 +15,12 @@ still requires the full external gate and exact-head assessment.
 
 [.copilot-tracking/plans/2026-12-01/grounding-publication-plan.md](../../plans/2026-12-01/grounding-publication-plan.md)
 
-## P04-T01: Bounded independent coverage and retained evidence
+## Completed Work
+
+The following records completed portions of P04. Both full task markers remain
+open for the explicitly named independent and publication requirements.
+
+### P04-T01: Bounded independent coverage and retained evidence
 
 The same reviewer has only the worker snapshot, release binding, no-case profile
 boundary and two corrected paths to assess, with a 12-call/five-minute bound.
@@ -32,7 +37,7 @@ It records zero violations and 20 passing rules in each of three synthetic
 states. It is not whole-application accessibility acceptance or serving-model
 quality evidence. Existing native calibration receipts remain unchanged.
 
-## P04-T02: Publication prerequisites
+### P04-T02: Publication prerequisites
 
 Docker 29.9.3 responds. Missing tools were restored into task-private prefixes:
 Python 3.12.16, checksum-pinned actionlint 1.7.7, official-package ShellCheck

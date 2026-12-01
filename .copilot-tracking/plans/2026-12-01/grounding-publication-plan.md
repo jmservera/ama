@@ -26,23 +26,10 @@ currently on PATH.
 
 ## Phase Checklist
 
-P04 retains the application connections and corrected behaviours. Hosted CI
-also requires registering the native-format fixtures and reading their nested
-synthetic marker without excluding any payload from privacy scans.
-
-### After
-
-```mermaid
-flowchart LR
-  V["Public-payload checker (P04)"] --> R["Fixture registries (P04)"]
-  V --> D["Native evaluation fixtures (P04 labels only)"]
-  P["Publication decision (P04)"] --> E["Validation evidence (P04)"]
-  style V stroke-width:3px
-  style R stroke-width:3px
-  style D stroke-width:3px
-  style P stroke-width:3px
-  style E stroke-width:3px
-```
+P04 changes the existing public-fixture provenance gate and publication evidence.
+Application connections remain unchanged. The gate registers native-format
+fixtures and reads their nested synthetic marker without excluding payloads
+from recursive privacy scans.
 
 <!-- rpi:phase id=P04 -->
 ### [ ] P04: Complete bounded coverage and publication
@@ -53,8 +40,7 @@ Goals:
 Dependencies:
 * Completed P03 local corrections and owner canvas selection FB-002.
 
-Changes in the map: public-payload checker, fixture registries, explicit fixture
-labels, validation evidence and publication decision.
+Changes in the map: public-fixture provenance gate and publication evidence.
 
 <!-- rpi:task id=P04-T01 -->
 #### [ ] P04-T01: Complete named independent source coverage
