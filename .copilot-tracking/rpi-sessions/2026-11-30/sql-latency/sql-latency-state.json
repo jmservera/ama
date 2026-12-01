@@ -1,0 +1,47 @@
+{
+  "task_id": "sql-latency",
+  "task_slug": "sql-latency",
+  "session_name": "SQL latency investigation",
+  "parent_task": null,
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Implement",
+  "status": "active",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-11-30/sql-latency-research.md",
+    "plan": ".copilot-tracking/plans/2026-11-30/sql-latency-plan.md",
+    "critique": ".copilot-tracking/reviews/plans/2026-11-30/sql-latency-plan-critique.md",
+    "changes": ".copilot-tracking/changes/2026-11-30/sql-latency-changes.md",
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-11-30/sql-latency-research.md"],
+    "plan": [".copilot-tracking/plans/2026-11-30/sql-latency-plan.md"],
+    "critique": [".copilot-tracking/reviews/plans/2026-11-30/sql-latency-plan-critique.md"],
+    "changes": [".copilot-tracking/changes/2026-11-30/sql-latency-changes.md"],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "Investigate trace 77bc5ae1eb35f16cd5ac7904df37487f, current and historical SQL latency, application queries and IoT pressure; implement and validate an evidence-supported fix. No destructive data changes, infrastructure deployment, shared-system writes or remote push without required confirmation."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "User selected end-to-end at intake."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "End-to-end intake selection."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "End-to-end intake selection."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "End-to-end intake selection."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "End-to-end intake selection."},
+    {"decision": "Planning critique", "status": "standard", "evidence": "Session default."},
+    {"decision": "Review step", "status": "run", "evidence": "Session default."},
+    {"decision": "Subagent use", "status": "auto", "evidence": "Default direct investigation; use helpers only for substantial independent context."},
+    {"decision": "Canvas", "status": "current", "evidence": "instanceId rpi-sql-latency; handle 2MPA; extensionId plugin:hve-core:rpi-workflow."},
+    {"decision": "Correction scope", "status": "indexed-sql", "evidence": "User selected indexed-sql after the 8.249-second live witness query reproduction; defer storage separation."},
+    {"decision": "Main integration", "status": "authorized", "evidence": "User selected merge latest origin/main into this topic and continue validation; no push or live migration authorization."},
+    {"decision": "Full local gate", "status": "do-not-run", "evidence": "User explicitly said don't run the full gate locally by now; rely in ci/cd. No full gate started."},
+    {"decision": "PR publication", "status": "authorized", "evidence": "User explicitly requested create a PR for it. Publish this topic to origin/main for CI/CD; no live migration, deployment or merge authority."},
+    {"decision": "Live Azure deployment and parallel mssql CI", "status": "authorized", "evidence": "User explicitly directed: deploy the changes to azure, then apply 2 and push to test before merging."}
+  ],
+  "blockers": [
+    {"id": "B3", "summary": "PR #2638 awaits hosted CI/CD on the pushed parallel-mssql + ledger-index head and owner merge decision.", "resolution": "Observe hosted CI/CD on PR #2638 before merging."}
+  ],
+  "next_action": {"phase": "Implement", "action": "Live deployment (revision 0000267 + job-live-receiver) and live witness index migration verified (8.249s -> 0.0088-0.0386s; SQL CPU 83.75-89.5% -> 4.0-9.75%). Push parallel mssql CI optimization to PR #2638 and verify hosted CI/CD."},
+  "prioritized_follow_ups": []
+}

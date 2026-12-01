@@ -321,18 +321,25 @@ class TelemetryTests(unittest.TestCase):
         self.assertIn("The funding step.", str(on["gen_ai.output.messages"]))
 
     def test_sql_driver_error_records_number_state_and_scrubbed_message(self) -> None:
+        driver_exc: type[Exception]
         try:
             import mssql_python
-        except ModuleNotFoundError:
-            self.skipTest("mssql_python is not installed")
 
-        error = mssql_python.ProgrammingError(
+            driver_exc = mssql_python.ProgrammingError
+        except ModuleNotFoundError:
+            driver_exc = type(
+                "ProgrammingError",
+                (Exception,),
+                {"__module__": "mssql_python.exceptions"},
+            )
+
+        error = driver_exc(
             "Driver Error: bad",
             "DDBC Error: [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid object "
             "name 'dbo.cases'. Value 'jane@example.org' (42S02) (208) (SQLExecDirectW)",
         )
         with capture_telemetry() as captured:
-            with self.assertRaises(mssql_python.ProgrammingError):
+            with self.assertRaises(driver_exc):
                 with telemetry.operation("db.transaction"):
                     raise error
             (span,) = captured.spans.get_finished_spans()
@@ -341,7 +348,7 @@ class TelemetryTests(unittest.TestCase):
         message = str(attrs["exception.message"])
         self.assertIn("dbo.cases", message)
         self.assertNotIn("jane", message)
-        self.assertTrue(str(span.status.description).endswith("sql_208"))
+        self.assertTrue((span.status.description or "").endswith("sql_208"))
         self.assertTrue(str(attrs["zf.error.branch"]).startswith("test_telemetry.py"))
 
     def test_stage_is_a_span_only_timing_with_a_closed_vocabulary(self) -> None:

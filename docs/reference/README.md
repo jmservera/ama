@@ -465,6 +465,14 @@ bound download allocation and every serialized page and correct the active
 Blob runbook without rewriting historical tag receipts. Prior exact-head
 receipts remain historical; fresh local and hosted evidence is separate.
 
+The [SQL latency diagnosis and sensor witness migration](../../src/core/README.md#sensor-witness-lookup-latency-and-migration-2026-11-30)
+records the 8.249-second empty JSON lookup, roughly 296,000 delivery rows,
+receiver-correlated SQL CPU pressure and shared-lock effects. Owner-authorized
+rollout to `ca-cutover-test-demo-api--0000267` and `job-live-receiver` plus
+live updatable-ledger migration cut the live witness miss to 0.0088-0.0386
+seconds and receiver-window SQL CPU from 83.75-89.5% to 4.0-9.75%. Table/Blob
+separation remains deferred.
+
 For #185, the proposed (pending owner confirmation) [simulated-device credential lifecycle](./research/iot-sensor-analytics-research-plan.md)
 decision records individual enrolment with one X.509 identity per simulated home,
 Key Vault references only, and owner-run rotation and teardown. Implementation is

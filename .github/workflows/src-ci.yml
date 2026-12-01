@@ -2,7 +2,7 @@ name: Source projects CI
 
 on:
   pull_request:
-    paths: ["src/**", "infra/**", "tools/rpi-checks.py", "tools/test_rpi_checks.py", "tools/ci-affected.py", "tools/test_ci_affected.py", "tools/install-actionlint.py", "tools/test_install_actionlint.py", "tools/backlog-sync.py", "tools/test_backlog_sync.py", "tools/rename-zava*", "docs/reference/research/retrofit-synthetic-data/**", "docs/reference/research/chat-memory-dpia.md", "docs/reference/research/ux/customer-journeys/residents.md", "support/synthetic-data/**", ".github/workflows/src-ci.yml", ".github/workflows/src-deploy.yml", ".github/workflows/infra-plan.yml"]
+    paths: ["src/**", "infra/**", "tools/rpi-checks.py", "tools/test_rpi_checks.py", "tools/ci-affected.py", "tools/test_ci_affected.py", "tools/ci-mssql-parallel.py", "tools/test_ci_mssql_parallel.py", "tools/install-actionlint.py", "tools/test_install_actionlint.py", "tools/backlog-sync.py", "tools/test_backlog_sync.py", "tools/rename-zava*", "docs/reference/research/retrofit-synthetic-data/**", "docs/reference/research/chat-memory-dpia.md", "docs/reference/research/ux/customer-journeys/residents.md", "support/synthetic-data/**", ".github/workflows/src-ci.yml", ".github/workflows/src-deploy.yml", ".github/workflows/infra-plan.yml"]
   workflow_dispatch:
 
 permissions:
@@ -274,11 +274,13 @@ jobs:
         run: |
           python -m unittest discover -s tools -p test_rpi_checks.py -v
           python -m unittest discover -s tools -p test_ci_affected.py -v
+          python -m unittest discover -s tools -p test_ci_mssql_parallel.py -v
           python -m unittest discover -s tools -p test_backlog_sync.py -v
           python -m unittest discover -s tools -p test_install_actionlint.py -v
-          ruff check --isolated --select E,F,I,B,UP --target-version py312 --line-length 100 tools/rpi-checks.py tools/test_rpi_checks.py tools/ci-affected.py tools/test_ci_affected.py tools/test_backlog_sync.py tools/install-actionlint.py tools/test_install_actionlint.py
-          ruff format --isolated --line-length 100 --check tools/rpi-checks.py tools/test_rpi_checks.py tools/ci-affected.py tools/test_ci_affected.py tools/test_backlog_sync.py tools/install-actionlint.py tools/test_install_actionlint.py
+          ruff check --isolated --select E,F,I,B,UP --target-version py312 --line-length 100 tools/rpi-checks.py tools/test_rpi_checks.py tools/ci-affected.py tools/test_ci_affected.py tools/ci-mssql-parallel.py tools/test_ci_mssql_parallel.py tools/test_backlog_sync.py tools/install-actionlint.py tools/test_install_actionlint.py
+          ruff format --isolated --line-length 100 --check tools/rpi-checks.py tools/test_rpi_checks.py tools/ci-affected.py tools/test_ci_affected.py tools/ci-mssql-parallel.py tools/test_ci_mssql_parallel.py tools/test_backlog_sync.py tools/install-actionlint.py tools/test_install_actionlint.py
           mypy --strict tools/rpi-checks.py tools/test_rpi_checks.py
+          mypy --strict tools/ci-mssql-parallel.py tools/test_ci_mssql_parallel.py
           mypy --ignore-missing-imports tools/test_backlog_sync.py tools/backlog-sync.py
           mypy --strict tools/install-actionlint.py tools/test_install_actionlint.py
       - name: Branding migration regressions
@@ -324,6 +326,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: src/api/requirements.txt
       - name: Install driver system libraries
         run: sudo apt-get update && sudo apt-get install -y libltdl7 libkrb5-3
       - name: Install pinned driver
@@ -339,7 +343,8 @@ jobs:
           ZF_SQL_TRUST_CERT: "1"
         run: |
           cd src/api
-          PYTHONPATH=tests:../core/tests:../agents/tests python3 -m unittest test_mssqlstore test_lawstore.MssqlStoreTests \
+          PYTHONPATH=tests:../core/tests:../agents/tests python3 ../../tools/ci-mssql-parallel.py --workers 4 \
+            test_mssqlstore test_lawstore.MssqlStoreTests \
             test_assistants.MssqlContractTests test_assistants.MssqlReviewTests \
             test_assistants.MssqlDurabilityTests test_assistants.MssqlApiTests \
             test_assistants.MssqlLedgerTests test_resident_aoai_sql.AccountingSqlTests

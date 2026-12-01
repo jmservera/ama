@@ -2284,10 +2284,13 @@ class MssqlFixture:
         from zava_forward.core.mssqlstore import _Conn, connection_string
         if os.environ.get("ZF_SQL_SERVER") not in ("localhost", "127.0.0.1", "sql"):
             raise ValueError("Assistant SQL tests require the local disposable SQL service, never Azure SQL.")
-        self.sql_env = dict(os.environ, ZF_SQL_DATABASE="zf_test_assistants")
+        database = os.environ.get("ZF_ASSISTANTS_TEST_DB") or "zf_test_assistants"
+        if not re.fullmatch(r"\w+", database):
+            raise ValueError("Invalid ZF_ASSISTANTS_TEST_DB identifier.")
+        self.sql_env = dict(os.environ, ZF_SQL_DATABASE=database)
         master = _Conn(connection_string(dict(self.sql_env, ZF_SQL_DATABASE="master")))
         try:
-            master.execute("IF DB_ID(N'zf_test_assistants') IS NULL CREATE DATABASE zf_test_assistants")
+            master.execute(f"IF DB_ID(N'{database}') IS NULL CREATE DATABASE [{database}]")
         finally:
             master.close()
         db = _Conn(connection_string(self.sql_env))
@@ -2336,13 +2339,17 @@ class MssqlLedgerTests(Base):
         from zava_forward.core.mssqlstore import _Conn, connection_string
         if os.environ.get("ZF_SQL_SERVER") not in ("localhost", "127.0.0.1", "sql"):
             raise ValueError("Ledger tests require the local disposable SQL service, never Azure SQL.")
-        self.sql_env = dict(os.environ, ZF_SQL_DATABASE="zf_test_assistants_ledger")
+        base_db = os.environ.get("ZF_ASSISTANTS_TEST_DB") or "zf_test_assistants"
+        if not re.fullmatch(r"\w+", base_db):
+            raise ValueError("Invalid ZF_ASSISTANTS_TEST_DB identifier.")
+        self.ledger_db = f"{base_db}_ledger"
+        self.sql_env = dict(os.environ, ZF_SQL_DATABASE=self.ledger_db)
         master = _Conn(connection_string(dict(self.sql_env, ZF_SQL_DATABASE="master")))
         try:
-            master.execute("IF DB_ID(N'zf_test_assistants_ledger') IS NOT NULL "
-                           "BEGIN ALTER DATABASE zf_test_assistants_ledger SET SINGLE_USER WITH ROLLBACK IMMEDIATE; "
-                           "DROP DATABASE zf_test_assistants_ledger; END")
-            master.execute("CREATE DATABASE zf_test_assistants_ledger WITH LEDGER=ON")
+            master.execute(f"IF DB_ID(N'{self.ledger_db}') IS NOT NULL "
+                           f"BEGIN ALTER DATABASE [{self.ledger_db}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; "
+                           f"DROP DATABASE [{self.ledger_db}]; END")
+            master.execute(f"CREATE DATABASE [{self.ledger_db}] WITH LEDGER=ON")
         finally:
             master.close()
         super().setUp()
@@ -2373,16 +2380,17 @@ class MssqlLedgerTests(Base):
 
     def test_existing_updatable_ledger_event_table_fails_closed_without_dropping(self):
         from zava_forward.core.mssqlstore import _Conn, connection_string
+        invalid_db = f"{self.ledger_db}_invalid"
         # Create the earlier bad shape before this service's first migration.
         master = _Conn(connection_string(dict(self.sql_env, ZF_SQL_DATABASE="master")))
         try:
-            master.execute("IF DB_ID(N'zf_test_assistants_ledger_invalid') IS NOT NULL "
-                           "BEGIN ALTER DATABASE zf_test_assistants_ledger_invalid SET SINGLE_USER WITH ROLLBACK IMMEDIATE; "
-                           "DROP DATABASE zf_test_assistants_ledger_invalid; END")
-            master.execute("CREATE DATABASE zf_test_assistants_ledger_invalid WITH LEDGER=ON")
+            master.execute(f"IF DB_ID(N'{invalid_db}') IS NOT NULL "
+                           f"BEGIN ALTER DATABASE [{invalid_db}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; "
+                           f"DROP DATABASE [{invalid_db}]; END")
+            master.execute(f"CREATE DATABASE [{invalid_db}] WITH LEDGER=ON")
         finally:
             master.close()
-        env = dict(self.sql_env, ZF_SQL_DATABASE="zf_test_assistants_ledger_invalid")
+        env = dict(self.sql_env, ZF_SQL_DATABASE=invalid_db)
         from zava_forward.core.mssqlstore import MssqlStore
         store = MssqlStore(str(self.seed), env=env, state_dir=str(self.root))
         self.addCleanup(store.db.close)

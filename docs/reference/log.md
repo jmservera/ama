@@ -15800,6 +15800,31 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2600-release-records-live-2026-11-30.md](research/issue-2600-release-records-live-2026-11-30.md): live admission denies constructed-fixture records, so none were seeded; `demo_release` builder and tests added; Programme Manager not added to briefing or read_document; OTLP spans proven in the workspace tables.
 
+## [2026-11-30] query | Slow SQL sensor witness lookup
+
+* Filed the [trace-led diagnosis and additive migration](../../src/core/README.md#sensor-witness-lookup-latency-and-migration-2026-11-30)
+  and updated the index. The exact empty witness lookup took 8.249 seconds
+  against approximately 296,222 deliveries; ingestion scans while holding the
+  global writer lock. SQL CPU pressure correlates with receiver runs.
+* The owner selected indexed SQL now rather than telemetry storage separation.
+  Source and disposable-database validation are distinct from a live rollout;
+  no live migration, exclusive CPU attribution or recovered endpoint latency
+  is claimed.
+
+## [2026-11-30] query | Live sensor witness index rollout and parallel SQL CI
+
+* Deployed owner-authorized images to `ca-cutover-test-demo-api--0000267` and
+  `job-live-receiver` after adapting `sensor_delivery` witness indexing for
+  Azure SQL updatable ledger tables (nullable physical `sensor_lookup` column,
+  chunked backfill and statistics update, documented in the
+  [core sensor guide](../../src/core/README.md#sensor-witness-lookup-latency-and-migration-2026-11-30)
+  and knowledge-base index).
+* Live Azure SQL verification recorded `0` remaining `NULL` accepted rows,
+  empty witness lookups at 0.0386, 0.0088 and 0.0206 seconds (down from 8.249
+  seconds), and receiver-window SQL CPU at 4.0-9.75% (down from 83.75-89.5%).
+* Added `tools/ci-mssql-parallel.py` and `tools/test_ci_mssql_parallel.py` so
+  the `mssql` workflow job runs its 362 SQL Server tests across four isolated
+  databases in parallel without changing the workflow check name.
 ## [2026-11-30] add | Issue 2202 evening live proof (Refs #2202)
 
 * Added [issue-2202-live-2026-11-30-r2.md](research/issue-2202-live-2026-11-30-r2.md): read-only re-proof on the head-commit API image; per-criterion table; simulator job failing since 21:52 UTC and write-lock stalls recorded as open items.

@@ -319,6 +319,99 @@ held-out cases, and `time_released_minutes` stays capacity-only unless finance
 confirms a cash saving. Synthetic offline passage is engineering evidence only
 and never grants live release, OQ-018 fairness clearance or live spend authority.
 
+## Sensor witness lookup latency and migration (2026-11-30)
+
+Trace `77bc5ae1eb35f16cd5ac7904df37487f` took 100.923 seconds; its five
+database transaction spans totalled 34.256 seconds. These spans include
+connection creation, the global `zavaforward_write` lock, queries and commit.
+They are not individual SQL statement timings.
+
+Read-only diagnostics found about 296,222 deliveries and 260,775 readings in
+the Standard S3 (100 DTU) database. The accepted-witness query parsed JSON
+across the delivery table for each new reading. It took 8.249 seconds for a
+nonexistent sensor, against 0.021-0.053 seconds for indexed lookups on the same
+connection. SQL CPU was usually 81-92% around the trace and fell to roughly
+1.25-1.5% between receiver runs. This establishes a material ingestion
+bottleneck and shared-lock contention mechanism, not exclusive attribution of
+all CPU or the full request duration. Performance-state and SHOWPLAN permissions
+were unavailable; no permissions or networking were changed.
+
+The correction adds `ix_sensor_delivery_sensor` on accepted `ACCEPTED`
+witnesses. SQLite indexes the safe JSON sensor expression. Because the live
+Azure SQL `sensor_delivery` table is an updatable ledger table (which rejects
+computed columns), SQL Server adds a nullable physical `sensor_lookup
+NVARCHAR(20)` column, backfills existing accepted rows in 10,000-row batches so
+the global writer lock is not monopolized, refreshes index statistics, and seeks
+both backfilled and transitional `NULL` rows via `ix_sensor_delivery_sensor`
+while keeping the full JSON comparison as a residual predicate so a malformed
+longer identity cannot match by truncation. Invalid JSON remains safe to index.
+Full retained-reading and witness validation, consent, idempotency, timestamps
+and the global writer lock are unchanged.
+
+Fresh sensor configuration installs the index. Existing configured stores need
+an explicit migration; deploying application code alone does not establish that
+the index exists. Queries remain compatible with an unmigrated schema, but can
+still scan until migration. After the required release checks and owner-approved
+change window, an authorized SQL operator can run the following with the
+existing `ZF_SQL_*` settings and installed core SQL extra:
+
+```bash
+python3 - <<'PY'
+import os
+from zava_forward.core.sensor_consumer import SensorConsumer
+from zava_forward.core.sensor_sql import SensorMssqlConnector
+
+SensorConsumer(SensorMssqlConnector(os.environ)).migrate_witness_index()
+print("Sensor witness index installed.")
+PY
+```
+
+This connector opens only the required transaction; it does not initialize the
+application store, reseed cases, configure controls or reconcile consent.
+`migrate_witness_index()` is additive and idempotent on SQLite and SQL Server.
+For SQLite, call the same method on a consumer attached to the existing store.
+Index creation takes the normal writer lock and can block other work; arrange
+a controlled window and check receiver activity first.
+
+Owner-authorized live rollout (2026-11-30): `ca-cutover-test-demo-api--0000267`
+(`sha256:30713f04528df7663912d1692d134d999390c6cc7cc0b82164caac5ca67a6550`) and
+`job-live-receiver`
+(`sha256:500f60bc3e23074c3863f510e34e756cbfa76e7ad14f2413c3b195a8b6907327`)
+were deployed in `ama`, and `migrate_witness_index()` installed and backfilled
+`ix_sensor_delivery_sensor` on the live updatable ledger table (`0` remaining
+`NULL` accepted rows). Live empty witness lookups dropped from 8.249 seconds to
+0.0386, 0.0088 and 0.0206 seconds; live sensor witness hits took 0.0205, 0.0089
+and 0.0143 seconds; and database `cpu_percent` during the 23:00 UTC
+`job-live-receiver-29934660` window dropped to 4.0-9.75% (compared with
+83.75-89.5% at the end of the preceding unindexed `job-live-receiver-29934630`
+window).
+
+Verify the enabled index in `sys.indexes`/`sys.index_columns` (SQL Server) or
+`PRAGMA index_list(sensor_delivery)` (SQLite), then remeasure the exact
+nonexistent-sensor lookup and representative employee endpoints during a
+comparable receiver run. The intended live miss is below 0.5 seconds and at
+least 10 times faster.
+
+On disposable local SQL Server 2022 (`WITH LEDGER = ON`, matching live
+`UPDATABLE_LEDGER_TABLE`) with 296,222 synthetic deliveries, three unindexed
+misses took 3122.507, 1000.764 and 996.929 ms. After `migrate_witness_index()`,
+indexed misses took 24.888, 17.008 and 17.556 ms. The 58 consumer/live-envelope
+tests passed on SQLite and real SQL Server, including indexed access, repeated
+migration and post-index writes.
+
+An authorized rollback can drop only `ix_sensor_delivery_sensor`; on SQL Server
+leave `sensor_lookup` in place because updatable ledger tables do not drop
+columns. Both application versions retain query compatibility, with the original
+performance cost. Do not remove receipts, readings or controls. A later fresh
+configuration or explicit migration recreates the index.
+
+Sensor-local history validation still grows. A separately designed integrity
+checkpoint is needed before bounding it safely. If storage separation remains
+necessary, Table Storage offers sensor/time partition and row keys; Blob or
+Event Hubs Capture suits raw archival, but Blob alone is not an online sensor
+query index. Cross-store replay, recovery and consent consistency remain
+unimplemented design work.
+
 ## Retained sensor readings for employees and Quality evidence (Refs #1288, #107)
 
 `sensor_view` is a read-only, bounded view of retained synthetic `sensor_reading`
