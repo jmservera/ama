@@ -15920,3 +15920,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2600-live-round3-2026-12-01.md](./research/issue-2600-live-round3-2026-12-01.md):
   live `no_cited_items` on revision `0000290`, the priority prompt that never
   listed citable labels (local fix, not deployed) and the per-criterion table.
+## [2026-12-01] add | Issue 2684 recheck after PR 2685 (Refs #2684)
+
+* Added [issue-2684-recheck-2026-12-01.md](./research/issue-2684-recheck-2026-12-01.md):
+  the unsupported tokens, the `OTHER_CASE` rules-fallback bug, the fix (not
+  deployed) and the per-criterion table.
