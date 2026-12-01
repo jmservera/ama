@@ -31,6 +31,13 @@ composition tests, native Foundry boolean rubric registration, bounded opt-in
 judging and the recorded calibration limits. The worker continues to use the
 API-captured snapshot; it receives no new SQL/blob access.
 
+Rubric asset v3 distinguishes public provisions from exact bundle-status and
+workflow citations. Provision IDs/version/hash still match supplied sources;
+bundle/workflow text supports only its own notice or guidance, never law,
+case facts or approval. Historical v2 receipts remain unchanged. Contract
+reassessment replays saved raw model outputs with identical serving inputs;
+it is not fresh serving inference or evidence of improved model ability.
+
 ## Consumption provenance (#432)
 
 The worker installs an immutable root/attempt context inside the physical model

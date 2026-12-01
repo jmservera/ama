@@ -211,6 +211,50 @@ class ReferenceGroundingTests(unittest.TestCase):
         )
         self.assertEqual((reply["kind"], reply["reply"]), ("withheld", WITHHELD))
 
+    def test_application_reference_notice_has_one_supplied_status_citation(self) -> None:
+        for citations in ([PID], [PID, "reference/status"]):
+            with self.subTest(citations=citations):
+                draft = json.dumps(dict(answer=QUOTE, citations=citations))
+                tid = self.f.store.chat_create_thread(self.f.user)["id"]
+                reply = ChatPanel(
+                    self.f.iso, lambda *_, response=draft: response, references=self.f.references
+                ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
+                self.assertEqual(reply["kind"], "answer", reply)
+                self.assertEqual(
+                    [c["id"] for c in reply["citations"]], [f"reference/{PID}", "reference/status"]
+                )
+                self.assertIn(NOTICE, reply["reply"])
+                self.assertEqual(json.loads(reply["citations"][1]["text"])["notice"], NOTICE)
+
+    def test_partial_reference_caveat_does_not_relax_other_status_or_number_claims(self) -> None:
+        limitation = "This overview does not include the complete standard text."
+        original = self.f.references("general", "synthetic safety")
+        for completeness, citation, answer, expected in (
+            ("partial", PID, limitation, "answer"),
+            ("full", PID, limitation, "withheld"),
+            ("partial", "reference/status", limitation, "withheld"),
+            ("partial", "workflow/boundaries", limitation, "withheld"),
+            ("partial", PID, limitation + " The case is complete.", "withheld"),
+            ("partial", PID, "The case is verified.", "withheld"),
+            ("partial", PID, limitation + " The award is 999999.", "withheld"),
+            ("partial", PID, "The complete standard text is available.", "withheld"),
+        ):
+            with self.subTest(completeness=completeness, citation=citation, answer=answer):
+                bundle = copy.deepcopy(original)
+                bundle["sources"][0]["completeness"] = completeness
+                bundle["sources"][0]["currentness"] = "Dated reference; seek human review."
+                draft = json.dumps(dict(answer=answer, citations=[citation]))
+                tid = self.f.store.chat_create_thread(self.f.user)["id"]
+                reply = ChatPanel(
+                    self.f.iso,
+                    lambda *_, response=draft: response,
+                    references=lambda *_, value=bundle: value,
+                ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
+                self.assertEqual(reply["kind"], expected, reply)
+                if expected == "answer":
+                    self.assertIn(limitation, reply["reply"])
+                    self.assertEqual(reply["citations"][0]["id"], f"reference/{PID}")
+
     def test_reference_overflow_preserves_exact_case_prompt_limit(self) -> None:
         captured: list[tuple[str, str]] = []
 

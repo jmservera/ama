@@ -58,6 +58,18 @@ preserves the adverse result, the additional upload-filter restriction and
 proposed corrections. No model-quality uplift, expert approval or broad
 acceptance is claimed.
 
+The contract-only follow-up corrected bounded provision aliases, the cited
+partial-standard caveat and attribution of the application's own review
+notice. Rubric v3 classified six typed-citation controls as intended. Replaying
+the same six saved outputs, with no new serving calls, accepted 2/6 before
+notice attribution and 3/6 afterward. The original 1/6 remains unchanged.
+Different application/evaluator contracts prevent a model-uplift claim.
+SG-002 still generalizes beyond its source, SG-004 omits absent case/award
+evidence, and SG-005 overextends workflow guidance and misses limitations.
+The [reassessment analysis](../../../../src/agents/evals/staff-grounding-guide.md#contract-corrections-and-saved-output-reassessment-2026-12-01)
+links both native replays and their privacy-checked projection. One of the
+owner's ten newly authorized judge runs was used; nine remain unused.
+
 ## Prospective resident scope qualification (2026-10-23, #441)
 
 The original role challenges below remain dated research. New owner direction

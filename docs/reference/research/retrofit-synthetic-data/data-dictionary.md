@@ -379,6 +379,24 @@ regulatory sources or a scripted origin. The linked Foundry run retains the
 full evaluated payloads. This is not specialist-worker, legal or production
 acceptance evidence.
 
+The [contract reassessment](../../../../src/agents/evals/staff_grounding_contract_reassessment_v1.json)
+replays those same six raw outputs, asserting byte-identical serving inputs.
+It records the corrected `published` result beside `original_published`,
+original usage and response identifiers, replay/input hashes, runtime file
+hashes, dimension counts and native judge reasons. `new_serving_calls=0`;
+the retained token usage belongs to the original capture. The projection
+preserves the original 1/6 v2 pilot and the pre-notice 2/6 v3 replay separately
+from the final 3/6 v3 replay. These different application/rubric contracts do
+not isolate model improvement.
+
+The [v3 calibration receipt](../../../../src/agents/evals/staff_grounding_calibration_v3.json)
+contains six constructed typed-citation controls with their exact evaluated
+inputs and native results. All intended classifications matched: three valid
+controls accepted, three fabricated/overextended controls rejected. Those
+controls are not serving-model answers or additions to the 30-case corpus.
+Both reporting assets inherit their root synthetic scenario label; recursive
+privacy-pattern checks remain active.
+
 ### Chat and memory test fixtures (2026-10-15)
 
 `src/agents/tests/chat_fixture.py` (version `chat-fixture-v1`, seed 172) writes

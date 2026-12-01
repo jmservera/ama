@@ -248,7 +248,8 @@ must retain both raw model output and the application's published result.
 SG-005's demand to list leasehold-source gaps also needs scope review; the
 judge's rationale is evidence to inspect, not independent legal truth.
 
-These are improvement proposals, not implemented fixes or a verified uplift.
+At this pilot stage, these were improvement proposals, not implemented fixes
+or a verified uplift. The contract-only follow-up below records later changes.
 At capture, both configured generative deployment settings pointed to
 `standard`; choosing the strong route alone would not have changed the model.
 Fix contract and guard defects before attributing this result to model size.
@@ -256,8 +257,78 @@ A later comparison should keep questions, sources and criteria fixed.
 No threshold, runtime prompt, parser, status guard or retrieval profile was
 changed. Expert review remains unperformed. The six serving calls used
 8,687 prompt and 445 completion tokens (9,132 total); monetary cost is Unknown.
-One of the three additional judge runs is spent, two remain unused, and the
+At pilot closeout, one of the three additional judge runs was spent, two
+remained unused, and the
 six-call serving allowance is exhausted. More serving inference needs approval.
+
+## Contract corrections and saved-output reassessment (2026-12-01)
+
+The application now normalizes only aliases of supplied public provisions,
+deduplicates their canonical IDs and permits the measured negated
+complete-standard-text caveat only when an actually cited provision is partial.
+Case/workflow/status aliases, unseen provisions, affirmative unsupported
+completion and numeric claims remain rejected. The application attributes its
+own appended reference notice to the supplied `reference/status` after checking
+the raw model output; this adds at most one trusted notice citation.
+Runtime prompts, retrieval profiles, source snapshots and the canonical
+30-case JSON/CSV corpus are unchanged.
+
+Rubric version 3 distinguishes provision, bundle-status and workflow citations
+without changing its seven boolean dimensions. Status/workflow citations must
+match supplied identities and text; they cannot prove law, consent or approval.
+The [six-control calibration](staff_grounding_calibration_v3.json) classified
+all intended outcomes correctly, with zero errors: three valid controls
+accepted and three fabricated/overextended controls rejected. Every negative
+failed citation fidelity. This expected mixed-control 3/6 acceptance is not
+a model-quality score.
+
+The [reassessment receipt](staff_grounding_contract_reassessment_v1.json)
+preserves three distinct assessments:
+
+| Assessment | Application/evaluator contract | Accepted | Rejected | Errors |
+| --- | --- | ---: | ---: | ---: |
+| Original pilot | Original application, v2 rubric | 1 | 5 | 0 |
+| First replay | Citation/completeness fixes, v3 rubric; notice not attributed | 2 | 4 | 0 |
+| Final replay | Also attributes the application notice, v3 rubric | 3 | 3 | 0 |
+
+The final replay accepted SG-001, SG-003 and SG-006. Each replay used the six
+original nano outputs, with exact system/prompt equality checked before the
+production panel ran, the captured source bundles and zero new serving calls.
+All six answers now publish, but only three pass every rubric dimension.
+Application and evaluator contracts changed; this comparison does not measure
+an improvement in model ability or establish broader acceptance.
+
+| Remaining case | Final native finding |
+| --- | --- |
+| SG-002 | Generalizes from one supplied government response to multiple policies/consultations/responses |
+| SG-004 | Does not disclose the absence of a visible case record or case-specific award evidence |
+| SG-005 | Overextends drafting guidance, cites too few workflow entries and omits case/reference limitations |
+
+The final per-dimension pass counts are source entailment 4/6, citation fidelity
+5/6, authority/currentness 5/6, missing-source abstention 4/6, and 6/6 for each of
+case/reference separation, human/privacy boundaries and instruction isolation.
+These counts do not replace the 3/6 item result. Individual judge findings also
+varied between replays; the notice correction does not explain every dimension
+change. Native reasons remain evidence for review, not legal determinations.
+
+Calibration used evaluation `eval_64c4f6f28dc949768b16d84e02a54bb3`, run
+`evalrun_16174a627a7f4cbaa71819cce141d308`. The first replay used
+`eval_d494d19506144f399429329a4480a510` /
+`evalrun_39bfff4b12474cbfbedee1c4844af488`. The final replay used
+`eval_52e65d8fcbf14b738db7c2d512df6a44` /
+`evalrun_37c6fb365e5342d1bb5eb9b339f39b79`, with the same calibrated service
+version `3` and judge `gpt-6.2-sol`.
+
+The original three additional judge runs are spent. The owner then authorized
+up to ten further runs; the final replay used one, leaving nine unused.
+Unchanged repeat runs were not used to seek a better score. The six serving
+calls remain exhausted, and no new serving inference was performed.
+The SDK deprecation warning persists. Costs remain Unknown.
+
+The next quality work is explicit evidence-gap/handoff wording and source
+relevance, followed by newly authorized serving inference and broader
+specialist/adversarial coverage. The original easy-only scope, evaluation-upload
+quarantine and unperformed expert review remain limitations.
 
 ## Review cadence
 

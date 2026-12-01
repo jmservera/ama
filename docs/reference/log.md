@@ -15971,3 +15971,18 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   exhausted six-call serving allowance and two remaining additional judge
   runs. Runtime prompts, guards and rubric criteria are unchanged; proposed
   improvements have not been implemented or measured.
+
+## [2026-12-01] correction | Staff grounding contracts and native reassessment
+
+* Corrected supplied provision aliases, the cited partial-standard caveat and
+  attribution of the application's own reference notice, retaining the
+  case/role, status/number and human-approval boundaries.
+* Registered the [v3 typed-citation calibration](../../src/agents/evals/staff_grounding_calibration_v3.json)
+  and [saved-output reassessment](../../src/agents/evals/staff_grounding_contract_reassessment_v1.json).
+  All six calibration classifications matched. Native replays accepted 2/6
+  before notice attribution and 3/6 afterward, with zero errors or new serving
+  calls. The original 1/6 v2 pilot remains unchanged.
+* Updated the [analysis](../../src/agents/evals/staff-grounding-guide.md#contract-corrections-and-saved-output-reassessment-2026-12-01),
+  synthesis, dictionary and index. Different application/evaluator contracts
+  do not prove model uplift; three answer-quality gaps and the easy-only
+  Employee scope remain. One of ten newly authorized judge runs was used.

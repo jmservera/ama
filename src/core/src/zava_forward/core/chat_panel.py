@@ -7,9 +7,9 @@ provider code.
 
 * Every turn re-reads the user's role and the case through the user's own
   projection, so a revoked role or a case moved out of scope stops the next turn.
-* Citations name permitted case facts only. A reply is kept only when it cites at
-  least one of them; otherwise the panel abstains. With no case facts the model
-  is not called at all.
+* Citations name permitted case, workflow or reference sources. Bare public
+  provision IDs map only to supplied canonical reference keys. A reply needs
+  at least one permitted citation; with no sources the model is not called.
 * The channel has no tools and no write path. The reply is text with citations
   and a fixed label.
 * A model failure returns a workflow-only message; the ordinary case controls
@@ -21,6 +21,7 @@ provider code.
 * A status word or number in an answer that no cited source contains is withheld
   (lexical support check on listed status words and complete numeric tokens such as
   `40.5m`; an unlisted paraphrase or synonym can still pass, so it is not semantic grounding).
+  A narrow negative standard-text caveat is exempt only for a cited partial reference.
 * Refusal and action-claim checks are lexical, not semantic safety guarantees.
 """
 
@@ -668,11 +669,20 @@ def claim_tokens(text: str) -> set[str]:
     return tokens
 
 
-def unsupported_claims(answer: str, cited: list[str]) -> list[str]:
-    """Status words and numbers in the answer that no cited source contains (lexical)."""
+PARTIAL_REFERENCE_LIMITATION = re.compile(
+    r"(\bdoes not include the )complete( standard text\b)", re.I
+)
+
+
+def unsupported_claims(
+    answer: str, cited: list[str], *, partial_reference: bool = False
+) -> list[str]:
+    """Unsupported lexical claims, with a cited-partial-source-only limitation exception."""
     support: set[str] = set()
     for source in cited:
         support |= claim_tokens(source)
+    if partial_reference:
+        answer = PARTIAL_REFERENCE_LIMITATION.sub(r"\1\2", normalise_policy_text(answer))
     return sorted(claim_tokens(answer) - support)
 
 
@@ -696,9 +706,18 @@ def parse_reply(text: str, allowed: dict[str, str]) -> tuple[str, list[str]] | N
     cites = raw.get("citations")
     if not isinstance(cites, list):
         return None
-    kept = list(dict.fromkeys(c for c in cites if isinstance(c, str) and c in allowed))[
-        :MAX_CITATIONS
-    ]
+    aliases = {
+        key.removeprefix("reference/"): key
+        for key in allowed
+        if key.startswith("reference/") and key != "reference/status"
+    }
+    kept = list(
+        dict.fromkeys(
+            c if c in allowed else aliases[c]
+            for c in cites
+            if isinstance(c, str) and (c in allowed or c in aliases)
+        )
+    )[:MAX_CITATIONS]
     answer = raw["answer"].strip()
     if not answer or not kept:
         return None
@@ -1282,6 +1301,14 @@ class ChatPanel:
                         unsupported = unsupported_claims(
                             parsed[0],
                             [sources[c] for c in parsed[1]] + ([case_id] if case_id else []),
+                            partial_reference=bool(
+                                reference_bundle
+                                and any(
+                                    source["completeness"] == "partial"
+                                    and f"reference/{source['id']}" in parsed[1]
+                                    for source in reference_bundle["sources"]
+                                )
+                            ),
                         )
                         if cite_withheld or iso._withheld(user, thread, parsed[0]):
                             kind, text = "withheld", WITHHELD
@@ -1300,10 +1327,14 @@ class ChatPanel:
                             kind, text = "withheld", UNGROUNDED
                             receipt["withhold_reason"] = unsupported_reason(unsupported)
                         else:
-                            kind, (text, cites) = (
-                                "answer",
-                                (visible_notice(redact(parsed[0])[0], parsed[1]), parsed[1]),
-                            )
+                            kind, cites = "answer", parsed[1]
+                            text = visible_notice(redact(parsed[0])[0], cites)
+                            if (
+                                any(c.startswith("reference/") for c in cites)
+                                and "reference/status" in sources
+                                and "reference/status" not in cites
+                            ):
+                                cites = [*cites, "reference/status"]
         elif sources and not rules_first:
             kind, text = "fallback", FALLBACK
         source = None

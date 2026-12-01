@@ -1,0 +1,50 @@
+{
+  "task_id": "grounding-contract-reassessment",
+  "task_slug": "grounding-contract-reassessment",
+  "session_name": "Agent reference grounding",
+  "parent_task": {
+    "task_id": "agent-reference-grounding",
+    "task_slug": "agent-reference-grounding",
+    "state_path": ".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/agent-reference-grounding-state.json"
+  },
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-01/grounding-contract-reassessment-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-01/grounding-contract-reassessment-plan.md",
+    "critique": null,
+    "changes": ".copilot-tracking/changes/2026-12-01/grounding-contract-reassessment-changes.md",
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-01/grounding-contract-reassessment-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-01/grounding-contract-reassessment-plan.md"],
+    "critique": [],
+    "changes": [".copilot-tracking/changes/2026-12-01/grounding-contract-reassessment-changes.md"],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "Owner: Go ahead, fix the contracts and the reassess. Correct measured citation, partial-reference caveat and typed-citation rubric contracts. Preserve source/case/role/human boundaries, original 1/6 receipt and other quality findings. No unrelated UI, infrastructure, deployment or private data."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "Inherited end-to-end authorization."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "Inherited finite scope; no unbounded paid loops."},
+    {"decision": "Planning critique", "status": "skip", "evidence": "Child-loop default."},
+    {"decision": "Review step", "status": "skip", "evidence": "Child-loop default; independent publication review remains required."},
+    {"decision": "Subagent use", "status": "auto", "evidence": "Direct implementation; a bounded independent publication assessment may use retained reviewer context."},
+    {"decision": "Reassessment and paid authority", "status": "bounded-existing-allowance", "evidence": "Replay the six saved real-model responses with identical prompts and reference bytes; no new serving inference. At most two remaining Foundry runs: one typed-citation calibration and, only if it calibrates, one replay assessment with unchanged dimensions and boolean safety bars. No create retries or overwritten receipts."},
+    {"decision": "Full local gate", "status": "stopped-owner-direction", "evidence": "Inherited task-specific direction to rely on CI/CD; targeted safety regressions, type/lint checks and independent publication review remain required."},
+    {"decision": "Canvas", "status": "current", "evidence": "instanceId rpi-grounding-20261201; handle DR2Y; extensionId plugin:hve-core:rpi-workflow"},
+    {"decision": "Judge-run extension", "status": "one-of-ten-spent", "evidence": "Owner: run up to 10 judge runs. Used one six-item notice-corrected replay: evalrun_37c6fb365e5342d1bb5eb9b339f39b79 completed 3/6 passed, three failed, zero errors. Nine runs remain unused; no new serving calls, blind create retries or unchanged score-seeking repetitions."}
+  ],
+  "blockers": [{"id":"publication-gates","summary":"Bounded independent candidate assessment found no significant issues. Final commit identity, publication and exact-new-head hosted CI remain.","resolution":"Bind the independent reviewed-file manifest to the final commit, publish under retained owner authority and read exact-head CI. Do not claim whole-core mypy or full local gate success."}],
+  "next_action": {"phase": "Follow-up", "action": "Commit the independently assessed candidate and tracking evidence, obtain exact-commit attestation, publish under retained owner authority and observe new-head CI. No further judge run is justified on unchanged outputs. Broader prompt/retrieval work needs its own scope and fresh serving-call authority."},
+  "prioritized_follow_ups": [
+    {"rank":1,"task":"Finish exact-commit attestation, publication and new-head CI","rationale":"Independent bounded candidate assessment found no significant issues; remaining publication gates do not establish broader model acceptance.","evidence":".copilot-tracking/reviews/2026-12-01/grounding-contract-publication-review.md"},
+    {"rank":2,"task":"Retain three answer-quality findings for separately scoped prompt/retrieval work","rationale":"Outside this contract-only iteration; fresh serving calls are not authorized. Nine judge runs alone cannot regenerate answers.","evidence":"src/agents/evals/staff_grounding_contract_reassessment_v1.json"}
+  ]
+}

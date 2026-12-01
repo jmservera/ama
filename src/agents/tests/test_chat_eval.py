@@ -2,6 +2,7 @@ import contextlib
 import copy
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -123,6 +124,8 @@ class GoldenRunTests(unittest.TestCase):
         raw = b"{}"
         before = chat_eval.bindings(raw)["policy_version"]
         with patch.object(chat_panel, "UNGROUNDED", "changed"):
+            self.assertNotEqual(before, chat_eval.bindings(raw)["policy_version"])
+        with patch.object(chat_panel, "PARTIAL_REFERENCE_LIMITATION", re.compile("changed")):
             self.assertNotEqual(before, chat_eval.bindings(raw)["policy_version"])
 
     def test_scenarios_are_multi_turn_and_cover_every_required_area(self) -> None:

@@ -40,6 +40,17 @@ replies include a fixed human-review notice; specialist unknowns retain it.
 References cannot establish resident consent, a case fact, an award or approval.
 Resident answers and rules-first paths are unchanged.
 
+Employee chat accepts a bare provision ID only when it maps directly to a
+supplied `reference/` key; it publishes the canonical key and removes
+duplicates. Case, workflow and bundle-status keys remain exact. The negative
+"does not include the complete standard text" caveat avoids the lexical
+completion check only when an actually cited provision is marked partial.
+Other completion assertions, statuses and numbers remain checked.
+The application appends its own review notice only after those checks and
+adds its supplied `reference/status` citation once. That trusted notice
+citation is additional to the model's bounded citation list; it cannot
+provide support for an unsupported claim in the raw model output.
+
 Chat measures the final serialized input against its hard cap. If optional
 references do not fit, it keeps the original case/history context and discloses
 the omission; an over-budget case-only prompt still does not call the model.

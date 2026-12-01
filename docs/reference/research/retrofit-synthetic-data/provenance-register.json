@@ -87,6 +87,19 @@
   ],
   "datasets": [
     {
+      "id": "DS-STAFF-GROUNDING-CONTRACT-REASSESSMENT",
+      "name": "Saved staff-model outputs under corrected application and rubric contracts",
+      "visibility": "public",
+      "location": "src/agents/evals/staff_grounding_contract_reassessment_v1.json",
+      "validation": {
+        "root_label": true,
+        "exemption": "Replayed genuine answers to synthetic case-free questions, not fresh inference or resident records. The projection preserves native outcomes and omits source excerpts, full citation payloads and creator identity; all scalar scans remain active."
+      },
+      "sources": [],
+      "data_dictionary": "data-dictionary.md#chat-and-assistant-data",
+      "personal_data": "none; synthetic scenarios, public-source metadata and judge reasons"
+    },
+    {
       "id": "DS-STAFF-GROUNDING-MODEL-PILOT",
       "name": "Real-model responses to six synthetic staff-grounding questions",
       "visibility": "public",
