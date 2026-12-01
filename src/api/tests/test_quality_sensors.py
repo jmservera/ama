@@ -1834,7 +1834,7 @@ class MssqlHttp(ta.MssqlFixture, Http):
 
 
 class ListingReadCount(Seed, ta.Base):
-    """The proposals listing reads consent per home, not per task and not per sensor (issue 2599)."""
+    """The proposals listing reads consent per home, not per task or sensor (issue 2599)."""
 
     HOMES = ("ZF-1", "ZF-2", "ZF-3", "ZF-4", "ZF-5")
     SENSORS = 30
