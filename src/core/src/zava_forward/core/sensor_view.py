@@ -24,6 +24,7 @@ WINDOW_MAX = 12
 CONTEXT_MAX = 4
 SEAL_SECONDS = 21600
 CONTROL_MAX = 100
+CONTROL_BATCH = 500
 WINDOW_DAYS = 366
 CONTEXT_DAYS = 30
 FRESH_SECONDS = 900
@@ -213,14 +214,24 @@ def _controls(
         and marker["homes"].get(home_id, home_digest(())) == home_digest(indexed)
     )
     found: dict[str, Any] = {}
-    for sensor_id in sorted(set(indexed[:CONTROL_MAX]) | set(sensor_ids)):
-        row = db.execute(
-            "SELECT body FROM sensor_consumer_control WHERE sensor_id=?", (sensor_id,)
-        ).fetchone()
-        if row is None:
+    wanted = sorted(set(indexed[:CONTROL_MAX]) | set(sensor_ids))
+    bodies: dict[str, Any] = {}
+    # One keyed read per chunk instead of one per sensor: a home can hold CONTROL_MAX controls.
+    for start in range(0, len(wanted), CONTROL_BATCH):
+        chunk = wanted[start : start + CONTROL_BATCH]
+        for sensor_id, body in db.execute(
+            "SELECT sensor_id,body FROM sensor_consumer_control WHERE sensor_id IN ("
+            + ",".join("?" for _ in chunk)
+            + ")",
+            tuple(chunk),
+        ).fetchall():
+            bodies[str(sensor_id)] = body
+    for sensor_id in wanted:
+        body = bodies.get(sensor_id)
+        if body is None:
             complete = complete and sensor_id not in indexed
             continue
-        control = json.loads(str(row[0]))
+        control = json.loads(str(body))
         if control.get("home_id") != home_id:
             complete = complete and sensor_id not in indexed
             continue

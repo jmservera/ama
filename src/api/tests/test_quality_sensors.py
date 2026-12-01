@@ -365,7 +365,7 @@ class ReadModel(Seed, ta.Base):
                 self.assertIn("WHERE home_id=?", s)
                 self.assertTrue("FETCH NEXT" in s or "LIMIT" in s, s)
             else:
-                self.assertIn("WHERE sensor_id=?", s)
+                self.assertTrue("WHERE sensor_id=?" in s or "WHERE sensor_id IN (" in s, s)
         readings = [s for s in statements if "FROM sensor_reading" in s]
         self.assertTrue(readings)
         for s in readings:
@@ -1831,6 +1831,57 @@ class MssqlReadModel(ta.MssqlFixture, ReadModel):
 @MSSQL
 class MssqlHttp(ta.MssqlFixture, Http):
     pass
+
+
+class ListingReadCount(Seed, ta.Base):
+    """The proposals listing reads consent per home, not per task or sensor (issue 2599)."""
+
+    HOMES = ("ZF-1", "ZF-2", "ZF-3", "ZF-4", "ZF-5")
+    SENSORS = 30
+
+    def seed_homes(self, declined: str | None = None) -> None:
+        self.mock()
+        for home in self.HOMES:
+            for i in range(self.SENSORS):
+                self.controls[f"S-{home}-{i}"] = (home, "granted")
+        if declined:
+            self.controls[f"S-{declined}-0"] = (declined, "declined")
+        self.configure()
+        for home in self.HOMES:
+            self.add_readings(3, home, sensor=f"S-{home}-1")
+        self.service.scan()
+
+    def counted_listing(self) -> tuple[dict[str, Any], list[str]]:
+        statements: list[str] = []
+        with self.service._read_connection() as db:
+            raw = getattr(db, "conn", db)
+            raw.set_trace_callback(statements.append)
+            try:
+                result = self.service._listing(db, self.pm, None, "")
+            finally:
+                raw.set_trace_callback(None)
+        return result, statements
+
+    def test_control_reads_do_not_grow_with_sensors_or_tasks(self) -> None:
+        self.seed_homes()
+        result, statements = self.counted_listing()
+        self.assertGreaterEqual(len(result["proposals"]), len(self.HOMES) * 4)
+        control_reads = [s for s in statements if "FROM sensor_consumer_control WHERE" in s]
+        self.assertLessEqual(len(control_reads), 2 * len(self.HOMES), control_reads[:3])
+        with patch.object(sensor_view, "consent", wraps=sensor_view.consent) as consent:
+            self.counted_listing()
+        self.assertLessEqual(consent.call_count, 2 * len(self.HOMES))
+
+    def test_a_declined_control_still_withholds_that_homes_readings(self) -> None:
+        self.seed_homes(declined="ZF-2")
+        result, _ = self.counted_listing()
+        quality_tasks = {
+            p["case_id"]: p for p in result["proposals"] if p["capability"] == "quality-evidence"
+        }
+        self.assertEqual(
+            quality_tasks["ZF-2"]["snapshot"]["sources"]["sensors"]["state"], "consent-withheld"
+        )
+        self.assertEqual(quality_tasks["ZF-1"]["snapshot"]["sources"]["sensors"]["state"], "ok")
 
 
 class WithdrawnCanaryMatch(unittest.TestCase):

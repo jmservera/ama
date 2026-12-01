@@ -2386,7 +2386,7 @@ class Assistants:
                     else ev
                     for ev in body["provenance"]
                 ]
-        withheld = self._withhold_sensors(db, body)
+        withheld = self._withhold_sensors(db, body, once)
         if withheld:
             body["provenance"] = self._scrub_events(body["provenance"])
         role_withheld = tuple(
@@ -2466,21 +2466,27 @@ class Assistants:
             sensor_view.citations(sensors or {})
         )
 
-    def _sensors_granted(self, db, body):
-        """True when the captured readings may still be shown or sent: none captured, or consent is granted now."""
+    def _sensors_granted(self, db, body, once=None):
+        """True when the captured readings may still be shown or sent: none captured, or consent is granted now.
+
+        once, when given, reads each home's consent once per listing instead of once per task."""
         sensors = (body.get("snapshot") or {}).get("sources", {}).get("sensors")
         captured = sensor_view.citations(sensors or {})
         if body.get("capability") != "quality-evidence" or not captured:
             return True
         ids = {r["sensor_id"] for r in captured.values()}
         try:
-            return sensor_view.consent(db, body["case_id"], ids, self.mssql) == "granted"
+
+            def read():
+                return sensor_view.consent(db, body["case_id"], ids, self.mssql) == "granted"
+
+            return once(("consent", body["case_id"], frozenset(ids)), read) if once else read()
         except Exception:
             return False
 
-    def _withhold_sensors(self, db, body):
+    def _withhold_sensors(self, db, body, once=None):
         """Current-consent projection: stored records stay, but values, citations and derived text are not disclosed."""
-        if self._sensors_granted(db, body):
+        if self._sensors_granted(db, body, once):
             return False
         note = "Monitoring consent is not granted now; retained readings are withheld."
         stub = dict(
