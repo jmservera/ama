@@ -53,6 +53,7 @@ class AiBoundaryTests(unittest.TestCase):
                 c.get(section, {}).pop(field, None)
             for d in c.get("documents", []):
                 d.pop("summary", None)
+                d.pop("summary_from_exception", None)
         ranks = {cid: r["rank"] for cid, r in self.store._ranking().items()}
         return json.dumps(dict(cases=cases, ranks=ranks), sort_keys=True, default=str)
 
