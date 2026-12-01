@@ -1900,6 +1900,7 @@ or infra acceptance claimed.
 | [Issue 2192 live proof round 2 (#2192)](./research/issue-2192-live-r2-2026-11-21.md) | Live resident checkbox proof, home key mismatch with the employee view, fix and per-criterion table |
 | [Issue 2192 live proof round 3 (#2192)](./research/issue-2192-live-r3-2026-11-22.md) | Resident image rolled to revision 0000021; employee state follows the resident consent choice live; per-criterion table |
 | [Issue 2192 live proof round 4 (#2192)](./research/issue-2192-live-r4-2026-11-22.md) | Resident revision 0000024: employee sensor state follows the resident consent choice live; map and AI chat label recheck; per-criterion table |
+| [Issue 2601 live proof (#2601)](./research/issue-2601-live-2026-12-01.md) | Resident sensor-sharing opt-in returns 200 on revision 0000039, shows on the employee Home sensors tab and reverts to consent-withheld; one transient busy 503 during a concurrent deploy explained |
 | [Issue 2257 employee map fetch failure (#2257)](./research/issue-2257-mapfetch-live-2026-11-22.md) | Live probe, replica churn correlation and client retry proof; per-criterion table |
 | [Issue 2257 verify-fixed on revision 0000053 (#2257)](./research/issue-2257-verify-live-2026-11-22.md) | Re-verification that the deployed demo recovers from a dropped map read; per-criterion table |
 | [Issue 2257 live comparison on revision 0000054 (#2257)](./research/issue-2257-live-2026-11-23.md) | Dropped-connection recovery proven; a server 500 on fresh sessions found; sensor overlay hardening; per-criterion table |
@@ -1910,6 +1911,7 @@ or infra acceptance claimed.
 | [Issue 2600 release records, role decision and OTLP spans (#2600)](./research/issue-2600-release-records-live-2026-11-30.md) | Live admission needs a named approver; role decision; spans proven; per-criterion table |
 | [Issue 2599 SQL write-lock retry storm (#2599)](./research/issue-2599-sql-write-lock-retry-storm-2026-12-01.md) | Worker and scanner back-off, bounded requeue, agents standby explained; per-criterion table with live items unproven |
 | [Issue 2600 live provisioning, quarantine defect and spans (#2600)](./research/issue-2600-live-provisioning-2026-12-01.md) | Releases found in force, all four tasks dispatch, results quarantined by open suspension despite owner override; fix and per-criterion table |
+| [Issue 2600 post-deploy live re-check (#2600)](./research/issue-2600-live-postdeploy-2026-12-01.md) | Quarantine fix deployed on 0000271; funding draft and Read with AI show model text; briefing withheld by role; priority fails validation; spans; per-criterion table |
 | [Issue 2310 anonymous API 401 on revision 0000072 (#2310)](./research/issue-2310-live-2026-11-25-r72.md) | Code and tests pass; live browser-style API calls get 302 from platform auth; per-criterion table |
 | [Issue 2303 live rerun (#2303)](./research/issue-2303-live-2026-11-23/README.md) | Live 500 on revision 0000057, per-criterion table |
 | [Issue 2303 report latency profile and fix (#2303)](./research/issue-2303-report-latency-2026-11-25.md) | Handler profile, evaluation cache, local proof, per-criterion table |
