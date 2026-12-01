@@ -573,6 +573,14 @@ class _CrossCapabilityStoreMixin:
                 return dict(member)
         raise AssertionError(f"No staff fixture found for roles={roles!r}")
 
+    def test_constructed_mode_upload_defaults_to_synthetic_safe_derivative(self) -> None:
+        manager = self._staff_for_roles(["Retrofit Programme Manager"])
+        meta = {"source": "SYN", "source_version": "v1", "reason": "Synthetic fixture"}
+        with patch.dict(os.environ, {"ZF_DATA_PROCESSING": "constructed"}):
+            doc = self.store.add_document(manager, "ZF-1", "a.txt", "EPC", b"Synthetic.", meta)
+        test_self: Any = self
+        test_self.assertEqual(doc["ai_derivative"], "synthetic_safe")
+
     def test_retained_capabilities_never_approve_execute_rank_or_mutate_controlled_records(
         self,
     ) -> None:
