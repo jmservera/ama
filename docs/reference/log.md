@@ -15825,3 +15825,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2599 proposals listing consent reads (Refs #2599)
 
 * Added [issue-2599-proposals-listing-consent-reads-2026-12-01.md](research/issue-2599-proposals-listing-consent-reads-2026-12-01.md): per-task and per-sensor consent reads located and batched; local statement counts, live criteria left unproven stated.
+
+## [2026-12-01] add | Issue 2599 listing stage timing and batched reads (Refs #2599)
+
+* Added [issue-2599-proposals-listing-stage-timing-batched-reads-2026-12-01.md](research/issue-2599-proposals-listing-stage-timing-batched-reads-2026-12-01.md): span-only stage timing, batched task, staff, case and history reads (225 to 123 local statements); live criteria left unproven stated.

@@ -1612,7 +1612,16 @@ class Assistants:
         db.execute("INSERT INTO assistant_events (id, task_id, at, body) VALUES (?,?,?,?)",
                    (uuid.uuid4().hex, tid, self.now(db), canonical(body)))
 
-    def authorize(self, db, user, capability, case_id=None):
+    def authorize(self, db, user, capability, case_id=None, once=None):
+        """once, when given, reads each staff and case row once per listing; every check still runs per call."""
+
+        def raw_row(key, query, arg):
+            def read():
+                row = db.execute(query, (arg,)).fetchone()
+                return row[0] if row else None
+
+            return once(key, read) if once else read()
+
         if capability not in REGISTRY:
             raise ValueError("Unknown assistant.")
         if user.get("role") not in REGISTRY[capability]["roles"]:
@@ -1628,10 +1637,9 @@ class Assistants:
                 raise PermissionError("View-only access cannot use assistants.")
             bound = current.get("bound") if current else None
             if bound:
-                row = db.execute(
-                    "SELECT body FROM staff WHERE email=?", (str(bound.get("email")).lower(),)
-                ).fetchone()
-                staff = json.loads(row[0]) if row else None
+                email = str(bound.get("email")).lower()
+                raw = raw_row(("staff-row", email), "SELECT body FROM staff WHERE email=?", email)
+                staff = json.loads(raw) if raw else None
                 current = (
                     staff
                     if staff
@@ -1640,10 +1648,9 @@ class Assistants:
                     else None
                 )
         else:
-            row = db.execute(
-                "SELECT body FROM staff WHERE email=?", (user.get("email", "").lower(),)
-            ).fetchone()
-            current = json.loads(row[0]) if row else None
+            email = user.get("email", "").lower()
+            raw = raw_row(("staff-row", email), "SELECT body FROM staff WHERE email=?", email)
+            current = json.loads(raw) if raw else None
         if (
             not current
             or current.get("role") != user.get("role")
@@ -1664,10 +1671,10 @@ class Assistants:
             ids = current.get("case_ids")
             if ids is not None and case_id not in ids:
                 raise PermissionError("Case is outside your current scope.")
-            row = db.execute("SELECT body FROM cases WHERE id=?", (case_id,)).fetchone()
-            if row is None:
+            raw = raw_row(("case-row", case_id), "SELECT body FROM cases WHERE id=?", case_id)
+            if raw is None:
                 raise KeyError(case_id)
-            c = json.loads(row[0])
+            c = json.loads(raw)
             areas = current.get("areas")
             if areas is not None and c.get("home", {}).get("area") not in areas:
                 raise PermissionError("Case area is outside your current scope.")
@@ -2278,13 +2285,19 @@ class Assistants:
             tid = self._enqueue(db, capability, c, "reactive", user["email"])
         return self.detail(user, tid)
 
+    ROW_COLUMNS = "body,state,fence,owner,lease_until,attempts,not_before,revision"
+
     def _row(self, db, tid):
         row = db.execute(
-            "SELECT body,state,fence,owner,lease_until,attempts,not_before,revision FROM assistant_tasks WHERE id=?",
+            f"SELECT {self.ROW_COLUMNS} FROM assistant_tasks WHERE id=?",
             (tid,),
         ).fetchone()
         if row is None:
             raise KeyError(tid)
+        return self._body(row)
+
+    @staticmethod
+    def _body(row):
         body = json.loads(row[0])
         body.update(
             state=row[1],
@@ -2297,19 +2310,44 @@ class Assistants:
         )
         return body
 
-    def _view(self, db, user, tid, history_offset=0, memo=None):
-        """memo lets one listing transaction compute each per-case and per-capability read once, not once per task."""
-        memo = {} if memo is None else memo
-
+    @staticmethod
+    def _once(memo):
         def once(key, read):
             if key not in memo:
                 memo[key] = read()
             return memo[key]
 
-        body = self._row(db, tid)
+        return once
+
+    def _events_page(self, db, tids):
+        """The latest 50 events and the total for each task, in one statement, newest first."""
+        found = {tid: ([], 0) for tid in tids}
+        if not tids:
+            return found
+        marks = ",".join("?" for _ in tids)
+        rows = db.execute(
+            "SELECT task_id,body,total FROM (SELECT task_id,body,at,id,"
+            "ROW_NUMBER() OVER (PARTITION BY task_id ORDER BY at DESC,id DESC) AS rn,"
+            f"COUNT(*) OVER (PARTITION BY task_id) AS total FROM assistant_events WHERE task_id IN ({marks})) AS h "
+            "WHERE rn<=50 ORDER BY task_id,rn",
+            tuple(tids),
+        ).fetchall()
+        for tid, raw, total in rows:
+            found[tid][0].append(json.loads(raw))
+            found[tid] = (found[tid][0], total)
+        return found
+
+    def _view(self, db, user, tid, history_offset=0, memo=None, preloaded=None):
+        """memo lets one listing transaction compute each per-case and per-capability read once, not once per task.
+
+        preloaded is a task row and its latest events from the listing's batched reads."""
+        memo = {} if memo is None else memo
+        once = self._once(memo)
+
+        body = self._body(preloaded["row"]) if preloaded else self._row(db, tid)
         cap, case = body["capability"], body["case_id"]
-        c = once(("case", cap, case), lambda: self.authorize(db, user, cap, case))
-        viewer = once(("viewer", cap), lambda: self.authorize(db, user, cap))
+        c = once(("case", cap, case), lambda: self.authorize(db, user, cap, case, once))
+        viewer = once(("viewer", cap), lambda: self.authorize(db, user, cap, None, once))
         current = once(("current", cap, case), lambda: self.snapshot(db, cap, c))
         source_stale = signature(current) != body["source_signature"]
         challenged_stale = bool(body.get("challenged_stale"))
@@ -2320,19 +2358,23 @@ class Assistants:
             and scheduling_signature(current) == scheduling_signature(body["snapshot"])
         )
         history_limit = 50
-        query = "SELECT body FROM assistant_events WHERE task_id=? ORDER BY at DESC,id DESC"
-        query += " OFFSET ? ROWS FETCH NEXT ? ROWS ONLY" if self.mssql else " LIMIT ? OFFSET ?"
-        args = (
-            (tid, history_offset, history_limit)
-            if self.mssql
-            else (tid, history_limit, history_offset)
-        )
-        body["provenance"] = list(
-            reversed([json.loads(r[0]) for r in db.execute(query, args).fetchall()])
-        )
-        total = db.execute(
-            "SELECT COUNT(*) FROM assistant_events WHERE task_id=?", (tid,)
-        ).fetchone()[0]
+        if preloaded:
+            latest, total = preloaded["events"]
+            body["provenance"] = list(reversed(latest))
+        else:
+            query = "SELECT body FROM assistant_events WHERE task_id=? ORDER BY at DESC,id DESC"
+            query += " OFFSET ? ROWS FETCH NEXT ? ROWS ONLY" if self.mssql else " LIMIT ? OFFSET ?"
+            args = (
+                (tid, history_offset, history_limit)
+                if self.mssql
+                else (tid, history_limit, history_offset)
+            )
+            body["provenance"] = list(
+                reversed([json.loads(r[0]) for r in db.execute(query, args).fetchall()])
+            )
+            total = db.execute(
+                "SELECT COUNT(*) FROM assistant_events WHERE task_id=?", (tid,)
+            ).fetchone()[0]
         body["history_next_offset"] = (
             history_offset + history_limit if total > history_offset + history_limit else None
         )
@@ -2628,8 +2670,11 @@ class Assistants:
     def _listing(self, db, user, case_id, after):
         permitted = [k for k, v in REGISTRY.items() if user.get("role") in v["roles"]]
         current = None
-        for cap in permitted:
-            current = self.authorize(db, user, cap)
+        memo: dict[Any, Any] = {}
+        once = self._once(memo)
+        with telemetry.stage("listing.authorize"):
+            for cap in permitted:
+                current = self.authorize(db, user, cap, None, once)
         if not permitted:
             return dict(proposals=[], disabled="No assistant belongs to this role.")
         where = "WHERE capability IN (" + ",".join("?" for _ in permitted) + ")"
@@ -2656,20 +2701,28 @@ class Assistants:
         if after:
             where += " AND id>?"
             args += (after,)
-        query = f"SELECT id,capability FROM assistant_tasks {where} ORDER BY id"
+        query = f"SELECT id,capability,{self.ROW_COLUMNS} FROM assistant_tasks {where} ORDER BY id"
         if self.mssql:
             query += " OFFSET 0 ROWS FETCH NEXT 50 ROWS ONLY"
         else:
             query += " LIMIT 50"
         results = []
-        memo: dict[Any, Any] = {}
-        rows = db.execute(query, args).fetchall()
-        for tid, cap in rows:
-            if cap in permitted:
-                try:
-                    results.append(self._view(db, user, tid, memo=memo))
-                except PermissionError:
-                    continue
+        with telemetry.stage("listing.select"):
+            rows = db.execute(query, args).fetchall()
+        with telemetry.stage("listing.history"):
+            events = self._events_page(db, [r[0] for r in rows if r[1] in permitted])
+        with telemetry.stage("listing.views"):
+            for tid, cap, *task_row in rows:
+                if cap in permitted:
+                    try:
+                        results.append(
+                            self._view(
+                                db, user, tid, memo=memo,
+                                preloaded=dict(row=task_row, events=events[tid]),
+                            )
+                        )
+                    except PermissionError:
+                        continue
         return dict(
             proposals=results,
             disabled=self.disabled(db),
