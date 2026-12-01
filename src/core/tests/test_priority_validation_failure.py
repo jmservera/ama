@@ -62,6 +62,34 @@ class PriorityValidationFailure(unittest.TestCase):
                 self.assertEqual(rec["validation_failure"], code)
                 self.assertNotIn(str(text), json.dumps(rec["validation_failure"]))
 
+    def test_prompt_lists_citable_labels_and_copied_labels_validate(self) -> None:
+        prompts: list[str] = []
+        first: dict[str, Any] = {}
+
+        def fake_run(
+            task: str,
+            system: str,
+            user: str,
+            template: str,
+            strong: bool = False,
+            check: Any = None,
+            off: bool = False,
+        ) -> dict[str, Any]:
+            prompts.append(user)
+            block = user.split("Citable facts per case.", 1)[1].split("\n")
+            rows = [ln.split(": ", 1) for ln in block if ln.startswith("ZF-")][:5]
+            reply = json.dumps(
+                [dict(case_id=c, reason="Waiting.", cites=[lab.split("; ")[0]]) for c, lab in rows]
+            )
+            first["ok"] = check(reply) if check else None
+            return dict(text=reply, source="ai", model="standard", validated=True, reason=None)
+
+        self.store.ai.run = fake_run
+        rec: dict[str, Any] = self.store.ai_priority(self.user, n=5)
+        self.assertIn("Stage: ", prompts[0].split("Citable facts per case.", 1)[1])
+        self.assertTrue(first["ok"])
+        self.assertIsNone(rec["validation_failure"])
+
     def test_workflow_only_has_no_failure_class(self) -> None:
         rec = self.store.ai_priority(self.user, mode="workflow-only")
         self.assertIsNone(rec["validation_failure"])

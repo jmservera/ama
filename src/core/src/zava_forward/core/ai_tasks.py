@@ -113,6 +113,13 @@ def cite_instruction(sources):
             + ai_prompts.CITATION_RULE[1 if multi else 2])
 
 
+def priority_cite_instruction(sources):
+    """The priority reply is JSON, so list the citable labels per case without the bracket rule used by text tasks."""
+    lines = [f"{cid}: " + "; ".join(labels[:14]) for cid, labels in sources.items()]
+    return ("\n\nCitable facts per case. Each cites entry must be one of these labels for that "
+            "case_id, copied exactly:\n" + "\n".join(lines))
+
+
 def resolve(label, sources):
     """sources: {case_id: [labels]}. A label resolves when a case really has that field or record."""
     label = " ".join(str(label).split())
