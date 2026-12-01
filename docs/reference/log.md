@@ -15900,3 +15900,10 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   and protected financial evidence. Rebuilt native delivery and generated
   presenter materials; exact validation and unperformed checks are bound in
   the [delivery receipt](../capstone/source/validation.json).
+
+## [2026-12-01] add | Issue 2600 priority validation class, round 2 (Refs #2600)
+
+* Added [issue-2600-live-round2-2026-12-01.md](./research/issue-2600-live-round2-2026-12-01.md):
+  live re-check on revision `0000284`, the priority rejection cause analysis,
+  the content-free `validation_failure` record field (not deployed) and the
+  per-criterion table with the remaining unproven items.
