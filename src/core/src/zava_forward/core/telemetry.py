@@ -570,7 +570,10 @@ class Observation:
         Request model is the deployment asked for; response model is what the provider returned.
         """
         values = dict(
-            model_kind=kind, provider=provider, deployment=deployment, model=deployment,
+            model_kind=kind,
+            provider=provider,
+            deployment=deployment,
+            model=deployment,
             response_model=model,
         )
         node: Observation | None = self

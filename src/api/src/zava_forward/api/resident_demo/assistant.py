@@ -173,7 +173,9 @@ class AzureTopicProvider:
                 self._record(body)
                 self._close("returned", body)
                 observation.model_call(
-                    "generative", provider="azure-openai", deployment=self.deployment,
+                    "generative",
+                    provider="azure-openai",
+                    deployment=self.deployment,
                     model=body.get("model") if isinstance(body, dict) else None,
                 )
                 parsed_usage = valid_usage(body.get("usage")) if isinstance(body, dict) else None
