@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -198,6 +199,7 @@ def submit(project: Any, args: argparse.Namespace) -> dict[str, Any]:
             )
         ],
     )
+    print(json.dumps(dict(evaluation_id=evaluation.id)), flush=True)
     run = client.evals.runs.create(
         eval_id=evaluation.id,
         name="staff-reference-synthetic",
@@ -206,6 +208,7 @@ def submit(project: Any, args: argparse.Namespace) -> dict[str, Any]:
             source=dict(type="file_content", content=[dict(item=row["item"]) for row in rows]),
         ),
     )
+    print(json.dumps(dict(evaluation_id=evaluation.id, run_id=run.id)), flush=True)
     return dict(
         status="submitted-not-scored",
         evaluation_id=evaluation.id,
@@ -258,29 +261,49 @@ def main() -> None:
         parser.error("run requires --prepared/--version/--judge/--max-items and --allow-paid.")
     if args.action == "results" and not all((args.evaluation_id, args.run_id)):
         parser.error("results requires --evaluation-id and --run-id.")
-    with project_client(args.endpoint) as project:
-        if args.action == "register":
-            rubric = load(RUBRIC)
-            rubric["name"] = args.name
-            evaluator = project.evaluators.create_version(name=args.name, evaluator_version=rubric)
-            result = dict(
-                status="registered-not-evaluated",
-                name=evaluator.name,
-                version=str(evaluator.version),
-            )
-        elif args.action == "run":
-            result = submit(project, args)
-        else:
-            client = project.get_openai_client()
-            run = client.evals.runs.retrieve(args.run_id, eval_id=args.evaluation_id)
-            items = client.evals.runs.output_items.list(
-                args.run_id, eval_id=args.evaluation_id, limit=MAX_ROWS
-            )
-            result = dict(
-                run=run.model_dump(mode="json"),
-                output_items=[item.model_dump(mode="json") for item in items],
-            )
-        save(args.out, result)
+    with args.out.open("x", encoding="utf-8") as receipt:
+        json.dump(
+            dict(
+                status="incomplete",
+                qualification=(
+                    "Submission status is unknown. Inspect emitted identifiers before retrying."
+                ),
+            ),
+            receipt,
+        )
+        receipt.flush()
+        os.fsync(receipt.fileno())
+        with project_client(args.endpoint) as project:
+            if args.action == "register":
+                rubric = load(RUBRIC)
+                del rubric["version"]
+                rubric["name"] = args.name
+                evaluator = project.evaluators.create_version(
+                    name=args.name, evaluator_version=rubric
+                )
+                result = dict(
+                    status="registered-not-evaluated",
+                    name=evaluator.name,
+                    version=str(evaluator.version),
+                )
+            elif args.action == "run":
+                result = submit(project, args)
+            else:
+                client = project.get_openai_client()
+                run = client.evals.runs.retrieve(args.run_id, eval_id=args.evaluation_id)
+                items = client.evals.runs.output_items.list(
+                    args.run_id, eval_id=args.evaluation_id, limit=MAX_ROWS
+                )
+                result = dict(
+                    run=run.model_dump(mode="json"),
+                    output_items=[item.model_dump(mode="json") for item in items],
+                )
+        receipt.seek(0)
+        json.dump(result, receipt, indent=2, allow_nan=False)
+        receipt.write("\n")
+        receipt.truncate()
+        receipt.flush()
+        os.fsync(receipt.fileno())
 
 
 if __name__ == "__main__":

@@ -15923,3 +15923,16 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   positive and rejected the unsafe negative, with no item errors. The
   [evaluation guide](../../src/agents/evals/staff-grounding-guide.md#recorded-calibration-and-limits)
   links all three receipts. Actual serving-model quality remains unmeasured.
+
+## [2026-12-01] correction | Staff grounding evaluation provenance
+
+* Registered the native dataset, derived CSV, rubric and three retained
+  calibration receipts in the evaluation and public provenance registries.
+  The checker reads the native dataset's nested synthetic marker while keeping
+  recursive privacy-pattern scans. CSV label inheritance is explicitly recorded.
+* Added synthetic root labels to the scripted-control receipts without changing
+  run identifiers, inputs or original outcomes. The original committed records
+  remain in history.
+* The earlier held-out freeze rejects the changed staff prompt fingerprints.
+  Its approvals and hashes remain unchanged; no new human approval, serving-model
+  acceptance or publication clearance is inferred.

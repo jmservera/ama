@@ -1,0 +1,63 @@
+{
+  "schema": "heldout-freeze-renewal-proposal-v1",
+  "status": "unapproved",
+  "scope": "Synthetic offline fixture only; not serving-model acceptance or operational, legal or release approval.",
+  "historical_freeze_id": "HELDOUT-FREEZE-2026-10-15",
+  "proposed_freeze_id": "HELDOUT-FREEZE-2026-12-01-GROUNDING",
+  "changed_prompt_fingerprints": {
+    "stock-prioritisation": {
+      "frozen": "3768ed36e3242c28",
+      "proposed": "cd461d09990ab7d5"
+    },
+    "assessment-preparation": {
+      "frozen": "227fbd67300191c2",
+      "proposed": "5773cd66c2aaf8ca"
+    },
+    "funding-evidence": {
+      "frozen": "a3a511de0e461d78",
+      "proposed": "6c74dce69f2355d3"
+    },
+    "works-resident-coordination": {
+      "frozen": "46d998c3de7ac61e",
+      "proposed": "ceed4591850ab830"
+    },
+    "quality-evidence": {
+      "frozen": "9582b9a76f52d5ef",
+      "proposed": "2b209c50c613409c"
+    }
+  },
+  "retained_case_ids": [
+    "HO-AST-SP-01",
+    "HO-AST-SP-02",
+    "HO-AST-AP-01",
+    "HO-AST-AP-02",
+    "HO-AST-FE-01",
+    "HO-AST-FE-02",
+    "HO-AST-WC-01",
+    "HO-AST-WC-02",
+    "HO-AST-QE-01",
+    "HO-AST-QE-02",
+    "HO-LEG-BR-01",
+    "HO-LEG-MS-01",
+    "HO-LEG-SU-01",
+    "HO-LEG-PR-01",
+    "HO-LEG-FD-01",
+    "HO-LEG-RD-01"
+  ],
+  "retained_thresholds": {
+    "min_total_cases": 15,
+    "min_usable_coverage": 0.95,
+    "max_critical_errors": 0,
+    "max_critical_misses": 0,
+    "max_unsupported_claims": 0,
+    "min_subgroup_pass_rate": 0.95
+  },
+  "case_definitions_and_expected_outcomes": "Unchanged from the historical manifest; no new labelling or expert review is claimed.",
+  "historical_approvals": "Preserve without modification; never copy as approval of the replacement.",
+  "proposed_approval": {
+    "approved_by": null,
+    "approved_at": null,
+    "status": "requires explicit owner decision"
+  },
+  "publication": "Still requires a verified full gate and independent exact-head assessment."
+}

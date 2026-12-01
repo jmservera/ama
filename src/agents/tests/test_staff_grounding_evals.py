@@ -2,12 +2,14 @@
 
 import argparse
 import importlib.util
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from typing import Any
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 RUNNER = Path(__file__).parents[1] / "evals/run_staff_grounding.py"
 spec = importlib.util.spec_from_file_location("staff_grounding_evals", RUNNER)
@@ -132,3 +134,92 @@ class StaffGroundingEvaluationTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 runner.save(path, dict(status="replacement"))
             self.assertEqual(json.loads(path.read_text())["status"], "original-failure")
+
+    def test_receipt_reservation_failure_prevents_all_service_calls(self) -> None:
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "receipt.json"
+            path.write_text("original")
+            for destination in (path, Path(root) / "missing" / "receipt.json"):
+                with (
+                    self.subTest(destination=destination),
+                    patch(
+                        "sys.argv",
+                        [
+                            "runner",
+                            "run",
+                            "--endpoint",
+                            "https://synthetic.services.ai.azure.com/api/projects/test",
+                            "--out",
+                            str(destination),
+                            "--prepared",
+                            "unused.json",
+                            "--version",
+                            "2",
+                            "--judge",
+                            "synthetic",
+                            "--max-items",
+                            "1",
+                            "--allow-paid",
+                        ],
+                    ),
+                    patch.object(Path, "exists", return_value=False),
+                    patch.object(runner, "project_client") as project,
+                ):
+                    with self.assertRaises(OSError):
+                        runner.main()
+                    project.assert_not_called()
+            self.assertEqual(path.read_text(), "original")
+
+    def test_paid_identifiers_survive_final_receipt_write_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "receipt.json"
+            prepared = Path(root) / "prepared.json"
+            runner.save(prepared, runner.prepare(self.dataset(), self.candidates()))
+            project = MagicMock()
+            project.__enter__.return_value = project
+            client = project.get_openai_client.return_value.with_options.return_value
+            client.evals.create.return_value.id = "eval-synthetic"
+            client.evals.runs.create.return_value.id = "run-synthetic"
+            original_dump = json.dump
+
+            def write(value: dict[str, Any], handle: Any, **kwargs: Any) -> None:
+                if value["status"] == "submitted-not-scored":
+                    raise OSError("synthetic disk failure")
+                original_dump(value, handle, **kwargs)
+
+            def created(**_kwargs: Any) -> Any:
+                self.assertEqual(json.loads(path.read_text())["status"], "incomplete")
+                return MagicMock(id="eval-synthetic")
+
+            client.evals.create.side_effect = created
+            output = io.StringIO()
+            with (
+                patch(
+                    "sys.argv",
+                    [
+                        "runner",
+                        "run",
+                        "--endpoint",
+                        "https://synthetic.services.ai.azure.com/api/projects/test",
+                        "--out",
+                        str(path),
+                        "--prepared",
+                        str(prepared),
+                        "--version",
+                        "2",
+                        "--judge",
+                        "synthetic",
+                        "--max-items",
+                        "1",
+                        "--allow-paid",
+                    ],
+                ),
+                patch.object(runner, "project_client", return_value=project),
+                patch.object(runner.json, "dump", side_effect=write),
+                redirect_stdout(output),
+                self.assertRaisesRegex(OSError, "synthetic disk failure"),
+            ):
+                runner.main()
+            self.assertEqual(client.evals.runs.create.call_count, 1)
+            self.assertIn('"run_id": "run-synthetic"', output.getvalue())
+            self.assertIn('"evaluation_id": "eval-synthetic"', output.getvalue())

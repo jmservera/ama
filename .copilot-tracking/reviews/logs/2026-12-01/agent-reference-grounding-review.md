@@ -76,13 +76,16 @@ Public reference copies do not establish current legal applicability.
 
 ### Current Disposition
 
-* Based on events: RD-001 to RD-006.
+* Based on events: RD-001 to RD-010.
 * Review execution: Partial.
 * Final outcome: Defects found; no implementation or publication approval.
-* Finding decisions and next actions: RV-001 and RV-002 accepted for
-  rpi-implement; remaining independent coverage is explicitly incomplete.
+* Finding decisions and next actions: RV-001 and RV-002 are corrected and
+  locally tested; the bounded independent follow-up confirms both corrections.
+  Final exact-head coverage and publication remain pending.
 * Decisions still needed: no new product decision or paid-run authority is
   required for the two local corrections.
+* Publication now needs owner direction on the explicitly unapproved
+  synthetic-only freeze renewal proposal; prior human approval is not reused.
 
 ### Decision History
 
@@ -94,6 +97,40 @@ Public reference copies do not establish current legal applicability.
 | RD-004 | RV-002 | agent | accepted | rpi-implement | rpi-implement | implementation | mocked reservation failure | Reserve evidence before spend | Parent verified hosted-create/save ordering |
 | RD-005 | Execution and outcome | agent | Partial; Defects found | none | none | RPI parent | missing coverage below | Close current assessment without approval | Do not convert a partial helper return into full conformance |
 | RD-006 | Continuation | agent | required corrections and coverage retained | rpi-implement | rpi-implement | RPI parent | corrected code and remaining source evidence | Fix the two bounded defects; preserve original review | No new broad review or paid run selected |
+| RD-007 | Child selection | user canvas FB-001/002 | FU-1 selected, FU-2 queued | rpi-implement | grounding-corrections, then grounding-publication | RPI parent | targeted validation | Correct defects before publication coverage | Both requested selections retained in dependency order; original review unchanged |
+| RD-008 | Correction evidence | agent | RV-001/RV-002 locally corrected; independent confirmation pending | grounding-publication | grounding-publication | RPI parent | bounded independent coverage and full gate | Complete only selected FU-2 | Core 12+98, agents 8 and API 94 tests pass (one API opt-in skip); original findings/outcome retained; no new paid call |
+| RD-009 | Hosted publication evidence | agent | original-head CI failed; registration corrections pass locally; prior held-out freeze correctly rejects new prompt fingerprints | grounding-publication | grounding-publication | human approval owner and RPI parent | new approved freeze, exact-head assessment and full gate | Preserve old approval; obtain direction for a new freeze | Run 46701182013; 34 provenance and 16 eval-registry/runner tests now pass; no automatic digest or human-signature refresh |
+| RD-010 | Bounded independent follow-up | agent after reviewer return | both corrections confirmed; helper coverage remains Partial | grounding-publication | final exact-head publication assessment | RPI parent | unread release/worker boundaries and newly changed provenance code | Carry exact remaining boundaries, not another broad Review | Additional candidates do not demonstrate a violation of the accepted correction conditions; original Review remains Partial/Defects found |
+
+## FU-2 Supplemental Evidence
+
+The same reviewer returned Partial at its stated budget bound. It confirmed the
+two corrections, the no-case profile restriction and release/worker callers.
+It did not independently assess the release callee, the worker task-binding
+prefix or the newly changed provenance code. Those remain explicit boundaries
+for the final exact-head assessment, not an accepted full source review.
+
+Parent comparison fills the factual trace without calling it independent:
+dispatch.py:269 binds message.task before build_request; assistant_release.py:140
+invalidates changed bindings and :144 selects against the supplied binding.
+chat_panel.py:1170 restores only the source block, retaining history; :1257
+still compares current case sources after reference omission, and parse_reply
+uses the restored allowed source set. Existing hard caps remain in place.
+
+No additional required defect was promoted from the returned candidates:
+
+* R9's request for on-disk recovery IDs and atomic replacement goes beyond the
+  accepted condition to reserve initial evidence and expose identifiers on
+  final-write failure. Flushed stdout satisfies that condition. Additional
+  durable recovery is an optional unselected improvement, not an asserted pass.
+* R8's explicit scenario/origin mapping in hosted output is retained as an
+  optional improvement; the reviewer did not verify returned-field behaviour.
+  Current scripted calibration does not establish serving-model quality.
+* R10's conservative unknown submission state does not claim successful spend.
+  C16 concerns fallback turns; the accepted plan requires omission disclosure
+  in an answer, which the implementation and regression provide.
+* Broader historical candidates were already triaged. They are not reopened
+  without new evidence.
 
 ## Validation Evidence
 

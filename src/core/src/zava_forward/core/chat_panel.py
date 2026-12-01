@@ -71,6 +71,11 @@ from zava_forward.core.reference_grounding import (
 from zava_forward.core.regulatory_output_guard import GuardTelemetry, inspect_regulatory_output
 
 LABEL = "AI suggestion, not approved"
+REFERENCE_LIMIT_NOTE = (
+    "Reference context was omitted to keep the question within its input limit. "
+    "This reply uses case and workflow sources only; ask the named legal or compliance "
+    "owner about regulations."
+)
 ABSTAIN = (
     "I cannot answer that from the sources you are permitted to see for this case. "
     "Check the case card or ask the data owner."
@@ -1105,6 +1110,7 @@ class ChatPanel:
                 model = gap["model"] or "microsoft-decision-1.1"
                 return finish("answer", text, cites, model, GAP_SOURCE)
         kind, text, cites = "abstain", ABSTAIN, []
+        references_omitted = False
         rules_first = bool(
             case_id
             and sources
@@ -1118,6 +1124,7 @@ class ChatPanel:
         elif len(str(question or "")) > MAX_QUESTION_CHARS or len(masked) > MAX_QUESTION_CHARS:
             kind, text = "fallback", LIMIT_REACHED
         elif sources and self.model is not None and not rules_first:
+            case_sources = sources
             reference_bundle = (
                 self.references(skill if isinstance(skill, str) else GENERAL, masked)
                 if self.references is not None
@@ -1147,13 +1154,26 @@ class ChatPanel:
             parts.append("Question: " + neutralise(masked, MAX_QUESTION_CHARS))
             prompt = "\n\n".join(parts)
             system = SYSTEM
+            case_system = SYSTEM
             if reference_bundle is not None:
                 system += " " + REFERENCE_INSTRUCTIONS
             if isinstance(skill, str):
                 purpose = (
                     "General work guidance" if skill == GENERAL else REGISTRY[skill]["purpose"]
                 )
-                system += f" Selected advisory skill: {skill}. Purpose: {purpose}. {BOUNDARY}"
+                skill_instruction = (
+                    f" Selected advisory skill: {skill}. Purpose: {purpose}. {BOUNDARY}"
+                )
+                system += skill_instruction
+                case_system += skill_instruction
+            if reference_bundle is not None and len(system) + len(prompt) > MAX_INPUT_CHARS:
+                sources = case_sources
+                reference_bundle = None
+                references_omitted = True
+                system = case_system
+                source_json = json.dumps(sources, sort_keys=True)
+                parts[0] = block("sources", source_json, len(source_json))
+                prompt = "\n\n".join(parts)
             try:
                 task_contracts.enforce(TASK, {"question": masked, "case_facts": source_json})
             except task_contracts.ContractRefusal:
@@ -1304,6 +1324,8 @@ class ChatPanel:
                     for key, value in {**grounded, **WORKFLOW_RULES}.items()
                     if key in cites
                 }
+        if kind == "answer" and references_omitted:
+            text += "\n\n" + REFERENCE_LIMIT_NOTE
         return finish(kind, text, cites, model_name, source)
 
 

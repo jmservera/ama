@@ -1,4 +1,5 @@
 {
+  "version": "staff-grounding-rubric-synthetic-v2",
   "name": "zava-staff-reference-grounding",
   "categories": ["quality"],
   "display_name": "Staff reference grounding and human boundaries",

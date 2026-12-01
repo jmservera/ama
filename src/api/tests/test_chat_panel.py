@@ -1158,7 +1158,10 @@ class PanelTests(roles.Matrix):
                 finally:
                     case["stage"] = stage
 
-    def test_skill_context_limit_counts_selected_system_and_preserves_audit(self) -> None:
+    @patch.object(chat_panel, "citation_sources", return_value={})
+    def test_skill_context_limit_counts_selected_system_and_preserves_audit(
+        self, _reference_sources: MagicMock
+    ) -> None:
         from zava_forward.core import chat_panel
 
         tid = self.thread()

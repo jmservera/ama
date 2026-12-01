@@ -1,5 +1,6 @@
 {
   "schema": "staff-grounding-native-calibration-v1",
+  "is_synthetic": true,
   "date": "2026-12-01",
   "evaluator": "zava-staff-reference-grounding",
   "evaluator_version": "1",

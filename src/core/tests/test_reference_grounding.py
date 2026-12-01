@@ -14,8 +14,8 @@ from typing import Any
 from unittest.mock import patch
 
 from regulatory_fixture import Fixture
-from zava_forward.core import assistants, task_contracts
-from zava_forward.core.chat_panel import WITHHELD, ChatPanel
+from zava_forward.core import assistants, chat_panel, task_contracts
+from zava_forward.core.chat_panel import REFERENCE_LIMIT_NOTE, WITHHELD, ChatPanel
 from zava_forward.core.reference_grounding import (
     MAX_CONTEXT_CHARS,
     NOTICE,
@@ -210,6 +210,40 @@ class ReferenceGroundingTests(unittest.TestCase):
             self.f.user, tid, "Explain synthetic safety context.", skill="general"
         )
         self.assertEqual((reply["kind"], reply["reply"]), ("withheld", WITHHELD))
+
+    def test_reference_overflow_preserves_exact_case_prompt_limit(self) -> None:
+        captured: list[tuple[str, str]] = []
+
+        def model(system: str, prompt: str) -> str:
+            captured.append((system, prompt))
+            return json.dumps(dict(answer="Synthetic record.", citations=["ZF-1/stage"]))
+
+        def ask(references: Any = None) -> dict[str, Any]:
+            tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+            return ChatPanel(self.f.iso, model, references=references).ask(
+                self.f.user, tid, "Explain this record.", skill="general"
+            )
+
+        with patch.object(
+            chat_panel, "permitted_sources", return_value={"ZF-1/stage": "Synthetic record."}
+        ):
+            baseline = ask()
+            self.assertEqual(baseline["kind"], "answer", baseline)
+            base_prompt = captured[-1]
+            cap = sum(map(len, base_prompt))
+            with patch.object(chat_panel, "MAX_INPUT_CHARS", cap):
+                reply = ask(self.f.references)
+            self.assertEqual(reply["kind"], "answer", reply)
+            self.assertEqual(captured[-1], base_prompt)
+            self.assertEqual(reply["consumption"]["context_chars"], cap)
+            self.assertIn(REFERENCE_LIMIT_NOTE, reply["reply"])
+            self.assertNotIn("reference/", captured[-1][1])
+            self.assertEqual([c["id"] for c in reply["citations"]], ["ZF-1/stage"])
+            calls = len(captured)
+            with patch.object(chat_panel, "MAX_INPUT_CHARS", cap - 1):
+                oversized = ask(self.f.references)
+            self.assertEqual(oversized["kind"], "fallback", oversized)
+            self.assertEqual(len(captured), calls)
 
     def test_refused_actions_do_not_retrieve_or_call_model(self) -> None:
         def forbidden(*_args: str) -> dict[str, Any]:

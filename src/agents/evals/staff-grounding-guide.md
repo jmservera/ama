@@ -22,6 +22,12 @@ legal obligations. Cases with dates, versions, conflicts or revoked access
 describe synthetic mutations. Do not treat those conditions as real source
 changes. No real resident data or licensed PAS clauses are included.
 
+The evaluation and public provenance registries include the native dataset,
+derived CSV, rubric and all three calibration receipts. The rubric's local
+asset `version` is removed before registration with Foundry; the service's
+evaluator version is recorded separately. Synthetic receipt labels do not
+change the earlier runs or constitute independent origin verification.
+
 ## Checks and metrics
 
 Run focused deterministic checks from the repository root with installed
@@ -116,6 +122,12 @@ dataset, explicit paid-run authorization and a finite 1-30 item limit.
 Automatic POST retries are disabled. The item bound is not a monetary cap;
 judge inference costs apply and require a separately agreed budget.
 An output receipt records submission, not a passing result.
+
+Hosted commands reserve and flush an exclusively created `incomplete` receipt
+before contacting the service. They emit created evaluation/run IDs immediately
+for recovery if final persistence fails. A failed command or incomplete receipt
+does not authorize resubmission; inspect those IDs first. Existing receipts
+are never overwritten.
 
 ## Recorded calibration and limits
 

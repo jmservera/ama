@@ -40,6 +40,10 @@ replies include a fixed human-review notice; specialist unknowns retain it.
 References cannot establish resident consent, a case fact, an award or approval.
 Resident answers and rules-first paths are unchanged.
 
+Chat measures the final serialized input against its hard cap. If optional
+references do not fit, it keeps the original case/history context and discloses
+the omission; an over-budget case-only prompt still does not call the model.
+
 The shared prompt, data binding and task-contract version changed. Existing
 release evidence must be renewed; this implementation does not grant activation
 or legal approval. See the [synthetic evaluation guide](../agents/evals/staff-grounding-guide.md).
@@ -3807,6 +3811,9 @@ payload is scanned; extra/missing files, wrong labels or hash mismatches fail.
 Sensor rows use `source_type=SYNTHETIC`; scale homes/events inherit the exact
 hash-bound manifest label; chat/households use Boolean row labels.
 Public fixture metadata exemptions never exempt their contents from scanning.
+Registered native evaluation datasets can name a nested string marker such as
+`metadata.system_name`; missing or non-object intermediate fields fail the
+label check. This does not bypass recursive content or declared-label scans.
 Regexes detect email, UK phone, NI and postcode patterns, not all real names,
 addresses or contextual identification. The exact fictional scale-home
 `TE[0-8] 1ST` field has a narrow exception. Runtime chat can be personal.
