@@ -28,6 +28,31 @@ def _detail(count: int) -> dict[str, object]:
     )
 
 
+class OwnCaseIdTests(unittest.TestCase):
+    CASE = "ZF-2025-0029"
+    DETAIL = dict(
+        stage="Contact paused",
+        status="Waiting on Sandra Graham to agree access",
+        funding=dict(status="Confirmed", route="WH:SHF Wave 3"),
+    )
+
+    def test_question_naming_the_own_full_id_gets_the_cited_rules_answer(self) -> None:
+        facts = case_facts(self.DETAIL, reason_visible=True)
+        question = f"What is the funding blocker for {self.CASE} and what do we need to do?"
+        kind, text, cites = answer(self.CASE, question, facts)
+        self.assertEqual(kind, "answer")
+        self.assertIn("Recorded funding status: Confirmed. Route: WH:SHF Wave 3.", text)
+        self.assertIn(f"{self.CASE}/funding.status", cites)
+
+    def test_a_different_full_id_still_redirects(self) -> None:
+        facts = case_facts(self.DETAIL, reason_visible=True)
+        for other in ("ZF-2025-0030", "ZF-2", f"{self.CASE}-1"):
+            with self.subTest(other=other):
+                kind, text, cites = answer(self.CASE, f"What is the funding for {other}?", facts)
+                self.assertEqual((kind, cites), ("fallback", []))
+                self.assertIn(other, text)
+
+
 class CitationBoundTests(unittest.TestCase):
     def test_many_blockers_keep_citations_within_the_storage_limit(self) -> None:
         facts = case_facts(_detail(6), reason_visible=True)

@@ -2659,3 +2659,5 @@ AI consumption economics: [issue 2302 live proof](./research/issue-2302-live-202
 The [issue 2627 ledger read note](./research/issue-2627-perf-ledger-read-2026-11-30.md) records live `http-slow` timings, the ledger read root cause, the incremental read and index fix, and a per-criterion table (live speed-up unproven until deploy).
 
 The [issue 2684 note](./research/issue-2684-live-2026-12-01.md) records why the funding-blocker chat answer on ZF-2025-0029 was withheld (the guard counted the case id digits as unsupported figures), the content-free `withhold_reason` receipt code and regression tests (not deployed), the stray crash-looping container on revision 0000287 that made `/healthz` slow (removed on revision 0000288), and a per-criterion proven/unproven table.
+
+The [issue 2684 recheck note](./research/issue-2684-recheck-2026-12-01.md) records why the funding-blocker answer stayed withheld after PR 2685 (the model cited the wrong source and the rules fallback misread the full case id as another case), the `OTHER_CASE` fix with its regression tests (not deployed), the repeated stray-container revisions and a per-criterion proven/unproven table.
