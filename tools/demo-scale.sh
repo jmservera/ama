@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tune how warm the demo Container Apps stay. Jobs are never touched.
 #
-#   tools/demo-scale.sh status               show min/max replicas and cooldown per app
+#   tools/demo-scale.sh status               show current/min/max replicas and cooldown per app
 #   tools/demo-scale.sh min 1|0 [--dry-run]  set the minimum replicas of every app
 #   tools/demo-scale.sh cooldown SECONDS     set the idle time before scale-to-zero (0-3600)
 #
@@ -34,9 +34,10 @@ list_apps() {
 
 case "$cmd" in
   status)
-    printf '%-34s %4s %4s %9s\n' app min max cooldown
+    printf '%-34s %9s %4s %4s %9s\n' app instances min max cooldown
     list_apps | while IFS=$'\t' read -r name min max cool; do
-      printf '%-34s %4s %4s %9s\n' "$name" "${min:-0}" "${max:-?}" "${cool:-300}"
+      instances=$(az containerapp replica list -g "$rg" -n "$name" --query "length(@)" -o tsv --only-show-errors 2>/dev/null) || instances="?"
+      printf '%-34s %9s %4s %4s %9s\n' "$name" "${instances:-?}" "${min:-0}" "${max:-?}" "${cool:-300}"
     done
     exit 0
     ;;
