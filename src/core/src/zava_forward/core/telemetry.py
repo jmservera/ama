@@ -38,7 +38,16 @@ OperationName = Literal[
     "chat",
 ]
 StageName = Literal[
-    "listing.authorize", "listing.select", "listing.history", "listing.prefetch", "listing.views"
+    "listing.authorize",
+    "listing.select",
+    "listing.history",
+    "listing.prefetch",
+    "listing.views",
+    "listing.views.authorize",
+    "listing.views.snapshot",
+    "listing.views.sensors",
+    "listing.views.visibility",
+    "listing.views.guard",
 ]
 _STAGES = frozenset(get_args(StageName))
 CAPABILITIES = frozenset(
