@@ -2,26 +2,26 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-01T11:22:02+00:00",
-  "commit": "bf9d28f07ebe321490386787135b47822307e7f3",
+  "scored_at": "2026-12-01T17:39:42+00:00",
+  "commit": "57a1f985e2b97fdce008f431fd591f3f3ebd8ef9",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46634566809",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46702294828",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "de674ed5653d8a801d6c0ffef54a3c449f4f0f641971e6add8db83ad07687d2d",
-    "infrastructure": "79f1f33547967449c837d5519356fb3406023d9e7b3088f735258972ad63068e",
-    "capstone-deck": "6daee37277a02b7db26ab7af37efbfef6daed46f2599997238bec319b44f216c",
-    "pitch": "81754266b8a1a59b6dcbc31511ea23162b76724fb967705e7985f5164a79a6bc",
-    "thought-leadership": "19f93b8a96b7b99b5ebb5da3e2ce974c2e2751bc1bd54d4781813f13b417a08b"
+    "solution-code": "80a737701e46642999b83e02f937f56a9eb5e4133eab744db66aa5e7c70d4e02",
+    "infrastructure": "a6d5e1945e8eb2d8c8ad5f5359e6c6a1c7299fb6bd414787fc1d61a952f3702b",
+    "capstone-deck": "14bd49b0a345fb8ca011dd99e722525ce62e2abad108c77df7e51348e2b875b5",
+    "pitch": "1122032555dace49adf3b6133539ba84f4ff7d9ba48fc9955eb6bbdc495d4086",
+    "thought-leadership": "1726404cd38aece7d05e857ddbcfd1fb818eac16f8893141e0810496a924ed0a"
   },
-  "total": 81,
+  "total": 82,
   "sections": {
     "A": 35,
     "B": 23,
     "C": 12,
-    "D": 11
+    "D": 12
   },
   "floors_met": true,
   "outcome": "Pass with Merit",
@@ -157,11 +157,13 @@
       "rationale": "Open criterion reassessed. main.tex TODO(author) count fell from 6 to 2; the dependence/chronology TODO was resolved into explained text. PDF rebuilt (73 pages), checks pass per revision-report.md. Raised Satisfactory (3) to Good (4)."
     },
     "D3": {
-      "score": 2,
+      "score": 3,
       "evidence": [
-        "docs/capstone/thought-leadership/everything-but-the-software/README.md:813-814"
+        "docs/capstone/thought-leadership/everything-but-the-software/README.md:9-14",
+        "docs/capstone/pitch/README.md:63-64",
+        "docs/capstone/pitch/questions-and-answers.md:310"
       ],
-      "rationale": "Open criterion reassessed. README still states no archive, OSF upload, visibility change or scientific submission occurred; clearance and arXiv submission remain outstanding. Needs Improvement (2) retained unchanged."
+      "rationale": "Open criterion reassessed. arXiv:2611.38898v1 is now publicly live, submitted 28 Nov, verified 1 Dec, cross-referenced from pitch/Q&A: a real public submission, not just \"no path identified.\" Raised Needs Improvement (2) to Satisfactory (3); no acceptance/readership yet."
     }
   }
 }
