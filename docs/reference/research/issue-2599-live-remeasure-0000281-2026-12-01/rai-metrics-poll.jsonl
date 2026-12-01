@@ -1,0 +1,6 @@
+{"at_utc": "2026-12-01T09:12:15Z", "http": 200, "state": "blocked", "persisted": 11993, "metrics": null}
+{"at_utc": "2026-12-01T09:17:15Z", "http": 200, "state": "blocked", "persisted": 11630, "metrics": null}
+{"at_utc": "2026-12-01T09:22:16Z", "http": 200, "state": "blocked", "persisted": 11095, "metrics": null}
+{"at_utc": "2026-12-01T09:27:16Z", "http": 200, "state": "blocked", "persisted": 10559, "metrics": null}
+{"at_utc": "2026-12-01T09:32:17Z", "http": 200, "state": "blocked", "persisted": 10041, "metrics": null}
+{"at_utc": "2026-12-01T09:37:17Z", "http": 200, "state": "counted", "persisted": 9547, "metrics": {"invocation": 8474, "refusal": 3, "withheld": 0, "validation_failure": 1, "fallback": 298, "human_review": 0, "override": 0, "consumption": 304, "latency_samples": 22, "tokens": 34905}}
