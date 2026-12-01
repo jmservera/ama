@@ -15814,3 +15814,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2600 post-deploy live re-check (Refs #2600)
 
 * Added [issue-2600-live-postdeploy-2026-12-01.md](research/issue-2600-live-postdeploy-2026-12-01.md): quarantine fix verified live on revision 0000271, per-criterion table with what remains unproven.
+## [2026-12-01] add | Issue 2601 live proof (Refs #2601)
+
+* Added [issue-2601-live-2026-12-01.md](research/issue-2601-live-2026-12-01.md): opt-in 200, employee Home sensors reflection and clean revert proven live on resident revision 0000039; one revert 503 coincided with a concurrent API revision start (lock contention, no source defect). SQL audit row and lock-holder identity unproven. Runbook, validation.json and generated speaker script updated.

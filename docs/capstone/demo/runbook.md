@@ -93,13 +93,15 @@ Use these results when deciding what to present:
 | Employee chat: Decision rules vs Generative AI | Fixed and verified live on `0000233` for ZF-2025-0031. `funding-evidence` answered `"Is this case ready to claim funding?"` via deterministic decision rules (`Model calls: 0`, 7 cited sources). `assessment-preparation` answered `"Summarise the missing evidence and who needs to act next on this case."` via `azure-openai` (`Model calls: 1`, `Tokens: 767`, 3 cited sources). `General work help` withheld an unsupported draft (`Model calls: 1`, `Tokens: 1504`, `Outcome: withheld`) | Use these two verified questions on ZF-2025-0031 to contrast zero-call decision rules with bounded generative AI and reply verification |
 | AI observability | Account menu opens `#/ai-observability` (HTTP 200) and links to Application Insights `appi-cutover-test`; Log Analytics `log-cutover-test` records `ContainerAppHTTPLogs` and `ContainerAppConsoleLogs`, and chat shows per-turn calls/tokens. The 24-hour RAI counter table is currently `blocked` because `persisted: 18444` exceeds `MAX_CHECKPOINT` (`10000`), and on revision `0000253` `AppRequests` (669) and `AppDependencies` (1,001) carry content-free OTLP spans from `zava-forward-api` (30 November 2026 read-only query) | Prune or checkpoint the 18,444 worker-retry `assistant_events` rows before claiming live 24-hour RAI counters; trace spans are visible (see [issue 2600 note](../../reference/research/issue-2600-release-records-live-2026-11-30.md)) |
 | Resident AI | Unchecked summary permission blocked generation. After checking it, the page returned AI suggestion, not approved, with status/next-step sources. Withdrawing permission restored the rules summary. Chat separately refused a question without its own permission | Recheck immediately before the demo and sign in fresh if the showcase session expires. This pass verified the UI-labelled answer, not the serving model/version or token cost |
-| Sensor sharing | The checkbox was present and initially unchecked. An opt-in save returned 503 and reverted. After reload it remained unchecked, and employee readings stayed withheld | Application support must restore saving. A checked box while Saving your choice is not persisted permission |
+| Sensor sharing | On 2026-11-30 (revision `0000233` and resident `0000038`) the opt-in save returned 503 and reverted. On 2026-12-01 on resident revision `0000039` ([2601 note](../../reference/research/issue-2601-live-2026-12-01.md)) the opt-in returned 200, employee ZF-2025-0029 Home sensors showed 12 readings, and the revert returned 200 with employee readings withheld again. One revert returned 503 "We are busy saving other changes" while a new API revision was starting, then succeeded on retry | Do not present during a deploy or a restart of the staff API; a busy message is the fail-closed answer, not a saved choice. A checked box while Saving your choice is not persisted permission |
 | Contractor | Actual account switch resolved Contractor, Northern Facade Systems Ltd. Your jobs showed 187 jobs and only My jobs/Specialist screens in primary navigation. ZF-2025-0031 opened with job scope, visit notice, Aadi Kapoor contact and visits; no case edit buttons or inputs. `/api/stats` returned 403; other-company ZF-2025-0355 returned 404 | Recheck the roster identity and job before presenting. These are read-only capabilities, not proof of contractor submission or quality acceptance |
 | Decision 1 vs rules and generation | Live chat demonstrates deterministic decision rules (`decision_rule`, 0 calls) alongside `azure-openai` generation (`generative_model`, 1 call). Historical Decision 1 learned candidate scoring remains separate and unbound | Contrast live zero-token decision rules with live generative AI in Employee assistant, and describe Decision 1 accurately as the bounded candidate-scoring pattern rather than an active endpoint |
 
 No case was advanced, approved or assigned for this preparation. No resident
-contact pause was lifted. The failed sensor-sharing save did not establish
-an opt-in; its unchecked state was read back after reload.
+contact pause was lifted. On 2026-11-30 the failed sensor-sharing save did not
+establish an opt-in; its unchecked state was read back after reload. The
+2026-12-01 run granted and then withdrew the test resident's choice and left it
+withheld.
 On `0000233`, one priority suggestion, one funding application draft, one
 document-read check and three employee-chat turns ran under Aadi without
 clicking Accept, Use this draft, Edit or Reject.
@@ -677,8 +679,9 @@ Show Contact paused and What happens next. Do not lift the contact pause.
    staff, initially unchecked. Read the explanation of purpose and the
    no-detriment statement. Check it only on the agreed synthetic fixture.
    Wait for a successful save, reload, then verify the same ZF-2025-0029 in
-   the employee Home sensors view. On this pass the save failed with 503;
-   show that failure and keep readings withheld. Never treat an unsaved
+   the employee Home sensors view. On the 2026-12-01 pass the save returned 200 and
+   the revert returned 200; if a save shows the busy message, say so, retry
+   once after a minute and keep readings withheld. Never treat an unsaved
    checkbox as permission or show another flat's readings as the result.
 2. Return to Summary. Leave Use my own case record to generate an AI summary
    unchecked and choose Generate AI summary: it must ask for permission.
@@ -792,7 +795,7 @@ The planned timings have not been validated by a rehearsal.
 | Five advisory skills and funding wording | 05:00-06:10 | Skill list, two live chat skills and HTTP 200 funding template draft verified; active `funding_draft` and proposal releases still required before claiming model-generated wording across all five tasks |
 | AI observability | 06:10-06:50 | Inline chat call/token receipts, `#/ai-observability` page, Application Insights link and `log-cutover-test` HTTP/console logs verified; 24-hour RAI table awaits clearing `18,444 > 10,000` `MAX_CHECKPOINT` block and OTLP trace export awaits `ZF_OTEL_ENDPOINT` |
 | Sensors and Quality AI | 06:50-07:40 | Retained readings, age/source, chart/table and actual rule alert; a model-origin flag needs its own attributed finding and permitted cited IDs |
-| Resident monitoring choice | 07:40-09:30 | Successful save, reload and same-case staff projection; currently blocked by 503 |
+| Resident monitoring choice | 07:40-09:30 | Successful save, reload and same-case staff projection (200 on 2026-12-01; retry once if the busy message shows) |
 | Explicit AI permission and self-service | 07:40-09:30 | Refusal without permission, source-labelled answer after permission and rules/manual route on withdrawal |
 | Contractor access and actions | 09:30-11:15 | Actual sign-in, matching company/jobs, checked controls and server-side wrong-role/other-company denials |
 | Business value | 11:15-12:00 | Intended handling reductions separated from observed total-effort/contact results, which remain unmeasured |

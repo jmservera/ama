@@ -1900,6 +1900,7 @@ or infra acceptance claimed.
 | [Issue 2192 live proof round 2 (#2192)](./research/issue-2192-live-r2-2026-11-21.md) | Live resident checkbox proof, home key mismatch with the employee view, fix and per-criterion table |
 | [Issue 2192 live proof round 3 (#2192)](./research/issue-2192-live-r3-2026-11-22.md) | Resident image rolled to revision 0000021; employee state follows the resident consent choice live; per-criterion table |
 | [Issue 2192 live proof round 4 (#2192)](./research/issue-2192-live-r4-2026-11-22.md) | Resident revision 0000024: employee sensor state follows the resident consent choice live; map and AI chat label recheck; per-criterion table |
+| [Issue 2601 live proof (#2601)](./research/issue-2601-live-2026-12-01.md) | Resident sensor-sharing opt-in returns 200 on revision 0000039, shows on the employee Home sensors tab and reverts to consent-withheld; one transient busy 503 during a concurrent deploy explained |
 | [Issue 2257 employee map fetch failure (#2257)](./research/issue-2257-mapfetch-live-2026-11-22.md) | Live probe, replica churn correlation and client retry proof; per-criterion table |
 | [Issue 2257 verify-fixed on revision 0000053 (#2257)](./research/issue-2257-verify-live-2026-11-22.md) | Re-verification that the deployed demo recovers from a dropped map read; per-criterion table |
 | [Issue 2257 live comparison on revision 0000054 (#2257)](./research/issue-2257-live-2026-11-23.md) | Dropped-connection recovery proven; a server 500 on fresh sessions found; sensor overlay hardening; per-criterion table |
