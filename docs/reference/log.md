@@ -15914,3 +15914,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   with its probe script and screenshot: the withhold cause, the content-free
   `withhold_reason` code (not deployed), the stray container behind the slow
   `/healthz` and the per-criterion table.
+
+## [2026-12-01] add | Issue 2600 priority citation defect, round 3 (Refs #2600)
+
+* Added [issue-2600-live-round3-2026-12-01.md](./research/issue-2600-live-round3-2026-12-01.md):
+  live `no_cited_items` on revision `0000290`, the priority prompt that never
+  listed citable labels (local fix, not deployed) and the per-criterion table.

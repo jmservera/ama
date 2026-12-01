@@ -2361,7 +2361,7 @@ class Store(
         self.audit(user["email"], "ai_run_start", "-", f"priority_recommendation n={n}")
         epoch0 = self.continuity_epoch()
         r = self.ai.run(
-            "priority", sysmsg, prompt, tmpl, True, check=valid, off=ai_tasks.workflow_only(mode)
+            "priority", sysmsg, prompt + ai_tasks.priority_cite_instruction(sources), tmpl, True, check=valid, off=ai_tasks.workflow_only(mode)
         )
         items, dropped = None, 0
         if r["source"] == "ai":
