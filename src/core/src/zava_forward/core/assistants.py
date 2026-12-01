@@ -1681,15 +1681,25 @@ class Assistants:
             return c
         return current
 
-    def snapshot(self, db, capability, c):
+    def snapshot(self, db, capability, c, once=None):
+        """once, when given, shares the clock, the procurement record and the sensor reads across one listing."""
+        once = once or (lambda _key, read: read())
         proc = {}
         if capability == "works-resident-coordination":
-            row = db.execute("SELECT value FROM meta WHERE key='procurement'").fetchone()
+            row = once(
+                ("procurement",),
+                lambda: db.execute("SELECT value FROM meta WHERE key='procurement'").fetchone(),
+            )
             proc = json.loads(row[0]) if row else {}
         sensors = None
         if capability == "quality-evidence":
             sensors = sensor_view.capture_source(
-                db, c["id"], sensor_view.reference_for(c.get("quality")), self.now(db), self.mssql
+                db,
+                c["id"],
+                sensor_view.reference_for(c.get("quality")),
+                once(("now",), lambda: self.now(db)),
+                self.mssql,
+                once(("sensor-reads",), lambda: None),
             )
         return capture(capability, c, proc, sensors)
 
@@ -2348,7 +2358,7 @@ class Assistants:
         cap, case = body["capability"], body["case_id"]
         c = once(("case", cap, case), lambda: self.authorize(db, user, cap, case, once))
         viewer = once(("viewer", cap), lambda: self.authorize(db, user, cap, None, once))
-        current = once(("current", cap, case), lambda: self.snapshot(db, cap, c))
+        current = once(("current", cap, case), lambda: self.snapshot(db, cap, c, once))
         source_stale = signature(current) != body["source_signature"]
         challenged_stale = bool(body.get("challenged_stale"))
         body["stale"] = source_stale or challenged_stale
@@ -2521,7 +2531,8 @@ class Assistants:
         try:
 
             def read():
-                return sensor_view.consent(db, body["case_id"], ids, self.mssql) == "granted"
+                reads = once(("sensor-reads",), lambda: None) if once else None
+                return sensor_view.consent(db, body["case_id"], ids, self.mssql, reads) == "granted"
 
             return once(("consent", body["case_id"], frozenset(ids)), read) if once else read()
         except Exception:
@@ -2713,6 +2724,10 @@ class Assistants:
         with telemetry.stage("listing.history"):
             events = self._events_page(db, [r[0] for r in rows if r[1] in permitted])
         with telemetry.stage("listing.views"):
+            with telemetry.stage("listing.prefetch"):
+                self._prefetch_views(
+                    db, [(json.loads(r[2])["case_id"], r[1]) for r in rows if r[1] in permitted], memo
+                )
             for tid, cap, *task_row in rows:
                 if cap in permitted:
                     try:
@@ -2730,6 +2745,33 @@ class Assistants:
             manual="Open the case for ordinary human work.",
             next_after=rows[-1][0] if len(rows) == 50 else None,
         )
+
+    def _prefetch_views(self, db, tasks, memo):
+        """Seed the listing memo with one set-based read per kind for every case on the page.
+
+        Case rows come in chunked `IN` reads, the clock once, and the sensor readings and controls of all
+        quality-evidence homes together. The views then find them in the memo; any miss is read as before."""
+        once = self._once(memo)
+        ids = list(dict.fromkeys(case for case, _ in tasks))
+        for start in range(0, len(ids), 500):
+            chunk = ids[start : start + 500]
+            found = dict(
+                db.execute(
+                    "SELECT id,body FROM cases WHERE id IN (" + ",".join("?" for _ in chunk) + ")",
+                    tuple(chunk),
+                ).fetchall()
+            )
+            for case in chunk:
+                memo.setdefault(("case-row", case), found.get(case))
+        quality = {}
+        for case, cap in tasks:
+            raw = memo.get(("case-row", case))
+            if cap == "quality-evidence" and raw is not None:
+                quality[case] = sensor_view.reference_for(json.loads(raw).get("quality"))
+        if quality:
+            reads = sensor_view.SensorReads(db, self.mssql, once(("now",), lambda: self.now(db)))
+            reads.load(quality)
+            memo[("sensor-reads",)] = reads
 
     def rai_metrics(self, user, window_start, window_end, replay=None):
         """RAI metric counts rebuilt from the persisted audit events, so a restart needs no in-memory state.

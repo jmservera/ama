@@ -37,7 +37,9 @@ OperationName = Literal[
     "invoke_workflow",
     "chat",
 ]
-StageName = Literal["listing.authorize", "listing.select", "listing.history", "listing.views"]
+StageName = Literal[
+    "listing.authorize", "listing.select", "listing.history", "listing.prefetch", "listing.views"
+]
 _STAGES = frozenset(get_args(StageName))
 CAPABILITIES = frozenset(
     {
