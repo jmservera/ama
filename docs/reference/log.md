@@ -15810,3 +15810,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2600 live provisioning (Refs #2600)
 
 * Added [issue-2600-live-provisioning-2026-12-01.md](research/issue-2600-live-provisioning-2026-12-01.md): releases already in force, four tasks dispatch, results quarantined by the open probe suspension despite the owner override (fixed in `continuity_publish`), spans re-proven; deploy and speaker-script regeneration pending.
+
+## [2026-12-01] add | Issue 2600 post-deploy live re-check (Refs #2600)
+
+* Added [issue-2600-live-postdeploy-2026-12-01.md](research/issue-2600-live-postdeploy-2026-12-01.md): quarantine fix verified live on revision 0000271, per-criterion table with what remains unproven.

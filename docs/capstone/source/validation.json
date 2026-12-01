@@ -294,7 +294,7 @@
     "question_reserve": "13:00-15:00",
     "speaker_script_sha256": "c9f093816c020d70f271c2455bf57d03081a9e0ca8ec3acbc890f6521116cb26",
     "questions_and_answers_sha256": "2a6461f7f7600bc813d2c30fec847418b02a1d2e4c6636b1f40b97cbe6439326",
-    "runbook_sha256": "0f3e1eca07defb548f22a761cbb4f7abef6fc4fe722182e384414710a2f30d79",
+    "runbook_sha256": "714a6fa4121b2d9465bc8392241aa53fbcdb5513db48a20f10f926838a8ea5d3",
     "rehearsal_performed": false,
     "runbook_refresh": {
       "date": "2026-11-30",
