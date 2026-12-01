@@ -310,14 +310,15 @@ class MaterialMismatch(Restart):
 
     @staticmethod
     def rescoped() -> Any:
-        original = ai_registry.tasks
+        original = ai_registry._build
 
-        def tasks() -> dict[str, Any]:
-            out = original()
-            out[CAP] = dict(out[CAP], scope="constructed different scope")
-            return dict(out)
+        def build(task_id: Any) -> dict[str, Any]:
+            entry = dict(original(task_id))
+            if task_id == CAP:
+                entry["scope"] = "constructed different scope"
+            return entry
 
-        return patch.object(ai_registry, "tasks", tasks)
+        return patch.object(ai_registry, "_build", build)
 
     def variations(self) -> dict[str, Callable[[], Any]]:
         return {
