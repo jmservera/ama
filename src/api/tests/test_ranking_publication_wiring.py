@@ -246,6 +246,39 @@ class PublicationWiring(QualityMatrix):
             self.assertEqual(f.read(), original)
         self.assertTrue(self.store.verify_audit())
 
+    def test_grandparent_folder_sync_failure_is_audited_as_unconfirmed_and_retry_is_sound(self):
+        import stat
+
+        grandparent = os.path.dirname(os.path.dirname(os.path.abspath(self.archive())))
+        real = os.fsync
+        faulted = {"on": True}
+
+        def failing(fd):
+            if (
+                faulted["on"]
+                and stat.S_ISDIR(os.fstat(fd).st_mode)
+                and os.path.samestat(os.fstat(fd), os.stat(grandparent))
+            ):
+                raise OSError(5, "sync failed in /private/grandparent")
+            return real(fd)
+
+        with patch.object(os, "fsync", failing):
+            code, body = self.call(PM_EMAIL, "/api/ranking/publish", {})
+            self.assertEqual((code, body.get("outcome")), (409, "committed_unconfirmed"))
+            self.assertNotIn("/", body["error"])
+            self.assertNotIn("sync failed", body["error"])
+            self.assertEqual(len(os.listdir(self.archive())), 1)
+            self.assertEqual(ranking_publication.verify(self.archive())["problems"], [])
+            entries = list(self.store.audit_entries())
+            self.assertEqual(
+                [e["action"] for e in entries], ["ranking_snapshot_publication_unconfirmed"]
+            )
+            self.assertNotIn("/private", entries[0]["detail"])
+            faulted["on"] = False
+            code, done = self.call(PM_EMAIL, "/api/ranking/publish", {})
+        self.assertEqual((code, done["written"]), (200, False))
+        self.assertTrue(self.store.verify_audit())
+
     def test_unreadable_mount_id_is_audited_as_unconfirmed_and_retry_is_sound(self):
         def unreadable(fd):
             raise OSError(5, "no mount id at /private/proc")
