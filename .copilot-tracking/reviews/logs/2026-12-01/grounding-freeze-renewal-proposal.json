@@ -1,6 +1,6 @@
 {
   "schema": "heldout-freeze-renewal-proposal-v1",
-  "status": "unapproved",
+  "status": "implemented-and-locally-validated",
   "scope": "Synthetic offline fixture only; not serving-model acceptance or operational, legal or release approval.",
   "historical_freeze_id": "HELDOUT-FREEZE-2026-10-15",
   "proposed_freeze_id": "HELDOUT-FREEZE-2026-12-01-GROUNDING",
@@ -55,9 +55,13 @@
   "case_definitions_and_expected_outcomes": "Unchanged from the historical manifest; no new labelling or expert review is claimed.",
   "historical_approvals": "Preserve without modification; never copy as approval of the replacement.",
   "proposed_approval": {
-    "approved_by": null,
-    "approved_at": null,
-    "status": "requires explicit owner decision"
+    "approved_by": "jmservera",
+    "approved_at": "2026-12-01T19:31:53Z",
+    "status": "Owner authorization implemented; independent and full publication gates pending.",
+    "authorization": "Approve the new synthetic-only freeze with unchanged cases and thresholds; preserve the historical freeze",
+    "timestamp_basis": "UTC recording time after the owner's form response, not an asserted exact click time."
   },
+  "historical_manifest_digest": "b4a23f199c8df85baa735d88556ac9054ba5531fee60882457452d41c4a2712a",
+  "renewed_manifest_digest": "f02a7e30c75449cafbdeda2eafb3ad8f541f652cd2217a6b9f8170eaf6dd70ed",
   "publication": "Still requires a verified full gate and independent exact-head assessment."
 }

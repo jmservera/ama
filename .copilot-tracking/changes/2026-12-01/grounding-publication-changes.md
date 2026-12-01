@@ -10,6 +10,9 @@ ms.date: 2026-12-01
 P04 only. The original implementation was committed and pushed by the owner at
 `033598888` in PR 2682. FU-1 corrections pass targeted local checks; publication
 still requires the full external gate and exact-head assessment.
+Read-only remote inspection now also shows `da66fab9e` on the topic branch.
+This session issued no push for those corrections; their remote presence does
+not establish that the remaining gates passed.
 
 ## Plan
 
@@ -52,12 +55,14 @@ nested synthetic marker is supported; all scalar privacy scans remain active.
 Only explicit synthetic labels were added to earlier receipts. Original
 identifiers, inputs, counts and outcomes remain unchanged.
 
-The remaining held-out/API/tokenomics failures stem from the old human-authorized
-freeze correctly refusing five changed staff prompt fingerprints. No hashes,
-approvers, dates, thresholds or approval signatures were refreshed. A new
-approved freeze is required before publication; paid judging cannot supply
-human authorization. The full gate is not yet run at a finalized candidate,
-and no passing receipt is claimed.
+The held-out/API/tokenomics failures came from the old freeze correctly refusing
+five changed staff prompt fingerprints. After explicit owner authorization,
+`canonical_heldout_manifest()` now returns the separately pinned synthetic-only
+renewal. `historical_heldout_manifest()` preserves the complete original body
+digest and approval; its old versions still fail the drift guard. All 16 case
+definitions, expected outcomes and thresholds are unchanged. No new expert
+labelling or live clearance is claimed. The full gate is not yet run at a
+finalized candidate, and no passing receipt is claimed.
 
 ## Validation
 
@@ -72,6 +77,10 @@ and no passing receipt is claimed.
   mutation. Evaluation registry/native runner: 16 tests pass.
 * Lint for the CI repairs passes. New test regions were formatted without
   reformatting unrelated legacy test bodies.
+* Renewal: 42 held-out, tokenomics and held-out API tests pass, including both
+  added preservation/drift regressions. Lint and formatting pass for both
+  modified Python files. Core bare mypy still reports only the known unrelated
+  unused-ignore at `synthetic/device_provision.py`.
 
 ## Plan Updates
 
@@ -80,9 +89,17 @@ intentional held-out prompt-version drift. P04-T02 now records the format
 support, one bounded mutation test and the human-owned freeze decision.
 Original approval records remain intact. This is still full tier; neither a
 test exemption nor a paid evaluator can substitute for the missing approval.
-The renewal proposal records all five old/current prompt fingerprints, the
-unchanged 16 case IDs and unchanged thresholds; its approval fields are null.
-It is a proposal, not new frozen evidence or authorization.
+The renewal proposal records all five old/current prompt fingerprints and the
+unchanged 16 case IDs and thresholds. The owner explicitly authorized that
+synthetic-only renewal in the question form; the response and recording time
+2026-12-01T19:31:53Z are now retained in the decision packet and both task states.
+Implementation will preserve the historical manifest and approval, with a
+separately pinned replacement rather than dynamic signing. No new expert
+labelling or operational clearance is claimed.
+Coupled CI corrections and the renewal are now assigned to P04-T01, before its
+final independent assessment; P04-T02 consumes that finalized candidate for the
+full gate and publication. This removes the prior circular readiness ordering
+without changing scope or approval boundaries.
 
 ## Business Alignment
 

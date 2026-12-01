@@ -317,13 +317,23 @@ contractors (`PR-002`).
 five registered assistants and all six retained legacy task families, together
 with an independently labelled synthetic held-out split, categorical expected
 outcomes, full expected-answer prose, critical-error definitions, cohorts,
-sample floors and human-authorized thresholds bound to `HELDOUT-FREEZE-2026-10-15`
+sample floors and human-authorized thresholds bound to
+`HELDOUT-FREEZE-2026-12-01-GROUNDING`
 by statically pinned `FROZEN_THRESHOLDS_DIGEST` and `FROZEN_MANIFEST_DIGEST`
 (flagging `capability_version_drift` if live assistant or legacy prompt/policy/task
 versions change without an explicit re-freeze). `check_prompt_tuning_isolation` renders all five
 assistant request payloads and all six legacy prompt templates (plus any caller
 prompts or tuning examples) and fails closed if any held-out case identifier or
 six-word expected-answer shingle leaks into prompts or tuning.
+
+The owner authorized the 2026-12-01 synthetic-only renewal after five staff
+prompt fingerprints changed for reference grounding. It retains the same 16
+cases, expected outcomes and thresholds, with a separate fixed approval and
+manifest digest. `historical_heldout_manifest()` returns the original
+`HELDOUT-FREEZE-2026-10-15`, including its unchanged approval and digest; its
+stale prompt versions still fail the drift guard. Historical case labels are
+reused, not newly reviewed. Neither manifest grants serving-model acceptance,
+legal approval or live release.
 
 `evaluate_heldout` executes the offline validators across controls, ambiguity,
 abstention, source integrity and factual support without network calls, recording

@@ -10,7 +10,7 @@
   "child_tasks": [],
   "mode": "automatic",
   "active_phase": "Implement",
-  "status": "blocked",
+  "status": "active",
   "session_status": "running",
   "artifact_paths": {
     "research": ".copilot-tracking/research/2026-12-01/agent-reference-grounding-research.md",
@@ -35,17 +35,17 @@
     {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "Inherited; reference-reader follow-up explicitly selected after grounding publication."},
     {"decision": "Planning critique", "status": "skip", "evidence": "Child default; no new architecture or product decision."},
     {"decision": "Review step", "status": "skip", "evidence": "No new broad RPI Review. Owner-selected narrow independent completion is retained as publication coverage alongside the original Partial/Defects found assessment."},
-    {"decision": "Subagent use", "status": "bounded-existing-reviewer", "evidence": "Same-task independent reviewer receives only five named boundaries, maximum 12 calls or five elapsed minutes; no broader exploration."},
+    {"decision": "Subagent use", "status": "bounded-independent-completion", "evidence": "The original reviewer returned its bounded Partial result and is not polled again. One narrower independent assessment covers only the unread release callee/worker prefix and the provenance/version/authorized-renewal changes made after that assignment; maximum 12 calls or six elapsed minutes, without broad exploration."},
     {"decision": "Research adequacy", "status": "reused", "evidence": "Original research, original review and locally validated P03 resolve the necessary implementation facts; no new external research needed."},
     {"decision": "Remote publication", "status": "authorized-after-gates", "evidence": "Owner asks grounding to be finished and pushed before implementing reader. Original candidate 033598888 already pushed by owner in PR 2682; no gate bypass or merge authorized."},
-    {"decision": "Additional paid evaluation authority", "status": "up-to-three-runs-if-needed", "evidence": "Owner request 2026-12-01. Zero newly used runs; no paid run required by the two local corrections."}
+    {"decision": "Additional paid evaluation authority", "status": "up-to-three-runs-if-needed", "evidence": "Owner request 2026-12-01. Zero newly used runs; no paid run required by the two local corrections."},
+    {"decision": "Synthetic held-out freeze renewal", "status": "owner-authorized", "evidence": "Owner form response: Approve the new synthetic-only freeze with unchanged cases and thresholds; preserve the historical freeze. Recorded 2026-12-01T19:31:53Z. Applies only to the 16 unchanged synthetic cases and thresholds in the renewal proposal; no new expert labelling, legal, production or release clearance."}
   ],
   "blockers": [
-    {"id": "heldout-freeze-renewal", "summary": "Original hosted checks correctly reject five changed staff prompt fingerprints against the old human-authorized freeze.", "resolution": "Owner decides the explicitly unapproved synthetic-only renewal proposal. Preserve old approvals and do not silently regenerate approved digests."},
     {"id": "independent-coverage", "summary": "Same reviewer returned Partial, confirming both corrections and no-case/caller boundaries. Release callee, worker prefix and new provenance changes remain outside independent coverage.", "resolution": "Final exact-head assessment targets precisely those remaining boundaries and the approved renewal, not a new broad Review."},
     {"id": "full-publication-gate", "summary": "Tools restored privately, but no finalized approved candidate, verified full external receipt or correction-head hosted CI exists.", "resolution": "Resolve freeze decision and independent coverage, then run and verify the full local gate before correction push."}
   ],
-  "next_action": {"phase": "Implement", "action": "Await explicit owner decision on the synthetic-only renewal proposal at .copilot-tracking/reviews/logs/2026-12-01/grounding-freeze-renewal-proposal.json. Preserve old approvals; after an authorized renewal, finish independent exact-head coverage/full gate, push corrections and only then implement the reader."},
+  "next_action": {"phase": "Implement", "action": "The authorized static renewal passes 42 targeted tests and preserves the historical digest and approval. Commit the finalized source and evidence, complete only the outstanding independent boundaries, then run the full gate before grounding publication completion. The reader remains dependent on completion and push."},
   "prioritized_follow_ups": [
     {"rank": 1, "task": "Implement whole-saved-reference reader", "rationale": "Owner-selected only after grounding completion and push.", "evidence": ".copilot-tracking/ux-artifacts/zava-forward/grounding-document-popup/sketch-structure.md"}
   ]

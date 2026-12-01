@@ -21,8 +21,8 @@ The reference reader remains a separate, owner-selected follow-up after push.
 
 The owner independently committed and pushed the original implementation at
 `033598888` and opened PR 2682. This does not establish correction acceptance
-or a passing full external gate. Python 3.12 and scanner prerequisites are not
-currently on PATH.
+or a passing full external gate. Python 3.12 and scanner prerequisites have
+been restored in private task directories; the gate must select that PATH.
 
 ## Phase Checklist
 
@@ -43,14 +43,14 @@ Dependencies:
 Changes in the map: public-fixture provenance gate and publication evidence.
 
 <!-- rpi:task id=P04-T01 -->
-#### [ ] P04-T01: Complete named independent source coverage
+#### [ ] P04-T01: Finalize coupled CI corrections and named independent coverage
 
 Goals:
 * Assess worker snapshot consumption, release binding and no-case profile
-  boundaries, plus the two corrected behaviours.
+  boundaries, plus the two corrected behaviours and finalized CI corrections.
 
 Requirements:
-* FR-008, NFR-005.
+* FR-008, FR-010, NFR-005.
 
 Details:
 * Reuse the same reviewer for those five boundaries only, with a maximum of
@@ -58,8 +58,25 @@ Details:
 * Append evidence and decisions to the original review; never replace the
   original Partial/Defects found assessment.
 * Preserve the synthetic browser axe output in the repository with its limits.
-* No test removals or additions; use P03 regressions and existing dispatch and
-  release coverage. These are regression checks, not serving-model quality evals.
+* The earlier bounded result is Partial and has been consumed. Complete only
+  the remaining release callee, worker prefix, provenance/version handling
+  and authorized renewal at the finalized candidate. Do not restart the broad
+  review or re-poll the idle reviewer.
+* Hosted failures identify missing evaluation/provenance registrations.
+  Preserve the native dataset schema and all prior calibration outcomes.
+  Support nested metadata markers without suppressing recursive scans;
+  retain existing registry coverage and version checks. At most one focused
+  provenance mutation test is added.
+* Preserve a retrievable historical held-out manifest, original approval and
+  pinned digest. The owner-authorized canonical renewal reuses all 16 cases,
+  expected outcomes and thresholds, pins the five approved prompt changes,
+  and records only the owner's synthetic-only authorization. Never sign
+  dynamically or copy the historical approval as approval of the replacement.
+* Add at most two focused renewal regressions in the existing held-out test
+  file. Run held-out, tokenomics and held-out API selectors; retain tampering,
+  independence, live-mode and prompt-isolation checks. No test removals.
+  Existing dispatch/release and P03 regressions remain the other owners.
+  These are regression checks, not serving-model quality evals.
 
 References:
 * [.copilot-tracking/reviews/logs/2026-12-01/agent-reference-grounding-review.md](../../reviews/logs/2026-12-01/agent-reference-grounding-review.md).
@@ -88,18 +105,9 @@ Details:
   Gate evidence cannot be reused after source, base, tool or input changes.
 * Push is authorized by the owner request; merge and deployment are not.
   No new paid run is needed for local path/budget corrections.
-* Canonical source/test files remain unchanged in this task unless the limited
-  comparison or exact-head hosted failures identify a required defect.
+* Source and regression corrections belong to P04-T01 so independent coverage
+  assesses the finalized implementation before this publication task.
   Generated browser evidence is copied, not manually edited.
-* Hosted failures at the original head identify missing evaluation/provenance
-  registrations. Preserve the canonical native dataset schema and all prior
-  calibration outcomes. Support nested metadata markers without suppressing
-  recursive privacy scans; add at most one focused mutation test for that
-  format extension. Retain all existing registry coverage and version checks.
-* The old held-out freeze correctly rejects the five changed staff prompt
-  fingerprints. Preserve its human approvals and frozen hashes. A new approved
-  freeze is a human decision, not an automatic digest refresh or paid-judge
-  substitute; pause publication until resolved.
 
 References:
 * [src/README.md](../../../src/README.md).
@@ -116,10 +124,12 @@ Dependencies:
   or selected by this publication plan.
 * Implement the attached saved-document reader only after grounding is finished
   and pushed. Do not mix it into this correction scope.
-* Pending human decision for P04-T02:
+* Owner-authorized decision for P04-T02, recorded 2026-12-01T19:31:53Z:
   [.copilot-tracking/reviews/logs/2026-12-01/grounding-freeze-renewal-proposal.json](../../reviews/logs/2026-12-01/grounding-freeze-renewal-proposal.json)
-  proposes a new synthetic-only freeze with the same 16 cases and thresholds.
-  Approval fields are null. No old approval may be copied to the replacement.
+  records: "Approve the new synthetic-only freeze with unchanged cases and
+  thresholds; preserve the historical freeze". No old approval may be copied
+  to the replacement; no new expert labelling or operational clearance is
+  implied.
 
 ## Planning Readiness and Next Step
 
@@ -131,6 +141,8 @@ not permission to change shared tools or bypass a gate.
 
 * FR-008: independently cover the named outstanding contracts and corrections.
 * FR-009: retain evidence and satisfy exact-head/full-tier publication checks.
+* FR-010: renew only the authorized synthetic freeze; preserve the historical
+  manifest, approval, cases and thresholds and retain all drift/live guards.
 
 ## Non-Functional Requirements
 
@@ -139,9 +151,8 @@ not permission to change shared tools or bypass a gate.
 
 ## Risks
 
-* P04-T02: Python 3.12, actionlint, ShellCheck and Trivy are not found on PATH
-  or in the bounded alternate-tool search. Docker is responsive. Missing tools
-  must be resolved without weakening or misrepresenting the gate.
+* P04-T02: private Python 3.12, actionlint, ShellCheck and Trivy are available.
+  Docker is responsive. Use the private tool PATH without weakening the gate.
 * P04-T02: core mypy has a recorded unrelated baseline unused-ignore failure.
   Do not fix it silently or claim that a failing full gate passes.
 * P04-T02: the original PR has four failed hosted jobs. Missing registrations

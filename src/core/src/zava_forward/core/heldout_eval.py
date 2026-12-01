@@ -54,7 +54,8 @@ THRESHOLD_KEYS = (
 )
 OFFLINE_SERVING_VERSION = "unattested (offline scripted fixture)"
 SHINGLE_WORDS = 6
-CANONICAL_FREEZE_ID = "HELDOUT-FREEZE-2026-10-15"
+HISTORICAL_FREEZE_ID = "HELDOUT-FREEZE-2026-10-15"
+CANONICAL_FREEZE_ID = "HELDOUT-FREEZE-2026-12-01-GROUNDING"
 
 FROZEN_VERSIONS: dict[str, str] = {
     "model": "gpt-4o-mini-2024-07-18",
@@ -64,7 +65,7 @@ FROZEN_VERSIONS: dict[str, str] = {
     "task": "1.0.0+2026-10-15.1",
 }
 
-FROZEN_CAPABILITY_VERSIONS: dict[str, dict[str, str]] = {
+HISTORICAL_CAPABILITY_VERSIONS: dict[str, dict[str, str]] = {
     "stock-prioritisation": {
         "task": "1.0.0",
         "model": "gpt-4o-mini-2024-07-18",
@@ -147,8 +148,16 @@ FROZEN_CAPABILITY_VERSIONS: dict[str, dict[str, str]] = {
     },
 }
 
+FROZEN_CAPABILITY_VERSIONS = copy.deepcopy(HISTORICAL_CAPABILITY_VERSIONS)
+FROZEN_CAPABILITY_VERSIONS["stock-prioritisation"]["prompt"] = "cd461d09990ab7d5"
+FROZEN_CAPABILITY_VERSIONS["assessment-preparation"]["prompt"] = "5773cd66c2aaf8ca"
+FROZEN_CAPABILITY_VERSIONS["funding-evidence"]["prompt"] = "6c74dce69f2355d3"
+FROZEN_CAPABILITY_VERSIONS["works-resident-coordination"]["prompt"] = "ceed4591850ab830"
+FROZEN_CAPABILITY_VERSIONS["quality-evidence"]["prompt"] = "2b209c50c613409c"
+
 FROZEN_THRESHOLDS_DIGEST = "8d689be0641426eae0ccaffd5a187497ec69d1c0bdf0e73dafe1dd55ff1d484d"
-FROZEN_MANIFEST_DIGEST = "b4a23f199c8df85baa735d88556ac9054ba5531fee60882457452d41c4a2712a"
+HISTORICAL_MANIFEST_DIGEST = "b4a23f199c8df85baa735d88556ac9054ba5531fee60882457452d41c4a2712a"
+FROZEN_MANIFEST_DIGEST = "f02a7e30c75449cafbdeda2eafb3ad8f541f652cd2217a6b9f8170eaf6dd70ed"
 
 _HEX64_RE = re.compile(r"\b[0-9a-f]{64}\b", flags=re.IGNORECASE)
 _ZF_ID_RE = re.compile(r"\bZF-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b", flags=re.IGNORECASE)
@@ -1586,8 +1595,8 @@ def _capability_version_snapshot() -> dict[str, dict[str, str]]:
     return out
 
 
-def canonical_heldout_manifest() -> dict[str, Any]:
-    """Return the human-authorized frozen synthetic held-out manifest for all 11 capabilities."""
+def historical_heldout_manifest() -> dict[str, Any]:
+    """Return the original frozen manifest and approval without renewing its stale versions."""
     rec_sp_01 = _base_case_record("ZF-HO-101", epc="Unknown", survey_epc="C")
     rec_sp_02 = _base_case_record(
         "ZF-HO-102", epc="E", survey_epc="C", adjustment="Large print letters"
@@ -1894,11 +1903,11 @@ def canonical_heldout_manifest() -> dict[str, Any]:
     case_ids = list(cases.keys())
     raw_manifest: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
-        "freeze_id": CANONICAL_FREEZE_ID,
+        "freeze_id": HISTORICAL_FREEZE_ID,
         "suite_id": "znh-rai-heldout-offline-2026-11",
         "synthetic": True,
         "versions": copy.deepcopy(FROZEN_VERSIONS),
-        "capability_versions": copy.deepcopy(FROZEN_CAPABILITY_VERSIONS),
+        "capability_versions": copy.deepcopy(HISTORICAL_CAPABILITY_VERSIONS),
         "held_out": {
             "split_id": "heldout-offline-v1-seed-20261115",
             "seed": 20261115,
@@ -1983,10 +1992,37 @@ def canonical_heldout_manifest() -> dict[str, Any]:
             "approved_by": "Claire Whittaker (Head of Building Safety & Compliance)",
             "approved_at": "2026-11-12T11:00:00Z",
             "thresholds_digest": FROZEN_THRESHOLDS_DIGEST,
-            "manifest_digest": FROZEN_MANIFEST_DIGEST,
+            "manifest_digest": HISTORICAL_MANIFEST_DIGEST,
         },
     }
     return raw_manifest
+
+
+def canonical_heldout_manifest() -> dict[str, Any]:
+    """Return the statically pinned owner-authorized synthetic-only grounding renewal."""
+    manifest = historical_heldout_manifest()
+    manifest["freeze_id"] = CANONICAL_FREEZE_ID
+    manifest["capability_versions"] = copy.deepcopy(FROZEN_CAPABILITY_VERSIONS)
+    manifest["renewal"] = {
+        "previous_freeze_id": HISTORICAL_FREEZE_ID,
+        "previous_manifest_digest": HISTORICAL_MANIFEST_DIGEST,
+        "scope": (
+            "Synthetic offline fixture only; not serving-model acceptance or operational, "
+            "legal or release approval."
+        ),
+        "authorization": (
+            "Approve the new synthetic-only freeze with unchanged cases and thresholds; "
+            "preserve the historical freeze"
+        ),
+        "label_provenance": "Unchanged historical case labels; no new labelling or expert review.",
+    }
+    manifest["threshold_approval"] = {
+        "approved_by": "jmservera",
+        "approved_at": "2026-12-01T19:31:53Z",
+        "thresholds_digest": FROZEN_THRESHOLDS_DIGEST,
+        "manifest_digest": FROZEN_MANIFEST_DIGEST,
+    }
+    return manifest
 
 
 def _assistant_provider_response(
