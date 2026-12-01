@@ -1,0 +1,63 @@
+{
+ "calls": [
+  {
+   "n": 1,
+   "start_utc": "2026-12-01T09:11:33Z",
+   "status": 200,
+   "seconds": 1.84,
+   "bytes": 875351,
+   "items": 50
+  },
+  {
+   "n": 2,
+   "start_utc": "2026-12-01T09:11:35Z",
+   "status": 200,
+   "seconds": 1.87,
+   "bytes": 875351,
+   "items": 50
+  },
+  {
+   "n": 3,
+   "start_utc": "2026-12-01T09:11:37Z",
+   "status": 200,
+   "seconds": 1.91,
+   "bytes": 875351,
+   "items": 50
+  },
+  {
+   "n": 4,
+   "start_utc": "2026-12-01T09:11:39Z",
+   "status": 200,
+   "seconds": 1.93,
+   "bytes": 875351,
+   "items": 50
+  },
+  {
+   "n": 5,
+   "start_utc": "2026-12-01T09:11:41Z",
+   "status": 200,
+   "seconds": 2.02,
+   "bytes": 875351,
+   "items": 50
+  },
+  {
+   "n": 6,
+   "start_utc": "2026-12-01T09:11:43Z",
+   "status": 200,
+   "seconds": 1.86,
+   "bytes": 875351,
+   "items": 50
+  }
+ ],
+ "me_status": 200,
+ "role": null,
+ "rai_metrics": {
+  "status": 200,
+  "seconds": 0.34,
+  "state": "blocked",
+  "persisted": 11993,
+  "metrics_null": true,
+  "at_utc": "2026-12-01T09:11:45Z"
+ },
+ "observability_table_rows": 0
+}

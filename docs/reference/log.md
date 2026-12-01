@@ -15881,3 +15881,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2202 rollback target in demo preflight (Refs #2202)
 
 * Added [issue-2202-live-2026-12-01.md](research/issue-2202-live-2026-12-01.md) with its evidence folder: the preflight now names the rollback revision, with a live record and per-criterion table.
+
+## [2026-12-01] add | Issue 2599 rai-metrics 24 h window cleared (Refs #2599)
+
+* Added [issue-2599-rai-metrics-24h-window-2026-12-01.md](research/issue-2599-rai-metrics-24h-window-2026-12-01.md) with its evidence folder: live rai-metrics went from blocked to counted as old rows aged out, with no pruning or cap change, and the 24 h table rendered.
