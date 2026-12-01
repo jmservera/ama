@@ -71,14 +71,19 @@ def releases(db, task):
 # Set by read-only callers such as the forecast: a material change is still treated as revoked in memory,
 # but no release row or event is written.
 READ_ONLY: ContextVar[bool] = ContextVar("assistant_release_read_only", default=False)
+# Release ids whose durable revocation a read-only caller skipped, so it can repeat the read where the write is allowed.
+SKIPPED: ContextVar[list[str] | None] = ContextVar("assistant_release_skipped", default=None)
 
 
 @contextmanager
 def read_only():
     token = READ_ONLY.set(True)
+    skipped: list[str] = []
+    skip_token = SKIPPED.set(skipped)
     try:
-        yield
+        yield skipped
     finally:
+        SKIPPED.reset(skip_token)
         READ_ONLY.reset(token)
 
 
@@ -90,7 +95,10 @@ def invalidate_changed(db, now, spec, binding, found, live):
         if triggers:
             fields = rai_release.missing_contract(rec, spec) + rai_release.missing_binding(rec, binding, BOUND, now, live)
             cause = dict(at=now, triggers=triggers, fields=fields or triggers)
-            if not READ_ONLY.get():
+            if READ_ONLY.get():
+                if (skipped := SKIPPED.get()) is not None:
+                    skipped.append(rec["id"])
+            else:
                 change(db, now, None, rec["id"], "revoked", "Material change invalidated release: " + ", ".join(triggers),
                        system=True, invalidated=cause)
             rec.update(status="revoked", invalidated=cause)

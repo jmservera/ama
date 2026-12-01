@@ -1612,7 +1612,16 @@ class Assistants:
         db.execute("INSERT INTO assistant_events (id, task_id, at, body) VALUES (?,?,?,?)",
                    (uuid.uuid4().hex, tid, self.now(db), canonical(body)))
 
-    def authorize(self, db, user, capability, case_id=None):
+    def authorize(self, db, user, capability, case_id=None, once=None):
+        """once, when given, reads each staff and case row once per listing; every check still runs per call."""
+
+        def raw_row(key, query, arg):
+            def read():
+                row = db.execute(query, (arg,)).fetchone()
+                return row[0] if row else None
+
+            return once(key, read) if once else read()
+
         if capability not in REGISTRY:
             raise ValueError("Unknown assistant.")
         if user.get("role") not in REGISTRY[capability]["roles"]:
@@ -1628,10 +1637,9 @@ class Assistants:
                 raise PermissionError("View-only access cannot use assistants.")
             bound = current.get("bound") if current else None
             if bound:
-                row = db.execute(
-                    "SELECT body FROM staff WHERE email=?", (str(bound.get("email")).lower(),)
-                ).fetchone()
-                staff = json.loads(row[0]) if row else None
+                email = str(bound.get("email")).lower()
+                raw = raw_row(("staff-row", email), "SELECT body FROM staff WHERE email=?", email)
+                staff = json.loads(raw) if raw else None
                 current = (
                     staff
                     if staff
@@ -1640,10 +1648,9 @@ class Assistants:
                     else None
                 )
         else:
-            row = db.execute(
-                "SELECT body FROM staff WHERE email=?", (user.get("email", "").lower(),)
-            ).fetchone()
-            current = json.loads(row[0]) if row else None
+            email = user.get("email", "").lower()
+            raw = raw_row(("staff-row", email), "SELECT body FROM staff WHERE email=?", email)
+            current = json.loads(raw) if raw else None
         if (
             not current
             or current.get("role") != user.get("role")
@@ -1664,25 +1671,35 @@ class Assistants:
             ids = current.get("case_ids")
             if ids is not None and case_id not in ids:
                 raise PermissionError("Case is outside your current scope.")
-            row = db.execute("SELECT body FROM cases WHERE id=?", (case_id,)).fetchone()
-            if row is None:
+            raw = raw_row(("case-row", case_id), "SELECT body FROM cases WHERE id=?", case_id)
+            if raw is None:
                 raise KeyError(case_id)
-            c = json.loads(row[0])
+            c = json.loads(raw)
             areas = current.get("areas")
             if areas is not None and c.get("home", {}).get("area") not in areas:
                 raise PermissionError("Case area is outside your current scope.")
             return c
         return current
 
-    def snapshot(self, db, capability, c):
+    def snapshot(self, db, capability, c, once=None):
+        """once, when given, shares the clock, the procurement record and the sensor reads across one listing."""
+        once = once or (lambda _key, read: read())
         proc = {}
         if capability == "works-resident-coordination":
-            row = db.execute("SELECT value FROM meta WHERE key='procurement'").fetchone()
+            row = once(
+                ("procurement",),
+                lambda: db.execute("SELECT value FROM meta WHERE key='procurement'").fetchone(),
+            )
             proc = json.loads(row[0]) if row else {}
         sensors = None
         if capability == "quality-evidence":
             sensors = sensor_view.capture_source(
-                db, c["id"], sensor_view.reference_for(c.get("quality")), self.now(db), self.mssql
+                db,
+                c["id"],
+                sensor_view.reference_for(c.get("quality")),
+                once(("now",), lambda: self.now(db)),
+                self.mssql,
+                once(("sensor-reads",), lambda: None),
             )
         return capture(capability, c, proc, sensors)
 
@@ -2166,7 +2183,11 @@ class Assistants:
         elif not self.disabled(db, capability):
             task = self._row(db, tid)
             # The exact evidence is current again, so a never-dispatched stale or disabled task is runnable work.
-            if task["state"] in ("disabled", "stale") and task["attempts"] < self.limits.attempts:
+            if (
+                task["state"] in ("disabled", "stale")
+                and task["attempts"] < self.limits.attempts
+                and (mode != "proactive" or self._requeue_budget(db, tid))
+            ):
                 was = task["state"]
                 task["reason"] = None
                 db.execute(
@@ -2211,6 +2232,20 @@ class Assistants:
             release_denial=denied,
         )
         return tid
+
+    REQUEUE_LIMIT = 3
+
+    def _requeue_budget(self, db, tid):
+        """Whether a background scan may put a refused task back in the queue.
+
+        Each refusal and requeue is an append-only ledger row, so a task the claim keeps refusing must not be
+        re-queued by every scan: after REQUEUE_LIMIT refusals only a person's request revives it."""
+        refusals = db.execute(
+            "SELECT COUNT(*) FROM assistant_events WHERE task_id=? AND "
+            "(body LIKE '%\"kind\":\"disabled\"%' OR body LIKE '%\"kind\":\"stale\"%')",
+            (tid,),
+        ).fetchone()[0]
+        return refusals < self.REQUEUE_LIMIT
 
     def _proactive_recorded(self, db, tid):
         for (body,) in db.execute("SELECT body FROM assistant_events WHERE task_id=?", (tid,)).fetchall():
@@ -2260,13 +2295,19 @@ class Assistants:
             tid = self._enqueue(db, capability, c, "reactive", user["email"])
         return self.detail(user, tid)
 
+    ROW_COLUMNS = "body,state,fence,owner,lease_until,attempts,not_before,revision"
+
     def _row(self, db, tid):
         row = db.execute(
-            "SELECT body,state,fence,owner,lease_until,attempts,not_before,revision FROM assistant_tasks WHERE id=?",
+            f"SELECT {self.ROW_COLUMNS} FROM assistant_tasks WHERE id=?",
             (tid,),
         ).fetchone()
         if row is None:
             raise KeyError(tid)
+        return self._body(row)
+
+    @staticmethod
+    def _body(row):
         body = json.loads(row[0])
         body.update(
             state=row[1],
@@ -2279,20 +2320,51 @@ class Assistants:
         )
         return body
 
-    def _view(self, db, user, tid, history_offset=0, memo=None):
-        """memo lets one listing transaction compute each per-case and per-capability read once, not once per task."""
-        memo = {} if memo is None else memo
+    @staticmethod
+    def _staged(name, read, *args):
+        """Run one memoized read under its span-only stage."""
+        with telemetry.stage(name):
+            return read(*args)
 
+    @staticmethod
+    def _once(memo):
         def once(key, read):
             if key not in memo:
                 memo[key] = read()
             return memo[key]
 
-        body = self._row(db, tid)
+        return once
+
+    def _events_page(self, db, tids):
+        """The latest 50 events and the total for each task, in one statement, newest first."""
+        found = {tid: ([], 0) for tid in tids}
+        if not tids:
+            return found
+        marks = ",".join("?" for _ in tids)
+        rows = db.execute(
+            "SELECT task_id,body,total FROM (SELECT task_id,body,at,id,"
+            "ROW_NUMBER() OVER (PARTITION BY task_id ORDER BY at DESC,id DESC) AS rn,"
+            f"COUNT(*) OVER (PARTITION BY task_id) AS total FROM assistant_events WHERE task_id IN ({marks})) AS h "
+            "WHERE rn<=50 ORDER BY task_id,rn",
+            tuple(tids),
+        ).fetchall()
+        for tid, raw, total in rows:
+            found[tid][0].append(json.loads(raw))
+            found[tid] = (found[tid][0], total)
+        return found
+
+    def _view(self, db, user, tid, history_offset=0, memo=None, preloaded=None):
+        """memo lets one listing transaction compute each per-case and per-capability read once, not once per task.
+
+        preloaded is a task row and its latest events from the listing's batched reads."""
+        memo = {} if memo is None else memo
+        once = self._once(memo)
+
+        body = self._body(preloaded["row"]) if preloaded else self._row(db, tid)
         cap, case = body["capability"], body["case_id"]
-        c = once(("case", cap, case), lambda: self.authorize(db, user, cap, case))
-        viewer = once(("viewer", cap), lambda: self.authorize(db, user, cap))
-        current = once(("current", cap, case), lambda: self.snapshot(db, cap, c))
+        c = once(("case", cap, case), lambda: self._staged("listing.views.authorize", self.authorize, db, user, cap, case, once))
+        viewer = once(("viewer", cap), lambda: self._staged("listing.views.authorize", self.authorize, db, user, cap, None, once))
+        current = once(("current", cap, case), lambda: self._staged("listing.views.snapshot", self.snapshot, db, cap, c, once))
         source_stale = signature(current) != body["source_signature"]
         challenged_stale = bool(body.get("challenged_stale"))
         body["stale"] = source_stale or challenged_stale
@@ -2302,19 +2374,23 @@ class Assistants:
             and scheduling_signature(current) == scheduling_signature(body["snapshot"])
         )
         history_limit = 50
-        query = "SELECT body FROM assistant_events WHERE task_id=? ORDER BY at DESC,id DESC"
-        query += " OFFSET ? ROWS FETCH NEXT ? ROWS ONLY" if self.mssql else " LIMIT ? OFFSET ?"
-        args = (
-            (tid, history_offset, history_limit)
-            if self.mssql
-            else (tid, history_limit, history_offset)
-        )
-        body["provenance"] = list(
-            reversed([json.loads(r[0]) for r in db.execute(query, args).fetchall()])
-        )
-        total = db.execute(
-            "SELECT COUNT(*) FROM assistant_events WHERE task_id=?", (tid,)
-        ).fetchone()[0]
+        if preloaded:
+            latest, total = preloaded["events"]
+            body["provenance"] = list(reversed(latest))
+        else:
+            query = "SELECT body FROM assistant_events WHERE task_id=? ORDER BY at DESC,id DESC"
+            query += " OFFSET ? ROWS FETCH NEXT ? ROWS ONLY" if self.mssql else " LIMIT ? OFFSET ?"
+            args = (
+                (tid, history_offset, history_limit)
+                if self.mssql
+                else (tid, history_limit, history_offset)
+            )
+            body["provenance"] = list(
+                reversed([json.loads(r[0]) for r in db.execute(query, args).fetchall()])
+            )
+            total = db.execute(
+                "SELECT COUNT(*) FROM assistant_events WHERE task_id=?", (tid,)
+            ).fetchone()[0]
         body["history_next_offset"] = (
             history_offset + history_limit if total > history_offset + history_limit else None
         )
@@ -2368,23 +2444,32 @@ class Assistants:
                     else ev
                     for ev in body["provenance"]
                 ]
-        withheld = self._withhold_sensors(db, body)
+        with telemetry.stage("listing.views.sensors"):
+            withheld = self._withhold_sensors(db, body, once)
         if withheld:
             body["provenance"] = self._scrub_events(body["provenance"])
-        role_withheld = tuple(
-            dict.fromkeys(
-                list(
-                    projection.withheld_case_values(c, projection.project_case_visibility(user, c))
-                )
-                + list(projection.withheld_scope_values(self.store, user, [body["case_id"]]))
+        with telemetry.stage("listing.views.visibility"):
+            case_values = once(
+                ("role-case", cap, case),
+                lambda: projection.withheld_case_values(
+                    c, projection.project_case_visibility(user, c)
+                ),
             )
-        )
+            others = once(("role-others",), lambda: projection.out_of_scope_values(self.store, user))
+            scope_values = once(
+                ("role-scope", case),
+                lambda: projection.withheld_scope_values(self.store, user, [case], others),
+            )
+        role_withheld = tuple(dict.fromkeys([*case_values, *scope_values]))
         reason_ok = projection.can_see_reason(user)
-        withheld_rule = (
-            _output_violation(body["output"], role_withheld, guard_telemetry=self.guard_telemetry)
-            if body.get("output")
-            else None
-        )
+        with telemetry.stage("listing.views.guard"):
+            withheld_rule = (
+                _output_violation(
+                    body["output"], role_withheld, guard_telemetry=self.guard_telemetry
+                )
+                if body.get("output")
+                else None
+            )
         if withheld_rule:
             body["output"] = dict(ROLE_WITHHELD_OUTPUT)
             body["role_withheld"] = True
@@ -2448,21 +2533,28 @@ class Assistants:
             sensor_view.citations(sensors or {})
         )
 
-    def _sensors_granted(self, db, body):
-        """True when the captured readings may still be shown or sent: none captured, or consent is granted now."""
+    def _sensors_granted(self, db, body, once=None):
+        """True when the captured readings may still be shown or sent: none captured, or consent is granted now.
+
+        once, when given, reads each home's consent once per listing instead of once per task."""
         sensors = (body.get("snapshot") or {}).get("sources", {}).get("sensors")
         captured = sensor_view.citations(sensors or {})
         if body.get("capability") != "quality-evidence" or not captured:
             return True
         ids = {r["sensor_id"] for r in captured.values()}
         try:
-            return sensor_view.consent(db, body["case_id"], ids, self.mssql) == "granted"
+
+            def read():
+                reads = once(("sensor-reads",), lambda: None) if once else None
+                return sensor_view.consent(db, body["case_id"], ids, self.mssql, reads) == "granted"
+
+            return once(("consent", body["case_id"], frozenset(ids)), read) if once else read()
         except Exception:
             return False
 
-    def _withhold_sensors(self, db, body):
+    def _withhold_sensors(self, db, body, once=None):
         """Current-consent projection: stored records stay, but values, citations and derived text are not disclosed."""
-        if self._sensors_granted(db, body):
+        if self._sensors_granted(db, body, once):
             return False
         note = "Monitoring consent is not granted now; retained readings are withheld."
         stub = dict(
@@ -2592,57 +2684,108 @@ class Assistants:
             raise PermissionError("Staff assistance only.")
         if not self.sql:
             return dict(proposals=[], disabled=self.disabled())
+        # A listing is a read: it must not hold the application-wide write lock for as long as it takes.
+        # A skipped release revocation is not left unrecorded; the listing then repeats under the write lock.
+        with self._read_connection() as db, rel.read_only() as skipped:
+            result = self._listing(db, user, case_id, after)
+        if not skipped:
+            return result
         with self.transaction() as db:
-            permitted = [k for k, v in REGISTRY.items() if user.get("role") in v["roles"]]
-            current = None
+            return self._listing(db, user, case_id, after)
+
+    def _listing(self, db, user, case_id, after):
+        permitted = [k for k, v in REGISTRY.items() if user.get("role") in v["roles"]]
+        current = None
+        memo: dict[Any, Any] = {}
+        once = self._once(memo)
+        with telemetry.stage("listing.authorize"):
             for cap in permitted:
-                current = self.authorize(db, user, cap)
-            if not permitted:
-                return dict(proposals=[], disabled="No assistant belongs to this role.")
-            where = "WHERE capability IN (" + ",".join("?" for _ in permitted) + ")"
-            args = tuple(permitted)
-            if case_id:
-                where += " AND case_id=?"
-                args += (case_id,)
-            for field in ("case_ids", "areas"):
-                values = current.get(field)
-                if values is not None:
-                    if not values:
-                        return dict(proposals=[], disabled=self.disabled(db), next_after=None)
-                    if field == "case_ids":
-                        where += " AND case_id IN (" + ",".join("?" for _ in values) + ")"
-                    else:
-                        # assistant_tasks.case_id has the database collation; cases.id is binary.
-                        collate = " COLLATE Latin1_General_100_BIN2" if self.mssql else ""
-                        where += (
-                            f" AND case_id{collate} IN (SELECT id FROM cases WHERE area IN ("
-                            + ",".join("?" for _ in values)
-                            + "))"
-                        )
-                    args += tuple(values)
-            if after:
-                where += " AND id>?"
-                args += (after,)
-            query = f"SELECT id,capability FROM assistant_tasks {where} ORDER BY id"
-            if self.mssql:
-                query += " OFFSET 0 ROWS FETCH NEXT 50 ROWS ONLY"
-            else:
-                query += " LIMIT 50"
-            results = []
-            memo: dict[Any, Any] = {}
+                current = self.authorize(db, user, cap, None, once)
+        if not permitted:
+            return dict(proposals=[], disabled="No assistant belongs to this role.")
+        where = "WHERE capability IN (" + ",".join("?" for _ in permitted) + ")"
+        args = tuple(permitted)
+        if case_id:
+            where += " AND case_id=?"
+            args += (case_id,)
+        for field in ("case_ids", "areas"):
+            values = current.get(field)
+            if values is not None:
+                if not values:
+                    return dict(proposals=[], disabled=self.disabled(db), next_after=None)
+                if field == "case_ids":
+                    where += " AND case_id IN (" + ",".join("?" for _ in values) + ")"
+                else:
+                    # assistant_tasks.case_id has the database collation; cases.id is binary.
+                    collate = " COLLATE Latin1_General_100_BIN2" if self.mssql else ""
+                    where += (
+                        f" AND case_id{collate} IN (SELECT id FROM cases WHERE area IN ("
+                        + ",".join("?" for _ in values)
+                        + "))"
+                    )
+                args += tuple(values)
+        if after:
+            where += " AND id>?"
+            args += (after,)
+        query = f"SELECT id,capability,{self.ROW_COLUMNS} FROM assistant_tasks {where} ORDER BY id"
+        if self.mssql:
+            query += " OFFSET 0 ROWS FETCH NEXT 50 ROWS ONLY"
+        else:
+            query += " LIMIT 50"
+        results = []
+        with telemetry.stage("listing.select"):
             rows = db.execute(query, args).fetchall()
-            for tid, cap in rows:
+        with telemetry.stage("listing.history"):
+            events = self._events_page(db, [r[0] for r in rows if r[1] in permitted])
+        with telemetry.stage("listing.views"):
+            with telemetry.stage("listing.prefetch"):
+                self._prefetch_views(
+                    db, [(json.loads(r[2])["case_id"], r[1]) for r in rows if r[1] in permitted], memo
+                )
+            for tid, cap, *task_row in rows:
                 if cap in permitted:
                     try:
-                        results.append(self._view(db, user, tid, memo=memo))
+                        results.append(
+                            self._view(
+                                db, user, tid, memo=memo,
+                                preloaded=dict(row=task_row, events=events[tid]),
+                            )
+                        )
                     except PermissionError:
                         continue
-            return dict(
-                proposals=results,
-                disabled=self.disabled(db),
-                manual="Open the case for ordinary human work.",
-                next_after=rows[-1][0] if len(rows) == 50 else None,
+        return dict(
+            proposals=results,
+            disabled=self.disabled(db),
+            manual="Open the case for ordinary human work.",
+            next_after=rows[-1][0] if len(rows) == 50 else None,
+        )
+
+    def _prefetch_views(self, db, tasks, memo):
+        """Seed the listing memo with one set-based read per kind for every case on the page.
+
+        Case rows come in chunked `IN` reads, the clock once, and the sensor readings and controls of all
+        quality-evidence homes together. The views then find them in the memo; any miss is read as before."""
+        once = self._once(memo)
+        ids = list(dict.fromkeys(case for case, _ in tasks))
+        for start in range(0, len(ids), 500):
+            chunk = ids[start : start + 500]
+            found = dict(
+                db.execute(
+                    "SELECT id,body FROM cases WHERE id IN (" + ",".join("?" for _ in chunk) + ")",
+                    tuple(chunk),
+                ).fetchall()
             )
+            for case in chunk:
+                memo.setdefault(("case-row", case), found.get(case))
+        quality = {}
+        for case, cap in tasks:
+            raw = memo.get(("case-row", case))
+            if cap == "quality-evidence" and raw is not None:
+                quality[case] = sensor_view.reference_for(json.loads(raw).get("quality"))
+        if quality:
+            reads = sensor_view.SensorReads(db, self.mssql, once(("now",), lambda: self.now(db)))
+            reads.load(quality)
+            memo[("sensor-reads",)] = reads
 
     def rai_metrics(self, user, window_start, window_end, replay=None):
         """RAI metric counts rebuilt from the persisted audit events, so a restart needs no in-memory state.
@@ -2656,7 +2799,7 @@ class Assistants:
         bounds = rai_metrics.parse_window(window_start, window_end)
         if bounds is None:
             return rai_metrics.reconstruct([], window_start=window_start, window_end=window_end)
-        with self.transaction() as db:
+        with self._read_connection() as db:
             rows = db.execute(
                 "SELECT id,task_id,at,body FROM assistant_events WHERE at>=? AND at<? ORDER BY at,id",
                 (bounds[0].timestamp(), bounds[1].timestamp()),
@@ -4642,7 +4785,14 @@ class Assistants:
             ),
         )
 
+    BACKOFF_CAP = 900.0
+
+    def _bounded_delay(self, base, failures, cap=None):
+        """Exponential back-off from `base` for consecutive failures, capped so a stuck lock never spins."""
+        return min(base * 2 ** max(failures - 1, 0), max(base, cap or self.BACKOFF_CAP))
+
     def _worker(self):
+        failures = idle = 0
         while not self.stop_event.is_set():
             delay = 1
             try:
@@ -4654,27 +4804,40 @@ class Assistants:
                     row = db.execute(query, (now, now)).fetchone()
                 if row:
                     if self.execute(row[0]):
+                        failures = idle = 0
                         continue
+                    # A claim that makes no progress is a write attempt too; ramp the wait instead of polling each second.
+                    idle += 1
+                    delay = self._bounded_delay(1, idle, self.limits.backoff)
+                else:
+                    idle = 0
+                failures = 0
             except Exception as exc:
+                failures += 1
                 LOG.warning(
                     "Retrofit assistant worker failed; manual work remains available; bounded retry pending."
                     " exc=%s cause=%s sqlstate=%s",
                     *failure_cause(exc).values(),
                 )
-                delay = self.limits.backoff
+                delay = self._bounded_delay(self.limits.backoff, failures)
             self.stop_event.wait(delay)
 
     def _scanner(self):
+        failures = 0
         while not self.stop_event.is_set():
+            wait = self.limits.scan_interval
             try:
                 self.scan()
+                failures = 0
             except Exception as exc:
+                failures += 1
+                wait = self._bounded_delay(self.limits.scan_interval, failures)
                 LOG.warning(
                     "Retrofit assistant scan failed; manual work remains available; next bounded scan pending."
                     " exc=%s cause=%s sqlstate=%s",
                     *failure_cause(exc).values(),
                 )
-            self.stop_event.wait(self.limits.scan_interval)
+            self.stop_event.wait(wait)
 
     def start(self):
         if self.threads or not self.sql or not self.limits.valid:

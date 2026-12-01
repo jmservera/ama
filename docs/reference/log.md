@@ -15828,3 +15828,41 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-11-30] add | Issue 2202 evening live proof (Refs #2202)
 
 * Added [issue-2202-live-2026-11-30-r2.md](research/issue-2202-live-2026-11-30-r2.md): read-only re-proof on the head-commit API image; per-criterion table; simulator job failing since 21:52 UTC and write-lock stalls recorded as open items.
+
+## [2026-12-01] add | Issue 2599 write-lock retry storm (Refs #2599)
+
+* Added [issue-2599-sql-write-lock-retry-storm-2026-12-01.md](research/issue-2599-sql-write-lock-retry-storm-2026-12-01.md): read-only live evidence, bounded back-off and requeue fix, agents standby explained; live latency and rai-metrics criteria unproven until a deploy.
+## [2026-12-01] add | Issue 2600 live provisioning (Refs #2600)
+
+* Added [issue-2600-live-provisioning-2026-12-01.md](research/issue-2600-live-provisioning-2026-12-01.md): releases already in force, four tasks dispatch, results quarantined by the open probe suspension despite the owner override (fixed in `continuity_publish`), spans re-proven; deploy and speaker-script regeneration pending.
+
+## [2026-12-01] add | Issue 2600 post-deploy live re-check (Refs #2600)
+
+* Added [issue-2600-live-postdeploy-2026-12-01.md](research/issue-2600-live-postdeploy-2026-12-01.md): quarantine fix verified live on revision 0000271, per-criterion table with what remains unproven.
+## [2026-12-01] add | Issue 2601 live proof (Refs #2601)
+
+* Added [issue-2601-live-2026-12-01.md](research/issue-2601-live-2026-12-01.md): opt-in 200, employee Home sensors reflection and clean revert proven live on resident revision 0000039; one revert 503 coincided with a concurrent API revision start (lock contention, no source defect). SQL audit row and lock-holder identity unproven. Runbook, validation.json and generated speaker script updated.
+
+## [2026-12-01] add | Issue 2599 listing write-lock live re-check (Refs #2599)
+
+* Added [issue-2599-listing-write-lock-live-2026-12-01.md](research/issue-2599-listing-write-lock-live-2026-12-01.md): worker storm stopped live, proposals still 59 s inside one write-lock transaction, fix local only; criteria left unproven stated.
+
+## [2026-12-01] add | Issue 2599 proposals listing consent reads (Refs #2599)
+
+* Added [issue-2599-proposals-listing-consent-reads-2026-12-01.md](research/issue-2599-proposals-listing-consent-reads-2026-12-01.md): per-task and per-sensor consent reads located and batched; local statement counts, live criteria left unproven stated.
+
+## [2026-12-01] add | Issue 2599 listing stage timing and batched reads (Refs #2599)
+
+* Added [issue-2599-proposals-listing-stage-timing-batched-reads-2026-12-01.md](research/issue-2599-proposals-listing-stage-timing-batched-reads-2026-12-01.md): span-only stage timing, batched task, staff, case and history reads (225 to 123 local statements); live criteria left unproven stated.
+
+## [2026-12-01] add | Issue 2599 listing views stage CPU profile (Refs #2599)
+
+* Added [issue-2599-views-stage-cpu-profile-2026-12-01.md](research/issue-2599-views-stage-cpu-profile-2026-12-01.md): cProfile hot paths in the views stage (per-lookup registry rebuild, per-task visibility values), fix and local before/after; live criteria left unproven stated.
+
+## [2026-12-01] add | Issue 2599 listing views SQL round trips (Refs #2599)
+
+* Added [issue-2599-views-stage-sql-roundtrips-2026-12-01.md](research/issue-2599-views-stage-sql-roundtrips-2026-12-01.md): per-case statement census, set-based case and sensor reads, 46-case regression test; live criteria left unproven stated.
+
+## [2026-12-01] add | Issue 2599 live-size listing profile (Refs #2599)
+
+* Added [issue-2599-realistic-profile-2026-12-01.md](research/issue-2599-realistic-profile-2026-12-01.md) with its evidence folder: generator-built 50-task, 46-case dataset, cProfile hot function in the out-of-scope visibility scan, fix, span-only `listing.views.*` stages; live criteria left unproven stated.

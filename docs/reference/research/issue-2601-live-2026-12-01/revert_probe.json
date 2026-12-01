@@ -1,0 +1,16 @@
+{
+ "posts": [],
+ "checked_at_load": false,
+ "employee_before": {
+  "http": 200,
+  "state": "consent-withheld",
+  "readings": 0
+ },
+ "employee_after": {
+  "http": 200,
+  "state": "consent-withheld",
+  "readings": 0
+ },
+ "employee_tab_text_fresh_load": "Home sensors\n\nReadings withheld: monitoring consent is not granted\n\nChecked 1 Dec 2026, 01:33 (UK time)\n\nReadings are advice for a person to check. They do not change the case.\n\nOwner: the resident's consent owner. Next action: use the ordinary quality check. Do not ask for the readings without consent. If you think consent has been given, ask the resident liaison officer to record it.",
+ "reload_checked": false
+}

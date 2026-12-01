@@ -17,7 +17,7 @@ from collections.abc import Iterable, Iterator, Mapping
 from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
 from importlib.metadata import version
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Literal, get_args
 from urllib.parse import urlsplit
 
 from .version import __version__
@@ -37,6 +37,19 @@ OperationName = Literal[
     "invoke_workflow",
     "chat",
 ]
+StageName = Literal[
+    "listing.authorize",
+    "listing.select",
+    "listing.history",
+    "listing.prefetch",
+    "listing.views",
+    "listing.views.authorize",
+    "listing.views.snapshot",
+    "listing.views.sensors",
+    "listing.views.visibility",
+    "listing.views.guard",
+]
+_STAGES = frozenset(get_args(StageName))
 CAPABILITIES = frozenset(
     {
         "stock-prioritisation",
@@ -567,6 +580,27 @@ class Observation:
                         "gen_ai.provider.name": provider,
                     },
                 )
+
+
+@contextmanager
+def stage(name: StageName) -> Iterator[None]:
+    """A span-only timing for one named stage of a request: no metric instrument, no event field."""
+    if name not in _STAGES:
+        raise ValueError("Invalid telemetry stage.")
+    runtime = None if _SUPPRESSED.get() else _runtime
+    if runtime is None:
+        yield
+        return
+    from opentelemetry import trace
+
+    with runtime.tracer.start_as_current_span(
+        f"stage {name}",
+        kind=trace.SpanKind.INTERNAL,
+        attributes={"zf.stage": name},
+        record_exception=False,
+        set_status_on_exception=False,
+    ):
+        yield
 
 
 @contextmanager

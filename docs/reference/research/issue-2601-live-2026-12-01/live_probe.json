@@ -1,0 +1,92 @@
+{
+ "posts": [
+  {
+   "t": "01:31:05",
+   "status": 200,
+   "request": "{\"granted\":true}",
+   "state": "granted",
+   "error": null
+  },
+  {
+   "t": "01:31:58",
+   "status": 200,
+   "request": "{\"granted\":false}",
+   "state": "declined",
+   "error": null
+  }
+ ],
+ "checkbox_present": true,
+ "initial_checked": false,
+ "employee_before": {
+  "http": 200,
+  "state": "consent-withheld",
+  "readings": 0,
+  "keys": [
+   "advisory",
+   "after",
+   "anchor",
+   "badges",
+   "before",
+   "calibrated",
+   "case_id",
+   "citation_keys",
+   "detail",
+   "freshness",
+   "freshness_text",
+   "generated_at"
+  ]
+ },
+ "step_grant": {
+  "resident": {
+   "checked": true,
+   "status": "Staff can see your readings."
+  },
+  "employee": {
+   "http": 200,
+   "state": "ok",
+   "readings": 12,
+   "keys": [
+    "advisory",
+    "after",
+    "after_absent",
+    "age_seconds",
+    "anchor",
+    "as_of_rule",
+    "badges",
+    "before",
+    "before_absent",
+    "calibrated",
+    "case_id",
+    "citation_keys"
+   ]
+  }
+ },
+ "employee_tab_text": "Home sensors\n\nSensor may be offline (no reading for over 24 hours)\n\nChecked 1 Dec 2026, 01:31 (UK time)\n\nReadings are advice for a person to check. They do not change the case.\n\nAlerts for this home\nSensor may be offline\nWhat we see\nNo reading for over 24 hours. Last reading 6 days ago.\nOwner\nThe quality team\nNext action\nUse the ordinary quality check, then ask the quality team to check the sensor.\nLatest reading\nTemperature\n10.99 degC\nRelative humidity\n81.85 %RH\nObserved\n24 Nov 2026, 17:45 (UK time), 6 days ago, out of date\nSensor\nSSJMN4U5NG3\nSource\nOutdoor weather. Not calibrated.\nTemperature and humidity over time\n\nOut of date: these are the last readings received, not current conditions.\n\n4\n6\n8\n10\n12\n80\n85\n90\n95\n100\nTemperature (degC)\nRelative humidity (%RH)\n21 Nov, 22:45\n24 Nov, 17:45\nTime (UK time)\n Temperature: solid line, circles, left axis\n Relative humidity: dashed line, square",
+ "step_revert": {
+  "resident": {
+   "checked": false,
+   "status": "Staff cannot see your readings. New readings are not stored for your home."
+  },
+  "employee": {
+   "http": 200,
+   "state": "consent-withheld",
+   "readings": 0,
+   "keys": [
+    "advisory",
+    "after",
+    "anchor",
+    "badges",
+    "before",
+    "calibrated",
+    "case_id",
+    "citation_keys",
+    "detail",
+    "freshness",
+    "freshness_text",
+    "generated_at"
+   ]
+  }
+ },
+ "employee_tab_text_reverted": "Home sensors\n\nSensor may be offline (no reading for over 24 hours)\n\nChecked 1 Dec 2026, 01:31 (UK time)\n\nReadings are advice for a person to check. They do not change the case.\n\nAlerts for this home\nSensor may be offline\nWhat we see\nNo reading for over 24 hours. Last reading 6 days ago.\nOwner\nThe quality team\nNext action\nUse the ordinary quality check, then ask the quality team to check the sensor.\nLatest reading\nTemperature\n10.99 degC\nRelative humidity\n81.85 %RH\nObserved\n24 Nov 2026, 17:45 (UK time), 6 days ago, out of date\nSensor\nSSJMN4U5NG3\nSource\nOutdoor weather. Not calibrated.\nTemperature and humidity over time\n\nOut of date: these are the last readings received, not current conditions.\n\n4\n6\n8\n10\n12\n80\n85\n90\n95\n100\nTemperature (degC)\nRelative humidity (%RH)\n21 Nov, 22:45\n24 Nov, 17:45\nTime (UK time)\n Temperature: solid line, circles, left axis\n Relative humidity: dashed line, square",
+ "reload_checked": false
+}

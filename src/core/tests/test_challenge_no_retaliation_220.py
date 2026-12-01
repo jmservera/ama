@@ -1083,7 +1083,7 @@ class AssistantsProposalChallengeNoRetaliationTests(unittest.TestCase):
             self.assertNotIn("review_flag", raw_stored)
             # Simulate sensor-consent withholding on a projected body copy.
             body_copy = copy.deepcopy(reopened)
-            self.assistants._sensors_granted = lambda _db, _b: False
+            self.assistants._sensors_granted = lambda _db, _b, _once=None: False
             self.assertTrue(self.assistants._withhold_sensors(db, body_copy))
             self.assertEqual(body_copy["challenges"][0]["request"], WITHHELD_NOTE)
             self.assertEqual(body_copy["challenges"][0]["explanation"], WITHHELD_NOTE)

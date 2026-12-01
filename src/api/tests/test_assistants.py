@@ -14,6 +14,7 @@ import urllib.request
 import uuid
 from http.server import ThreadingHTTPServer
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -21,6 +22,7 @@ from unittest.mock import Mock
 
 import release_support
 import test_mvp
+from zava_forward.core import assistant_release as rel
 from zava_forward.core import continuity, identity, mssqlstore, projection, quality
 from zava_forward.core.ai import Ai
 from zava_forward.core.assistants import (
@@ -518,6 +520,43 @@ class ListingReadsOnce(Base):
             self.assertEqual(first, second)
             self.assertEqual(first, self.service._view(db, self.pm, tid))
 
+    def test_listing_and_metrics_hold_no_write_lock(self):
+        self.service.scan()
+        with self.service.transaction() as db:
+            expected = self.service._listing(db, self.pm, None, "")
+        with patch.object(self.service, "transaction", side_effect=AssertionError("write lock taken")):
+            self.assertEqual(self.service.listing(self.pm), expected)
+            now = time.time()
+            window = (datetime.fromtimestamp(now - 3600, timezone.utc).isoformat(),
+                      datetime.fromtimestamp(now + 3600, timezone.utc).isoformat())
+            self.assertIn("status", self.service.rai_metrics(self.pm, *window))
+
+    def test_listing_repeats_under_the_write_lock_when_a_revocation_was_skipped(self):
+        self.service.scan()
+        real = self.service._listing
+        calls = []
+
+        def first_skips(db, *args):
+            calls.append(db)
+            if len(calls) == 1:
+                rel.SKIPPED.get().append("release-1")
+            return real(db, *args)
+
+        with patch.object(self.service, "_listing", side_effect=first_skips), \
+                patch.object(self.service, "transaction", wraps=self.service.transaction) as locked:
+            self.service.listing(self.pm)
+        self.assertEqual(len(calls), 2)
+        locked.assert_called_once()
+
+    def test_read_only_release_check_reports_the_revocation_it_did_not_write(self):
+        record = dict(id="release-1", status="active")
+        with patch.object(rel.rai_release, "changed_triggers", return_value=["model"]), \
+                patch.object(rel.rai_release, "missing_contract", return_value=[]), \
+                patch.object(rel.rai_release, "missing_binding", return_value=[]), \
+                rel.read_only() as skipped:
+            kept = rel.invalidate_changed(None, 0, {}, {}, [record], False)
+        self.assertEqual((kept, skipped, record["status"]), ([], ["release-1"], "revoked"))
+
 
 class ScanInvocationEvents(Base):
     def counts(self):
@@ -550,6 +589,56 @@ class ScanInvocationEvents(Base):
             self.service._worker()
         self.assertEqual(locked, [])
         run.assert_called_once()
+
+    def test_scans_stop_requeueing_a_task_the_claim_keeps_refusing(self):
+        self.case(lambda c: c["home"].update(epc=None))
+        tid = self.service.scan()["enqueued"][0]
+        kinds = "(body LIKE '%\"kind\":\"disabled\"%' OR body LIKE '%\"kind\":\"requeued\"%')"
+        with patch.object(continuity, "epoch_current", return_value=False):
+            for _ in range(12):
+                self.service.execute(tid)
+                self.service.scan()
+        with self.service.transaction() as db:
+            refused = db.execute(f"SELECT COUNT(*) FROM assistant_events WHERE task_id=? AND {kinds}", (tid,)).fetchone()[0]
+            state = db.execute("SELECT state FROM assistant_tasks WHERE id=?", (tid,)).fetchone()[0]
+        self.assertLessEqual(refused, self.service.REQUEUE_LIMIT)
+        self.assertEqual(state, "disabled")
+
+    def test_worker_and_scanner_back_off_exponentially_on_repeated_failure(self):
+        waits: list[float] = []
+
+        def record(delay):
+            waits.append(delay)
+            if len(waits) == 4:
+                self.service.stop_event.set()
+
+        for target, operation, base in (
+            ("_worker", "_read_connection", self.service.limits.backoff),
+            ("_scanner", "scan", self.service.limits.scan_interval),
+        ):
+            waits.clear()
+            self.service.stop_event.clear()
+            with patch.object(self.service, operation, side_effect=RuntimeError("x")), \
+                    patch.object(self.service.stop_event, "wait", side_effect=record), \
+                    self.assertLogs("zava_forward.core.assistants", level="WARNING"):
+                getattr(self.service, target)()
+            self.assertEqual(waits, [base, base * 2, base * 4, base * 8])
+        self.assertEqual(self.service._bounded_delay(30, 99), self.service.BACKOFF_CAP)
+
+    def test_worker_ramps_the_wait_when_a_claim_makes_no_progress(self):
+        self.case(lambda c: c["home"].update(epc=None))
+        self.service.scan()
+        waits: list[float] = []
+
+        def record(delay):
+            waits.append(delay)
+            if len(waits) == 3:
+                self.service.stop_event.set()
+
+        with patch.object(self.service, "execute", return_value=False), \
+                patch.object(self.service.stop_event, "wait", side_effect=record):
+            self.service._worker()
+        self.assertEqual(waits, [1, 2, 4])
 
 
 class MigrationLockBackoff(unittest.TestCase):

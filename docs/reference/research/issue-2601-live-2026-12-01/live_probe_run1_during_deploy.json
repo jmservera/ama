@@ -1,0 +1,91 @@
+{
+ "posts": [
+  {
+   "t": "01:24:26",
+   "status": 200,
+   "request": "{\"granted\":true}",
+   "state": "granted",
+   "error": null
+  },
+  {
+   "t": "01:25:25",
+   "status": 503,
+   "request": "{\"granted\":false}",
+   "state": null,
+   "error": "We are busy saving other changes. Wait a moment and try again, or ask your housing officer to record it."
+  }
+ ],
+ "checkbox_present": true,
+ "initial_checked": false,
+ "employee_before": {
+  "http": 200,
+  "state": "consent-withheld",
+  "readings": 0,
+  "keys": [
+   "advisory",
+   "after",
+   "anchor",
+   "badges",
+   "before",
+   "calibrated",
+   "case_id",
+   "citation_keys",
+   "detail",
+   "freshness",
+   "freshness_text",
+   "generated_at"
+  ]
+ },
+ "step_grant": {
+  "resident": {
+   "checked": true,
+   "status": "Staff can see your readings."
+  },
+  "employee": {
+   "http": 200,
+   "state": "ok",
+   "readings": 12,
+   "keys": [
+    "advisory",
+    "after",
+    "after_absent",
+    "age_seconds",
+    "anchor",
+    "as_of_rule",
+    "badges",
+    "before",
+    "before_absent",
+    "calibrated",
+    "case_id",
+    "citation_keys"
+   ]
+  }
+ },
+ "employee_tab_text": "Back to the list\nVersioned home case\n\nBuilding link not recorded; shared context is unknown.\n\nDawn Brown\nReference ZF-2025-0029\nStatus\nWaiting on Sandra Graham to agree access\nCurrent step\nSurvey: Contact paused, 51 days\nNext action\nEscalate overdue handoff to Aadi Kapoor; Daisy Phillips remains accountable owner and must keep chasing Miguel Garcia.\nOpen next action\nOwner\nDaisy Phillips, Resident Liaison Officer. Offered to Miguel Garcia, not yet confirmed\nBlockers\nResident decision or authority needs confirmation.\nDetails\nSee all blockers\nAI\nAI review count loading.\nLoading assistance. Ordinary case work continues.\nReview AI suggestions\nSurvey\nCurrent\nAssessment\nNot started\nFunding\nNot star",
+ "step_revert": {
+  "resident": {
+   "checked": true,
+   "status": "We are busy saving other changes. Wait a moment and try again, or ask your housing officer to record it."
+  },
+  "employee": {
+   "http": 200,
+   "state": "ok",
+   "readings": 12,
+   "keys": [
+    "advisory",
+    "after",
+    "after_absent",
+    "age_seconds",
+    "anchor",
+    "as_of_rule",
+    "badges",
+    "before",
+    "before_absent",
+    "calibrated",
+    "case_id",
+    "citation_keys"
+   ]
+  }
+ },
+ "reload_checked": true
+}

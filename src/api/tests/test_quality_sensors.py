@@ -10,6 +10,7 @@ import contextlib
 import dataclasses
 import json
 import os
+import re
 import threading
 import time
 import unittest
@@ -21,8 +22,8 @@ from unittest.mock import patch
 import release_support
 from dataset import supplied_resident_fixture
 from sensor_consumer_fixture import CONTROL, POLICY
-from zava_forward.core import quality, sensor_view
-from zava_forward.core.assistants import canonical, capture, digest, signature
+from zava_forward.core import ai_registry, projection, quality, sensor_view
+from zava_forward.core.assistants import PURPOSE, canonical, capture, digest, signature
 from zava_forward.core.sensor_consumer import READING_COLUMNS, SensorConsumer
 from zava_forward.core.synthetic import live_readings
 
@@ -365,7 +366,7 @@ class ReadModel(Seed, ta.Base):
                 self.assertIn("WHERE home_id=?", s)
                 self.assertTrue("FETCH NEXT" in s or "LIMIT" in s, s)
             else:
-                self.assertIn("WHERE sensor_id=?", s)
+                self.assertTrue("WHERE sensor_id=?" in s or "WHERE sensor_id IN (" in s, s)
         readings = [s for s in statements if "FROM sensor_reading" in s]
         self.assertTrue(readings)
         for s in readings:
@@ -1831,6 +1832,240 @@ class MssqlReadModel(ta.MssqlFixture, ReadModel):
 @MSSQL
 class MssqlHttp(ta.MssqlFixture, Http):
     pass
+
+
+class ListingReadCount(Seed, ta.Base):
+    """The proposals listing reads consent per home, not per task or sensor (issue 2599)."""
+
+    HOMES = ("ZF-1", "ZF-2", "ZF-3", "ZF-4", "ZF-5")
+    SENSORS = 30
+
+    def seed_homes(self, declined: str | None = None) -> None:
+        self.mock()
+        for home in self.HOMES:
+            for i in range(self.SENSORS):
+                self.controls[f"S-{home}-{i}"] = (home, "granted")
+        if declined:
+            self.controls[f"S-{declined}-0"] = (declined, "declined")
+        self.configure()
+        for home in self.HOMES:
+            self.add_readings(3, home, sensor=f"S-{home}-1")
+        self.service.scan()
+
+    def counted_listing(self) -> tuple[dict[str, Any], list[str]]:
+        statements: list[str] = []
+        with self.service._read_connection() as db:
+            raw = getattr(db, "conn", db)
+            raw.set_trace_callback(statements.append)
+            try:
+                result = self.service._listing(db, self.pm, None, "")
+            finally:
+                raw.set_trace_callback(None)
+        return result, statements
+
+    def test_control_reads_do_not_grow_with_sensors_or_tasks(self) -> None:
+        self.seed_homes()
+        result, statements = self.counted_listing()
+        self.assertGreaterEqual(len(result["proposals"]), len(self.HOMES) * 4)
+        control_reads = [s for s in statements if "FROM sensor_consumer_control WHERE" in s]
+        self.assertLessEqual(len(control_reads), 2 * len(self.HOMES), control_reads[:3])
+        with patch.object(sensor_view, "consent", wraps=sensor_view.consent) as consent:
+            self.counted_listing()
+        self.assertLessEqual(consent.call_count, 2 * len(self.HOMES))
+
+    def test_task_staff_case_and_history_reads_are_batched(self) -> None:
+        self.seed_homes()
+        result, statements = self.counted_listing()
+        tasks = len(result["proposals"])
+        self.assertGreaterEqual(tasks, len(self.HOMES) * 4)
+
+        def count(fragment: str) -> int:
+            return sum(1 for s in statements if fragment in s)
+
+        self.assertEqual(count("FROM assistant_tasks WHERE id="), 0)
+        self.assertEqual(count("FROM assistant_events"), 1)
+        self.assertEqual(count("FROM staff WHERE"), 1)
+        self.assertLessEqual(count("FROM cases WHERE id="), len(self.HOMES))
+        # 225 statements for these 20 tasks before the batching.
+        self.assertLessEqual(len(statements), 140, len(statements))
+
+    def test_batched_views_match_the_single_task_view_including_long_history(self) -> None:
+        self.seed_homes()
+        first = self.service.listing(self.pm)["proposals"][0]
+        with self.service.transaction() as db:
+            for i in range(60):
+                self.service.event(db, first["id"], kind="note", note=f"n{i}")
+        listed = {p["id"]: p for p in self.service.listing(self.pm)["proposals"]}
+        self.assertEqual(len(listed[first["id"]]["provenance"]), 50)
+        self.assertGreater(listed[first["id"]]["history_count"], 60)
+        self.assertIsNotNone(listed[first["id"]]["history_next_offset"])
+        for tid, view in listed.items():
+            self.assertEqual(self.service.detail(self.pm, tid), view, tid)
+
+    def test_listing_cpu_work_is_per_case_not_per_task(self) -> None:
+        """Live revision 0000275 spent 99.6 percent of 30 s in the views stage (issue 2599)."""
+        self.seed_homes()
+        with (
+            patch.object(ai_registry, "_entry", wraps=ai_registry._entry) as entries,
+            patch.object(
+                projection, "withheld_scope_values", wraps=projection.withheld_scope_values
+            ) as scope,
+        ):
+            result, _ = self.counted_listing()
+        tasks = len(result["proposals"])
+        cases = {p["case_id"] for p in result["proposals"]}
+        self.assertGreaterEqual(tasks, len(self.HOMES) * 4)
+        self.assertLessEqual(scope.call_count, len(cases))
+        # Before the fix every registry lookup rebuilt all 14 entries (560 builds, 20 tasks).
+        self.assertLessEqual(entries.call_count, 4 * tasks, entries.call_count)
+
+    def seed_many_quality_cases(self, count: int) -> list[str]:
+        """One quality-evidence task per case, each on its own sensor home, as on live 0000276."""
+        self.mock()
+        homes = [f"ZF-{i}" for i in range(1, count + 1)]
+        with self.service.transaction() as db:
+            cols = [r[1] for r in db.execute("PRAGMA table_info(cases)").fetchall()]
+            for home in homes[len(self.HOMES) :]:
+                values = list(db.execute("SELECT * FROM cases WHERE id='ZF-1'").fetchone())
+                case = json.loads(values[cols.index("body")])
+                case["id"] = values[cols.index("id")] = home
+                values[cols.index("body")] = canonical(case)
+                db.execute(
+                    f"INSERT INTO cases ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})",
+                    values,
+                )
+                self.store.cases[home] = case
+        for home in homes:
+            for i in range(3):
+                self.controls[f"S-{home}-{i}"] = (home, "granted")
+        self.configure()
+        for home in homes:
+            self.add_readings(3, home, sensor=f"S-{home}-1")
+        with self.service.transaction() as db:
+            for home in homes:
+                raw = db.execute("SELECT body FROM cases WHERE id=?", (home,)).fetchone()[0]
+                case = json.loads(raw)
+                self.service._enqueue(db, "quality-evidence", case, "proactive", PURPOSE)
+        return homes
+
+    def test_listing_statements_do_not_grow_with_46_cases(self) -> None:
+        """Revision 0000276 spent 25 to 31 s in views on per-case round trips (issue 2599).
+
+        Before batching this page issued 753 statements (16 per case); now one read per kind."""
+        homes = self.seed_many_quality_cases(46)
+        result, statements = self.counted_listing()
+        self.assertEqual({p["case_id"] for p in result["proposals"]}, set(homes))
+
+        def count(fragment: str) -> int:
+            return sum(1 for s in statements if fragment in s)
+
+        self.assertEqual(count("FROM cases WHERE id=?"), 0)
+        self.assertEqual(count("FROM cases WHERE id IN"), 1)
+        self.assertLessEqual(count("FROM sensor_reading"), 2)
+        self.assertEqual(count("FROM sensor_consumer_control_home"), 2)
+        self.assertEqual(count("FROM sensor_consumer_index_state"), 1)
+        self.assertLessEqual(count("julianday"), 4)
+        self.assertLessEqual(len(statements), 40, len(statements))
+
+    def test_out_of_scope_case_values_are_scanned_once_per_listing(self) -> None:
+        """Live 0000277: 99 percent of 27 s in views; each case re-read every other (issue 2599)."""
+        self.seed_many_quality_cases(46)
+        with (
+            patch.object(
+                projection, "out_of_scope_values", wraps=projection.out_of_scope_values
+            ) as index,
+            patch.object(
+                projection, "_collect_case_strings", wraps=projection._collect_case_strings
+            ) as collect,
+        ):
+            result, _ = self.counted_listing()
+        self.assertEqual(len(result["proposals"]), 46)
+        self.assertEqual(index.call_count, 1)
+        # Top-level scans: 2,484 before the index (every case re-read every other case), 460 after.
+        top_level = sum(1 for c in collect.call_args_list if not c.kwargs.get("path"))
+        self.assertLessEqual(top_level, 46 * 12, top_level)
+
+    def test_indexed_scope_values_equal_the_scan_of_every_other_case(self) -> None:
+        homes = self.seed_many_quality_cases(8)
+        store = self.service.store
+        # A short out-of-scope name that is a substring of text the scoped case shows.
+        store.cases[homes[1]]["resident"]["name"] = "Pat Test Junior"
+        store.cases[homes[2]]["contacts"] = [{"note": "Spoke with Alexandra Fiction at the door"}]
+        store.cases[homes[3]]["resident"]["name"] = "Alexandra Fiction"
+        index = projection.out_of_scope_values(store, self.pm)
+        for user in (self.pm, self.people["Contractor"]):
+            index = projection.out_of_scope_values(store, user)
+            for home in homes:
+                self.assertEqual(
+                    projection.withheld_scope_values(store, user, [home], index),
+                    projection.withheld_scope_values(store, user, [home]),
+                    home,
+                )
+                self.assertEqual(
+                    projection.withheld_scope_values(store, user, [home], index),
+                    self.reference_scope_values(store, user, home),
+                    home,
+                )
+
+    @staticmethod
+    def reference_scope_values(store: Any, user: Any, home: str) -> tuple[str, ...]:
+        """The out-of-scope screen as written before the index: every other case, every call."""
+        contractor = projection.is_contractor(dict(user))
+        raw = store.cases[home]
+        proj = projection.project_case_visibility(user, raw)
+        found = set(projection.withheld_case_values(raw, proj))
+        visible = {
+            projection.normalize_visibility_text(v)
+            for _, v in projection._collect_case_strings(proj or {}, skip_ai_fields=True)
+        }
+        visible.discard("")
+        for other_id, case in store.cases.items():
+            if other_id == home:
+                continue
+            for path, val in projection._collect_case_strings(case, skip_ai_fields=True):
+                if not (
+                    projection._is_high_sensitivity_path(path)
+                    or (contractor and path == ("resident", "name"))
+                ):
+                    continue
+                nv = projection.normalize_visibility_text(val)
+                if (
+                    not nv
+                    or nv in projection._BENIGN_VISIBILITY_TOKENS
+                    or projection._is_plain_iso_date(nv, path)
+                    or (not contractor and re.match(r"^zf-\d+$", nv))
+                    or len(nv) < 4
+                    or (nv.isdigit() and len(nv) < 5)
+                    or any(nv in vis for vis in visible)
+                ):
+                    continue
+                found.add(nv)
+        return tuple(sorted(found, key=len, reverse=True))
+
+    def test_set_based_sensor_reads_match_the_single_task_view_for_each_consent(self) -> None:
+        homes = self.seed_many_quality_cases(8)
+        self.controls[f"S-{homes[2]}-0"] = (homes[2], "declined")
+        self.configure()
+        listed = {p["id"]: p for p in self.service.listing(self.pm)["proposals"]}
+        self.assertEqual(len(listed), 8)
+        for tid, view in listed.items():
+            self.assertEqual(self.service.detail(self.pm, tid), view, tid)
+        states = {
+            p["case_id"]: p["snapshot"]["sources"]["sensors"]["state"] for p in listed.values()
+        }
+        self.assertEqual(states[homes[2]], "consent-withheld")
+        self.assertEqual(states[homes[0]], "ok")
+
+    def test_a_declined_control_still_withholds_that_homes_readings(self) -> None:
+        self.seed_homes(declined="ZF-2")
+        result, _ = self.counted_listing()
+        quality_tasks = {
+            p["case_id"]: p for p in result["proposals"] if p["capability"] == "quality-evidence"
+        }
+        self.assertEqual(
+            quality_tasks["ZF-2"]["snapshot"]["sources"]["sensors"]["state"], "consent-withheld"
+        )
+        self.assertEqual(quality_tasks["ZF-1"]["snapshot"]["sources"]["sensors"]["state"], "ok")
 
 
 class WithdrawnCanaryMatch(unittest.TestCase):

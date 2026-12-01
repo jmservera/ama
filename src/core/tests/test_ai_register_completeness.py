@@ -21,6 +21,14 @@ class RegisterCompleteness(unittest.TestCase):
                 self.assertTrue(entry["owner"].strip())
                 self.assertTrue(ai_registry.is_registered(task_id))
 
+    def test_get_returns_the_same_entry_as_the_full_registry_and_none_for_unknown(self) -> None:
+        tasks = ai_registry.tasks()
+        for task_id, entry in tasks.items():
+            with self.subTest(task=task_id):
+                self.assertEqual(ai_registry.get(task_id), entry)
+        self.assertIsNone(ai_registry.get("no-such-task"))
+        self.assertIsNone(ai_registry.get(["unhashable"]))
+
     def test_incomplete_entry_is_reported(self) -> None:
         entry = dict(ai_registry.tasks()["summary"], owner="", limits=[])
         self.assertEqual(ai_registry.missing_fields(entry), ["limits", "owner"])

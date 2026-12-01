@@ -2,18 +2,18 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-11-30T23:02:41+00:00",
-  "commit": "6784f8ed52c0b531c940ec87801f1af9660815ab",
+  "scored_at": "2026-12-01T07:27:03+00:00",
+  "commit": "8aa57b0a9eed97d75294c5fb222f179be4e07c87",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46531926402",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46597658094",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "2c5dce9c97e8b80b2966c2fcf81b09f8a3714027462e61f6182021766075cce0",
+    "solution-code": "bb619c74bc6ad9662b3de74e261e76e48a21280b11d81b971a590289caec66ac",
     "infrastructure": "79f1f33547967449c837d5519356fb3406023d9e7b3088f735258972ad63068e",
     "capstone-deck": "6daee37277a02b7db26ab7af37efbfef6daed46f2599997238bec319b44f216c",
-    "pitch": "f152fb8cece778c00172aee4acba240561d6705763d081295cc4b77763373394",
+    "pitch": "81754266b8a1a59b6dcbc31511ea23162b76724fb967705e7985f5164a79a6bc",
     "thought-leadership": "19f93b8a96b7b99b5ebb5da3e2ce974c2e2751bc1bd54d4781813f13b417a08b"
   },
   "total": 81,
@@ -29,10 +29,10 @@
     "A1": {
       "score": 5,
       "evidence": [
-        "infra/modules/foundry.bicep:54-56",
-        "infra/modules/containerapps.bicep:176-260"
+        "src/core/src/zava_forward/core/assistants.py:2328-2345",
+        "src/core/src/zava_forward/core/assistants.py:2690-2727"
       ],
-      "rationale": "New Foundry AppInsights connection and OTel collector sidecars follow the existing param-module-output decoupled pattern. Extension, not architectural change. Ceiling (5) unchanged."
+      "rationale": "Diff replaces per-task N+1 event/case lookups with a single windowed read per listing (_events_page, shared ROW_COLUMNS) while keeping _row/_view as the single-task path. Reinforces the existing decoupled module boundary; ceiling (5) unchanged."
     },
     "A2": {
       "score": 5,
@@ -44,40 +44,40 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "infra/modules/guard.bicep:27-32",
-        "infra/tests/test_bicep_policy.py:1300-1340"
+        "src/core/src/zava_forward/core/assistants.py:1612-1625",
+        "src/core/src/zava_forward/core/assistants.py:1663-1675"
       ],
-      "rationale": "Diff adds opt-in (default-off), bounded, already-masked telemetry capture; reinforces rather than weakens existing scoped, guard-rejected access-control posture. Ceiling (5) unchanged."
+      "rationale": "authorize() gains an optional once-memo for raw staff/case row reads, but every role/scope/disabled/area check still runs on every call per the method's own docstring; no check was skipped. Ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "infra/scripts/deploy.py:312-340",
-        "infra/tests/test_deploy.py:69-140"
+        "src/api/tests/test_quality_sensors.py:1875-1902",
+        "src/core/tests/test_telemetry.py:347-366"
       ],
-      "rationale": "Diff only adds telemetry annotation calls and tests to an already end-to-end-working chat path; no capability gap opened or closed. Ceiling (5) unchanged."
+      "rationale": "New batched-read behaviour ships with a statement-count regression test and a correctness test asserting batched listing views match the single-task view including long history pagination. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/telemetry.py:320-480",
-        "infra/monitoring-runbooks.md:67-170"
+        "src/core/src/zava_forward/core/telemetry.py:574-591",
+        "src/core/tests/test_telemetry.py:347-366"
       ],
-      "rationale": "Diff adds bounded, content-free-by-default GenAI-convention spans (token counts, source refs, opt-in masked exchange) with new unit test coverage. Strengthens already-ceiling (5) observability instrumentation; unchanged."
+      "rationale": "New telemetry.stage() adds span-only, closed-vocabulary timing for the four listing stages (authorize/select/history/views) with its own unit test verifying no metric leakage. Strengthens existing ceiling (5) observability instrumentation; unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/telemetry.py:409-420"
+        "src/core/src/zava_forward/core/assistants.py:2630-2660"
       ],
-      "rationale": "Diff adds provider-labelled token usage attributes but no new evaluation harness or metrics coverage; evaluation evidence unchanged from baseline. Ceiling (5) unchanged."
+      "rationale": "Diff is a database-access and tracing optimisation for assistant task listing; no AI evaluation harness, metric or eval-manifest content changed. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_panel.py:1052"
+        "src/core/src/zava_forward/core/assistants.py:2673-2680"
       ],
-      "rationale": "New _annotate_exchange call only adds telemetry to an existing dispatch path; no new autonomy, handoff or orchestration pattern. Ceiling (5) unchanged."
+      "rationale": "Changes batch how the existing listing authorizes and reads tasks per capability; no new autonomy, handoff or orchestration pattern is introduced. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 3,
@@ -109,10 +109,9 @@
     "B6": {
       "score": 4,
       "evidence": [
-        "infra/README.md:51-55",
-        "src/core/README.md:4893-4896"
+        "src/core/README.md:1"
       ],
-      "rationale": "Diff is backend telemetry code, not capstone deck/documentation content; no change to documentation package. Good (4) unchanged."
+      "rationale": "Diff is backend database/telemetry code and tests only; no change to the capstone deck or documentation package. Good (4) unchanged."
     },
     "B7": {
       "score": 5,
