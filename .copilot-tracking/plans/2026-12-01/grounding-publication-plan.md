@@ -43,7 +43,7 @@ Dependencies:
 Changes in the map: public-fixture provenance gate and publication evidence.
 
 <!-- rpi:task id=P04-T01 -->
-#### [ ] P04-T01: Finalize coupled CI corrections and named independent coverage
+#### [x] P04-T01: Finalize coupled CI corrections and named independent coverage
 
 Goals:
 * Assess worker snapshot consumption, release binding and no-case profile

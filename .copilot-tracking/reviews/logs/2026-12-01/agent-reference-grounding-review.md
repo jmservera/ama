@@ -76,16 +76,18 @@ Public reference copies do not establish current legal applicability.
 
 ### Current Disposition
 
-* Based on events: RD-001 to RD-010.
-* Review execution: Partial.
-* Final outcome: Defects found; no implementation or publication approval.
+* Based on events: RD-001 to RD-012.
+* Original Review execution: Partial.
+* Original outcome: Defects found; retained without rewriting that assessment.
 * Finding decisions and next actions: RV-001 and RV-002 are corrected and
   locally tested; the bounded independent follow-up confirms both corrections.
-  Final exact-head coverage and publication remain pending.
+  The remaining four boundaries are independently covered at `02c8c7199`,
+  with no additional material findings. Publication remains pending.
 * Decisions still needed: no new product decision or paid-run authority is
   required for the two local corrections.
-* Publication now needs owner direction on the explicitly unapproved
-  synthetic-only freeze renewal proposal; prior human approval is not reused.
+* The owner explicitly authorized the synthetic-only renewal; historical
+  approval is preserved, not reused. The full gate, final exact-head
+  attestation and applicable hosted CI remain required before publication.
 
 ### Decision History
 
@@ -101,6 +103,8 @@ Public reference copies do not establish current legal applicability.
 | RD-008 | Correction evidence | agent | RV-001/RV-002 locally corrected; independent confirmation pending | grounding-publication | grounding-publication | RPI parent | bounded independent coverage and full gate | Complete only selected FU-2 | Core 12+98, agents 8 and API 94 tests pass (one API opt-in skip); original findings/outcome retained; no new paid call |
 | RD-009 | Hosted publication evidence | agent | original-head CI failed; registration corrections pass locally; prior held-out freeze correctly rejects new prompt fingerprints | grounding-publication | grounding-publication | human approval owner and RPI parent | new approved freeze, exact-head assessment and full gate | Preserve old approval; obtain direction for a new freeze | Run 46701182013; 34 provenance and 16 eval-registry/runner tests now pass; no automatic digest or human-signature refresh |
 | RD-010 | Bounded independent follow-up | agent after reviewer return | both corrections confirmed; helper coverage remains Partial | grounding-publication | final exact-head publication assessment | RPI parent | unread release/worker boundaries and newly changed provenance code | Carry exact remaining boundaries, not another broad Review | Additional candidates do not demonstrate a violation of the accepted correction conditions; original Review remains Partial/Defects found |
+| RD-011 | Synthetic freeze renewal | owner form response | explicitly authorized for unchanged synthetic cases and thresholds only | grounding-publication | P04-T01 | owner and implementation | independent and full publication evidence | Preserve the historical manifest and separately pin the renewal | Exact owner response and UTC recording time retained in the renewal decision packet; no new labelling, legal or production approval |
+| RD-012 | Remaining independent coverage | independent code-review agent | Complete for four remaining boundaries at 02c8c71991272a2a301034dd2504c6cef166b31c; no additional material findings | grounding-publication | P04-T02 | RPI parent | full gate, exact-head attestation and hosted CI | Commit this evidence and validate the final candidate | Release callee, worker prefix, provenance/version handling and renewal all read within 12 calls; original Review outcome preserved |
 
 ## FU-2 Supplemental Evidence
 
@@ -132,7 +136,38 @@ No additional required defect was promoted from the returned candidates:
 * Broader historical candidates were already triaged. They are not reopened
   without new evidence.
 
+### Independent completion at 02c8c7199
+
+A narrower read-only assessment by `grounding-publication-boundary-review`
+covered all four remaining boundaries at
+`02c8c71991272a2a301034dd2504c6cef166b31c` within 12 tool calls. No required
+boundary remained unread and no additional material finding was returned.
+
+* The actual release callee is in
+  [src/core/src/zava_forward/core/assistant_release.py](../../../../src/core/src/zava_forward/core/assistant_release.py),
+  not the nonexistent agents-directory path in the dispatch brief. It
+  invalidates changed bindings and selects against the supplied binding.
+* The worker prefix uses `message.task` and checks its contract before
+  constructing the immutable snapshot request.
+* Recursive privacy scans remain unconditional. Nested-marker mutation,
+  exact JSON registry/file/version comparisons and local-only rubric version
+  removal were independently checked.
+* The historical manifest equals the parent implementation, including its
+  approval. Both pinned digests match. The renewed manifest retains all 16
+  cases, expected outcomes and thresholds, changes exactly five prompt
+  fingerprints and records the owner's new synthetic-only authorization.
+  Drift, tampering, live-mode and isolation checks remain effective.
+
+This is the completion of the named publication gaps, not another broad RPI
+Review or approval of serving-model quality. No model or paid evaluator was
+called. The original Partial/Defects found assessment remains historical
+evidence. The full private-Python gate is still unrun.
+
 ## Validation Evidence
+
+This table and the following risks retain the original Review state. The
+current follow-up disposition is recorded above in the Parent Decision Record
+and FU-2 supplemental evidence.
 
 | Command or evidence | Scope | Status | Summary |
 | --- | --- | --- | --- |

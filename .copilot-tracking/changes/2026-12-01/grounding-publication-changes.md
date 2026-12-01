@@ -20,8 +20,9 @@ not establish that the remaining gates passed.
 
 ## Completed Work
 
-The following records completed portions of P04. Both full task markers remain
-open for the explicitly named independent and publication requirements.
+P04-T01 is complete for its named boundaries and corrections. P04-T02 remains
+open for the full gate, final exact-head attestation and hosted/publication
+requirements.
 
 ### P04-T01: Bounded independent coverage and retained evidence
 
@@ -33,6 +34,14 @@ The returned follow-up is Partial. It confirms both corrections and no-case
 and caller-side boundaries, but leaves the release callee, worker prefix and
 new provenance changes for the final exact-head assessment. Original Review
 outcomes remain unchanged; parent source traces are not labelled independent.
+
+The narrower independent completion assessed `02c8c7199` within 12 calls and
+covered all four remaining boundaries without additional material findings.
+It independently verified historical-manifest equality, both pinned digests,
+unchanged cases/thresholds, current/historical drift behaviour, live-mode and
+isolation guards, privacy scans and exact registry/version coverage. The
+original Review now records RD-011/012 and this bounded scope. Its original
+Partial/Defects found outcome is not overwritten.
 
 The generated browser axe result is preserved in
 [.copilot-tracking/reviews/logs/2026-12-01/agent-reference-grounding-browser.json](../../reviews/logs/2026-12-01/agent-reference-grounding-browser.json).
