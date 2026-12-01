@@ -724,6 +724,14 @@ class UnusableArchivePathTests(RunnerBase):
         self.archive = locked / "archive"
         return locked
 
+    def unlistable_directory(self) -> Path:
+        if os.geteuid() == 0:
+            self.skipTest("root bypasses directory permissions")
+        self.archive.mkdir()
+        self.archive.chmod(0)
+        self.addCleanup(self.archive.chmod, 0o700)
+        return self.archive
+
     def empty_path(self) -> Path:
         # A str: Path("") would normalise to the current folder, which is a valid archive.
         self.archive = cast(Path, "")
@@ -746,6 +754,7 @@ class UnusableArchivePathTests(RunnerBase):
             self.symlink_loop,
             self.symlink_loop_ancestor,
             self.unsearchable_parent,
+            self.unlistable_directory,
             self.empty_path,
             self.nul_path,
         ]
