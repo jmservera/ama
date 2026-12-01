@@ -15821,3 +15821,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2599 listing write-lock live re-check (Refs #2599)
 
 * Added [issue-2599-listing-write-lock-live-2026-12-01.md](research/issue-2599-listing-write-lock-live-2026-12-01.md): worker storm stopped live, proposals still 59 s inside one write-lock transaction, fix local only; criteria left unproven stated.
+
+## [2026-12-01] add | Issue 2599 proposals listing consent reads (Refs #2599)
+
+* Added [issue-2599-proposals-listing-consent-reads-2026-12-01.md](research/issue-2599-proposals-listing-consent-reads-2026-12-01.md): per-task and per-sensor consent reads located and batched; local statement counts, live criteria left unproven stated.
