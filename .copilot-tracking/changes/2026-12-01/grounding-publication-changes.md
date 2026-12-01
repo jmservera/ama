@@ -127,7 +127,9 @@ without changing scope or approval boundaries.
 * Finish the full-tier publication checks.
 * Independent source comparison is complete. Obtain permission to merge current
   main into the topic, without rebase or history rewrite, before resuming the
-  full gate. Do not select an older base to bypass ancestry admission.
+  full gate. The owner has now granted that permission, recorded at
+  2026-12-01T21:19:01Z; implement the authorized merge and retain the earlier
+  blocked admission. Do not select an older base to bypass ancestry admission.
 * Preserve original Partial/Defects found assessment and append follow-up
   evidence rather than rewriting the original findings.
 * The owner-selected saved-reference reader waits for grounding completion

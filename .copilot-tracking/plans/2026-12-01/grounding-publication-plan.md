@@ -134,10 +134,10 @@ Dependencies:
   thresholds; preserve the historical freeze". No old approval may be copied
   to the replacement; no new expert labelling or operational clearance is
   implied.
-* Pending P04-T02 decision: authorize merging the latest `origin/main` into
-  `feat/agent-reference-grounding`, preserving published topic commits. The
-  clean-worktree gate rejected ancestry against reviewed main `837b98de4`.
-  The requested action is a topic-branch merge, not a PR merge into main.
+* Owner authorized merging latest `origin/main` into the existing topic and
+  continuing validation. Response recorded 2026-12-01T21:19:01Z, with fetched
+  main `b6ffd4e9a`. Preserve commits and existing ignored files; no rebase,
+  force-push or PR merge into main. The earlier ancestry rejection is retained.
 
 ## Planning Readiness and Next Step
 

@@ -10,7 +10,7 @@
   "child_tasks": [],
   "mode": "automatic",
   "active_phase": "Implement",
-  "status": "blocked",
+  "status": "active",
   "session_status": "running",
   "artifact_paths": {
     "research": ".copilot-tracking/research/2026-12-01/agent-reference-grounding-research.md",
@@ -40,13 +40,13 @@
     {"decision": "Remote publication", "status": "authorized-after-gates", "evidence": "Owner asks grounding to be finished and pushed before implementing reader. Original candidate 033598888 already pushed by owner in PR 2682; no gate bypass or merge authorized."},
     {"decision": "Additional paid evaluation authority", "status": "up-to-three-runs-if-needed", "evidence": "Owner request 2026-12-01. Zero newly used runs; no paid run required by the two local corrections."},
     {"decision": "Synthetic held-out freeze renewal", "status": "owner-authorized", "evidence": "Owner form response: Approve the new synthetic-only freeze with unchanged cases and thresholds; preserve the historical freeze. Recorded 2026-12-01T19:31:53Z. Applies only to the 16 unchanged synthetic cases and thresholds in the renewal proposal; no new expert labelling, legal, production or release clearance."},
-    {"decision": "Independent publication-gap assessment", "status": "complete-scoped", "evidence": "Read-only code-review agent b3c07d0c-02a1-4b79-918e-9f7e32a6fe11 covered release callee, worker prefix, provenance/version handling and authorized renewal at 02c8c71991272a2a301034dd2504c6cef166b31c within 12 calls. No additional material findings; no required boundary unread. Original Partial/Defects found Review retained."}
+    {"decision": "Independent publication-gap assessment", "status": "complete-scoped", "evidence": "Read-only code-review agent b3c07d0c-02a1-4b79-918e-9f7e32a6fe11 covered release callee, worker prefix, provenance/version handling and authorized renewal at 02c8c71991272a2a301034dd2504c6cef166b31c within 12 calls. No additional material findings; no required boundary unread. Original Partial/Defects found Review retained."},
+    {"decision": "Merge main into grounding topic", "status": "owner-authorized", "evidence": "Owner form response: Approve merging latest origin/main into the existing topic, then continue validation. Recorded 2026-12-01T21:19:01Z after response; latest fetched main b6ffd4e9aef10321caaac5d79408f328d326ccff. Preserve commits; no PR merge into main, rebase or force-push."}
   ],
   "blockers": [
-    {"id": "reviewed-main-ancestry", "summary": "The clean exact-commit candidate 7f4fa6fea does not descend from reviewed main 837b98de4; the full gate stopped before checks.", "resolution": "Owner authorizes merging latest origin/main into the existing topic without rewriting history. Reassess merge impact, commit current evidence and run the complete gate on the finalized descendant; do not bypass by selecting an older base."},
     {"id": "full-publication-gate", "summary": "Authorized renewal and all named independent source coverage are complete; the full external gate, final exact-head attestation and new-head hosted CI remain unobserved.", "resolution": "Commit original follow-up evidence, run the full gate with private tools and verify its receipt against current main immediately before correction push and exact-head assessment."}
   ],
-  "next_action": {"phase": "Implement", "action": "P04-T01 is complete; full-gate admission is blocked on current-main ancestry. Await explicit authorization to merge latest origin/main into the topic, preserving all commits. Existing ignored files remain untouched; use the clean validation worktree for the new finalized candidate. Reader remains dependent on grounding completion and push."},
+  "next_action": {"phase": "Implement", "action": "Owner authorized merging latest main. Preserve that consent, inspect merge impact and merge without history rewrite or ignored-file overwrite. Revalidate the merged source, finalize evidence and run the full gate from the clean external worktree. Reader still waits for grounding completion and push."},
   "prioritized_follow_ups": [
     {"rank": 1, "task": "Implement whole-saved-reference reader", "rationale": "Owner-selected only after grounding completion and push.", "evidence": ".copilot-tracking/ux-artifacts/zava-forward/grounding-document-popup/sketch-structure.md"}
   ]
