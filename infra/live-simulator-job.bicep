@@ -104,7 +104,7 @@ resource job 'Microsoft.App/jobs@2025-07-01' = {
         image: image
         command: ['python', '-m', 'zava_forward.api.live_simulator']
         args: ['--sink', 'iothub', '--once', '--max-per-second', string(maxPerSecond)]
-        resources: { cpu: json('0.25'), memory: '0.5Gi' }
+        resources: { cpu: json('0.5'), memory: '1Gi' }
         env: [
           { name: 'ZF_CONTAINER_HARDENING', value: containerHardening }
           { name: 'PYTHONDONTWRITEBYTECODE', value: '1' }
