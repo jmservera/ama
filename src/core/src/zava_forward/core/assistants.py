@@ -2321,6 +2321,12 @@ class Assistants:
         return body
 
     @staticmethod
+    def _staged(name, read, *args):
+        """Run one memoized read under its span-only stage."""
+        with telemetry.stage(name):
+            return read(*args)
+
+    @staticmethod
     def _once(memo):
         def once(key, read):
             if key not in memo:
@@ -2356,9 +2362,9 @@ class Assistants:
 
         body = self._body(preloaded["row"]) if preloaded else self._row(db, tid)
         cap, case = body["capability"], body["case_id"]
-        c = once(("case", cap, case), lambda: self.authorize(db, user, cap, case, once))
-        viewer = once(("viewer", cap), lambda: self.authorize(db, user, cap, None, once))
-        current = once(("current", cap, case), lambda: self.snapshot(db, cap, c, once))
+        c = once(("case", cap, case), lambda: self._staged("listing.views.authorize", self.authorize, db, user, cap, case, once))
+        viewer = once(("viewer", cap), lambda: self._staged("listing.views.authorize", self.authorize, db, user, cap, None, once))
+        current = once(("current", cap, case), lambda: self._staged("listing.views.snapshot", self.snapshot, db, cap, c, once))
         source_stale = signature(current) != body["source_signature"]
         challenged_stale = bool(body.get("challenged_stale"))
         body["stale"] = source_stale or challenged_stale
@@ -2438,24 +2444,32 @@ class Assistants:
                     else ev
                     for ev in body["provenance"]
                 ]
-        withheld = self._withhold_sensors(db, body, once)
+        with telemetry.stage("listing.views.sensors"):
+            withheld = self._withhold_sensors(db, body, once)
         if withheld:
             body["provenance"] = self._scrub_events(body["provenance"])
-        case_values = once(
-            ("role-case", cap, case),
-            lambda: projection.withheld_case_values(c, projection.project_case_visibility(user, c)),
-        )
-        scope_values = once(
-            ("role-scope", case),
-            lambda: projection.withheld_scope_values(self.store, user, [case]),
-        )
+        with telemetry.stage("listing.views.visibility"):
+            case_values = once(
+                ("role-case", cap, case),
+                lambda: projection.withheld_case_values(
+                    c, projection.project_case_visibility(user, c)
+                ),
+            )
+            others = once(("role-others",), lambda: projection.out_of_scope_values(self.store, user))
+            scope_values = once(
+                ("role-scope", case),
+                lambda: projection.withheld_scope_values(self.store, user, [case], others),
+            )
         role_withheld = tuple(dict.fromkeys([*case_values, *scope_values]))
         reason_ok = projection.can_see_reason(user)
-        withheld_rule = (
-            _output_violation(body["output"], role_withheld, guard_telemetry=self.guard_telemetry)
-            if body.get("output")
-            else None
-        )
+        with telemetry.stage("listing.views.guard"):
+            withheld_rule = (
+                _output_violation(
+                    body["output"], role_withheld, guard_telemetry=self.guard_telemetry
+                )
+                if body.get("output")
+                else None
+            )
         if withheld_rule:
             body["output"] = dict(ROLE_WITHHELD_OUTPUT)
             body["role_withheld"] = True

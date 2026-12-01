@@ -10,6 +10,7 @@ import contextlib
 import dataclasses
 import json
 import os
+import re
 import threading
 import time
 import unittest
@@ -1933,6 +1934,7 @@ class ListingReadCount(Seed, ta.Base):
                     f"INSERT INTO cases ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})",
                     values,
                 )
+                self.store.cases[home] = case
         for home in homes:
             for i in range(3):
                 self.controls[f"S-{home}-{i}"] = (home, "granted")
@@ -1964,6 +1966,81 @@ class ListingReadCount(Seed, ta.Base):
         self.assertEqual(count("FROM sensor_consumer_index_state"), 1)
         self.assertLessEqual(count("julianday"), 4)
         self.assertLessEqual(len(statements), 40, len(statements))
+
+    def test_out_of_scope_case_values_are_scanned_once_per_listing(self) -> None:
+        """Live 0000277: 99 percent of 27 s in views; each case re-read every other (issue 2599)."""
+        self.seed_many_quality_cases(46)
+        with (
+            patch.object(
+                projection, "out_of_scope_values", wraps=projection.out_of_scope_values
+            ) as index,
+            patch.object(
+                projection, "_collect_case_strings", wraps=projection._collect_case_strings
+            ) as collect,
+        ):
+            result, _ = self.counted_listing()
+        self.assertEqual(len(result["proposals"]), 46)
+        self.assertEqual(index.call_count, 1)
+        # Top-level scans: 2,484 before the index (every case re-read every other case), 460 after.
+        top_level = sum(1 for c in collect.call_args_list if not c.kwargs.get("path"))
+        self.assertLessEqual(top_level, 46 * 12, top_level)
+
+    def test_indexed_scope_values_equal_the_scan_of_every_other_case(self) -> None:
+        homes = self.seed_many_quality_cases(8)
+        store = self.service.store
+        # A short out-of-scope name that is a substring of text the scoped case shows.
+        store.cases[homes[1]]["resident"]["name"] = "Pat Test Junior"
+        store.cases[homes[2]]["contacts"] = [{"note": "Spoke with Alexandra Fiction at the door"}]
+        store.cases[homes[3]]["resident"]["name"] = "Alexandra Fiction"
+        index = projection.out_of_scope_values(store, self.pm)
+        for user in (self.pm, self.people["Contractor"]):
+            index = projection.out_of_scope_values(store, user)
+            for home in homes:
+                self.assertEqual(
+                    projection.withheld_scope_values(store, user, [home], index),
+                    projection.withheld_scope_values(store, user, [home]),
+                    home,
+                )
+                self.assertEqual(
+                    projection.withheld_scope_values(store, user, [home], index),
+                    self.reference_scope_values(store, user, home),
+                    home,
+                )
+
+    @staticmethod
+    def reference_scope_values(store: Any, user: Any, home: str) -> tuple[str, ...]:
+        """The out-of-scope screen as written before the index: every other case, every call."""
+        contractor = projection.is_contractor(dict(user))
+        raw = store.cases[home]
+        proj = projection.project_case_visibility(user, raw)
+        found = set(projection.withheld_case_values(raw, proj))
+        visible = {
+            projection.normalize_visibility_text(v)
+            for _, v in projection._collect_case_strings(proj or {}, skip_ai_fields=True)
+        }
+        visible.discard("")
+        for other_id, case in store.cases.items():
+            if other_id == home:
+                continue
+            for path, val in projection._collect_case_strings(case, skip_ai_fields=True):
+                if not (
+                    projection._is_high_sensitivity_path(path)
+                    or (contractor and path == ("resident", "name"))
+                ):
+                    continue
+                nv = projection.normalize_visibility_text(val)
+                if (
+                    not nv
+                    or nv in projection._BENIGN_VISIBILITY_TOKENS
+                    or projection._is_plain_iso_date(nv, path)
+                    or (not contractor and re.match(r"^zf-\d+$", nv))
+                    or len(nv) < 4
+                    or (nv.isdigit() and len(nv) < 5)
+                    or any(nv in vis for vis in visible)
+                ):
+                    continue
+                found.add(nv)
+        return tuple(sorted(found, key=len, reverse=True))
 
     def test_set_based_sensor_reads_match_the_single_task_view_for_each_consent(self) -> None:
         homes = self.seed_many_quality_cases(8)

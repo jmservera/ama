@@ -7,33 +7,43 @@
   "status": "completed",
   "session_status": "running",
   "artifact_paths": {
-    "research": ".copilot-tracking/research/2026-12-01/issue-2599-live-r6-research.md",
-    "plan": ".copilot-tracking/plans/2026-12-01/issue-2599-live-r6-plan.md",
-    "details": ".copilot-tracking/details/2026-12-01/issue-2599-live-r6-details.md",
-    "critique": ".copilot-tracking/critique/2026-12-01/issue-2599-live-r6-critique.md",
-    "changes": ".copilot-tracking/changes/2026-12-01/issue-2599-live-r6-changes.md",
-    "review": ".copilot-tracking/reviews/2026-12-01/issue-2599-live-r6-review.md"
+    "research": ".copilot-tracking/research/2026-12-01/issue-2599-live-r7-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-01/issue-2599-live-r7-plan.md",
+    "details": ".copilot-tracking/details/2026-12-01/issue-2599-live-r7-details.md",
+    "critique": ".copilot-tracking/critique/2026-12-01/issue-2599-live-r7-critique.md",
+    "changes": ".copilot-tracking/changes/2026-12-01/issue-2599-live-r7-changes.md",
+    "review": ".copilot-tracking/reviews/2026-12-01/issue-2599-live-r7-review.md"
   },
   "confirmed_decisions": [
     {
-      "decision": "Synthetic demo desktop only; no sensor_consumer.py change; no push; span-only timing",
+      "decision": "Synthetic demo desktop only; no sensor_consumer.py change; no push; span-only timing; no private datasets",
       "status": "confirmed",
       "evidence": "owner brief 2026-12-01"
     },
     {
       "decision": "Research executed, Ready",
       "status": "done",
-      "evidence": ".copilot-tracking/research/2026-12-01/issue-2599-live-r6-research.md"
+      "evidence": ".copilot-tracking/research/2026-12-01/issue-2599-live-r7-research.md"
     },
     {
       "decision": "Critique executed once, approve with conditions applied",
       "status": "done",
-      "evidence": ".copilot-tracking/critique/2026-12-01/issue-2599-live-r6-critique.md"
+      "evidence": ".copilot-tracking/critique/2026-12-01/issue-2599-live-r7-critique.md"
+    },
+    {
+      "decision": "Plan complete",
+      "status": "done",
+      "evidence": ".copilot-tracking/plans/2026-12-01/issue-2599-live-r7-plan.md"
+    },
+    {
+      "decision": "Implementation complete, validated",
+      "status": "done",
+      "evidence": ".copilot-tracking/changes/2026-12-01/issue-2599-live-r7-changes.md"
     },
     {
       "decision": "Review executed once, conformant with stated limits",
       "status": "done",
-      "evidence": ".copilot-tracking/reviews/2026-12-01/issue-2599-live-r6-review.md"
+      "evidence": ".copilot-tracking/reviews/2026-12-01/issue-2599-live-r7-review.md"
     }
   ],
   "blockers": [],
@@ -44,9 +54,15 @@
   "prioritized_follow_ups": [
     {
       "rank": 1,
-      "task": "Gated deploy and live re-measure of proposals latency",
-      "rationale": "Live criterion unproven",
-      "evidence": "docs/reference/research/issue-2599-views-stage-sql-roundtrips-2026-12-01.md"
+      "task": "Gated deploy and live re-measure of proposals latency with the new listing.views.* spans",
+      "rationale": "Live criterion unproven; spans give per-function timing",
+      "evidence": "docs/reference/research/issue-2599-realistic-profile-2026-12-01.md"
+    },
+    {
+      "rank": 2,
+      "task": "Compute withheld_case_values once per case in the listing",
+      "rationale": "Next cost in the profile (1.1 s of 1.75 s under cProfile)",
+      "evidence": "docs/reference/research/issue-2599-realistic-profile-2026-12-01/profile-after.txt"
     }
   ]
 }

@@ -364,6 +364,26 @@ class TelemetryTests(unittest.TestCase):
         with telemetry.stage("listing.views"):
             pass
 
+    def test_listing_views_sub_stages_are_span_only_names(self) -> None:
+        sub = (
+            "listing.views.authorize",
+            "listing.views.snapshot",
+            "listing.views.sensors",
+            "listing.views.visibility",
+            "listing.views.guard",
+        )
+        with capture_telemetry() as captured:
+            for name in sub:
+                with telemetry.stage(name):  # type: ignore[arg-type]
+                    pass
+            spans = captured.spans.get_finished_spans()
+            data = captured.metrics.get_metrics_data()
+        self.assertEqual([s.name for s in spans], [f"stage {n}" for n in sub])
+        self.assertEqual({tuple(s.attributes or {}) for s in spans}, {("zf.stage",)})
+        self.assertEqual(
+            [m for r in (data.resource_metrics if data else []) for m in r.scope_metrics], []
+        )
+
     def test_unexpected_failure_records_type_branch_and_safe_context_only(self) -> None:
         with capture_telemetry() as captured:
             with (

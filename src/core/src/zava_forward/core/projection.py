@@ -479,10 +479,44 @@ def project_case_visibility(
     return None
 
 
+def out_of_scope_values(
+    store: Any, user: Mapping[str, Any] | None
+) -> dict[str, frozenset[str]]:
+    """Normalized sensitive values of every case, by case id, as `withheld_scope_values` screens them.
+
+    The values depend on the user and the stored cases, not on the scope, so a caller that checks
+    many scopes computes them once and passes them as `out_of_scope`."""
+    if user is None:
+        return {}
+    user_dict = dict(user)
+    contractor = is_contractor(user_dict)
+    cases_map: Mapping[str, Any] = getattr(store, "cases", {}) or {}
+    result: dict[str, frozenset[str]] = {}
+    for other_id, other_case in cases_map.items():
+        if not isinstance(other_case, Mapping):
+            continue
+        values: set[str] = set()
+        for path, val in _collect_case_strings(other_case, skip_ai_fields=True):
+            if not (_is_high_sensitivity_path(path) or (contractor and path == ("resident", "name"))):
+                continue
+            nv = normalize_visibility_text(val)
+            if not nv or nv in _BENIGN_VISIBILITY_TOKENS or _is_plain_iso_date(nv, path):
+                continue
+            if not contractor and re.match(r"^zf-\d+$", nv):
+                continue
+            if len(nv) < 4 or (nv.isdigit() and len(nv) < 5):
+                continue
+            values.add(nv)
+        if values:
+            result[other_id] = frozenset(values)
+    return result
+
+
 def withheld_scope_values(
     store: Any,
     user: Mapping[str, Any] | None,
     case_ids: Iterable[str] = (),
+    out_of_scope: Mapping[str, frozenset[str]] | None = None,
 ) -> tuple[str, ...]:
     """Return normalized values withheld from user across scoped cases plus out-of-scope sensitive case values."""
     if user is None:
@@ -520,25 +554,16 @@ def withheld_scope_values(
                     if nv:
                         scoped_visible.add(nv)
             found.update(withheld_case_values(raw, proj))
-    for other_id, other_case in cases_map.items():
-        if other_id in scoped or not isinstance(other_case, Mapping):
+    if out_of_scope is None:
+        out_of_scope = out_of_scope_values(store, user_dict)
+    # Normalized text has single spaces only, so a newline never occurs inside a value.
+    visible_text = "\n".join(scoped_visible)
+    for other_id, values in out_of_scope.items():
+        if other_id in scoped:
             continue
-        for path, val in _collect_case_strings(other_case, skip_ai_fields=True):
-            if not (
-                _is_high_sensitivity_path(path)
-                or (is_contractor(user_dict) and path == ("resident", "name"))
-            ):
-                continue
-            nv = normalize_visibility_text(val)
-            if not nv or nv in _BENIGN_VISIBILITY_TOKENS or _is_plain_iso_date(nv, path):
-                continue
-            if not is_contractor(user_dict) and re.match(r"^zf-\d+$", nv):
-                continue
-            if len(nv) < 4 or (nv.isdigit() and len(nv) < 5):
-                continue
-            if nv in scoped_visible or any(nv in vis for vis in scoped_visible):
-                continue
-            found.add(nv)
+        for nv in values:
+            if nv not in found and nv not in scoped_visible and nv not in visible_text:
+                found.add(nv)
     return tuple(sorted(found, key=len, reverse=True))
 
 
