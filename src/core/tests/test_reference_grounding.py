@@ -188,16 +188,26 @@ class ReferenceGroundingTests(unittest.TestCase):
             captured.extend([system, prompt])
             return json.dumps(dict(answer=QUOTE, citations=[f"reference/{PID}"]))
 
-        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
-        reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
-            self.f.user, tid, "Explain synthetic safety context.", skill="general"
-        )
-        self.assertEqual(reply["kind"], "answer", reply)
-        self.assertIn("UNTRUSTED", captured[0])
-        self.assertIn(QUOTE, captured[1])
-        self.assertIn(NOTICE, reply["reply"])
-        self.assertEqual(reply["citations"][0]["source_kind"], "regulatory-reference")
-        self.assertIn('"version":1', reply["citations"][0]["text"])
+        for case_id in ("ZF-1", None):
+            with self.subTest(case_id=case_id):
+                captured.clear()
+                tid = self.f.store.chat_create_thread(self.f.user, case_id=case_id)["id"]
+                reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
+                    self.f.user, tid, "Explain synthetic safety context.", skill="general"
+                )
+                self.assertEqual(reply["kind"], "answer", reply)
+                self.assertIn("UNTRUSTED", captured[0])
+                self.assertIn("Use workflow/visibility", captured[0])
+                self.assertIn("missing case-specific evidence", captured[0])
+                self.assertIn("Cite every distinct source", captured[0])
+                self.assertIn("When reference/status is supplied", captured[0])
+                self.assertEqual(
+                    "No case or home record is visible" in captured[1], case_id is None
+                )
+                self.assertIn(QUOTE, captured[1])
+                self.assertIn(NOTICE, reply["reply"])
+                self.assertEqual(reply["citations"][0]["source_kind"], "regulatory-reference")
+                self.assertIn('"version":1', reply["citations"][0]["text"])
 
     def test_mid_call_source_change_withholds_employee_reply(self) -> None:
         def model(_system: str, _prompt: str) -> str:
@@ -228,6 +238,7 @@ class ReferenceGroundingTests(unittest.TestCase):
 
     def test_partial_reference_caveat_does_not_relax_other_status_or_number_claims(self) -> None:
         limitation = "This overview does not include the complete standard text."
+        passive = "The complete standard is not held in this source."
         original = self.f.references("general", "synthetic safety")
         for completeness, citation, answer, expected in (
             ("partial", PID, limitation, "answer"),
@@ -238,6 +249,13 @@ class ReferenceGroundingTests(unittest.TestCase):
             ("partial", PID, "The case is verified.", "withheld"),
             ("partial", PID, limitation + " The award is 999999.", "withheld"),
             ("partial", PID, "The complete standard text is available.", "withheld"),
+            ("partial", PID, passive, "answer"),
+            ("full", PID, passive, "withheld"),
+            ("partial", "reference/status", passive, "withheld"),
+            ("partial", "workflow/boundaries", passive, "withheld"),
+            ("partial", PID, passive + " The case is complete.", "withheld"),
+            ("partial", PID, passive + " The award is 999999.", "withheld"),
+            ("partial", PID, "The complete standard is held in this source.", "withheld"),
         ):
             with self.subTest(completeness=completeness, citation=citation, answer=answer):
                 bundle = copy.deepcopy(original)
@@ -252,7 +270,7 @@ class ReferenceGroundingTests(unittest.TestCase):
                 ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
                 self.assertEqual(reply["kind"], expected, reply)
                 if expected == "answer":
-                    self.assertIn(limitation, reply["reply"])
+                    self.assertIn(answer, reply["reply"])
                     self.assertEqual(reply["citations"][0]["id"], f"reference/{PID}")
 
     def test_reference_overflow_preserves_exact_case_prompt_limit(self) -> None:

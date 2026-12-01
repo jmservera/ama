@@ -1,0 +1,46 @@
+{
+  "task_id": "grounding-answer-quality",
+  "task_slug": "grounding-answer-quality",
+  "session_name": "Agent reference grounding",
+  "parent_task": {
+    "task_id": "grounding-contract-reassessment",
+    "task_slug": "grounding-contract-reassessment",
+    "state_path": ".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/grounding-contract-reassessment-state.json"
+  },
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Implement",
+  "status": "active",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-01/grounding-answer-quality-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-01/grounding-answer-quality-plan.md",
+    "critique": null,
+    "changes": ".copilot-tracking/changes/2026-12-01/grounding-answer-quality-changes.md",
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-01/grounding-answer-quality-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-01/grounding-answer-quality-plan.md"],
+    "critique": [],
+    "changes": [".copilot-tracking/changes/2026-12-01/grounding-answer-quality-changes.md"],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {"decision":"Automatic session scope","status":"current","evidence":"Owner selected remaining answer-quality fixes first and authorized up to six new serving-model calls using the existing judge budget. Correct generic evidence scope, missing-record disclosure and citation coverage for Employee advisory answers; preserve sources, seven-dimension v3 criteria, earlier outcomes and human/role/privacy rights. No reader, private data, model upgrades or silent approval renewals."},
+    {"decision":"Automatic progression boundary","status":"through-review","evidence":"Inherited end-to-end authorization."},
+    {"decision":"Research decision participation","status":"agent-owned","evidence":"Inherited."},
+    {"decision":"Planning decision participation","status":"agent-owned","evidence":"Inherited."},
+    {"decision":"Review decision participation","status":"agent-owned","evidence":"Inherited."},
+    {"decision":"Follow-up decision participation","status":"agent-owned","evidence":"Inherited within the finite serving and judge boundaries."},
+    {"decision":"Planning critique","status":"skip","evidence":"Child-loop default; no new critique requested."},
+    {"decision":"Review step","status":"skip","evidence":"Child-loop default; independent publication assessment remains required."},
+    {"decision":"Subagent use","status":"auto","evidence":"Direct bounded trace; no research helper needed."},
+    {"decision":"Serving-call extension","status":"six-of-six-spent","evidence":"All six fresh nano calls returned once each, 9629 prompt plus 468 completion tokens, 10097 total. Original six calls remain separately spent. Captured fixed user/context inputs with only the Employee system prefix changed; five answers and one unsupported-status withhold. No serving retries or further allowance."},
+    {"decision":"Judge-run extension","status":"two-of-ten-spent","evidence":"Fresh-output evalrun_259dd0541d3d4076b56fae073a132d0e completed under unchanged calibrated v3: three passed, three failed, zero errors. Prior notice replay used one. Eight remain unused; no unchanged score-seeking repetitions."},
+    {"decision":"Full local gate","status":"stopped-owner-direction","evidence":"Retain explicit CI/CD substitution; targeted safety/type/lint checks and independent publication assessment remain."}
+  ],
+  "blockers": [],
+  "next_action": {"phase":"Implement","action":"Native fresh-output result remains 3/6: SG-002 inference about agent provenance, SG-004 missing visible case/award evidence and handoff, SG-005 under-cited boundaries/currentness/gaps. Serving allowance exhausted; eight judge runs remain. Persist scanned reporting and honest analysis, validate and independently assess publication. Do not retry inference or start reader while quality-first dependency is unresolved."},
+  "prioritized_follow_ups": []
+}

@@ -87,6 +87,19 @@
   ],
   "datasets": [
     {
+      "id": "DS-STAFF-GROUNDING-ANSWER-QUALITY",
+      "name": "Fresh staff-model evidence-scope comparison and native findings",
+      "visibility": "public",
+      "location": "src/agents/evals/staff_grounding_answer_quality_v1.json",
+      "validation": {
+        "root_label": true,
+        "exemption": "Genuine new model answers to six existing synthetic case-free questions, not resident records. Public source snapshots are not synthetic. Projection omits source excerpts, full citation text and creator identity; every scalar remains scanned."
+      },
+      "sources": [],
+      "data_dictionary": "data-dictionary.md#chat-and-assistant-data",
+      "personal_data": "none; synthetic scenarios, public-source metadata and judge reasons"
+    },
+    {
       "id": "DS-STAFF-GROUNDING-CONTRACT-REASSESSMENT",
       "name": "Saved staff-model outputs under corrected application and rubric contracts",
       "visibility": "public",

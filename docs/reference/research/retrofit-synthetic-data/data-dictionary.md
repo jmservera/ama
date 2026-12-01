@@ -397,6 +397,17 @@ controls are not serving-model answers or additions to the 30-case corpus.
 Both reporting assets inherit their root synthetic scenario label; recursive
 privacy-pattern checks remain active.
 
+The [fresh answer-quality report](../../../../src/agents/evals/staff_grounding_answer_quality_v1.json)
+contains six new model responses, their usage/response IDs, scoped public
+metadata, prompt bindings and separate serving/republication runtime hashes.
+`captured_published` and `captured_withhold_reason` preserve the five-answer,
+one-withhold capture; `published` records the corrected offline republication.
+`serving_attempts=6` and `republication_serving_calls=0` separate genuine new
+inference from reuse. Native v3 still accepts 3/6, with the same three cases
+failing; no aggregate uplift or broader acceptance is established. The
+scenario label does not make the public sources synthetic, and recursive
+scalar privacy scans remain active.
+
 ### Chat and memory test fixtures (2026-10-15)
 
 `src/agents/tests/chat_fixture.py` (version `chat-fixture-v1`, seed 172) writes

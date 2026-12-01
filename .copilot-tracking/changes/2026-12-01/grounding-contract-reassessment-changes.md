@@ -172,11 +172,28 @@ CI still need verification; human approval remains separate.
 
 None. Read-only advisory, approval, role and consent boundaries are unchanged.
 
+## Publication Observation
+
+Committed and pushed `e62d36d0aa9589b5fb3504b9ef490b10880f3254` under the
+retained owner authorization. The independent reviewer separately attested
+the clean commit and all 18 reviewed file hashes. Its exact-commit
+assessment is retained in
+[PR comment 7328307248](https://github.com/jmservera/ama/pull/2682#issuecomment-7328307248).
+
+No PR Actions workflow appeared. GitHub reports unmergeable status while
+read-only local merge forecasts against inspected main/base SHAs are clean;
+no branch merge, rewrite or protection change was made. Requested the
+existing manual Source projects CI and verified
+[run 46763552800](https://github.com/jmservera/ama/actions/runs/46763552800)
+in progress on exact head `e62d36d0aa9589b5fb3504b9ef490b10880f3254`.
+This is pending CI, not a pass. These observation updates are local tracking;
+the implementation, evaluation assets and review evidence are published.
+
 ## Blockers and Remaining Work
 
-Implementation, the requested native reassessment and bounded static
-publication assessment are complete. Exact-commit attestation, publication
-under retained owner authority and exact-new-head hosted CI remain.
+Implementation, the requested native reassessment, bounded static assessment,
+exact-commit attestation and publication are complete. Exact-head hosted CI
+is in progress; human approval and broad quality acceptance remain separate.
 Core's unrelated bare-mypy baseline is
 disclosed above. The three remaining quality failures require separate
 prompt/retrieval work and fresh serving-call authority, not unchanged judge

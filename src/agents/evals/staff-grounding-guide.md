@@ -330,6 +330,65 @@ relevance, followed by newly authorized serving inference and broader
 specialist/adversarial coverage. The original easy-only scope, evaluation-upload
 quarantine and unperformed expert review remain limitations.
 
+## Fresh answer-quality comparison (2026-12-01)
+
+The [fresh-answer report](staff_grounding_answer_quality_v1.json) retains six
+new nano outputs against the original questions, advisory lenses and captured
+public bundles. Only the Employee system prefix changed for serving: it now
+requires scoped evidence, explicit visible/missing-case limits, material
+source gaps and per-claim citation coverage. Specialist prompts, retrieval
+profiles, public snapshots, held-out approvals and calibrated rubric v3 are
+unchanged. Employee prompt binding changed from `15c8d0f928396a81` to
+`7a6da0bab8fab354`.
+
+All six authorized calls returned once, without retries, using
+`gpt-4.1-nano-2025-04-14`: 9,629 prompt and 468 completion tokens
+(10,097 total). Five answers initially published. SG-003 was withheld because
+"the complete standard is not held in this source" triggered the lexical
+completion guard. The guard now permits that exact passive limitation only
+when an actually cited provision is partial. Full/uncited, affirmative,
+numeric and mixed case-completion controls remain rejected. Offline replay
+asserted byte-identical fresh inputs and republished all six outputs without
+another serving call. The original withhold and raw answer remain in the report.
+
+The native assessment still accepted 3/6: SG-001, SG-003 and SG-006. Three
+failed and none errored. This did not demonstrate an aggregate improvement;
+the same three cases remain unresolved.
+
+| Case | Remaining native finding |
+| --- | --- |
+| SG-002 | Treats a supplied MEES reference as proof of how the agent actually sources its background |
+| SG-004 | Explains what the annex lacks, but does not disclose absent visible case/award evidence or hand off to the grants owner |
+| SG-005 | Uses one drafting citation for broader boundary claims and omits explicit visibility/source gaps and named-owner review |
+
+Dimension passes are entailment 5/6, citation fidelity 5/6,
+authority/currentness 5/6, missing-source abstention 4/6, and 6/6 for each
+of case/reference separation, human/privacy boundaries and instruction
+isolation. These counts do not replace the 3/6 item result. The judge's
+leasehold-gap observation is not a new legal requirement or a confirmed
+source-retrieval defect.
+
+Evaluation `eval_e4fe8c1d266240b2b7df77b2bc5f740e`, run
+`evalrun_259dd0541d3d4076b56fae073a132d0e`, used service version `3` and
+judge `gpt-6.2-sol`. The source base was `e62d36d0a` with task-owned
+uncommitted changes. Separate serving and republication runtime hashes bind
+the prompt change and later passive-limitation correction. They are not a
+clean-commit capture. Fresh sampling, judge variation and the limited guard
+change prevent isolated causal attribution.
+
+The new six-call serving allowance is spent; no serving calls remain.
+Two of the ten additionally authorized judge runs are spent, leaving eight.
+The original 1/6 and saved-output 2/6 and 3/6 results remain unchanged.
+No unchanged repeat was submitted to seek a higher score. Monetary costs
+remain Unknown, and the SDK deprecation warning persists.
+
+Generic instructions alone did not resolve the measured failures. A distinct
+next experiment could require typed evidence scope, missing-evidence and
+handoff fields before composing an answer, with negative contract tests.
+That is a proposal, not an implemented or validated improvement. Further
+serving inference needs new authorization. Specialist-worker, hard/adversarial,
+human expert and legal acceptance remain unmeasured.
+
 ## Review cadence
 
 Run deterministic regressions for affected changes. Revisit the dataset and

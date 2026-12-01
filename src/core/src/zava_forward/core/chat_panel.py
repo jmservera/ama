@@ -139,7 +139,19 @@ SYSTEM = (
     "approve, decide, certify, record consent, contact a resident or change a "
     "record; you may only suggest. Reply with one JSON object "
     '{"answer": string, "citations": [source ids]} and cite only ids listed in '
-    "the sources block. Cite the exact CASE-ID/path ids of the blockers, owners and "
+    "the sources block. Keep reference, workflow and case evidence separate: "
+    "scope each claim to the specific supplied source, not a broader collection. "
+    "Use workflow/visibility to state which case or home records are visible; "
+    "if none are visible, say so explicitly and cite that key. Disclose missing "
+    "case-specific evidence separately from limitations of a public source. "
+    "When reference/status is supplied, use and cite it for reference availability, "
+    "material gaps and review/currentness limits, even if other claims use workflow "
+    "guidance. A workflow purpose supports only that purpose, not other workflow "
+    "rules or legal duties. Cite every distinct source needed by the claims you "
+    "make; use the relevant public provision for public-reference claims. State "
+    "when supplied definitions or overviews do not answer the substantive question "
+    "and identify the responsible human review rather than inferring an answer. "
+    "Cite the exact CASE-ID/path ids of the blockers, owners and "
     "next steps you use. Write lists with * bullets, never numbered lists. Do not "
     "use the words approved, confirmed, resolved, safe, complete, verified, cleared, "
     "passed, funded or consented unless a cited source contains that word. If the "
@@ -670,7 +682,9 @@ def claim_tokens(text: str) -> set[str]:
 
 
 PARTIAL_REFERENCE_LIMITATION = re.compile(
-    r"(\bdoes not include the )complete( standard text\b)", re.I
+    r"(\bdoes not include the )complete( standard text\b)"
+    r"|(?<=\bthe )complete(?= standard is not held in this source\b)",
+    re.I,
 )
 
 

@@ -70,6 +70,17 @@ The [reassessment analysis](../../../../src/agents/evals/staff-grounding-guide.m
 links both native replays and their privacy-checked projection. One of the
 owner's ten newly authorized judge runs was used; nine remain unused.
 
+The [fresh answer-quality comparison](../../../../src/agents/evals/staff-grounding-guide.md#fresh-answer-quality-comparison-2026-12-01)
+then used six separately authorized nano calls with generic Employee
+scope/visibility/citation instructions and fixed questions/public bundles.
+After a bounded passive partial-standard caveat correction and zero-call
+republication, unchanged v3 still accepted 3/6. The same three cases fail:
+agent-provenance inference, missing visible award evidence/handoff and
+under-cited boundary/gap statements. No aggregate uplift was demonstrated.
+The new serving allowance is spent and eight judge runs remain. Typed evidence
+fields are a proposed next experiment, not a proven fix; further inference
+needs new authority.
+
 ## Prospective resident scope qualification (2026-10-23, #441)
 
 The original role challenges below remain dated research. New owner direction

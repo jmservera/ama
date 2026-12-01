@@ -45,11 +45,20 @@ supplied `reference/` key; it publishes the canonical key and removes
 duplicates. Case, workflow and bundle-status keys remain exact. The negative
 "does not include the complete standard text" caveat avoids the lexical
 completion check only when an actually cited provision is marked partial.
+The passive "the complete standard is not held in this source" has the same
+bounded exception.
 Other completion assertions, statuses and numbers remain checked.
 The application appends its own review notice only after those checks and
 adds its supplied `reference/status` citation once. That trusted notice
 citation is additional to the model's bounded citation list; it cannot
 provide support for an unsupported claim in the raw model output.
+
+Employee instructions require claims to stay within their cited source's
+scope, explicit disclosure of case visibility and material gaps, and separate
+citations for distinct workflow/reference claims. The supplied visibility
+and bundle-status entries support those disclosures; they do not establish
+case facts or legal applicability. These instructions do not alter the
+shared specialist prompt or append case claims after output validation.
 
 Chat measures the final serialized input against its hard cap. If optional
 references do not fit, it keeps the original case/history context and discloses

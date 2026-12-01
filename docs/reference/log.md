@@ -15986,3 +15986,19 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   synthesis, dictionary and index. Different application/evaluator contracts
   do not prove model uplift; three answer-quality gaps and the easy-only
   Employee scope remain. One of ten newly authorized judge runs was used.
+
+## [2026-12-01] evaluation | Fresh Employee evidence-scope comparison
+
+* Clarified Employee source-scope, visibility, missing-evidence and citation
+  obligations without changing specialist prompts, reference profiles or
+  frozen approvals. Six new nano calls consumed the authorized serving
+  allowance, with no retries and 10,097 total tokens.
+* Preserved the original five-answer/one-withhold capture. Corrected the
+  exact passive partial-standard limitation under the existing cited-partial
+  condition; negative status/number controls remain enforced. Zero-call
+  replay republished all six captured outputs.
+* Registered the [fresh-answer report](../../src/agents/evals/staff_grounding_answer_quality_v1.json)
+  and updated the [analysis](../../src/agents/evals/staff-grounding-guide.md#fresh-answer-quality-comparison-2026-12-01),
+  synthesis, dictionary and index. Unchanged native v3 still accepts 3/6:
+  no aggregate uplift, the same three cases fail, and no broad acceptance
+  is established. Two of ten new judge runs are spent; eight remain.

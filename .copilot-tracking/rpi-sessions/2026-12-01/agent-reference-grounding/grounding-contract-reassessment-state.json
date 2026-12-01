@@ -7,7 +7,9 @@
     "task_slug": "agent-reference-grounding",
     "state_path": ".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/agent-reference-grounding-state.json"
   },
-  "child_tasks": [],
+  "child_tasks": [
+    {"task_id":"grounding-answer-quality","task_slug":"grounding-answer-quality","state_path":".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/grounding-answer-quality-state.json"}
+  ],
   "mode": "automatic",
   "active_phase": "Follow-up",
   "status": "completed",
@@ -39,12 +41,12 @@
     {"decision": "Reassessment and paid authority", "status": "bounded-existing-allowance", "evidence": "Replay the six saved real-model responses with identical prompts and reference bytes; no new serving inference. At most two remaining Foundry runs: one typed-citation calibration and, only if it calibrates, one replay assessment with unchanged dimensions and boolean safety bars. No create retries or overwritten receipts."},
     {"decision": "Full local gate", "status": "stopped-owner-direction", "evidence": "Inherited task-specific direction to rely on CI/CD; targeted safety regressions, type/lint checks and independent publication review remain required."},
     {"decision": "Canvas", "status": "current", "evidence": "instanceId rpi-grounding-20261201; handle DR2Y; extensionId plugin:hve-core:rpi-workflow"},
-    {"decision": "Judge-run extension", "status": "one-of-ten-spent", "evidence": "Owner: run up to 10 judge runs. Used one six-item notice-corrected replay: evalrun_37c6fb365e5342d1bb5eb9b339f39b79 completed 3/6 passed, three failed, zero errors. Nine runs remain unused; no new serving calls, blind create retries or unchanged score-seeking repetitions."}
+    {"decision": "Judge-run extension", "status": "two-of-ten-spent", "evidence": "Owner ten-run extension. Prior notice replay and fresh-output child evalrun_259dd0541d3d4076b56fae073a132d0e each completed 3/6, zero errors. Eight remain; no blind create retries or unchanged score-seeking repetitions. Child serving extension is separately spent: six calls, 10097 tokens."}
   ],
-  "blockers": [{"id":"publication-gates","summary":"Bounded independent candidate assessment found no significant issues. Final commit identity, publication and exact-new-head hosted CI remain.","resolution":"Bind the independent reviewed-file manifest to the final commit, publish under retained owner authority and read exact-head CI. Do not claim whole-core mypy or full local gate success."}],
-  "next_action": {"phase": "Follow-up", "action": "Commit the independently assessed candidate and tracking evidence, obtain exact-commit attestation, publish under retained owner authority and observe new-head CI. No further judge run is justified on unchanged outputs. Broader prompt/retrieval work needs its own scope and fresh serving-call authority."},
+  "blockers": [],
+  "next_action": {"phase": "Implement", "action": "Child grounding-answer-quality preserves a fresh 3/6 result and six spent serving calls. Complete its bounded independent publication assessment and exact-head CI. Prior e62d36d0a Source projects CI 46763552800 succeeded; that does not cover the new delta. Reader remains queued and no further serving calls are authorized."},
   "prioritized_follow_ups": [
-    {"rank":1,"task":"Finish exact-commit attestation, publication and new-head CI","rationale":"Independent bounded candidate assessment found no significant issues; remaining publication gates do not establish broader model acceptance.","evidence":".copilot-tracking/reviews/2026-12-01/grounding-contract-publication-review.md"},
-    {"rank":2,"task":"Retain three answer-quality findings for separately scoped prompt/retrieval work","rationale":"Outside this contract-only iteration; fresh serving calls are not authorized. Nine judge runs alone cannot regenerate answers.","evidence":"src/agents/evals/staff_grounding_contract_reassessment_v1.json"}
+    {"rank":1,"task":"Publish the measured child delta with its own assessment and CI","rationale":"Prior contract CI succeeded, but the Employee prompt/passive guard/report delta is new.","evidence":".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/grounding-answer-quality-state.json"},
+    {"rank":2,"task":"Retain the three fresh-output failures and request distinct follow-up authority","rationale":"Six new serving calls are spent. Eight judge runs alone cannot regenerate answers.","evidence":"src/agents/evals/staff_grounding_answer_quality_v1.json"}
   ]
 }
