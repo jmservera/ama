@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-01T19:34:45+00:00",
-  "commit": "fbb4b1b436091703110bb0be02c146c05666e01e",
+  "scored_at": "2026-12-01T20:42:11+00:00",
+  "commit": "2119f0c16670692817cc5965076f3a84da8064bb",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46726484816",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46739242484",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "80e8bbbf57096e8df782f0c05596fa8a82c3ee2c522417278cfc5e9512e1d62a",
+    "solution-code": "42a395d79163b8f992bc518f04fd87f572cbe17ac642ed2c2deab9b0f4439122",
     "infrastructure": "a6d5e1945e8eb2d8c8ad5f5359e6c6a1c7299fb6bd414787fc1d61a952f3702b",
     "capstone-deck": "14bd49b0a345fb8ca011dd99e722525ce62e2abad108c77df7e51348e2b875b5",
     "pitch": "1122032555dace49adf3b6133539ba84f4ff7d9ba48fc9955eb6bbdc495d4086",
@@ -68,9 +68,11 @@
     "A6": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assistants.py:2630-2660"
+        "src/core/src/zava_forward/core/ai_tasks.py:116-120",
+        "src/core/src/zava_forward/core/store.py:2364",
+        "src/core/tests/test_priority_validation_failure.py:65-92"
       ],
-      "rationale": "Diff is a database-access/index optimisation and privilege fix; no AI evaluation harness, metric or eval-manifest content changed. Ceiling (5) unchanged."
+      "rationale": "Diff adds priority_cite_instruction() wiring explicit per-case citable labels into the priority prompt, with a new unit test validating the grounding/citation contract. Strengthens the existing evaluation/grounding harness; ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -111,7 +113,7 @@
       "evidence": [
         "src/core/README.md:322"
       ],
-      "rationale": "Diff adds a content-free withhold-reason capability and grounding fix, backend-scoped; capstone deck and overall documentation package unchanged by this diff. Good (4) unchanged."
+      "rationale": "Diff is a backend-scoped prompt-grounding change (ai_tasks.py, store.py) plus a unit test; capstone deck and overall documentation package unchanged by this diff. Good (4) unchanged."
     },
     "B7": {
       "score": 5,
