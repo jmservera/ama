@@ -22,7 +22,7 @@ import release_support
 from dataset import supplied_resident_fixture
 from sensor_consumer_fixture import CONTROL, POLICY
 from zava_forward.core import ai_registry, projection, quality, sensor_view
-from zava_forward.core.assistants import canonical, capture, digest, signature
+from zava_forward.core.assistants import PURPOSE, canonical, capture, digest, signature
 from zava_forward.core.sensor_consumer import READING_COLUMNS, SensorConsumer
 from zava_forward.core.synthetic import live_readings
 
@@ -1917,6 +1917,67 @@ class ListingReadCount(Seed, ta.Base):
         self.assertLessEqual(scope.call_count, len(cases))
         # Before the fix every registry lookup rebuilt all 14 entries (560 builds, 20 tasks).
         self.assertLessEqual(entries.call_count, 4 * tasks, entries.call_count)
+
+    def seed_many_quality_cases(self, count: int) -> list[str]:
+        """One quality-evidence task per case, each on its own sensor home, as on live 0000276."""
+        self.mock()
+        homes = [f"ZF-{i}" for i in range(1, count + 1)]
+        with self.service.transaction() as db:
+            cols = [r[1] for r in db.execute("PRAGMA table_info(cases)").fetchall()]
+            for home in homes[len(self.HOMES) :]:
+                values = list(db.execute("SELECT * FROM cases WHERE id='ZF-1'").fetchone())
+                case = json.loads(values[cols.index("body")])
+                case["id"] = values[cols.index("id")] = home
+                values[cols.index("body")] = canonical(case)
+                db.execute(
+                    f"INSERT INTO cases ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})",
+                    values,
+                )
+        for home in homes:
+            for i in range(3):
+                self.controls[f"S-{home}-{i}"] = (home, "granted")
+        self.configure()
+        for home in homes:
+            self.add_readings(3, home, sensor=f"S-{home}-1")
+        with self.service.transaction() as db:
+            for home in homes:
+                raw = db.execute("SELECT body FROM cases WHERE id=?", (home,)).fetchone()[0]
+                case = json.loads(raw)
+                self.service._enqueue(db, "quality-evidence", case, "proactive", PURPOSE)
+        return homes
+
+    def test_listing_statements_do_not_grow_with_46_cases(self) -> None:
+        """Revision 0000276 spent 25 to 31 s in views on per-case round trips (issue 2599).
+
+        Before batching this page issued 753 statements (16 per case); now one read per kind."""
+        homes = self.seed_many_quality_cases(46)
+        result, statements = self.counted_listing()
+        self.assertEqual({p["case_id"] for p in result["proposals"]}, set(homes))
+
+        def count(fragment: str) -> int:
+            return sum(1 for s in statements if fragment in s)
+
+        self.assertEqual(count("FROM cases WHERE id=?"), 0)
+        self.assertEqual(count("FROM cases WHERE id IN"), 1)
+        self.assertLessEqual(count("FROM sensor_reading"), 2)
+        self.assertEqual(count("FROM sensor_consumer_control_home"), 2)
+        self.assertEqual(count("FROM sensor_consumer_index_state"), 1)
+        self.assertLessEqual(count("julianday"), 4)
+        self.assertLessEqual(len(statements), 40, len(statements))
+
+    def test_set_based_sensor_reads_match_the_single_task_view_for_each_consent(self) -> None:
+        homes = self.seed_many_quality_cases(8)
+        self.controls[f"S-{homes[2]}-0"] = (homes[2], "declined")
+        self.configure()
+        listed = {p["id"]: p for p in self.service.listing(self.pm)["proposals"]}
+        self.assertEqual(len(listed), 8)
+        for tid, view in listed.items():
+            self.assertEqual(self.service.detail(self.pm, tid), view, tid)
+        states = {
+            p["case_id"]: p["snapshot"]["sources"]["sensors"]["state"] for p in listed.values()
+        }
+        self.assertEqual(states[homes[2]], "consent-withheld")
+        self.assertEqual(states[homes[0]], "ok")
 
     def test_a_declined_control_still_withholds_that_homes_readings(self) -> None:
         self.seed_homes(declined="ZF-2")

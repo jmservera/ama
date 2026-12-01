@@ -8,10 +8,12 @@ ones the model request carries. The capture holds no clock value, so unchanged e
 digest. Values are withheld unless the sensors' recorded monitoring consent is granted.
 """
 
+from __future__ import annotations
+
 import hashlib
 import json
 import math
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from math import isfinite
 from typing import Any, Protocol
@@ -187,45 +189,57 @@ def _guarded(db: Connection, mssql: bool) -> bool:
 
 
 def _controls(
-    db: Connection, home_id: str, sensor_ids: Iterable[str], mssql: bool = False
+    db: Connection,
+    home_id: str,
+    sensor_ids: Iterable[str],
+    mssql: bool = False,
+    shared: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], bool]:
     """Every control of this home from the indexed per-home table, loaded by primary key.
 
     Returns (states by sensor, complete). Incomplete means an indexed control is missing or a named
     sensor has a control for this home that the index does not hold; consent then fails closed.
+    `shared` holds reads one listing already made (the global markers, each home's indexed
+    sensors, control bodies); a missing entry is read here, so the answer is the same without it.
     """
-    rows = db.execute(
-        "SELECT sensor_id FROM sensor_consumer_control_home WHERE home_id=? ORDER BY sensor_id"
-        + (" OFFSET 0 ROWS FETCH NEXT ? ROWS ONLY" if mssql else " LIMIT ?"),
-        (home_id, CONTROL_MAX + 1),
-    ).fetchall()
-    indexed = [str(r[0]) for r in rows]
+    shared = {} if shared is None else shared
+    homes = shared.setdefault("indexed", {})
+    if home_id not in homes:
+        rows = db.execute(
+            "SELECT sensor_id FROM sensor_consumer_control_home WHERE home_id=? ORDER BY sensor_id"
+            + (" OFFSET 0 ROWS FETCH NEXT ? ROWS ONLY" if mssql else " LIMIT ?"),
+            (home_id, CONTROL_MAX + 1),
+        ).fetchall()
+        homes[home_id] = [str(r[0]) for r in rows]
+    indexed = homes[home_id]
+
+    def once(key: str, read: Callable[[], Any]) -> Any:
+        if key not in shared:
+            shared[key] = read()
+        return shared[key]
+
     # Equal counts do not prove the sensor-to-home mapping, so the reconciled marker must also match
     # this home's exact sensor set; anything else is a stale index and consent fails closed.
-    marker = index_state(db)
-    controls = _first(db.execute("SELECT COUNT(*) FROM sensor_consumer_control"))
+    marker = once("marker", lambda: index_state(db))
+    controls = once(
+        "controls", lambda: _first(db.execute("SELECT COUNT(*) FROM sensor_consumer_control"))
+    )
     complete = (
         len(indexed) <= CONTROL_MAX
         and marker is not None
-        and _guarded(db, mssql)
+        and once("guarded", lambda: _guarded(db, mssql))
         and marker["count"]
         == controls
-        == _first(db.execute("SELECT COUNT(*) FROM sensor_consumer_control_home"))
+        == once(
+            "home_controls",
+            lambda: _first(db.execute("SELECT COUNT(*) FROM sensor_consumer_control_home")),
+        )
         and marker["homes"].get(home_id, home_digest(())) == home_digest(indexed)
     )
     found: dict[str, Any] = {}
     wanted = sorted(set(indexed[:CONTROL_MAX]) | set(sensor_ids))
-    bodies: dict[str, Any] = {}
-    # One keyed read per chunk instead of one per sensor: a home can hold CONTROL_MAX controls.
-    for start in range(0, len(wanted), CONTROL_BATCH):
-        chunk = wanted[start : start + CONTROL_BATCH]
-        for sensor_id, body in db.execute(
-            "SELECT sensor_id,body FROM sensor_consumer_control WHERE sensor_id IN ("
-            + ",".join("?" for _ in chunk)
-            + ")",
-            tuple(chunk),
-        ).fetchall():
-            bodies[str(sensor_id)] = body
+    bodies: dict[str, Any] = shared.setdefault("bodies", {})
+    _load_bodies(db, [w for w in wanted if w not in bodies], bodies)
     for sensor_id in wanted:
         body = bodies.get(sensor_id)
         if body is None:
@@ -240,11 +254,31 @@ def _controls(
     return found, complete
 
 
+def _load_bodies(db: Connection, missing: list[str], bodies: dict[str, Any]) -> None:
+    """One keyed read per chunk instead of one per sensor: a home can hold CONTROL_MAX controls."""
+    for start in range(0, len(missing), CONTROL_BATCH):
+        chunk = missing[start : start + CONTROL_BATCH]
+        bodies.update(dict.fromkeys(chunk))
+        for sensor_id, body in db.execute(
+            "SELECT sensor_id,body FROM sensor_consumer_control WHERE sensor_id IN ("
+            + ",".join("?" for _ in chunk)
+            + ")",
+            tuple(chunk),
+        ).fetchall():
+            bodies[str(sensor_id)] = body
+
+
 def consent(
-    db: Connection, home_id: str, sensor_ids: Iterable[str] = (), mssql: bool = False
+    db: Connection,
+    home_id: str,
+    sensor_ids: Iterable[str] = (),
+    mssql: bool = False,
+    reads: SensorReads | None = None,
 ) -> str:
     """Trusted per-home consent. A decline on any control of the home wins; unclear is unknown."""
-    found, complete = _controls(db, home_id, sensor_ids, mssql)
+    found, complete = _controls(
+        db, home_id, sensor_ids, mssql, reads.shared if reads is not None else None
+    )
     states = set(found.values())
     if "declined" in states:
         return "declined"
@@ -431,8 +465,135 @@ def _classes(rows: Iterable[Mapping[str, Any]]) -> list[str]:
     return sorted({r["provenance_class"] for r in rows})
 
 
+SPAN_HOMES = 100
+
+
+def _spans(
+    as_of: datetime, reference: datetime | None
+) -> dict[str, tuple[int, bool, datetime | None, datetime | None]]:
+    """The bounded selects of one capture: (limit, newest first, lower, upper) by kind."""
+    edge = as_of + timedelta(seconds=1)
+    spans: dict[str, tuple[int, bool, datetime | None, datetime | None]] = {
+        "window": (WINDOW_MAX, True, as_of - timedelta(days=WINDOW_DAYS), edge),
+        "future": (1, False, edge, None),
+    }
+    if reference is not None:
+        span = timedelta(days=CONTEXT_DAYS)
+        spans["before"] = (CONTEXT_MAX, True, reference - span, min(reference, edge))
+        spans["after"] = (
+            CONTEXT_MAX,
+            False,
+            reference,
+            min(reference + span + timedelta(seconds=1), edge),
+        )
+    return spans
+
+
+def _select_many(
+    db: Connection,
+    mssql: bool,
+    bounds: Mapping[str, tuple[datetime | None, datetime | None]],
+    limit: int,
+    newest: bool,
+) -> dict[str, list[dict[str, Any]]]:
+    """`_select` for many homes at once: one statement per chunk, each home bounded on its own."""
+    out: dict[str, list[dict[str, Any]]] = {home: [] for home in bounds}
+    order = "DESC" if newest else "ASC"
+    homes = list(bounds)
+    for start in range(0, len(homes), SPAN_HOMES):
+        clauses: list[str] = []
+        args: list[object] = []
+        for home in homes[start : start + SPAN_HOMES]:
+            lower, upper = bounds[home]
+            parts: list[str] = ["home_id=?"]
+            args_home: list[object] = [home]
+            if lower is not None:
+                parts.append("observed_at>=?")
+                args_home.append(_bound(lower, mssql))
+            if upper is not None:
+                parts.append("observed_at<?")
+                args_home.append(_bound(upper, mssql))
+            clauses.append("(" + " AND ".join(parts) + ")")
+            args.extend(args_home)
+        columns = ", ".join(COLUMNS)
+        query = (
+            f"SELECT home_id, {columns} FROM (SELECT home_id, {columns}, ROW_NUMBER() OVER"
+            f" (PARTITION BY home_id ORDER BY observed_at {order}, sensor_id {order},"
+            f" reading_id {order}) AS rn FROM sensor_reading WHERE source_type='SYNTHETIC'"
+            f" AND ({' OR '.join(clauses)})) AS ranked WHERE rn<=?"
+        )
+        for row in db.execute(query, (*args, limit)).fetchall():
+            out[str(row[0])].append(_reading(row[1:]))
+    return {
+        home: sorted(rows, key=lambda r: (r["observed_at"], r["sensor_id"], r["reading_id"]))
+        for home, rows in out.items()
+    }
+
+
+class SensorReads:
+    """The sensor reads of one listing, made for all quality-evidence homes in set-based statements.
+
+    `capture_source` and `consent` use a stored answer when present and otherwise read the one home
+    as before, so a failed or partial prefetch changes the number of statements, never the result.
+    """
+
+    def __init__(self, db: Connection, mssql: bool, now: float) -> None:
+        self.db, self.mssql, self.now = db, mssql, int(now)
+        self.rows: dict[str, dict[str, list[dict[str, Any]]]] = {}
+        self.shared: dict[str, Any] = {}
+
+    def load(self, references: Mapping[str, datetime | None]) -> None:
+        """Read controls and readings for each home in `references` (home to first quality time)."""
+        if not references:
+            return
+        as_of = _utc(self.now).replace(microsecond=0)
+        by_kind: dict[str, dict[str, tuple[datetime | None, datetime | None]]] = {}
+        shapes: dict[str, tuple[int, bool]] = {}
+        for home, reference in references.items():
+            for kind, (limit, newest, lower, upper) in _spans(as_of, reference).items():
+                by_kind.setdefault(kind, {})[home] = (lower, upper)
+                shapes[kind] = (limit, newest)
+        try:
+            self._load_indexed(list(references))
+            for kind, bounds in by_kind.items():
+                limit, newest = shapes[kind]
+                for home, rows in _select_many(self.db, self.mssql, bounds, limit, newest).items():
+                    self.rows.setdefault(home, {})[kind] = rows
+            sensors = {
+                r["sensor_id"] for kinds in self.rows.values() for k in kinds.values() for r in k
+            }
+            for ids in self.shared["indexed"].values():
+                sensors.update(ids[:CONTROL_MAX])
+            bodies = self.shared.setdefault("bodies", {})
+            _load_bodies(self.db, sorted(s for s in sensors if s not in bodies), bodies)
+        except Exception:
+            self.rows.clear()
+
+    def _load_indexed(self, homes: list[str]) -> None:
+        indexed: dict[str, list[str]] = {home: [] for home in homes}
+        for start in range(0, len(homes), CONTROL_BATCH):
+            chunk = homes[start : start + CONTROL_BATCH]
+            query = (
+                "SELECT home_id, sensor_id FROM (SELECT home_id, sensor_id, ROW_NUMBER() OVER"
+                " (PARTITION BY home_id ORDER BY sensor_id) AS rn FROM sensor_consumer_control_home"
+                " WHERE home_id IN (" + ",".join("?" for _ in chunk) + ")) AS ranked WHERE rn<=?"
+                " ORDER BY home_id, sensor_id"
+            )
+            for home, sensor in self.db.execute(query, (*chunk, CONTROL_MAX + 1)).fetchall():
+                indexed[str(home)].append(str(sensor))
+        self.shared.setdefault("indexed", {}).update(indexed)
+
+    def get(self, home_id: str, kind: str) -> list[dict[str, Any]] | None:
+        return self.rows.get(home_id, {}).get(kind)
+
+
 def capture_source(
-    db: Connection, home_id: str, reference: datetime | None, now: float, mssql: bool = False
+    db: Connection,
+    home_id: str,
+    reference: datetime | None,
+    now: float,
+    mssql: bool = False,
+    reads: SensorReads | None = None,
 ) -> dict[str, Any]:
     """Bounded sensor source holding the newest readings at or before `now`, the latest included.
 
@@ -444,41 +605,19 @@ def capture_source(
     )
     try:
         as_of = _utc(int(now)).replace(microsecond=0)
-        edge = as_of + timedelta(seconds=1)
-        window = _select(
-            db,
-            mssql,
-            home_id,
-            WINDOW_MAX,
-            True,
-            lower=as_of - timedelta(days=WINDOW_DAYS),
-            upper=edge,
-        )
-        future = bool(_select(db, mssql, home_id, 1, False, lower=edge, upper=None))
-        before: list[dict[str, Any]] = []
-        after: list[dict[str, Any]] = []
-        if reference is not None:
-            span = timedelta(days=CONTEXT_DAYS)
-            before = _select(
-                db,
-                mssql,
-                home_id,
-                CONTEXT_MAX,
-                True,
-                lower=reference - span,
-                upper=min(reference, edge),
+        reads = reads if reads is not None and reads.now == int(now) else None
+        found: dict[str, list[dict[str, Any]]] = {}
+        for kind, (limit, newest, lower, upper) in _spans(as_of, reference).items():
+            stored = reads.get(home_id, kind) if reads is not None else None
+            found[kind] = (
+                stored
+                if stored is not None
+                else _select(db, mssql, home_id, limit, newest, lower=lower, upper=upper)
             )
-            after = _select(
-                db,
-                mssql,
-                home_id,
-                CONTEXT_MAX,
-                False,
-                lower=reference,
-                upper=min(reference + span + timedelta(seconds=1), edge),
-            )
+        window, future = found["window"], bool(found["future"])
+        before, after = found.get("before", []), found.get("after", [])
         sensor_ids = {r["sensor_id"] for r in window + before + after}
-        state = consent(db, home_id, sensor_ids, mssql)
+        state = consent(db, home_id, sensor_ids, mssql, reads)
         if state != "granted":
             return dict(
                 base,

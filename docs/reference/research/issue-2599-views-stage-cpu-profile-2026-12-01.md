@@ -4,7 +4,7 @@ description: cProfile of the seeded proposals listing, the CPU hot paths in the 
 ms.date: 2026-12-01
 ---
 
-Scope: synthetic desktop demo. Local profile only; nothing deployed or changed in Azure. Refs #2599. Follows [the live stage split on revision 0000275](./issue-2599-live-stage-split-revision-0000275-2026-12-01.md), where `listing.views` took 99.6 percent of a 29 to 32 s request at about 1 vCPU. `sensor_consumer.py` is untouched.
+Scope: synthetic desktop demo. Local profile only; nothing deployed or changed in Azure. Refs #2599. Follows the live stage split on revision 0000275 (note not retained in the repository), where `listing.views` took 99.6 percent of a 29 to 32 s request at about 1 vCPU. `sensor_consumer.py` is untouched.
 
 ## Profile (cProfile, `AssistantService._listing`, `ListingReadCount` seed)
 
