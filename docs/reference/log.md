@@ -15900,3 +15900,26 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   and protected financial evidence. Rebuilt native delivery and generated
   presenter materials; exact validation and unperformed checks are bound in
   the [delivery receipt](../capstone/source/validation.json).
+
+## [2026-12-01] query | Staff reference grounding and Decision trace diagnosis
+
+* Updated the [agent research synthesis](research/company/agent-request-challenge.md#staff-reference-grounding-follow-up-2026-12-01)
+  with bounded LawStore grounding, source/case/approval boundaries and the
+  30-case synthetic evaluation corpus.
+* Recorded the fixed-window trace diagnosis: Decision requests predated
+  instrumentation; current shared ingestion works and no new live gap-check
+  was performed.
+* Linked the native Foundry rubric guide and preserved the two failed scripted
+  controls. The intended positive omitted authority/hash metadata; hosted
+  execution does not establish calibration, staff-model quality or legal
+  approval. SDK deprecation and unperformed publication checks remain explicit.
+
+## [2026-12-01] validation | Staff grounding rubric calibration
+
+* Preserved the original positive-control failure and a second failure caused
+  by the evaluator rejecting the valid application citation namespace.
+* Corrected citation normalization and published-metadata handling in rubric
+  version 2. Its separately authorized final batch accepted the complete
+  positive and rejected the unsafe negative, with no item errors. The
+  [evaluation guide](../../src/agents/evals/staff-grounding-guide.md#recorded-calibration-and-limits)
+  links all three receipts. Actual serving-model quality remains unmeasured.

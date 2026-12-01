@@ -1,0 +1,53 @@
+{
+  "task_id": "agent-reference-grounding",
+  "task_slug": "agent-reference-grounding",
+  "session_name": "Agent reference grounding",
+  "parent_task": null,
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "blocked",
+  "session_status": "stopped",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-01/agent-reference-grounding-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-01/agent-reference-grounding-plan.md",
+    "critique": ".copilot-tracking/reviews/plans/2026-12-01/agent-reference-grounding-plan-critique.md",
+    "changes": ".copilot-tracking/changes/2026-12-01/agent-reference-grounding-changes.md",
+    "review": ".copilot-tracking/reviews/logs/2026-12-01/agent-reference-grounding-review.md"
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-01/agent-reference-grounding-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-01/agent-reference-grounding-plan.md"],
+    "critique": [".copilot-tracking/reviews/plans/2026-12-01/agent-reference-grounding-plan-critique.md"],
+    "changes": [".copilot-tracking/changes/2026-12-01/agent-reference-grounding-changes.md"],
+    "review": [".copilot-tracking/reviews/logs/2026-12-01/agent-reference-grounding-review.md"]
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "User request 2026-12-01: investigate missing gap-check traces; implement reference-grounded staff agents with tests and evaluations, preferably Foundry rubric evaluators. Excludes real resident data, operational legal approval and unrelated UI or infrastructure changes."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "User selected end-to-end in working-mode form."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "End-to-end mode selection."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "End-to-end mode selection."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "End-to-end mode selection."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "End-to-end mode selection."},
+    {"decision": "Planning critique", "status": "standard", "evidence": "First-task default; user informed at intake."},
+    {"decision": "Review step", "status": "run", "evidence": "First-task default; independent exact-head review required by repository."},
+    {"decision": "Subagent use", "status": "auto", "evidence": "Use sparingly for bounded separate-context work or independent review."},
+    {"decision": "Branch", "status": "current", "evidence": "Clean main, no open PR returned; fetched origin/main and created feat/agent-reference-grounding."},
+    {"decision": "Remote publication", "status": "not-authorized", "evidence": "Repository memory requires explicit approval before pushing; end-to-end mode does not override this."},
+    {"decision": "Canvas", "status": "current", "evidence": "instanceId rpi-grounding-20261201; handle DR2Y; extensionId plugin:hve-core:rpi-workflow"},
+    {"decision": "Evaluation sample and destination", "status": "confirmed", "evidence": "Owner confirmed seven representative cases and src/agents/evals JSON/CSV destination on 2026-12-01. AI-generated provenance and SME-review flags retained."},
+    {"decision": "Foundry validation action", "status": "initial-budget-spent", "evidence": "Owner authorized one evaluator version and one two-item scripted-control batch using deployed gpt-6.2-sol. Run completed with two failed controls; original result retained. No real staff inference, live gap-check smoke or push is authorized."},
+    {"decision": "Foundry correction batch", "status": "budget-spent", "evidence": "The authorized two-item correction batch completed. Version 1 rejected the valid reference/ citation namespace. Both runs and original verdicts are retained; evaluator contract correction is needed."},
+    {"decision": "Foundry namespace correction validation", "status": "budget-spent-passed", "evidence": "Owner-authorized version 2 completed two controls: complete positive passed, unsafe negative failed, no errors. Receipt src/agents/evals/staff_grounding_calibration_v2.json. No additional inference, live smoke or push is authorized."}
+  ],
+  "blockers": [
+    {"id": "review-defects", "summary": "RV-001 reference prompt-budget regression and RV-002 paid-run receipt reservation remain unresolved.", "resolution": "Apply the two bounded local corrections and targeted regressions; no paid run is needed."},
+    {"id": "review-coverage", "summary": "The independent comparison returned Partial after excessive exploration; worker/release/no-case routing coverage is explicitly incomplete.", "resolution": "Retain the closed review and complete only the named missing coverage before claiming acceptance; do not launch another broad review."},
+    {"id": "publication-gates", "summary": "No verified full external receipt, exact-head publication assessment or hosted CI; push is not authorized.", "resolution": "Satisfy repository publication gates and obtain explicit owner approval before any push."}
+  ],
+  "next_action": {"phase": "Implement", "action": "Current review is closed as Partial/Defects found, not approved. Follow-up is retained for RV-001/RV-002 and missing independent coverage; no further exploration or new review is running."},
+  "prioritized_follow_ups": [
+    {"rank": 1, "task": "Correct RV-001 and RV-002", "rationale": "Required in-scope bounded-context and paid-evidence defects, verified by parent source reads.", "evidence": ".copilot-tracking/reviews/logs/2026-12-01/agent-reference-grounding-review.md"},
+    {"rank": 2, "task": "Complete outstanding independent source coverage and publication gates", "rationale": "Partial review and absent exact-head/full gate cannot establish acceptance.", "evidence": ".copilot-tracking/reviews/logs/2026-12-01/agent-reference-grounding-review.md"}
+  ]
+}

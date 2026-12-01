@@ -442,15 +442,26 @@ class LawStore:
             raise KeyError(pid)
         return self._source(found[0])
 
-    def search(self, query, limit=10):
+    def search(self, query, limit=10, *, source_ids=None):
         """Keyword retrieval with caveats. Gap topics are answered as no source held, never guessed."""
+        if source_ids is not None and (
+            not isinstance(source_ids, (list, tuple))
+            or not 1 <= len(source_ids) <= 32
+            or any(not isinstance(s, str) or not 1 <= len(s) <= 128 for s in source_ids)
+        ):
+            raise ValueError("Reference source scope must contain 1-32 bounded source IDs.")
         q = query.lower()
         no_source = [g for g in self.gaps() if any(k in q for k in g["keywords"])]
         words = sorted(set(terms(q)))
         results = []
         if words:
             marks = ",".join("?" * len(words))
-            for r in self.sql.all(self.sql.limited(f"SELECT provision_id, SUM(hits) score FROM reg_index WHERE term IN ({marks}) GROUP BY provision_id ORDER BY score DESC, provision_id"), (*words, limit)):
+            scope = ""
+            params = words
+            if source_ids is not None:
+                scope = " AND provision_id IN (SELECT id FROM reg_provision WHERE source_id IN (" + ",".join("?" * len(source_ids)) + "))"
+                params = [*words, *source_ids]
+            for r in self.sql.all(self.sql.limited(f"SELECT provision_id, SUM(hits) score FROM reg_index WHERE term IN ({marks}){scope} GROUP BY provision_id ORDER BY score DESC, provision_id"), (*params, limit)):
                 p = self.provision(r["provision_id"])
                 p["text"] = p["text"][:400]
                 p["score"] = r["score"]

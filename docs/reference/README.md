@@ -21,6 +21,13 @@ management: short pages that point to clusters of related material.
 
 ## How to Use This Knowledge Base
 
+The [1 December staff-grounding follow-up](research/company/agent-request-challenge.md#staff-reference-grounding-follow-up-2026-12-01)
+connects staff prompts to bounded versioned LawStore references and the
+30-case synthetic evaluation corpus. It records why the absent gap-check trace
+did not justify collector changes, and separates the corrected Foundry rubric's
+passing scripted-control calibration from unmeasured serving-model quality and
+the unperformed live smoke.
+
 The [1 December CxO presentation review](../capstone/source/review-2026-12-01.md)
 connects the original five responsibilities to permissioned channels,
 specialists and task helpers. It separates rules, Decision 1.1 document

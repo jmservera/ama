@@ -2,7 +2,7 @@
 title: Zava Forward agents
 description: Five retrofit assistants, the offline AI evaluation harness and their dated validation record for the agents project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-11-18
+ms.date: 2026-12-01
 ms.topic: reference
 ---
 
@@ -16,6 +16,20 @@ baggage/tracestate are not forwarded. Provider-thread context, late-call slot
 ownership, post-back acknowledgement and API/SQL authority remain unchanged.
 The worker receives no SQL/blob/Key Vault permission. Export is off by default;
 neither cloud queue wiring nor Agent 365 adoption is newly activated.
+
+## Staff grounding evaluations
+
+The [30-case dataset](evals/staff_grounding.json) and its generated
+[CSV](evals/staff_grounding.csv) cover reference fidelity, source status,
+missing sources, injection and permission failures for the five staff
+populations. Sample review confirms the dataset's authoring scope, not legal
+correctness or production acceptance. AI-generated provenance and SME-review
+flags remain explicit.
+
+The [evaluation guide](evals/staff-grounding-guide.md) describes focused
+composition tests, native Foundry boolean rubric registration, bounded opt-in
+judging and the recorded calibration limits. The worker continues to use the
+API-captured snapshot; it receives no new SQL/blob access.
 
 ## Consumption provenance (#432)
 

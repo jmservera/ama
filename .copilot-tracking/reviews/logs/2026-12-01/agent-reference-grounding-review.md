@@ -1,0 +1,219 @@
+---
+description: Independent implementation and acceptance review for staff reference grounding
+ms.date: 2026-12-01
+---
+
+# Review: Agent reference grounding
+
+## Executive Summary
+
+* Assessment: two verified Medium implementation defects; the independent
+  source comparison returned partial coverage. This review is closed without
+  approval, not reported as a passing assessment.
+* Review execution: Partial.
+* Assessed outcome: Defects found.
+* Validation: focused checks and native scripted-control calibration exist.
+  Full external gate and hosted CI do not.
+* Limits: no deployment, live gap-check invocation or serving-model quality
+  acceptance. The core mypy baseline has one unrelated failure.
+
+## What You May Not Know
+
+Changed prompt/data bindings intentionally require renewed release evidence.
+Public reference copies do not establish current legal applicability.
+
+## Findings and Proposed Routes
+
+<!-- rpi:review id=RV-001 -->
+### RV-001 [Medium]: Optional references can crowd out case-backed chat
+
+* Related scope: P01-T02, FR-003 and NFR-002; preserve existing case paths while
+  adding bounded reference context.
+* Expected behavior: account for the actual serialized prompt contribution and
+  preserve a previously in-budget case-backed path when optional references
+  cannot fit.
+* Observed behavior and evidence: reference_grounding.py bounds the canonical
+  bundle at its candidate-size check, but citation_sources returns JSON strings.
+  chat_panel.py:1121 adds them unconditionally; :1143 serializes the combined
+  dictionary again; :1171 returns LIMIT_REACHED for the resulting whole prompt.
+  Escaping adds overhead, and no budget is reserved for case facts, history or
+  question. A case-only prompt near the cap can therefore stop working solely
+  because this feature is configured.
+* Impact: staff can lose a previously available case answer with zero model
+  calls; fail-closed output is safe but is a behavioural regression.
+* Resolution condition: a near-limit case with reference grounding enabled
+  retains a bounded case-backed path and explicitly discloses omitted reference
+  context; measure the final serialized prompt, not only the bundle.
+* Proposed destination: rpi-implement.
+* Smallest useful next action: add one near-limit regression and fit optional
+  references to the remaining actual prompt budget without dropping case facts
+  or relaxing the hard input limit.
+
+<!-- rpi:review id=RV-002 -->
+### RV-002 [Medium]: A paid run can start before its receipt path is secured
+
+* Related scope: P02-T01, FR-005 and NFR-003; finite opt-in execution with
+  preserved, non-overwriting evidence.
+* Expected behavior: an unwritable or concurrently claimed receipt destination
+  fails before paid creation, and a later persistence failure leaves the
+  identifiers available for recovery without resubmitting inference.
+* Observed behavior and evidence: run_staff_grounding.py:237 checks existence,
+  :272 calls submit, and :283 saves afterwards. submit starts the hosted run at
+  :201; save opens the destination exclusively at :44. The initial existence
+  test reserves nothing. A destination race or write failure can therefore
+  occur only after a paid run exists, with no emitted recovery identifiers.
+* Impact: evidence can be lost locally after spend, encouraging an accidental
+  duplicate submission when the operator retries.
+* Resolution condition: reserve and validate the destination before hosted
+  side effects, preserve previous files, and expose created identifiers even
+  when final receipt persistence fails. A mocked regression must show zero
+  service calls when reservation fails.
+* Proposed destination: rpi-implement.
+* Smallest useful next action: secure the receipt before submission and test
+  the collision/failure paths without paid calls.
+
+## Parent Decision Record
+
+### Current Disposition
+
+* Based on events: RD-001 to RD-006.
+* Review execution: Partial.
+* Final outcome: Defects found; no implementation or publication approval.
+* Finding decisions and next actions: RV-001 and RV-002 accepted for
+  rpi-implement; remaining independent coverage is explicitly incomplete.
+* Decisions still needed: no new product decision or paid-run authority is
+  required for the two local corrections.
+
+### Decision History
+
+| Event | Subject | Decision source | Status or value | Proposed destination | Final destination | Owner | More information needed | Smallest next action | Rationale |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RD-001 | Participation | user mode selection | agent-owned; walkthrough skipped-auto | none | none | RPI parent | comparison | Assess evidence | Confirmed end-to-end mode |
+| RD-002 | Walkthrough | agent | skipped-auto | none | none | RPI parent | none | Decide from evidence | Retained automatic participation |
+| RD-003 | RV-001 | agent | accepted | rpi-implement | rpi-implement | implementation | near-limit regression | Fit references to actual remaining budget | Parent verified assembly and limit branch |
+| RD-004 | RV-002 | agent | accepted | rpi-implement | rpi-implement | implementation | mocked reservation failure | Reserve evidence before spend | Parent verified hosted-create/save ordering |
+| RD-005 | Execution and outcome | agent | Partial; Defects found | none | none | RPI parent | missing coverage below | Close current assessment without approval | Do not convert a partial helper return into full conformance |
+| RD-006 | Continuation | agent | required corrections and coverage retained | rpi-implement | rpi-implement | RPI parent | corrected code and remaining source evidence | Fix the two bounded defects; preserve original review | No new broad review or paid run selected |
+
+## Validation Evidence
+
+| Command or evidence | Scope | Status | Summary |
+| --- | --- | --- | --- |
+| API unittest chat/accessibility/content/gap-check selectors | Staff API/UI and trace | Passed | 142 tests, one opt-in skip |
+| API unittest grounding/LawStore selectors | Retrieval and source scope | Passed | 45 tests, 14 SQL opt-in skips |
+| Core unittest chat/routing/contracts selectors | Staff contracts | Passed | 98 tests |
+| Agents native-runner unittest selector | Evaluation tooling | Passed | Six tests |
+| Ruff lint and configured formatting | Modified Python | Passed | Existing legacy format exclusions preserved |
+| Bare agents/API mypy | Component types | Passed | 72/392 files |
+| Bare core mypy | Component types | Failed | Existing device_provision.py:127 unused-ignore in HEAD |
+| Dataset validator and privacy/secret scans | Synthetic fixtures and receipts | Passed | Valid JSON/CSV; no pattern finding |
+| Employee-chat Chromium/axe harness | Synthetic UI journey | Passed | Keyboard, focus, reflow, async states; no dialog axe violation |
+| Foundry rubric version 2 | Scripted control calibration | Passed | Positive accepted, unsafe negative rejected; no errors |
+| Full external gate | Pre-publication | Unavailable | Not yet run at committed tip |
+| Hosted CI and human approval | Publication | Unavailable | No push/PR |
+
+## Risks, Blockers, and Residual Work
+
+* Publication remains gated on a complete external receipt, exact-head
+  independent assessment, hosted CI and owner approval to push.
+* No original implementation marker remains unchecked.
+* Additional serving-model judging or live smoke needs separate finite authority.
+* Two accepted local defects remain unresolved. The current review did not
+  finish independent comparison of worker captured-snapshot consumption,
+  release/admission internals or no-case skill/routing behaviour. These are
+  unassessed boundaries, not demonstrated additional defects.
+
+### Review execution delay
+
+The session log records the independent review task from 15:55:47Z to
+17:01:24Z, about 65.6 minutes. The reviewer made 264 tool calls: 127 reads,
+75 searches, 59 shell calls and three file searches. No long-running individual
+reviewer tool explains that interval; continued exploration did. The parent
+used a synchronous task call and did not impose an elapsed-time stop.
+At the owner's request, the parent instructed the same reviewer to stop all
+exploration and immediately return existing verified findings. No replacement
+review or additional lane was started.
+
+## Review Record
+
+### Scope and Evidence
+
+* Task ID: agent-reference-grounding.
+* Review date: 2026-12-01.
+* Review scope: full P01/P02 implementation; no operational activation.
+* Review depth and provenance: standard, default.
+* Candidate identity: feat/agent-reference-grounding, staged and unstaged
+  changes plus new files against c96b4d0d9fc6e1fe5e2ee10f47087ff804a0b120.
+  Concurrent commit 6cc953f5ce0f80f76ef66893b3248cd7e38354f7 adds only a
+  grounding-document-popup/sketch-structure.md proposal under tracking;
+  that separate sketch is excluded. No candidate source file changed in it.
+* Review execution: Partial.
+* Helper use: one independent context-heavy runtime/evaluation source lane;
+  effort/model from agent/harness defaults. Parent retains plan, critique,
+  business-source alignment and decision ownership.
+* Plan: .copilot-tracking/plans/2026-12-01/agent-reference-grounding-plan.md.
+* Plan critique: .copilot-tracking/reviews/plans/2026-12-01/agent-reference-grounding-plan-critique.md.
+* Changes: .copilot-tracking/changes/2026-12-01/agent-reference-grounding-changes.md.
+* Research: .copilot-tracking/research/2026-12-01/agent-reference-grounding-research.md.
+
+### Opening Review State
+
+* Goal: assess the implementation against bounded retrieval, provenance,
+  case/reference separation, permissions, source drift and evaluation contracts.
+* Readiness: plan markers and changes record reconciled; original critique and
+  all three calibration outcomes retained.
+* Acceptance basis: FR-001 to FR-005, NFR-001 to NFR-003, PC-001 and PC-002.
+* Boundary: this task's changed/new files and direct caller contracts only.
+* Authority: parent owns findings, outcomes, routes and continuation.
+* Initial blockers: full publication validation is outstanding; this does not
+  prevent a scoped implementation assessment.
+
+### Acceptance and Change Coverage
+
+| Requirement or scope | Evidence | Assessment | Rationale |
+| --- | --- | --- | --- |
+| P01-T01/FR-001/002/NFR-001 | reference_grounding.py ReferenceGrounding.__call__, citation_sources; LawStore.search | Consistent in inspected boundary | Public scoped retrieval, admission matrix, provenance and explicit gaps; no network fetch |
+| P01-T02/FR-003/NFR-002 | chat_panel.py reference assembly and MAX_INPUT_CHARS branch; specialist attach_snapshot/signature | Gap | RV-001; worker consumption and release internals remain unassessed |
+| P01-T02/PC-001/002 | visible_notice, attach_snapshot unknowns and ChatPanel completion-time bundle comparison; focused regressions | Consistent in inspected boundary | Mandatory caveat and changed-source withholding are present; no claim of an atomic cross-store transaction |
+| P02-T01/FR-004 | Confirmed 30-case JSON, preparation tests and deterministic composition regressions | Met for authoring/regression scope | Mutations and retrieval failures tested at unit level; all 30 serving-model responses were not generated or judged |
+| P02-T01/FR-005 | run_staff_grounding.py submit/main/save and three calibration receipts | Gap | Native execution and mappings work; RV-002 concerns evidence persistence |
+| P02-T02/NFR-003 | Changes Validation and final command list | Met for development; publication open | Focused results distinguish passed checks from skips and baseline failure |
+| PRD FR-055, docs/prds/zava-forward-retrofit-programme-demonstrator.md | Source row; ChatPanel generation branch and sourceLine | Consistent in inspected change | Case/task/source attribution remains; RV-001 addresses availability at the cap |
+| PRD FR-058, same PRD | Source row; pre-retrieval refusal order, INSTRUCTIONS and neutralised sources block | Consistent in inspected change | No new action, consent or communication authority |
+| PRD AC-104, same PRD | Source row; unchanged versioned LawStore, metadata and partial/unreviewed caveats | Consistent in inspected change | No approved rule is overwritten or activated; not an operational acceptance claim |
+| BRD FR-043, docs/brds/agentic-retrofit-programme-brd.md | Source row; changed prompt/data bindings and eval limits | Consistent within change | No register/report acceptance or model-quality claim; release evidence needs renewal |
+| BRD RULE-022, same BRD | Source row; synthetic-only scope and retained human gates | Consistent within change | No live personal-data processing or resident automation authorized |
+| Source-scope/caption/rubric plan updates | Changes Implementation-Time Plan Updates | Reconciled | Directly coupled corrections preserve scope; paid extensions were explicitly confirmed |
+
+### Critique and Follow-Up Assessment
+
+The original Complete/Revise critique and two Medium findings remain preserved.
+The visible notice and completion-time reference comparison were found in the
+implementation and covered by the focused tests.
+Both authorized rubric corrections retain the original failed outcomes. No
+optional cleanup work was selected. The cited PRD is in-review and the BRD is
+draft, neither superseded; neither is operational approval. No business-source
+requirement was changed.
+
+Candidate triage did not turn speculative requirements into defects. Filtering
+historical/consultation/future sources is explicit in the plan, source scope is
+already applied before SQL limiting, and generic exclusion notices satisfy the
+current disclosure wording. A status/gap citation is intentionally distinct
+from an assertion that a live law applies. Date-driven invalidation is expected,
+not evidence of a nondeterministic stored snapshot. Unchanged scheduling guards
+and explicit retrieval-error propagation were not promoted to task defects.
+SME flags, caller-declared origins and per-invocation limits are disclosed
+authoring limitations, not claims of human approval or aggregate spend control.
+The suggested item-limit test issue was not confirmed: the row-count condition
+executes before duplicate-ID checks. Actual input-to-response mapping is direct.
+
+### Reviewer Self-Check
+
+* Two substantive findings were verified at their cited source locations;
+  speculative and out-of-scope candidates were not promoted.
+* Original calibration failures, critique outcomes, test skips and the baseline
+  mypy failure remain visible.
+* Missing independent coverage is explicit. No exact-head, production,
+  serving-model quality or complete review claim is made.
+* This stage changed only this review record and parent workflow state; it did
+  not execute tests, change source or start another review.

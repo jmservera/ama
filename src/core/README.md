@@ -2,7 +2,7 @@
 title: Zava Forward core library
 description: Domain, store, ledger, law store, chat storage and synthetic-data documentation for the core project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-11-18
+ms.date: 2026-12-01
 ms.topic: reference
 ---
 
@@ -16,6 +16,33 @@ synthetic receipt](../../infra/monitoring-runbooks.md#explicit-otlp-instrumentat
 SQL audit/consent/release/consumption remain authoritative. No prompts, outputs,
 SQL text, business identifiers or model reasoning are added to diagnostics.
 Agent 365 and direct Azure export are deferred.
+
+## Staff reference grounding
+
+The API injects `ReferenceGrounding(law)` into the five specialists and Employee
+chat. The adapter reads the existing versioned LawStore, not the knowledge-base
+filesystem. A capability allowlist and keyword query select at most three
+provisions; each excerpt is at most 700 characters and the context at most 6,000.
+No source is fetched from the internet during a staff turn.
+
+Reference citations retain provision ID, source version/hash, authority, status,
+effective/retrieval dates, completeness, review status and caveats. Historical,
+consultation, future-effective, malformed, integrity-failed and unapproved-origin
+matches are excluded. Unreviewed and partial copies remain labelled background,
+not activated rules. Missing configuration and source gaps are explicit; database
+failures propagate. The partial BSI overview does not supply licensed PAS text.
+
+Specialist snapshots capture reference bytes before dispatch, so the worker
+needs no LawStore access. Reference changes participate in source signatures.
+Chat retrieves only after its admission/refusal checks and rechecks the context
+before publishing. Changed context withholds the answer. Reference-backed chat
+replies include a fixed human-review notice; specialist unknowns retain it.
+References cannot establish resident consent, a case fact, an award or approval.
+Resident answers and rules-first paths are unchanged.
+
+The shared prompt, data binding and task-contract version changed. Existing
+release evidence must be renewed; this implementation does not grant activation
+or legal approval. See the [synthetic evaluation guide](../agents/evals/staff-grounding-guide.md).
 
 ## Model provider data-handling and region position contract (2026-11-15, Refs #163)
 

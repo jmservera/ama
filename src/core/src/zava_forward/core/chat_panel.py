@@ -60,6 +60,14 @@ from zava_forward.core.chat_privacy import MEMORY_LIMIT, MEMORY_MAX, redact
 from zava_forward.core.chat_routing import route_question
 from zava_forward.core.chatthreads import MAX_CONTENT, ChatNotFound, user_key
 from zava_forward.core.mssqlstore import is_write_lock_busy
+from zava_forward.core.reference_grounding import (
+    INSTRUCTIONS as REFERENCE_INSTRUCTIONS,
+)
+from zava_forward.core.reference_grounding import (
+    ReferenceProvider,
+    citation_sources,
+    visible_notice,
+)
 from zava_forward.core.regulatory_output_guard import GuardTelemetry, inspect_regulatory_output
 
 LABEL = "AI suggestion, not approved"
@@ -690,15 +698,19 @@ class ChatPanel:
         model: Model | None = None,
         *,
         guard_telemetry: GuardTelemetry | None = None,
+        references: ReferenceProvider | None = None,
     ) -> None:
         self.iso = isolation
         self.model = model
+        self.references = references
         self.guard_telemetry: GuardTelemetry = (
             guard_telemetry if guard_telemetry is not None else GuardTelemetry()
         )
 
     @staticmethod
     def _source_kind(cite: str) -> str:
+        if cite.startswith("reference/"):
+            return "regulatory-reference"
         if cite.startswith("workflow/"):
             return "workflow-rule"
         path = cite.split("/", 1)[-1]
@@ -1106,6 +1118,13 @@ class ChatPanel:
         elif len(str(question or "")) > MAX_QUESTION_CHARS or len(masked) > MAX_QUESTION_CHARS:
             kind, text = "fallback", LIMIT_REACHED
         elif sources and self.model is not None and not rules_first:
+            reference_bundle = (
+                self.references(skill if isinstance(skill, str) else GENERAL, masked)
+                if self.references is not None
+                else None
+            )
+            if reference_bundle is not None:
+                sources = {**sources, **citation_sources(reference_bundle)}
             kept = [
                 m
                 for m in thread["messages"]
@@ -1128,6 +1147,8 @@ class ChatPanel:
             parts.append("Question: " + neutralise(masked, MAX_QUESTION_CHARS))
             prompt = "\n\n".join(parts)
             system = SYSTEM
+            if reference_bundle is not None:
+                system += " " + REFERENCE_INSTRUCTIONS
             if isinstance(skill, str):
                 purpose = (
                     "General work guidance" if skill == GENERAL else REGISTRY[skill]["purpose"]
@@ -1205,6 +1226,14 @@ class ChatPanel:
             current_sources = permitted_sources(case_id, current_ctx) if current_ctx else {}
             if isinstance(skill, str):
                 current_sources = skill_sources(skill, current_sources)
+            if reference_bundle is not None:
+                assert self.references is not None
+                current_bundle = self.references(
+                    skill if isinstance(skill, str) else GENERAL, masked
+                )
+                current_sources = {**current_sources, **citation_sources(current_bundle)}
+                if current_bundle != reference_bundle:
+                    raw, kind, text = "", "withheld", WITHHELD
             if current["role"] != user["role"] or current_sources != sources:
                 raw, kind, text = "", "withheld", WITHHELD
             if kind != "fallback":
@@ -1232,7 +1261,10 @@ class ChatPanel:
                         elif unsupported_claims(parsed[0], [sources[c] for c in parsed[1]]):
                             kind, text = "withheld", UNGROUNDED
                         else:
-                            kind, (text, cites) = "answer", (redact(parsed[0])[0], parsed[1])
+                            kind, (text, cites) = (
+                                "answer",
+                                (visible_notice(redact(parsed[0])[0], parsed[1]), parsed[1]),
+                            )
         elif sources and not rules_first:
             kind, text = "fallback", FALLBACK
         source = None

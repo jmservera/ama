@@ -1608,6 +1608,7 @@ class AttributionRenderTests(unittest.TestCase):
             {"id": "ZF-1/gate.x", "text": "B"},
             {"id": "ZF-1/stage", "text": "C"},
             {"id": "ZF-1/anything", "text": "D", "source_kind": "decision-rule"},
+            {"id": "reference/provision", "text": "E", "source_kind": "regulatory-reference"},
         ]
         called = {"model_calls": 1}
         got = self.render(
@@ -1646,6 +1647,7 @@ class AttributionRenderTests(unittest.TestCase):
             "[Decision rule] ZF-1/gate.x: B",
             "[Case record] ZF-1/stage: C",
             "[Decision rule] ZF-1/anything: D",
+            "[Regulatory reference] reference/provision: E",
         ):
             self.assertIn(tag, rules)
         self.assertIn(

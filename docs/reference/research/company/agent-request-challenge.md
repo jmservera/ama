@@ -1,7 +1,7 @@
 ---
 title: Agent Request Challenge
 description: Role-by-role challenge of the five requested Zava Forward agents, the problems behind them, non-agent alternatives and what to build instead
-ms.date: 2026-11-08
+ms.date: 2026-12-01
 ms.topic: reference
 ---
 
@@ -16,6 +16,35 @@ L4 raise-only flags; its recommend-level alternative remains a distinct open
 decision. The [current presentation review](../../../capstone/source/review-2026-11-08.md#requested-versus-built-autonomy)
 separates preserved rights from partial task delivery and genuine authority
 reductions. Original role answers, disagreements and dates remain unchanged.
+
+## Staff reference grounding follow-up (2026-12-01)
+
+The staff runtime now has a bounded LawStore adapter for the five specialists
+and Employee assistant. It supplies public provision excerpts with source
+version/hash, authority, dates, status and completeness caveats, not the whole
+knowledge base. Source changes invalidate captured context; missing or excluded
+material remains a gap. The [core contract](../../../../src/core/README.md#staff-reference-grounding)
+and [evaluation guide](../../../../src/agents/evals/staff-grounding-guide.md)
+record the limits and the 30-case synthetic corpus. Deployment and current
+operational legal applicability are not established by this implementation.
+
+The missing gap-check trace was not evidence of a collector failure. In the
+fixed UTC window 2026-11-29 15:14:52 to 2026-12-01 15:14:52, Application Insights
+held Employee workflows and current ingestion, but no gap-check workflow or
+Decision model span. Five account-level Decision requests on 2026-11-30
+(three HTTP 200 and two HTTP 429) preceded the tracing change at 20:39:10Z.
+Aggregate metrics do not identify their callers. Use `ModelRequests` for
+Decision; `AzureOpenAIRequests` excluded it in this check. Local regression
+tests now verify workflow spans on both called and pre-call-abstained paths.
+A new live invocation has not been performed or proved.
+
+Native Foundry rubric version 1 exposed incomplete positive-control metadata,
+then a citation-namespace mismatch in a separately authorized correction batch.
+Both failures are retained. The corrected version 2 passed its separately
+authorized two-control calibration: the complete positive passed, while the
+unsafe negative failed, with no item errors. These scripted controls do not
+measure serving-model quality or establish human acceptance. The guide links
+all three receipts and records the SDK deprecation warning.
 
 ## Prospective resident scope qualification (2026-10-23, #441)
 

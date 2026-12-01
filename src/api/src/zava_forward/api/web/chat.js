@@ -63,7 +63,8 @@ const employeeChat = (() => {
     const id = String(source.id || "");
     const kind = source.source_kind || (id.startsWith("workflow/") ? "workflow-rule"
       : RULE_PARTS.some(part => id.includes("/" + part)) ? "decision-rule" : "case-record");
-    const tag = kind === "workflow-rule" ? "[Workflow rule]" : kind === "decision-rule" ? "[Decision rule]" : "[Case record]";
+    const tag = kind === "workflow-rule" ? "[Workflow rule]" : kind === "decision-rule" ? "[Decision rule]"
+      : kind === "regulatory-reference" ? "[Regulatory reference]" : "[Case record]";
     return `${tag} ${id}: ${source.text}`;
   }
   const ORIGIN = "Answer origin: ";
