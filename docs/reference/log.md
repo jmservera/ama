@@ -15853,3 +15853,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2164 view_only refusal on core write actors (Refs #2164)
 
 * Added [issue-2164-view-only-core-actors-2026-12-01.md](research/issue-2164-view-only-core-actors-2026-12-01.md): `bulk_edits`, `forms` and `resident_recorder` now refuse view_only Entra principals in core, with a regression test; live restricted-row proof stays unproven for the demo.
+## [2026-12-01] add | Issue 2202 rollback target in demo preflight (Refs #2202)
+
+* Added [issue-2202-live-2026-12-01.md](research/issue-2202-live-2026-12-01.md) with its evidence folder: the preflight now names the rollback revision, with a live record and per-criterion table.
