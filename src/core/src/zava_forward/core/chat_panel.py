@@ -663,6 +663,15 @@ def unsupported_claims(answer: str, cited: list[str]) -> list[str]:
     return sorted(claim_tokens(answer) - support)
 
 
+def unsupported_reason(tokens: list[str]) -> str:
+    """Content-free withhold code for unsupported tokens: their classes, never their values."""
+    has_number = any(any(c.isdigit() for c in t) for t in tokens)
+    has_status = any(not any(c.isdigit() for c in t) for t in tokens)
+    if has_number and has_status:
+        return "unsupported-number-and-status"
+    return "unsupported-number" if has_number else "unsupported-status"
+
+
 def parse_reply(text: str, allowed: dict[str, str]) -> tuple[str, list[str]] | None:
     """The answer and its permitted citations, or None when the reply is unusable or uncited."""
     try:
@@ -1207,9 +1216,11 @@ class ChatPanel:
                 current_sources = skill_sources(skill, current_sources)
             if current["role"] != user["role"] or current_sources != sources:
                 raw, kind, text = "", "withheld", WITHHELD
+                receipt["withhold_reason"] = "scope-changed"
             if kind != "fallback":
                 if TOOLISH.search(raw):
                     kind, text = "withheld", WITHHELD
+                    receipt["withhold_reason"] = "tool-like-output"
                 else:
                     parsed = parse_reply(raw, sources)
                     if parsed:
@@ -1218,19 +1229,27 @@ class ChatPanel:
                             or iso._withheld(user, thread, str(sources.get(c, "")))
                             for c in parsed[1]
                         )
-                        if (
-                            cite_withheld
-                            or iso._withheld(user, thread, parsed[0])
-                            or ACTION_CLAIM.search(normalise_policy_text(parsed[0]))
-                            or not inspect_regulatory_output(
-                                parsed[0],
-                                on_violation="reject",
-                                telemetry=self.guard_telemetry,
-                            ).passed
-                        ):
+                        # The thread's own case id labels the record; it is not a stated figure.
+                        unsupported = unsupported_claims(
+                            parsed[0],
+                            [sources[c] for c in parsed[1]] + ([case_id] if case_id else []),
+                        )
+                        if cite_withheld or iso._withheld(user, thread, parsed[0]):
                             kind, text = "withheld", WITHHELD
-                        elif unsupported_claims(parsed[0], [sources[c] for c in parsed[1]]):
+                            receipt["withhold_reason"] = "isolation-withheld"
+                        elif ACTION_CLAIM.search(normalise_policy_text(parsed[0])):
+                            kind, text = "withheld", WITHHELD
+                            receipt["withhold_reason"] = "action-claim"
+                        elif not inspect_regulatory_output(
+                            parsed[0],
+                            on_violation="reject",
+                            telemetry=self.guard_telemetry,
+                        ).passed:
+                            kind, text = "withheld", WITHHELD
+                            receipt["withhold_reason"] = "regulatory-output-guard"
+                        elif unsupported:
                             kind, text = "withheld", UNGROUNDED
+                            receipt["withhold_reason"] = unsupported_reason(unsupported)
                         else:
                             kind, (text, cites) = "answer", (redact(parsed[0])[0], parsed[1])
         elif sources and not rules_first:
