@@ -297,6 +297,36 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(input_span.status.description, "InputRefused:input-too-large")
         self.assertNotIn("PRIVATE_PAYLOAD", "".join(s.to_json() for s in spans))
 
+    def test_model_kind_separates_generative_decision_and_rule_answers(self) -> None:
+        self.assertEqual(telemetry.model_kind("ai"), "generative")
+        self.assertEqual(telemetry.model_kind("generative-grounded"), "generative")
+        self.assertEqual(telemetry.model_kind("decision-gap-check"), "decision")
+        self.assertEqual(telemetry.model_kind("decision-rules"), "rule")
+        self.assertEqual(telemetry.model_kind("withheld"), "none")
+        envelope = dict(
+            source="ai",
+            outcome="returned",
+            provider="azure-openai",
+            deployment="gpt-fast",
+            model="gpt-4.1-mini",
+        )
+        with capture_telemetry() as captured:
+            with telemetry.operation("invoke_workflow", capability="employee-assistant"):
+                telemetry.annotate_envelope(telemetry.current(), envelope)
+            with telemetry.operation("invoke_workflow", capability="employee-assistant"):
+                telemetry.annotate_envelope(
+                    telemetry.current(), dict(envelope, source="unverified", outcome="timeout")
+                )
+            generative, none = (
+                dict(s.attributes or {}) for s in captured.spans.get_finished_spans()
+            )
+        self.assertEqual(generative["zf.model.kind"], "generative")
+        self.assertEqual(generative["gen_ai.response.model"], "gpt-4.1-mini")
+        self.assertEqual(generative["gen_ai.provider.name"], "azure-openai")
+        self.assertEqual(generative["zf.model.deployment"], "gpt-fast")
+        self.assertEqual(none["zf.model.kind"], "none")
+        self.assertNotIn("gen_ai.response.model", none)
+
     def test_exchange_is_opt_in_and_tokens_and_sources_are_bounded(self) -> None:
         def run() -> dict[str, object]:
             with capture_telemetry() as captured:

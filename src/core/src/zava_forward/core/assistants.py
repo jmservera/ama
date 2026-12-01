@@ -3810,6 +3810,7 @@ class Assistants:
 
     def complete(self, task, envelope, output, failure=None):
         envelope = sanitize_identity(envelope)
+        telemetry.annotate_envelope(telemetry.current(), envelope)
         already_guarded = bool(getattr(self._guard_local, "already_guarded", False))
         if output is not None:
             try:

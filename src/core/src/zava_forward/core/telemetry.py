@@ -425,6 +425,11 @@ _ANNOTATIONS = {
     "prompt_version": ("detail", "zf.prompt.version"),
     "prompt_sha256": ("hex", "zf.prompt.sha256"),
     "model": ("detail", "gen_ai.request.model"),
+    "response_model": ("detail", "gen_ai.response.model"),
+    "provider": ("detail", "gen_ai.provider.name"),
+    "deployment": ("detail", "zf.model.deployment"),
+    "model_kind": ("code", "zf.model.kind"),
+    "answer_origin": ("code", "zf.answer.origin"),
     "outcome": ("code", "zf.outcome"),
     "provider_outcome": ("code", "zf.provider.outcome"),
     "source_count": ("count", "zf.sources.count"),
@@ -451,6 +456,37 @@ def _raising_frame(exc: BaseException) -> str:
     last = own[-1] if own else frames[-1]
     where = f"{os.path.basename(last.filename)}:{last.lineno}:{last.name}"
     return where if _SAFE_DETAIL.fullmatch(where) else "unknown"
+
+
+_GENERATIVE = {"ai", "generative-grounded", "generative_model"}
+_DECISION_MODEL = {"decision-gap-check", "decision_model"}
+_DECISION_RULE = {"decision-rules", "decision-rules-fallback", "decision_rule"}
+
+
+def model_kind(source: object) -> str:
+    """generative (language model), decision (scored model), rule (fixed logic) or none."""
+    if source in _GENERATIVE:
+        return "generative"
+    if source in _DECISION_MODEL:
+        return "decision"
+    if source in _DECISION_RULE:
+        return "rule"
+    return "none"
+
+
+def annotate_envelope(observation: Observation | None, envelope: object) -> None:
+    """Which model answered an agent task and whether it was generative, from the safe envelope."""
+    if observation is None or not isinstance(envelope, dict):
+        return
+    source = envelope.get("source")
+    kind = model_kind(source)
+    observation.annotate(
+        model_kind=kind,
+        provider=envelope.get("provider") if kind != "none" else None,
+        deployment=envelope.get("deployment") if kind != "none" else None,
+        response_model=envelope.get("model") if kind != "none" else None,
+        outcome=safe_code(envelope.get("outcome"), "unknown"),
+    )
 
 
 def current() -> Observation | None:
