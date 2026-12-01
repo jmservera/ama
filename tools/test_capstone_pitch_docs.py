@@ -23,6 +23,7 @@ def pitch_documents() -> list[Path]:
         CAPSTONE / "demo" / "runbook.md",
         CAPSTONE / "source" / "README.md",
         CAPSTONE / "source" / "review-2026-11-27.md",
+        CAPSTONE / "source" / "review-2026-12-01.md",
     ]
 
 
@@ -255,7 +256,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         )
         script = (CAPSTONE / "pitch" / "speaker-script.md").read_text(encoding="utf-8")
         self.assertIn("Chat cannot borrow the protected business allocations.", script)
-        self.assertIn("unknown liability, safety or aggregate holds", script)
+        self.assertIn("unknown liability, safety or aggregate holds", script.casefold())
         questions = (CAPSTONE / "pitch" / "questions-and-answers.md").read_text(
             encoding="utf-8"
         )
@@ -418,7 +419,33 @@ class CapstonePitchDocsTest(unittest.TestCase):
         page = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx").slides[
             6
         ]
-        expected = {"2023", "2038", "358", "264", "85", "9", "28", "5"}
+        manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
+        snapshot = manifest["delivery_snapshot"]
+        issues = snapshot["issues"]
+        pulls = snapshot["pull_requests"]
+        self.assertEqual(
+            issues["total"], issues["completed"] + issues["open"] + issues["not_planned"]
+        )
+        self.assertEqual(
+            pulls["total"], pulls["merged"] + pulls["closed_unmerged"] + pulls["open"]
+        )
+        self.assertEqual(
+            snapshot["commits"]["reachable"],
+            snapshot["commits"]["non_merge"] + snapshot["commits"]["merge"],
+        )
+        expected = {
+            str(value)
+            for value in (
+                snapshot["commits"]["non_merge"],
+                pulls["merged"],
+                issues["total"],
+                issues["completed"],
+                issues["open"],
+                issues["not_planned"],
+                pulls["closed_unmerged"],
+                pulls["open"],
+            )
+        }
         counts = [s for s in page.shapes if getattr(s, "text", "") in expected]
         self.assertEqual(expected, {s.text for s in counts})
         self.assertEqual(8, len(counts))
@@ -426,6 +453,73 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(2, len({s.top for s in counts}))
         for shape in counts:
             self.assertEqual(40, shape.text_frame.paragraphs[0].runs[0].font.size.pt)
+
+    def test_agent_architecture_and_published_result_are_on_main_route(self) -> None:
+        from pptx import Presentation
+
+        manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
+        spoken = {
+            step["code"]: step["say"]
+            for step in manifest["presentation_route"]["steps"]
+        }
+        slides = {slide["code"]: slide for slide in manifest["slides"]}
+        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        for code in ("S13", "S06", "S19"):
+            self.assertIn(code, spoken)
+        architecture = "\n".join(
+            shape.text
+            for shape in deck.slides[slides["S13"]["number"] - 1].shapes
+            if shape.has_text_frame
+        )
+        for phrase in (
+            "Employee + resident assistants",
+            "Selected specialist",
+            "RULES / no model call",
+            "DECISION 1.1 / typed probability",
+            "STANDARD LLM / language",
+            "human decisions",
+        ):
+            self.assertIn(phrase, architecture)
+        self.assertIn("Coding and research agents", spoken["S13"])
+        self.assertIn("More agents does not mean more authority", spoken["S13"])
+        self.assertIn(
+            "https://arxiv.org/abs/2611.38898v1",
+            "\n".join(slides["S19"]["revised_notes"]),
+        )
+        study = "\n".join(
+            shape.text
+            for shape in deck.slides[slides["S19"]["number"] - 1].shapes
+            if shape.has_text_frame
+        )
+        self.assertIn("1 / 315", study)
+        self.assertIn("+1.19 pp", study)
+        self.assertIn("arxiv.org/abs/2611.38898v1", study)
+
+    def test_both_demo_cuts_finish_with_matched_foundry_consumption(self) -> None:
+        runbook = (CAPSTONE / "demo/runbook.md").read_text()
+        hook = runbook.split("## Executive Hook\n", 1)[1].split("\n## ", 1)[0]
+        beats = [
+            row for row in hook.splitlines()
+            if re.match(r"\| \d{2}:\d{2}-\d{2}:\d{2} \|", row)
+        ]
+        self.assertEqual(5, len(beats))
+        self.assertIn("01:20-01:50", beats[-1])
+        self.assertIn("Foundry", beats[-1])
+        self.assertIn("unknown, not zero", beats[-1])
+        finale = runbook.split(
+            "### 10:20-12:00 | Finish with the conversation's execution and consumption",
+            1,
+        )[1].split("\n## ", 1)[0]
+        for phrase in (
+            "conversation/correlation identifier",
+            "UTC",
+            "model or",
+            "input/output token",
+            "Unknown",
+            "recorded evidence",
+            "do not equate",
+        ):
+            self.assertIn(phrase.casefold(), finale.casefold())
 
     def test_revised_appendix_navigation_matches_physical_pages(self) -> None:
         import zipfile

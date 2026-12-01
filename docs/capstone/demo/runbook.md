@@ -1,7 +1,7 @@
 ---
 title: Capstone Demo and Recovery Runbook
 description: Employee-led demo with checked cases, prioritisation, document and assistant evidence, map, telemetry, resident permissions and contractor access
-ms.date: 2026-11-30
+ms.date: 2026-12-01
 ms.topic: how-to
 ---
 
@@ -12,13 +12,16 @@ evidence and preparing the next action. Then show how the resident controls
 data use and how the contractor receives a narrower view of the work.
 AI's business role is to reduce reading and drafting effort while keeping
 the evidence and accountable person visible.
+Finish with the receipt for that assistance: open the same employee
+conversation in Microsoft Foundry and inspect its execution and model usage.
+The product story is an owned next action whose AI use can be inspected.
 
 Use the [employee-led walkthrough](#complete-the-prepared-flow) for this full
 story: twelve planned minutes plus two minutes for questions or recovery.
 It is a standalone extended demo, not an addition to the fifteen-minute pitch.
 The [checked case list](#checked-cases-and-readiness-2026-11-30) supplies the
-actual homes and links. Several AI/data-sharing steps failed preflight;
-the complete all-AI route is not ready to promise.
+actual homes and links. The 1 December evidence below supersedes older
+failure states; a fresh rehearsal still needs the selected build and roles.
 
 The [assessment guide](../../reference/method/ama-capstone-assessment-guide.md)
 does not allocate a ten-minute demo slot. B3 requires the outcome to land in
@@ -31,7 +34,7 @@ then returns to page 4 after the demo. The physical deck remains a reference
 package; do not present all 56 pages in sequence.
 
 For the panel pitch, begin at pitch 00:30 after the ten-second handoff on
-S22/page 26. Use only the four rows in [Executive Hook](#executive-hook).
+S22/page 26. Use only the five rows in [Executive Hook](#executive-hook).
 This complete 1:50 cut returns to S04/page 4 at pitch 02:20. The extended
 walkthrough starts its own clock at 00:00 and replaces that cut when a longer
 slot is confirmed. Its timings are targets, not a performed rehearsal.
@@ -45,9 +48,56 @@ on synthetic demo data; that does not authorise deployment, new spending limits,
 real resident data or consequential case actions. Record the effective task
 release, finite admission and model origin in preflight, rather than describing
 all AI as awaiting a new generic owner approval.
-The 30 November checks below are the latest observations in this runbook.
+The 30 November checks below are a dated baseline, with later results
+identified explicitly. They are not a fresh rehearsal.
 The [21 November status](#live-demo-status-2026-11-21) and five-home cohort
 remain historical evidence, not today's guaranteed sensor state.
+
+## Current presentation route (1 December)
+
+Use the model-origin funding draft and the two employee-chat questions as
+the AI proof, rather than promising a successful AI priority reorder.
+The [post-deployment evidence](../../reference/research/issue-2600-live-postdeploy-2026-12-01.md)
+records a validated funding draft using 641 tokens and a validated
+synthetic-safe document reading using 237 tokens on revision `0000271`.
+Those are separate task results, not the token count of the conversation
+shown later. Programme Manager briefing remained rules-based; all four
+priority attempts failed output validation. The fixed queue stayed intact.
+
+Use Aadi for the case and employee-chat route. Document reading requires a
+Coordinator, Grants or Quality Inspector role; briefing generation requires
+Coordinator or Liaison. Do not change permissions to make a demonstration work.
+Sensor sharing was saved and withdrawn successfully on the
+[1 December resident pass](../../reference/research/issue-2601-live-2026-12-01.md);
+the fixture was left withheld.
+
+The 1 December metadata readback at about 10:29-10:31 UTC found API revision
+`0000282`: both employee generative aliases bind GPT-4.1 nano; the separate
+`decision` deployment is Microsoft Decision 1.1. Resident revision `0000041`
+binds GPT-4.1 mini. Deployment configuration is not proof of the model used
+by the selected conversation; `azure-openai` alone is an adapter label.
+Decision 1.1 has direct-client proof, not a verified application/browser
+demonstration. Keep that distinction in the spoken explanation.
+
+The 24-hour application counters recovered at 09:37:17 UTC with 9,547 events
+and 34,905 tokens as flood rows aged out. The 10,000-event reconstruction
+limit remains. This is separate from the Foundry trace window. Current trace
+configuration permits redacted conversation content (`ZF_TRACE_CONTENT=1`);
+do not describe all monitoring as content-free. Use synthetic data and show
+only approved metadata on stage. Source and serving-model attribution are
+incomplete on some stored spans.
+
+The [current presentation review](../source/review-2026-12-01.md) separates
+Foundry traces, application counters and the financial ledger. A trace shows
+the execution path, timing, outcome and available usage metadata. It does
+not prove that the answer is correct or that all costs have been billed.
+The Foundry link opened at sign-in during this authoring pass; authenticated
+conversation selection and a fresh same-turn match remain rehearsal checks.
+
+Pre-open the owner's [Employee assistant conversations in Microsoft Foundry](https://ai.azure.com/nextgen/r/5R68iXnQSlKoKwGiku79Ww,ama,,aif-cutover-test-rzsrg,zava-forward-agents/build/agents/employee-assistant/traces?tid=bccd6ad2-b77b-461c-bbc5-5b032e7930ba&view=conversations&startDate=2026-11-29T23%3A00%3A00.000Z&endDate=2026-12-01T22%3A59%3A59.999Z)
+before sharing. The supplied date filter is fixed: change it to include
+the rehearsal's UTC time. Use an existing authorised session; never expose
+credentials, access tokens, directory/account details or raw request bodies.
 
 ## Checked cases and readiness (2026-11-30)
 
@@ -154,7 +204,9 @@ sovereignty stays in the optional appendix.
   does not wait for uploading, scanning, model generation or a new sensor event.
 * Keep the accessible list/table and a source-evidence fallback ready. Exclude
   notifications, tenant/account details, credentials and raw payloads from
-  sharing. A current trace is optional depth, never a dependency of the hook.
+  sharing. The final Foundry segment is part of both demo cuts. Preload a
+  dated, matched synthetic trace in case ingestion is delayed; label it as
+  recorded evidence rather than the current turn.
 * Put a timer beside the speaker notes. At demo 01:50 return to S04/page 4,
   even if a question or failed step has consumed part of the window.
 
@@ -184,10 +236,11 @@ If discussing resident access, show only an authorised synthetic site or its
 source contract. Explain that website/chat is an added optional route, not
 mandatory works consent. An automatic fictional callback search still needs
 the resident's explicit confirmation; it is not an operational appointment.
-The 8 November review records Decision 1 as historical scoring evidence with
-a pending rebuild, not the five-helper engine. Do not describe the document
-reader, a deterministic decision rule or generative chat as Decision 1 without
-an attested model/task binding on the chosen build.
+The 8 November review records the original Decision 1 scoring experiment.
+The current Decision 1.1 document `gap_check` is a different, bounded task:
+semantic yes/no support with a typed probability. It is not the fixed queue,
+the narrative reader or every employee-chat answer. Show its own task/model
+receipt before claiming that it ran in this conversation.
 
 That review's Quality autonomy statement is also dated. The
 [current core contract](../../../src/core/README.md#retained-sensor-readings-for-employees-and-quality-evidence-refs-1288-107)
@@ -352,16 +405,18 @@ private access or discover a new live feature in front of the audience.
 
 ## Executive Hook
 
-These four beats form the complete 1:50 panel cut. Pre-open the views.
+These five beats form the complete 1:50 panel cut. Pre-open the views,
+including the matched Foundry conversation. Do not wait for ingestion on stage.
 Read only the quoted lines; action and fallback instructions are presenter
 notes. State route E or L before starting the clock.
 
 | Clock | Show | Say |
 | --- | --- | --- |
-| 00:00-00:20 | Aadi's My cases, Most urgent first; ZF-2025-0148 and its reasons | "An employee starts with assigned work needing attention. Safety comes first in this explainable rules queue. A second-opinion draft cannot change the order or approve work; its origin tells us whether a model actually ran." |
-| 00:20-00:50 | Pre-opened ZF-2025-0031, Survey and assessment; Need: Design, Need: Consent, owner and next action | "Here is Kevin's synthetic case. Design and consent evidence are missing, and Aadi still owns the handoff. The next employee can see what to chase without reading every spreadsheet." |
-| 00:50-01:20 | Same-case source-checked model output if prepared; otherwise show the actual unavailable state and checklist | "Rules find the known checklist gaps without a model call. AI can help read an uploaded document and draft the next request. I check its source before using it. Today's unavailable reader is not a successful AI analysis." |
-| 01:20-01:50 | Resident ZF-2025-0029, explicitly Flat 1 rather than Kevin's Flat 3; summary permission and monitoring choice | "This is the adjacent flat's resident view. AI use needs an explicit choice, separate from sensor sharing and works consent. The employee keeps the decision; the resident keeps their choice." |
+| 00:00-00:20 | Aadi's queue, then pre-opened ZF-2025-0031: missing Design/Consent and accountable handoff | "Here is the work that needs attention. Kevin's synthetic case is missing design and consent evidence. Aadi owns the next action. The case cannot move forward just because an AI writes a convincing answer." |
+| 00:20-00:45 | Same-case funding draft with actual model-origin label and cited gaps; use the dated 1 December result if prepared | "AI prepares the funding wording around those gaps. The employee checks the sources and corrects the draft. Preparing an application does not approve funding or submit it." |
+| 00:45-01:05 | Prepared Employee assistant turns: funding-evidence rules answer and assessment-preparation model answer, with actual call/token receipts | "This checklist turn used no model. This explanation used a language model. Check the calls as well as the answer label: rules can also follow a withheld model attempt." |
+| 01:05-01:20 | Resident ZF-2025-0029, explicitly the adjacent Flat 1: separate optional AI and sensor choices | "This is the adjacent household. The resident controls optional AI and sensor sharing separately. Neither choice is consent to the works." |
+| 01:20-01:50 | Matched Employee assistant conversation in Foundry: selected specialist, model spans if present, duration, outcome and available tokens/model identity | "Finally, here is the execution behind that conversation: the specialist, call spans, time and reported usage. Failed attempts remain visible. Missing usage or model identity is unknown, not zero. This lets us investigate the work before trusting or scaling it." |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
 a prepared model output as recorded evidence, with its actual date and source.
@@ -535,7 +590,7 @@ Explain the task split beside this example:
 | Mechanism | What it does here | Safe cost/speed explanation |
 | --- | --- | --- |
 | Coded decision rules | Queue order, required-document checks, scan gate, consent and freshness checks | These checks make no generative-model call. Ordinary computing and maintenance still cost money |
-| Decision 1 semantic scoring | Historical source-bound candidate selection/support work, with rebuild/adoption still separate | Do not claim it powers this reader or the five current helpers; no live task/model binding was verified |
+| Decision 1.1 document gap check | Four bounded yes/no semantic questions about a permitted document; typed probability, no generated narrative | Separate from historical Decision 1 candidate scoring and from coded rules. Show its own task/model receipt; one measured call used 44 tokens, with price and accuracy still unmeasured |
 | Generative AI | Permitted document description, recommendations and narrative drafts | Record the actual origin, model, calls and usage. Compare total reviewed-task time and cost with rules/manual work before claiming an advantage |
 
 Say: "We keep predictable decisions in code and reserve model calls for
@@ -580,10 +635,10 @@ post-generation reply check stopped an unsupported status claim without changing
 any record.
 
 Say: "Routine eligibility and claim checks use deterministic decision rules:
-zero model calls, instant answers and exact field citations. When I ask for a
-cross-case synthesis or wording help, the assistant calls Azure OpenAI once,
-reports the exact token count and checks every cited source before showing the
-reply. If the model overreaches its sources, the guardrail withholds the draft."
+zero model calls and field citations. For this same-case explanation, the
+selected specialist used Azure OpenAI and returned a usage receipt. Output
+checks can withhold an unsupported draft. A valid citation still needs a
+human check that it supports the claim."
 
 Do not assume chat can read an uploaded file: use Read with AI for permitted
 document derivatives. On [ZF-2025-0031, Funding](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0031?tab=funding),
@@ -610,34 +665,7 @@ Fallback: if a model call times out under SQL lock contention, point to the
 already-returned `decision_rule` answer or the withheld guardrail notice and
 continue manually. Do not save a review or send a request just to fill the screen.
 
-### 06:10-06:50 | Show AI observability and cost accountability
-
-Action: first point to the usage line directly inside Employee assistant
-(`Model calls: 0` on the decision-rule turn versus `Model calls: 1. Tokens: 767`
-on the generative turn). Then open the account menu (`Aadi, your account`) and
-choose [AI observability](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/ai-observability).
-
-Point to the content-free design: the page tracks invocations, safety refusals,
-withheld answers, validation failures, fallbacks, human reviews, overrides,
-tokens and latency without exposing resident names or prompt text, and links
-directly to `Open Azure Application Insights (opens in a new tab)`
-(`appi-cutover-test`, backed by Log Analytics workspace `log-cutover-test`
-where `ContainerAppHTTPLogs` and `ContainerAppConsoleLogs` record each request
-status and duration).
-
-Say: "Every assistant reply tells the employee whether a model ran and how many
-tokens it used. Operators also get a content-free AI observability view and a
-direct link into Application Insights and Log Analytics, so we can audit model
-calls, safety stops and fallbacks without exposing resident records."
-
-Disclose the current limit honestly: on `0000233`, `/api/assistants/rai-metrics`
-returned `status: "blocked"` (`No counts are available for this period`) because
-`18,444` persisted `assistant_events` rows in the 24-hour window exceeded the
-`10,000` reconciliation checkpoint (`MAX_CHECKPOINT`), and OTLP trace export
-(`ZF_OTEL_ENDPOINT`) now populates `AppRequests`/`AppDependencies` spans on `0000253`.
-Tokens are not monetary cost without applicable pricing and billing.
-
-### 06:50-07:40 | Check telemetry before relying on it
+### 06:10-07:00 | Check home-sensor evidence before relying on it
 
 Action: announce a switch to the quality example, then open
 [ZF-2025-0355, Home sensors](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0355?tab=sensors)
@@ -668,7 +696,7 @@ Fallback: use the actual stale, missing, withheld or unavailable state. The
 newer-reading alternative ZF-2025-0030 needs its own freshness check. Do not
 start/stop the shared simulator or label missing readings as zero.
 
-### 07:40-09:30 | Let the resident control data use and get an answer
+### 07:00-08:40 | Let the resident control data use and get an answer
 
 Action: switch to the separately signed-in
 [resident site](https://ca-resident-demo.happyriver-ace49996.uksouth.azurecontainerapps.io/).
@@ -681,7 +709,7 @@ Show Contact paused and What happens next. Do not lift the contact pause.
    Wait for a successful save, reload, then verify the same ZF-2025-0029 in
    the employee Home sensors view. On the 2026-12-01 pass the save returned 200 and
    the revert returned 200; if a save shows the busy message, say so, retry
-   once after a minute and keep readings withheld. Never treat an unsaved
+   only during preflight and keep readings withheld. Never treat an unsaved
    checkbox as permission or show another flat's readings as the result.
 2. Return to Summary. Leave Use my own case record to generate an AI summary
    unchecked and choose Generate AI summary: it must ask for permission.
@@ -710,7 +738,7 @@ The shared showcase sign-in is not real resident identity or enrolment.
 Optional AI permission is an application control, not a finding that the legal
 basis, DPIA, retention or production consent requirements are satisfied.
 
-### 09:30-11:15 | Return as the contractor
+### 08:40-10:20 | Return as the contractor
 
 Action: return to the employee host. Use the account menu's Switch account,
 or [employee sign-in with account selection](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/sign-in?switch=1).
@@ -748,18 +776,52 @@ Fallback: if sign-in or assignment fails, show the recorded failure and the
 [dated contractor proof](../../reference/research/issue-2204-contractor-capability-combos-live-2026-11-22.md).
 Label that as 22 November evidence, not today's contractor session.
 
-### 11:15-12:00 | Close on the employee's next action and business test
+### 10:20-12:00 | Finish with the conversation's execution and consumption
 
-Return to the prepared employee case view only after restoring the employee
-account, or use its clearly labelled pre-opened evidence. Point again to the
-Design/Consent gap and accountable handoff; do not imply the demonstration
-resolved either.
+Restore the employee account before showing staff-only views, or use its
+clearly labelled prepared evidence. The contractor session must not gain the
+employee's or operator's permissions.
 
-Say: "The employee can find the priority work, inspect the evidence and prepare
-the next request in one place. The resident controls optional data use and
-the contractor sees a limited job view. We will measure total time per reviewed
-next action, rework and avoidable status contacts. Those results will tell us
-whether the AI saves effort after checking and correcting its output."
+1. Return to the Employee assistant turn from 05:00-06:10. Point to its actual
+   answer origin, selected skill, outcome and reported calls/tokens. Keep
+   the rules answer beside it: a deterministic answer is not a Decision 1.1
+   inference, and a model attempt is not necessarily a returned answer.
+2. Open the account menu's
+   [AI observability](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/ai-observability)
+   view. Read its current status and period; do not substitute the historical
+   30 November blocked counter for today's result. Application Insights and
+   Log Analytics show operational signals; they are not the financial ledger.
+3. Switch to the pre-opened
+   [Employee assistant conversations in Foundry](https://ai.azure.com/nextgen/r/5R68iXnQSlKoKwGiku79Ww,ama,,aif-cutover-test-rzsrg,zava-forward-agents/build/agents/employee-assistant/traces?tid=bccd6ad2-b77b-461c-bbc5-5b032e7930ba&view=conversations&startDate=2026-11-29T23%3A00%3A00.000Z&endDate=2026-12-01T22%3A59%3A59.999Z).
+   Set the date window to the captured UTC interaction time. Match the retained
+   conversation/correlation identifier and the turn's timestamp; do not pick
+   the newest row merely because its name looks right.
+4. Open that conversation's execution details. Trace the employee runtime,
+   selected specialist and any model-call spans. Read the actual model or
+   deployment attribute, duration, outcome and usage fields that are present.
+   One conversation can contain multiple turns and retries. Do not equate
+   span count with model calls or add parent totals to their child totals.
+   A rules answer can have workflow spans with no model span.
+5. Compare available input/output token usage with the matching application
+   receipt. Report missing model/usage fields as Unknown. A cost field is an
+   estimate unless its model/version, applicable price and scope are verified;
+   billing reconciliation and human-review effort remain separate.
+
+Say: "We can follow this conversation from the employee's request to the
+specialist and any model call. The trace shows time, outcome and the usage
+the provider reported. A failed call still consumes resources; a rules answer
+needs no model. This gives Digital a way to investigate reliability and Finance
+a usage record to reconcile. The business test is the total effort per accepted
+next action, including checking and correction."
+
+Close on the original Design/Consent gap and accountable owner. The demo has
+not approved either. No trace reveals private model reasoning, establishes
+answer truth or proves resident benefit.
+
+Fallback: if the new trace has not arrived, show the preflighted dated trace
+with its timestamp and say it is recorded evidence. If access, correlation or
+usage is absent, show that limit and the application receipt; do not change
+Azure permissions, query-network settings or telemetry configuration on stage.
 
 ### 12:00-14:00 | Questions or one recovery
 
@@ -768,16 +830,14 @@ the shown evidence and use at most one prepared appendix. If a step failed,
 name the failure and the manual route. Do not add a feature, retry inference
 or increase scope to consume the reserve.
 
-### Deep-dive technology question: correlate an interaction trace
+### Operator evidence for the final segment
 
-The [monitoring runbook](../../../infra/monitoring-runbooks.md#explicit-otlp-instrumentation-2026-11-16)
-defines the opt-in content-free OTLP instrumentation (`ZF_OTEL_ENDPOINT`) and
-protected audit-to-trace join. While `#/ai-observability` and `log-cutover-test`
-(`ContainerAppHTTPLogs` and `ContainerAppConsoleLogs`) were verified on `0000233`,
-exact interaction-to-OTLP span correlation in `appi-cutover-test` was not
-established on this pass. Use the authorised Azure view only with Reader access,
-the protected audit trace ID, verified collector ingestion and window, and never
-claim private model reasoning is visible.
+The [monitoring runbook](../../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue)
+explains project/external-agent attribution and the distinction between
+trace ingestion and SQL-backed counters. ACA can execute the agents while
+Foundry displays their traces; registration does not move execution into
+Foundry. Use approved metadata only. The final segment does not require
+opening prompts, responses, raw case payloads or private model reasoning.
 
 ## Rehearsal acceptance
 
@@ -793,12 +853,12 @@ The planned timings have not been validated by a rehearsal.
 | Missing evidence and document reading | 02:40-05:00 | HTTP 200 derivative guard verified on `0000233`; model-origin reading still requires a synthetic-safe/redacted fixture, permitted role and active `read_document` release |
 | Decision rules, Decision 1 and generative AI | 03:20-06:10 | Live `decision_rule` (`Model calls: 0`), `generative_model` (`Model calls: 1`, `767` tokens) and `withheld` (`1,504` tokens) verified in Employee assistant; coded rules are not relabelled Decision 1, and no unmeasured saving is claimed |
 | Five advisory skills and funding wording | 05:00-06:10 | Skill list, two live chat skills and HTTP 200 funding template draft verified; active `funding_draft` and proposal releases still required before claiming model-generated wording across all five tasks |
-| AI observability | 06:10-06:50 | Inline chat call/token receipts, `#/ai-observability` page, Application Insights link and `log-cutover-test` HTTP/console logs verified; 24-hour RAI table awaits clearing `18,444 > 10,000` `MAX_CHECKPOINT` block and OTLP trace export awaits `ZF_OTEL_ENDPOINT` |
-| Sensors and Quality AI | 06:50-07:40 | Retained readings, age/source, chart/table and actual rule alert; a model-origin flag needs its own attributed finding and permitted cited IDs |
-| Resident monitoring choice | 07:40-09:30 | Successful save, reload and same-case staff projection (200 on 2026-12-01; retry once if the busy message shows) |
-| Explicit AI permission and self-service | 07:40-09:30 | Refusal without permission, source-labelled answer after permission and rules/manual route on withdrawal |
-| Contractor access and actions | 09:30-11:15 | Actual sign-in, matching company/jobs, checked controls and server-side wrong-role/other-company denials |
-| Business value | 11:15-12:00 | Intended handling reductions separated from observed total-effort/contact results, which remain unmeasured |
+| Sensors and Quality AI | 06:10-07:00 | Retained readings, age/source, chart/table and actual rule alert; a model-origin flag needs its own attributed finding and permitted cited IDs |
+| Resident monitoring choice | 07:00-08:40 | Successful save, reload and same-case staff projection; restore the initial choice and do not retry during the pitch |
+| Explicit AI permission and self-service | 07:00-08:40 | Refusal without permission, source-labelled answer after permission and rules/manual route on withdrawal |
+| Contractor access and actions | 08:40-10:20 | Actual sign-in, matching company/jobs, checked controls and server-side wrong-role/other-company denials |
+| Conversation telemetry and consumption | 10:20-12:00; final 00:30 of panel cut | Foundry sign-in and date window, exact same-turn correlation, selected specialist/model, duration/outcome and available usage reconciled to its application receipt; missing fields remain Unknown |
+| Business value | 10:20-12:00 | Total-effort and accepted-outcome denominators remain unmeasured; token usage alone is not a saving |
 
 ### Prepare the views, not a new deployment
 

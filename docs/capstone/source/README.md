@@ -1,7 +1,7 @@
 ---
 title: Capstone Authoring Source
 description: Complete native-template and JSON editing contract, retained media and technology-decision evidence
-ms.date: 2026-11-30
+ms.date: 2026-12-01
 ms.topic: how-to
 ---
 
@@ -27,7 +27,11 @@ before S18 but is not a new clickable entry on the dense legacy QX index.
 Use its direct page number or the custom show. Do not edit the generated PPTX
 to add it again.
 
-The [27 November review](./review-2026-11-27.md) records history coverage,
+The [1 December review](./review-2026-12-01.md) records the current CxO story,
+fresh GitHub denominators, actual model bindings, public arXiv status and
+Foundry conversation finale. S13/page 15 is now the main-route agent
+architecture: it reuses a native page without moving any physical target.
+The [27 November review](./review-2026-11-27.md) retains history coverage,
 current-source versus dated-live evidence, the full assessment challenge and
 validation limits. No architecture, deployment, model or financial authority
 changes through this authoring update.
@@ -51,11 +55,15 @@ never an implicit fallback input. A complete rebuild needs the native baseline,
 JSON, catalog, all referenced media and both scripts above. The old 18-slide
 authoring inventory does not recreate the current deck.
 
-The custom show has seventeen slides. B28 covers the full illustrative Azure
+The custom show has nineteen slides. B28 covers the full illustrative Azure
 envelope, including model use; B27 follows with a separate proposed budget
 policy before the preserved S18 inference scenario. Neither alters the six
 protected financial calculations. The cost-model hash is recorded in the delivery
 receipt and its arithmetic/pool allocation is checked against the slide source.
+`delivery_snapshot` freezes the repository-wide 1 December GitHub counts and
+their SHA/time scope; S06 displays those counts rather than mixing them with
+a stale Project 7 board. The two demo cuts end with a matched Foundry
+conversation; signed-in portal selection and rehearsal remain separate checks.
 
 The owner-requested `azure_cost_summary` marker on S05 permits only two fixed,
 source-derived text additions and an appended planning note on physical page 6.
@@ -148,6 +156,12 @@ do not hand-edit generated pitch outputs or alter protected cost arithmetic.
 This source-only delivery changes no generated deck, slide notes or rehearsal.
 
 ## Agent Observability Roadmap (16 November)
+
+This section preserves the 16 November decision. The
+[1 December reconciliation](./review-2026-12-01.md#demo-review-and-foundry-ending)
+supersedes its no-live-integration state: project-tagged OTLP spans and
+conversation metadata now exist, optional redacted trace content is enabled,
+and rolling counters recovered. Agent 365 adoption remains conditional.
 
 S20/S21 (physical pages 24-25) and B27 retain the native structure and add
 Agent 365 only as a conditional enterprise inventory, identity/lifecycle and

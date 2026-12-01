@@ -30,7 +30,7 @@
       ],
       "revised_notes": [
         "S01 | More homes ready. Faster. With control intact.",
-        "SAY: Our fictional, not-for-profit housing association has 60,000 homes and a retrofit programme behind plan. The aim is resident benefit and accountable spending. I recommend an owned workflow with AI preparing evidence; let's start with one next action.",
+        "SAY: For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Our fictional not-for-profit has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -40,7 +40,8 @@
       "sources": [
         "docs/capstone/source/review-2026-11-27.md",
         "docs/reference/research/company/company-profile-research.md",
-        "docs/reference/regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md"
+        "docs/reference/regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ]
     },
     {
@@ -373,14 +374,15 @@
       "notes": "S04 | Homes don't stall on ambition. They stall between teams.\r\nTIMING: 50 s for this slide (all builds together) · 03:00-03:50 on the 23:45 narration clock.\r\n\r\nSAY\r\nHere is what we found when we walked the journey of a single home. The ambition is there. The money is there. Homes stall in the gaps between teams.\r\n\r\nA survey says one thing and the stock record says another. Funding needs evidence the assessor has not signed. The resident has not agreed a date. The contractor finishes, but quality acceptance and handover are separate events. Every gap moves the delay to the next team, and on a dashboard it looks like progress because starts go up.\r\n\r\nSo we changed the management question. Not how many recommendations did we generate, but how many homes reached an accepted handover, how much effort it took and what is blocked, by whom, right now.\r\n\r\nSOURCES AND CALCULATIONS\r\nExercise addendum and journey atlas (E02, E08); agent-request challenge (E03).\r\n\r\nRELATED ANSWERS: B01 = slide 28. Question index = slide 27.\r\n",
       "revised_notes": [
         "S04 | Homes don't stall on ambition. They stall between teams.",
-        "SAY: That next action is the product's unit of progress. The brief asks for faster retrofit delivery and safer homes, but a start isn't an accepted handover. Survey evidence, funding, capacity and the resident's choice must agree. Our design makes the blocker and owner visible. The proposed business test is fewer unresolved handoffs and less total preparation and review effort; we haven't measured that benefit yet.",
+        "SAY: The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves a not-for-profit mission: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
         "TIMING: 50 s for this slide (all builds together) · 03:00-03:50 on the 23:45 narration clock.\r"
       ],
       "sources": [
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ]
     },
     {
@@ -415,15 +417,18 @@
       "part_number": 7,
       "baseline_number": 7,
       "code": "S06",
-      "title": "Discovery grew scope. Delivery keeps learning.",
+      "title": "Activity grew. Usability still needed proof.",
       "layout": "native",
       "notes": "S06 | Six weeks of product work sit under these slides.\n\r\nTIMING: 60 s for this slide (all builds together) · 05:20-06:20 on the 23:45 narration clock.\n\r\n\n\r\nSAY\n\r\nThese counts show activity, not accepted value; the lesson is to preserve short, usable feedback loops.\n\r\n\n\r\nThese slides sit on six weeks of product work: 480 commits, 233 merged pull requests and six architecture decision records. A business requirements document and a product requirements document with 142 requirements and 196 acceptance criteria. 34 research documents, 28 journey maps, a what-if study with 20 scenarios and a backlog of 189 items generated from all of it.\n\r\n\n\r\nThe recorded contributors are one architect, GitHub Copilot and automation. These activity counts do not validate a long coordinator loop or establish accepted delivery for Zava.\n\r\n\n\r\nThis is a product-management story first: understand the problem, test the assumptions, then build.\n\r\n\n\r\nSOURCES AND CALCULATIONS\n\r\nRepository home page and pull request search, 23 Oct 2026: 480 commits on main, 233 merged pull requests, 3 contributors; docs/adrs (6 ADRs); BRD v0.19.0 (52 FR, 12 NFR, 103 AC) and PRD v0.18.0 (61 FR, 17 NFR, 93 AC); docs/reference/research (34 documents); journey atlas (28 maps); agent what-if study (20 scenarios); AMA Plan board (189 items). BRD created 11 Sep 2026; first pull request 20 Sep 2026.\n\r\n",
       "revised_notes": [
-        "S06 | Discovery grew scope. Delivery keeps learning.",
-        "SAY in the retained 60-second slot: The project is still moving. On 27 November, AMA Plan has 358 tracked items: 85 open, 264 completed and nine not planned. The board's 273 Done items include those nine cancellations, so I do not call them 273 delivered capabilities. Of the 85 open items, 66 sit in a Deferred column because they need production approvals or testing this demo does not claim; 19 remain active. The October scope jump coincides with decomposing requirements, journeys, sensors and assurance into testable work. Later growth includes resident access and hardening. The repository now has 2,023 non-merge commits and 2,038 merged pull requests. Those are activity, not housing results. The product story is the learning each iteration preserved, and the remaining proof: complete journeys, useful reviewed assistance and resident choice.",
-        "SNAPSHOT: Project 7 REST read at 2026-11-27T09:21Z retrieved all 358 non-archived issue members (rows equal totalCount): OPEN 85 (83 open, 2 reopened), CLOSED/COMPLETED 264, CLOSED/NOT_PLANNED 9; Status Todo 2, In Progress 17, Deferred 66, Done 273. These are overlapping views of the same denominator, not extra items. The supplied Insights chart is stacked: its upper boundary is not 358 open issues. We verified endpoint counts, not every historical chart transition.",
-        "HISTORY: 131 currently tracked issues were created on 14 October; 172 current members existed by 15 October. This is current-membership issue history, not a complete historical membership or status-transition export. Scope expansion is not a measured failure rate or causal productivity finding. Epics, features, stories and assurance items are not interchangeable units.",
-        "SOURCES: docs/capstone/source/review-2026-11-08.md, Progress snapshot and refresh; git rev-list --count --no-merges origin/main at a9667a8f5d; GitHub search is:pr is:merged total_count 2038 at this snapshot (the 8 November figure of 982 used gh pr list); AMA Plan project 7. Commits include automation. Twenty-seven companion maps plus one atlas map remain 28 hypotheses, not interviews. Refresh all changing counts and evidence before final presentation."
+        "S06 | Activity grew. Usability still needed proof.",
+        "SAY: I refreshed GitHub this morning: 387 repository issues, 285 completed, 93 open and nine not planned. There are 2,239 merged pull requests. The counters include research, correction, dependency and documentation work. They show the breadth of delivery, not 285 proven features or a housing benefit. The product evidence remains the journey, its controls and the outcomes we can reproduce.",
+        "SNAPSHOT: 1 December 2026 10:28:05-10:29:07 UTC, main 32bbdcc56de4af354f780367d0f59839e2de73aa. Sequential, non-atomic GitHub REST/search reads; search incomplete_results=false throughout. This replaces the 27 November mixed repository/Project 7 grid; it is not a fresh Project 7 board count.",
+        "ISSUES: repo:jmservera/ama is:issue = 387; is:open = 93; is:closed reason:completed = 285; is:closed reason:\"not planned\" = 9. 93+285+9=387; 294 closed. The repository API open_issues_count 94 includes the one open pull request.",
+        "PULL REQUESTS: repo:jmservera/ama is:pr = 2285; is:merged = 2239; is:closed -is:merged = 45; is:open = 1. 2239+45+1=2285. Merged status proves integration, not deployment or fulfilled acceptance criteria.",
+        "COMMITS: complete, non-shallow local history and REST pagination agree at 2273 reachable commits on the pinned main. git rev-list --count --no-merges gives 2223 and --merges gives 50. Non-merge commits include corrective, documentation, automation and dependency work.",
+        "INTERPRETATION: these are delivery activity denominators, not completed features, engineering productivity or housing outcomes. Fresh counts do not validate past issue closure. Twenty-eight journey hypotheses and five proposal capabilities are separate scoped artefacts, not extra repository issue states.",
+        "SOURCES: docs/capstone/source/review-2026-12-01.md; docs/reference/log.md"
       ],
       "keep_ids": [
         33466,
@@ -439,7 +444,7 @@
       "headers": [
         {
           "id": 33476,
-          "text": "Discovery grew scope. Delivery keeps learning.",
+          "text": "Activity grew. Usability still needed proof.",
           "size": 30,
           "box": [
             6.56,
@@ -450,7 +455,7 @@
         },
         {
           "id": 33766,
-          "text": "Source: main git/API snapshot; exact denominators in notes.",
+          "text": "GitHub snapshot; exact scope and queries in notes.",
           "size": 12,
           "box": [
             6.56,
@@ -469,7 +474,7 @@
             1.48,
             0.72
           ],
-          "text": "2023",
+          "text": "2223",
           "size": 40,
           "color": "173F35",
           "bold": true
@@ -495,7 +500,7 @@
             1.48,
             0.72
           ],
-          "text": "2038",
+          "text": "2239",
           "size": 40,
           "color": "173F35",
           "bold": true
@@ -521,7 +526,7 @@
             1.48,
             0.72
           ],
-          "text": "358",
+          "text": "387",
           "size": 40,
           "color": "173F35",
           "bold": true
@@ -534,7 +539,7 @@
             1.48,
             0.57
           ],
-          "text": "tracked items",
+          "text": "repository issues",
           "size": 15,
           "color": "50655E",
           "bold": false
@@ -547,7 +552,7 @@
             1.48,
             0.72
           ],
-          "text": "264",
+          "text": "285",
           "size": 40,
           "color": "173F35",
           "bold": true
@@ -560,7 +565,7 @@
             1.48,
             0.57
           ],
-          "text": "completed",
+          "text": "completed issues",
           "size": 15,
           "color": "50655E",
           "bold": false
@@ -573,7 +578,7 @@
             1.48,
             0.72
           ],
-          "text": "85",
+          "text": "93",
           "size": 40,
           "color": "173F35",
           "bold": true
@@ -586,7 +591,7 @@
             1.48,
             0.57
           ],
-          "text": "open",
+          "text": "open issues",
           "size": 15,
           "color": "50655E",
           "bold": false
@@ -625,7 +630,7 @@
             1.48,
             0.72
           ],
-          "text": "28",
+          "text": "45",
           "size": 40,
           "color": "173F35",
           "bold": true
@@ -638,7 +643,7 @@
             1.48,
             0.57
           ],
-          "text": "journey hypotheses",
+          "text": "unmerged PRs",
           "size": 15,
           "color": "50655E",
           "bold": false
@@ -651,7 +656,7 @@
             1.48,
             0.72
           ],
-          "text": "5",
+          "text": "1",
           "size": 40,
           "color": "173F35",
           "bold": true
@@ -664,7 +669,7 @@
             1.48,
             0.57
           ],
-          "text": "proposal capabilities",
+          "text": "open PR",
           "size": 15,
           "color": "50655E",
           "bold": false
@@ -677,11 +682,15 @@
             6.1,
             0.43
           ],
-          "text": "27 Nov 09:21 UTC; main a9667a8f5d. Activity is not measured benefit.",
+          "text": "1 Dec 10:29 UTC; main 32bbdcc56. Activity, not customer benefit.",
           "size": 12,
           "color": "50655E",
           "bold": false
         }
+      ],
+      "sources": [
+        "docs/capstone/source/review-2026-12-01.md",
+        "docs/reference/log.md"
       ]
     },
     {
@@ -1078,7 +1087,7 @@
       "notes": "S08 | We challenged the brief to make it shippable.\r\nTIMING: 70 s for this slide (all builds together) · 07:20-08:30 on the 23:45 narration clock.\r\n\r\nSAY\r\nThe original brief asked for five autonomous AI agents, from stock prioritisation to quality verification, with autonomy up to level four. We took the brief seriously, and that is exactly why we challenged it.\r\n\r\nWe ran it past nine role instruments. Their verdict was clear: none of the five should run end to end. So we kept all five responsibilities as five bounded assistants on one proposal service.\r\n\r\nWe also refused the easy story that the spreadsheets are the problem. As our requirements put it, Zava does not have a spreadsheet problem, it has a delivery control problem that spreadsheets make harder to see. The first investment is data ownership and workflow, then AI.\r\n\r\nWe kept AI, and changed its job: AI prepares, people decide, because consent, safety and money need a named human.\r\n\r\nThe portal is optional, not rejected. Issue #441 assesses resident self-service to reduce avoidable status calls and protect staff working time. Phone, email, letter and visits stay available. Portal/workflow comes first; any resident-answer assistant is separately gated, human-reviewed and off for routine automation. No benefit has been measured.\r\n\r\nSOURCES AND CALCULATIONS\r\nIssue #441, read 23 October 2026: owner-confirmed Option B reuses case/API authority; portal/workflow first, resident-answer task separately gated. Its latest public comment reports a Research-stage integration blocker and no published PR. The owner reports local work in progress, not inspected implementation or approval. Per-message human review remains normative; routine automation stays off pending requirements-owner disposition and separate release approval.\r\nOriginal case brief: five agents with autonomy L2-L4 (E01); agent-request challenge and agent what-if study: \"none of the five requested agents should be end-to-end\" (E03, WIS); BRD L161-166 spreadsheet quote; discovery brief: first investment is data ownership and workflow instrumentation; PRD: one proposal service, not five applications; architecture README: no resident portal required, separate workers deferred, Foundry Agent Service not used.\r\n\r\nRELATED ANSWERS: B03 = slide 30; B14 = slide 41. Question index = slide 27.\r\n",
       "revised_notes": [
         "S08 | We chose a controlled workflow with bounded AI.",
-        "SAY: We considered fixing the process with rules alone, adding bounded AI, and allowing wider automation. I chose the shared workflow with bounded AI. Known gates and arithmetic stay reproducible; models interpret permitted evidence. Rules-only remains the comparator. The original brief already reserved professional approval and resident consent. Assessment and Funding still need fuller drafts, and coordination doesn't book or send automatically. A Quality flag asks for review; it never accepts work.",
+        "SAY: We considered rules-only process improvement, a shared workflow with bounded AI, and wider automation. I chose the middle path. Rules own predictable checks; models help interpret and prepare evidence. It gives us an inspectable alternative to handing the programme to one general-purpose chatbot. The original brief already reserved professional approval and resident choice. Fuller assessment and funding drafts, and automated coordination actions, remain scope to prove. Quality can flag a concern, never accept its own work.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -1111,7 +1120,8 @@
         {"id": 35286, "from": "Test fewer calls and staff interruptions (#441).", "to": "Why: easier own-case answers, never digital-only service."}
       ],
       "sources": [
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ]
     },
     {
@@ -1122,44 +1132,163 @@
       "title": "Every prototype taught us something we kept.\r",
       "layout": "text",
       "replacements": [
-        {"id": 35381, "from": "20 Sep", "to": "26 Sep"},
-        {"id": 35395, "from": "PR #19", "to": "6 Oct"},
-        {"id": 35395, "from": "four role-based perspectives", "to": "Design evidence restored"},
-        {"id": 35395, "from": "roles need their own queues", "to": "Rewrite lost assessment proof"},
-        {"id": 35410, "from": "6 Oct", "to": "8 Oct"},
-        {"id": 35410, "from": "review of 11 perspectives,", "to": "Prototype simplicity review"},
-        {"id": 35410, "from": "9 filters, 8 cases", "to": "rules first; AI adds drafting"},
-        {"id": 35410, "from": "inconsistent owner labels", "to": "total review effort unknown"},
-        {"id": 35410, "from": "fixed in requirements", "to": "retain the simpler comparator"},
-        {"id": 35426, "from": "8 Oct", "to": "14 Oct"},
-        {"id": 35426, "from": "MVP replaces prototype", "to": "28 journey hypotheses"},
-        {"id": 35426, "from": "one shared workbench", "to": "131 tracked issues created"},
-        {"id": 35443, "from": "11 Oct", "to": "14 Oct"},
-        {"id": 35443, "from": "PR #58 real AI,", "to": "Five real proposals,"},
-        {"id": 35443, "from": "Azure SQL and Blob", "to": "6,884 tokens + SQL restart"},
-        {"id": 35443, "from": "decision model +", "to": "integration proved;"},
-        {"id": 35443, "from": "generative calls work", "to": "human value still unknown"},
-        {"id": 35461, "from": "14 Oct", "to": "27 Oct"},
-        {"id": 35461, "from": "five assistants, real proposals, 73 SQL tests, survived a restart", "to": "Source cut-over archived as v0.21.0"},
-        {"id": 35461, "from": "the proposal service holds", "to": "Parity still needs evidence"},
-        {"id": 35480, "from": "23 Oct", "to": "27 Nov"},
-        {"id": 35480, "from": "PR #433 Tokenomics", "to": "Exact-version checks"},
-        {"id": 35480, "from": "AI is managed by cost per accepted outcome", "to": "Live paths need fresh checks"},
-        {"id": 35521, "from": "From a requirements review to five real AI assistants in 25 days", "to": "Brief -> design -> build -> review"},
-        {"id": 35566, "from": "Owner feedback reshaped the screen: my cases, next owner, plain status", "to": "Tracked scope is discovery, not housing value"},
-        {"id": 35615, "from": "Every lesson became a requirement, a decision or a test", "to": "Next: accepted journeys and net value"}
+        {
+          "id": 35381,
+          "from": "20 Sep",
+          "to": "26 Sep"
+        },
+        {
+          "id": 35395,
+          "from": "PR #19",
+          "to": "6 Oct"
+        },
+        {
+          "id": 35395,
+          "from": "four role-based perspectives",
+          "to": "Design evidence restored"
+        },
+        {
+          "id": 35395,
+          "from": "roles need their own queues",
+          "to": "Rewrite lost assessment proof"
+        },
+        {
+          "id": 35410,
+          "from": "6 Oct",
+          "to": "8 Oct"
+        },
+        {
+          "id": 35410,
+          "from": "review of 11 perspectives,",
+          "to": "Prototype simplicity review"
+        },
+        {
+          "id": 35410,
+          "from": "9 filters, 8 cases",
+          "to": "rules first; AI adds drafting"
+        },
+        {
+          "id": 35410,
+          "from": "inconsistent owner labels",
+          "to": "total review effort unknown"
+        },
+        {
+          "id": 35410,
+          "from": "fixed in requirements",
+          "to": "retain the simpler comparator"
+        },
+        {
+          "id": 35426,
+          "from": "8 Oct",
+          "to": "14 Oct"
+        },
+        {
+          "id": 35426,
+          "from": "MVP replaces prototype",
+          "to": "28 journey hypotheses"
+        },
+        {
+          "id": 35426,
+          "from": "one shared workbench",
+          "to": "131 tracked issues created"
+        },
+        {
+          "id": 35443,
+          "from": "11 Oct",
+          "to": "14 Oct"
+        },
+        {
+          "id": 35443,
+          "from": "PR #58 real AI,",
+          "to": "Five real proposals,"
+        },
+        {
+          "id": 35443,
+          "from": "Azure SQL and Blob",
+          "to": "6,884 tokens + SQL restart"
+        },
+        {
+          "id": 35443,
+          "from": "decision model +",
+          "to": "integration proved;"
+        },
+        {
+          "id": 35443,
+          "from": "generative calls work",
+          "to": "human value still unknown"
+        },
+        {
+          "id": 35461,
+          "from": "14 Oct",
+          "to": "27 Oct"
+        },
+        {
+          "id": 35461,
+          "from": "five assistants, real proposals, 73 SQL tests, survived a restart",
+          "to": "Source cut-over archived as v0.21.0"
+        },
+        {
+          "id": 35461,
+          "from": "the proposal service holds",
+          "to": "Parity still needs evidence"
+        },
+        {
+          "id": 35480,
+          "from": "23 Oct",
+          "to": "1 Dec"
+        },
+        {
+          "id": 35480,
+          "from": "PR #433 Tokenomics",
+          "to": "Traces + typed decisions"
+        },
+        {
+          "id": 35480,
+          "from": "AI is managed by cost per accepted outcome",
+          "to": "Inspect calls; prove quality"
+        },
+        {
+          "id": 35521,
+          "from": "From a requirements review to five real AI assistants in 25 days",
+          "to": "Brief -> design -> build -> review"
+        },
+        {
+          "id": 35566,
+          "from": "Owner feedback reshaped the screen: my cases, next owner, plain status",
+          "to": "Activity is not housing value"
+        },
+        {
+          "id": 35615,
+          "from": "Every lesson became a requirement, a decision or a test",
+          "to": "Next: prove accepted outcomes"
+        },
+        {
+          "id": 35381,
+          "from": "PR #1 requirements review",
+          "to": "PR #2 requirements review"
+        },
+        {
+          "id": 35296,
+          "from": "Sources: PRD revision history and learnings · exercise addendum · prototype learnings review · pull requests #1, #19, #58, #433",
+          "to": "Sources: retained log/RPI records; PRs #2, #65, #68, #2622, #2672. Exact scope in notes."
+        }
       ],
       "notes": "S09 | Every prototype taught us something we kept.\r\nTIMING: 50 s for this slide (all builds together) · 08:30-09:20 on the 23:45 narration clock.\r\n\r\nSAY\r\nWe did not design this on a whiteboard. Every prototype taught us something we kept.\r\n\r\nIt started on 20 September with a review of the open decisions in the requirements. The first prototype gave each role its own perspective, and taught us that roles need their own queues. On 6 October we reviewed eleven perspectives, nine workflow filters and eight constructed cases, found inconsistent owner labels, and fixed them in the requirements. Two days later the MVP replaced the prototype with one shared workbench.\r\n\r\nOn 11 October we made real AI, Azure SQL and Blob storage mandatory, and the decision-model and generative calls worked. By 14 October five assistants were making real, citation-validated proposals backed by 73 SQL tests, and the evidence survived a service restart. This morning we merged the Tokenomics requirements: AI is managed by cost per accepted outcome.\r\n\r\nTwenty-five days from the first prototype review to five real assistants. Every lesson became a requirement, a decision or a test.\r\n\r\nSOURCES AND CALCULATIONS\r\nPR #1 (opened 20 Sep 2026); PR #19 four role-based task perspectives (PRD L1726); 6 Oct HTML review (PRD L1736-1746); 8 Oct MVP replaced prototype (PRD L414-419); 11 Oct real AI, SQL and Azure required (ADD L182-213); PR #58 (ADD L277-285); five-assistant exercise 13-14 Oct (ADD L252-273; PRD L588-621): 5 citation-validated proposals, 6,884 tokens, 73 SQL tests, persistence across restart; PR #433 Tokenomics (merged 23 Oct 2026). \"25 days\" = 20 Sep to 14 Oct.\r\n",
       "revised_notes": [
         "S09 | Every prototype taught us something we kept.",
-        "SAY: The delivery history changed how I manage the product. Requirements and journey work exposed missing ownership. A rewrite could pass tests while losing a usable path, including sign-in or the trusted staff binding. Later corrections restored those mechanisms and retained the original failures. Research, Plan and Implement records, independent review and exact-version checks now matter more than a count of closed issues. The same discipline applies to this demo: a dated success is evidence to recheck, never a permanent green badge.",
-        "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
-        "SOURCES: docs/capstone/source/review-2026-11-27.md",
-        "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
+        "SAY: We began with the housing problem, requirements and journey hypotheses. Iteration exposed missing ownership and consent boundaries. A painful rebuild then passed checks while losing usable sign-in: the issue count had hidden an integration failure. We retained that failure and tightened identity, case scope and real-journey checks. Later work added resident choice, sensor evidence, typed document checks and conversation traces. Research, Plan and Implement records explain those choices. The milestone is a usable, inspectable next action, not the volume of code produced.",
+        "SEQUENCE: September role-agent challenge and requirements traceability; 10 October exercise assumption acceptance without company target ratification; 12-13 October usable-sign-in failures despite healthy deployment; 14 October five live proposal tasks with SQL/restart evidence; 27 October source cut-over; November-December resident choice, document-gap decisions and conversation telemetry. The visual is selective, not every delivery event.",
+        "FAILURES CHANGED THE WORK: sign-in needed callback repair and a valid internal staff binding. Azure ledger DDL incompatibility escaped ordinary SQL testing; an explicitly reauthorised synthetic database reset discarded earlier history. Neither was hidden as a successful user journey.",
+        "MEASURED INTEGRATION: PR #68 recorded five live GPT-4.1-mini proposal attempts, 6884 tokens and 15 ledger events. Those historical model/version figures are not today's nano employee binding, and human value remained unproved.",
+        "CURRENT: Decision 1.1 direct client evidence and Foundry spans are different from complete app/browser Decision proof. The 1 December rolling-counter recovery followed old flood events ageing out; it did not remove the 10000-event reconstruction limit.",
+        "LEARNING: requirements, traceable implementation and adverse evidence explain how the product changed. Issue and PR counts alone did not establish usable sign-in, accepted outcomes or reduced human effort.",
+        "SOURCES: docs/capstone/source/review-2026-12-01.md; docs/reference/log.md",
         "TIMING: 50 s for this slide (all builds together) · 08:30-09:20 on the 23:45 narration clock.\r"
       ],
       "sources": [
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md",
+        "docs/reference/log.md"
       ]
     },
     {
@@ -1198,12 +1327,13 @@
         "src/importer/README.md",
         "src/agents/README.md",
         "docs/capstone/source/diagrams/architecture/text-equivalent.md",
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ],
       "notes": "S11 | Meet the Workbench: every home, one owner, one next step.\r\nTIMING: 70 s for this slide (all builds together) · 10:30-11:40 on the 23:45 narration clock.\r\n\r\nSAY\r\nThis is the product. We call it the Workbench, and it is deliberately simple.\r\n\r\nEvery person opens to their cases. Every case shows one next owner, a plain status and the evidence behind it. When two sources disagree, the case does not disappear into an amber dot: it goes to the person who can resolve it, with the clock visible.\r\n\r\nAI sits in the side panel. It prepares a summary, a letter or a funding pack, and a person accepts it or rejects it with a reason. Nothing is approved by a model.\r\n\r\nThis is not a slideware concept. The work-queue signals, controlled bulk edits, hazard referral, grant and claim states, forecasts and the accept-or-reject AI suggestions are already delivered in the MVP backlog. What you see here is the product view of that delivered work, with fictional homes.\r\n\r\nSOURCES AND CALCULATIONS\r\nAMA Plan project snapshot 2026-10-23 07:21 UTC (E20): Done items #77, #78, #85, #95, #102, #105, #106; epic #73 and feature #76. Prototype learnings and owner feedback PR #26 (E15).\r\n\r\nRELATED ANSWERS: B02 = slide 29. Question index = slide 27.\r\n",
       "revised_notes": [
         "S11 | One case service connects people, evidence and advice.",
-        "SAY: The employee and resident surfaces have separate identity and scope. The case API enforces permissions and owns controlled transitions. Core holds the domain rules; SQL holds versioned state and audit; Blob holds file bytes. Five evidence tasks prepare proposals through the shared service. Employee chat is a separate read-only agent with a selected skill. We chose Container Apps rather than AKS because this baseline doesn't justify cluster operations. We would split workers when measured isolation, load or recovery needs justify another boundary. More homes in the case brief doesn't mean 60,000 simultaneous users.",
+        "SAY: One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. Container Apps avoids the cluster operations that AKS would add here. Split workers when measured load or recovery needs justify it. Sixty thousand homes is the case scale, not a concurrency result.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: src/api/src/zava_forward/api/auth.py; src/api/README.md; src/importer/README.md; src/agents/README.md; docs/capstone/source/diagrams/architecture/text-equivalent.md; docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -1285,7 +1415,7 @@
       "notes": "S11A | Azure connects home evidence to owned action.\nTIMING: 45 s for this added main-route slide · 11:40-12:25 on the 24:30 narration clock.",
       "revised_notes": [
         "S11A | UK processing is the target. Proof comes before release.",
-        "SAY: Home evidence reaches validated SQL history through the IoT receiving chain. For real resident data, our proposed boundary is UK application, storage and Standard-model inference. A UK South mini model is catalogued; quota, quality and lifecycle still need checks. This retained drawing includes Global and Sweden Central options, so it doesn't prove a UK-only deployment. Identity, provider access and backups need separate review. Legal and the Data Protection Officer must approve the data map and processing before real data enters. Full local sovereignty is an appendix option.",
+        "SAY: Sensors enter validated SQL history through the receiving chain. For real data, our proposed boundary is UK application, storage and Standard-model inference. This retained drawing also includes Global and Sweden options; it doesn't prove a UK-only deployment. Identity, provider access and backups need separate review. Legal and the Data Protection Officer must approve real-data processing. A UK-only model choice needs its own quota, quality and lifecycle evidence.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: infra/modules/iothub.bicep; src/api/src/zava_forward/api/iot_stream.py; src/api/src/zava_forward/api/sensor_ingestion.py; src/core/src/zava_forward/core/store.py; src/core/src/zava_forward/core/sensor_analysis_store.py; src/core/src/zava_forward/core/assistants.py; docs/capstone/source/diagrams/architecture/text-equivalent.md; docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -1303,7 +1433,8 @@
         "src/core/src/zava_forward/core/sensor_analysis_store.py",
         "src/core/src/zava_forward/core/assistants.py",
         "docs/capstone/source/diagrams/architecture/text-equivalent.md",
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ]
     },
     {
@@ -1385,11 +1516,12 @@
         "docs/capstone/source/diagrams/discovery-journey/resident-journey.excalidraw",
         "docs/capstone/source/diagrams/discovery-journey/text-equivalent.md",
         "docs/reference/research/ux/customer-journeys/residents.md",
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ],
       "revised_notes": [
         "S12 | A resident's journey: less friction, more choice.",
-        "SAY: The resident's part is a choice, not a process step we automate away. They can agree to specific works, defer or withdraw, and use an assisted route. Our journey maps came from desk research and role agents, not resident interviews. They shaped the optional website and owned aftercare. Direct comprehension testing must establish whether those choices actually make the service easier.",
+        "SAY: Residents need a clear next step and a choice they can change. Optional digital access sits beside phone, letters and officer help. AI record use, sensor sharing and consent to particular works are different choices. Desk research and role-agent exercises shaped this design; they were not resident interviews. We now need to test comprehension and effort with people using the service.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/diagrams/discovery-journey/resident-journey.excalidraw; docs/capstone/source/diagrams/discovery-journey/text-equivalent.md; docs/reference/research/ux/customer-journeys/residents.md; docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -1414,7 +1546,7 @@
       "part_number": 14,
       "baseline_number": 14,
       "notes": "S13 | 189 backlog items, 16 epics, one coherent product.\r\nTIMING: 50 s for this slide (all builds together) · 12:40-13:30 on the 23:45 narration clock.\r\n\r\nSAY\r\nBehind the workbench is a real, structured product backlog. 189 items across 16 epics, generated from the business requirements, the product requirements and the architecture decisions.\r\n\r\n54 are delivered, 24 are in progress and 111 are queued and ready to be picked up in dependency order. Every item traces back to a requirement and forward to a pull request with its evidence.\r\n\r\nThis is what makes the plan credible: we are not asking you to imagine a product. We are showing you the inventory of one, and the order we will build the rest in.\r\n\r\nSOURCES AND CALCULATIONS\r\nAMA Plan project snapshot (E20): 189 items; labels: 16 epic, 110 feature, 34 story, 29 other; status 54 Done, 24 In Progress, 111 Todo. Per-epic counts computed from item area labels (items outside the 16 epic areas: 28).\r\n",
-      "title": "Rules run the workflow. AI helps with the evidence.",
+      "title": "Five business responsibilities, supported by focused agents",
       "layout": "native",
       "keep_ids": [
         39457,
@@ -1424,8 +1556,8 @@
       "headers": [
         {
           "id": 39459,
-          "text": "Rules run the workflow. AI helps with the evidence.",
-          "size": 30,
+          "text": "Five business responsibilities, supported by focused agents",
+          "size": 28,
           "box": [
             0.6,
             0.78,
@@ -1435,273 +1567,388 @@
         },
         {
           "id": 39462,
-          "text": "Sources: current API/core/agents contracts, 8 Nov 2026. Automatic preparation is not automatic approval.",
+          "text": "Task boundaries, not extra decision-makers. Runtime agents and development agents are different.",
           "size": 12,
           "box": [
             0.6,
             6.7,
-            9.7,
+            12.13,
             0.3
           ]
         }
       ],
       "elements": [
         {
-          "key": "case-frame",
+          "key": "responsibility-0",
           "box": [
             0.6,
-            1.98,
-            5.55,
-            3.8
-          ],
-          "fill": "FAF9F6",
-          "geometry": "rect",
-          "stroke": "173F35",
-          "stroke_width": 1.3
-        },
-        {
-          "key": "case-toolbar",
-          "box": [
-            0.6,
-            1.98,
-            5.55,
+            1.77,
+            2.29,
             0.5
           ],
-          "fill": "173F35",
-          "geometry": "rect"
+          "geometry": "rect",
+          "fill": "173F35"
         },
         {
-          "key": "case-toolbar-label",
+          "key": "responsibility-label-0",
           "box": [
-            0.84,
-            2.1,
-            4.9,
-            0.23
+            0.6699999999999999,
+            1.87,
+            2.15,
+            0.34
           ],
-          "text": "WORKBENCH / ILLUSTRATIVE CASE",
-          "size": 12,
+          "text": "Stock",
+          "size": 18,
+          "color": "FFFFFF",
           "bold": true,
-          "color": "FAF9F6"
+          "align": "ctr"
         },
         {
-          "key": "case-id",
+          "key": "responsibility-1",
           "box": [
-            0.86,
-            2.75,
-            5.03,
-            0.38
+            3.06,
+            1.77,
+            2.29,
+            0.5
           ],
-          "text": "EXAMPLE-HOME-0412",
-          "size": 22,
-          "bold": true
+          "geometry": "rect",
+          "fill": "173F35"
         },
         {
-          "key": "case-state",
+          "key": "responsibility-label-1",
           "box": [
-            0.86,
-            3.28,
-            4.96,
-            0.42
+            3.13,
+            1.87,
+            2.15,
+            0.34
           ],
-          "text": "Evidence conflict: two sources disagree",
-          "size": 17,
-          "fill": "FFF1D6",
-          "color": "885500",
-          "valign": "ctr"
-        },
-        {
-          "key": "case-separator",
-          "box": [
-            0.86,
-            3.96,
-            5.03,
-            0.015
-          ],
-          "fill": "C7D8CF",
-          "geometry": "rect"
-        },
-        {
-          "key": "case-next-label",
-          "box": [
-            0.86,
-            4.19,
-            4.85,
-            0.27
-          ],
-          "text": "OWNED NEXT ACTION",
-          "size": 13,
+          "text": "Assessment",
+          "size": 18,
+          "color": "FFFFFF",
           "bold": true,
-          "color": "50655E"
+          "align": "ctr"
         },
         {
-          "key": "case-next",
+          "key": "responsibility-2",
           "box": [
-            0.86,
-            4.58,
-            4.96,
-            0.43
+            5.52,
+            1.77,
+            2.29,
+            0.5
           ],
-          "text": "Assessor: resolve the source conflict",
-          "size": 19,
-          "bold": true
+          "geometry": "rect",
+          "fill": "173F35"
         },
         {
-          "key": "case-review",
+          "key": "responsibility-label-2",
           "box": [
-            0.86,
-            5.21,
-            4.96,
-            0.29
+            5.59,
+            1.87,
+            2.15,
+            0.34
           ],
-          "text": "Source-linked help, not an accepted case decision.",
-          "size": 15,
-          "color": "50655E"
-        },
-        {
-          "key": "control-0-number",
-          "box": [
-            6.66,
-            2,
-            0.48,
-            0.48
-          ],
-          "text": "1",
-          "size": 19,
-          "geometry": "ellipse",
-          "fill": "E8F1ED",
-          "color": "173F35",
+          "text": "Funding",
+          "size": 18,
+          "color": "FFFFFF",
           "bold": true,
-          "align": "ctr",
-          "valign": "ctr"
+          "align": "ctr"
         },
         {
-          "key": "control-0-title",
+          "key": "responsibility-3",
           "box": [
-            7.36,
-            2.02,
-            5.37,
-            0.38
+            7.9799999999999995,
+            1.77,
+            2.29,
+            0.5
           ],
-          "text": "Rules choose the next task",
-          "size": 22,
-          "bold": true
+          "geometry": "rect",
+          "fill": "173F35"
         },
         {
-          "key": "control-0-body",
+          "key": "responsibility-label-3",
           "box": [
-            7.36,
-            2.54,
-            5.37,
-            0.62
+            8.049999999999999,
+            1.87,
+            2.15,
+            0.34
           ],
-          "text": "Case facts -> coded gates -> next owner\nNo model is needed to keep work moving",
-          "size": 16,
-          "color": "50655E"
-        },
-        {
-          "key": "control-1-number",
-          "box": [
-            6.66,
-            3.2800000000000002,
-            0.48,
-            0.48
-          ],
-          "text": "2",
-          "size": 19,
-          "geometry": "ellipse",
-          "fill": "E8F1ED",
-          "color": "173F35",
+          "text": "Coordination",
+          "size": 18,
+          "color": "FFFFFF",
           "bold": true,
-          "align": "ctr",
-          "valign": "ctr"
+          "align": "ctr"
         },
         {
-          "key": "control-1-title",
+          "key": "responsibility-4",
           "box": [
-            7.36,
-            3.3000000000000003,
-            5.37,
-            0.38
+            10.44,
+            1.77,
+            2.29,
+            0.5
           ],
-          "text": "AI prepares evidence",
-          "size": 22,
-          "bold": true
+          "geometry": "rect",
+          "fill": "173F35"
         },
         {
-          "key": "control-1-body",
+          "key": "responsibility-label-4",
           "box": [
-            7.36,
-            3.8200000000000003,
-            5.37,
-            0.62
+            10.51,
+            1.87,
+            2.15,
+            0.34
           ],
-          "text": "Staff request or approved scan -> proposal\nCase card + queue; no case-state change",
-          "size": 16,
-          "color": "50655E"
-        },
-        {
-          "key": "control-2-number",
-          "box": [
-            6.66,
-            4.5600000000000005,
-            0.48,
-            0.48
-          ],
-          "text": "3",
-          "size": 19,
-          "geometry": "ellipse",
-          "fill": "E8F1ED",
-          "color": "173F35",
+          "text": "Quality",
+          "size": 18,
+          "color": "FFFFFF",
           "bold": true,
-          "align": "ctr",
-          "valign": "ctr"
+          "align": "ctr"
         },
         {
-          "key": "control-2-title",
-          "box": [
-            7.36,
-            4.58,
-            5.37,
-            0.38
-          ],
-          "text": "People review or ask",
-          "size": 22,
-          "bold": true
-        },
-        {
-          "key": "control-2-body",
-          "box": [
-            7.36,
-            5.1000000000000005,
-            5.37,
-            0.62
-          ],
-          "text": "Check/edit/reject; optional follow-up chat\nConsent and sign-offs stay separate",
-          "size": 16,
-          "color": "50655E"
-        },
-        {
-          "key": "foundation-fill",
+          "key": "hierarchy-heading",
           "box": [
             0.6,
-            6.02,
-            12.13,
-            0.62
+            2.48,
+            6.1,
+            0.32
           ],
-          "fill": "173F35",
-          "geometry": "rect"
+          "text": "HOW THE WORK IS DIVIDED",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
         },
         {
-          "key": "foundation",
+          "key": "channels-panel",
           "box": [
-            0.82,
-            6.1499999999999995,
-            11.69,
+            0.6,
+            2.97,
+            6.1,
+            0.64
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "channels",
+          "box": [
+            0.8,
+            3.09,
+            5.7,
+            0.37
+          ],
+          "text": "Employee + resident assistants",
+          "size": 22,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "dispatch",
+          "box": [
+            0.83,
+            3.67,
+            5.65,
+            0.3
+          ],
+          "text": "Chosen skill or bounded keyword routing",
+          "size": 16,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "specialists-panel",
+          "box": [
+            0.6,
+            4.12,
+            6.1,
+            0.64
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "specialists",
+          "box": [
+            0.8,
+            4.25,
+            5.7,
             0.36
           ],
-          "text": "WORKFLOW IN CODE  |  AI is an optional branch, never the state-transition authority.",
+          "text": "Selected specialist + task-specific helpers",
+          "size": 20,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "specialist-scope",
+          "box": [
+            0.83,
+            4.84,
+            5.65,
+            0.6
+          ],
+          "text": "Read evidence; check a gap; prepare a draft.\nSmaller context and contracts; no extra approval rights.",
+          "size": 16,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "execution-boundary",
+          "box": [
+            0.6,
+            5.54,
+            6.1,
+            0.46
+          ],
+          "text": "Logical agents do not each need a separate service.",
+          "size": 16,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "routing-heading",
+          "box": [
+            7.03,
+            2.48,
+            5.7,
+            0.32
+          ],
+          "text": "CHOOSE THE ENGINE BY TASK",
           "size": 14,
-          "color": "FAF9F6",
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "engine-panel-0",
+          "box": [
+            7.03,
+            2.97,
+            5.7,
+            0.87
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "engine-title-0",
+          "box": [
+            7.22,
+            3.0700000000000003,
+            5.32,
+            0.34
+          ],
+          "text": "RULES / no model call",
+          "size": 18,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "engine-body-0",
+          "box": [
+            7.22,
+            3.43,
+            5.32,
+            0.29
+          ],
+          "text": "Ranking, known fields, consent and state gates",
+          "size": 15,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "engine-panel-1",
+          "box": [
+            7.03,
+            3.99,
+            5.7,
+            0.87
+          ],
+          "geometry": "rect",
+          "fill": "FFF1D6"
+        },
+        {
+          "key": "engine-title-1",
+          "box": [
+            7.22,
+            4.09,
+            5.32,
+            0.34
+          ],
+          "text": "DECISION 1.1 / typed probability",
+          "size": 18,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "engine-body-1",
+          "box": [
+            7.22,
+            4.45,
+            5.32,
+            0.29
+          ],
+          "text": "Semantic yes/no document checks; can abstain",
+          "size": 15,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "engine-panel-2",
+          "box": [
+            7.03,
+            5.01,
+            5.7,
+            0.87
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "engine-title-2",
+          "box": [
+            7.22,
+            5.109999999999999,
+            5.32,
+            0.34
+          ],
+          "text": "STANDARD LLM / language",
+          "size": 18,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "engine-body-2",
+          "box": [
+            7.22,
+            5.47,
+            5.32,
+            0.29
+          ],
+          "text": "Read, explain and draft from permitted evidence",
+          "size": 15,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "authority-panel",
+          "box": [
+            0.6,
+            6.12,
+            12.13,
+            0.46
+          ],
+          "geometry": "rect",
+          "fill": "173F35"
+        },
+        {
+          "key": "authority",
+          "box": [
+            0.8,
+            6.21,
+            11.73,
+            0.28
+          ],
+          "text": "One case authority: permissions, source checks, finite calls and human decisions.",
+          "size": 16,
+          "color": "FFFFFF",
           "bold": true
         }
       ],
@@ -1709,17 +1956,21 @@
         "src/api/README.md",
         "src/core/README.md",
         "src/agents/README.md",
-        "docs/capstone/source/diagrams/discovery-journey/text-equivalent.md"
+        "docs/capstone/source/diagrams/discovery-journey/text-equivalent.md",
+        "docs/case_study_48_original.md",
+        "infra/monitoring-runbooks.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ],
       "revised_notes": [
-        "S13 | Rules run the workflow. AI helps with the evidence.",
-        "SAY in the retained 50-second slot: Follow this one fictional home. Two sources disagree, so coded rules keep the case blocked and route the next action to the assessor. The case path does not wait for AI. A staff request, or an approved gap scan, can prepare a source-linked proposal in the case card and queue. The model cannot clear the conflict or advance the case. A person verifies, edits or rejects the proposal, then uses the ordinary controlled action. Follow-up chat is one bounded call with an explicitly chosen skill; resident questions are an optional separate route. B14 explains this workflow/AI distinction; B27 explains the call limits.",
-        "STATE-FLOW ACCURACY: the graph is a conceptual view of explicit coded gates, queues and controlled transitions, not a claim that a deployed LangGraph runtime or an open-ended model loop owns the programme. Unknown gates do not pass; hazard referral and manual case work remain independent of inference.",
-        "PRODUCT BOUNDARY: current components are the employee Workbench/shared API, core domain logic and SQL/Blob state/evidence, deterministic controls, bounded assistant paths and current reporting. Neither of the future analytics products belongs in this current-product architecture. Field-specific authoritative sources, permission projections and human review remain distinct; SQL owns programme state, not the truth of every property fact.",
-        "EXECUTION: deterministic predicates scan bounded pages of open cases, capture permitted sources and enqueue a durable proposal. The same workers handle reactive and proactive proposals. SQL deduplication, finite allowance, version-bound release, expiry and current permissions apply. Proactive scans default off; this deck is not evidence that they are running on Azure today. Automatic recommendation generation never sends, books, ranks or advances a case.",
-        "SURFACES: Today's briefing labels Summary by rules versus AI suggestion, not approved. Assistant proposals exposes summary, cited findings, unknowns, source versions, invocation mode, usage and verification/review history. Employee Ask the assistant and the inline case/regulatory panels are read-only conversational surfaces. Selecting a skill does not invoke the proposal operation. Resident Chat requires separate record-use permission and offers human help; it is optional, not works consent.",
-        "SOURCES: src/core/src/zava_forward/core/assistants.py:847-876,1106-1169; src/api/src/zava_forward/api/web/assistants.js:90-110; src/api/README.md, Today's briefing and Employee chat with bounded skills; resident chat/agenda and bounded Azure advisor; docs/capstone/source/review-2026-11-08.md. No private dataset or deployed configuration was read for this review.",
-        "TRANSITION: the useful outcome is an owned correction route, not a model response. Explain the controlled file-adoption path, then the five exact autonomy boundaries. The optional future roadmap remains near the close."
+        "S13 | Five responsibilities. Focused agents. One controlled workflow.",
+        "SAY: The brief's five agents are business responsibilities. We split the software underneath them: employee and resident assistants provide different entry points, selected specialists get limited case context, and task helpers read a document or prepare a draft. That makes each contract easier to test and limits what a failure can affect. Rules handle ranking and known checks with no model call. Decision 1.1 handles bounded semantic yes-or-no document checks and returns a probability. A standard language model reads, explains and drafts. Coding and research agents built the product; they are not extra runtime decision-makers. More agents does not mean more authority or a model call for every step.",
+        "BUSINESS CONTRACT: the brief names five end-to-end responsibilities, not a limit of five prompts, software classes or deployments. Programme coordination keeps owned case work together. Employee and resident assistants are different permissioned entry points. A selected specialist and small document/wording tasks divide work without creating new accountable case owners.",
+        "WHY SPLIT: task-specific context, typed input/output contracts, independent evaluation and failure isolation. Explicit employee skill selection wins; deterministic keyword routing can choose a specialist where permitted. Ambiguity and role restrictions retain general help. This does not fan out to every proposal task. Nested spans do not establish independently autonomous subagents.",
+        "MODEL PLACEMENT: coded policy/ranking/required-record/consent/state checks use no model. Decision 1.1 gap_check asks four bounded semantic yes/no questions per permitted document and returns typed probability/support, not narrative or an approval. A generative language model prepares source-linked explanations, document descriptions and funding wording. A probability is not deterministic certainty or calibrated accuracy.",
+        "DEVELOPMENT IS SEPARATE: the repository's housing-role research instruments and coding/research/review agents helped design and build the product. They are not additional deployed resident decision-makers. Neither an agent count nor five Python distributions measures autonomy or model calls.",
+        "OPERATION: ACA can execute the product while Foundry catalogues external agents and displays correlated runtime/specialist/model spans. Inspect the actual task/model binding and available usage; the architecture does not promise one inference per logical agent. Finite release, call/token and financial admission apply; failed or withheld results are retained.",
+        "LIVE BINDING READBACK, 1 DECEMBER 10:29-10:31 UTC: API revision 0000282, image aa61016a9; employee standard/strong aliases both gpt-4.1-nano-2025-04-14, GlobalStandard capacity 10. Decision alias decision is Microsoft-Decision-1.1 v1, GlobalStandard capacity 1. Resident revision 0000041 uses resident-mini, gpt-4.1-mini-2025-04-14, Standard capacity 10. Deployment/configuration is not a new inference or a verified Decision task application/browser demonstration. The latter remains unproved.",
+        "SOURCES: docs/case_study_48_original.md; src/agents/README.md; src/core/README.md; src/api/README.md; infra/monitoring-runbooks.md"
       ]
     },
     {
@@ -2016,11 +2267,12 @@
         "src/importer/README.md",
         "src/api/README.md",
         "src/core/README.md",
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ],
       "revised_notes": [
         "S14 | Adopt without a big-bang replacement.",
-        "SAY: Adoption is another cost. The existing file tooling previews declared spreadsheets, keeps row lineage, quarantines conflicts and leaves the original unchanged. Review and familiar exports help compare the new process with the old one. That library isn't a completed web import journey or live housing-system integration. I would start with an agreed mapping and reconciliation, retain assisted service, and measure displaced work as well as time released.",
+        "SAY: Adoption must reduce work rather than create another system to maintain. Existing file tooling previews declared spreadsheets, preserves row lineage and quarantines conflicts; familiar exports support comparison. That is not a completed web import or housing-system integration. Start with one agreed mapping and reconciliation. Include the effort displaced onto colleagues, residents and contractors when measuring value.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: src/importer/README.md; src/api/README.md; src/core/README.md; docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -2415,11 +2667,12 @@
         "docs/ideas/typesafe-system-one-agent-fit.md",
         "src/agents/README.md",
         "src/api/README.md",
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ],
       "revised_notes": [
         "S15 | Responsible AI: models suggest. People decide.",
-        "SAY: Responsible AI means that a named, authorised person keeps the decision. Models prepare recommendations, drafts or review flags; they cannot consent, diagnose hazards, commit funding or accept completed works. The reviewer needs evidence, competence, time and authority to correct or reject before anything affects a resident. We keep the reason and a way to challenge the decision, with assisted service when AI is unavailable. We also need fairness and error testing, including households with missing data. These are release criteria; today's synthetic demo does not establish operational RAI acceptance.",
+        "SAY: Responsible AI needs a named reviewer with evidence, competence and time to correct or reject before anything affects a resident. Models cannot consent, diagnose hazards, commit funding or accept works. An unsupported answer can be withheld, and ordinary case work remains available. Fairness, critical errors and reviewer effectiveness are release criteria. The synthetic demo proves neither production readiness nor operational RAI acceptance.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/adrs/0002-pilot-readiness-architecture.md; docs/ideas/typesafe-system-one-agent-fit.md; src/agents/README.md; src/api/README.md; docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -2497,7 +2750,7 @@
       "notes": "S17 | Seven checkpoints between an AI draft and a real-world decision.\r\nTIMING: 60 s for this slide (all builds together) · 17:40-18:40 on the 23:45 narration clock.\r\n\r\nSAY\r\nHere is how we keep AI useful and safe at the same time. Seven checkpoints sit between an AI draft and anything that happens in the real world.\r\n\r\nThe user is signed in. Their role and case scope are checked. The model only sees permitted evidence, with source and version IDs. The call is bounded, with a finite allowance and an expiry. The output is checked for schema, citations and freshness, and anything stale or broken stops. A person with current permissions accepts it or rejects it with a reason. And the real decision, consent, quality acceptance or a Finance approval, is a separate step with its own audit trail.\r\n\r\nIf anything fails, the work falls back to its owner, never to an approval. And safety hazards bypass the AI path entirely: they go straight to the people who own them.\r\n\r\nSOURCES AND CALCULATIONS\r\nControlled AI flow text alternative (diagram 04); five-assistant runtime, scoped evidence, finite allowances, unreviewed output (E09); AMA Plan #105 task registry and proposal envelope, #106 accept or reject with reason and workflow-only fallback (Done).\r\n\r\nRELATED ANSWERS: B07 = slide 34; B16 = slide 43; B21 = slide 48. Question index = slide 27.",
       "revised_notes": [
         "S17 | UK GDPR and Responsible AI: people remain accountable.",
-        "SAY: UK GDPR, the UK's General Data Protection Regulation, needs more than UK hosting: lawful purpose, minimal case-scoped data, approved retention and rights handling. A data-protection impact assessment addresses likely high-risk processing; health data needs an additional legal condition. Works consent is separate. A named person checks the model's evidence and owns the consequential decision. Legal and the DPO must approve real-data processing. Missing authority or evidence leaves an owned manual route.",
+        "SAY: UK GDPR needs more than UK hosting: lawful purpose, minimal case-scoped data, approved retention and rights handling. A data-protection impact assessment addresses likely high-risk processing; health data needs an additional legal condition. Works consent is separate. Legal and the DPO must approve real-data processing. A human owns each consequential decision and the resident keeps a route to challenge it.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -2510,7 +2763,8 @@
         "docs/capstone/source/review-2026-11-27.md",
         "docs/reference/regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md",
         "docs/reference/research/chat-memory-dpia.md",
-        "docs/reference/research/rai/project-rai-review.md"
+        "docs/reference/research/rai/project-rai-review.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ]
     },
     {
@@ -2527,40 +2781,170 @@
       "code": "S19",
       "part_number": 22,
       "baseline_number": 22,
-      "title": "Limited coding gains, at added resource cost.",
+      "title": "Published learning: test the product people can use.",
       "layout": "native",
       "keep_ids": [30774, 30776, 30779, 30783],
       "headers": [
-        {"id": 30776, "text": "Limited coding gains, at added resource cost.", "size": 30, "box": [0.6, 0.78, 12.13, 0.72]},
-        {"id": 30779, "text": "Exploratory amendments; denominator and billing limits in notes. Detail: B13/page 41.", "size": 12, "box": [0.6, 6.7, 9.7, 0.3]}
+        {"id": 30776, "text": "Published learning: test the product people can use.", "size": 30, "box": [0.6, 0.78, 12.13, 0.72]},
+        {"id": 30779, "text": "Public preprint: arxiv.org/abs/2611.38898v1 | Submitted 28 November 2026 | Exploratory; not peer-reviewed validation.", "size": 12, "box": [0.6, 6.7, 12.13, 0.3]}
       ],
       "elements": [
-        {"key": "study-status-fill", "box": [0.6, 1.78, 12.13, 0.58], "fill": "173F35", "geometry": "rect"},
-        {"key": "study-status", "box": [0.82, 1.92, 11.69, 0.32], "text": "EXPLORATORY STUDY / 315 REPORTED COMPLETE / JUDGING SNAPSHOT 313 OF 315", "size": 16, "bold": true, "color": "FFFFFF"},
-        {"key": "study-question", "box": [0.6, 2.61, 12.13, 0.46], "text": "Does consolidation preserve usable, changeable software?", "size": 24, "bold": true},
-        {"key": "study-designer-fill", "box": [0.6, 3.3, 5.86, 1.66], "fill": "E8F1ED", "geometry": "rect"},
-        {"key": "study-designer-name", "box": [0.82, 3.49, 5.42, 0.44], "text": "Juan Manuel Servera Bondroit", "size": 22, "bold": true},
-        {"key": "study-designer-role", "box": [0.82, 4.08, 5.42, 0.65], "text": "Conception, methodology and evaluation.\nHistorical case analysis and manuscript.", "size": 17},
-        {"key": "study-executor-fill", "box": [6.87, 3.3, 5.86, 1.66], "fill": "E8F1ED", "geometry": "rect"},
-        {"key": "study-executor-name", "box": [7.09, 3.49, 5.42, 0.44], "text": "Isabel Cabezas Martin", "size": 22, "bold": true},
-        {"key": "study-executor-role", "box": [7.09, 4.01, 5.42, 0.76], "text": "Separate execution / data collection.\nCo-author at Microsoft.", "size": 16},
-        {"key": "study-bias-fill", "box": [0.6, 5.22, 12.13, 0.72], "fill": "FFF1D6", "geometry": "rect"},
-        {"key": "study-bias", "box": [0.82, 5.35, 11.69, 0.59], "text": "Both authors work at Microsoft.\nExecution separation is not independent institutional validation.", "size": 16, "bold": true, "color": "885500"},
-        {"key": "study-results-boundary", "box": [0.6, 6.04, 12.13, 0.65], "text": "Primary gain: +1.19 percentage points, below the ten-point benchmark.\nAdded resource cost; one task. No universal productivity claim.", "size": 17, "bold": true}
+        {
+          "key": "publication-strip",
+          "box": [
+            0.6,
+            1.78,
+            12.13,
+            0.57
+          ],
+          "geometry": "rect",
+          "fill": "173F35"
+        },
+        {
+          "key": "publication",
+          "box": [
+            0.82,
+            1.92,
+            11.69,
+            0.3
+          ],
+          "text": "EVERYTHING BUT THE SOFTWARE / PUBLIC ON ARXIV",
+          "size": 17,
+          "color": "FFFFFF",
+          "bold": true
+        },
+        {
+          "key": "research-question",
+          "box": [
+            0.6,
+            2.6,
+            12.13,
+            0.6
+          ],
+          "text": "Passing checks did not guarantee a usable sign-in.",
+          "size": 27,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "retention-panel",
+          "box": [
+            0.6,
+            3.48,
+            5.87,
+            1.47
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "retention-number",
+          "box": [
+            0.85,
+            3.66,
+            5.37,
+            0.6
+          ],
+          "text": "1 / 315",
+          "size": 34,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "retention-label",
+          "box": [
+            0.85,
+            4.29,
+            5.37,
+            0.43
+          ],
+          "text": "runs ended with an open regression",
+          "size": 19,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "gain-panel",
+          "box": [
+            6.87,
+            3.48,
+            5.86,
+            1.47
+          ],
+          "geometry": "rect",
+          "fill": "FFF1D6"
+        },
+        {
+          "key": "gain-number",
+          "box": [
+            7.12,
+            3.66,
+            5.36,
+            0.6
+          ],
+          "text": "+1.19 pp",
+          "size": 34,
+          "color": "885500",
+          "bold": true
+        },
+        {
+          "key": "gain-label",
+          "box": [
+            7.12,
+            4.29,
+            5.36,
+            0.43
+          ],
+          "text": "consolidation gain; ten-point target",
+          "size": 19,
+          "color": "885500",
+          "bold": false
+        },
+        {
+          "key": "product-lesson",
+          "box": [
+            0.6,
+            5.24,
+            12.13,
+            0.6
+          ],
+          "text": "Retain working journeys. Test missing features and permission boundaries.",
+          "size": 23,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "study-limits",
+          "box": [
+            0.6,
+            6.0,
+            12.13,
+            0.6
+          ],
+          "text": "One coding task; conditional estimate; incomplete billing and judging.\nStable retention did not establish cheaper adaptation.",
+          "size": 17,
+          "color": "173F35",
+          "bold": false
+        }
       ],
       "sources": [
         "docs/capstone/thought-leadership/everything-but-the-software/main.tex",
         "docs/capstone/thought-leadership/everything-but-the-software/README.md",
         "docs/capstone/thought-leadership/everything-but-the-software/anc/revision-report.md",
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ],
       "notes": "S19 | Delivery learning: Everything But the Software\nTIMING: 60 s for this slide (all builds together) · 19:30-20:30 on the 23:45 narration clock.\nSPEAKER SCRIPT\nThe latest delivery lesson is the draft paper Everything But the Software, with author clarification dated 25 October 2026. Table 2 (Before and during the delivery loop) records 183 merged pull requests over 15-24 October and 36,755 words appended to the knowledge-base log over 15-22 October. These are different windows; the author could no longer use the replacement.\nThis is an exploratory single case with rival explanations, not causal proof that agents degrade software. It challenges counting output as usable delivery. My proposed feedback rail is feature, tests, use journey, then keep, cut or tidy before adding more.\nThe research question is whether an additional agent can perform bounded reflection and course correction, not whether reflection is exclusively human. The selected S1 comparison is four runs per arm, ten features and full CR1. The proposed consolidation experiment is paused, registration is pending and there are no study results. HVE has human stops by default; the long coordinator loop was owner-designed. B/C share an equal extra budget while A has less time; differing tests and notes also prevent isolating pure refactoring.\nThe paper experiment is separate. \nZava's\n next decision is to validate one usable home journey against the comparator.\nDIAGRAM TEXT EQUIVALENT\nContrast: 183 merged PRs over 15-24 October and 36,755 added knowledge-base log words over 15-22 October versus the author unable to use the replacement. Proposed feedback rail: Feature -> Tests -> Use journey -> Keep/cut/tidy -> next feature. The paper's bounded experiment is paused, registration pending and no results; this is an exploratory non-causal single case, not published or accepted research.\nEVIDENCE AND LIMITS\nTable 2 defines 183 merged PRs as 15-24 October and 36,755 appended log words as 15-22 October. These are retrospective activity measures, not controlled productivity or causation measures.\nThe paper's 192 initial issues, the dated 23 October board snapshot of 189 items and the 183-PR window are distinct scopes and must never be substituted for one another.\nExperiment execution is paused, registration pending, exact tagged materials still to be supplied; no study results or retrospective preregistration claim.\nHVE normally stops for human handoffs. The case coordinator loop was owner-designed; it is not the default HVE workflow. Existing cost caveats remain unvalidated prices.\nSOURCES\ndocs/capstone/thought-leadership/everything-but-the-software/\nmain.tex\ndocs/capstone/thought-leadership/everything-but-the-software/README.md\nNAVIGATION\nS19 main route; B13 on slide 40 carries method context and planned experiment detail. Existing footer and links remain unchanged.\nExisting source footers are retained verbatim; the paths above identify the sources for this revision.",
       "revised_notes": [
-        "S19 | Limited coding gains, at added resource cost.",
-        "SAY: Our exploratory coding study reports 315 completed trajectories; judging uses a 313-trajectory snapshot. Longer delivery already retained most features. Consolidation's primary gain was 1.19 percentage points, conditional on owner-attested coverage and below the ten-point practical benchmark, with added resource cost. One Gemini change-request comparison favoured read-only review. These aren't universal productivity results. Isabel Cabezas Martin collected data separately; both authors work at Microsoft. For this product, test usable journeys and retain contrary results.",
-        "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
-        "SOURCES: docs/capstone/thought-leadership/everything-but-the-software/main.tex; docs/capstone/thought-leadership/everything-but-the-software/README.md; docs/capstone/thought-leadership/everything-but-the-software/anc/revision-report.md; docs/capstone/source/review-2026-11-27.md",
-        "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
+        "S19 | Published learning: test the product people can use.",
+        "SAY: That failure led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: it is not a universal productivity result. For this product, test the journey people actually use.",
+        "PUBLICATION: Everything but the Software: Stable Retention, Missing Features and the Cost of Consolidation. An Exploratory Case Study and Experiment, Juan Manuel Servera Bondroit and Isabel Cabezas Martin. Public arXiv v1, submitted 28 November 2026, verified on the public abstract page on 1 December. https://arxiv.org/abs/2611.38898v1 . Public availability is dissemination evidence, not peer review, readership, citations or panel submission.",
+        "CASE: the published abstract reports 47 completed issues in five days followed by an unusable sign-in. That retrospective period is not today's whole-repository issue denominator.",
+        "DESIGN: three models, five arms and 21 runs per cell; ten Python features plus a withheld change request. 315 completed trajectories; the separate judging snapshot is 313/315. Earlier behaviour was largely retained: one open terminal regression and no witnessed losses in 626 evaluable workflow packets.",
+        "FINDING: consolidation gain 1.19 percentage points, conditional 95% interval [0.10, 2.22], against a ten-point target. The controls left only 3.04 points of headroom. Structural cleanup removed measured hotspots without demonstrating cheaper adaptation.",
+        "CONTRARY EVIDENCE: Gemini read-only review completed the extension in 16/21 runs versus 8/21 with consolidation. Consolidation used 1.84-2.25 times feature-only delivery credits in fully billed subsets. Unregistered amendments, uncertain independence, incomplete billing/judging and two unknown extension outcomes limit interpretation.",
+        "AUTHORSHIP: Isabel collected data separately from the designer; both authors work at Microsoft. Execution separation is not independent institutional validation. This coding experiment does not estimate resident outcomes, retrofit speed or customer savings.",
+        "SOURCES: docs/capstone/thought-leadership/everything-but-the-software/main.tex; docs/capstone/thought-leadership/everything-but-the-software/README.md",
         "TIMING: 60 s for this slide (all builds together) · 19:30-20:30 on the 23:45 narration clock."
       ]
     },
@@ -2955,9 +3339,9 @@
       ],
       "revised_notes": [
         "S20 | Future: connected insight and governed agents.",
-        "SAY in the retained 60-second slot: Keep the Workbench, API, SQL and domain controls as the foundation. Three future needs deserve separate tests. Joined portfolio history could reuse measures; preview ontology could improve permitted agent context. Neither volume nor a graph proves value. Agent 365 could add enterprise inventory, accountable identity and lifecycle, with Defender and Purview oversight. None of these platforms is integrated here. Agent 365's required content and identity fields conflict with our content-free diagnostics: a supported redacted mode and useful feature coverage remain unproved. First validate content-free tracing through OTLP, the standard telemetry export protocol. Direct Azure Monitor export is deferred. SQL remains the business evidence store; resident consent, safety and approval rights stay with their existing owners.",
+        "SAY in the retained 60-second slot: Keep the Workbench, API, SQL and domain controls as the foundation. Joined portfolio history and preview ontology deserve separate comparisons against the simpler route. Agent 365 could add enterprise inventory, identity and lifecycle oversight; it is not integrated here. Its required caller and payload fields still need approved minimisation and feature-parity checks. Application-managed agents now export OTLP traces to Foundry, with optional redacted conversation content. Trace arrival does not establish complete model, source or cost attribution. SQL remains the business evidence store; resident consent, safety and approval rights stay with their existing owners.",
         "AGENT 365 FIT / FUTURE ONLY: the 16 November research F5-F6 supports a conditional enterprise inventory, identity/lifecycle and Defender/Purview governance proposal. It is not deployment, adoption, tenant onboarding or replacement of SQL-owned release, financial, consent, safety or review controls. Enterprise visibility is not semantic correctness, lawful processing, reconciled billing or accepted benefit.",
-        "SCHEMA CONFLICT: the dated canonical Agent 365 schema requires input/output messages, tool arguments/results and relevant human caller object ID/IP fields. That conflicts with content-free, identity-minimized diagnostics. Supported redacted-payload or omission behavior, ingestion and downstream feature parity remain unresolved. Require vendor confirmation and an approved synthetic check; assume neither raw export nor working metadata-only adoption. Never invent a human caller for a scheduled purpose-principal run. No chain-of-thought capture.",
+        "SCHEMA CONFLICT: the dated canonical Agent 365 schema requires input/output messages, tool arguments/results and relevant human caller object ID/IP fields, beyond the original metadata-first diagnostic design. Current optional redacted conversation export does not approve every required Agent 365 field. Supported omission/redaction, ingestion and downstream feature parity remain unresolved. Require vendor confirmation and an approved synthetic check; assume neither raw export nor working metadata-only adoption. Never invent a human caller for a scheduled purpose-principal run. No chain-of-thought capture.",
         "PRODUCT DISTINCTIONS: Microsoft OpenTelemetry Distro is the newer observability export path; the former Agent 365 Observability SDK is deprecated. The Agent 365 SDK's identity/tooling/notification capabilities and the Agent 365 service are separate from that distro. No framework migration or broad SDK adoption is required by this proposal. Custom calls to Foundry model endpoints do not establish Foundry Agent Service hosting.",
         "AI OPPORTUNITY: the 30 October official-documentation check describes ontology as a preview business-context layer, with entity types, properties, relationships, rules, metrics and source bindings. Supported agents can consume that context. A proposed Zava vocabulary might link Home, Building, Assessment, Measure, Evidence and Quality Review with source/version/time ownership. It is not a new operational store, a guaranteed integration with the existing assistants or a deterministic approval engine.",
         "ILLUSTRATIVE QUESTION: which current assessment and permitted evidence support this measure, and which related reviews would be affected by a source change? Unknown stock-to-case links, stale or disputed evidence and forbidden relationships remain unknown/refused; no guessed joins, inferred vulnerability or consent. Application checks still enforce role, case, field and representative rights. Ontology rules in natural language cannot replace the domain's deterministic gates or named human decisions.",
@@ -3099,7 +3483,7 @@
             3.87,
             1
           ],
-          "text": "Journey, access and recovery\nContent-free trace validation\nResident and staff effort",
+          "text": "Journey, access and recovery\nCorrelated traces + usage\nResident and staff effort",
           "size": 17
         },
         {
@@ -3256,11 +3640,12 @@
         "docs/reference/research/microsoft-fabric-fit-assessment.md",
         "docs/capstone/source/roadmap-recommendations.md",
         ".copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md",
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ],
       "revised_notes": [
         "S21 | Prove the need. Choose the smallest next step.",
-        "SAY: The next decision is one bounded same-home validation, with Programme owning scope and Finance, Quality, Engagement and Digital supplying their review evidence. Compare the workflow with and without AI on accepted outcomes, total handling effort, critical misses, recovery and full cost. Finish the requested task breadth before expanding authority. Keep SQL as operational control. Fabric, richer context and Agent 365 are conditional options for a demonstrated need, not today's dependencies. Set the review point after scope and prerequisites are agreed; cost and authorise execution separately.",
+        "SAY: My recommendation is one bounded validation of the same-home journey before expanding authority. Programme owns scope; Finance, Quality, Engagement and Digital supply their review evidence. Compare the workflow with and without AI on accepted outcomes, total handling effort, critical misses, recovery and full cost. Keep the simpler route if AI loses. Finish the requested task breadth first. Fabric, richer context and enterprise agent oversight remain options for an evidenced need. Agree owners and the review point now; return with a costed plan for separate approval.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/reference/research/company/pilot-measurement-challenge.md; docs/reference/research/microsoft-fabric-fit-assessment.md; docs/capstone/source/roadmap-recommendations.md; .copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md; docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -3277,7 +3662,7 @@
       "notes": "S22 | See it work: one home, one exception, one accountable next step.\r\nTIMING: 45 s for this slide (all builds together) · 22:30-23:15 on the 23:45 narration clock.\r\n\r\nSAY\r\nNow let me show you, rather than tell you. In the next ten minutes, watch three things.\r\n\r\nWatch the evidence conflict find its owner. Watch what the AI drafts, and what only a person can approve. And watch the record keep the next action, so nothing disappears between teams.\r\n\r\nWe confirm the route at preflight: the live exercise, or a recorded walkthrough of the same steps. Either way you will see the same home, the same exception and the same accountable next step.\r\n\r\nSOURCES AND CALCULATIONS\r\nTen-minute demo runbook: routes L and E, preflight checklist, eight-minute core route (E07, E13).\r\n\r\nRELATED ANSWERS: B18 = slide 45. Question index = slide 27.\r\n",
       "revised_notes": [
         "S22 | One home. The next action has an owner.",
-        "SAY: This is constructed data. Watch the unresolved check, its owner and the decisions people retain.",
+        "SAY: This is synthetic data. Follow the missing evidence, the next owner and, at the end, the conversation's AI usage.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/demo/runbook.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -3303,7 +3688,7 @@
         },
         {
           "id": 31930,
-          "text": "Sources and evidence limits in notes. Updated 27 November 2026.",
+          "text": "Synthetic demo; current or dated evidence labelled. Updated 1 December 2026.",
           "size": 12,
           "box": [
             0.6,
@@ -3370,7 +3755,7 @@
             11.73,
             0.85
           ],
-          "text": "Rules show the blocker. AI prepares evidence.\nThe person checks the source and retains the decision.",
+          "text": "Rules expose the gap. AI prepares the next request.\nFoundry shows the conversation's execution and usage.",
           "size": 24,
           "color": "173F35",
           "bold": false
@@ -3383,7 +3768,7 @@
             11.73,
             0.55
           ],
-          "text": "Return to the story: why this handoff matters, how it works and what it costs.",
+          "text": "The employee retains the decision. The AI leaves an inspectable receipt.",
           "size": 19,
           "color": "173F35",
           "bold": false
@@ -3391,7 +3776,8 @@
       ],
       "sources": [
         "docs/capstone/demo/runbook.md",
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ]
     },
     {
@@ -3411,14 +3797,15 @@
       ],
       "revised_notes": [
         "S23 | More homes ready, with control intact.",
-        "SAY: Zava Forward makes the home, its evidence and its next accountable action visible. The demo shows the product's mechanism; it doesn't prove faster retrofit or lower bills. My recommendation is to validate that mechanism with the people doing the work, finish the remaining task contracts and expand only when quality and net value support it.",
+        "SAY: Zava Forward gives each home a visible next action, with evidence, an accountable person and inspectable AI use. I am asking you to back the next validation decision, not an unmeasured savings claim. If the service reduces total effort without weakening quality or resident choice, we have a basis to expand. If it does not, we change the product.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
         "TIMING: 30 s for this slide (all builds together) · 23:15-23:45 on the 23:45 narration clock.\r"
       ],
       "sources": [
-        "docs/capstone/source/review-2026-11-27.md"
+        "docs/capstone/source/review-2026-11-27.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ]
     },
     {
@@ -3667,7 +4054,7 @@
             3.43,
             0.4
           ],
-          "text": "Decision 1",
+          "text": "Decision 1.1",
           "size": 23,
           "bold": true
         },
@@ -3679,7 +4066,7 @@
             3.43,
             0.9
           ],
-          "text": "Supplied candidates\nBinary support / abstain\n#58 only; rebuild pending",
+          "text": "Document gap_check\nTyped probability / abstain\nFour yes/no questions",
           "size": 17
         },
         {
@@ -3796,12 +4183,13 @@
       "sources": [
         "docs/reference/research/decision-1-behaviour-specification.md",
         "docs/ideas/typesafe-system-one-agent-fit.md",
-        "src/agents/README.md"
+        "src/agents/README.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ],
       "revised_notes": [
         "B04 | Where do rules, decision models and generation fit?",
         "SHORT ANSWER: use rules for known arithmetic, ranking and exact labelled fields; a decision model for constrained semantic selection/support; generation for permitted narrative and follow-up answers. This is task-fit reasoning, not a proven cost or latency advantage.",
-        "ACTUAL PLACEMENT: historical unmerged PR #58 recorded a real source-bound EPC candidate selection by Decision 1 and cited GPT-4.1-mini generation. The retained behaviour specification describes candidate selection and binary support screening. The current main five-assistant runtime uses generative Ai.evidence, not Decision 1. Its complete scoring request-review-application rebuild/adoption remains pending. Do not present historical feasibility as current deployed model coverage.",
+        "ACTUAL PLACEMENT, 1 DECEMBER: distinguish the historical unmerged PR #58 Decision 1 supplied-candidate feasibility work from today's Decision 1.1 gap_check document task. The latter is implemented for four bounded semantic yes/no questions and has a dated 44-token single-call observation; price and accuracy remain unmeasured. Generative Ai.evidence and employee chat are not universally replaced by this decision model. Match each live claim to its task/model receipt.",
         "CHOICE: Decision 1 scores supplied candidates or abstains; the application checks the closed set and source versions. It cannot generate a rationale or a full letter. Generation produces source-linked proposals and eligible employee/resident answers, with rights and output checks retained. Rules own calculation and state. Neither model approves, submits, records works consent or accepts quality.",
         "DISCARDED ASSUMPTION: one general-purpose agent for every task. A model call is not required for deterministic arithmetic or an exact labelled field. Decision 1 does not generate an explanation; the application must not invent a provider rationale.",
         "EVALUATE: the same held-out cases across manual/template, parser/rules, Decision/templates, generation and hybrid arms where relevant. Include errors, abstentions, reviewer checks, corrections, re-review, latency, operating costs and failure/manual handling. Binary support results cannot establish three-class macro-F1.",
@@ -4448,11 +4836,13 @@
         "docs/capstone/thought-leadership/everything-but-the-software/main.tex",
         "docs/capstone/thought-leadership/everything-but-the-software/README.md",
         "docs/capstone/thought-leadership/everything-but-the-software/anc/experiment-protocol.tex",
-        "docs/capstone/thought-leadership/everything-but-the-software/anc/revision-report.md"
+        "docs/capstone/thought-leadership/everything-but-the-software/anc/revision-report.md",
+        "docs/capstone/source/review-2026-12-01.md"
       ],
       "notes": "B13 | HVE delivery context and planned consolidation experiment\nSPEAKER SCRIPT\nThe original deck and notes preserve this concrete trace in their 23 October 2026 snapshot: BRD/PRD -> epic #73 -> feature #76 -> story #77 -> PR #376. Story #77 concerns queue definitions and versioned reset; PR #376 records local browser verification. A general upstream BRD/PRD label is used, not a newly asserted requirement ID. PR evidence is not whole-journey acceptance, current cloud readiness or human acceptance. This retained dated trace is not a fresh remote issue verification. HVE supplied research, plan, implement and review context, normally with human handoffs. The owner-designed coordinator connected those loops; that automation is not a default HVE claim.\nThe planned first pass compares three packages: A adds features only; B adds a review/refactor step, behaviour-pinning tests and an architectural DESIGN.md note; C uses the same extra budget for read-only review, no changed tests and an issue-oriented REVIEW.md note. It uses S1, four independent runs per arm, ten features and the unforeseen change request CR1.\nB and C can use up to 50 percent more agent time per feature than A. B versus C also changes tests and the notes read by later sessions, so it cannot isolate refactoring. The study is paused and registration pending, with no results. An extra agent is not an independent source of truth.\nKeep the dated 23 October board snapshot of 189 items separate from the paper's 192 initial issues and its 183 merged PRs over 15-24 October. A closed item or local test does not establish usable delivery, current cloud readiness or customer acceptance.\nDIAGRAM TEXT EQUIVALENT\nTop rail, retained 23 October 2026 snapshot: BRD/PRD -> epic #73 -> feature #76 -> story #77 -> PR #376. PR evidence is not whole-journey acceptance. HVE normally has human stops; the coordinator was owner-designed. Separate paper question: can another agent supply bounded reflection between features? Three planned arms: A feature-only, no extra review budget; B feature plus review/refactor, optional behaviour-pinning tests and architectural DESIGN.md; C feature plus equal-budget read-only review and issue REVIEW.md, without test changes. Four runs per arm, ten features and full unforeseen CR1. B/C use extra time versus A, and B/C tests and notes confound pure-refactoring attribution. Paused, registration pending, no results; the case is exploratory and not causal proof.\nEVIDENCE AND LIMITS\nThe selected 25 October design supersedes older ancillary eight-feature protocols. The private tagged kit remains untouched; exact snapshot and completed registration remain to be supplied.\nExecution paused; no study results. Earlier runs remain pre-registration and cannot enter fresh registered confirmatory analysis. No study run, model call or spending is authorised by this slide.\nThe additional agent is a separate session with a bounded responsibility, not an independent truth source or proof that reflection is exclusively human.\nB versus A is not time-matched. B versus C compares the entire consolidation package, including differing tests and DESIGN.md versus REVIEW.md notes, not refactoring alone.\nExisting B13 title is retained as the requirements-to-backlog context question; the answer now extends to delivery learning and the proposed experiment. Existing footer source labels remain historical; current evidence paths are in these notes.\nSOURCES\ndocs/capstone/deck/zava-forward-cowork-v2-draft.pptx\ndocs/capstone/thought-leadership/everything-but-the-software/\nmain.tex\ndocs/capstone/thought-leadership/everything-but-the-software/README.md\nNAVIGATION\nB13 appendix answer. Preserve Last Slide Viewed caller, fixed Topic: S19 / slide 22, and Index: slide 27. B14 autonomy on slide 41 remains entirely byte-identical.\nExisting source footers are retained verbatim; the paths above identify the sources for this revision.",
       "revised_notes": [
         "B13 | How was the delivery lesson tested?",
+        "PUBLIC: the coauthored paper is publicly available as arXiv:2611.38898v1, submitted 28 November 2026; verified 1 December. https://arxiv.org/abs/2611.38898v1 . It is a preprint, not evidence of peer review, readership or customer benefit.",
         "ANSWER FIRST: the exploratory coding study reports 315 completed trajectories across three models and five arms. The judging snapshot is 313 of 315; the earlier two quarantined runs are not reconciled here.",
         "RESULT: primary complete-pair consolidation versus matched-resource delivery +1.19 percentage points (95% interval 0.10-2.22), conditional on owner-attested coverage. Below the ten-point practical benchmark; longer delivery already retained most features.",
         "CR1: read-only review completed the held-out change request in 16/21 Gemini runs versus 8/21 consolidation runs. One task/model comparison; two extension outcomes unknown.",
@@ -5547,9 +5937,17 @@
         {"key": "unproved-title", "box": [6.87, 4.82, 5.87, 0.31], "text": "ILLUSTRATIVE ALLOCATION, NOT LIVE-PROVED", "size": 15, "bold": true, "color": "885500"},
         {"key": "unproved-body", "box": [6.87, 5.3, 5.87, 1.0],         "text": "Aggregate: USD 50/month, USD 2.50/day.\nStable period IDs; no chat borrowing.\nConfigure and test before activation.", "size": 18}
       ],
-      "sources": ["src/api/README.md", "src/core/README.md", "src/core/src/zava_forward/core/ai_consumption.py", "docs/capstone/source/azure-cost-model-2026-11-27.json", ".copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md"],
+      "sources": [
+        "src/api/README.md",
+        "src/core/README.md",
+        "src/core/src/zava_forward/core/ai_consumption.py",
+        "docs/capstone/source/azure-cost-model-2026-11-27.json",
+        ".copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md",
+        "docs/capstone/source/review-2026-12-01.md"
+      ],
       "revised_notes": [
         "B27 | Protect business AI when chat reaches its limit",
+        "SAY: Protect business work from chat demand. This illustrative USD 50 monthly policy reserves twenty for recommendations, ten for document judging and twenty for chat, with daily limits. Chat cannot borrow the protected business allocations. Task-fit routing comes before price: rules use no model; document decisions and narrative drafting have different contracts. Unknown liability, safety or aggregate holds can stop all model work. Configure and test these allocations; they are not live spending authority.",
         "SHORT ANSWER: allocate separate recommendation, document-judging and chat budgets, with no borrowing. The illustrated monthly allowances are USD 20/10/20 and daily allowances USD 1/0.50/1, inside absolute USD 50/month and USD 2.50/day ceilings. Known chat exhaustion cannot consume the USD 30/month and USD 1.50/day priority allocations. This is a proposed allocation, not spending authority or a live configuration.",
         "MINIMUM / MAXIMUM: zero model calls means USD 0 model charge, though hosting remains. With the proposed policy enforced, each class uses the lower of its daily remaining and monthly remaining allowance, and the shared aggregate remains an absolute ceiling. For a 30-day month the lane maxima sum to min(30*1,20)+min(30*0.50,10)+min(30*1,20)=USD 50. No request can reserve more than its class and aggregate remaining budgets. Outside/bypassing model traffic is not capped by this policy.",
         "BOUND EACH ATTEMPT: at most 4,000 total provider-input and 1,000 output tokens in this example, with one attempt and no assumed cache discount. At 27 November public rates, nano GlobalStandard is at most USD 0.0008; mini regional Standard is at most USD 0.003872. Retries, multi-document passes and other model legs require separately reserved liability or a hold. A larger context or new SKU needs a new priced envelope; never hide extra calls.",
@@ -5559,8 +5957,8 @@
         "CORRECTION TO THE HISTORICAL ANSWER: the current core consumption ledger has source-coded currency, task/period and root call/depth bounds. Those are no longer merely a proposed hard-stop design. This does not prove live activation, complete billing reconciliation or a complete cost-per-resident/employee journey. The older captured notes remain historical.",
         "SCOPE: explicit skill selection is not an assistant proposal invocation. Employee chat has no tool, booking, consent, approval or domain-write operation. Other retained inference paths and retries still require attribution/admission; no gateway, semantic cache or open-ended graph runtime is introduced by this diagram. Optional resident metering joins are path/configuration-specific, not universal attribution or reconciliation.",
         "Q: WOULD AGENT 365 SOLVE AGENT SPRAWL? It could add enterprise inventory, agent identity/lifecycle and Defender/Purview oversight as a future conditional service. It is not integrated or adopted here and cannot replace protected SQL audit, admission/release controls, human review, resident consent or safety authority. OTel traces explain run order, latency and failure; they do not prove answer truth, meaningful review or complete billing.",
-        "Q: WHY NOT CONNECT IT NOW? The 16 November canonical schema requires messages/tool payloads and relevant caller object ID/IP fields, conflicting with content-free diagnostics. Supported redacted-payload or omission behavior, identity minimization, ingestion and downstream feature parity remain unresolved. Obtain vendor confirmation plus an approved synthetic test; assume neither raw export nor feature-complete metadata-only adoption. Do not invent a human caller or capture chain of thought. Tenant identity/admin consent, licensing, privacy/retention/location, network/egress and full cost are separate gates; HTTP 200 alone does not prove accepted, landed and correctly grouped records.",
-        "Q: WHAT IS THE OBSERVABILITY STEP NOW? The opt-in content-free OpenTelemetry path is implemented with offline real-SDK correlation checks; export is off by default. The parent reports 20 core, 77 worker and 9 HTTP/core-composition tests passing, plus strict types, on 16 November. These are offline checks, not a live collector/model receipt or universal coverage. Validate the OTLP destination next. Direct Azure Monitor export is deferred after installed exporter 1.0.0b59 revealed implicit hostname/locale metadata and secondary SDK/control-plane traffic. An Azure/AppInsights collector/backend integration needs separate acceptance; neither it nor Agent 365 is integrated. The newer Microsoft OpenTelemetry Distro, Agent 365 SDK and Agent 365 service are distinct; the former Agent 365 Observability SDK is deprecated. The current PRD remains unsigned; full gate and independent review are separate.",
+        "Q: WHY NOT CONNECT IT NOW? The 16 November canonical Agent 365 schema requires messages/tool payloads and relevant caller object ID/IP fields beyond the original metadata-first design. Today's optional redacted conversation export does not establish approval or feature parity for every Agent 365 field. Supported omission/redaction, identity minimization, ingestion and downstream feature parity remain unresolved. Obtain vendor confirmation plus an approved synthetic test; assume neither raw export nor feature-complete metadata-only adoption. Do not invent a human caller or capture chain of thought. Tenant identity/admin consent, licensing, privacy/retention/location, network/egress and full cost are separate gates; HTTP 200 alone does not prove accepted, landed and correctly grouped records.",
+        "Q: WHAT IS THE OBSERVABILITY STEP NOW? As of 1 December, application-managed agents on ACA export project-tagged OTLP spans and conversation metadata to Foundry. Current configuration permits optional redacted input/output content, so absolute content-free wording is stale. Last-day metadata queries found 182 employee-assistant root spans, all project-tagged; seven carried message attributes across four conversation IDs, four had token attributes, and none of those seven had zf.sources. Serving-model attributes were incomplete. The application counters recovered to counted at 09:37 UTC, with 9547 events and 34905 tokens, after older flood events aged out; the 10000-event limit remains. These observations do not prove complete model/source/cost attribution or answer quality. The authoring browser reached sign-in only, so fresh same-turn portal selection remains a rehearsal check. Agent 365 remains a separate conditional proposal; no adoption or production acceptance is established.",
         "OBSERVABILITY SOURCES: .copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md F1, F4-F6, W2-W10 (official documentation retrieved 16 November); owner OTLP-first/exporter-deferral decision. Research reuse is not tenant inspection, operational acceptance or authority to adopt.",
         "KNOWN / ASSUMED / NEXT: known source contracts are one selected-skill call and serialized monetary admission. Public prices and illustrative allocations are in docs/capstone/source/azure-cost-model-2026-11-27.json. Live budget isolation, named owners/approval, complete path attribution and billing/accepted-value reconciliation are still required; do not infer saving or permission from bounded arithmetic.",
         "SOURCES: src/api/README.md:707-734, Employee chat with bounded skills; src/core/README.md:94-144, AI consumption ledger; src/core/src/zava_forward/core/ai_consumption.py. All are source evidence, not a current production control attestation.",
@@ -5773,8 +6171,8 @@
       "notes": "B27 | What stops chat and agent sprawl multiplying hidden calls?\r\nQuestion-led appendix answer | Audience: CTO / CIO / panel | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nThe assistant design does not run an open-ended autonomous agent conversation. However, chat, memory, retries and additional model paths can multiply calls, so a finite authority allowance alone is not enough to describe cost per user request. The merged Tokenomics requirements call for complete per-call metering, request attribution, task/period monetary budgets and tested call/depth bounds with a workflow-only stop. AC-109 is the acceptance test that proves it in the pilot. No API gateway, semantic cache or hard currency stop should be drawn as implemented to satisfy this answer.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Deterministic state graph, not an open-ended agent loop\r\n- Existing bounded authority expires and exhausts\r\n- Per-request call/depth limits are proposed, Not run\r\n\r\nVISUAL\r\nOne user request branching into a bounded call tree, all proposed request bounds marked dashed. Avoid presenting draft Big-T notation as an industry standard.\r\n\r\nRETURN\r\nReturn to S18 (slide 21), AI economics. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE19 | docs/reference/resources/ai-tokenomics.md; docs/capstone/pitch/tokenomics-pitch-brief.md | What Zava Forward Can Already Show; Gaps; Executive Questions; Numbers to Bring\r\n   Classification: PR #433 merged 2026-10-23 baseline: public draft framing, repository observations and proposed requirements\r\n   Supports: 6,884 tokens/five runs; partial metering; finite authority not money cap; accepted-proposal quality-floor unit; TCA and keep/revert comparison\r\n   Limit: No dated price or human-accepted denominator, no cheaper/faster/payback claim. Public Tokenomics framing is draft, not an industry standard. No internal Microsoft material is included.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- Finite call/token allowances and expiry are not a currency cap. Complete metering, monetary/task/period budgets and request/depth limits are proposed requirements, not observed controls.\r\n- Public Tokenomics community framing is draft - not an industry or Microsoft standard. No internal Microsoft material is used.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     }
   ],
-  "content_date": "2026-11-28",
-  "visual_revision": "2026-11-28 / not-for-profit stewardship, UK privacy target and Responsible AI on the demo-first main route; stable pages, timing and protected financial evidence",
+  "content_date": "2026-12-01",
+  "visual_revision": "2026-12-01 / CxO product story, main-route agent architecture, fresh GitHub delivery snapshot, public paper and Foundry conversation close; stable physical pages and protected financial evidence",
   "presentation_route": {
     "name": "Demo-first pitch",
     "slot_seconds": 900,
@@ -5786,87 +6184,97 @@
       {
         "code": "S01",
         "seconds": 20,
-        "say": "Our fictional, not-for-profit housing association has 60,000 homes and a retrofit programme behind plan. The aim is resident benefit and accountable spending. I recommend an owned workflow with AI preparing evidence; let's start with one next action."
+        "say": "For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Our fictional not-for-profit has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product."
       },
       {
         "code": "S22",
         "seconds": 10,
-        "say": "This is constructed data, not residents' personal information. Watch the missing check and its owner: AI suggests; people decide."
+        "say": "This is synthetic data. Follow the missing evidence, the next owner and, at the end, the conversation's AI usage."
       },
       {
         "code": "S04",
         "seconds": 35,
-        "say": "That next action is the unit of progress. As a not-for-profit provider, Zava's value test is safer homes and resident benefit with accountable spending. Residents should understand the service, the next step and how to challenge a decision; transparency never means exposing another household's records. Survey evidence, funding, capacity and the resident's choice must agree before handover. Reduced handoffs and review effort are proposed benefits, not measured results."
+        "say": "The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves a not-for-profit mission: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text."
       },
       {
         "code": "S12",
         "seconds": 35,
-        "say": "The resident's part is a choice, not a process step we automate away. They can agree to specific works, defer or withdraw, and use an assisted route. Our journey maps came from desk research and role agents, not resident interviews. They shaped the optional website and owned aftercare. Direct comprehension testing must establish whether those choices actually make the service easier."
+        "say": "Residents need a clear next step and a choice they can change. Optional digital access sits beside phone, letters and officer help. AI record use, sensor sharing and consent to particular works are different choices. Desk research and role-agent exercises shaped this design; they were not resident interviews. We now need to test comprehension and effort with people using the service."
       },
       {
         "code": "S08",
         "seconds": 45,
-        "say": "We considered fixing the process with rules alone, adding bounded AI, and allowing wider automation. I chose the shared workflow with bounded AI. Known gates and arithmetic stay reproducible; models interpret permitted evidence. Rules-only remains the comparator. The original brief already reserved professional approval and resident consent. Assessment and Funding still need fuller drafts, and coordination doesn't book or send automatically. A Quality flag asks for review; it never accepts work."
+        "say": "We considered rules-only process improvement, a shared workflow with bounded AI, and wider automation. I chose the middle path. Rules own predictable checks; models help interpret and prepare evidence. It gives us an inspectable alternative to handing the programme to one general-purpose chatbot. The original brief already reserved professional approval and resident choice. Fuller assessment and funding drafts, and automated coordination actions, remain scope to prove. Quality can flag a concern, never accept its own work."
       },
       {
         "code": "S11",
-        "seconds": 55,
-        "say": "The employee and resident surfaces have separate identity and scope. The case API enforces permissions and owns controlled transitions. Core holds the domain rules; SQL holds versioned state and audit; Blob holds file bytes. Five evidence tasks prepare proposals through the shared service. Employee chat is a separate read-only agent with a selected skill. We chose Container Apps rather than AKS because this baseline doesn't justify cluster operations. We would split workers when measured isolation, load or recovery needs justify another boundary. More homes in the case brief doesn't mean 60,000 simultaneous users."
+        "seconds": 35,
+        "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. Container Apps avoids the cluster operations that AKS would add here. Split workers when measured load or recovery needs justify it. Sixty thousand homes is the case scale, not a concurrency result."
+      },
+      {
+        "code": "S13",
+        "seconds": 50,
+        "say": "The brief's five agents are business responsibilities. We split the software underneath them: employee and resident assistants provide different entry points, selected specialists get limited case context, and task helpers read a document or prepare a draft. That makes each contract easier to test and limits what a failure can affect. Rules handle ranking and known checks with no model call. Decision 1.1 handles bounded semantic yes-or-no document checks and returns a probability. A standard language model reads, explains and drafts. Coding and research agents built the product; they are not extra runtime decision-makers. More agents does not mean more authority or a model call for every step."
       },
       {
         "code": "S11A",
-        "seconds": 45,
-        "say": "Home evidence reaches validated SQL history through the IoT receiving chain. For real resident data, our proposed boundary is UK application, storage and Standard-model inference. A UK South mini model is catalogued; quota, quality and lifecycle still need checks. This retained drawing includes Global and Sweden Central options, so it doesn't prove a UK-only deployment. Identity, provider access and backups need separate review. Legal and the Data Protection Officer must approve the data map and processing before real data enters. Full local sovereignty is an appendix option."
+        "seconds": 35,
+        "say": "Sensors enter validated SQL history through the receiving chain. For real data, our proposed boundary is UK application, storage and Standard-model inference. This retained drawing also includes Global and Sweden options; it doesn't prove a UK-only deployment. Identity, provider access and backups need separate review. Legal and the Data Protection Officer must approve real-data processing. A UK-only model choice needs its own quota, quality and lifecycle evidence."
       },
       {
         "code": "S15",
-        "seconds": 50,
-        "say": "Responsible AI means that a named, authorised person keeps the decision. Models prepare recommendations, drafts or review flags; they cannot consent, diagnose hazards, commit funding or accept completed works. The reviewer needs evidence, competence, time and authority to correct or reject before anything affects a resident. We keep the reason and a way to challenge the decision, with assisted service when AI is unavailable. We also need fairness and error testing, including households with missing data. These are release criteria; today's synthetic demo does not establish operational RAI acceptance."
+        "seconds": 40,
+        "say": "Responsible AI needs a named reviewer with evidence, competence and time to correct or reject before anything affects a resident. Models cannot consent, diagnose hazards, commit funding or accept works. An unsupported answer can be withheld, and ordinary case work remains available. Fairness, critical errors and reviewer effectiveness are release criteria. The synthetic demo proves neither production readiness nor operational RAI acceptance."
       },
       {
         "code": "S17",
         "seconds": 35,
-        "say": "UK GDPR, the UK's General Data Protection Regulation, needs more than UK hosting: lawful purpose, minimal case-scoped data, approved retention and rights handling. A data-protection impact assessment addresses likely high-risk processing; health data needs an additional legal condition. Works consent is separate. A named person checks the model's evidence and owns the consequential decision. Legal and the DPO must approve real-data processing. Missing authority or evidence leaves an owned manual route."
+        "say": "UK GDPR needs more than UK hosting: lawful purpose, minimal case-scoped data, approved retention and rights handling. A data-protection impact assessment addresses likely high-risk processing; health data needs an additional legal condition. Works consent is separate. Legal and the DPO must approve real-data processing. A human owns each consequential decision and the resident keeps a route to challenge it."
       },
       {
         "code": "B28",
-        "seconds": 55,
-        "say": "Tokens are one line in the Azure bill. Identified persistent services cost about USD 335 a month: SQL, registry, IoT, Event Hubs and private networking. With compute, storage, logs, security and AI, this illustrative envelope is USD 435-1,260 a month. It prices the observed public-cloud configuration; a UK-only model choice needs repricing. Apps can scale to zero, but provisioned SQL and scheduled jobs remain. Five temporary QA databases are extra. The notes hold assumptions; this isn't a maximum bill. The measured synthetic AI batch used 2,522 tokens, without an accepted-outcome denominator. Human implementation, review and support belong in that wider comparison."
+        "seconds": 45,
+        "say": "Tokens are only part of the bill. Identified persistent services cost about USD 335 monthly. With compute, storage, logs, security and AI, the dated illustrative Azure envelope is USD 435-1,260. A UK-only model choice needs repricing. Provisioned SQL and scheduled jobs remain when apps sleep; temporary QA databases and human work are extra. The measured synthetic AI batch used 2,522 tokens, but we lack the accepted-outcome denominator. This is planning, not an invoice or maximum bill."
       },
       {
         "code": "B27",
-        "seconds": 55,
-        "say": "Model usage can cost zero. This illustrative USD 50 monthly ceiling gives recommendations twenty, document judging ten and chat twenty, with daily limits too. Chat cannot borrow the protected business allocations. Use the right model for the right task. Rules answer known gaps with no tokens. For a yes-or-no question about a filed document, a small typed decision model returns a probability, never prose, and a person decides; it asks four questions per document, and one measured call used 44 tokens. Chat writes the narrative answer. Price and accuracy are unmeasured, so cost stays unknown. Any unknown liability, safety or aggregate holds can stop all model work. These allocations need configuration and testing; they aren't live spending authority."
+        "seconds": 40,
+        "say": "Protect business work from chat demand. This illustrative USD 50 monthly policy reserves twenty for recommendations, ten for document judging and twenty for chat, with daily limits. Chat cannot borrow the protected business allocations. Task-fit routing comes before price: rules use no model; document decisions and narrative drafting have different contracts. Unknown liability, safety or aggregate holds can stop all model work. Configure and test these allocations; they are not live spending authority."
       },
       {
         "code": "S18",
-        "seconds": 30,
-        "say": "Forty-four US cents per home is the older inference-only scenario: twenty tasks, ten times the historical mean tokens, and a dated secondary-source rate. The preceding slides now cover the wider Azure envelope and a separate AI budget policy. Neither establishes cost per accepted outcome. Works and conditional grants are in pounds; technology is in dollars. We have no approved exchange rate or secured award for a return-on-investment ratio."
+        "seconds": 20,
+        "say": "The older forty-four-cent-per-home figure is an inference-only scenario, not today's full cost or a saving. Works and conditional grants are in pounds; technology is in dollars. We need an accepted-outcome denominator and approved exchange rate before claiming a return."
       },
       {
         "code": "S14",
         "seconds": 35,
-        "say": "Adoption is another cost. The existing file tooling previews declared spreadsheets, keeps row lineage, quarantines conflicts and leaves the original unchanged. Review and familiar exports help compare the new process with the old one. That library isn't a completed web import journey or live housing-system integration. I would start with an agreed mapping and reconciliation, retain assisted service, and measure displaced work as well as time released."
+        "say": "Adoption must reduce work rather than create another system to maintain. Existing file tooling previews declared spreadsheets, preserves row lineage and quarantines conflicts; familiar exports support comparison. That is not a completed web import or housing-system integration. Start with one agreed mapping and reconciliation. Include the effort displaced onto colleagues, residents and contractors when measuring value."
       },
       {
         "code": "S09",
         "seconds": 45,
-        "say": "The delivery history changed how I manage the product. Requirements and journey work exposed missing ownership. A rewrite could pass tests while losing a usable path, including sign-in or the trusted staff binding. Later corrections restored those mechanisms and retained the original failures. Research, Plan and Implement records, independent review and exact-version checks now matter more than a count of closed issues. The same discipline applies to this demo: a dated success is evidence to recheck, never a permanent green badge."
+        "say": "We began with the housing problem, requirements and journey hypotheses. Iteration exposed missing ownership and consent boundaries. A painful rebuild then passed checks while losing usable sign-in: the issue count had hidden an integration failure. We retained that failure and tightened identity, case scope and real-journey checks. Later work added resident choice, sensor evidence, typed document checks and conversation traces. Research, Plan and Implement records explain those choices. The milestone is a usable, inspectable next action, not the volume of code produced."
+      },
+      {
+        "code": "S06",
+        "seconds": 35,
+        "say": "I refreshed GitHub this morning: 387 repository issues, 285 completed, 93 open and nine not planned. There are 2,239 merged pull requests. The counters include research, correction, dependency and documentation work. They show the breadth of delivery, not 285 proven features or a housing benefit. The product evidence remains the journey, its controls and the outcomes we can reproduce."
       },
       {
         "code": "S19",
-        "seconds": 40,
-        "say": "Our exploratory coding study reports 315 completed trajectories; judging uses a 313-trajectory snapshot. Longer delivery already retained most features. Consolidation's primary gain was 1.19 percentage points, conditional on owner-attested coverage and below the ten-point practical benchmark, with added resource cost. One Gemini change-request comparison favoured read-only review. These aren't universal productivity results. Isabel Cabezas Martin collected data separately; both authors work at Microsoft. For this product, test usable journeys and retain contrary results."
+        "seconds": 30,
+        "say": "That failure led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: it is not a universal productivity result. For this product, test the journey people actually use."
       },
       {
         "code": "S21",
         "seconds": 50,
-        "say": "The next decision is one bounded same-home validation, with Programme owning scope and Finance, Quality, Engagement and Digital supplying their review evidence. Compare the workflow with and without AI on accepted outcomes, total handling effort, critical misses, recovery and full cost. Finish the requested task breadth before expanding authority. Keep SQL as operational control. Fabric, richer context and Agent 365 are conditional options for a demonstrated need, not today's dependencies. Set the review point after scope and prerequisites are agreed; cost and authorise execution separately."
+        "say": "My recommendation is one bounded validation of the same-home journey before expanding authority. Programme owns scope; Finance, Quality, Engagement and Digital supply their review evidence. Compare the workflow with and without AI on accepted outcomes, total handling effort, critical misses, recovery and full cost. Keep the simpler route if AI loses. Finish the requested task breadth first. Fabric, richer context and enterprise agent oversight remain options for an evidenced need. Agree owners and the review point now; return with a costed plan for separate approval."
       },
       {
         "code": "S23",
         "seconds": 30,
-        "say": "Zava Forward makes the home, its evidence and its next accountable action visible. The demo shows the product's mechanism; it doesn't prove faster retrofit or lower bills. My recommendation is to validate that mechanism with the people doing the work, finish the remaining task contracts and expand only when quality and net value support it."
+        "say": "Zava Forward gives each home a visible next action, with evidence, an accountable person and inspectable AI use. I am asking you to back the next validation decision, not an unmeasured savings claim. If the service reduces total effort without weakening quality or resident choice, we have a basis to expand. If it does not, we change the product."
       }
     ]
   },
@@ -5892,7 +6300,7 @@
       {
         "code": "B04",
         "seconds": 45,
-        "say": "Use rules when the answer is known arithmetic or an exact labelled check. A constrained decision model can select among supplied candidates or abstain; generation is for permitted explanation and drafting. The historical Decision 1 feasibility work is not the engine deployed across the current five helpers. Richer documents, photos or sensors may improve preparation, but they do not grant safety or approval authority. Recommendations and evidence judging are the priority AI workloads; deterministic checks consume no tokens. The workflow keeps the final decision with its accountable owner."
+        "say": "Rules handle known arithmetic and exact field checks without a model. Today's Decision 1.1 gap_check handles four semantic yes-or-no questions per document with a typed probability and an abstention route. It is different from the historical Decision 1 candidate-scoring experiment. The language model reads and writes permitted narrative. None approves the works. Compare each route on the same held-out task, including critical misses, human checking, latency and full cost."
       },
       {
         "code": "B10",
@@ -5910,5 +6318,30 @@
         "say": "The next decision is a bounded validation exercise, not production approval. Test story-once and owned promises, visit readiness, evidence reuse after changes, aftercare, and funding preparation against non-AI comparators. Count the effort for employees and residents, including corrections and coordination. Stop when consent, safety, source trace or responsibility is lost. A technical deployment test cannot prove those user outcomes. Named owners still need to approve the service, legal and privacy position, accessibility and operating model before a pilot or a sovereign migration."
       }
     ]
+  },
+  "delivery_snapshot": {
+    "captured_utc": [
+      "2026-12-01T10:28:05Z",
+      "2026-12-01T10:29:07Z"
+    ],
+    "main_sha": "32bbdcc56de4af354f780367d0f59839e2de73aa",
+    "issues": {
+      "total": 387,
+      "completed": 285,
+      "open": 93,
+      "not_planned": 9
+    },
+    "pull_requests": {
+      "total": 2285,
+      "merged": 2239,
+      "closed_unmerged": 45,
+      "open": 1
+    },
+    "commits": {
+      "reachable": 2273,
+      "non_merge": 2223,
+      "merge": 50
+    },
+    "scope": "Repository-wide sequential REST/search reads and complete local history at pinned main; not a Project 7 board refresh, issue acceptance audit or measured customer benefit."
   }
 }

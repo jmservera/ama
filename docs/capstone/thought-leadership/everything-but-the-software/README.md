@@ -1,10 +1,18 @@
 ---
 title: Everything but the Software - source package
 description: Completed exploratory findings, measurement lessons and publication checklist with preserved historical evidence
-ms.date: 2026-11-26
+ms.date: 2026-12-01
 ---
 
-Working title: *Everything but the Software: Stable Retention, Missing Features and the Cost of Consolidation. An Exploratory Case Study and Experiment.*
+Published title: *Everything but the Software: Stable Retention, Missing Features and the Cost of Consolidation. An Exploratory Case Study and Experiment.*
+
+## Public preprint
+
+[arXiv:2611.38898v1](https://arxiv.org/abs/2611.38898v1) is public, submitted
+28 November 2026 at 15:15:02 UTC. The public abstract page was checked on
+1 December. Public availability is dissemination evidence, not peer review
+or measured readership. The manuscript, results and historical revision
+records are unchanged by this status update.
 
 ## Final editorial pass, 26 November
 
