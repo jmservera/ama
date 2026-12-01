@@ -21,7 +21,7 @@ from unittest.mock import patch
 import release_support
 from dataset import supplied_resident_fixture
 from sensor_consumer_fixture import CONTROL, POLICY
-from zava_forward.core import quality, sensor_view
+from zava_forward.core import ai_registry, projection, quality, sensor_view
 from zava_forward.core.assistants import canonical, capture, digest, signature
 from zava_forward.core.sensor_consumer import READING_COLUMNS, SensorConsumer
 from zava_forward.core.synthetic import live_readings
@@ -1900,6 +1900,23 @@ class ListingReadCount(Seed, ta.Base):
         self.assertIsNotNone(listed[first["id"]]["history_next_offset"])
         for tid, view in listed.items():
             self.assertEqual(self.service.detail(self.pm, tid), view, tid)
+
+    def test_listing_cpu_work_is_per_case_not_per_task(self) -> None:
+        """Live revision 0000275 spent 99.6 percent of 30 s in the views stage (issue 2599)."""
+        self.seed_homes()
+        with (
+            patch.object(ai_registry, "_entry", wraps=ai_registry._entry) as entries,
+            patch.object(
+                projection, "withheld_scope_values", wraps=projection.withheld_scope_values
+            ) as scope,
+        ):
+            result, _ = self.counted_listing()
+        tasks = len(result["proposals"])
+        cases = {p["case_id"] for p in result["proposals"]}
+        self.assertGreaterEqual(tasks, len(self.HOMES) * 4)
+        self.assertLessEqual(scope.call_count, len(cases))
+        # Before the fix every registry lookup rebuilt all 14 entries (560 builds, 20 tasks).
+        self.assertLessEqual(entries.call_count, 4 * tasks, entries.call_count)
 
     def test_a_declined_control_still_withholds_that_homes_readings(self) -> None:
         self.seed_homes(declined="ZF-2")

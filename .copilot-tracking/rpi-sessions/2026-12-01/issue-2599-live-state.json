@@ -3,16 +3,16 @@
   "task_slug": "issue-2599-live",
   "parent_task": null,
   "mode": "automatic",
-  "active_phase": "Follow-up",
-  "status": "completed",
+  "active_phase": "Review",
+  "status": "active",
   "session_status": "running",
   "artifact_paths": {
-    "research": ".copilot-tracking/research/2026-12-01/issue-2599-live-r4-research.md",
-    "plan": ".copilot-tracking/plans/2026-12-01/issue-2599-live-r4-plan.md",
-    "details": ".copilot-tracking/details/2026-12-01/issue-2599-live-r4-details.md",
-    "critique": ".copilot-tracking/critique/2026-12-01/issue-2599-live-r4-critique.md",
-    "changes": ".copilot-tracking/changes/2026-12-01/issue-2599-live-r4-changes.md",
-    "review": ".copilot-tracking/reviews/2026-12-01/issue-2599-live-r4-review.md"
+    "research": ".copilot-tracking/research/2026-12-01/issue-2599-live-r5-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-01/issue-2599-live-r5-plan.md",
+    "details": ".copilot-tracking/details/2026-12-01/issue-2599-live-r5-details.md",
+    "critique": ".copilot-tracking/critique/2026-12-01/issue-2599-live-r5-critique.md",
+    "changes": ".copilot-tracking/changes/2026-12-01/issue-2599-live-r5-changes.md",
+    "review": ".copilot-tracking/reviews/2026-12-01/issue-2599-live-r5-review.md"
   },
   "confirmed_decisions": [
     {
@@ -23,36 +23,30 @@
     {
       "decision": "Research executed, Ready",
       "status": "done",
-      "evidence": ".copilot-tracking/research/2026-12-01/issue-2599-live-r4-research.md"
+      "evidence": ".copilot-tracking/research/2026-12-01/issue-2599-live-r5-research.md"
     },
     {
       "decision": "Critique executed once, approve with conditions applied",
       "status": "done",
-      "evidence": ".copilot-tracking/critique/2026-12-01/issue-2599-live-r4-critique.md"
+      "evidence": ".copilot-tracking/critique/2026-12-01/issue-2599-live-r5-critique.md"
     },
     {
       "decision": "Review executed once, conformant with stated limits",
       "status": "done",
-      "evidence": ".copilot-tracking/reviews/2026-12-01/issue-2599-live-r4-review.md"
+      "evidence": ".copilot-tracking/reviews/2026-12-01/issue-2599-live-r5-review.md"
     }
   ],
   "blockers": [],
   "next_action": {
     "phase": "Follow-up",
-    "action": "Commit; await coordinator"
+    "action": "commit"
   },
   "prioritized_follow_ups": [
     {
       "rank": 1,
-      "task": "Deploy under full gate and re-measure proposals latency using listing stage spans",
+      "task": "Gated deploy and live re-measure of proposals latency",
       "rationale": "Live criterion unproven",
-      "evidence": "docs/reference/research/issue-2599-proposals-listing-stage-timing-batched-reads-2026-12-01.md"
-    },
-    {
-      "rank": 2,
-      "task": "Confirm window query on SQL Server",
-      "rationale": "Review finding 1",
-      "evidence": ".copilot-tracking/reviews/2026-12-01/issue-2599-live-r4-review.md"
+      "evidence": "docs/reference/research/issue-2599-views-stage-cpu-profile-2026-12-01.md"
     }
   ]
 }

@@ -141,22 +141,39 @@ def _entry(task_id, kind, version, purpose, roles, categories, influence, affect
     )
 
 
+def _task_ids():
+    return [*ASSISTANTS, *LEGACY, CHAT_TASK, GAP_CHECK_TASK, CONCERN_PACK_TASK]
+
+
+def _build(k):
+    """One registry entry, built without the others (each carries a monitoring declaration copy)."""
+    if k in ASSISTANTS:
+        v = ASSISTANTS[k]
+        return _entry(k, "assistant", ASSISTANT_VERSION, v["purpose"], v["roles"], v["categories"],
+                      "Proposal only; a person verifies and accepts", ("residents", "staff", "providers"), v["roles"][-1])
+    if k in LEGACY:
+        v = LEGACY[k]
+        return _entry(k, "retained-path", REGISTRY_VERSION, v["purpose"], v["roles"], v["categories"], v["influence"],
+                      v["affected"], v["reviewer"])
+    if k == CHAT_TASK:
+        return chat_entry()
+    if k == GAP_CHECK_TASK:
+        return _gap_check_entry()
+    return _concern_pack_entry()
+
+
 def tasks():
-    out = {}
-    for k, v in ASSISTANTS.items():
-        out[k] = _entry(k, "assistant", ASSISTANT_VERSION, v["purpose"], v["roles"], v["categories"],
-                        "Proposal only; a person verifies and accepts", ("residents", "staff", "providers"), v["roles"][-1])
-    for k, v in LEGACY.items():
-        out[k] = _entry(k, "retained-path", REGISTRY_VERSION, v["purpose"], v["roles"], v["categories"], v["influence"],
-                        v["affected"], v["reviewer"])
-    out[CHAT_TASK] = chat_entry()
-    out[GAP_CHECK_TASK] = _entry(
+    return {k: _build(k) for k in _task_ids()}
+
+
+def _gap_check_entry():
+    entry = _entry(
         GAP_CHECK_TASK, "retrieval-check", REGISTRY_VERSION,
         "Check which required assessment items filed documents support; missing or uncertain items go to a person",
         ("Retrofit Coordinator", "Grants and Evidence Officer", "Quality Inspector"), ("documents", "checklist"),
         "Read-only reading aid; item list with probabilities and source links; no record change",
         ("staff", "providers"), "Retrofit Programme Manager")
-    out[GAP_CHECK_TASK].update(
+    entry.update(
         manual_route="Use the document checklist and read the filed documents; no model call.",
         provider="microsoft-decision", model_family="Microsoft-Decision-1.1",
         enabled=False, state="disabled",
@@ -166,6 +183,10 @@ def tasks():
             "Demonstration only. The gap check asks a Microsoft Decision model one question per required item "
             "about synthetic documents. Probabilities are proposals for a person, may be wrong and are not reviewed "
             "or approved. No DPO, Legal or RAI approval exists.")))
+    return entry
+
+
+def _concern_pack_entry():
     pack = _entry(
         CONCERN_PACK_TASK, "proposal-pack", REGISTRY_VERSION,
         "Draft an optional aftercare concern pack for the named owner to review; no outcome, remedy or dismissal",
@@ -175,8 +196,7 @@ def tasks():
     pack.update(enabled=False, state="disabled",
                 activation="disabled; no model route is bound, the pack is a template and an optional model summary needs registration, release and the owner's review",
                 manual_route="Use the concern record and the named owner; no model call.")
-    out[CONCERN_PACK_TASK] = pack
-    return out
+    return pack
 
 
 def chat_entry():
@@ -221,7 +241,7 @@ def missing_fields(entry):
 
 
 def get(task_id: Any) -> Any:
-    return tasks().get(task_id)
+    return _build(task_id) if task_id in _task_ids() else None
 
 
 def data_contract(task_id):

@@ -2431,14 +2431,15 @@ class Assistants:
         withheld = self._withhold_sensors(db, body, once)
         if withheld:
             body["provenance"] = self._scrub_events(body["provenance"])
-        role_withheld = tuple(
-            dict.fromkeys(
-                list(
-                    projection.withheld_case_values(c, projection.project_case_visibility(user, c))
-                )
-                + list(projection.withheld_scope_values(self.store, user, [body["case_id"]]))
-            )
+        case_values = once(
+            ("role-case", cap, case),
+            lambda: projection.withheld_case_values(c, projection.project_case_visibility(user, c)),
         )
+        scope_values = once(
+            ("role-scope", case),
+            lambda: projection.withheld_scope_values(self.store, user, [case]),
+        )
+        role_withheld = tuple(dict.fromkeys([*case_values, *scope_values]))
         reason_ok = projection.can_see_reason(user)
         withheld_rule = (
             _output_violation(body["output"], role_withheld, guard_telemetry=self.guard_telemetry)
