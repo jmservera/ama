@@ -51,6 +51,12 @@ quality evidence. Existing native calibration receipts remain unchanged.
 
 ### P04-T02: Publication prerequisites
 
+The owner-authorized merge of main `b6ffd4e9a` completed without conflicts in
+`1d92b2a3b`. The merge used `--no-overwrite-ignore`; no existing ignored file,
+published commit or main-branch history was removed or rewritten. The candidate
+now descends from the reviewed main. The automatic chat merge is covered by
+the merged regression selectors and awaits final exact-head attestation.
+
 Docker 29.9.3 responds. Missing tools were restored into task-private prefixes:
 Python 3.12.16, checksum-pinned actionlint 1.7.7, official-package ShellCheck
 0.11.0 and digest-verified Trivy 0.76.0. An initial venv attempt lacked ensurepip;
@@ -98,6 +104,12 @@ finalized candidate, and no passing receipt is claimed.
   stopped with "Candidate does not descend from the reviewed main base".
   No full suite or passing receipt exists. Merge-main authorization is required
   before a new candidate can enter this gate.
+* After the approved merge: 114 core chat/priority/held-out/tokenomics tests
+  pass, all 12 reference-grounding tests pass, and the API chat/held-out/gap-check
+  selector runs 101 tests with one opt-in browser skip and no failures.
+  An earlier API invocation named a nonexistent `test_gap_check_otel` module;
+  that invocation failed with an import error. The corrected existing
+  `test_gap_check` selector produced the recorded 101-test result.
 
 ## Plan Updates
 
@@ -125,11 +137,10 @@ without changing scope or approval boundaries.
 ## Remaining Work and Follow-Ups
 
 * Finish the full-tier publication checks.
-* Independent source comparison is complete. Obtain permission to merge current
-  main into the topic, without rebase or history rewrite, before resuming the
-  full gate. The owner has now granted that permission, recorded at
-  2026-12-01T21:19:01Z; implement the authorized merge and retain the earlier
-  blocked admission. Do not select an older base to bypass ancestry admission.
+* Independent source comparison and the authorized main merge are complete.
+  Run the full gate on the finalized descendant and retain the earlier blocked
+  admissions. Complete final exact-head attestation; do not select an older
+  base to bypass ancestry admission.
 * Preserve original Partial/Defects found assessment and append follow-up
   evidence rather than rewriting the original findings.
 * The owner-selected saved-reference reader waits for grounding completion

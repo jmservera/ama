@@ -108,10 +108,10 @@ Details:
 * Source and regression corrections belong to P04-T01 so independent coverage
   assesses the finalized implementation before this publication task.
   Generated browser evidence is copied, not manually edited.
-* Full-gate admission requires descent from the reviewed main base. Current
-  main advanced after the topic fork; obtain explicit permission to merge it
-  into the topic. No rebase, force-push, older-base substitution or ignored-file
-  cleanup is authorized by the prior grounding request.
+* Full-gate admission requires descent from the reviewed main base. The owner
+  authorized the main merge, now completed without conflicts or ignored-file
+  overwrite. No rebase, force-push, older-base substitution or ignored-file
+  cleanup is authorized.
 
 References:
 * [src/README.md](../../../src/README.md).
@@ -141,9 +141,9 @@ Dependencies:
 
 ## Planning Readiness and Next Step
 
-Ready for bounded coverage and prerequisite assessment, not for publication.
-Original research is reused. Missing local gate tools are a publication risk,
-not permission to change shared tools or bypass a gate.
+P04-T01 is complete. The authorized main merge and merged regressions are
+complete; P04-T02 is ready for the full gate and final exact-head attestation,
+not publication. Private tools are restored. Original research is reused.
 
 ## Functional Requirements
 

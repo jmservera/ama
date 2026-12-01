@@ -46,7 +46,7 @@
   "blockers": [
     {"id": "full-publication-gate", "summary": "Authorized renewal and all named independent source coverage are complete; the full external gate, final exact-head attestation and new-head hosted CI remain unobserved.", "resolution": "Commit original follow-up evidence, run the full gate with private tools and verify its receipt against current main immediately before correction push and exact-head assessment."}
   ],
-  "next_action": {"phase": "Implement", "action": "Owner authorized merging latest main. Preserve that consent, inspect merge impact and merge without history rewrite or ignored-file overwrite. Revalidate the merged source, finalize evidence and run the full gate from the clean external worktree. Reader still waits for grounding completion and push."},
+  "next_action": {"phase": "Implement", "action": "Authorized main b6ffd4e9a merged at 1d92b2a3b without conflicts or ignored-file overwrite. Merged core 114, grounding 12 and API 101-test selectors pass (one API opt-in skip). Commit this evidence, run the full external gate on the clean descendant and obtain final exact-head attestation before correction push. Reader waits for grounding completion and push."},
   "prioritized_follow_ups": [
     {"rank": 1, "task": "Implement whole-saved-reference reader", "rationale": "Owner-selected only after grounding completion and push.", "evidence": ".copilot-tracking/ux-artifacts/zava-forward/grounding-document-popup/sketch-structure.md"}
   ]
