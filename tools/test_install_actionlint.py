@@ -237,6 +237,13 @@ class InstallTests(unittest.TestCase):
                     mod.install(Path(tmp), opener=network, sleep=lambda _: None, log=lambda _: None)
                 self.assertEqual(list(Path(tmp).iterdir()), [])
 
+    def test_oversize_member_is_rejected_and_installs_nothing(self) -> None:
+        archive = make_archive({"actionlint": b"\0" * (mod.MAX_BYTES + 1)})
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(mod.InstallError, "size limit"):
+                mod.extract(archive, Path(tmp) / "bin")
+            self.assertFalse((Path(tmp) / "bin").exists())
+
     def test_failed_replace_leaves_no_temporary_file(self) -> None:
         network = Network({"github.com": [self.sums, self.archive]})
         with (
