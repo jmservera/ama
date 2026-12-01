@@ -369,6 +369,16 @@ comparators and fixture fingerprints. These inherit the root synthetic label.
 They are not live conversations, real-model benefit or human legal grading.
 All inherited/exempt content is still pattern-scanned.
 
+The [staff-grounding pilot](../../../../src/agents/evals/staff_grounding_model_pilot_v1.json)
+is different: six existing synthetic questions produced genuine nano-model
+answers through case-free Employee advisory lenses. It records `raw_response`,
+the projected `published` answer, reference metadata without source excerpts,
+`input_sha256`, usage, application outcomes and native per-dimension judge
+results. Root `is_synthetic=true` labels the scenarios, not the public
+regulatory sources or a scripted origin. The linked Foundry run retains the
+full evaluated payloads. This is not specialist-worker, legal or production
+acceptance evidence.
+
 ### Chat and memory test fixtures (2026-10-15)
 
 `src/agents/tests/chat_fixture.py` (version `chat-fixture-v1`, seed 172) writes

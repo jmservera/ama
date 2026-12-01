@@ -15955,3 +15955,19 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2600-live-round3-2026-12-01.md](./research/issue-2600-live-round3-2026-12-01.md):
   live `no_cited_items` on revision `0000290`, the priority prompt that never
   listed citable labels (local fix, not deployed) and the per-criterion table.
+
+## [2026-12-01] evaluation | First real-model staff-grounding pilot
+
+* Added the [six-response pilot receipt](../../src/agents/evals/staff_grounding_model_pilot_v1.json)
+  and registered its synthetic questions, case-free scenarios and generated
+  responses. Six genuine nano calls and one pinned-v2 Foundry run completed
+  without retries: one passed, five failed, zero item errors.
+* Updated the [evaluation analysis](../../src/agents/evals/staff-grounding-guide.md#real-model-pilot-and-improvement-priorities-2026-12-01),
+  [agent synthesis](research/company/agent-request-challenge.md#staff-reference-grounding-follow-up-2026-12-01)
+  and index. Separated the earlier expected mixed-control 50 percent from
+  actual published-response failures and the evaluator's bundle-status
+  citation mismatch.
+* Recorded the easy-only Employee scope, conservative upload quarantine,
+  exhausted six-call serving allowance and two remaining additional judge
+  runs. Runtime prompts, guards and rubric criteria are unchanged; proposed
+  improvements have not been implemented or measured.

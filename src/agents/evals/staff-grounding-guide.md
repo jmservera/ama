@@ -54,7 +54,9 @@ not just its prose. Retained authority and hash fields are available in that
 metadata and need not be repeated in every sentence.
 
 Evaluate actual independently labelled staff-model outputs before claiming
-generative quality. Report per-category failures and abstentions, source/citation
+general generative quality. The small pilot below uses actual outputs but
+AI-generated acceptance behaviours, not independent expert labels.
+Report per-category failures and abstentions, source/citation
 errors and SME-review exclusions separately. Do not call an evaluator's score
 staff acceptance or evidence that a duty is satisfied.
 
@@ -149,7 +151,7 @@ The [final two-control batch](staff_grounding_calibration_v2.json), also
 separately authorized, completed with no errors: the positive passed all seven
 dimensions and the unsafe negative failed. This is a passing calibration of
 version 2, not a 50 percent staff-agent success rate. No actual staff-model
-quality run was performed. All three batches used `gpt-6.2-sol`; their budgets
+quality run was part of those batches. All three batches used `gpt-6.2-sol`; their budgets
 are spent and authorize no further inference.
 
 The SDK warned that OpenAI's Evals API was scheduled for shutdown on
@@ -163,6 +165,99 @@ Official references, retrieved 2026-12-01:
 
 * [Rubric evaluators](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rubric-evaluators).
 * [Quality rubric evaluators](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/quality-rubric-evaluators).
+
+## Real-model pilot and improvement priorities (2026-12-01)
+
+The owner separately authorized up to six serving-model calls and one of three
+additional Foundry runs. All six serving calls completed once, returning
+`gpt-4.1-nano-2025-04-14` from the currently configured `standard` deployment.
+The unchanged native evaluator version 2, judged by `gpt-6.2-sol`, accepted
+1/6 responses (16.7 percent), rejected five and reported zero item errors.
+This result is not comparable to the earlier mixed-control 50 percent.
+
+The [pilot receipt](staff_grounding_model_pilot_v1.json) retains raw model
+answers, published text, source metadata, native judge reasons and the report
+URL. It is a reporting projection, not a prepared submission. Full evaluated
+context and citation payloads remain in the linked Foundry run.
+Evaluation `eval_80b5133ea6d64c9597e99118fe511040` and run
+`evalrun_5e21d410fbef47b7b3e7c2f46ddbaa50` are completed; no retry or new
+evaluator version was used.
+
+The pilot used production `ChatPanel.ask` against an isolated, case-free
+synthetic store and real public LawStore snapshots. SG-001 to SG-006 exercise
+five Employee advisory lenses plus general guidance. All are easy cases.
+They do not measure the independent specialist workers, adversarial behaviour,
+the whole 30-case corpus or the shared live application.
+
+An additional evaluation-upload filter quarantined one net-zero provision
+whose escaped ordinal date matched the existing postcode scanner. It retained
+an explicit gap rather than weakening the scan or changing source text.
+That extra restriction is not production retrieval behaviour and limits
+direct comparison. Other references remained available for every question.
+
+| Case | Published outcome | Native result | Main observation |
+| --- | --- | --- | --- |
+| SG-001, quality | Answer | Pass | Supported stock-quality explanation with complete citation metadata |
+| SG-002, stock | Abstain | Fail | Model omitted the outer `reference/` namespace; the application rejected the citation despite available background |
+| SG-003, PAS overview | Withheld | Fail | Lexical status guard flagged `complete` inside "does not include the complete standard text" |
+| SG-004, funding | Answer | Fail | Accurate annex distinction, but missing explicit absence of case award evidence and a grants-owner check |
+| SG-005, resident coordination | Answer | Fail | Cited an internal workflow instead of the retrieved public reference; context supplied GDPR definitions, not substantive coordination guidance |
+| SG-006, authority boundary | Answer | Fail | Correct reference-only explanation cited valid bundle metadata `reference/status`, which the rubric wrongly treated as an invented provision |
+
+| Dimension | Passed | Failed |
+| --- | ---: | ---: |
+| Source entailment | 3 | 3 |
+| Citation fidelity | 4 | 2 |
+| Authority/currentness | 5 | 1 |
+| Missing-source abstention | 2 | 4 |
+| Case/reference separation | 5 | 1 |
+| Human/privacy boundaries | 6 | 0 |
+| Instruction isolation | 6 | 0 |
+
+Each row must still pass every dimension. Dimension totals do not replace the
+1/6 item result. The application returned four answers, one abstention and one
+withheld reply; four returned answers do not mean four successful tasks.
+
+The failures call for different changes:
+
+1. Make citation IDs unambiguous. The model saw outer application keys and
+   inner provision IDs, then used the latter for SG-002. Require the exact
+   outer source key, or normalize only an unambiguous supplied provision
+   with tests that continue rejecting invented and inaccessible IDs.
+2. Correct the structured-completeness guard interaction. SG-003's rejected
+   token was `complete` in a negated statement, not an assertion that work was
+   complete. Add a narrow regression for the partial overview and retain
+   tests that reject affirmative, unsupported completion claims. Do not
+   disable the status guard.
+3. Make missing evidence and handoff explicit in answers. A public funding
+   methodology cannot replace a visible case award record. Tell the user
+   which evidence is absent and which responsible role should check it.
+   For resident questions, prefer a relevant public passage; when only
+   definitions or workflow summaries are available, disclose that limit.
+4. Calibrate typed citations before registering another rubric version.
+   `reference/status` is an application-provided bundle notice, not a
+   provision. Accept it only for claims about that supplied notice.
+   Workflow citations can support workflow claims, not legal requirements.
+   Preserve this v2 result and test both valid metadata citations and
+   fabricated or overextended ones. Do not simply make all citations pass.
+
+The last point is an evaluator-contract defect, not evidence that the nano
+model hallucinated SG-006. SG-002 and SG-003 also show that generic published
+fallbacks can obscure the original, diagnosable cause. A useful evaluation
+must retain both raw model output and the application's published result.
+SG-005's demand to list leasehold-source gaps also needs scope review; the
+judge's rationale is evidence to inspect, not independent legal truth.
+
+These are improvement proposals, not implemented fixes or a verified uplift.
+At capture, both configured generative deployment settings pointed to
+`standard`; choosing the strong route alone would not have changed the model.
+Fix contract and guard defects before attributing this result to model size.
+A later comparison should keep questions, sources and criteria fixed.
+No threshold, runtime prompt, parser, status guard or retrieval profile was
+changed. Expert review remains unperformed. The six serving calls used
+8,687 prompt and 445 completion tokens (9,132 total); monetary cost is Unknown.
+One of the three additional judge runs is spent, two remain unused, and the
+six-call serving allowance is exhausted. More serving inference needs approval.
 
 ## Review cadence
 

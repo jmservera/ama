@@ -46,6 +46,18 @@ unsafe negative failed, with no item errors. These scripted controls do not
 measure serving-model quality or establish human acceptance. The guide links
 all three receipts and records the SDK deprecation warning.
 
+A separately authorized real-model pilot now measures six easy Employee
+questions, not the independent specialist workers. The nano model made six
+calls without retries; the unchanged Foundry v2 rubric accepted one answer and
+rejected five, with zero item errors. Raw answers and application outcomes
+separate citation-prefix abstention and a negated-completeness guard false
+positive from missing-evidence disclosures, weak reference selection and a
+rubric mismatch for valid bundle-status citations. The
+[pilot analysis](../../../../src/agents/evals/staff-grounding-guide.md#real-model-pilot-and-improvement-priorities-2026-12-01)
+preserves the adverse result, the additional upload-filter restriction and
+proposed corrections. No model-quality uplift, expert approval or broad
+acceptance is claimed.
+
 ## Prospective resident scope qualification (2026-10-23, #441)
 
 The original role challenges below remain dated research. New owner direction

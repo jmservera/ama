@@ -14,7 +14,7 @@ ms.date: 2026-12-01
 
 Complete only the named missing independent coverage and assess the two locally
 corrected defects. Preserve original outcomes and validation evidence. Publish
-corrections to the existing PR only after the required full-tier gates pass.
+corrections to the existing PR using the owner's latest CI/CD direction.
 The reference reader remains a separate, owner-selected follow-up after push.
 
 ### What You May Not Know
@@ -97,10 +97,10 @@ Requirements:
 Details:
 * Commit task-owned corrections and original evidence with the authenticated
   privacy-safe email and required coauthor; do not amend owner commits.
-* Fetch main and run the complete local gate with a new short external output
-  path. Verify the receipt against current main immediately before publication.
-  A missing prerequisite, failed receipt or unresolved material finding blocks
-  push; no partial receipt, weakened check or cloud fallback substitutes.
+* The owner explicitly stopped the full local gate on 2026-12-01 and directed
+  reliance on CI/CD for this work. Do not restart it or claim a full receipt.
+  Retain targeted local checks, independent source assessment and exact-head
+  hosted CI results; unresolved required findings still block acceptance.
 * Observe independent exact-head assessment and hosted CI for the new head.
   Gate evidence cannot be reused after source, base, tool or input changes.
 * Push is authorized by the owner request; merge and deployment are not.
@@ -108,10 +108,8 @@ Details:
 * Source and regression corrections belong to P04-T01 so independent coverage
   assesses the finalized implementation before this publication task.
   Generated browser evidence is copied, not manually edited.
-* Full-gate admission requires descent from the reviewed main base. The owner
-  authorized the main merge, now completed without conflicts or ignored-file
-  overwrite. No rebase, force-push, older-base substitution or ignored-file
-  cleanup is authorized.
+* Preserve the completed owner-authorized main merge and the adverse admission
+  evidence. No rebase, force-push or ignored-file cleanup is authorized.
 
 References:
 * [src/README.md](../../../src/README.md).
@@ -138,12 +136,18 @@ Dependencies:
   continuing validation. Response recorded 2026-12-01T21:19:01Z, with fetched
   main `b6ffd4e9a`. Preserve commits and existing ignored files; no rebase,
   force-push or PR merge into main. The earlier ancestry rejection is retained.
+* Latest owner direction: "stop the full gate, we don't need it now, we can
+  rely on the CI/CD". This is a task-specific validation change, not a passing
+  gate or a repository-wide policy change.
 
 ## Planning Readiness and Next Step
 
 P04-T01 is complete. The authorized main merge and merged regressions are
-complete; P04-T02 is ready for the full gate and final exact-head attestation,
-not publication. Private tools are restored. Original research is reused.
+complete. Exact-head attestation at `a39e1d241` found no material merge defect.
+The local gate was interrupted at owner direction. All 31 hosted checks
+succeeded at published `f615fe559`. P04-T02 remains open for later evidence
+publication and applicable current-head review; old-head success does not
+cover new commits.
 
 ## Functional Requirements
 

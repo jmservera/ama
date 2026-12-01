@@ -87,6 +87,19 @@
   ],
   "datasets": [
     {
+      "id": "DS-STAFF-GROUNDING-MODEL-PILOT",
+      "name": "Real-model responses to six synthetic staff-grounding questions",
+      "visibility": "public",
+      "location": "src/agents/evals/staff_grounding_model_pilot_v1.json",
+      "validation": {
+        "root_label": true,
+        "exemption": "Synthetic questions and case-free scenarios with genuine generated answers, public-source metadata and native judge reasons. Not resident records. Source excerpts are omitted from this reporting projection; all scalar scans remain active."
+      },
+      "sources": [],
+      "data_dictionary": "data-dictionary.md#chat-and-assistant-data",
+      "personal_data": "none; no real case or resident data, source excerpts or creator identity"
+    },
+    {
       "id": "DS-STAFF-GROUNDING-NATIVE",
       "name": "AI-generated staff reference-grounding exercises",
       "visibility": "public",

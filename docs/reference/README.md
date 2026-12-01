@@ -25,8 +25,10 @@ The [1 December staff-grounding follow-up](research/company/agent-request-challe
 connects staff prompts to bounded versioned LawStore references and the
 30-case synthetic evaluation corpus. It records why the absent gap-check trace
 did not justify collector changes, and separates the corrected Foundry rubric's
-passing scripted-control calibration from unmeasured serving-model quality and
-the unperformed live smoke.
+passing scripted-control calibration from the six-question nano pilot
+(1/6 accepted), its citation/guard and evaluator-contract defects, and the
+unperformed live smoke. The pilot covers Employee advisory lenses only;
+specialist-worker quality and broader acceptance remain unmeasured.
 
 The [1 December CxO presentation review](../capstone/source/review-2026-12-01.md)
 connects the original five responsibilities to permissioned channels,

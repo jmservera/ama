@@ -7,6 +7,12 @@ ms.date: 2026-12-01
 
 ## Scope and Status
 
+Latest direction: the owner stopped the full local gate and chose CI/CD for
+this work. The process was already stopped by turn abort when explicitly
+checked. Its incomplete external evidence is retained without claiming a pass.
+The owner's concurrent `f615fe559` demo-scale change is committed and pushed;
+it has not been reverted or amended.
+
 P04 only. The original implementation was committed and pushed by the owner at
 `033598888` in PR 2682. FU-1 corrections pass targeted local checks; publication
 still requires the full external gate and exact-head assessment.
@@ -21,8 +27,9 @@ not establish that the remaining gates passed.
 ## Completed Work
 
 P04-T01 is complete for its named boundaries and corrections. P04-T02 remains
-open for the full gate, final exact-head attestation and hosted/publication
-requirements.
+open for current-head independent review and publication requirements.
+All 31 hosted checks passed at `f615fe559`; they do not cover later evidence.
+The local full gate is stopped under the owner's task-specific direction.
 
 ### P04-T01: Bounded independent coverage and retained evidence
 
@@ -136,12 +143,19 @@ without changing scope or approval boundaries.
 
 ## Remaining Work and Follow-Ups
 
-* Finish the full-tier publication checks.
+* Observe CI/CD at any later published head; all 31 checks succeeded at
+  `f615fe559`. Do not restart the local full gate.
 * Independent source comparison and the authorized main merge are complete.
-  Run the full gate on the finalized descendant and retain the earlier blocked
-  admissions. Complete final exact-head attestation; do not select an older
-  base to bypass ancestry admission.
+  Final merged-source attestation at `a39e1d241` found no material merge
+  defect. Retain the earlier blocked/interrupted gate evidence, not a pass.
+  Subsequent owner and pilot-evidence changes are outside that attestation.
 * Preserve original Partial/Defects found assessment and append follow-up
   evidence rather than rewriting the original findings.
 * The owner-selected saved-reference reader waits for grounding completion
   and push. No UI implementation, merge or deployment occurred.
+* The requested actual-model evaluation and improvement analysis are complete:
+  one of six easy Employee responses passed unchanged v2; five failed,
+  none errored. The earlier 50 percent was a mixed scripted-control score.
+  New evidence is validated but not independently reviewed; proposed fixes
+  are not implemented. See the
+  [.copilot-tracking/changes/2026-12-01/grounding-quality-eval-changes.md](grounding-quality-eval-changes.md).
