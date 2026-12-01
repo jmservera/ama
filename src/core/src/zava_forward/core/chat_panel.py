@@ -720,6 +720,13 @@ class ChatPanel:
         elif source is None:
             source = "decision-rules" if model == "workflow-only" else "generative-grounded"
         label = "withheld-unsupported" if kind == "withheld" and text == UNGROUNDED else source
+        observation = telemetry.current()
+        if observation is not None:
+            observation.annotate(
+                answer_origin=ANSWER_ORIGINS.get(source, "workflow_message"),
+                model_kind=telemetry.model_kind(source),
+                model=model if telemetry.model_kind(source) != "none" else None,
+            )
         return dict(
             kind=kind,
             reply=text,

@@ -253,6 +253,8 @@ class AgentWorker:
             "invoke_workflow", parent=parent, capability=message.task["capability"]
         ) as observation:
             result = self._handle(message, limits)
+            if result is not None:
+                telemetry.annotate_envelope(observation, result.envelope)
             if result is None:
                 observation.fail("cancelled", detail="Cancelled:task_claim_lost")
             elif result.failure:
