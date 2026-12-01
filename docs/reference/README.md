@@ -862,7 +862,7 @@ The [fifteenth audit](./research/issue-1288-live-r15-quality-sensor-evidence-202
 
 The [sixteenth audit](./research/issue-1288-live-r16-quality-sensor-evidence-2026-11-29.md) made the first real model call on retained readings (4189 tokens) and fixed a start-up migration defect; criteria 4 and 8 stay unproven.
 
-A [2026-11-27 re-verification](./research/issue-2164-bound-entra-scope-2026-11-27.md) confirms roster-bound Entra staff inherit roster scope and revocation in `assistants.authorize` (delivered by #2274) and adds a bound view_only denial test.
+A [2026-11-27 re-verification](./research/issue-2164-bound-entra-scope-2026-11-27.md) confirms roster-bound Entra staff inherit roster scope and revocation in `assistants.authorize` (delivered by #2274) and adds a bound view_only denial test. A [2026-12-01 note](./research/issue-2164-view-only-core-actors-2026-12-01.md) adds the view_only refusal to the bulk edit, form and resident recorder actors in core.
 
 The [receiver failure diagnosis](./research/issue-2201-live-receiver-failure-2026-11-21.md) records why `job-live-receiver` failed every run and the bounded-window fix; deployment and the store/map proof stay open (#2201).
 
@@ -961,6 +961,8 @@ The [29 November live proof](./research/issue-2202-live-2026-11-29.md) re-proves
 The [30 November live proof](./research/issue-2202-live-2026-11-30.md) re-proves revisions, hardening, charts, gauges, consent, routing (no chat 400 after the deployed audit-retry fix) and 58.9% readings coverage, and fixes the demo preflight so commit-tagged images pass; the rollback drill and job image provenance stay unproven.
 
 The [evening 30 November live proof](./research/issue-2202-live-2026-11-30-r2.md) re-reads revisions, hardening, charts, gauges, consent and routing on the head-commit API image, and records the failing simulator job, stale readings and write-lock stalls as unproven or open items.
+
+The [1 December rollback-target note](./research/issue-2202-live-2026-12-01.md) records the preflight change that names the revision to roll back to, with the live record.
 
 The [second 2026-11-24 live re-proof](./research/issue-2202-live-r2-2026-11-24.md) repeats the revision, hardening, chart, gauge, consent, chat routing and coverage proofs (58.9% of homes with readings), diagnoses one Failed receiver execution at its window edge, records the fix, and corrects the job image digest statement, with a per-criterion table.
 
@@ -1808,6 +1810,7 @@ or infra acceptance claimed.
 | [Issue 1259 archive path regressions, run 7 (#1259)](./research/2026-11-23-ranking-archive-unusable-1259-live-r7.md) | Seven failures before the fix and 110 passing tests on main 342fad401d; live revisions 0000054 and 0000026 do not host the ranking runner; FULL receipt, hosted checks and independent assessment unproven |
 | [Issue 1259 archive path regressions, run 8 (#1259)](./research/2026-11-23-ranking-archive-unusable-1259-live-r8.md) | Real mode-0 parent regression fails before the fix and 111 tests pass; FULL receipt, hosted checks and independent assessment unproven |
 | [Issue 1259 real-filesystem regressions, run 10 (#1259)](./research/2026-11-23-ranking-archive-unusable-1259-live-r10.md) | ENOTDIR, ELOOP and EACCES archive paths added to the runner tests; mutation red; FULL receipt, hosted checks and independent assessment unproven |
+| [Issue 1259 unlistable archive directory, run 12 (#1259)](./research/2026-12-01-ranking-archive-unusable-1259-live-r12.md) | Mode-0 archive directory scenario added to the runner tests; mutation red; criterion 5 unproven |
 | [Coordinator contract criteria (#1204)](./research/coordinator-contract-criteria-1204-live-2026-11-18.md) | Per-sub-claim proven or unproven record for the unticked liveness criterion: instruction text and guard tests proven on main, runtime liveness over all ticks unproven for the demo |
 | [Coordinator tick liveness, real window (#1204)](./research/coordinator-tick-log-real-window-1204-live-2026-11-19.md) | `tools/check-tick-log.py` on 216 real coordinator ticks: 0 violations; closure-batch and approval sub-claims unproven because the schema lacks those fields |
 | [Issue 1204 criteria re-verification (2026-11-23)](./research/issue-1204-live-2026-11-23.md) | Main 461ac3e804 and live revisions 0000054 and 0000026 checked; 11 checker tests pass; criterion 2 stays unproven until a real window uses the new tick fields |

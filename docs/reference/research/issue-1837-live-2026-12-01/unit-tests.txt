@@ -1,0 +1,7 @@
+Rule evaluation unavailable for ZF-1
+.........
+----------------------------------------------------------------------
+Ran 25 tests in 42.249s
+
+OK
+Success: no issues found in 392 source files

@@ -82,6 +82,17 @@ class Preflight(unittest.TestCase):
             "FAIL", pf.check_revisions(FakeAz([rev("a", active=False)]), "g", "a").status
         )
 
+    def test_revisions_name_the_newest_inactive_revision_as_rollback_target(self) -> None:
+        old, newer = rev("a--1", active=False, traffic=0), rev("a--2", active=False, traffic=0)
+        old["properties"]["createdTime"] = "2026-11-01T00:00:00+00:00"
+        newer["properties"]["createdTime"] = "2026-11-20T00:00:00+00:00"
+        result = pf.check_revisions(FakeAz([old, rev("a--3"), newer]), "g", "a")
+        self.assertEqual("PASS", result.status)
+        self.assertIn("rollback target a--2", result.detail)
+        alone = pf.check_revisions(FakeAz([rev("a--1")]), "g", "a")
+        self.assertEqual("PASS", alone.status)
+        self.assertIn("rollback target none", alone.detail)
+
     def test_failed_job_fails_and_no_executions_is_unavailable(self) -> None:
         bad = FakeAz(executions=[{"properties": {"status": "Failed", "startTime": "2026-11-21"}}])
         self.assertEqual("FAIL", pf.check_job(bad, "g", "j").status)

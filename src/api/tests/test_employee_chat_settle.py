@@ -5,6 +5,7 @@ from __future__ import annotations
 import inspect
 import unittest
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from checks.employee_chat_browser_check import late_success, settle_route, wait_for_skills
@@ -119,6 +120,55 @@ class WaitForSkillsTests(unittest.TestCase):
                 self.assertEqual(page.locator("select option").count(), 0)
                 wait_for_skills(page.locator("[role=dialog]"), page.locator("#q"))
                 self.assertEqual(page.locator("select option").count(), 6)
+            finally:
+                browser.close()
+
+
+WIDGET_CSS = (
+    Path(__file__).parents[1] / "src" / "zava_forward" / "api" / "web" / "chat-widget.css"
+).read_text(encoding="utf-8")
+
+DEMO_NOTICE = """
+<div style="width:200px;margin:40px">
+  <div class="chat-widget-warning" style="position:relative">
+    <button type="button" class="chat-widget-warning-sign">!</button>
+    <span id="note" class="chat-widget-demo-note" role="tooltip">{text}</span>
+  </div>
+  <textarea id="q"></textarea>
+</div>
+"""
+
+
+class DemoNoticeBrowserTests(unittest.TestCase):
+    """The hover tooltip outlives a focus move while the pointer rests on it (issue 2190)."""
+
+    def test_notice_needs_the_pointer_to_leave_and_fits_its_container(self) -> None:
+        with sync_playwright() as playwright:
+            try:
+                browser = playwright.chromium.launch()
+            except PlaywrightError as error:
+                self.skipTest(f"Chromium is not installed: {error}")
+            try:
+                page = browser.new_page(viewport={"width": 320, "height": 400})
+                page.set_content(
+                    f"<style>{WIDGET_CSS}</style>" + DEMO_NOTICE.format(text="Demo only. " * 12)
+                )
+                note, sign = page.locator("#note"), page.locator(".chat-widget-warning-sign")
+                self.assertFalse(note.is_visible())
+                sign.hover()
+                self.assertTrue(note.is_visible())
+                page.locator("#q").focus()
+                self.assertTrue(note.is_visible(), "hover alone keeps the notice open")
+                page.mouse.move(0, 0)
+                self.assertFalse(note.is_visible())
+                sign.focus()
+                self.assertTrue(note.is_visible())
+                box = note.bounding_box()
+                self.assertIsNotNone(box)
+                assert box is not None
+                self.assertLessEqual(box["width"], 200 + 1)
+                self.assertGreaterEqual(box["x"], 0)
+                self.assertLessEqual(box["x"] + box["width"], 320)
             finally:
                 browser.close()
 

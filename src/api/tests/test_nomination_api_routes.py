@@ -1065,6 +1065,45 @@ class NominationApiRoutesTests(unittest.TestCase):
                 self.assertIn(key, json.dumps(body))
                 self.assertEqual(self.call_json("/api/cases/ZF-1", "sam")[1], before)
 
+    def test_challenge_open_for_case_outside_the_proposal_is_refused_and_writes_nothing(
+        self,
+    ) -> None:
+        self.assertEqual(
+            self.call_json("/api/cases/ZF-1/resident", "sam", self.nomination_payload())[0], 200
+        )
+        proposal = self.seed_priority_proposal()
+        detail = self.call_json("/api/cases/ZF-1", "sam")[1]
+        target = next(t for t in detail["challenge_targets"] if t["proposal_id"] == proposal["id"])
+        challenge: dict[str, Any] = {
+            "action": "challenge_open",
+            "proposal_id": proposal["id"],
+            "proposal_version": target["proposal_version"],
+            "decision_version": target["decision_version"],
+            "target_kind": "proposal",
+            "channel": "digital",
+            "source": "SYN-CROSS-CASE",
+            "request": "SYN challenge request",
+            "explanation": "SYN challenge explanation",
+            "owner": "sam@example.test",
+            "non_digital_route": "Phone Sam or visit the local housing office",
+            "next_update": "2099-03-03",
+            "hazard_concern": False,
+        }
+        with self.store.lock:
+            for rec in self.store.data["recommendations"]:
+                if rec["id"] == proposal["id"]:
+                    rec["case_ids"] = [c for c in rec.get("case_ids", []) if c != "ZF-2"]
+                    rec["final_items"] = [
+                        i for i in rec.get("final_items") or [] if i["case_id"] != "ZF-2"
+                    ]
+            self.store.save()
+        before = self.call_json("/api/cases/ZF-1", "sam")[1]
+        other_before = self.call_json("/api/cases/ZF-2", "sam")[1]
+        status, body = self.call_json("/api/cases/ZF-2/resident", "sam", challenge)
+        self.assertGreaterEqual(status, 400, body)
+        self.assertEqual(self.call_json("/api/cases/ZF-1", "sam")[1], before)
+        self.assertEqual(self.call_json("/api/cases/ZF-2", "sam")[1], other_before)
+
     def test_route_form_script_posts_json_with_csrf_header_and_page_loads_it(self) -> None:
         self.assertEqual(
             self.call_json("/api/cases/ZF-1/resident", "sam", self.nomination_payload())[0], 200

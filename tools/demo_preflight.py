@@ -71,7 +71,7 @@ def check_revisions(runner: Runner, group: str, app: str) -> Result:
     try:
         rows = _json(
             runner,
-            ["containerapp", "revision", "list", "-g", group, "-n", app, "-o", "json"],
+            ["containerapp", "revision", "list", "-g", group, "-n", app, "--all", "-o", "json"],
         )
     except Exception as exc:  # noqa: BLE001 - any failure is reported
         return Result(name, "FAIL", str(exc))
@@ -83,6 +83,12 @@ def check_revisions(runner: Runner, group: str, app: str) -> Result:
         f"{r.get('name')} {p.get('healthState')}/{p.get('runningState')} {p.get('trafficWeight')}%"
         for r, p in zip([x for x in rows if x.get("properties", {}).get("active")], active)
     ]
+    inactive = [r for r in rows if not r.get("properties", {}).get("active")]
+    inactive.sort(
+        key=lambda r: (str(r.get("properties", {}).get("createdTime") or ""), str(r.get("name"))),
+        reverse=True,
+    )
+    parts.append(f"rollback target {inactive[0].get('name') if inactive else 'none'}")
     healthy = all(p.get("healthState") == "Healthy" for p in active)
     ok = healthy and traffic == 100
     return Result(name, "PASS" if ok else "FAIL", "; ".join(parts))

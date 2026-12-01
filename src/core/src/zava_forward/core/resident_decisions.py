@@ -1643,6 +1643,8 @@ class ResidentDecisionMixin:
         roles = k.RESIDENT_VIEW_ROLES if service else k.RESIDENT_ROLES
         k.require_role(user, roles, "authorised resident-workflow staff")
         actor = identity.verified(user) if identity.is_entra(user) else self.staff.get(user.get("email", "").lower())
+        if actor and actor.get("view_only"):
+            actor = None
         if not actor or any(actor.get(key) != user.get(key) for key in ("role", "name", "code")):
             raise PermissionError("Resident records require a registered named human staff identity.")
         return actor

@@ -72,6 +72,8 @@ def _fresh_actor(store: Any, user: Record) -> Record:
     actor = None
     if identity.is_entra(user):
         actor = identity.verified(user)
+        if actor and actor.get("view_only"):
+            actor = None
     elif isinstance(email, str):
         if hasattr(store, "db"):
             with store.dblock:

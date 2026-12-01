@@ -134,7 +134,9 @@ def extract(archive: bytes, dest: Path) -> Path:
         source = tar.extractfile(member) if member.isreg() else None
         if source is None:
             raise InstallError("actionlint member is not a regular file")
-        data = source.read()
+        data = source.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise InstallError("actionlint member exceeds the size limit")
     dest.mkdir(parents=True, exist_ok=True)
     handle, temporary = tempfile.mkstemp(dir=dest, prefix=".actionlint-")
     try:

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import statistics
@@ -510,13 +511,30 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"| {arm} | {len(item['receipts'])} | {item['span_median']} | "
             f"{item['span_min']} | {item['span_max']} | {item['retries']} |"
         )
+    before_groups = report["before"]["group_wall_median"]
+    after_groups = report["after"]["group_wall_median"]
     lines += [
         "",
         f"Median span delta (after minus before): {report['span_median_delta']} s",
         "",
-        report["note"],
+        "| Group | Before median (s) | After median (s) | Delta (s) |",
+        "| --- | --- | --- | --- |",
     ]
+    for group in sorted(before_groups.keys() & after_groups.keys()):
+        delta = round(after_groups[group] - before_groups[group], 1)
+        lines.append(f"| {group} | {before_groups[group]} | {after_groups[group]} | {delta} |")
+    lines += ["", report["note"]]
     return "\n".join(lines)
+
+
+def gap_seconds(value: str) -> float:
+    try:
+        gap = float(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(f"not a number: {value!r}") from error
+    if not math.isfinite(gap) or gap < 0:
+        raise argparse.ArgumentTypeError(f"must be a finite number of seconds >= 0: {value!r}")
+    return gap
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -525,7 +543,7 @@ def build_parser() -> argparse.ArgumentParser:
     rep = sub.add_parser("report")
     rep.add_argument("receipt", type=Path)
     rep.add_argument("--log", type=Path)
-    rep.add_argument("--gap", type=float, default=5.0)
+    rep.add_argument("--gap", type=gap_seconds, default=5.0)
     sub.add_parser("host-manifest")
     cmp_ = sub.add_parser("compare")
     cmp_.add_argument("--before", nargs="+", required=True)

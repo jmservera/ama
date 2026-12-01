@@ -150,6 +150,16 @@ class ReportTests(unittest.TestCase):
         self.assertEqual((row["runs"], row["seconds"], row["groups"]), (2, 40.0, ["a", "b"]))
         self.assertFalse(row["setup"])
 
+    def test_non_finite_or_negative_gap_is_refused_not_silently_accepted(self) -> None:
+        path = write_receipt(self.root / "a", [("g", 0, 10), ("g", 30, 40)])
+        for value in ("nan", "inf", "-1", "abc"):
+            with self.subTest(gap=value), redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as raised:
+                    run("report", str(path), "--gap", value)
+                self.assertEqual(raised.exception.code, 2)
+        report = json.loads(run("report", str(path), "--gap", "0")[1])
+        self.assertEqual(report["groups"]["g"]["idle_gaps"], [20.0])
+
     def test_missing_or_empty_log_is_refused_not_a_traceback(self) -> None:
         path = write_receipt(self.root / "a", [("g", 0, 10)])
         empty = self.root / "empty.log"
@@ -385,6 +395,8 @@ class CompareTests(unittest.TestCase):
         self.assertIn("| before | 2 | 110.0 | 100.0 | 120.0 | 0 |", out)
         self.assertIn("| after | 2 | 85.0 | 80.0 | 90.0 | 0 |", out)
         self.assertIn("delta (after minus before): -25.0 s", out)
+        self.assertIn("| Group | Before median (s) | After median (s) | Delta (s) |", out)
+        self.assertIn("| g | 110.0 | 85.0 | -25.0 |", out)
         code, out = markdown(self.arm("b", [100]), self.arm("a", [80, 90]))
         self.assertEqual(code, 3)
         self.assertIn("Verdict: NONCOMPARABLE", out)
