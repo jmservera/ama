@@ -426,7 +426,7 @@ _ANNOTATIONS = {
     "prompt_sha256": ("hex", "zf.prompt.sha256"),
     "model": ("detail", "gen_ai.request.model"),
     "response_model": ("detail", "gen_ai.response.model"),
-    "provider": ("detail", "gen_ai.provider.name"),
+    "provider": ("detail", "zf.model.provider"),
     "deployment": ("detail", "zf.model.deployment"),
     "model_kind": ("code", "zf.model.kind"),
     "answer_origin": ("code", "zf.answer.origin"),
@@ -478,15 +478,17 @@ def annotate_envelope(observation: Observation | None, envelope: object) -> None
     """Which model answered an agent task and whether it was generative, from the safe envelope."""
     if observation is None or not isinstance(envelope, dict):
         return
-    source = envelope.get("source")
-    kind = model_kind(source)
-    observation.annotate(
-        model_kind=kind,
-        provider=envelope.get("provider") if kind != "none" else None,
-        deployment=envelope.get("deployment") if kind != "none" else None,
-        response_model=envelope.get("model") if kind != "none" else None,
-        outcome=safe_code(envelope.get("outcome"), "unknown"),
-    )
+    kind = model_kind(envelope.get("source"))
+    observation.annotate(outcome=safe_code(envelope.get("outcome"), "unknown"))
+    if kind != "none":
+        observation.model_call(
+            kind,
+            provider=envelope.get("provider"),
+            deployment=envelope.get("deployment"),
+            model=envelope.get("model"),
+        )
+    else:
+        observation.model_call("none")
 
 
 def current() -> Observation | None:
@@ -515,6 +517,7 @@ class Observation:
     attributes: dict[str, str | int]
     runtime: Runtime | None = field(repr=False)
     _tables: set[str] = field(default_factory=set, repr=False)
+    parent: Observation | None = field(default=None, repr=False)
 
     def fail(self, reason: str = "error", *, detail: str | None = None) -> None:
         error = reason if reason in {"error", "timeout", "cancelled", "rejected"} else "error"
@@ -552,6 +555,30 @@ class Observation:
                 self.span.set_attribute(attribute, value)
             elif kind == "count" and type(value) is int and 0 <= value <= 10**9:
                 self.span.set_attribute(attribute, value)
+
+    def model_call(
+        self,
+        kind: str,
+        *,
+        provider: object = None,
+        deployment: object = None,
+        model: object = None,
+    ) -> None:
+        """The one place a span says which model answered and what kind it is.
+
+        Written on this span and on the enclosing agent invocation, so the invocation shows it too.
+        Request model is the deployment asked for; response model is what the provider returned.
+        """
+        values = dict(
+            model_kind=kind, provider=provider, deployment=deployment, model=deployment,
+            response_model=model,
+        )
+        node: Observation | None = self
+        while node is not None:
+            node.annotate(**values)
+            if node.attributes.get("gen_ai.operation.name") == "invoke_workflow":
+                break
+            node = node.parent
 
     def sources(self, names: Iterable[str]) -> None:
         """Record which case data was supplied to the model, by name only, never by value."""
@@ -713,7 +740,7 @@ def operation(
             ctx = span.get_span_context()
             if ctx.is_valid:
                 span.set_attribute("gen_ai.response.id", f"{ctx.span_id:016x}")
-        observation = Observation(span, attributes, runtime)
+        observation = Observation(span, attributes, runtime, parent=_CURRENT.get())
         token = _CURRENT.set(observation)
         try:
             yield observation

@@ -262,6 +262,11 @@ class Ai:
                 tokens = in_tokens + out_tokens
             except (ValueError, KeyError, TypeError, AttributeError):
                 raise DecisionUnavailable("malformed-response") from None
+            observation.model_call(
+                "decision", provider="microsoft-decision",
+                deployment=os.environ.get("AI_DECISION_DEPLOYMENT", "decision"),
+                model=ai_consumption.bounded_model(result.get("model")),
+            )
             if in_tokens <= 10**12 and out_tokens <= 10**12:
                 observation.usage(in_tokens, out_tokens)
             return dict(model=ai_consumption.bounded_model(result.get("model")), answers=answers, tokens=tokens)
@@ -298,6 +303,10 @@ class Ai:
             try:
                 return self._request_body(deployment, system, user, max_tokens, timeout, temperature, receipt)
             finally:
+                observation.model_call(
+                    "generative", provider="azure-openai", deployment=ai_consumption.safe_identity(deployment),
+                    model=receipt.get("returned_model"),
+                )
                 if usage := receipt.get("usage"):
                     observation.usage(usage["prompt_tokens"], usage["completion_tokens"])
 
