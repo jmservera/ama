@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-01T08:03:43+00:00",
-  "commit": "dc8ce4e423a071cfe9b7712136868c17d16b31dc",
+  "scored_at": "2026-12-01T08:56:22+00:00",
+  "commit": "aa61016a9d194087f13a06c248e52186eab208ac",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46602429920",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46609534239",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "76d3cac386f5c55885758eb6fe65cd61b891440fbcbca0a40e7ce4862e0d220f",
+    "solution-code": "cdd42b5d0d7dff19cd5bcd76ac1b90e32717b263ed5ad2069964fb9b8e7fb152",
     "infrastructure": "79f1f33547967449c837d5519356fb3406023d9e7b3088f735258972ad63068e",
     "capstone-deck": "6daee37277a02b7db26ab7af37efbfef6daed46f2599997238bec319b44f216c",
     "pitch": "81754266b8a1a59b6dcbc31511ea23162b76724fb967705e7985f5164a79a6bc",
@@ -44,40 +44,40 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assistants.py:1612-1625",
-        "src/core/src/zava_forward/core/assistants.py:1663-1675"
+        "src/core/src/zava_forward/core/bulk_edits.py:72-77",
+        "src/core/src/zava_forward/core/resident_decisions.py:1643-1648"
       ],
-      "rationale": "authorize() gains an optional once-memo for raw staff/case row reads, but every role/scope/disabled/area check still runs on every call per the method's own docstring; no check was skipped. Ceiling (5) unchanged."
+      "rationale": "New diff closes a privilege gap: view-only Entra principals with an otherwise-eligible role can no longer act as a fresh/registered human actor in bulk_edits, forms and resident_decisions, and this is covered by a new subTest in test_bulk_edits.py. Current state reinforces the already-maxed contr..."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/api/tests/test_quality_sensors.py:1875-1902",
-        "src/core/tests/test_telemetry.py:347-366"
+        "src/core/README.md:322-412",
+        "src/core/tests/test_sensor_consumer.py:117-260"
       ],
-      "rationale": "New batched-read behaviour ships with a statement-count regression test and a correctness test asserting batched listing views match the single-task view including long history pagination. Ceiling (5) unchanged."
+      "rationale": "New sensor witness-index migration ships with a batched, idempotent migrate_witness_index() plus correctness/plan tests (index-seek verification, pre/post-migration replay) and the README proactively discloses remaining unimplemented design work (history bounding, cross-store replay/consent). Fit..."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/telemetry.py:574-591",
-        "src/core/tests/test_telemetry.py:347-366"
+        "src/core/README.md:322-350",
+        "src/core/src/zava_forward/core/sensor_consumer.py:700-753"
       ],
-      "rationale": "New telemetry.stage() adds span-only, closed-vocabulary timing for the four listing stages (authorize/select/history/views) with its own unit test verifying no metric leakage. Strengthens existing ceiling (5) observability instrumentation; unchanged."
+      "rationale": "README documents a measured production performance incident (trace timings, SQL CPU 81-92% to ~1.5%, live before/after latency 8.249s to ~0.02-0.04s) with a quantified index fix and rollback plan. Strengthens existing performance/observability evidence; ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
         "src/core/src/zava_forward/core/assistants.py:2630-2660"
       ],
-      "rationale": "Diff is a database-access and tracing optimisation for assistant task listing; no AI evaluation harness, metric or eval-manifest content changed. Ceiling (5) unchanged."
+      "rationale": "Diff is a database-access/index optimisation and privilege fix; no AI evaluation harness, metric or eval-manifest content changed. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
         "src/core/src/zava_forward/core/assistants.py:2673-2680"
       ],
-      "rationale": "Changes batch how the existing listing authorizes and reads tasks per capability; no new autonomy, handoff or orchestration pattern is introduced. Ceiling (5) unchanged."
+      "rationale": "Changes batch how the existing listing authorizes/reads tasks and harden identity checks; no new autonomy, handoff or orchestration pattern introduced. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 3,
@@ -109,9 +109,9 @@
     "B6": {
       "score": 4,
       "evidence": [
-        "src/core/README.md:1"
+        "src/core/README.md:322"
       ],
-      "rationale": "Diff is backend database/telemetry code and tests only; no change to the capstone deck or documentation package. Good (4) unchanged."
+      "rationale": "Diff adds a clear, well-structured backend runbook section, but the capstone deck and overall documentation package are unchanged by this diff. Good (4) unchanged."
     },
     "B7": {
       "score": 5,
