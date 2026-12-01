@@ -2166,7 +2166,11 @@ class Assistants:
         elif not self.disabled(db, capability):
             task = self._row(db, tid)
             # The exact evidence is current again, so a never-dispatched stale or disabled task is runnable work.
-            if task["state"] in ("disabled", "stale") and task["attempts"] < self.limits.attempts:
+            if (
+                task["state"] in ("disabled", "stale")
+                and task["attempts"] < self.limits.attempts
+                and (mode != "proactive" or self._requeue_budget(db, tid))
+            ):
                 was = task["state"]
                 task["reason"] = None
                 db.execute(
@@ -2211,6 +2215,20 @@ class Assistants:
             release_denial=denied,
         )
         return tid
+
+    REQUEUE_LIMIT = 3
+
+    def _requeue_budget(self, db, tid):
+        """Whether a background scan may put a refused task back in the queue.
+
+        Each refusal and requeue is an append-only ledger row, so a task the claim keeps refusing must not be
+        re-queued by every scan: after REQUEUE_LIMIT refusals only a person's request revives it."""
+        refusals = db.execute(
+            "SELECT COUNT(*) FROM assistant_events WHERE task_id=? AND "
+            "(body LIKE '%\"kind\":\"disabled\"%' OR body LIKE '%\"kind\":\"stale\"%')",
+            (tid,),
+        ).fetchone()[0]
+        return refusals < self.REQUEUE_LIMIT
 
     def _proactive_recorded(self, db, tid):
         for (body,) in db.execute("SELECT body FROM assistant_events WHERE task_id=?", (tid,)).fetchall():
@@ -4642,7 +4660,14 @@ class Assistants:
             ),
         )
 
+    BACKOFF_CAP = 900.0
+
+    def _bounded_delay(self, base, failures, cap=None):
+        """Exponential back-off from `base` for consecutive failures, capped so a stuck lock never spins."""
+        return min(base * 2 ** max(failures - 1, 0), max(base, cap or self.BACKOFF_CAP))
+
     def _worker(self):
+        failures = idle = 0
         while not self.stop_event.is_set():
             delay = 1
             try:
@@ -4654,27 +4679,40 @@ class Assistants:
                     row = db.execute(query, (now, now)).fetchone()
                 if row:
                     if self.execute(row[0]):
+                        failures = idle = 0
                         continue
+                    # A claim that makes no progress is a write attempt too; ramp the wait instead of polling each second.
+                    idle += 1
+                    delay = self._bounded_delay(1, idle, self.limits.backoff)
+                else:
+                    idle = 0
+                failures = 0
             except Exception as exc:
+                failures += 1
                 LOG.warning(
                     "Retrofit assistant worker failed; manual work remains available; bounded retry pending."
                     " exc=%s cause=%s sqlstate=%s",
                     *failure_cause(exc).values(),
                 )
-                delay = self.limits.backoff
+                delay = self._bounded_delay(self.limits.backoff, failures)
             self.stop_event.wait(delay)
 
     def _scanner(self):
+        failures = 0
         while not self.stop_event.is_set():
+            wait = self.limits.scan_interval
             try:
                 self.scan()
+                failures = 0
             except Exception as exc:
+                failures += 1
+                wait = self._bounded_delay(self.limits.scan_interval, failures)
                 LOG.warning(
                     "Retrofit assistant scan failed; manual work remains available; next bounded scan pending."
                     " exc=%s cause=%s sqlstate=%s",
                     *failure_cause(exc).values(),
                 )
-            self.stop_event.wait(self.limits.scan_interval)
+            self.stop_event.wait(wait)
 
     def start(self):
         if self.threads or not self.sql or not self.limits.valid:
