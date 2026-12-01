@@ -53,7 +53,6 @@ class AiBoundaryTests(unittest.TestCase):
                 c.get(section, {}).pop(field, None)
             for d in c.get("documents", []):
                 d.pop("summary", None)
-                d.pop("summary_from_exception", None)
         ranks = {cid: r["rank"] for cid, r in self.store._ranking().items()}
         return json.dumps(dict(cases=cases, ranks=ranks), sort_keys=True, default=str)
 
@@ -111,13 +110,12 @@ class AiBoundaryTests(unittest.TestCase):
             metadata=change_metadata(self.store, "ZF-1"),
         )
         before = self.controlled()
-        ignored = {"summary", "summary_from_exception"}
-        stored = {k: v for k, v in doc.items() if k not in ignored}
+        stored = {k: v for k, v in doc.items() if k != "summary"}
         for mode in (None, "off"):
             r = self.store.read_document(self.sam, "ZF-1", doc["id"], mode)
             self.assertTrue(r["text"])
             saved = next(d for d in self.store.cases["ZF-1"]["documents"] if d["id"] == doc["id"])
-            self.assertEqual(stored, {k: v for k, v in saved.items() if k not in ignored})
+            self.assertEqual(stored, {k: v for k, v in saved.items() if k != "summary"})
             self.assertEqual(before, self.controlled())
         self.assertTrue(self.store.verify_audit())
 

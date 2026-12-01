@@ -1733,9 +1733,12 @@ class Store(
         if not data or len(data) > self.MAX_BYTES:
             raise ValueError("Files must be between 1 byte and 5 MB.")
         doc_ai_meta = self._clean_doc_ai_metadata(metadata)
-        # Constructed (synthetic) mode: every upload is synthetic data, so mark it safe by default.
-        if not data_protection.actual_mode() and not (
-            {"ai_derivative", "necessity_exception"} & doc_ai_meta.keys()
+        # Demo deployments (constructed mode with ZF_DEMO_SYNTHETIC_UPLOADS=1) hold only
+        # synthetic files, so uploads default to the synthetic-safe derivative.
+        if (
+            os.environ.get("ZF_DEMO_SYNTHETIC_UPLOADS") == "1"
+            and not data_protection.actual_mode()
+            and not ({"ai_derivative", "necessity_exception"} & doc_ai_meta.keys())
         ):
             doc_ai_meta["ai_derivative"] = data_protection.CONSTRUCTED_DERIVATIVE
         kind = kind if kind in self.KINDS else "Other"

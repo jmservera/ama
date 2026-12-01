@@ -576,7 +576,9 @@ class _CrossCapabilityStoreMixin:
     def test_constructed_mode_upload_defaults_to_synthetic_safe_derivative(self) -> None:
         manager = self._staff_for_roles(["Retrofit Programme Manager"])
         meta = {"source": "SYN", "source_version": "v1", "reason": "Synthetic fixture"}
-        with patch.dict(os.environ, {"ZF_DATA_PROCESSING": "constructed"}):
+        with patch.dict(
+            os.environ, {"ZF_DATA_PROCESSING": "constructed", "ZF_DEMO_SYNTHETIC_UPLOADS": "1"}
+        ):
             doc = self.store.add_document(manager, "ZF-1", "a.txt", "EPC", b"Synthetic.", meta)
         test_self: Any = self
         test_self.assertEqual(doc["ai_derivative"], "synthetic_safe")
