@@ -1,7 +1,7 @@
 ---
 title: Current Capstone Pitch Preparation
 description: Audience strategy, current narration route, delivery cues and honest preparation boundaries
-ms.date: 2026-11-30
+ms.date: 2026-12-01
 ms.topic: how-to
 ---
 
@@ -49,7 +49,9 @@ describe the conditional future. Keep one factual core across those registers.
 ## Current Route
 
 The current route is the native "Demo-first pitch" custom show, not physical
-pages 1-27 in sequence. The [speaker script](./speaker-script.md) gives the
+pages 1-27 in sequence. Its 19 selected slides include S13/page 15's agent
+architecture and S06/page 7's fresh repository counts. The
+[speaker script](./speaker-script.md) gives the
 spoken text, deliberate jumps and complete embedded runbook. Demo at 00:30,
 slides again at 02:20, prepared close at 13:00, questions through 15:00.
 B28/page 56 presents measured synthetic usage before S18/page 22's older
@@ -57,8 +59,14 @@ planning scenario. B27/page 55 also speaks "the right model for the right
 task": rules first, a small typed Decision 1.1 `gap_check` model for yes/no
 document questions, the chat model for narrative; see the
 [model-tier comparison](./tokenomics-model-tier-comparison.md#decision-11-gap_check-on-the-main-route-30-november-2623). All non-inference and acceptance-denominator gaps stay
-explicit. See the [27 November review](../source/review-2026-11-27.md) for the
-current claims, source reconciliation and full assessment challenge.
+explicit. The short and extended demos both end with a matched Employee
+assistant conversation in Foundry, showing execution and available usage.
+The [public arXiv paper](https://arxiv.org/abs/2611.38898v1) now carries the
+published exploratory finding; it is not peer-review acceptance.
+See the [1 December review](../source/review-2026-12-01.md) for current claims,
+fresh GitHub queries, deployed model bindings, trace limitations and the full
+assessment challenge. The [27 November review](../source/review-2026-11-27.md)
+retains the earlier evidence and adverse review history.
 
 ### Earlier full-reference route
 
@@ -116,9 +124,14 @@ proposed only near the end of the main presentation, before optional Q&A.
 * On page 14, trace contact, choice and aftercare once; do not read every map cell. Distinguish the pain hypothesis, designed response and actual test.
 * On pages 24-25, pause on "future, not today's product" and "ontology is preview"; explain the benefit in business terms before naming components.
 * Say "historical observation", "source implementation", "proposed" or "not evaluated" where each applies.
-* On page 23, distinguish the registered base from unregistered amendments
-  before describing execution. Credit Isabel's data collection without
-  claiming independent institutional validation or completed analysis.
+* On page 15, trace responsibility, channel, specialist and engine once.
+  Explain that research/coding agents are outside the deployed hierarchy;
+  more logical agents do not create more decision authority.
+* On page 23, lead with the public result and its product lesson. Credit
+  Isabel's data collection and distinguish the registered base from
+  unregistered amendments without claiming institutional independence.
+* End the demo on the matched Foundry turn. Read fields that exist; missing
+  tokens or model identity stay Unknown. Keep the cursor still while speaking.
 * Slow the voice for currencies, denominators, alternatives and unknowns; do not rush caveats after a confident claim.
 * Keep facial expression neutral and attentive during challenge; restate the objection before defending the design.
 * On page 9, concede the earlier wording: the case already reserved approvals.
@@ -166,11 +179,12 @@ Rehearse the actual revised script and under-two-minute hook. Record real
 timings, questions, disagreements, failures and follow-up owners only after
 they occur. A prepared answer is not evidence of live listening or composure.
 
-Current live identity/SQL/model acceptance, reviewer effectiveness,
+Dated live identity, SQL, model-origin drafts, resident sharing and telemetry
+evidence now exist. Fresh full-route acceptance, reviewer effectiveness,
 accessibility and direct human comprehension remain separate gates. The
 scripted chat counterexample is caught by the lexical claim check; unlisted
-paraphrases remain a limitation, and actual-model grounding and competent
-human-review acceptance remain unproved.
+paraphrases remain a limitation, and systematic actual-model grounding and
+competent human-review acceptance remain unproved.
 The earlier general exercise window expired; later narrow task approvals do
 not automatically fund this roadmap or Fabric. No new paid run is authorized here.
 Fresh provider/price checks and original-image reuse provenance remain

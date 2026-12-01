@@ -15885,3 +15885,18 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2599 rai-metrics 24 h window cleared (Refs #2599)
 
 * Added [issue-2599-rai-metrics-24h-window-2026-12-01.md](research/issue-2599-rai-metrics-24h-window-2026-12-01.md) with its evidence folder: live rai-metrics went from blocked to counted as old rows aged out, with no pruning or cap change, and the 24 h table rendered.
+
+## [2026-12-01] update | CxO product presentation, agent architecture and Foundry finale
+
+* Added the [current presentation review](../capstone/source/review-2026-12-01.md)
+  with fresh repository-wide GitHub denominators, selected log/RPI milestones,
+  current model bindings and an unscored challenge against all 20 criteria.
+* Updated the main route to include agent/task architecture and the refreshed
+  delivery snapshot. Both demo cuts now end with matched Foundry conversation
+  execution and available usage. Current trace-content and attribution limits,
+  restored counters and remaining task failures are explicit.
+* Recorded the [public arXiv preprint](https://arxiv.org/abs/2611.38898v1).
+  Preserved scientific results, original reviews, fixed physical slide targets
+  and protected financial evidence. Rebuilt native delivery and generated
+  presenter materials; exact validation and unperformed checks are bound in
+  the [delivery receipt](../capstone/source/validation.json).

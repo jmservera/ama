@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-11-30
+ms.date: 2026-12-01
 ms.topic: overview
 ---
 
@@ -20,6 +20,17 @@ Topic hubs work like the Maps of Content used in personal knowledge
 management: short pages that point to clusters of related material.
 
 ## How to Use This Knowledge Base
+
+The [1 December CxO presentation review](../capstone/source/review-2026-12-01.md)
+connects the original five responsibilities to permissioned channels,
+specialists and task helpers. It separates rules, Decision 1.1 document
+checks and generative drafting, records current nano/mini bindings, refreshes
+the GitHub activity denominators and links the
+[public arXiv preprint](https://arxiv.org/abs/2611.38898v1).
+The main pitch includes the architecture; both demo cuts end with a matched
+Foundry conversation and available usage. Trace arrival is verified by
+metadata queries, while fresh signed-in portal selection and rehearsal
+remain unperformed.
 
 The [Foundry trace-query repair](../../infra/README.md#foundry-trace-queries)
 distinguishes the viewer's query permissions from the project identity's
@@ -51,8 +62,12 @@ The [chat coverage and counter distinction](../../infra/monitoring-runbooks.md#f
 records the separate Employee assistant tracing gap, including selected
 specialists and rules answers after real model attempts. The app's SQL counter
 reconstruction can be blocked while project-tagged Foundry spans are arriving.
-The approved chat instrumentation adds content-free runtime/specialist workflow
-boundaries; its live rollout and final publication evidence are still pending.
+The chat instrumentation now has project-tagged runtime/specialist spans and
+conversation metadata. Current configuration also permits optional redacted
+turn content, so absolute content-free descriptions are superseded. Source
+and serving-model attribution are incomplete; missing usage is Unknown.
+The [1 December reconciliation](../capstone/source/review-2026-12-01.md#demo-review-and-foundry-ending)
+records metadata-only verification and the remaining portal/rehearsal gap.
 
 The [30 November employee-led demo](../capstone/demo/runbook.md#checked-cases-and-readiness-2026-11-30)
 records actual priority cases, the `How to prepare briefings and draft requests`
@@ -61,11 +76,17 @@ Design/Consent evidence, live Employee assistant routing between zero-call
 decision rules and `azure-openai` generation, `#/ai-observability` plus Log
 Analytics logs, sensor freshness, explicit resident AI choices and a signed-in
 contractor's job view and server-side denials. On revision `0000233`, Employee
-assistant and `Read with AI` HTTP 500s were resolved; remaining blockers are
+assistant and `Read with AI` HTTP 500s were resolved; the dated blockers included
 `assistant_releases` task admission, SQL write-lock contention (`18,444 > 10,000`
 `MAX_CHECKPOINT` blocking the 24-hour RAI counter table), `ZF_OTEL_ENDPOINT`
-span export and the resident sensor-sharing save `503`. The 1:50 panel cut and
-fifteen-minute pitch allocation remain unchanged.
+span export and the resident sensor-sharing save `503`. The
+[1 December task pass](./research/issue-2600-live-postdeploy-2026-12-01.md),
+[resident sharing pass](./research/issue-2601-live-2026-12-01.md) and
+[counter recovery](./research/issue-2599-rai-metrics-24h-window-2026-12-01.md)
+supersede the relevant failures: validated funding/document results,
+saved/withdrawn sharing and counted rolling metrics now have dated evidence.
+Priority validation still failed; the counter's 10,000-event limit remains.
+The 1:50 panel cut and fifteen-minute pitch allocation are unchanged.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,
