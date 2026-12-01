@@ -551,6 +551,56 @@ class ScanInvocationEvents(Base):
         self.assertEqual(locked, [])
         run.assert_called_once()
 
+    def test_scans_stop_requeueing_a_task_the_claim_keeps_refusing(self):
+        self.case(lambda c: c["home"].update(epc=None))
+        tid = self.service.scan()["enqueued"][0]
+        kinds = "(body LIKE '%\"kind\":\"disabled\"%' OR body LIKE '%\"kind\":\"requeued\"%')"
+        with patch.object(continuity, "epoch_current", return_value=False):
+            for _ in range(12):
+                self.service.execute(tid)
+                self.service.scan()
+        with self.service.transaction() as db:
+            refused = db.execute(f"SELECT COUNT(*) FROM assistant_events WHERE task_id=? AND {kinds}", (tid,)).fetchone()[0]
+            state = db.execute("SELECT state FROM assistant_tasks WHERE id=?", (tid,)).fetchone()[0]
+        self.assertLessEqual(refused, self.service.REQUEUE_LIMIT)
+        self.assertEqual(state, "disabled")
+
+    def test_worker_and_scanner_back_off_exponentially_on_repeated_failure(self):
+        waits: list[float] = []
+
+        def record(delay):
+            waits.append(delay)
+            if len(waits) == 4:
+                self.service.stop_event.set()
+
+        for target, operation, base in (
+            ("_worker", "_read_connection", self.service.limits.backoff),
+            ("_scanner", "scan", self.service.limits.scan_interval),
+        ):
+            waits.clear()
+            self.service.stop_event.clear()
+            with patch.object(self.service, operation, side_effect=RuntimeError("x")), \
+                    patch.object(self.service.stop_event, "wait", side_effect=record), \
+                    self.assertLogs("zava_forward.core.assistants", level="WARNING"):
+                getattr(self.service, target)()
+            self.assertEqual(waits, [base, base * 2, base * 4, base * 8])
+        self.assertEqual(self.service._bounded_delay(30, 99), self.service.BACKOFF_CAP)
+
+    def test_worker_ramps_the_wait_when_a_claim_makes_no_progress(self):
+        self.case(lambda c: c["home"].update(epc=None))
+        self.service.scan()
+        waits: list[float] = []
+
+        def record(delay):
+            waits.append(delay)
+            if len(waits) == 3:
+                self.service.stop_event.set()
+
+        with patch.object(self.service, "execute", return_value=False), \
+                patch.object(self.service.stop_event, "wait", side_effect=record):
+            self.service._worker()
+        self.assertEqual(waits, [1, 2, 4])
+
 
 class MigrationLockBackoff(unittest.TestCase):
     @staticmethod
