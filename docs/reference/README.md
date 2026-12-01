@@ -1909,6 +1909,7 @@ or infra acceptance claimed.
 | [Issue 2312 frozen evaluation harness (#2312)](./research/issue-2312-eval-harness-2026-11-30.md) | Standalone manifest schema, synthetic example and offline runner; per-criterion proven table |
 | [Issue 2600 release records, role decision and OTLP spans (#2600)](./research/issue-2600-release-records-live-2026-11-30.md) | Live admission needs a named approver; role decision; spans proven; per-criterion table |
 | [Issue 2599 SQL write-lock retry storm (#2599)](./research/issue-2599-sql-write-lock-retry-storm-2026-12-01.md) | Worker and scanner back-off, bounded requeue, agents standby explained; per-criterion table with live items unproven |
+| [Issue 2600 live provisioning, quarantine defect and spans (#2600)](./research/issue-2600-live-provisioning-2026-12-01.md) | Releases found in force, all four tasks dispatch, results quarantined by open suspension despite owner override; fix and per-criterion table |
 | [Issue 2310 anonymous API 401 on revision 0000072 (#2310)](./research/issue-2310-live-2026-11-25-r72.md) | Code and tests pass; live browser-style API calls get 302 from platform auth; per-criterion table |
 | [Issue 2303 live rerun (#2303)](./research/issue-2303-live-2026-11-23/README.md) | Live 500 on revision 0000057, per-criterion table |
 | [Issue 2303 report latency profile and fix (#2303)](./research/issue-2303-report-latency-2026-11-25.md) | Handler profile, evaluation cache, local proof, per-criterion table |

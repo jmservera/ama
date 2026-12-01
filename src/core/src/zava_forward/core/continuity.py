@@ -649,7 +649,7 @@ class ContinuityMixin:
                 with self.lock:
                     late = source == "ai" and (
                         not epoch_current(dict(task=task, continuity_epoch=epoch), self._cont())
-                        or bool(active(self._cont(), task)))
+                        or (bool(active(self._cont(), task)) and not demo_owner_override()))
                     if source == "ai":
                         self.continuity_fence()
                     return publish(late)

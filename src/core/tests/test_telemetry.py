@@ -321,7 +321,10 @@ class TelemetryTests(unittest.TestCase):
         self.assertIn("The funding step.", str(on["gen_ai.output.messages"]))
 
     def test_sql_driver_error_records_number_state_and_scrubbed_message(self) -> None:
-        import mssql_python
+        try:
+            import mssql_python
+        except ModuleNotFoundError:
+            self.skipTest("mssql_python is not installed")
 
         error = mssql_python.ProgrammingError(
             "Driver Error: bad",
@@ -335,9 +338,10 @@ class TelemetryTests(unittest.TestCase):
             (span,) = captured.spans.get_finished_spans()
         attrs = dict(span.attributes or {})
         self.assertEqual(attrs["db.response.status_code"], 208)
-        self.assertIn("dbo.cases", attrs["exception.message"])
-        self.assertNotIn("jane", attrs["exception.message"])
-        self.assertTrue(span.status.description.endswith("sql_208"))
+        message = str(attrs["exception.message"])
+        self.assertIn("dbo.cases", message)
+        self.assertNotIn("jane", message)
+        self.assertTrue(str(span.status.description).endswith("sql_208"))
         self.assertTrue(str(attrs["zf.error.branch"]).startswith("test_telemetry.py"))
 
     def test_unexpected_failure_records_type_branch_and_safe_context_only(self) -> None:

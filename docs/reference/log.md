@@ -15807,3 +15807,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-01] add | Issue 2599 write-lock retry storm (Refs #2599)
 
 * Added [issue-2599-sql-write-lock-retry-storm-2026-12-01.md](research/issue-2599-sql-write-lock-retry-storm-2026-12-01.md): read-only live evidence, bounded back-off and requeue fix, agents standby explained; live latency and rai-metrics criteria unproven until a deploy.
+## [2026-12-01] add | Issue 2600 live provisioning (Refs #2600)
+
+* Added [issue-2600-live-provisioning-2026-12-01.md](research/issue-2600-live-provisioning-2026-12-01.md): releases already in force, four tasks dispatch, results quarantined by the open probe suspension despite the owner override (fixed in `continuity_publish`), spans re-proven; deploy and speaker-script regeneration pending.
