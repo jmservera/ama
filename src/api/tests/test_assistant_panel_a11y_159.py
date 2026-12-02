@@ -1508,7 +1508,9 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             page.keyboard.press("Escape")
             # The first Escape closes the open Chat size panel and keeps the chat open.
             self.assertFalse(
-                page.evaluate("() => document.querySelector('#employee-chat .chat-widget-size').open")
+                page.evaluate(
+                    "() => document.querySelector('#employee-chat .chat-widget-size').open"
+                )
             )
             self.assertEqual(
                 page.evaluate("() => document.activeElement?.textContent"), "Chat size"
@@ -1688,7 +1690,9 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             self.assertIn("Source 1:", sources.inner_text())
             self.assertNotIn(case_id, sources.inner_text())
             self.assertIn(case_id, sources.text_content() or "")
-            self.assertEqual(sources.locator("details summary").first.inner_text(), "Full reference text")
+            self.assertEqual(
+                sources.locator("details summary").first.inner_text(), "Full reference text"
+            )
 
             # Keyboard skill selection: question -> Tab to skill -> ArrowDown -> Shift+Tab.
             page.locator("#employee-chat-question").focus()

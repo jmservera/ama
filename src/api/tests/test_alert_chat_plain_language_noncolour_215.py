@@ -106,7 +106,8 @@ class PlainChatOutcomeTests(unittest.TestCase):
 
     def test_home_chat_failure_says_unavailable_with_owner_and_next_action(self) -> None:
         self.assertEqual(
-            2, len(re.findall(r"ui\.fail\(`[^`]*Chat unavailable: .* Owner: .* Next action: ", CHAT))
+            2,
+            len(re.findall(r"ui\.fail\(`[^`]*Chat unavailable: .* Owner: .* Next action: ", CHAT)),
         )
         self.assertIn('class: "chat-widget-error"', WIDGET)
         self.assertIn('role: "alert"', WIDGET)

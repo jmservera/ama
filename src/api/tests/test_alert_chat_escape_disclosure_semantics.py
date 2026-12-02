@@ -33,7 +33,8 @@ class ChatPanelDisclosureTests(unittest.TestCase):
         self.assertRegex(
             WIDGET,
             r'root\.addEventListener\("keydown", event => \{\s*'
-            r'if \(event\.key === "Escape"\) \{\s*event\.preventDefault\(\);[\s\S]*?\n\s+hide\(\);\s*\}',
+            r'if \(event\.key === "Escape"\) \{\s*event\.preventDefault\(\);'
+            r"[\s\S]*?\n\s+hide\(\);\s*\}",
         )
         hide_body = _function(WIDGET, "hide", "function open")
         # A docked panel hides the launcher, so it is revealed before it takes focus.

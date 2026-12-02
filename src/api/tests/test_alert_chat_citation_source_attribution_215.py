@@ -117,7 +117,9 @@ class SourceKindTagTests(unittest.TestCase):
         body = CHAT[start : CHAT.index("function attribution(", start)]
         for tag in ("Workflow rule", "Decision rule", "Case record"):
             self.assertIn(tag, body)
-        self.assertIn("return `[${sourceKind(source)}] ${String(source.id || \"\")}: ${source.text}`;", body)
+        self.assertIn(
+            'return `[${sourceKind(source)}] ${String(source.id || "")}: ${source.text}`;', body
+        )
         self.assertIn("return `Source ${index + 1}: ${sourceKind(source)}`;", body)
 
     def test_lookup_citations_state_status_dates_and_the_no_source_case(self) -> None:
