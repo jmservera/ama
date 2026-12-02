@@ -413,6 +413,12 @@ is `https://github.com/users/jmservera/projects/7` (view 2); the project owner
 is `jmservera` and the project number is `7`. Board writes change only the
 Status field of items for issues in this run's set.
 
+* `gh project` and `gh issue` board calls use the GraphQL API, which has its own
+  rate limit; see
+  [rate limits and query limits](https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api).
+  When it is exhausted, use REST (`gh api repos/{owner}/{repo}/...`) for issue,
+  PR and check reads, cache the board snapshot, batch item edits, and retry the
+  board write after the limit resets instead of treating it as a blocker.
 * Needs the `project` token scope. Run `gh auth status`; when it is missing,
   run `gh auth refresh -s project` once. If that cannot be completed, record
   "project board not updated" as a ledgered blocker for the owner and continue
