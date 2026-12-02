@@ -106,7 +106,14 @@ const employeeChat = (() => {
     if (!receipt) return "";
     const tokens = receipt.tokens && Number.isInteger(receipt.tokens.total_tokens) ? receipt.tokens.total_tokens : "Unknown";
     return `Model calls: ${receipt.model_calls}. Tokens: ${tokens}. Outcome: ${receipt.outcome}. Cost: ${receipt.cost}. `
-      + (Number.isInteger(receipt.thread_turns_used) ? `Questions in this conversation: ${receipt.thread_turns_used} of ${receipt.thread_turn_limit}. ` : "");
+      + (Number.isInteger(receipt.thread_turns_used) ? `Questions in this conversation: ${receipt.thread_turns_used} of ${receipt.thread_turn_limit}. ` : "")
+      + groundingNote(receipt);
+  }
+  function groundingNote(receipt) {
+    const ids = Array.isArray(receipt.grounding_sources) ? receipt.grounding_sources : [];
+    if (!ids.length) return "";
+    const store = receipt.grounding_store || {};
+    return `Grounded on reference documents: ${ids.join(", ")}. Content hashes: ${ids.map(id => String(store[id] || "unknown").slice(0, 12)).join(", ")}. `;
   }
   async function open() {
     if (widget) { widget.open(); return; }

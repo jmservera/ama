@@ -16043,3 +16043,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [the gate table](./research/issue-2701-demo-bypassed-gates.md): release admission for the demo profile
   with a named placeholder owner, the gates left as they were, and the post-demo customer decisions.
+
+## [2026-12-02] add | Issue 2697 rules-fallback grounding (Refs #2697)
+
+* Added [issue-2697-grounding-2026-12-02.md](./research/issue-2697-grounding-2026-12-02.md): reference citations and
+  receipt fields for rules answers, local evidence and the per-criterion table. The live check awaits deployment.

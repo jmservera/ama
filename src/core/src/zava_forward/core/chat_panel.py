@@ -65,7 +65,11 @@ from zava_forward.core.reference_grounding import (
     INSTRUCTIONS as REFERENCE_INSTRUCTIONS,
 )
 from zava_forward.core.reference_grounding import (
+    TOPICS as REFERENCE_TOPICS,
+)
+from zava_forward.core.reference_grounding import (
     ReferenceProvider,
+    attach_snapshot,
     citation_sources,
     visible_notice,
 )
@@ -1063,6 +1067,28 @@ class ChatPanel:
         pool = {**scoped, **WORKFLOW_RULES}
         return redact(body)[0], g_cites, {k: v for k, v in pool.items() if k in g_cites}
 
+    def _ground_rules(
+        self, skill: object, text: str, cites: list[str], sources: dict[str, str]
+    ) -> tuple[str, list[str], dict[str, str], dict[str, str]]:
+        """Add openable reference citations for the skill's allowed topics to a rules answer."""
+        if self.references is None or not isinstance(skill, str) or skill not in REFERENCE_TOPICS:
+            return text, cites, sources, {}
+        # The topic's own query, so a rules answer always offers its topic documents.
+        bundle = self.references(skill, "")
+        if not bundle["sources"]:
+            return text, cites, sources, {}
+        added = attach_snapshot(dict(citations={}, unknowns=[]), bundle)["citations"]
+        texts = citation_sources(bundle)
+        grounded = {f"reference/{s['id']}": s["content_hash"] for s in bundle["sources"]}
+        new = [k for k in added if k not in cites]
+        merged = [*cites, *new]
+        return (
+            visible_notice(text, merged),
+            merged,
+            {**sources, **{k: texts[k] for k in new}},
+            grounded,
+        )
+
     def _repair(
         self,
         system: str,
@@ -1325,6 +1351,8 @@ class ChatPanel:
         receipt["thread_turns_used"] = min(prior_turns + 1, limits["turns_per_thread"])
         over_limit = limits["calls_per_request"] < 1 or prior_turns >= limits["turns_per_thread"]
 
+        ref_hashes: dict[str, str] = {}
+
         def finish(
             kind: str,
             text: str,
@@ -1403,6 +1431,11 @@ class ChatPanel:
             )
             if routing:
                 reply["routing"] = routing
+            reference_ids = [c for c in cites if c.startswith("reference/") and c in ref_hashes]
+            receipt["grounding_sources"] = [c.removeprefix("reference/") for c in reference_ids]
+            receipt["grounding_store"] = {
+                c.removeprefix("reference/"): ref_hashes[c] for c in reference_ids
+            }
             _annotate_exchange(spans, masked, text, sources, receipt)
             return reply
 
@@ -1451,6 +1484,9 @@ class ChatPanel:
             )
             if reference_bundle is not None:
                 sources = {**sources, **citation_sources(reference_bundle)}
+                ref_hashes.update(
+                    {f"reference/{s['id']}": s["content_hash"] for s in reference_bundle["sources"]}
+                )
             kept = [
                 m
                 for m in thread["messages"]
@@ -1726,6 +1762,9 @@ class ChatPanel:
                     for key, value in {**grounded, **WORKFLOW_RULES}.items()
                     if key in cites
                 }
+        if kind == "answer" and model_name == "workflow-only" and case_id and cites:
+            text, cites, sources, grounded = self._ground_rules(skill, text, cites, sources)
+            ref_hashes.update(grounded)
         if kind == "answer" and references_omitted:
             text += "\n\n" + REFERENCE_LIMIT_NOTE
         return finish(kind, text, cites, model_name, source)
