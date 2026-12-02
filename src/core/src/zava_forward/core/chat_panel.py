@@ -1503,7 +1503,8 @@ class ChatPanel:
                 else None
             )
             if (
-                reference_bundle is not None
+                self.references is not None
+                and reference_bundle is not None
                 and not reference_bundle["sources"]
                 and (not isinstance(skill, str) or skill == GENERAL)
             ):

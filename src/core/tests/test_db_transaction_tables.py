@@ -4,15 +4,15 @@ from zava_forward.core.assistants import _SQL_TABLE, _TableTrace
 
 
 class TableTraceTests(unittest.TestCase):
-    def test_tables_recorded_from_statements(self):
-        seen = []
+    def test_tables_recorded_from_statements(self) -> None:
+        seen: list[str] = []
 
         class Obs:
-            def tables(self, names):
+            def tables(self, names: list[str]) -> None:
                 seen.extend(names)
 
         class Db:
-            def execute(self, sql, *a):
+            def execute(self, sql: str, *a: object) -> str:
                 return "ok"
 
         t = _TableTrace(Db(), Obs())
@@ -26,7 +26,7 @@ class TableTraceTests(unittest.TestCase):
 
 
 class InheritedContextTests(unittest.TestCase):
-    def test_child_span_carries_conversation_id(self):
+    def test_child_span_carries_conversation_id(self) -> None:
         from zava_forward.core import telemetry
 
         with telemetry.operation("invoke_workflow", capability="funding-evidence") as parent:

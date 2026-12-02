@@ -74,16 +74,16 @@ _SQL_TABLE = re.compile(r"\b(?:FROM|JOIN|INTO|UPDATE|MERGE\s+INTO)\s+\[?([A-Za-z
 class _TableTrace:
     """Connection proxy that reports the tables each statement touches to the active span."""
 
-    def __init__(self, db, observation):
+    def __init__(self, db: Any, observation: Any) -> None:
         self._db = db
         self._observation = observation
 
-    def execute(self, sql, *args, **kwargs):
+    def execute(self, sql: Any, *args: Any, **kwargs: Any) -> Any:
         if isinstance(sql, str):
             self._observation.tables(_SQL_TABLE.findall(sql))
         return self._db.execute(sql, *args, **kwargs)
 
-    def __getattr__(self, name):
+    def __getattr__(self, name: str) -> Any:
         return getattr(self._db, name)
 
 

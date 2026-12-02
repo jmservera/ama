@@ -278,7 +278,7 @@ def assert_state_cue(target: Any, border_style: str) -> None:
 
 
 def check_plain_empty_states(page: Page) -> None:
-    """Empty states always show their explanation, AI notice and safety route, with no mode toggle."""
+    """Empty states always show their explanation, AI notice and safety route; no toggle."""
     from playwright.sync_api import expect
 
     alerts = page.locator("#regulatory-alerts")
