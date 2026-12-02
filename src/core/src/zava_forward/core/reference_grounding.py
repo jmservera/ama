@@ -79,8 +79,6 @@ TOPICS = {
         ),
     ),
 }
-# Only these saved copies may be read whole; other register sources stay excerpt-only.
-DISPLAYABLE_SOURCES = frozenset(sid for _, allowed in TOPICS.values() for sid in allowed)
 LINK_HOSTS = (
     "www.gov.uk",
     "www.legislation.gov.uk",

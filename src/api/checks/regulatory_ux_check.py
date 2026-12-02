@@ -197,7 +197,7 @@ def check_refresh_focus(page: Page, fixture: RegulatoryApi) -> None:
     alerts = page.locator("#regulatory-alerts")
     refresh = page.get_by_role("button", name="Refresh alerts", exact=True)
     status = alerts.locator(":scope > p[role=status]")
-    toggle = page.locator("#alerts-plain-mode")
+    elsewhere = page.get_by_role("tab", name="AI assistance", exact=False)
 
     def settled() -> None:
         expect(refresh).to_be_enabled()
@@ -232,7 +232,7 @@ def check_refresh_focus(page: Page, fixture: RegulatoryApi) -> None:
     pattern = "**/api/law/alerts*"
     page.route(pattern, lambda route: held.append(route))
     try:
-        for moved_to in ("toggle", "text"):
+        for moved_to in ("control", "text"):
             press_refresh()
             for _ in range(100):
                 if held:
@@ -241,15 +241,15 @@ def check_refresh_focus(page: Page, fixture: RegulatoryApi) -> None:
             assert held, "Refresh alerts request was not issued"
             expect(status).to_contain_text("Loading role-scoped alerts")
             expect(refresh).to_be_disabled()
-            if moved_to == "toggle":
-                toggle.focus()
+            if moved_to == "control":
+                elsewhere.focus()
             else:
                 page.locator("#regulatory-alerts-title").click()
             held.pop().continue_()
             expect(status).to_contain_text("visible alerts")
             settled()
-            if moved_to == "toggle":
-                expect(toggle).to_be_focused()
+            if moved_to == "control":
+                expect(elsewhere).to_be_focused()
             else:
                 expect(refresh).not_to_be_focused()
     finally:
@@ -278,13 +278,12 @@ def assert_state_cue(target: Any, border_style: str) -> None:
 
 
 def check_plain_empty_states(page: Page) -> None:
-    """Extra notes toggle in empty states without hiding safety or status."""
+    """Empty states always show their explanation, AI notice and safety route; no toggle."""
     from playwright.sync_api import expect
 
     alerts = page.locator("#regulatory-alerts")
     explanation = alerts.locator(":scope > .regulatory-coverage-explanation")
     status = alerts.locator(":scope > p[role=status]")
-    toggle = page.locator("#alerts-plain-mode")
     refresh = page.get_by_role("button", name="Refresh alerts", exact=True)
     pattern = "**/api/law/alerts*"
     held: list[Any] = []
@@ -293,32 +292,23 @@ def check_plain_empty_states(page: Page) -> None:
     def assert_toggle(text: str) -> None:
         expect(explanation).to_contain_text(text)
         expect(explanation).to_be_visible()
-        original_status = status.inner_text()
-        keyboard_activate(page, "#alerts-plain-mode", "Space")
-        expect(explanation).not_to_be_visible()
-        expect(alerts.locator(".regulatory-mode-state")).to_have_text(
-            "Plain-language explanations are hidden."
-        )
+        expect(explanation).not_to_contain_text("In plain words")
         expect(status).to_be_visible()
-        expect(status).to_have_text(original_status)
+        expect(alerts.locator(".regulatory-ai-notice")).to_have_text(
+            "This explanation is AI generated."
+        )
         expect(alerts.locator(".notice")).to_be_visible()
-        expect(alerts.locator(".regulatory-guidance")).to_be_visible()
-        expect(toggle).to_be_focused()
-        keyboard_activate(page, "#alerts-plain-mode", "Space")
-        expect(explanation).to_be_visible()
+        expect(alerts.locator("input[type=checkbox]")).to_have_count(0)
+        expect(alerts.locator(".regulatory-mode, .regulatory-guidance")).to_have_count(0)
 
     try:
         page.evaluate("me.services.law_alerts = false")
         refresh.press("Enter")
         expect(status).to_contain_text("the law store is not loaded")
         expect(alerts.locator("article")).to_have_count(0)
-        assert_toggle("no rules available")
-        # Refresh must not reset the person's chosen mode.
-        keyboard_activate(page, "#alerts-plain-mode", "Space")
+        assert_toggle("has no rules available")
         refresh.press("Enter")
-        expect(explanation).not_to_be_visible()
-        expect(toggle).not_to_be_checked()
-        keyboard_activate(page, "#alerts-plain-mode", "Space")
+        expect(explanation).to_be_visible()
         page.evaluate("me.services.law_alerts = true")
 
         page.route(pattern, lambda route: held.append(route))
@@ -333,7 +323,7 @@ def check_plain_empty_states(page: Page) -> None:
         )
         expect(status).to_contain_text("0 visible alerts")
         expect(alerts.locator("article")).to_have_count(0)
-        assert_toggle("there are no alerts you can see")
+        assert_toggle("There are no alerts you can see")
 
         refresh.press("Enter")
         expect(status).to_contain_text("Loading role-scoped alerts")
@@ -345,7 +335,7 @@ def check_plain_empty_states(page: Page) -> None:
         )
         expect(status).to_contain_text("Alert coverage unknown")
         expect(refresh).to_be_enabled()
-        assert_toggle("service could not return")
+        assert_toggle("The service could not return")
     finally:
         page.unroute(pattern)
         for route in held:
@@ -353,7 +343,7 @@ def check_plain_empty_states(page: Page) -> None:
         page.evaluate("flag => { me.services.law_alerts = flag; }", shown)
     refresh.press("Enter")
     expect(status).to_contain_text("visible alerts")
-    assert_toggle("alerts below show recorded checks")
+    assert_toggle("The alerts below show recorded checks")
 
 
 def keyboard_walk(page: Page, selector: str) -> None:
@@ -474,19 +464,25 @@ def run(axe_path: Path | None) -> dict[str, Any]:
             expect(alerts.locator(".notice")).to_be_visible()
             scan(page, axe, reports, "alert-collapsed-chat", strict_contrast=True)
 
-            keyboard_activate(page, "#alerts-plain-mode", "Space")
-            expect(alerts.locator(".plain-explanation").first).not_to_be_visible()
-            expect(alerts.locator(".regulatory-alert .plain-explanation")).not_to_be_visible()
+            expect(alerts.locator("input[type=checkbox]")).to_have_count(0)
+            expect(alerts.locator(".regulatory-mode, .regulatory-guidance")).to_have_count(0)
+            expect(alerts).not_to_contain_text("Plain-language explanations")
+            expect(alerts).not_to_contain_text("In plain words")
+            expect(alerts).not_to_contain_text("DPO")
+            expect(alerts.locator(".regulatory-ai-notice")).to_have_text(
+                "This explanation is AI generated."
+            )
             expect(alerts.locator(".regulatory-plain-summary")).to_be_visible()
-            keyboard_activate(page, "#alerts-plain-mode", "Space")
             expect(alerts.locator(".plain-explanation").first).to_be_visible()
             expect(alerts.locator(".regulatory-alert .plain-explanation")).to_be_visible()
             check_plain_empty_states(page)
             # Real sequential Tab and reverse traversal, not only programmatic focus.
+            last_link = alerts.locator("a, button").filter(has_not_text="Refresh alerts").last
+            last_link.focus()
             page.keyboard.press("Tab")
-            expect(alerts.locator("a").first).to_be_focused()
+            expect(page.get_by_role("button", name="Refresh alerts", exact=True)).to_be_focused()
             page.keyboard.press("Shift+Tab")
-            expect(page.locator("#alerts-plain-mode")).to_be_focused()
+            expect(last_link).to_be_focused()
             page.get_by_role("tab", name="AI assistance", exact=False).press("Enter")
             keyboard_activate(page, "#chat-panel > summary")
             disclaimer = page.locator("#chat-panel > summary + p.muted")
@@ -552,7 +548,7 @@ def run(axe_path: Path | None) -> dict[str, Any]:
             )
             scan(page, axe, reports, "cited-answer", strict_contrast=True)
             scan_mid_fade(page, axe, reports, "cited-answer-fade")
-            doubt = chat.locator(".regulatory-turn button").first
+            doubt = chat.locator(".regulatory-turn > button.alt").last
             doubt.focus()
             page.keyboard.press("Enter")
             expect(chat.locator(":scope > p[role=status]")).to_contain_text("exercise inbox")
@@ -642,7 +638,9 @@ def run(axe_path: Path | None) -> dict[str, Any]:
             expect(conflict).to_contain_text("Lookup status: conflict")
             expect(conflict.locator("blockquote")).to_have_count(2)
             expect(conflict).to_contain_text("Turn sent to Juan Manuel Servera's exercise inbox")
-            expect(conflict.locator("button")).to_have_attribute("aria-disabled", "true")
+            expect(conflict.locator(":scope > button.alt")).to_have_attribute(
+                "aria-disabled", "true"
+            )
             expect(page.locator("#regulatory-usage")).to_contain_text("1 conflicts")
             inbox = fixture.call("/api/chat/regulatory/inbox", email="exercise-owner@example.test")[
                 1
@@ -689,15 +687,19 @@ def run(axe_path: Path | None) -> dict[str, Any]:
                 )
                 assert response.ok, role
                 open_home(page, fixture.base)
-                expect(alerts.locator(".regulatory-guidance")).to_contain_text(text)
-                expect(alerts).to_contain_text("For everyone handling data")
+                expect(alerts.locator(".regulatory-guidance")).to_have_count(0)
+                expect(alerts).not_to_contain_text("For everyone handling data")
+                # Role notes stay in the cited lookup panel, not the alerts panel.
+                lookup_notes = page.locator("#regulatory-chat .regulatory-guidance")
+                expect(lookup_notes).to_contain_text(text)
+                expect(lookup_notes).to_contain_text("For everyone handling data")
                 if role == "Building Safety Liaison":
-                    expect(alerts.locator(".regulatory-guidance")).to_contain_text(
+                    expect(lookup_notes).to_contain_text(
                         "only an authorised human can make a restart decision "
                         "for stopped retrofit work."
                     )
                 if role == "Quality Inspector":
-                    expect(alerts.locator(".regulatory-guidance")).to_contain_text(
+                    expect(lookup_notes).to_contain_text(
                         "Licensed PAS 2035 text and contract incorporation are unverified."
                     )
                 if role == "Quality Inspector":

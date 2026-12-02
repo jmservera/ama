@@ -229,8 +229,21 @@ class PlainLanguageModeRegions(unittest.TestCase):
     def test_alerts_panel_keeps_exactly_one_role_status_node(self):
         panel = self.CHAT[self.CHAT.index("function regulatoryAlertsPanel") : self.CHAT.index("const lookupMeanings")]
         self.assertEqual(panel.count('role: "status"'), 1)
-        self.assertEqual(self.CHAT.count('regulatoryPlainMode(root, "alerts-plain-mode")'), 1)
+        self.assertEqual(self.CHAT.count('regulatoryPlainMode(root, "alerts-plain-mode")'), 0)
         self.assertEqual(self.CHAT.count('regulatoryPlainMode(root, "chat-plain-mode")'), 1)
+
+    def test_alerts_panel_has_no_checkbox_notes_block_or_prefix_and_always_shows_explanations(self):
+        panel = self.CHAT[self.CHAT.index("function regulatoryAlertsPanel") : self.CHAT.index("const lookupMeanings")]
+        for gone in ("regulatoryPlainMode", "regulatoryGuidance", "checkbox", "In plain words", "DPO"):
+            self.assertNotIn(gone, panel)
+        self.assertIn('class: "card regulatory plain-language"', panel)
+        self.assertEqual(panel.count("This explanation is AI generated."), 1)
+        self.assertIn("regulatorySources(alert.citations, false)", panel)
+        # The cited lookup panel keeps its own toggle, notes block and prefixed copy.
+        lookup = self.CHAT[self.CHAT.index("function regulatoryChatPanel") :]
+        self.assertIn('regulatoryPlainMode(root, "chat-plain-mode")', lookup)
+        self.assertIn("regulatoryGuidance(me.user.role)", lookup)
+        self.assertIn("In plain words: the lookup found nothing it can show.", self.CHAT)
 
     def test_plain_language_flag_is_sent_to_each_chat_endpoint(self):
         self.assertNotIn("plain_language: plainMode.checked", self.CHAT)  # employee chat has no extra tab stop

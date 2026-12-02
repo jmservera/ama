@@ -378,7 +378,7 @@ class ViewerTests(LawBase):
         self.assertEqual(self.get("/api/law/search?q=leasehold")[1]["no_source_held"][0]["id"], "gap-leasehold")
         self.assertEqual(self.get("/api/law/sources/nope")[0], 404)
 
-    def test_document_route_is_role_gated_allowlisted_and_verified(self):
+    def test_document_route_is_role_gated_and_verified(self):
         pid = "pas-2035-bsi-overview@v1%230002"
         status, doc = self.get(f"/api/law/documents/{pid}")
         self.assertEqual(status, 200)
@@ -387,9 +387,9 @@ class ViewerTests(LawBase):
         self.assertIsNotNone(doc["cited"])
         self.assertIn("current legal applicability is not verified", doc["notice"])
         self.assertTrue(doc["official_url"].startswith("https://"))
-        status, body = self.get("/api/law/documents/mees-consultation-2025@v1%230001")
-        self.assertEqual(status, 403)
-        self.assertIn("excerpt", body["error"])
+        for source in ("mees-consultation-2025", "awaabs-law-phase-2-guidance-2026"):
+            status, other = self.get(f"/api/law/documents/{source}@v1%230001")
+            self.assertEqual((status, other["source_id"]), (200, source))
         self.assertEqual(self.get("/api/law/documents/pas-2035-bsi-overview@v9%230001")[0], 404)
         blob = next((Path(self.tmp.name) / "blobs" / "pas-2035-bsi-overview").glob("v1-*.md"))
         blob.chmod(0o644)

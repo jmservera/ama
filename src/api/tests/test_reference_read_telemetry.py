@@ -115,16 +115,15 @@ class DocumentRouteTests(test_lawstore.LawBase):
         except urllib.error.HTTPError as e:
             return e.code
 
-    def test_popup_reads_and_refusals_are_recorded_under_the_request(self):
+    def test_popup_reads_are_recorded_under_the_request(self):
         with capture_telemetry() as captured:
             self.assertEqual(self.get("/api/law/documents/pas-2035-bsi-overview@v1%230002"), 200)
-            self.assertEqual(self.get("/api/law/documents/mees-consultation-2025@v1%230001"), 403)
+            self.assertEqual(self.get("/api/law/documents/mees-consultation-2025@v1%230001"), 200)
         by_outcome = [
             (s.attributes["zf.reference.kind"], s.attributes.get("zf.outcome"))
             for s in reads(captured)
         ]
         self.assertIn(("document", None), by_outcome)
-        self.assertIn(("document", "refused"), by_outcome)
         parented = [s for s in reads(captured) if s.parent is not None]
         self.assertTrue(parented)
 

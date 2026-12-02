@@ -43,9 +43,7 @@ def run_browser(base: str) -> None:
             sources = page.evaluate("async () => (await api('/api/law/sources')).sources || []")
             candidates = [s["source_id"] if "source_id" in s else s.get("id") for s in sources]
             check("saved reference sources are available", bool(candidates))
-            from zava_forward.core.reference_grounding import DISPLAYABLE_SOURCES
-
-            source_id = next(c for c in candidates if c in DISPLAYABLE_SOURCES)
+            source_id = candidates[0]
             detail = page.evaluate("async id => await api('/api/law/sources/' + id)", source_id)
             pid = (detail.get("provisions") or detail.get("sections") or [{}])[0].get(
                 "id"

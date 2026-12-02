@@ -118,6 +118,8 @@ The [issue 2697 grounding note](./research/issue-2697-grounding-2026-12-02.md) r
 reference citations and receipt fields added to rules answers.
 The [issue 2705 note](./research/issue-2705-live-2026-12-02.md) records the case Documents
 tab changes: result placement, gap-check wording and official reference links.
+The [issue 2738 note](./research/issue-2738-alerts-ai-notice-2026-12-02.md) records the
+Regulatory alerts panel change: no plain-language checkbox or role notes, an AI-generated notice.
 The [issue 2713 note](./research/issue-2713-live-2026-12-02.md) records why conversation
 CT-2c0189a6fa5a4fb4 had no `db.transaction` and why reference reads were silent, and the
 `reference.read` spans added.
@@ -1921,6 +1923,7 @@ or infra acceptance claimed.
 | [Capstone pitch model-tier comparison, ninth pass (#435)](./research/capstone-pitch-435-live-2026-11-24.md) | Decision model versus small GPT model versus large LLM for yes/no document checks with dated public sources and evidence labels, slide 22 lead-in placement and computed timing; no saving claimed, mentor and timed rehearsal unproven |
 | [Capstone Tokenomics slide B28 and per-criterion status (#435)](./research/capstone-pitch-435-live-2026-11-25.md) | Owner-directed appendix slide B28 added to the capstone deck (56 slides), validation by reload and render, manifest drift and unproven criteria stated | 2026-11-25 |
 | [Grounding document popup evidence (#2693)](./research/2026-12-02-issue-2693-grounding-document-popup-evidence.md) | Role-scoped whole-document route, safe Markdown reader, local tests and Playwright proof for R1-R3 and U1-U6; U3 and U5 unproven, live demo not redeployed |
+| [Read saved document button evidence (#2740)](./research/2026-12-02-issue-2740-read-button-evidence.md) | Cause (unwired lookup panel, document allowlist 403), fix, local proof and per-criterion table; live demo not redeployed |
 | [Anonymous protected API 401 proof (#2310)](./research/2026-11-25-issue-2310-anonymous-api-401-proof.md) | Existing tests for 401 on browser-style anonymous API requests and Entra page redirect pass locally (45 tests); live demo app redirects anonymous API requests at the platform layer, unproven live |
 | [Capstone pitch Tokenomics status, eighth pass (#435)](./research/capstone-pitch-435-live-2026-11-23c.md) | Stale "batch not run" wording fixed in the spoken script and Q&A brief, computed timing check, criterion 3 tick still unsupported | 2026-11-23 |
 | [Five assistants live demo evidence (#107)](./research/issue-107-live-assistants-evidence-2026-11-18.md) | Two unticked criteria: independent-worker revocation, restart and allowance races proven on local disposable SQL Server 2022 (7 tests) plus SQLite proxies; live demo denies all five assistants with no provider call, approved-release and delivered-build criterion unproven (OQ-017 approver gap) |

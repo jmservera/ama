@@ -130,8 +130,8 @@ class PlainLanguageToggleTests(unittest.TestCase):
         self.assertIn('root.classList.toggle("plain-language", input.checked)', body)
         self.assertNotIn("onclick", body)
 
-    def test_alerts_and_lookup_each_get_a_distinct_toggle_id(self) -> None:
-        self.assertIn('regulatoryPlainMode(root, "alerts-plain-mode")', CHAT)
+    def test_only_the_lookup_panel_keeps_a_toggle(self) -> None:
+        self.assertNotIn('regulatoryPlainMode(root, "alerts-plain-mode")', CHAT)
         self.assertIn('regulatoryPlainMode(root, "chat-plain-mode")', CHAT)
 
     def test_css_hides_plain_copy_only_when_the_mode_is_off(self) -> None:

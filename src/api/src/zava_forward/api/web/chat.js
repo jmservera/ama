@@ -327,27 +327,31 @@ const regulatoryStates = new Set(["breach risk", "attention", "unknown", "clear"
 const regulatoryStateLabel = (value) => (regulatoryStates.has(value) ? value : "unknown");
 const regulatoryStateClass = (value) => `regulatory-state state-${regulatoryStates.has(value) ? value.replace(" ", "-") : "unknown"}`;
 
-function regulatorySources(citations) {
+function regulatorySources(citations, withPrefix = true) {
   const list = h("ul", { "aria-label": "Provision and fact citations" });
   if (!citations?.length) {
     list.append(h("li", { class: "regulatory-state state-no-source" }, "No source held for this answer. Do not infer a duty or terms; ask the named human owner."),
-      h("li", { class: "plain-explanation" }, "In plain words: the lookup found nothing it can show. Treat the question as open and ask the named owner what to do next."));
+      h("li", { class: "plain-explanation" }, withPrefix
+        ? "In plain words: the lookup found nothing it can show. Treat the question as open and ask the named owner what to do next."
+        : "The lookup found nothing it can show. Treat the question as open and ask the named owner what to do next."));
   }
   for (const source of citations || []) {
     const link = `/api/law/provisions/${encodeURIComponent(source.id)}`;
+    const open = window.GroundingReader?.button(`reference/${source.id}`);
     list.append(h("li", {},
       source.source_id || source.link?.startsWith("/api/law/provisions/") ? h("a", { href: link, target: "_blank", rel: "noopener" }, `${source.id} (source record, opens new tab)`) : h("code", {}, source.id),
       ` | Status: ${source.status || "unknown"} | Effective: ${source.effective || "unknown"} | Retrieved/observed: ${source.retrieved || "unknown"}`,
       source.review_status ? ` | Review: ${source.review_status}` : "",
       source.completeness ? ` | Completeness: ${source.completeness}` : "",
       source.currentness ? ` | ${source.currentness}` : "",
-      source.excerpt_truncated ? " | Short excerpt; open source record for the full provision." : ""));
+      source.excerpt_truncated ? " | Short excerpt; open source record for the full provision." : "",
+      open ? [" ", open] : null));
   }
   return list;
 }
 
 function regulatoryAlertsPanel(caseId) {
-  const root = h("section", { class: "card", id: "regulatory-alerts", "aria-labelledby": "regulatory-alerts-title" });
+  const root = h("section", { class: "card regulatory plain-language", id: "regulatory-alerts", "aria-labelledby": "regulatory-alerts-title" });
   const status = h("p", { role: "status", "aria-atomic": "true" }, "Loading role-scoped alerts. Coverage is unknown.");
   const explanation = h("p", { class: "plain-explanation regulatory-coverage-explanation" });
   const list = h("div", { class: "regulatory-alert-list" });
@@ -376,12 +380,12 @@ function regulatoryAlertsPanel(caseId) {
   }
   async function showAlerts() {
     status.textContent = "Loading role-scoped alerts. Coverage is unknown.";
-    explanation.textContent = "In plain words: the service is looking for checks you are allowed to see for this home. Until it responds, we do not know which checks are available.";
+    explanation.textContent = "The service is looking for checks you are allowed to see for this home. Until it responds, we do not know which checks are available.";
     status.className = "regulatory-state state-unknown";
     if (me.services?.law_alerts === false) {
       list.replaceChildren();
       status.textContent = "Alert coverage unknown: the law store is not loaded, so no rule checks have run. Use the existing human emergency or hazard service; do not wait for checks.";
-      explanation.textContent = "In plain words: this service has no rules available to check this home. It cannot tell you whether a requirement has been met. Ask the named human owner what needs checking.";
+      explanation.textContent = "This service has no rules available to check this home. It cannot tell you whether a requirement has been met. Ask the named human owner what needs checking.";
       return;
     }
     try {
@@ -402,23 +406,22 @@ function regulatoryAlertsPanel(caseId) {
           h("dt", {}, "Current control"), h("dd", {}, alert.active_control ? "Active: a limited, recorded check" : "Not active or source uncertain; retained risk still needs human review"),
           h("dt", {}, "Latest check"), h("dd", {}, `${alert.latest_result || "unknown"} at ${alert.latest_evaluated_at || "unknown"}`)),
         h("p", {}, alert.usage ? "Model calls per check and alert: 0. No AI model is used for any role. Service cost: Unknown; price and billing allocation are not held." : "Historical model usage was not recorded. Service cost: Unknown."),
-        h("h4", {}, "Source and status"), regulatorySources(alert.citations),
+        h("h4", {}, "Source and status"), regulatorySources(alert.citations, false),
         h("p", {}, `Owner acknowledgement: ${alert.requires_acknowledgement ? "required" : "not outstanding"}. Owner outcome: ${alert.requires_outcome ? "required" : "not outstanding"}. This panel cannot acknowledge, decide compliance or restart stopped retrofit work.`))));
       status.className = data.coverage_status && data.coverage_status !== "unknown" ? "" : "regulatory-state state-unknown";
       status.textContent = `${alerts.length} visible alerts. Coverage: ${data.coverage_status || "unknown"}. ${alerts.length ? "Only alerts permitted for your role are shown." : "No visible alerts does not mean no risk, complete coverage or compliance."}`;
       explanation.textContent = alerts.length
-        ? "In plain words: the alerts below show recorded checks you are allowed to see, not a complete safety or legal assessment. Each alert explains what a person needs to review."
-        : "In plain words: there are no alerts you can see for this home. Checks may be missing or outside your role. This does not mean the home is safe or that every requirement has been met.";
+        ? "The alerts below show recorded checks you are allowed to see, not a complete safety or legal assessment. Each alert explains what a person needs to review."
+        : "There are no alerts you can see for this home. Checks may be missing or outside your role. This does not mean the home is safe or that every requirement has been met.";
     } catch (e) {
       list.replaceChildren();
       status.textContent = `Alert coverage unknown: ${e.message} Use the existing human emergency or hazard service; do not wait for checks. Owner: application support. Next action: reload to check again.`;
-      explanation.textContent = "In plain words: the service could not return the checks for this home. You cannot use this failed request as evidence that there is no risk. Ask application support for help and use the human owner route.";
+      explanation.textContent = "The service could not return the checks for this home. You cannot use this failed request as evidence that there is no risk. Ask application support for help and use the human owner route.";
     }
   }
   root.append(h("h2", { id: "regulatory-alerts-title" }, "Regulatory alerts for this home"),
     h("p", { class: "notice" }, "Possible emergency or hazard? Use the existing human emergency or hazard service now. Do not wait for alerts, chat or this application. No resident message is sent."),
-    regulatoryPlainMode(root, "alerts-plain-mode"),
-    regulatoryGuidance(me.user.role), status, explanation, list, refresh);
+    status, explanation, h("p", { class: "muted regulatory-ai-notice" }, "This explanation is AI generated."), list, refresh);
   load();
   return root;
 }
