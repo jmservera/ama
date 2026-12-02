@@ -34,11 +34,27 @@ window.ChatWidget = (() => {
     const root = node("section", "", { id, class: "chat-widget", role: "dialog", "aria-labelledby": `${id}-title` });
     root.hidden = true;
     const heading = node("h2", title, { id: `${id}-title`, tabindex: "-1" });
-    const close = node("button", "Close chat", { type: "button", class: "chat-widget-close" });
+    const close = node("button", "", { type: "button", class: "chat-widget-close-icon", "aria-label": "Close chat", title: "Close chat" });
+    const closeIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    closeIcon.setAttribute("viewBox", "0 0 16 16");
+    closeIcon.setAttribute("width", "16");
+    closeIcon.setAttribute("height", "16");
+    closeIcon.setAttribute("aria-hidden", "true");
+    closeIcon.setAttribute("focusable", "false");
+    const closePath = document.createElementNS(closeIcon.namespaceURI, "path");
+    closePath.setAttribute("d", "M3 3l10 10M13 3L3 13");
+    closePath.setAttribute("fill", "none");
+    closePath.setAttribute("stroke", "currentColor");
+    closePath.setAttribute("stroke-width", "2");
+    closePath.setAttribute("stroke-linecap", "round");
+    closeIcon.append(closePath);
+    close.append(closeIcon);
     const header = node("div", "", { class: "chat-widget-header" });
-    header.append(heading, close);
-    const intro = node("details", "", { class: "chat-widget-intro" });
+    const toolbar = node("div", "", { class: "chat-widget-toolbar" });
+    header.append(heading, toolbar);
+    const intro = node("details", "", { class: "chat-widget-intro chat-widget-panel" });
     intro.append(node("summary", "About this chat"));
+    toolbar.append(intro);
     const log = node("div", "", { class: "chat-widget-log", role: "log", "aria-live": "polite", "aria-relevant": "additions", "aria-label": `${title} conversation`, tabindex: "0" });
     const form = node("form", "", { class: "chat-widget-composer" });
     const beforeInput = node("div");
@@ -64,14 +80,15 @@ window.ChatWidget = (() => {
       entry.insertBefore(node("label", questionLabel, { for: input.id, class: "chat-widget-label" }), input);
       tools.insertBefore(node("label", skillLabel, { for: select.id, class: "chat-widget-label" }), select);
     }
-    root.append(header, intro, log, status, loading, error, form);
+    toolbar.append(close);
+    root.append(header, log, status, loading, error, form);
     document.body.append(launcher, root);
-    let docked = false;
+    let docked = false, sizes = null;
     if (resizable) {
       root.classList.add("chat-widget-resizable");
       if (stayOpen) root.classList.add("chat-widget-roomy");
       const dock = node("button", "Dock to right edge", { type: "button", "aria-pressed": "false", class: "chat-widget-close" });
-      const sizes = node("details", "", { class: "chat-widget-size" });
+      sizes = node("details", "", { class: "chat-widget-size chat-widget-panel" });
       sizes.append(node("summary", "Chat size"));
       sizes.append(node("p", "Adjust the width and height. Docking uses the full screen height. Sizes stay within the screen and keep a minimum reading area."));
       sizes.append(dock);
@@ -99,7 +116,13 @@ window.ChatWidget = (() => {
           launcher.hidden = docked;
         });
       });
-      root.insertBefore(sizes, log);
+      toolbar.insertBefore(sizes, close);
+    }
+    const panels = sizes ? [intro, sizes] : [intro];
+    for (const panel of panels) {
+      panel.addEventListener?.("toggle", () => {
+        if (panel.open) for (const other of panels) if (other !== panel) other.open = false;
+      });
     }
     function resize(change) {
       const follow = following();
@@ -167,9 +190,14 @@ window.ChatWidget = (() => {
         const list = node("ul");
         for (const source of sources) {
           const entry = typeof source === "string" ? { text: source } : source;
-          const li = node("li", entry.text);
+          const li = node("li", entry.label || entry.text);
           const open = entry.reference && window.GroundingReader ? window.GroundingReader.button(`reference/${entry.reference}`) : null;
           if (open) li.append(" ", open);
+          if (entry.label && entry.text) {
+            const full = node("details", "", { class: "chat-widget-source-full" });
+            full.append(node("summary", "Full reference text"), node("p", entry.text));
+            li.append(full);
+          }
           list.append(li);
         }
         details.append(list);
@@ -196,7 +224,12 @@ window.ChatWidget = (() => {
     launcher.onclick = () => root.hidden ? open() : hide();
     close.onclick = () => hide();
     root.addEventListener("keydown", event => {
-      if (event.key === "Escape") { event.preventDefault(); hide(); }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        const openPanel = panels.find(panel => panel.open);
+        if (openPanel) { openPanel.open = false; openPanel.querySelector("summary").focus(); return; }
+        hide();
+      }
     });
     function revealBeside(target) {
       const panel = root.getBoundingClientRect();

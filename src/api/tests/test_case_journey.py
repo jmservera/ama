@@ -1263,10 +1263,18 @@ const api = async (path, body) => {
       await pending;
       assert.equal(button.disabled, false);
       const unchanged = change === "none";
-      assert.equal(input.value, unchanged ? "" : change === "text"
-        ? "New question" : change === "space"
-        ? "  Submitted question   " : "  Submitted question  ");
-      assert.equal(Boolean(input.dataset.caseDirty), !unchanged);
+      if (regulatory) {
+        assert.equal(input.value, unchanged ? "" : change === "text"
+          ? "New question" : change === "space"
+          ? "  Submitted question   " : "  Submitted question  ");
+        assert.equal(Boolean(input.dataset.caseDirty), !unchanged);
+      } else {
+        // The employee chat clears the box on send and restores the draft only when the send fails.
+        const failed = change.endsWith("failure");
+        assert.equal(input.value, failed ? "  Submitted question  " : change === "text"
+          ? "New question" : change === "space" ? " " : "");
+        assert.equal(Boolean(input.dataset.caseDirty), failed);
+      }
       assert.equal(requests[0].body.case_id, "SYN-526");
       if (change !== "thread-failure") {
         assert.equal(requests[1].body.content, "Submitted question");

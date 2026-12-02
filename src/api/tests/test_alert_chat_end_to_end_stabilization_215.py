@@ -241,8 +241,9 @@ class WorkbenchSourceTests(unittest.TestCase):
             "Generative model suggestion (unapproved; check cited sources; no record changed)",
         ):
             self.assertIn(label, CHAT_JS)
-        for tag in ("[Workflow rule]", "[Decision rule]", "[Case record]"):
+        for tag in ("Workflow rule", "Decision rule", "Case record"):
             self.assertIn(tag, CHAT_JS)
+        self.assertIn("Source ${index + 1}: ${sourceKind(source)}", CHAT_JS)
         self.assertIn("Check the sources", CHAT_JS)
 
     def test_unavailable_and_withheld_paths_name_a_manual_escape(self) -> None:

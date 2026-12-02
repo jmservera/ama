@@ -16076,3 +16076,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2715-foundry-monitor-2026-12-02.md](./research/issue-2715-foundry-monitor-2026-12-02.md):
   live span counts, external-agent expectations, the provider attribute fix and the per-criterion table.
+## [2026-12-02] add | Issue 2710 employee chat UX proof (Refs #2710)
+
+* Added [issue-2710-chat-ux-2026-12-02.md](./research/issue-2710-chat-ux-2026-12-02.md) with screenshots and raw
+  results: per-criterion local proof; the live deployment is unproven.

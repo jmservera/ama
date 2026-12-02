@@ -53,7 +53,7 @@ class WidgetKeyboardTests(unittest.TestCase):
         self.assertIn("close.onclick = () => hide();", WIDGET)
         self.assertRegex(
             WIDGET,
-            r'event\.key === "Escape"\) \{ event\.preventDefault\(\); hide\(\); \}',
+            r'event\.key === "Escape"\) \{\s+event\.preventDefault\(\);[\s\S]*?\n\s+hide\(\);\s+\}',
         )
         hide = WIDGET[WIDGET.index("function hide(") : WIDGET.index("function open()")]
         self.assertIn("root.hidden = true", hide)
@@ -128,7 +128,7 @@ class ProvenanceAndOutcomeTests(unittest.TestCase):
     def test_sources_disclosure_shows_a_count_and_a_no_source_warning(self) -> None:
         self.assertIn("`Sources (${sources.length})`", WIDGET)
         self.assertIn("No supporting source was provided. Check with a person", WIDGET)
-        for tag in ("[Workflow rule]", "[Decision rule]", "[Case record]"):
+        for tag in ("Workflow rule", "Decision rule", "Case record"):
             self.assertIn(tag, CHAT)
         self.assertIn("No source held for this answer.", CHAT)
 
