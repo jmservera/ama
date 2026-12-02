@@ -98,7 +98,7 @@ class RegulatoryCueTests(unittest.TestCase):
         self.assertNotIn("role", body)
         self.assertIn('"aria-live": "polite", "aria-atomic": "true"', body)
         self.assertNotIn("status", body)
-        self.assertIn('regulatoryPlainMode(root, "alerts-plain-mode")', JS)
+        self.assertNotIn('regulatoryPlainMode(root, "alerts-plain-mode")', JS)
         self.assertIn('const plainMode = regulatoryPlainMode(root, "chat-plain-mode")', JS)
         self.assertIn("Plain-language explanations are shown.", body)
         self.assertIn("Plain-language explanations are hidden.", body)

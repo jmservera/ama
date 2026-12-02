@@ -16111,3 +16111,10 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   live App Insights evidence for gap-check model and token gaps, briefing diagnostics and the
   missing `general` agent span, with the fixes proven by unit tests only (no deploy).
 * Updated the index and the ama-telemetry-triage skill.
+
+## [2026-12-02] add | Issue 2738 alerts panel AI notice (Refs #2738)
+
+* Added [issue-2738-alerts-ai-notice-2026-12-02.md](./research/issue-2738-alerts-ai-notice-2026-12-02.md):
+  live baseline, local proof and test evidence for removing the plain-language checkbox and role
+  notes from the Regulatory alerts panel.
+* Updated the index.

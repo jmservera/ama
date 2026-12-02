@@ -64,7 +64,7 @@ class PlainAlertStatusTests(unittest.TestCase):
             '"Safe action"',
             '"Decision owner"',
             '"Clock"',
-            "regulatorySources(alert.citations)",
+            "regulatorySources(alert.citations, false)",
             "Owner acknowledgement:",
             "This panel cannot acknowledge, decide compliance or restart stopped retrofit work.",
         ):

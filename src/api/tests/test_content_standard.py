@@ -158,6 +158,16 @@ class CopyAudit(unittest.TestCase):
         ):
             self.assertIn(text, js)
 
+    def test_alerts_panel_explanations_are_unprefixed_and_labelled_ai_generated(self):
+        js = (WEB / "chat.js").read_text()
+        panel = js[js.index("function regulatoryAlertsPanel") : js.index("const lookupMeanings")]
+        self.assertNotIn("In plain words", panel)
+        notice = re.findall(r'regulatory-ai-notice" \}, "([^"]+)"', panel)
+        self.assertEqual(notice, ["This explanation is AI generated."])
+        self.assertLessEqual(len(notice[0].split()), 6)
+        self.assertNotIn("approved", notice[0].lower())
+        self.assertIsNone(BANNED.search(notice[0]))
+
     def test_restored_bad_chat_labels_fail_the_actual_guard(self):
         js = (WEB / "chat.js").read_text()
         for corrected, original in (

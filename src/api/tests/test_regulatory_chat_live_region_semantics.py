@@ -28,7 +28,7 @@ class RegulatoryChatLiveRegionSemantics(unittest.TestCase):
     def test_alert_banner_and_chat_panel_are_named_regions(self) -> None:
         self.assertIn('"aria-labelledby": "regulatory-alerts-title"', ALERTS)
         self.assertIn('h("h2", { id: "regulatory-alerts-title" }', ALERTS)
-        self.assertIn('h("section", { class: "card", id: "regulatory-alerts"', ALERTS)
+        self.assertIn('h("section", { class: "card regulatory plain-language", id: "regulatory-alerts"', ALERTS)
         self.assertIn('h("details", { id: "regulatory-chat" }', PANEL)
         self.assertIn('h("summary", {}, "Cited regulatory lookup', PANEL)
         self.assertIn('<main id="app"', INDEX)

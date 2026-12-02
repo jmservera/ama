@@ -1,0 +1,14 @@
+{
+ "checkbox_count": 0,
+ "plain_toggle_text": false,
+ "in_plain_words_count": 0,
+ "guidance_block_count": 0,
+ "dpo_note_present": false,
+ "ai_notice_count": 1,
+ "ai_notice_visible": true,
+ "visible_explanations": 2,
+ "alert_count": 1,
+ "coverage_explanation": "The alerts below show recorded checks you are allowed to see, not a complete safety or legal assessment. Each alert explains what a person needs to review.",
+ "empty_state_explanation": "There are no alerts you can see for this home. Checks may be missing or outside your role. This does not mean the home is safe or that every requirement has been met.",
+ "empty_state_explanation_visible": true
+}
