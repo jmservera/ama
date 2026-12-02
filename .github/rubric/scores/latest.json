@@ -2,24 +2,24 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-02T15:03:51+00:00",
-  "commit": "766583595cb274a60a7752f1d6ac399fbbb0cb72",
+  "scored_at": "2026-12-02T15:33:35+00:00",
+  "commit": "ec1995f5f788f679da3d7040ff9d9009dcc9bf1d",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46908556980",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46914034877",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
     "solution-code": "9a3ef5c09b6f396440f03c1d551443f476d79a490e4dcfe05d7405991dd85b71",
     "infrastructure": "33356a123bb690852d6db70e95dbdce3121d488b16ef24f01f29d53eaf6e2b3c",
-    "capstone-deck": "14bd49b0a345fb8ca011dd99e722525ce62e2abad108c77df7e51348e2b875b5",
-    "pitch": "1122032555dace49adf3b6133539ba84f4ff7d9ba48fc9955eb6bbdc495d4086",
+    "capstone-deck": "a3ed1c29acfb21730f60f48d5cf2b6d6f8aa283ec16bb1ddb652c872f28d59fe",
+    "pitch": "534afcf8b2e8e2af4a222e19246e3cdc2969709a923214ac2c641efda044830f",
     "thought-leadership": "1726404cd38aece7d05e857ddbcfd1fb818eac16f8893141e0810496a924ed0a"
   },
-  "total": 82,
+  "total": 84,
   "sections": {
     "A": 35,
-    "B": 23,
+    "B": 25,
     "C": 12,
     "D": 12
   },
@@ -81,46 +81,56 @@
       "rationale": "Changes batch how the existing listing authorizes/reads tasks and harden identity checks; no new autonomy, handoff or orchestration pattern introduced. Ceiling (5) unchanged."
     },
     "B1": {
-      "score": 3,
-      "evidence": [],
-      "rationale": "Diff adds a Decision 1.1 cross-reference row and SHA/timing metadata updates; no narrative-arc or argument-structure change. Baseline (3) retained; no live evidence."
+      "score": 4,
+      "evidence": [
+        "docs/capstone/demo/runbook.md:409-465",
+        "docs/capstone/pitch/speaker-script.md:44-63"
+      ],
+      "rationale": "New AI-forward flow section adds a clearer four-claim arc (grounding, open document, gap check, evaluation) tied to the hook. Written structure improved; no live delivery evidence. Raised Satisfactory (3) to Good (4)."
     },
     "B2": {
       "score": 4,
       "evidence": [
-        "docs/capstone/pitch/README.md:53-62"
+        "docs/capstone/pitch/speaker-script.md:92-98"
       ],
-      "rationale": "New paragraph is a model-tier cross-reference, not register calibration. No live delivery evidence of audience pitching. Readiness (4) retained."
+      "rationale": "Slide S13 SAY line now states the law-store source/provision count and ties agents to grounding evidence, written for an executive audience without losing technical precision. No live pitching evidence changed. Readiness (4) retained."
     },
     "B3": {
-      "score": 2,
-      "evidence": [],
-      "rationale": "No demo/executive-hook content changed in this diff; changes are Tokenomics appendix/budget-slide documentation. Needs Improvement (2) retained."
+      "score": 3,
+      "evidence": [
+        "docs/capstone/demo/runbook.md:409-465",
+        "docs/capstone/pitch/speaker-script.md:47-52"
+      ],
+      "rationale": "Executive hook retimed to 1:50 with denser claims (gap check, grounded chat, Read saved document) landing the so-what earlier instead of waiting for telemetry. Raised Needs Improvement (2) to Satisfactory (3); no rehearsal evidence."
     },
     "B4": {
       "score": 3,
-      "evidence": [],
-      "rationale": "No Q&A transcript or live-challenge evidence changed; new Q&A entries are prepared written answers, not a performed exchange. Readiness (3) retained."
+      "evidence": [
+        "docs/capstone/demo/runbook.md:430-445"
+      ],
+      "rationale": "New prompts table adds prepared fallback wording for refusal/abstain and withheld-model cases, but remains prepared script, not a performed Q&A exchange. Readiness (3) retained."
     },
     "B5": {
       "score": 2,
-      "evidence": [],
-      "rationale": "Diff recomputes slide timing (B27 55s, S18 30s, B28 55s) but contains no rehearsal/pacing/delivery recording. Unrehearsed pacing (2) retained."
+      "evidence": [
+        "docs/capstone/demo/runbook.md:600-760",
+        "docs/capstone/pitch/speaker-script.md:44-180"
+      ],
+      "rationale": "Diff re-times nearly every demo window (hook now 1:50, sections shifted 10-30s each) and shortens several SAY lines, but still records no rehearsal or measured pacing. Unrehearsed pacing (2) retained."
     },
     "B6": {
       "score": 4,
       "evidence": [
-        "src/agents/evals/staff-grounding-guide.md:1-476",
-        "src/core/README.md:20-79"
+        "docs/capstone/demo/runbook.md:409-465"
       ],
-      "rationale": "Diff adds extensive, navigable documentation (476-line evaluation guide, expanded core README section) describing scope, caveats and limits precisely, but remains backend/eval-scoped; the capstone deck itself is unchanged by this diff. Good (4) unchanged."
+      "rationale": "Deck (capstone-deck artifact) itself unchanged by this diff (pptx binary content changed only in service of the same speaker-script edits); runbook documentation gains a new, navigable, well-organized section. Good (4) unchanged."
     },
     "B7": {
       "score": 5,
       "evidence": [
-        "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx:slide54"
+        "docs/capstone/demo/runbook.md:418-429"
       ],
-      "rationale": "Slide 54/B27 retains claims backed by specific actionable numbers (budget allocations, measured 44-token call) with visuals built to make the point. Excellent discipline preserved."
+      "rationale": "New feature table adds concrete, sourced numbers (16 sources, 1,313 provisions, 44 tokens, 21/30 eval, 7-day/200-call/1M-token demo-profile limits) each paired with a caveat distinguishing demo from production claims. Strengthens existing data-storytelling discipline. Excellent (5) unchanged."
     },
     "C1": {
       "score": 5,
@@ -130,17 +140,16 @@
     "C2": {
       "score": 2,
       "evidence": [
-        "docs/capstone/pitch/README.md:79-86"
+        "docs/capstone/demo/runbook.md:430-436"
       ],
-      "rationale": "No live Q&A/disagreement-navigation transcript evidence changed; new content documents a written owner decision, not a live exchange. Readiness (2) unchanged."
+      "rationale": "Prepared fallback wording added for refusal/abstain and non-admitted model calls shows anticipation of challenge, but no live Q&A transcript or disagreement-handling evidence changed. Readiness (2) unchanged."
     },
     "C3": {
       "score": 5,
       "evidence": [
-        "docs/capstone/pitch/tokenomics-placement-draft.md:11-17",
-        "docs/capstone/pitch/tokenomics-model-tier-comparison.md:56-82"
+        "docs/capstone/demo/runbook.md:458-479"
       ],
-      "rationale": "Updated draft continues explicit disclosure discipline: new section states measured/unmeasured items plainly (accuracy, price, saving unmeasured). Reinforces existing Excellent (5); ceiling unchanged."
+      "rationale": "New Decisions for the customer table discloses eight gates the demo profile bypasses (release admission, RAI ownership, monitoring, residual risk, chat activation, continuity, sensors, Quality) unprompted. Excellent (5) unchanged."
     },
     "D1": {
       "score": 5,
