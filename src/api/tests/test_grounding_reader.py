@@ -1,11 +1,12 @@
+# ruff: noqa: E501
 """Grounding document reader: safe Markdown rendering rules and cited-passage matching (issue #2693)."""
 
 import json
 import re
 import subprocess
 import unittest
-from typing import Any
 from pathlib import Path
+from typing import Any
 
 WEB = Path(__file__).resolve().parents[1] / "src" / "zava_forward" / "api" / "web"
 SOURCE = (WEB / "grounding-reader.js").read_text()
