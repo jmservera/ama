@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-01T23:32:07+00:00",
-  "commit": "00d064f812362af66f76b36f09731d3a70e10e8e",
+  "scored_at": "2026-12-02T10:22:07+00:00",
+  "commit": "1d0b63ffb33769763dcf9bb41f2e494e185e3c4f",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46769607254",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46858767900",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "1e5b1a440d74441defe3a6424e72d22413bc3aa75794d9b9471c8587e4551d13",
+    "solution-code": "8b49b8b07e03db6797b67771daeb4d619e127031b376d813fc71ba92a8e0cdb8",
     "infrastructure": "a6d5e1945e8eb2d8c8ad5f5359e6c6a1c7299fb6bd414787fc1d61a952f3702b",
     "capstone-deck": "14bd49b0a345fb8ca011dd99e722525ce62e2abad108c77df7e51348e2b875b5",
     "pitch": "1122032555dace49adf3b6133539ba84f4ff7d9ba48fc9955eb6bbdc495d4086",
@@ -29,10 +29,10 @@
     "A1": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assistants.py:2328-2345",
-        "src/core/src/zava_forward/core/assistants.py:2690-2727"
+        "src/core/src/zava_forward/core/reference_grounding.py:1-100",
+        "src/core/src/zava_forward/core/chat_panel.py:1-50"
       ],
-      "rationale": "Diff replaces per-task N+1 event/case lookups with a single windowed read per listing (_events_page, shared ROW_COLUMNS) while keeping _row/_view as the single-task path. Reinforces the existing decoupled module boundary; ceiling (5) unchanged."
+      "rationale": "New reference_grounding.py is a bounded, cleanly isolated adapter reused by chat_panel and five specialists without granting new LawStore access to the worker; module boundaries remain decoupled. Ceiling (5) unchanged."
     },
     "A2": {
       "score": 5,
@@ -44,18 +44,18 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/store.py:1736-1741",
-        "src/core/tests/test_epic104_bounded_ai_invariants.py:576-585"
+        "src/core/src/zava_forward/core/task_contracts.py:55-70",
+        "src/agents/evals/run_staff_grounding.py:100-120"
       ],
-      "rationale": "Diff adds a defense-in-depth control: constructed-mode demo uploads with ZF_DEMO_SYNTHETIC_UPLOADS=1 default to the synthetic_safe derivative unless already marked, covered by a new unit test. Reinforces existing data-protection module; ceiling (5) unchanged."
+      "rationale": "task_contracts.py updates contract rationale so reference excerpts cannot be read as case facts or approved rules; run_staff_grounding.py enforces synthetic-only candidates, privacy scanning and bounded item counts before any paid call. Reinforces security posture; ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/README.md:322-412",
-        "src/core/tests/test_sensor_consumer.py:117-260"
+        "src/core/README.md:20-60",
+        "src/core/tests/test_reference_grounding.py:1-50"
       ],
-      "rationale": "Sensor witness-index migration ships with a batched, idempotent migrate_witness_index() plus correctness/plan tests, and README discloses remaining unimplemented design work. Current telemetry PR is unrelated observability-only scope; ceiling (5) unaffected."
+      "rationale": "Staff reference grounding ships complete with adapter, chat_panel wiring, citation validation, 511-line test suite and README documentation of exclusions (historical, future-effective, malformed sources). Strengthens implementation completeness; ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
@@ -68,11 +68,10 @@
     "A6": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/ai_tasks.py:116-120",
-        "src/core/src/zava_forward/core/store.py:2364",
-        "src/core/tests/test_priority_validation_failure.py:65-92"
+        "src/agents/evals/staff-grounding-guide.md:230-280",
+        "src/agents/evals/staff_grounding_rubric.json:1-20"
       ],
-      "rationale": "Diff adds priority_cite_instruction() wiring explicit per-case citable labels into the priority prompt, with a new unit test validating the grounding/citation contract. Strengthens the existing evaluation/grounding harness; ceiling (5) unchanged."
+      "rationale": "staff-grounding-guide.md documents seven hosted rubric-iteration runs against the 30-case corpus with transparent pass-rate tracking (2/30 to 21/30) and explicit limits (judge noise, unchanged corpus). Extends the existing evaluation/grounding harness; ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -111,9 +110,10 @@
     "B6": {
       "score": 4,
       "evidence": [
-        "src/core/README.md:322"
+        "src/agents/evals/staff-grounding-guide.md:1-476",
+        "src/core/README.md:20-79"
       ],
-      "rationale": "Diff is a backend-scoped prompt-grounding change (ai_tasks.py, store.py) plus a unit test; capstone deck and overall documentation package unchanged by this diff. Good (4) unchanged."
+      "rationale": "Diff adds extensive, navigable documentation (476-line evaluation guide, expanded core README section) describing scope, caveats and limits precisely, but remains backend/eval-scoped; the capstone deck itself is unchanged by this diff. Good (4) unchanged."
     },
     "B7": {
       "score": 5,
