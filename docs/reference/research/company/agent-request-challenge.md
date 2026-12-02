@@ -77,9 +77,22 @@ After a bounded passive partial-standard caveat correction and zero-call
 republication, unchanged v3 still accepted 3/6. The same three cases fail:
 agent-provenance inference, missing visible award evidence/handoff and
 under-cited boundary/gap statements. No aggregate uplift was demonstrated.
-The new serving allowance is spent and eight judge runs remain. Typed evidence
-fields are a proposed next experiment, not a proven fix; further inference
-needs new authority.
+That six-call serving allowance was spent; eight judge runs remained at
+that point. The owner then authorized six additional serving attempts for
+typed evidence fields.
+
+The [typed-contract comparison](../../../../src/agents/evals/staff-grounding-guide.md#typed-evidence-contract-and-reassessment-2026-12-01)
+enforces source-kind/scope/handoff fields and checks application-rendered
+visibility/limits before publication. Six genuine nano attempts used 11,818
+tokens without retries. The original three published answers scored 2/6.
+Two narrow contract corrections and exact-input, zero-inference replay
+published five, but unchanged v3 still accepted 2/6, now SG-001/003.
+Remaining failures concern inferred agent background, an unexplained
+withhold, missing boundary citations and flattened source authority.
+All eighteen serving attempts across the three allowances are spent;
+six extension judge runs remain. Typed syntax did not establish semantic
+quality or improve the prior 3/6 result. Further serving inference needs
+new explicit authority; the reader remains queued.
 
 ## Prospective resident scope qualification (2026-10-23, #441)
 

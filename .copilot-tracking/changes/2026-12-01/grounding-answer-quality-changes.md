@@ -134,13 +134,22 @@ assessment remain required. No operational control or approval is activated.
 
 ## Blockers and Remaining Work
 
-P10 publication remains: persist the bounded assessment, obtain exact-commit
-attestation, publish under retained authority and observe new-head CI.
+P10 bounded publication is complete as `c92e09dbe`: independent turn-5
+attestation verified AQ-P01 corrected, 16/16 unchanged assessed hashes and
+all 19 changed files. The return is persisted at PR comment 7329208210 before
+push. Exact-head Source projects CI 46768737071 is queued, not passed.
 All six new serving attempts are spent; zero remain. Eight judge runs remain,
 but cannot regenerate answers. The reader remains queued under the explicit
 quality-first direction.
 
 The independent publication assessment found one Medium stale-budget
 contradiction in this section and no significant runtime defect. The original
-finding is preserved in the publication review record; this correction awaits
-independent exact-commit verification before push.
+finding is preserved in the publication review record; its correction was
+independently verified at that exact commit before push. These later tracking
+observations are not part of the attested commit.
+
+The owner then selected "Implement a typed-evidence contract and authorize up
+to six new paid serving calls, using the existing judge budget". That is a
+separate child allowance, not a restoration of these six spent calls.
+The next child is `grounding-typed-evidence`; no new serving attempt or judge
+run has occurred under its authority.

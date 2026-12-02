@@ -7,10 +7,12 @@
     "task_slug": "grounding-contract-reassessment",
     "state_path": ".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/grounding-contract-reassessment-state.json"
   },
-  "child_tasks": [],
+  "child_tasks": [
+    {"task_id":"grounding-typed-evidence","task_slug":"grounding-typed-evidence","state_path":".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/grounding-typed-evidence-state.json"}
+  ],
   "mode": "automatic",
-  "active_phase": "Implement",
-  "status": "active",
+  "active_phase": "Follow-up",
+  "status": "completed",
   "session_status": "running",
   "artifact_paths": {
     "research": ".copilot-tracking/research/2026-12-01/grounding-answer-quality-research.md",
@@ -37,10 +39,15 @@
     {"decision":"Review step","status":"skip","evidence":"Child-loop default; independent publication assessment remains required."},
     {"decision":"Subagent use","status":"auto","evidence":"Direct bounded trace; no research helper needed."},
     {"decision":"Serving-call extension","status":"six-of-six-spent","evidence":"All six fresh nano calls returned once each, 9629 prompt plus 468 completion tokens, 10097 total. Original six calls remain separately spent. Captured fixed user/context inputs with only the Employee system prefix changed; five answers and one unsupported-status withhold. No serving retries or further allowance."},
-    {"decision":"Judge-run extension","status":"two-of-ten-spent","evidence":"Fresh-output evalrun_259dd0541d3d4076b56fae073a132d0e completed under unchanged calibrated v3: three passed, three failed, zero errors. Prior notice replay used one. Eight remain unused; no unchanged score-seeking repetitions."},
-    {"decision":"Full local gate","status":"stopped-owner-direction","evidence":"Retain explicit CI/CD substitution; targeted safety/type/lint checks and independent publication assessment remain."}
+    {"decision":"Judge-run extension","status":"four-of-ten-spent","evidence":"This child's original fresh-output result remains 3/6. Descendant typed capture and distinct corrected-runtime replay each completed 2/6 with zero errors, consuming extension runs three and four. Six judge runs remain; no unchanged score-seeking repetitions."},
+    {"decision":"Full local gate","status":"stopped-owner-direction","evidence":"Retain explicit CI/CD substitution; targeted safety/type/lint checks and independent publication assessment remain."},
+    {"decision":"Publication","status":"pushed-independently-attested","evidence":"Published c92e09dbe08d0dd6b5d6fb33218e90fc359232cf to existing PR 2682. Reviewer verified AQ-P01 corrected, 16/16 unchanged hashes matched and all 19 changed files accounted for. Attestation persisted before push at issuecomment-7329208210. No merge or broad acceptance. Post-publication state observations are not part of that attested commit."},
+    {"decision":"Published-head CI","status":"passed","evidence":"Source projects CI 46768737071 completed successfully on exact c92e09dbe08d0dd6b5d6fb33218e90fc359232cf, all 18 jobs passed. This does not cover later typed source changes or establish full-gate/human/mergeability acceptance."},
+    {"decision":"Typed-evidence continuation","status":"six-of-six-spent","evidence":"Owner-authorized descendant grounding-typed-evidence made six physical nano attempts, no retries, 11818 tokens. Initial and corrected-runtime native results are both 2/6; raw outputs and zero-inference replay remain. Earlier twelve serving calls remain spent; six judge runs remain. Typed delta still needs its own publication assessment and exact-head CI."}
   ],
-  "blockers": [],
-  "next_action": {"phase":"Implement","action":"Native fresh-output result remains 3/6: SG-002 inference about agent provenance, SG-004 missing visible case/award evidence and handoff, SG-005 under-cited boundaries/currentness/gaps. Serving allowance exhausted; eight judge runs remain. Persist scanned reporting and honest analysis, validate and independently assess publication. Do not retry inference or start reader while quality-first dependency is unresolved."},
+  "blockers": [
+    {"id":"fresh-quality","summary":"This child's historical 3/6 remains unchanged. Typed descendant still passes only 2/6 after bounded contract correction; semantic quality is unresolved and all serving allowances are spent.","resolution":"Finish bounded typed publication, then obtain a distinct evidence-backed continuation decision or further explicit serving allowance; do not regenerate answers using judge budget."}
+  ],
+  "next_action": {"phase":"Implement","action":"Continue descendant grounding-typed-evidence publication. Parent c92e09dbe is attested/pushed with all 18 exact-head CI jobs passed; new typed delta needs independent assessment and its own CI. All eighteen serving calls are spent; six judge runs remain. Preserve historical 3/6 and typed 2/6; reader remains queued."},
   "prioritized_follow_ups": []
 }

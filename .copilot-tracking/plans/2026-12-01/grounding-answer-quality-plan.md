@@ -18,9 +18,10 @@ material gaps and per-claim citation coverage, then capture six fresh nano
 answers against the original questions/bundles and judge them with calibrated
 v3. Keep source retrieval, specialist prompts, frozen approvals and safety
 bars unchanged. The bounded experiment is measured: unchanged v3 still accepts
-3/6, with the same three cases failing. Publication validation passes except
-the disclosed pre-existing core mypy baseline; independent assessment and
-new-head CI remain pending. The broader quality outcome is not complete.
+3/6, with the same three cases failing. Candidate `c92e09dbe` is independently
+attested and published; Source projects CI 46768737071 is queued, not passed.
+The disclosed pre-existing core mypy baseline remains. This bounded plan is
+complete, but the broader quality outcome is not.
 
 ### What You May Not Know
 
@@ -102,7 +103,7 @@ Dependencies:
 * None.
 
 <!-- rpi:phase id=P10 -->
-### [ ] P10: Measure fresh answers and retain outcomes
+### [x] P10: Measure fresh answers and retain outcomes
 
 Goals:
 * Measure the changed Employee prompt against fixed questions, sources,
@@ -114,7 +115,7 @@ Dependencies:
 Changes in the map: bounded fresh answers and registered quality report.
 
 <!-- rpi:task id=P10-T01 -->
-#### [ ] P10-T01: Capture, judge and publish bounded evidence
+#### [x] P10-T01: Capture, judge and publish bounded evidence
 
 Goals:
 * Retain six genuine new outputs, exact inputs/usage and native v3 findings
@@ -170,9 +171,11 @@ approval renewal or extra serving allowance would need separate direction.
 
 ## Planning Readiness and Next Step
 
-Ready. Child critique and Review are skipped by the inherited session rule,
-not passed. Independent publication assessment remains required.
-Proceed automatically to P09-T01 with the existing changes-record convention.
+Bounded implementation complete. Child critique and Review were skipped by
+the inherited session rule, not passed. Independent publication assessment
+and exact-commit attestation are complete for `c92e09dbe`; new-head CI remains
+queued. Continue the newly authorized typed-evidence work in its own child,
+retaining unresolved quality and CI/human gates.
 
 ## Goals and Scope
 

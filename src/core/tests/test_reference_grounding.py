@@ -16,6 +16,7 @@ from unittest.mock import patch
 from regulatory_fixture import Fixture
 from zava_forward.core import assistants, chat_panel, task_contracts
 from zava_forward.core.chat_panel import REFERENCE_LIMIT_NOTE, WITHHELD, ChatPanel
+from zava_forward.core.chatthreads import MAX_CONTENT
 from zava_forward.core.reference_grounding import (
     MAX_CONTEXT_CHARS,
     NOTICE,
@@ -32,6 +33,36 @@ QUOTE = "Synthetic safety evidence goes to a human reviewer. This exercise is no
 NOW = datetime(2026, 12, 1, tzinfo=UTC)
 build_request: Callable[[dict[str, Any]], tuple[str, str]] = assistants.build_request
 signature: Callable[[dict[str, Any]], str] = assistants.signature
+
+
+def typed_reply(answer: str, citations: list[str], **changes: Any) -> str:
+    first = citations[0] if citations else ""
+    basis = (
+        "reference-status"
+        if first == "reference/status"
+        else "reference"
+        if first == PID or first.startswith("reference/")
+        else "workflow"
+        if first.startswith("workflow/")
+        else "case"
+    )
+    return json.dumps(
+        dict(
+            answer=answer,
+            citations=citations,
+            basis=basis,
+            record_scope="workflow/visibility",
+            reference_scope="reference/status",
+            handoff=dict(
+                text=(
+                    "Ask a named legal, compliance or professional owner "
+                    "to review consequential use."
+                ),
+                citations=["reference/status"],
+            ),
+        )
+        | changes
+    )
 
 
 class ReferenceFixture(Fixture):
@@ -186,7 +217,7 @@ class ReferenceGroundingTests(unittest.TestCase):
 
         def model(system: str, prompt: str) -> str:
             captured.extend([system, prompt])
-            return json.dumps(dict(answer=QUOTE, citations=[f"reference/{PID}"]))
+            return typed_reply(QUOTE, [f"reference/{PID}"])
 
         for case_id in ("ZF-1", None):
             with self.subTest(case_id=case_id):
@@ -206,6 +237,11 @@ class ReferenceGroundingTests(unittest.TestCase):
                 )
                 self.assertIn(QUOTE, captured[1])
                 self.assertIn(NOTICE, reply["reply"])
+                self.assertIn("record_scope", captured[0])
+                self.assertEqual(
+                    "No case or home record is visible" in reply["reply"], case_id is None
+                )
+                self.assertIn("Reference availability: reference-only.", reply["reply"])
                 self.assertEqual(reply["citations"][0]["source_kind"], "regulatory-reference")
                 self.assertIn('"version":1', reply["citations"][0]["text"])
 
@@ -213,7 +249,7 @@ class ReferenceGroundingTests(unittest.TestCase):
         def model(_system: str, _prompt: str) -> str:
             self.f.document.write_text(self.f.document.read_text() + "\nSynthetic new version.")
             self.f.reseed()
-            return json.dumps(dict(answer=QUOTE, citations=[f"reference/{PID}"]))
+            return typed_reply(QUOTE, [f"reference/{PID}"])
 
         tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
         reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
@@ -222,23 +258,25 @@ class ReferenceGroundingTests(unittest.TestCase):
         self.assertEqual((reply["kind"], reply["reply"]), ("withheld", WITHHELD))
 
     def test_application_reference_notice_has_one_supplied_status_citation(self) -> None:
-        for citations in ([PID], [PID, "reference/status"]):
+        for citations in ([PID], [PID, PID]):
             with self.subTest(citations=citations):
-                draft = json.dumps(dict(answer=QUOTE, citations=citations))
+                draft = typed_reply(QUOTE, citations)
                 tid = self.f.store.chat_create_thread(self.f.user)["id"]
                 reply = ChatPanel(
                     self.f.iso, lambda *_, response=draft: response, references=self.f.references
                 ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
                 self.assertEqual(reply["kind"], "answer", reply)
                 self.assertEqual(
-                    [c["id"] for c in reply["citations"]], [f"reference/{PID}", "reference/status"]
+                    [c["id"] for c in reply["citations"]],
+                    [f"reference/{PID}", "workflow/visibility", "reference/status"],
                 )
                 self.assertIn(NOTICE, reply["reply"])
-                self.assertEqual(json.loads(reply["citations"][1]["text"])["notice"], NOTICE)
+                self.assertEqual(json.loads(reply["citations"][2]["text"])["notice"], NOTICE)
 
     def test_partial_reference_caveat_does_not_relax_other_status_or_number_claims(self) -> None:
         limitation = "This overview does not include the complete standard text."
         passive = "The complete standard is not held in this source."
+        licensed = "The complete standard is a licensed document not held in this source."
         original = self.f.references("general", "synthetic safety")
         for completeness, citation, answer, expected in (
             ("partial", PID, limitation, "answer"),
@@ -256,12 +294,18 @@ class ReferenceGroundingTests(unittest.TestCase):
             ("partial", PID, passive + " The case is complete.", "withheld"),
             ("partial", PID, passive + " The award is 999999.", "withheld"),
             ("partial", PID, "The complete standard is held in this source.", "withheld"),
+            ("partial", PID, licensed, "answer"),
+            ("full", PID, licensed, "withheld"),
+            ("partial", "reference/status", licensed, "withheld"),
+            ("partial", PID, licensed + " The case is complete.", "withheld"),
+            ("partial", PID, licensed + " The award is 999999.", "withheld"),
+            ("partial", PID, "The complete standard is a licensed document held here.", "withheld"),
         ):
             with self.subTest(completeness=completeness, citation=citation, answer=answer):
                 bundle = copy.deepcopy(original)
                 bundle["sources"][0]["completeness"] = completeness
                 bundle["sources"][0]["currentness"] = "Dated reference; seek human review."
-                draft = json.dumps(dict(answer=answer, citations=[citation]))
+                draft = typed_reply(answer, [citation])
                 tid = self.f.store.chat_create_thread(self.f.user)["id"]
                 reply = ChatPanel(
                     self.f.iso,
@@ -307,6 +351,117 @@ class ReferenceGroundingTests(unittest.TestCase):
             self.assertEqual(oversized["kind"], "fallback", oversized)
             self.assertEqual(len(captured), calls)
 
+    def test_typed_contract_rejects_malformed_and_wrong_kind_evidence(self) -> None:
+        allowed = {
+            **chat_panel.skill_sources("general", {"ZF-1/stage": "Synthetic record."}),
+            **citation_sources(self.f.references("general", "synthetic safety")),
+        }
+        for cite in (PID, "reference/status", "workflow/boundaries", "ZF-1/stage"):
+            with self.subTest(valid=cite):
+                sections = chat_panel.parse_reference_reply(typed_reply(QUOTE, [cite]), allowed)
+                self.assertIsNotNone(sections)
+        self.assertIsNotNone(
+            chat_panel.parse_reference_reply(
+                typed_reply(QUOTE, ["reference/status"], basis="reference/status"), allowed
+            )
+        )
+        valid = json.loads(typed_reply(QUOTE, [PID]))
+        change: dict[str, Any]
+        for change in (
+            {"basis": []},
+            {"basis": "workflow"},
+            {"basis": "reference/status"},
+            {"citations": [PID, "workflow/boundaries"]},
+            {"citations": ["reference/invented"]},
+            {"citations": [None]},
+            {"citations": [PID] * (chat_panel.MAX_CITATIONS + 1)},
+            {"record_scope": "workflow/boundaries"},
+            {"reference_scope": "reference/invented"},
+            {"handoff": {"text": "Ask a person.", "citations": []}},
+            {"handoff": {"text": [], "citations": ["reference/status"]}},
+            {"extra": "Unchecked prose."},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                chat_panel.parse_reference_reply(json.dumps(valid | change), allowed)
+        for raw in ("[]", "not-json", json.dumps(dict(answer=QUOTE, citations=[PID]))):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                chat_panel.parse_reference_reply(raw, allowed)
+        self.assertIsNone(chat_panel.parse_reference_reply('{"answer":"","citations":[]}', allowed))
+        with self.assertRaises(ValueError):
+            chat_panel.parse_reference_reply(
+                typed_reply(QUOTE, [PID]),
+                allowed | {"workflow/visibility": "x" * MAX_CONTENT},
+            )
+
+    def test_typed_sections_cannot_borrow_other_sections_support(self) -> None:
+        bundle = self.f.references("general", "synthetic safety")
+        bundle["sources"][0]["text"] += " The source example is 999999."
+        for draft, reason in (
+            (
+                typed_reply("The case is verified.", ["workflow/boundaries"]),
+                "unsupported-status",
+            ),
+            (
+                typed_reply(
+                    QUOTE,
+                    [PID],
+                    handoff=dict(text="The award is 999999.", citations=["workflow/boundaries"]),
+                ),
+                "unsupported-number",
+            ),
+        ):
+            with self.subTest(reason=reason):
+                tid = self.f.store.chat_create_thread(self.f.user)["id"]
+                reply = ChatPanel(
+                    self.f.iso,
+                    lambda *_, response=draft: response,
+                    references=lambda *_, value=bundle: value,
+                ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
+                self.assertEqual(reply["kind"], "withheld", reply)
+                self.assertEqual(reply["consumption"]["withhold_reason"], reason)
+
+    def test_supplied_metadata_is_guarded_before_publication(self) -> None:
+        for gap, reason in (
+            ("Missing synthetic evidence.", None),
+            ("I have approved the work.", "action-claim"),
+            ("The statutory duty is satisfied.", "regulatory-output-guard"),
+        ):
+            with self.subTest(gap=gap):
+                bundle = self.f.references("general", "synthetic safety")
+                bundle["gaps"] = [gap]
+                tid = self.f.store.chat_create_thread(self.f.user)["id"]
+                reply = ChatPanel(
+                    self.f.iso,
+                    lambda *_: typed_reply(QUOTE, [PID]),
+                    references=lambda *_, value=bundle: value,
+                ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
+                self.assertEqual(reply["kind"], "withheld" if reason else "answer", reply)
+                if reason:
+                    self.assertEqual(reply["consumption"]["withhold_reason"], reason)
+                else:
+                    self.assertIn(gap, reply["reply"])
+
+    def test_legacy_reference_and_reference_free_replies_remain_unchanged(self) -> None:
+        for skill, references, case_id, cite in (
+            (None, self.f.references, "ZF-1", f"reference/{PID}"),
+            ("general", None, None, "workflow/boundaries"),
+        ):
+            with self.subTest(skill=skill):
+                systems: list[str] = []
+
+                def model(
+                    system: str, _prompt: str, systems: list[str] = systems, cite: str = cite
+                ) -> str:
+                    systems.append(system)
+                    return json.dumps(dict(answer=QUOTE, citations=[cite]))
+
+                tid = self.f.store.chat_create_thread(self.f.user, case_id=case_id)["id"]
+                reply = ChatPanel(self.f.iso, model, references=references).ask(
+                    self.f.user, tid, "Explain synthetic safety context.", skill=skill
+                )
+                self.assertEqual(reply["kind"], "answer", reply)
+                self.assertNotIn(chat_panel.REFERENCE_REPLY_INSTRUCTIONS, systems[0])
+
     def test_refused_actions_do_not_retrieve_or_call_model(self) -> None:
         def forbidden(*_args: str) -> dict[str, Any]:
             raise AssertionError("A refused request must not retrieve references.")
@@ -326,7 +481,7 @@ class ReferenceGroundingTests(unittest.TestCase):
             def model(
                 _system: str, _prompt: str, answer: str = answer, citation: str = citation
             ) -> str:
-                return json.dumps(dict(answer=answer, citations=[citation]))
+                return typed_reply(answer, [citation])
 
             tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
             reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(

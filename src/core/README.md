@@ -46,19 +46,30 @@ duplicates. Case, workflow and bundle-status keys remain exact. The negative
 "does not include the complete standard text" caveat avoids the lexical
 completion check only when an actually cited provision is marked partial.
 The passive "the complete standard is not held in this source" has the same
-bounded exception.
+bounded exception, as does the exact licensed-document-not-held construction.
 Other completion assertions, statuses and numbers remain checked.
-The application appends its own review notice only after those checks and
-adds its supplied `reference/status` citation once. That trusted notice
-citation is additional to the model's bounded citation list; it cannot
-provide support for an unsupported claim in the raw model output.
+For explicit advisory turns with references, the model must return the
+answer and citations plus a source-kind `basis`, exact `record_scope` and
+`reference_scope` pointers, and a separately cited `handoff`. Invalid,
+unknown or wrong-kind evidence fields withhold the draft. The application
+accepts the exact known `reference/status` ID as a `reference-status` kind
+alias only; it cannot stand for a provision or case kind. The application
+reconciles actual record visibility, reference notice and material gaps
+before checks, then publishes the same flat reply and citation array.
+Each authored section is checked against only its own citations; the
+mandatory notice cannot support an unrelated status or figure. All assembled
+text is checked for isolation, action and regulatory violations. The union
+of citations and assembled text stay within the existing limits.
+
+Legacy chat with no selected skill keeps its existing parser and post-check
+notice. Reference-free, omitted-reference and rules-first turns are unchanged.
 
 Employee instructions require claims to stay within their cited source's
 scope, explicit disclosure of case visibility and material gaps, and separate
 citations for distinct workflow/reference claims. The supplied visibility
 and bundle-status entries support those disclosures; they do not establish
 case facts or legal applicability. These instructions do not alter the
-shared specialist prompt or append case claims after output validation.
+shared specialist prompt or add case claims after output validation.
 
 Chat measures the final serialized input against its hard cap. If optional
 references do not fit, it keeps the original case/history context and discloses

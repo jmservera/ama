@@ -408,6 +408,22 @@ failing; no aggregate uplift or broader acceptance is established. The
 scenario label does not make the public sources synthetic, and recursive
 scalar privacy scans remain active.
 
+The [typed-evidence capture](../../../../src/agents/evals/staff_grounding_typed_evidence_v1.json)
+adds six genuine nano attempts under an explicit evidence-kind/scope/handoff
+contract. `raw_response` is unchanged model JSON; `published` is the actual
+flat application output. `application_composition_applied` distinguishes
+answers with application-rendered visibility/limits from withheld replies.
+The original three-answer/three-withhold native result is 2/6.
+
+The [typed reassessment](../../../../src/agents/evals/staff_grounding_typed_reassessment_v1.json)
+retains `original_typed_published`, its original withhold reason and native
+result beside corrected publication. `new_serving_calls=0`, input equality
+and separate serving/publication hashes identify saved-output reuse, not new
+inference. Five answers publish and one is withheld; unchanged native v3 still
+accepts 2/6. The reports preserve finite usage and semantic failures. Their
+root label covers synthetic scenarios, not public legal sources, and does
+not exempt any scalar from privacy scanning.
+
 ### Chat and memory test fixtures (2026-10-15)
 
 `src/agents/tests/chat_fixture.py` (version `chat-fixture-v1`, seed 172) writes

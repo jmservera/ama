@@ -16002,3 +16002,19 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   synthesis, dictionary and index. Unchanged native v3 still accepts 3/6:
   no aggregate uplift, the same three cases fail, and no broad acceptance
   is established. Two of ten new judge runs are spent; eight remain.
+
+## [2026-12-01] evaluation | Typed Employee evidence responsibility
+
+* Enforced typed source-kind, scope and separately cited handoff fields for
+  reference-bearing Employee advisory turns. Actual visibility/limits are
+  reconciled before guards; per-section support prevents metadata from
+  supporting unrelated claims. Legacy and specialist contracts remain.
+* Registered the [six-call capture](../../src/agents/evals/staff_grounding_typed_evidence_v1.json)
+  and [zero-inference reassessment](../../src/agents/evals/staff_grounding_typed_reassessment_v1.json).
+  Six new nano attempts used 11,818 tokens without retries. A narrow status-kind
+  alias and cited-partial caveat correction raised publication from three to
+  five answers; unchanged native v3 still accepted 2/6 with zero errors.
+* Updated the [analysis](../../src/agents/evals/staff-grounding-guide.md#typed-evidence-contract-and-reassessment-2026-12-01),
+  provenance, dictionary, synthesis and index. No aggregate uplift or broader
+  acceptance is claimed. All eighteen serving attempts are spent, six
+  extension judge runs remain, and the reader is still queued.

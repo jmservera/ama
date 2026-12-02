@@ -157,6 +157,38 @@ SYSTEM = (
     "passed, funded or consented unless a cited source contains that word. If the "
     'sources do not answer the question reply {"answer": "", "citations": []}.'
 )
+REFERENCE_REPLY_INSTRUCTIONS = (
+    " For this reference-bearing advisory turn, include exactly these JSON fields: "
+    "answer, citations, basis, record_scope, reference_scope, handoff. "
+    "basis must be reference, reference-status, workflow or case, matching every "
+    "main-answer citation: public provisions, reference/status, workflow/ keys or "
+    "case facts respectively. Do not mix these kinds in the main answer. "
+    'record_scope must be "workflow/visibility"; reference_scope must be '
+    '"reference/status". The application will display the actual record visibility, '
+    "reference notice and missing-source gaps; do not restate them in answer. "
+    'handoff must be {"text": string, "citations": [source ids]} with a concise '
+    "suggested human next step supported by its own citations. Use the relevant "
+    "workflow's human owner or the named legal, compliance or professional review "
+    "route in reference/status; do not invent a person's name or case assignment. "
+    "Supplied references inform this answer, not your training, background or "
+    "runtime provenance. A public source cannot establish a home's award or record. "
+    "Keep the combined answer and handoff concise. Each section needs its own "
+    "supporting citations; another section's sources cannot support it. "
+    'For abstention return only {"answer":"","citations":[]}.'
+)
+REFERENCE_REPLY_FIELDS = (
+    "answer",
+    "citations",
+    "basis",
+    "record_scope",
+    "reference_scope",
+    "handoff",
+)
+REFERENCE_BASES = ("reference", "reference-status", "workflow", "case", "reference/status")
+REFERENCE_CONTRACT_WITHHELD = (
+    "That reply was withheld because its evidence fields were missing or invalid. "
+    "Use the ordinary case workflow to check the sources."
+)
 FALLBACK_NOTE = (
     "This answer comes from the recorded case rules because the generative draft "
     "included wording that no cited source supports. No record was changed. "
@@ -683,7 +715,8 @@ def claim_tokens(text: str) -> set[str]:
 
 PARTIAL_REFERENCE_LIMITATION = re.compile(
     r"(\bdoes not include the )complete( standard text\b)"
-    r"|(?<=\bthe )complete(?= standard is not held in this source\b)",
+    r"|(?<=\bthe )complete(?= standard is not held in this source\b)"
+    r"|(?<=\bthe )complete(?= standard is a licensed document not held in this source\b)",
     re.I,
 )
 
@@ -709,12 +742,9 @@ def unsupported_reason(tokens: list[str]) -> str:
     return "unsupported-number" if has_number else "unsupported-status"
 
 
-def parse_reply(text: str, allowed: dict[str, str]) -> tuple[str, list[str]] | None:
-    """The answer and its permitted citations, or None when the reply is unusable or uncited."""
-    try:
-        raw = json.loads(text)
-    except (TypeError, ValueError):
-        return None
+def _reply_section(
+    raw: object, allowed: dict[str, str], *, strict: bool = False
+) -> tuple[str, list[str]] | None:
     if not isinstance(raw, dict) or not isinstance(raw.get("answer"), str):
         return None
     cites = raw.get("citations")
@@ -725,6 +755,12 @@ def parse_reply(text: str, allowed: dict[str, str]) -> tuple[str, list[str]] | N
         for key in allowed
         if key.startswith("reference/") and key != "reference/status"
     }
+    if strict and (
+        len(raw["answer"]) > MAX_CONTENT
+        or len(cites) > MAX_CITATIONS
+        or any(not isinstance(c, str) or (c not in allowed and c not in aliases) for c in cites)
+    ):
+        return None
     kept = list(
         dict.fromkeys(
             c if c in allowed else aliases[c]
@@ -736,6 +772,83 @@ def parse_reply(text: str, allowed: dict[str, str]) -> tuple[str, list[str]] | N
     if not answer or not kept:
         return None
     return answer, kept
+
+
+def parse_reply(text: str, allowed: dict[str, str]) -> tuple[str, list[str]] | None:
+    """The answer and its permitted citations, or None when the reply is unusable or uncited."""
+    try:
+        raw = json.loads(text)
+    except (TypeError, ValueError):
+        return None
+    return _reply_section(raw, allowed)
+
+
+def parse_reference_reply(text: str, allowed: dict[str, str]) -> list[tuple[str, list[str]]] | None:
+    """Typed authored sections plus supplied limits; reject malformed contracts."""
+    if len(text) > MAX_CONTENT:
+        raise ValueError("reference-contract")
+    raw = json.loads(text)
+    if raw == {"answer": "", "citations": []}:
+        return None
+    if (
+        not isinstance(raw, dict)
+        or set(raw) != set(REFERENCE_REPLY_FIELDS)
+        or not isinstance(raw["basis"], str)
+        or raw["basis"] not in REFERENCE_BASES
+        or raw["record_scope"] != "workflow/visibility"
+        or raw["reference_scope"] != "reference/status"
+        or not isinstance(raw["handoff"], dict)
+        or set(raw["handoff"]) != {"text", "citations"}
+    ):
+        raise ValueError("reference-contract")
+    main = _reply_section(raw, allowed, strict=True)
+    handoff = _reply_section(
+        {"answer": raw["handoff"]["text"], "citations": raw["handoff"]["citations"]},
+        allowed,
+        strict=True,
+    )
+    if main is None or handoff is None:
+        raise ValueError("reference-contract")
+    for cite in main[1]:
+        kind = (
+            "reference-status"
+            if cite == "reference/status"
+            else "reference"
+            if cite.startswith("reference/")
+            else "workflow"
+            if cite.startswith("workflow/")
+            else "case"
+        )
+        basis = "reference-status" if raw["basis"] == "reference/status" else raw["basis"]
+        if basis != kind:
+            raise ValueError("reference-contract")
+    visibility = allowed.get("workflow/visibility")
+    status_text = allowed.get("reference/status")
+    if not visibility or not status_text:
+        raise ValueError("reference-contract")
+    status = json.loads(status_text)
+    if (
+        not isinstance(status, dict)
+        or not isinstance(status.get("notice"), str)
+        or not status["notice"].strip()
+        or not isinstance(status.get("status"), str)
+        or not isinstance(status.get("gaps"), list)
+        or any(not isinstance(gap, str) for gap in status["gaps"])
+    ):
+        raise ValueError("reference-contract")
+    limits = status["notice"] + "\nReference availability: " + status["status"] + "."
+    if status["gaps"]:
+        limits += "\nMissing reference evidence: " + "; ".join(status["gaps"])
+    sections = [
+        main,
+        (visibility, ["workflow/visibility"]),
+        (limits, ["reference/status"]),
+        handoff,
+    ]
+    citations = {c for _, cites in sections for c in cites}
+    if len(citations) > MAX_CITATIONS or len("\n\n".join(s[0] for s in sections)) > MAX_CONTENT:
+        raise ValueError("reference-contract")
+    return sections
 
 
 class ChatPanel:
@@ -1199,6 +1312,8 @@ class ChatPanel:
             case_system = SYSTEM
             if reference_bundle is not None:
                 system += " " + REFERENCE_INSTRUCTIONS
+                if isinstance(skill, str):
+                    system += REFERENCE_REPLY_INSTRUCTIONS
             if isinstance(skill, str):
                 purpose = (
                     "General work guidance" if skill == GENERAL else REGISTRY[skill]["purpose"]
@@ -1304,7 +1419,26 @@ class ChatPanel:
                     kind, text = "withheld", WITHHELD
                     receipt["withhold_reason"] = "tool-like-output"
                 else:
-                    parsed = parse_reply(raw, sources)
+                    typed_reference = reference_bundle is not None and isinstance(skill, str)
+                    sections: list[tuple[str, list[str]]] = []
+                    if typed_reference and kind != "withheld":
+                        try:
+                            sections = parse_reference_reply(raw, sources) or []
+                        except ValueError:
+                            kind, text = "withheld", REFERENCE_CONTRACT_WITHHELD
+                            receipt["withhold_reason"] = "reference-contract"
+                    else:
+                        legacy = parse_reply(raw, sources)
+                        if legacy:
+                            sections = [legacy]
+                    parsed = (
+                        (
+                            "\n\n".join(section[0] for section in sections),
+                            list(dict.fromkeys(c for _, ids in sections for c in ids)),
+                        )
+                        if sections
+                        else None
+                    )
                     if parsed:
                         cite_withheld = any(
                             iso._withheld(user, thread, c)
@@ -1312,17 +1446,23 @@ class ChatPanel:
                             for c in parsed[1]
                         )
                         # The thread's own case id labels the record; it is not a stated figure.
-                        unsupported = unsupported_claims(
-                            parsed[0],
-                            [sources[c] for c in parsed[1]] + ([case_id] if case_id else []),
-                            partial_reference=bool(
-                                reference_bundle
-                                and any(
-                                    source["completeness"] == "partial"
-                                    and f"reference/{source['id']}" in parsed[1]
-                                    for source in reference_bundle["sources"]
+                        unsupported = sorted(
+                            {
+                                token
+                                for section, ids in sections
+                                for token in unsupported_claims(
+                                    section,
+                                    [sources[c] for c in ids] + ([case_id] if case_id else []),
+                                    partial_reference=bool(
+                                        reference_bundle
+                                        and any(
+                                            source["completeness"] == "partial"
+                                            and f"reference/{source['id']}" in ids
+                                            for source in reference_bundle["sources"]
+                                        )
+                                    ),
                                 )
-                            ),
+                            }
                         )
                         if cite_withheld or iso._withheld(user, thread, parsed[0]):
                             kind, text = "withheld", WITHHELD
@@ -1342,9 +1482,12 @@ class ChatPanel:
                             receipt["withhold_reason"] = unsupported_reason(unsupported)
                         else:
                             kind, cites = "answer", parsed[1]
-                            text = visible_notice(redact(parsed[0])[0], cites)
+                            text = redact(parsed[0])[0]
+                            if not typed_reference:
+                                text = visible_notice(text, cites)
                             if (
-                                any(c.startswith("reference/") for c in cites)
+                                not typed_reference
+                                and any(c.startswith("reference/") for c in cites)
                                 and "reference/status" in sources
                                 and "reference/status" not in cites
                             ):

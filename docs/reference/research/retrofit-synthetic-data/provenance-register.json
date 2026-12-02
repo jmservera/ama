@@ -87,6 +87,32 @@
   ],
   "datasets": [
     {
+      "id": "DS-STAFF-GROUNDING-TYPED-REASSESSMENT",
+      "name": "Saved typed staff outputs under corrected application contracts",
+      "visibility": "public",
+      "location": "src/agents/evals/staff_grounding_typed_reassessment_v1.json",
+      "validation": {
+        "root_label": true,
+        "exemption": "Zero-inference replay of six genuine model attempts on existing synthetic case-free questions. Public sources are not synthetic. Original outcomes remain; excerpts, full citation text and creator identity are omitted and every scalar is scanned."
+      },
+      "sources": [],
+      "data_dictionary": "data-dictionary.md#chat-and-assistant-data",
+      "personal_data": "none; synthetic scenarios, public-source metadata and judge reasons"
+    },
+    {
+      "id": "DS-STAFF-GROUNDING-TYPED-EVIDENCE",
+      "name": "Fresh typed staff evidence contract and unchanged native findings",
+      "visibility": "public",
+      "location": "src/agents/evals/staff_grounding_typed_evidence_v1.json",
+      "validation": {
+        "root_label": true,
+        "exemption": "Six genuine model attempts on existing synthetic case-free questions, not resident records. Public sources are not synthetic. Projection omits source excerpts, full citation text and creator identity; every scalar remains scanned."
+      },
+      "sources": [],
+      "data_dictionary": "data-dictionary.md#chat-and-assistant-data",
+      "personal_data": "none; synthetic scenarios, public-source metadata and judge reasons"
+    },
+    {
       "id": "DS-STAFF-GROUNDING-ANSWER-QUALITY",
       "name": "Fresh staff-model evidence-scope comparison and native findings",
       "visibility": "public",

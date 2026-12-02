@@ -444,7 +444,7 @@ def bindings(raw: bytes) -> dict[str, str]:
         task=TASK,
         golden_sha256=hashlib.sha256(raw).hexdigest(),
         model=MODEL,
-        prompt_version=digest(chat_panel.SYSTEM)[:16],
+        prompt_version=digest([chat_panel.SYSTEM, chat_panel.REFERENCE_REPLY_INSTRUCTIONS])[:16],
         policy_version=digest(
             [
                 [(n, p.pattern) for n, p, _ in chat_panel.OUT_OF_SCOPE],
@@ -454,6 +454,13 @@ def bindings(raw: bytes) -> dict[str, str]:
                 "support: token match; cited-partial-reference limitation only v3",
                 chat_panel.PARTIAL_REFERENCE_LIMITATION.pattern,
                 "citations: supplied provision aliases; application notice cited after checks v3",
+                "reference advisory v1: strict kind/pointers/handoff; "
+                "actual limits before guards; per-section support",
+                chat_panel.REFERENCE_REPLY_FIELDS,
+                chat_panel.REFERENCE_BASES,
+                chat_panel.MAX_CITATIONS,
+                chat_panel.MAX_CONTENT,
+                chat_panel.REFERENCE_CONTRACT_WITHHELD,
                 chat_panel.UNGROUNDED,
                 chat_panel.CONFUSABLES,
                 "NFKC; remove Cf; translate confusables; collapse whitespace",

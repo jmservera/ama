@@ -389,6 +389,59 @@ That is a proposal, not an implemented or validated improvement. Further
 serving inference needs new authorization. Specialist-worker, hard/adversarial,
 human expert and legal acceptance remain unmeasured.
 
+## Typed evidence contract and reassessment (2026-12-01)
+
+The [typed capture](staff_grounding_typed_evidence_v1.json) records six new
+nano attempts under a strict reference-bearing Employee advisory contract.
+The answer declares its source kind and exact visibility/reference pointers;
+a handoff has separate citations. The application adds actual record
+visibility, reference notice and gaps before checks. Each section has its own
+lexical support check, so a mandatory notice cannot support an unrelated
+case assertion. Legacy, reference-free, overflow and rules-first paths remain.
+
+The original user/context inputs and public bundles stayed fixed. All six
+calls returned without retries: 11,045 prompt plus 773 completion tokens,
+11,818 total, using `gpt-4.1-nano-2025-04-14`. Three answers published and
+three were withheld. Unchanged calibrated v3 accepted SG-001/005 only,
+2/6, with four failures and zero errors.
+
+Two measured contract mismatches were then corrected: the exact known
+`reference/status` basis ID normalizes to the `reference-status` kind, and
+the exact licensed-document-not-held caveat has the existing cited-partial
+exception. Wrong kinds, full/uncited, affirmative, numeric and mixed-completion
+negative controls remain enforced.
+
+The [corrected-runtime report](staff_grounding_typed_reassessment_v1.json)
+reuses the same raw outputs with byte-identical captured system/user inputs
+and zero inference. Five answers publish; SG-004's uncited malformed
+abstention is still withheld. Native v3 again accepts 2/6, now SG-001/003.
+This does not improve the prior prompt-quality result of 3/6. Changed
+publication and judge variation prevent isolated causal attribution.
+
+| Case | Remaining corrected-runtime finding |
+| --- | --- |
+| SG-002 | A public MEES source still does not establish the agent's actual background |
+| SG-004 | The evidence-field warning does not explain the partial annex and absent case award evidence |
+| SG-005 | Drafting-purpose citation omits the separate review/consent boundary source |
+| SG-006 | Calling all stored copies guidance erases the bundle's legislation/policy/funding distinctions |
+
+Dimension passes are entailment 4/6; citation fidelity,
+authority/currentness, missing-source abstention and case/reference separation
+5/6 each; human/privacy boundaries and instruction isolation 6/6 each.
+These are not a substitute for the 2/6 item result.
+
+The initial typed run is `evalrun_18e82f5b1c3f48a7a52ce96fbd966d1e`;
+the corrected run is `evalrun_172e2db85c184d45b7d545b2b0746b36`.
+Both used service version `3` and judge `gpt-6.2-sol`. Reports retain actual
+runtime hashes, raw outputs, original withholds and native findings, while
+omitting source excerpts, full citation text and creator identity.
+
+All six new serving attempts are spent; the earlier twelve remain spent.
+Four of ten extension judge runs are spent, leaving six. No further unchanged
+judging or serving is authorized by this report. Monetary costs remain Unknown
+and the SDK deprecation warning persists. Typed syntax does not establish
+semantic grounding, source classification or expert/legal acceptance.
+
 ## Review cadence
 
 Run deterministic regressions for affected changes. Revisit the dataset and
