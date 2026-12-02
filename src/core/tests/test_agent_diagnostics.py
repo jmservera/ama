@@ -3,6 +3,7 @@
 import io
 import logging
 import unittest
+from typing import Any
 
 from zava_forward.core import agent_diagnostics, diagnostic_logging
 
@@ -91,3 +92,24 @@ class AgentCallRecordTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LegacyTextTaskTests(unittest.TestCase):
+    def test_briefing_style_run_records_hash_and_length_but_no_text(self) -> None:
+        from telemetry_support import capture_telemetry
+        from zava_forward.core import ai as ai_module
+        from zava_forward.core import telemetry
+
+        factory: Any = ai_module.Ai
+        client = factory()
+        prompt = "ZF-1 Jane Doe: Survey, 3 days."
+        with capture_telemetry() as captured:
+            client.run("briefing", "sys", prompt, "TEMPLATE", off=True)
+            (span,) = captured.spans.get_finished_spans()
+        attrs = dict(span.attributes or {})
+        self.assertEqual(attrs["zf.question.chars"], len(prompt))
+        self.assertEqual(attrs["zf.question.sha256"], agent_diagnostics.question_hash(prompt))
+        self.assertEqual(attrs["zf.failure.reason"], "template-fallback")
+        self.assertNotIn("Jane", str(attrs))
+        self.assertNotIn("gen_ai.input.messages", attrs)
+        self.assertIsNone(telemetry.current())

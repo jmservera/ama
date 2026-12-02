@@ -16104,3 +16104,10 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Rewrote the unclear telemetry caption in plain language: sensor data that is too little, too old
   or declined by the resident means staff review by hand; averages never diagnose. Added one
   sentence to the S11 speaker script and notes. The PDF is a LibreOffice render.
+
+## [2026-12-02] add | Issue 2708 GenAI telemetry gaps (Refs #2708)
+
+* Added [issue-2708-genai-2026-12-02.md](./research/issue-2708-genai-2026-12-02.md):
+  live App Insights evidence for gap-check model and token gaps, briefing diagnostics and the
+  missing `general` agent span, with the fixes proven by unit tests only (no deploy).
+* Updated the index and the ama-telemetry-triage skill.

@@ -1102,6 +1102,23 @@ class HybridAttributionTests(unittest.TestCase):
         self.assertEqual(reply["answer_source"], "decision-rules-fallback")
         self.assertEqual(reply["consumption"]["model_calls"], 1)
 
+    def test_general_chat_has_its_own_agent_span_with_model_and_tokens(self) -> None:
+        def model(system: str, prompt: str) -> str:
+            with telemetry.operation("chat") as chat:
+                chat.model_call("generative", provider="azure-openai", deployment="d", model="m")
+                chat.usage(40, 7)
+            return self.UNGROUNDED_DRAFT
+
+        with capture_telemetry() as captured:
+            self.ask(model, skill="general")
+            finished = captured.spans.get_finished_spans()
+            by_name = {span.name: dict(span.attributes or {}) for span in finished}
+        for name in ("invoke_agent employee-assistant", "invoke_agent general"):
+            with self.subTest(span=name):
+                self.assertEqual(by_name[name]["gen_ai.request.model"], "d")
+                self.assertEqual(by_name[name]["gen_ai.usage.input_tokens"], 40)
+                self.assertIn("gen_ai.conversation.id", by_name[name])
+
     def test_specialist_span_carries_conversation_and_turn_for_foundry(self) -> None:
         with patch.dict("os.environ", {"ZF_TRACE_CONTENT": "1"}):
             with capture_telemetry() as captured:

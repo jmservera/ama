@@ -1274,7 +1274,7 @@ class ChatPanel:
         if skill == GENERAL:
             skill = routing["agent"]
         with ExitStack() as trace_scope:
-            if skill in REGISTRY:
+            if skill in REGISTRY or skill == GENERAL:
                 trace_scope.enter_context(telemetry.operation("invoke_workflow", capability=skill))
             cites: list[str]
             blocked = consent_guidance(self.iso.ai_consent_state(case_id)) if case_id else None
@@ -1336,7 +1336,7 @@ class ChatPanel:
             )
             skill = routing["agent"]
         spans: list[Any] = [telemetry.current()]
-        if isinstance(skill, str) and skill in REGISTRY:
+        if isinstance(skill, str) and (skill in REGISTRY or skill == GENERAL):
             inner = trace_scope.enter_context(
                 telemetry.operation("invoke_workflow", capability=skill)
             )

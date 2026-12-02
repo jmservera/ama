@@ -66,6 +66,7 @@ CAPABILITIES = frozenset(
         "funding-draft",
         "read-document",
         "gap-check",
+        "general",
         "resident-assistant",
     }
 )
@@ -542,6 +543,11 @@ class Observation:
     _rows: int = field(default=0, repr=False)
     parent: Observation | None = field(default=None, repr=False)
     context: dict[str, object] = field(default_factory=dict, repr=False)
+    _tokens: dict[str, int] = field(default_factory=dict, repr=False)
+    _model_kind: str | None = field(default=None, repr=False)
+
+    def _is_agent(self) -> bool:
+        return self.attributes.get("gen_ai.operation.name") == "invoke_workflow"
 
     def fail(self, reason: str = "error", *, detail: str | None = None) -> None:
         error = reason if reason in {"error", "timeout", "cancelled", "rejected"} else "error"
@@ -592,8 +598,10 @@ class Observation:
     ) -> None:
         """The one place a span says which model answered and what kind it is.
 
-        Written on this span and on the enclosing agent invocation, so the invocation shows it too.
-        Request model is the deployment asked for; response model is what the provider returned.
+        Written on this span and on every enclosing agent invocation, so a nested specialist and the
+        chat turn that owns it both show it. Request model is the deployment asked for; response
+        model is what the provider returned. The agent's provider follows the model call, because
+        the invocation span only starts with a default.
         """
         values = dict(
             model_kind=kind,
@@ -602,11 +610,18 @@ class Observation:
             model=deployment,
             response_model=model,
         )
+        provider_name = self.attributes.get("gen_ai.provider.name")
         node: Observation | None = self
+        passed_agent = False
         while node is not None:
-            node.annotate(**values)
-            if node.attributes.get("gen_ai.operation.name") == "invoke_workflow":
-                break
+            if node is self or node._is_agent() or not passed_agent:
+                node.annotate(**values)
+                node._model_kind = kind
+                if node is not self and node._is_agent() and isinstance(provider_name, str):
+                    node.attributes["gen_ai.provider.name"] = provider_name
+                    if node.span is not None:
+                        node.span.set_attribute("gen_ai.provider.name", provider_name)
+            passed_agent = passed_agent or node._is_agent()
             node = node.parent
 
     def sources(self, names: Iterable[str]) -> None:
@@ -705,6 +720,16 @@ class Observation:
         if code >= 500:
             self.fail("error", detail=f"HTTPError:http_{code}")
 
+    def _add_to_agents(self, direction: str, value: int) -> None:
+        """Sum the tokens onto every enclosing agent span; the metric counts only the model call."""
+        node = self.parent
+        while node is not None:
+            if node._is_agent() and node.span is not None:
+                total = min(node._tokens.get(direction, 0) + value, 10**12)
+                node._tokens[direction] = total
+                node.span.set_attribute(f"gen_ai.usage.{direction}_tokens", total)
+            node = node.parent
+
     def usage(self, input_tokens: int, output_tokens: int) -> None:
         """Only call after existing consumption validation/settlement succeeds."""
         for direction, value in (("input", input_tokens), ("output", output_tokens)):
@@ -712,6 +737,7 @@ class Observation:
                 raise ValueError("Invalid settled telemetry usage.")
             if self.span is not None:
                 self.span.set_attribute(f"gen_ai.usage.{direction}_tokens", value)
+            self._add_to_agents(direction, value)
             if self.runtime is not None:
                 provider = str(self.attributes.get("gen_ai.provider.name", "azure.ai.openai"))
                 self.runtime.tokens[direction].add(
@@ -843,5 +869,7 @@ def operation(
             raise
         finally:
             _CURRENT.reset(token)
+            if span is not None and observation._is_agent() and observation._model_kind is None:
+                observation.annotate(model_kind="none")
             if runtime and name in runtime.durations:
                 runtime.durations[name].record(time.perf_counter() - started, attributes)

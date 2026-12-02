@@ -27,6 +27,15 @@ description: Diagnose missing or odd Zava Forward traces in App Insights and Fou
 * Array attributes may be dropped by the exporter; table names are also sent as the string
   `zf.db.tables` (PR #2729).
 * `gen_ai.conversation.id` is inherited by child spans since PR #2729.
+* Agent spans sum the tokens and take the model and provider of every enclosed `chat` span
+  (issue 2708). `zf.model.kind=none` on an agent span means no model was called, for example a
+  gap-check that abstained; a bare `azure.ai.openai` provider is only the start-time default.
+* `general` chats now have their own `invoke_agent general` span.
+* Briefing facts come from the in-memory store, so `db.transaction` shows only `assistant_events`.
+  `Ai.run` tasks record hash, length, tables and a reason code but never prompt text, because
+  briefing prompts hold resident names. Gap-check content is fixed text under `ZF_TRACE_CONTENT=1`.
+* When testing from a worktree, set `PYTHONPATH=src:tests:../agents/src:../agents/tests`; the
+  installed package points at the main checkout.
 
 ## Rules
 

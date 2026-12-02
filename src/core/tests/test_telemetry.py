@@ -366,6 +366,47 @@ class TelemetryTests(unittest.TestCase):
             self.assertEqual(attrs["zf.model.deployment"], "d1")
             self.assertEqual(attrs["gen_ai.response.model"], "m1")
 
+    def test_tokens_provider_and_model_reach_every_enclosing_agent_span(self) -> None:
+        with capture_telemetry() as captured:
+            with telemetry.operation("invoke_workflow", capability="employee-assistant"):
+                with telemetry.operation("invoke_workflow", capability="general"):
+                    for tokens in ((10, 2), (5, 1)):
+                        with telemetry.operation("chat", provider="microsoft.decision") as chat:
+                            chat.model_call(
+                                "decision", provider="microsoft-decision", deployment="d", model="m"
+                            )
+                            chat.usage(*tokens)
+            with telemetry.operation("invoke_workflow", capability="gap-check"):
+                pass
+            spans = {s.name: dict(s.attributes or {}) for s in captured.spans.get_finished_spans()}
+        for name in ("invoke_agent employee-assistant", "invoke_agent general"):
+            with self.subTest(span=name):
+                self.assertEqual(spans[name]["gen_ai.usage.input_tokens"], 15)
+                self.assertEqual(spans[name]["gen_ai.usage.output_tokens"], 3)
+                self.assertEqual(spans[name]["gen_ai.request.model"], "d")
+                self.assertEqual(spans[name]["gen_ai.provider.name"], "microsoft.decision")
+        self.assertEqual(spans["invoke_agent gap-check"]["zf.model.kind"], "none")
+        self.assertNotIn("gen_ai.usage.input_tokens", spans["invoke_agent gap-check"])
+
+    def test_gap_check_content_is_fixed_text_and_opt_in(self) -> None:
+        from zava_forward.core import gap_check
+
+        items = [dict(kind="EPC", status="likely present", probability=0.9, source=None)]
+
+        def run() -> dict[str, object]:
+            with capture_telemetry() as captured:
+                with telemetry.operation("invoke_workflow", capability="gap-check"):
+                    gap_check._record_exchange(items)
+                (span,) = captured.spans.get_finished_spans()
+            return dict(span.attributes or {})
+
+        with patch.dict(os.environ, {"ZF_TRACE_CONTENT": ""}):
+            self.assertNotIn("gen_ai.input.messages", run())
+        with patch.dict(os.environ, {"ZF_TRACE_CONTENT": "1"}):
+            on = run()
+        self.assertIn(gap_check.ITEMS["EPC"], str(on["gen_ai.input.messages"]))
+        self.assertIn("likely present (0.9)", str(on["gen_ai.output.messages"]))
+
     def test_exchange_is_opt_in_and_tokens_and_sources_are_bounded(self) -> None:
         def run() -> dict[str, object]:
             with capture_telemetry() as captured:
