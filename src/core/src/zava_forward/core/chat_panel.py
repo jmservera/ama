@@ -1683,13 +1683,20 @@ class ChatPanel:
                                 cites = [*cites, "reference/status"]
         elif sources and not rules_first:
             kind, text = "fallback", FALLBACK
+        if kind == "withheld":
+            logging.getLogger(__name__).warning(
+                "chat-withheld skill=%s reason=%s", skill, receipt.get("withhold_reason", "unknown")
+            )
         source = None
         if rules_first:
             rules = self._rules_answer(user, case_id, masked, skill)
             if rules:
                 body, cites, sources = rules
                 kind, text, source = "answer", body + "\n" + RULES_ONLY_NOTE, "decision-rules"
-        ungrounded = kind == "withheld" and text == UNGROUNDED
+        ungrounded = kind == "withheld" and (
+            text == UNGROUNDED
+            or receipt.get("withhold_reason") in {"isolation-withheld", "regulatory-output-guard"}
+        )
         if case_id and receipt["model_calls"] and (kind == "abstain" or ungrounded):
             rules = self._rules_answer(user, case_id, masked, skill)
             if rules:
