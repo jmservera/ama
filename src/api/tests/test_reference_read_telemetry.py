@@ -1,4 +1,5 @@
 """Law store and grounding reads leave redaction-safe `reference.read` spans (issue 2713)."""
+
 import json
 import threading
 import unittest
@@ -38,7 +39,9 @@ class ReferenceReadTests(test_lawstore.LawBase):
         self.assertEqual(set(spans), {"sources", "provision", "document", "search"})
         document = spans["document"].attributes
         self.assertEqual(document["zf.reference.source_id"], "pas-2035-bsi-overview")
-        self.assertEqual((document["zf.reference.version"], document["zf.reference.ordinal"]), (1, 2))
+        self.assertEqual(
+            (document["zf.reference.version"], document["zf.reference.ordinal"]), (1, 2)
+        )
         self.assertEqual(document["zf.reference.bytes"], len(doc["text"].encode()))
         search = spans["search"].attributes
         self.assertEqual(search["zf.reference.results"], len(found["results"]))
@@ -66,9 +69,7 @@ class ReferenceReadTests(test_lawstore.LawBase):
         grounding = ReferenceGrounding(self.law)
         with capture_telemetry() as captured:
             bundle = grounding("stock-prioritisation", CANARY)
-        summary = [
-            s for s in reads(captured) if s.attributes["zf.reference.kind"] == "grounding"
-        ]
+        summary = [s for s in reads(captured) if s.attributes["zf.reference.kind"] == "grounding"]
         self.assertEqual(len(summary), 1)
         self.assertEqual(summary[0].attributes["zf.reference.results"], len(bundle["sources"]))
         self.assertNotIn(CANARY, " ".join(forbidden_text(s) for s in reads(captured)))
@@ -77,7 +78,12 @@ class ReferenceReadTests(test_lawstore.LawBase):
 class DocumentRouteTests(test_lawstore.LawBase):
     def setUp(self):
         super().setUp()
-        user = {"email": "pm@example.org", "name": "PM", "role": "Retrofit Programme Manager", "code": "PM"}
+        user = {
+            "email": "pm@example.org",
+            "name": "PM",
+            "role": "Retrofit Programme Manager",
+            "code": "PM",
+        }
 
         class Identity:
             name = "password"
@@ -87,7 +93,11 @@ class DocumentRouteTests(test_lawstore.LawBase):
 
         self.data = Path(self.tmp.name) / "zavaforward.json"
         self.data.write_text(json.dumps(test_mvp.DATA))
-        app = App(SqlStore(str(self.data), str(Path(self.tmp.name) / "pw.sqlite")), provider=Identity(), law=self.law)
+        app = App(
+            SqlStore(str(self.data), str(Path(self.tmp.name) / "pw.sqlite")),
+            provider=Identity(),
+            law=self.law,
+        )
         self.http = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(app))
         self.thread = threading.Thread(target=self.http.serve_forever)
         self.thread.start()
@@ -109,7 +119,10 @@ class DocumentRouteTests(test_lawstore.LawBase):
         with capture_telemetry() as captured:
             self.assertEqual(self.get("/api/law/documents/pas-2035-bsi-overview@v1%230002"), 200)
             self.assertEqual(self.get("/api/law/documents/mees-consultation-2025@v1%230001"), 403)
-        by_outcome = [(s.attributes["zf.reference.kind"], s.attributes.get("zf.outcome")) for s in reads(captured)]
+        by_outcome = [
+            (s.attributes["zf.reference.kind"], s.attributes.get("zf.outcome"))
+            for s in reads(captured)
+        ]
         self.assertIn(("document", None), by_outcome)
         self.assertIn(("document", "refused"), by_outcome)
         parented = [s for s in reads(captured) if s.parent is not None]
