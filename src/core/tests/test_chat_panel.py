@@ -666,9 +666,9 @@ class UnstoredAskTests(unittest.TestCase):
                 self.panel.ask_unstored(self.user, "", "UNSTORED-TRACE-CANARY help me", skill=skill)
                 spans = captured.spans.get_finished_spans()
                 by_name = {span.name: span for span in spans}
-                root = by_name["invoke_workflow employee-assistant"]
+                root = by_name["invoke_agent employee-assistant"]
                 if skill != "general":
-                    specialist = by_name[f"invoke_workflow {skill}"]
+                    specialist = by_name[f"invoke_agent {skill}"]
                     assert specialist.parent is not None and root.context is not None
                     self.assertEqual(specialist.parent.span_id, root.context.span_id)
                 self.assertNotIn("chat", by_name)
@@ -1074,7 +1074,7 @@ class HybridAttributionTests(unittest.TestCase):
                 reply = self.ask(None, "STORED-TRACE-CANARY help me")
             spans = captured.spans.get_finished_spans()
         by_name = {span.name: span for span in spans}
-        root = by_name["invoke_workflow employee-assistant"]
+        root = by_name["invoke_agent employee-assistant"]
         assert root.parent is not None and by_name["POST"].context is not None
         self.assertEqual(root.parent.span_id, by_name["POST"].context.span_id)
         self.assertNotIn("chat", by_name)
@@ -1090,8 +1090,8 @@ class HybridAttributionTests(unittest.TestCase):
         with capture_telemetry() as captured:
             reply = self.ask(model, skill="quality-evidence")
             by_name = {span.name: span for span in captured.spans.get_finished_spans()}
-        root = by_name["invoke_workflow employee-assistant"]
-        specialist = by_name["invoke_workflow quality-evidence"]
+        root = by_name["invoke_agent employee-assistant"]
+        specialist = by_name["invoke_agent quality-evidence"]
         generation = by_name["chat"]
         assert specialist.parent is not None and root.context is not None
         assert generation.parent is not None and specialist.context is not None
@@ -1107,7 +1107,7 @@ class HybridAttributionTests(unittest.TestCase):
             with capture_telemetry() as captured:
                 self.ask(lambda s, p: self.UNGROUNDED_DRAFT, skill="quality-evidence")
                 by_name = {span.name: span for span in captured.spans.get_finished_spans()}
-        for name in ("invoke_workflow employee-assistant", "invoke_workflow quality-evidence"):
+        for name in ("invoke_agent employee-assistant", "invoke_agent quality-evidence"):
             attrs = dict(by_name[name].attributes or {})
             with self.subTest(span=name):
                 self.assertIn("gen_ai.conversation.id", attrs)
