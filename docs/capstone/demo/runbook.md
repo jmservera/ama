@@ -181,7 +181,7 @@ and Quality Inspector responsibilities; the other employee, contractor and
 resident roles are available for questions. The source is
 [welcome.html](../../../src/api/src/zava_forward/api/web/welcome.html).
 
-The main pitch now connects the not-for-profit mission to accountable spending
+The main pitch now connects resident benefit to accountable spending
 and resident privacy. Use constructed data only. AI prepares recommendations,
 drafts or review flags; a named, authorised person checks the evidence and can
 correct or reject before a decision affects a resident. The homepage's example

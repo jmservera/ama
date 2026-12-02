@@ -12,7 +12,7 @@ The 15-minute slot includes 13:00 of planned narration/demo and 2:00 for questio
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.
 The shorter route replaces the former 24:30 narration plan. Original slide TIMING lines are historical reference only.
-Candidate SHA-256: `82b8fe4c2f8b5d74a6c4f5167c7a38b46e0edf5bc9c27cda0869aefd73ce4544`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `45a2b00fabd929072be7648b41b8717011c120aa862b01c63e0c21fe220e04f4`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 
@@ -25,7 +25,7 @@ Ask for one bounded same-home validation, named Programme/Finance/Quality/Engage
 
 More homes ready. Faster. With control intact.
 
-SAY: For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Our fictional not-for-profit has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product.
+SAY: For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Zava has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product.
 
 ### 00:20-00:30 | page 26 / S22
 
@@ -62,7 +62,7 @@ After the demo, return to page 4 / S04. Use one recovery within the existing win
 
 Homes don't stall on ambition. They stall between teams.
 
-SAY: The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves a not-for-profit mission: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text.
+SAY: The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves residents: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text.
 
 ### 02:55-03:30 | page 14 / S12
 
@@ -106,23 +106,23 @@ UK GDPR and Responsible AI: people remain accountable.
 
 SAY: UK GDPR needs more than UK hosting: lawful purpose, minimal case-scoped data, approved retention and rights handling. A data-protection impact assessment addresses likely high-risk processing; health data needs an additional legal condition. Works consent is separate. Legal and the DPO must approve real-data processing. A human owns each consequential decision and the resident keeps a route to challenge it.
 
-### 07:50-08:30 | page 56 / B28
+### 07:50-08:40 | page 56 / B28
 
-The Azure bill continues when the apps sleep
+Azure cost in context: 3 US cents per home a month
 
-SAY: Tokens are only part of the bill. Identified persistent services cost about USD 335 monthly. With compute, storage, logs, security and AI, the dated illustrative Azure envelope is USD 435-1,260. A UK-only model choice needs repricing. Provisioned SQL and scheduled jobs remain when apps sleep; human work is extra. The measured synthetic AI batch used 2,522 tokens, but we lack the accepted-outcome denominator. This is planning, not an invoice or maximum bill.
+SAY: The site runs twelve hours, five days a week, mostly on one replica, and the apps sleep otherwise, though SQL and scheduled jobs do not. Persistent services still cost about USD 335 a month. The full planning envelope is USD 465 expected, USD 1,421 at a stress ceiling we do not expect. That is about three US cents per home a month at 15,600 homes, and one and a half cents at double. A UK-only model choice needs repricing. This is planning, not an invoice.
 
-### 08:30-09:10 | page 55 / B27
+### 08:40-09:20 | page 55 / B27
 
 Protect business AI when chat reaches its limit
 
 SAY: Protect business work from chat demand. This illustrative USD 50 monthly policy reserves twenty for recommendations, ten for document judging and twenty for chat, with daily limits. Chat cannot borrow the protected business allocations. Task-fit routing comes before price: rules use no model; document decisions and narrative drafting have different contracts. Unknown liability, safety or aggregate holds can stop all model work. Configure and test these allocations; they are not live spending authority.
 
-### 09:10-09:30 | page 22 / S18
+### 09:20-09:30 | page 22 / S18
 
 Model inference. Measure accepted value.
 
-SAY: The older forty-four-cent-per-home figure is an inference-only scenario, not today's full cost or a saving. Works and conditional grants are in pounds; technology is in dollars. We need an accepted-outcome denominator and approved exchange rate before claiming a return.
+SAY: The forty-four-cent figure is inference only, for twenty assumed tasks per home. Works and grants stay in pounds.
 
 ### 09:30-10:00 | page 16 / S14
 
@@ -351,7 +351,7 @@ and Quality Inspector responsibilities; the other employee, contractor and
 resident roles are available for questions. The source is
 [welcome.html](../../../src/api/src/zava_forward/api/web/welcome.html).
 
-The main pitch now connects the not-for-profit mission to accountable spending
+The main pitch now connects resident benefit to accountable spending
 and resident privacy. Use constructed data only. AI prepares recommendations,
 drafts or review flags; a named, authorised person checks the evidence and can
 correct or reject before a decision affects a resident. The homepage's example

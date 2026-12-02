@@ -25,12 +25,12 @@
         {
           "id": 59781,
           "from": "Decision today: fund the validation gate, then scale",
-          "to": "Not-for-profit: resident benefit, accountable spend"
+          "to": "Resident benefit, accountable spend"
         }
       ],
       "revised_notes": [
         "S01 | More homes ready. Faster. With control intact.",
-        "SAY: For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Our fictional not-for-profit has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product.",
+        "SAY: For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Zava has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -374,7 +374,7 @@
       "notes": "S04 | Homes don't stall on ambition. They stall between teams.\r\nTIMING: 50 s for this slide (all builds together) · 03:00-03:50 on the 23:45 narration clock.\r\n\r\nSAY\r\nHere is what we found when we walked the journey of a single home. The ambition is there. The money is there. Homes stall in the gaps between teams.\r\n\r\nA survey says one thing and the stock record says another. Funding needs evidence the assessor has not signed. The resident has not agreed a date. The contractor finishes, but quality acceptance and handover are separate events. Every gap moves the delay to the next team, and on a dashboard it looks like progress because starts go up.\r\n\r\nSo we changed the management question. Not how many recommendations did we generate, but how many homes reached an accepted handover, how much effort it took and what is blocked, by whom, right now.\r\n\r\nSOURCES AND CALCULATIONS\r\nExercise addendum and journey atlas (E02, E08); agent-request challenge (E03).\r\n\r\nRELATED ANSWERS: B01 = slide 28. Question index = slide 27.\r\n",
       "revised_notes": [
         "S04 | Homes don't stall on ambition. They stall between teams.",
-        "SAY: The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves a not-for-profit mission: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text.",
+        "SAY: The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves residents: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -6564,7 +6564,7 @@
       "code": "B28",
       "part_number": 56,
       "baseline_number": 54,
-      "title": "The Azure bill continues when the apps sleep",
+      "title": "Azure cost in context: 3 US cents per home a month",
       "layout": "native",
       "keep_ids": [
         11303,
@@ -6576,7 +6576,7 @@
       "headers": [
         {
           "id": 11435,
-          "text": "The Azure bill continues when the apps sleep",
+          "text": "Azure cost in context: 3 US cents per home a month",
           "size": 30,
           "box": [
             0.6,
@@ -6587,7 +6587,7 @@
         },
         {
           "id": 11568,
-          "text": "Sources and evidence limits in notes. Updated 27 November 2026.",
+          "text": "Sources and evidence limits in notes. Updated 2 December 2026.",
           "size": 12,
           "box": [
             0.6,
@@ -6631,113 +6631,51 @@
         }
       ],
       "elements": [
-        {
-          "key": "batch-header",
-          "box": [
-            0.6,
-            1.85,
-            12.13,
-            0.58
-          ],
-          "geometry": "rect",
-          "fill": "173F35"
-        },
-        {
-          "key": "batch-status",
-          "box": [
-            0.82,
-            2.0,
-            11.69,
-            0.3
-          ],
-          "text": "PUBLIC AZURE / 30-DAY PLANNING / NOT A BILL",
-          "size": 17,
-          "color": "FFFFFF",
-          "bold": true
-        },
-        {
-          "key": "batch-number",
-          "box": [
-            0.75,
-            2.83,
-            5.65,
-            0.7
-          ],
-          "text": "USD 335",
-          "size": 36,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "batch-tokens",
-          "box": [
-            6.92,
-            2.83,
-            5.65,
-            0.7
-          ],
-          "text": "USD 435-1,260",
-          "size": 36,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "batch-list-price",
-          "box": [
-            0.75,
-            3.64,
-            5.65,
-            0.66
-          ],
-          "text": "Persistent-service subtotal\nbefore usage and allowances",
-          "size": 18,
-          "color": "173F35",
-          "bold": false
-        },
-        {
-          "key": "monthly-envelope-label",
-          "box": [6.92, 3.64, 5.65, 0.66],
-          "text": "Full illustrative Azure envelope / month\nAI included: USD 0-50",
-          "size": 18,
-          "color": "173F35"
-        },
-        {
-          "key": "unit-frame",
-          "box": [
-            0.6,
-            4.78,
-            12.13,
-            1.1
-          ],
-          "geometry": "rect",
-          "fill": "E8F1ED"
-        },
-        {
-          "key": "unit-method",
-          "box": [
-            0.82,
-            4.94,
-            11.69,
-            0.78
-          ],
-          "text": "Zero replicas remove app compute charges; persistent services remain.\nScheduled jobs continue overnight. Storage, logs and security included.",
-          "size": 20,
-          "color": "173F35",
-          "bold": false
-        },
-        {
-          "key": "unit-gap",
-          "box": [
-            0.6,
-            6.12,
-            12.13,
-            0.72
-          ],
-          "text": "Illustrative, not a bill cap. QA, future services and human work extra.\nGlobal nano is not a UK-resident rate; UK-only inference needs repricing.",
-          "size": 17,
-          "color": "885500",
-          "bold": true
-        }
+        {"key": "tile1-frame", "box": [0.6, 1.62, 3.95, 0.98], "geometry": "rect", "fill": "E8F1ED"},
+        {"key": "tile1-big", "box": [0.75, 1.66, 3.65, 0.4], "text": "USD 465-1,421", "size": 24, "color": "173F35", "bold": true},
+        {"key": "tile1-cap", "box": [0.75, 2.08, 3.65, 0.5], "text": "per month, expected to stress ceiling. USD 335 is persistent services.", "size": 12, "color": "173F35"},
+        {"key": "tile2-frame", "box": [4.69, 1.62, 3.95, 0.98], "geometry": "rect", "fill": "E8F1ED"},
+        {"key": "tile2-big", "box": [4.84, 1.66, 3.65, 0.4], "text": "3.0 US cents", "size": 24, "color": "173F35", "bold": true},
+        {"key": "tile2-cap", "box": [4.84, 2.08, 3.65, 0.5], "text": "per home per month at 15,600 modelled homes (USD 0.36 a year).", "size": 12, "color": "173F35"},
+        {"key": "tile3-frame", "box": [8.78, 1.62, 3.95, 0.98], "geometry": "rect", "fill": "E8F1ED"},
+        {"key": "tile3-big", "box": [8.93, 1.66, 3.65, 0.4], "text": "1.5 US cents", "size": 24, "color": "173F35", "bold": true},
+        {"key": "tile3-cap", "box": [8.93, 2.08, 3.65, 0.5], "text": "per home at 31,200 homes: the platform rises only about USD 5 a month.", "size": 12, "color": "173F35"},
+        {"key": "tbl-head", "box": [0.6, 2.72, 12.13, 0.3], "geometry": "rect", "fill": "173F35"},
+        {"key": "tbl-h1", "box": [0.7, 2.74, 2.65, 0.26], "text": "SERVICE", "size": 12, "color": "FFFFFF", "bold": true, "valign": "ctr"},
+        {"key": "tbl-h2", "box": [3.4, 2.74, 1.35, 0.26], "text": "USD / MONTH", "size": 12, "color": "FFFFFF", "bold": true, "valign": "ctr"},
+        {"key": "tbl-h3", "box": [4.85, 2.74, 7.8, 0.26], "text": "WAYS TO LOWER IT, USD SAVED, AND THE TRADE-OFF", "size": 12, "color": "FFFFFF", "bold": true, "valign": "ctr"},
+        {"key": "row1-band", "box": [0.6, 3.06, 12.13, 0.48], "geometry": "rect", "fill": "FAF9F6"},
+        {"key": "row1-svc", "box": [0.7, 3.08, 2.65, 0.44], "text": "Azure SQL retrofit, S3 100 DTU, no auto-pause", "size": 12, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row1-usd", "box": [3.4, 3.08, 1.35, 0.44], "text": "181", "size": 14, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row1-lever", "box": [4.85, 3.08, 7.8, 0.44], "text": "S1 saves 145, S2 saves 91: slower queries, load test first. Serverless about 94 (estimate): a minute to resume, and overnight jobs wake it.", "size": 12, "color": "173F35", "valign": "ctr"},
+        {"key": "row2-band", "box": [0.6, 3.54, 12.13, 0.48], "geometry": "rect", "fill": "E8F1ED"},
+        {"key": "row2-svc", "box": [0.7, 3.56, 2.65, 0.44], "text": "9 private endpoints, 14 private DNS zones", "size": 12, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row2-usd", "box": [3.4, 3.56, 1.35, 0.44], "text": "72", "size": 14, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row2-lever", "box": [4.85, 3.56, 7.8, 0.44], "text": "7 per endpoint. Removing one swaps the private path for a public one: a security decision, not a quiet saving.", "size": 12, "color": "173F35", "valign": "ctr"},
+        {"key": "row3-band", "box": [0.6, 4.02, 12.13, 0.48], "geometry": "rect", "fill": "FAF9F6"},
+        {"key": "row3-svc", "box": [0.7, 4.04, 2.65, 0.44], "text": "Container Registry, Premium", "size": 12, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row3-usd", "box": [3.4, 4.04, 1.35, 0.44], "text": "50", "size": 14, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row3-lever", "box": [4.85, 4.04, 7.8, 0.44], "text": "Standard saves 30 but loses private link: public endpoint, identity-only access.", "size": 12, "color": "173F35", "valign": "ctr"},
+        {"key": "row4-band", "box": [0.6, 4.5, 12.13, 0.48], "geometry": "rect", "fill": "E8F1ED"},
+        {"key": "row4-svc", "box": [0.7, 4.52, 2.65, 0.44], "text": "IoT Hub B1 and Event Hubs Standard", "size": 12, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row4-usd", "box": [3.4, 4.52, 1.35, 0.44], "text": "32", "size": 14, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row4-lever", "box": [4.85, 4.52, 7.8, 0.44], "text": "Delete outside demo weeks saves 32 (46 with endpoints); rebuild the sensor path from Bicep before showing.", "size": 12, "color": "173F35", "valign": "ctr"},
+        {"key": "row5-band", "box": [0.6, 4.98, 12.13, 0.48], "geometry": "rect", "fill": "FAF9F6"},
+        {"key": "row5-svc", "box": [0.7, 5.0, 2.65, 0.44], "text": "Container Apps: 3 apps (1 replica, 4 max) and 8 jobs", "size": 12, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row5-usd", "box": [3.4, 5.0, 1.35, 0.44], "text": "69-832", "size": 14, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row5-lever", "box": [4.85, 5.0, 7.8, 0.44], "text": "Scale to zero is already counted; always-on apps would be 191. Cost: cold start on first request, so warm up before demos.", "size": 12, "color": "173F35", "valign": "ctr"},
+        {"key": "row6-band", "box": [0.6, 5.46, 12.13, 0.48], "geometry": "rect", "fill": "E8F1ED"},
+        {"key": "row6-svc", "box": [0.7, 5.48, 2.65, 0.44], "text": "Logs, storage, alerts, security allowance", "size": 12, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row6-usd", "box": [3.4, 5.48, 1.35, 0.44], "text": "61-205", "size": 14, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row6-lever", "box": [4.85, 5.48, 7.8, 0.44], "text": "Sampling or shorter retention saves under 3 a month here and thins audit evidence. Reconcile security spend; do not switch off.", "size": 12, "color": "173F35", "valign": "ctr"},
+        {"key": "row7-band", "box": [0.6, 5.94, 12.13, 0.48], "geometry": "rect", "fill": "FAF9F6"},
+        {"key": "row7-svc", "box": [0.7, 5.96, 2.65, 0.44], "text": "AI model use, demo policy cap", "size": 12, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row7-usd", "box": [3.4, 5.96, 1.35, 0.44], "text": "0-50", "size": 14, "color": "173F35", "bold": true, "valign": "ctr"},
+        {"key": "row7-lever", "box": [4.85, 5.96, 7.8, 0.44], "text": "At scale about USD 0.44 per home. A smaller model costs less and loses quality. Global nano is not a UK-resident rate; UK-only inference needs repricing.", "size": 12, "color": "173F35", "valign": "ctr"},
+        {"key": "tbl-total", "box": [0.6, 6.42, 12.13, 0.28], "geometry": "rect", "fill": "173F35"},
+        {"key": "tbl-total-label", "box": [0.7, 6.43, 2.65, 0.26], "text": "TOTAL (rows rounded)", "size": 12, "color": "FFFFFF", "bold": true, "valign": "ctr"},
+        {"key": "tbl-total-usd", "box": [3.4, 6.43, 1.35, 0.26], "text": "465-1,421", "size": 12, "color": "FFFFFF", "bold": true, "valign": "ctr"},
+        {"key": "tbl-total-note", "box": [4.85, 6.43, 7.8, 0.26], "text": "Planning, not an invoice. QA, production redundancy and people are extra.", "size": 12, "color": "FFFFFF", "valign": "ctr"}
       ],
       "sources": [
         "docs/reference/research/ai-heldout-batch-432-live-2026-11-18.md",
@@ -6746,11 +6684,14 @@
         "docs/reference/resources/ai-tokenomics.md"
       ],
       "revised_notes": [
-        "B28 | The Azure bill continues when the apps sleep",
-        "FULL AZURE PLANNING: about USD 435-1,260/month, including model usage, for the conditional UK South demo envelope. Exact low/high totals are USD 434.348/1,257.862. Public retail rates retrieved 27 November 2026; 30 days/720 hours, USD, no negotiated/tax/FX assumption or shared subscription free allowances deducted. This is not an invoice, an approved budget, a production forecast or a maximum Azure bill.",
-        "PERSISTENT SUBTOTAL: SQL S3 30*6.048=181.44; Premium registry 30*1.6666=49.998; IoT B1=10; Event Hubs 720*0.03=21.60; nine private endpoints 9*720*0.01=64.80; fourteen private DNS zones 14*0.50=7. Total USD 334.838 before app/job compute, storage, logs, security, monitoring, operations and AI. The currently observed SQL is S3/100 DTU, not the source parameter example's serverless database; it does not auto-pause.",
-        "FULL ENVELOPE WORKINGS (low/high USD): persistent 334.838/334.838; apps 37.422/517.104; jobs 0.756/151.20; Blob capacity 0.192/1.92; log ingestion 2.88/57.60; billable retention 0.26/5.20; alert provision 6/20; security provision 50/100; other operations/transfer provision 2/20; AI 0/50. The source-owned JSON records exact units, quantities, meter IDs and assumptions. Security, alert and operations provisions are illustrative allowances; protected counts, the applicable legacy/preview DWU billing and actual volumes need reconciliation.",
-        "SCALE-TO-ZERO: all three apps are Consumption with min 0, but the observed cooldown is 3,600 seconds. Low assumes one of each replica, 1.25 vCPU/2.5 GiB for 198 hours (176 working hours plus 22 cooldowns); high assumes all configured maximum replicas, 4.75 vCPU/9.5 GiB for 720 hours. Active rates are USD 0.000034/vCPU-second and 0.000004/GiB-second. Zero replicas means no app replica resource charges; it does not make SQL, registry, storage, private networking, monitoring or jobs free. No observed replica-time saving is claimed.",
+        "B28 | Azure cost in context: 3 US cents per home a month",
+        "FULL AZURE PLANNING, 2 DECEMBER 2026: about USD 465-1,421/month, including model usage, for the conditional UK South demo envelope. Exact low/high totals are USD 464.966/1,421.158 (27 November model: 434.348/1,257.862; the change is the corrected app size and maximum replicas below). Public retail rates re-checked 2 December 2026 against the Azure Retail Prices API, uksouth, USD; every meter returned the earlier rate. 30 days, no negotiated/tax/FX assumption. This is not an invoice, an approved budget, a production forecast or a maximum Azure bill.",
+        "UPTIME ASSUMPTION (owner direction, not measured): the site is used 12 hours a day, 5 days a week, so 60 of 168 hours (35.7%), or 60*30/7=257.14 hours a month. Apps are billed at the active rate for every window second (conservative; idle-rate and free grants of 180,000 vCPU-s and 360,000 GiB-s, worth up to USD 7.56, are not deducted). Low case: one replica of each app, 1.75 vCPU/3.5 GiB (api 1/2 + agents 0.5/1 + resident 0.25/0.5) = 1,620,000 vCPU-s*0.000034=55.08 plus 3,240,000 GiB-s*0.000004=12.96 = USD 68.04. High case, a stress ceiling not expected: api 4 replicas, agents 4, resident 1 = 6.25 vCPU/12.5 GiB for all 720 hours = 550.80+129.60 = USD 680.40. Four replicas is the configured api ceiling; it is assumed never reached. Always-on at one replica each would be USD 190.51, so scale-to-zero already saves 122.47.",
+        "PERSISTENT SUBTOTAL: SQL S3 30*6.048=181.44; Premium registry 30*1.6666=49.998; IoT B1=10; Event Hubs 720*0.03=21.60; nine private endpoints 9*720*0.01=64.80; fourteen private DNS zones 14*0.50=7. Total USD 334.838, 72% of the low total, before app/job compute, storage, logs, security, monitoring, operations and AI. These cannot go down overnight: SQL S3 is DTU-priced per day and does not auto-pause; the registry, storage, Key Vault, Log Analytics retention and private networking are billed regardless of use.",
+        "FULL ENVELOPE WORKINGS (low/high USD): persistent 334.838/334.838; apps 68.04/680.40; jobs 0.756/151.20; Blob capacity 0.192/1.92; log ingestion 2.88/57.60; billable retention 0.26/5.20; alert provision 6/20; security provision 50/100; other operations/transfer provision 2/20; AI 0/50. The source-owned JSON records exact units, quantities, meter IDs and assumptions. Security, alert and operations provisions are illustrative allowances; protected counts and actual volumes need reconciliation against billing, which was not retrieved.",
+        "PER HOME (platform only, a lower bound: no production redundancy or larger SQL; SQL headroom at double the homes is unmeasured). Cohort: the modelled 15,600 homes (60,000 * 26%). Low envelope 464.966/15,600 = USD 0.0298 per home per month, USD 0.36 a year. Double homes, 31,200: only volume-linked items grow (Blob, log ingestion and retention, operations provision, about USD 5.33), so 470.298/31,200 = USD 0.0151 a month, USD 0.18 a year; the fixed USD 335 does not grow. Whole stock 60,000 homes: 480.142/60,000 = USD 0.0080 a month, USD 0.096 a year. Inference is separate and variable: the S18 planning scenario is USD 0.44 per home for twenty assumed tasks (275,360 tokens at an assumed USD 1.60/million), so USD 6,873 for 15,600 homes and USD 13,746 for 31,200; its period is not defined in the source, and if the tasks recur monthly inference dominates the platform cost. USD and GBP stay separate: works are GBP 6,082 per home and no exchange rate is applied.",
+        "WAYS TO LOWER THE PERSISTENT COST (USD per month, computed from the retail rates unless marked estimate): SQL S3 to S1 saves 145.14, to S2 saves 90.69 (less DTU headroom; load test first). SQL serverless saves about 94 (estimate: 0.5 vCore minimum at USD 0.652198 per vCore-hour for 257 hours plus storage) but auto-pause needs at least 15 minutes idle, resume takes about a minute, the first connection can fail and must retry, and the overnight audit, orchestration and simulator jobs would wake it. Registry Premium to Standard saves 30 and to Basic 45, but private link and network rules need Premium. Each private endpoint is 7.20; removal exposes a public path and is a security decision. IoT Hub plus Event Hubs 31.60 (46 with endpoints) could be deleted between demos and rebuilt. Log sampling or shorter retention saves under 3 at expected volume and up to 62.80 at high volume, at the cost of audit and troubleshooting evidence. Reserved capacity covers SQL vCore, not DTU, and Container Apps spend at this scale is small: not a fit today. Dev/test pricing eligibility is unassessed. A smaller model for non-critical tasks lowers inference at a quality cost. Shutting the demo environment on a schedule saves compute but risks demo readiness.",
+        "SCALE-TO-ZERO: all three apps are Consumption with min 0 replicas (observed 2 December 2026; api max 4 at 1 vCPU/2 GiB, agents max 5 at 0.5/1, resident max 1 at 0.25/0.5) and an observed cooldown of 300 seconds (the 27 November note said 3,600). Active rates are USD 0.000034/vCPU-second and 0.000004/GiB-second. Zero replicas means no app replica resource charges; it does not make SQL, registry, storage, private networking, monitoring or jobs free, and the first request after idle pays a cold-start delay. No observed replica-time saving is claimed.",
         "JOBS / RETENTION: the audit, orchestration, simulator and receiver have separate schedules, including overnight and weekends. Jobs are active-billed while running. The scenario provisions 20/4,000 equivalent quarter-vCPU/half-GiB job replica-hours, not a guaranteed execution cap. Logs have 90-day retention and no daily ingestion quota; the model uses 1/20 GB ingestion and 2/40 billable GB-month retention, not a second charge for all retained days. Do not disable safety, audit or required retention to fit an illustration.",
         "EXTRAS / BOUNDARY: five temporary S0 QA databases would add USD 90.75 if retained for all 30 days, before other charges; outside the core scenario. Future Fabric, production redundancy, larger capacity, exceptional transfer and other resources need another estimate. Human implementation, integration, review, correction and support belong in total accepted-outcome cost, not the Azure-only subtotal. Actual billing and the accepted-outcome denominator are still unknown.",
         "MEASURED: 12 synthetic proposals, 882 input and 1,640 output tokens, total 2,522; mean 210.17, minimum 180 and maximum 225, 18 November 2026. gpt-4.1-nano, dated list rates USD 0.10 input and USD 0.40 output per million. Estimate: 882/1000000*0.10 + 1640/1000000*0.40 = USD 0.000744. This is not a billing record, a measured per-home cost or an accepted-outcome count.",
@@ -6776,7 +6717,7 @@
       {
         "code": "S01",
         "seconds": 20,
-        "say": "For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Our fictional not-for-profit has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product."
+        "say": "For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Zava has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product."
       },
       {
         "code": "S22",
@@ -6786,7 +6727,7 @@
       {
         "code": "S04",
         "seconds": 35,
-        "say": "The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves a not-for-profit mission: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text."
+        "say": "The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves residents: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text."
       },
       {
         "code": "S12",
@@ -6825,8 +6766,8 @@
       },
       {
         "code": "B28",
-        "seconds": 40,
-        "say": "Tokens are only part of the bill. Identified persistent services cost about USD 335 monthly. With compute, storage, logs, security and AI, the dated illustrative Azure envelope is USD 435-1,260. A UK-only model choice needs repricing. Provisioned SQL and scheduled jobs remain when apps sleep; human work is extra. The measured synthetic AI batch used 2,522 tokens, but we lack the accepted-outcome denominator. This is planning, not an invoice or maximum bill."
+        "seconds": 50,
+        "say": "The site runs twelve hours, five days a week, mostly on one replica, and the apps sleep otherwise, though SQL and scheduled jobs do not. Persistent services still cost about USD 335 a month. The full planning envelope is USD 465 expected, USD 1,421 at a stress ceiling we do not expect. That is about three US cents per home a month at 15,600 homes, and one and a half cents at double. A UK-only model choice needs repricing. This is planning, not an invoice."
       },
       {
         "code": "B27",
@@ -6835,8 +6776,8 @@
       },
       {
         "code": "S18",
-        "seconds": 20,
-        "say": "The older forty-four-cent-per-home figure is an inference-only scenario, not today's full cost or a saving. Works and conditional grants are in pounds; technology is in dollars. We need an accepted-outcome denominator and approved exchange rate before claiming a return."
+        "seconds": 10,
+        "say": "The forty-four-cent figure is inference only, for twenty assumed tasks per home. Works and grants stay in pounds."
       },
       {
         "code": "S14",

@@ -36,8 +36,10 @@ prefer the B27 wording if asked.
 
 ## 30-Second Answer
 
-"The full illustrative Azure envelope is about USD 435-1,260 a month, with AI
-included. Scaling apps to zero removes their replica charges; provisioned SQL
+"The full illustrative Azure envelope is about USD 465-1,421 a month, with AI
+included, for a site up 12 hours a day, five days a week on one replica of each
+app. That is about three US cents per home a month at 15,600 homes and one and a
+half at double. Scaling apps to zero removes their replica charges; provisioned SQL
 and scheduled jobs remain. The AI example has a USD 50 monthly ceiling and
 protects recommendations and document judging from chat exhaustion. Those
 allocations aren't activated spending authority. We have measured synthetic
@@ -46,14 +48,16 @@ tokens, but no reconciled bill or cost per accepted outcome."
 ## Full Azure Planning, Not the Token Bill
 
 The [dated cost model](./source/azure-cost-model-2026-11-27.json) gives exact
-units, meters and assumptions. UK South public prices were retrieved
-2026-11-27; the scenario uses 30 days/720 hours, USD and no negotiated rate,
+units, meters and assumptions; it was revised on 2026-12-02 and the
+[review note](../reference/research/capstone-deck-cost-review-2026-12-02.md)
+holds the arithmetic, per-home figures and cost-lowering levers. UK South public
+prices were re-checked 2026-12-02; the scenario uses 30 days, USD and no negotiated rate,
 tax, FX conversion or shared free allowance.
 
 | Cost component | Low USD/month | High USD/month |
 | --- | ---: | ---: |
 | Identified persistent services | 334.838 | 334.838 |
-| App compute | 37.422 | 517.104 |
+| App compute | 68.040 | 680.400 |
 | Job compute | 0.756 | 151.200 |
 | Blob capacity | 0.192 | 1.920 |
 | Log ingestion and billable retention | 3.140 | 62.800 |
@@ -61,13 +65,14 @@ tax, FX conversion or shared free allowance.
 | Security allowance | 50 | 100 |
 | Operations and transfer allowance | 2 | 20 |
 | Model usage | 0 | 50 |
-| Full scenario | 434.348 | 1257.862 |
+| Full scenario | 464.966 | 1421.158 |
 
 The subtotal includes current S3 SQL, Premium registry, IoT B1, Event Hubs,
 nine private endpoints and fourteen private DNS zones. SQL is not currently
 serverless or auto-paused. Low-demand app compute assumes one of each replica
-for 176 working hours plus 22 one-hour cooldowns; high load assumes every
-configured maximum replica for 720 hours. Jobs, logs and storage have separate
+(1.75 vCPU, 3.5 GiB) for 257 hours a month (12 hours x 5 days); high load is a
+stress ceiling that assumes the api and agents at four replicas for 720 hours and is
+not expected. Jobs, logs and storage have separate
 volume assumptions. Monitoring/security/operation amounts are planning
 allowances, not measured charges or enforced limits.
 

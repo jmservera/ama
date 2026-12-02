@@ -447,14 +447,15 @@ included.
 Those persistent services have a USD 334.838 list-price subtotal for 30 days.
 The full illustrative scenario adds app/job compute, Blob storage, log
 ingestion/retention, security, alerts, operations/transfer and model usage:
-USD 434.348-1,257.862, presented as about USD 435-1,260 per month. Security,
+USD 464.966-1,421.158 (2 December recost; the 27 November model was 434.348-1,257.862),
+presented as about USD 465-1,421 per month. Security,
 monitoring and operations figures are explicit planning allowances; actual
 protection counts and consumption require reconciliation. No shared free
 allowance, negotiated rate, tax or FX conversion is deducted.
 
-Low-demand app compute uses one replica of each service for 176 working hours
-plus 22 one-hour cooldowns. High load uses the configured maximum replicas
-for 720 hours. These are scenarios, not observed runtime. Zero app replicas
+Low-demand app compute uses one replica of each service (1.75 vCPU, 3.5 GiB) for a
+12 hour, 5 day window (257 hours a month). High load is a stress ceiling at the
+configured maximum replicas for 720 hours, assumed never reached. These are scenarios, not observed runtime. Zero app replicas
 remove replica resource charges, while SQL, storage, networking and scheduled
 audit/orchestration/simulator/intake jobs remain. Logs have 90-day retention
 and no daily ingestion quota. There is no proven maximum Azure bill.

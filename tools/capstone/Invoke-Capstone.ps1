@@ -476,9 +476,9 @@ function Update-AzureCostSummaryNote {
     if ($Number -ne 6 -or -not $Definition) { return $Text }
     $Elements = @(Get-AzureCostSummaryElements $Definition)
     if (-not $Elements.Count) { return $Text }
-    return $Text + "`nAZURE PLANNING UPDATE, 27 NOVEMBER: " +
+    return $Text + "`nAZURE PLANNING UPDATE, 2 DECEMBER (revised from 27 NOVEMBER): " +
         ($Elements.text -join '. ') +
-        ' Public retail thirty-day scenario, not full project TCO, production forecast, approved spending or a maximum invoice. Scale-to-zero reduces app compute; provisioned SQL and other persistent services remain, and scheduled jobs continue overnight. Historical whole-cohort inference and GBP works/grants above retain their original assumptions and must not be added or compared without compatible periods and approved FX. Source: docs/capstone/source/azure-cost-model-2026-11-27.json.'
+        ' Public retail thirty-day scenario assuming a 12 hour, 5 day uptime window with one replica of each app (four is a ceiling not expected to be reached), not full project TCO, production forecast, approved spending or a maximum invoice. Scale-to-zero reduces app compute; provisioned SQL and other persistent services remain, and scheduled jobs continue overnight. Historical whole-cohort inference and GBP works/grants above retain their original assumptions and must not be added or compared without compatible periods and approved FX. Source: docs/capstone/source/azure-cost-model-2026-11-27.json (file name kept; revised 2 December 2026).'
 }
 
 function Get-CostStatusReplacements {
