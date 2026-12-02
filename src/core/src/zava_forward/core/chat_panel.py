@@ -65,7 +65,7 @@ from zava_forward.core.chat_isolation import (
 )
 from zava_forward.core.chat_privacy import MEMORY_LIMIT, MEMORY_MAX, redact
 from zava_forward.core.chat_routing import route_question
-from zava_forward.core.chatthreads import MAX_CONTENT, ChatNotFound, user_key
+from zava_forward.core.chatthreads import MAX_CONTENT, MAX_EVIDENCE, ChatNotFound, user_key
 from zava_forward.core.mssqlstore import is_write_lock_busy
 from zava_forward.core.reference_grounding import (
     INSTRUCTIONS as REFERENCE_INSTRUCTIONS,
@@ -425,6 +425,11 @@ MAX_SOURCES = 60
 MAX_VALUE = 200
 MAX_CITATIONS = 12
 TASK = "chat-case-conversation"
+
+
+def _stored_evidence(cites: list[str]) -> list[str]:
+    """What a thread can persist: the shown sources stay whole, the saved list is bounded."""
+    return [c[:200] for c in cites[:MAX_EVIDENCE]]
 
 
 def _annotate_conversation(tid: object) -> None:
@@ -1397,7 +1402,7 @@ class ChatPanel:
                         tid,
                         "assistant",
                         text,
-                        evidence=cites,
+                        evidence=_stored_evidence(cites),
                         model=model_name,
                         _finalize=finalize if sql else None,
                     )

@@ -454,6 +454,8 @@ _ANNOTATIONS = {
     "reference_query_chars": ("count", "zf.reference.query_chars"),
     "reference_query_hash": ("hex", "zf.reference.query.sha256"),
 }
+# Set once on a request, these follow every child span so a trace can be filtered by them.
+_INHERITED = frozenset({"conversation_id", "user_hash", "user_role"})
 REFERENCE_KINDS = frozenset({"sources", "source", "provision", "document", "search", "grounding"})
 
 
@@ -539,6 +541,7 @@ class Observation:
     _tables: set[str] = field(default_factory=set, repr=False)
     _rows: int = field(default=0, repr=False)
     parent: Observation | None = field(default=None, repr=False)
+    context: dict[str, object] = field(default_factory=dict, repr=False)
 
     def fail(self, reason: str = "error", *, detail: str | None = None) -> None:
         error = reason if reason in {"error", "timeout", "cancelled", "rejected"} else "error"
@@ -555,6 +558,8 @@ class Observation:
 
         Metric labels stay untouched.
         """
+        if inherit := {k: v for k, v in values.items() if k in _INHERITED}:
+            self.context.update(inherit)
         if self.span is None:
             return
         for key, value in values.items():
@@ -641,7 +646,12 @@ class Observation:
                 if len(seen) < _MAX_TABLES:
                     seen.add(name.lower())
         if seen:
-            self.span.set_attribute("db.collection.names", sorted(seen))
+            ordered = sorted(seen)
+            self.span.set_attribute("db.collection.names", ordered)
+            # Azure Monitor drops array attributes, so the same list is also a plain string.
+            self.span.set_attribute("zf.db.tables", ",".join(ordered))
+            if len(ordered) == 1:
+                self.span.set_attribute("db.collection.name", ordered[0])
 
     def reference(
         self,
@@ -817,6 +827,8 @@ def operation(
             if ctx.is_valid:
                 span.set_attribute("gen_ai.response.id", f"{ctx.span_id:016x}")
         observation = Observation(span, attributes, runtime, parent=_CURRENT.get())
+        if observation.parent is not None and observation.parent.context:
+            observation.annotate(**observation.parent.context)
         token = _CURRENT.set(observation)
         try:
             yield observation
