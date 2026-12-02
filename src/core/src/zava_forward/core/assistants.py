@@ -10,6 +10,7 @@ import json
 import logging
 import math
 import os
+import re
 import threading
 import time
 import uuid
@@ -65,6 +66,25 @@ def failure_cause(exc):
         cause="sql-write-lock-busy" if is_write_lock_busy(exc) else "other",
         sqlstate=driver_sqlstate(exc) or "none",
     )
+
+
+_SQL_TABLE = re.compile(r"\b(?:FROM|JOIN|INTO|UPDATE|MERGE\s+INTO)\s+\[?([A-Za-z_][A-Za-z0-9_]*)", re.I)
+
+
+class _TableTrace:
+    """Connection proxy that reports the tables each statement touches to the active span."""
+
+    def __init__(self, db, observation):
+        self._db = db
+        self._observation = observation
+
+    def execute(self, sql, *args, **kwargs):
+        if isinstance(sql, str):
+            self._observation.tables(_SQL_TABLE.findall(sql))
+        return self._db.execute(sql, *args, **kwargs)
+
+    def __getattr__(self, name):
+        return getattr(self._db, name)
 
 
 class ReleaseDenied(PermissionError):
@@ -1567,7 +1587,7 @@ class Assistants:
             if observation.span is not None:
                 observation.span.set_attribute("db.system.name", "microsoft.sql_server" if self.mssql else "sqlite")
             with self._transaction() as db:
-                yield db
+                yield _TableTrace(db, observation)
 
     @contextmanager
     def _transaction(self):
