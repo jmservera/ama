@@ -1,59 +1,56 @@
 {
- "task_id": "issue-2684-live-20261201",
- "task_slug": "issue-2684-live-20261201",
- "parent_task": null,
+ "task_id": "issue-2684-recheck-20261201",
+ "task_slug": "issue-2684-recheck",
+ "parent_task": {
+  "task_id": "issue-2684-live-20261201",
+  "task_slug": "issue-2684-live-20261201"
+ },
  "mode": "automatic",
  "active_phase": "Follow-up",
  "status": "completed",
  "session_status": "running",
  "artifact_paths": {
-  "research": ".copilot-tracking/research/2026-12-01-issue-2684-live-research.md",
-  "plan": ".copilot-tracking/plans/2026-12-01-issue-2684-live-plan.md",
-  "details": ".copilot-tracking/details/2026-12-01-issue-2684-live-details.md",
-  "critique": ".copilot-tracking/plans/2026-12-01-issue-2684-live-critique.md",
-  "changes": ".copilot-tracking/changes/2026-12-01-issue-2684-live-changes.md",
-  "review": ".copilot-tracking/reviews/2026-12-01-issue-2684-live-review.md"
+  "research": ".copilot-tracking/research/2026-12-01-issue-2684-recheck-research.md",
+  "plan": ".copilot-tracking/plans/2026-12-01-issue-2684-recheck-plan.md",
+  "details": ".copilot-tracking/details/2026-12-01-issue-2684-recheck-details.md",
+  "critique": ".copilot-tracking/plans/2026-12-01-issue-2684-recheck-critique.md",
+  "changes": ".copilot-tracking/changes/2026-12-01-issue-2684-recheck-changes.md",
+  "review": ".copilot-tracking/reviews/2026-12-01-issue-2684-recheck-review.md"
  },
  "confirmed_decisions": [
   {
    "decision": "Research disposition executed; Planning Readiness Ready",
    "status": "confirmed",
-   "evidence": ".copilot-tracking/research/2026-12-01-issue-2684-live-research.md"
+   "evidence": ".copilot-tracking/research/2026-12-01-issue-2684-recheck-research.md"
   },
   {
-   "decision": "Critique executed, verdict proceed, findings applied",
+   "decision": "Critique executed once, verdict proceed, findings applied",
    "status": "confirmed",
-   "evidence": ".copilot-tracking/plans/2026-12-01-issue-2684-live-critique.md"
+   "evidence": ".copilot-tracking/plans/2026-12-01-issue-2684-recheck-critique.md"
   },
   {
-   "decision": "Review executed once, outcome conformant with routed follow-ups",
+   "decision": "Review executed once, conformant; later work routed",
    "status": "confirmed",
-   "evidence": ".copilot-tracking/reviews/2026-12-01-issue-2684-live-review.md"
+   "evidence": ".copilot-tracking/reviews/2026-12-01-issue-2684-recheck-review.md"
   }
  ],
  "blockers": [],
  "next_action": {
   "phase": "Follow-up",
-  "action": "user selects follow-up"
+  "action": "coordinator selects follow-up"
  },
  "prioritized_follow_ups": [
   {
    "rank": 1,
-   "task": "Build and deploy image with withhold_reason and case id fix, re-probe live",
-   "rationale": "proves criteria 1-2 live",
-   "evidence": "docs/reference/research/issue-2684-live-2026-12-01.md"
+   "task": "Deploy fixed build and re-probe funding question live",
+   "rationale": "criterion 2 live",
+   "evidence": "review"
   },
   {
    "rank": 2,
-   "task": "Deploy check for unexpected or crash-looping containers",
-   "rationale": "prevents recurrence of slow healthz",
-   "evidence": "revision 0000287"
-  },
-  {
-   "rank": 3,
-   "task": "Investigate rules fallback for funding-blocker intent",
-   "rationale": "withhold not rescued",
-   "evidence": "research note open items"
+   "task": "Fix stray-container deploy pattern",
+   "rationale": "revisions 0000289, 0000291",
+   "evidence": "research note"
   }
  ]
 }

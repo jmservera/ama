@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-01T20:42:11+00:00",
-  "commit": "2119f0c16670692817cc5965076f3a84da8064bb",
+  "scored_at": "2026-12-01T23:32:07+00:00",
+  "commit": "00d064f812362af66f76b36f09731d3a70e10e8e",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46739242484",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/46769607254",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "42a395d79163b8f992bc518f04fd87f572cbe17ac642ed2c2deab9b0f4439122",
+    "solution-code": "1e5b1a440d74441defe3a6424e72d22413bc3aa75794d9b9471c8587e4551d13",
     "infrastructure": "a6d5e1945e8eb2d8c8ad5f5359e6c6a1c7299fb6bd414787fc1d61a952f3702b",
     "capstone-deck": "14bd49b0a345fb8ca011dd99e722525ce62e2abad108c77df7e51348e2b875b5",
     "pitch": "1122032555dace49adf3b6133539ba84f4ff7d9ba48fc9955eb6bbdc495d4086",
@@ -44,10 +44,10 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/bulk_edits.py:72-77",
-        "src/core/src/zava_forward/core/resident_decisions.py:1643-1648"
+        "src/core/src/zava_forward/core/store.py:1736-1741",
+        "src/core/tests/test_epic104_bounded_ai_invariants.py:576-585"
       ],
-      "rationale": "New diff closes a privilege gap: view-only Entra principals with an eligible role can no longer act as a registered human actor in bulk_edits, forms and resident_decisions, covered by a new subTest. Current telemetry PR does not touch this; already-maxed control reinforced."
+      "rationale": "Diff adds a defense-in-depth control: constructed-mode demo uploads with ZF_DEMO_SYNTHETIC_UPLOADS=1 default to the synthetic_safe derivative unless already marked, covered by a new unit test. Reinforces existing data-protection module; ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,

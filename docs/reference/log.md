@@ -16018,3 +16018,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   provenance, dictionary, synthesis and index. No aggregate uplift or broader
   acceptance is claimed. All eighteen serving attempts are spent, six
   extension judge runs remain, and the reader is still queued.
+## [2026-12-01] add | Issue 2684 recheck after PR 2685 (Refs #2684)
+
+* Added [issue-2684-recheck-2026-12-01.md](./research/issue-2684-recheck-2026-12-01.md):
+  the unsupported tokens, the `OTHER_CASE` rules-fallback bug, the fix (not
+  deployed) and the per-criterion table.

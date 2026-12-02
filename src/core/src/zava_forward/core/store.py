@@ -23,6 +23,7 @@ from . import (
     buildings,
     change_provenance,
     controls,
+    data_protection,
     export_fields,
     gates,
     identity,
@@ -1732,6 +1733,14 @@ class Store(
         if not data or len(data) > self.MAX_BYTES:
             raise ValueError("Files must be between 1 byte and 5 MB.")
         doc_ai_meta = self._clean_doc_ai_metadata(metadata)
+        # Demo deployments (constructed mode with ZF_DEMO_SYNTHETIC_UPLOADS=1) hold only
+        # synthetic files, so uploads default to the synthetic-safe derivative.
+        if (
+            os.environ.get("ZF_DEMO_SYNTHETIC_UPLOADS") == "1"
+            and not data_protection.actual_mode()
+            and not ({"ai_derivative", "necessity_exception"} & doc_ai_meta.keys())
+        ):
+            doc_ai_meta["ai_derivative"] = data_protection.CONSTRUCTED_DERIVATIVE
         kind = kind if kind in self.KINDS else "Other"
         mime = self.EXT[ext]
         did, uploaded = uuid.uuid4().hex[:12], False

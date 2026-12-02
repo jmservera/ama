@@ -15,7 +15,7 @@ VALUE_LIMIT = 240
 MAX_CITATIONS = 20
 TRUNCATED = "Further recorded detail is not shown here. Open the case card to see all of it."
 FUNDING_DOCUMENTS = ("EPC", "Survey", "Design", "Funding evidence")
-OTHER_CASE = re.compile(r"\bZF-\d+\b", re.I)
+OTHER_CASE = re.compile(r"\bZF-\d+(?:-\d+)*\b", re.I)
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 
 SAFETY_SEQUENCE = "workflow/safety-sequence"
