@@ -31,7 +31,10 @@ FIELDS = (
 )
 
 
-CONTRACT_WITHHELD_PREFIX = "That reply was withheld because its evidence fields were missing or invalid."
+CONTRACT_WITHHELD_PREFIX = (
+    "That reply was withheld because its evidence fields were missing or invalid."
+)
+
 
 def load(path: Path) -> dict[str, Any]:
     with path.open("rb") as handle:
