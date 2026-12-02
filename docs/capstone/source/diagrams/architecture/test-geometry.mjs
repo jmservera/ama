@@ -127,6 +127,6 @@ test("main-route diagrams retain a twelve-point service-text floor at approved c
   const azure = JSON.parse(readFileSync(resolve(directory, "azure-architecture.excalidraw")));
   assert(azure.elements.filter((element) => element.type === "text" && element.frameId === "deployment")
     .every((element) => element.fontSize >= 34));
-  assert(26 * (5.45 * 1600 / 850) * 72 / 1600 >= 12);
+  assert(26 * Math.min(12.1333 / 1760, 5.45 / 850) * 72 >= 12);
   assert(34 * (5.8 * 2400 / 1170) * 72 / 2400 >= 12);
 });

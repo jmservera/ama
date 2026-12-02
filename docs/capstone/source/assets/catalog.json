@@ -5,15 +5,17 @@
       "id": "cxo-architecture",
       "part": "ppt/media/roadmap-cxo-architecture.png",
       "path": "diagrams/architecture/cxo-architecture.png",
-      "sha256": "4b25ec11c68132c28177fca885ba417698d6f0b1fa7b14c2ef1be26b9f4c701d",
-      "pixel_width": 2400,
+      "sha256": "48de7ca560c4d7b33d0497224e8f2ea05ba7fd00f34b9934a876052b4bb2c356",
+      "pixel_width": 2640,
       "pixel_height": 1275,
       "source_svg": "diagrams/architecture/cxo-architecture.svg",
-      "source_sha256": "39902d5abd5f68f787b7f6c9a782cf2c584eab162ccbc296c6aa86a2e06cb98b",
+      "source_sha256": "c7dc69d5f5232db9222f065228ed2a261d9467c796c2866a7f3592f0196966d2",
       "source_native": "diagrams/architecture/cxo-architecture.excalidraw",
-      "source_native_sha256": "06a0e009e6bad57053ec5cc2b4b922f738aa905cc2282ebf9b72784bab4ca844",
-      "slides": [12],
-      "derivation": "Original application concept and receiving chain; local Excalidraw CLI 0.3.0 native PNG, existing Chromium, padding 0, scale 1.5, no account/upload.",
+      "source_native_sha256": "7d2aae927ed5067af95cde0f1b1d72e795482bba9e9dc9b662e2eba4d7d35328",
+      "slides": [
+        12
+      ],
+      "derivation": "Original application concept and receiving chain; headless Chromium screenshot of the SVG, scale 1.5 (Excalidraw CLI unavailable on this host), no account/upload.",
       "provenance": "Source-backed logical application/data scope, not network or live deployment; separate resident/OneDrive/device/AI acceptance and human decision boundaries remain explicit."
     },
     {
@@ -24,11 +26,13 @@
       "pixel_width": 3600,
       "pixel_height": 1215,
       "source_svg": "diagrams/architecture/azure-core.svg",
-      "source_sha256": "32796c14e958f3490b3feab368f7eb5edf8eb2842d1317765aa4a2bf572e981d",
+      "source_sha256": "745f8d41122eaf0e16ec683e94f2abecf440a79ae088142c6876edc7da02d835",
       "source_native": "diagrams/architecture/azure-architecture.excalidraw",
-      "source_native_sha256": "4ca492d7ffc94741733be6d645c43cf07c2649ec130ba80d88f99548920417f9",
+      "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
       "source_frame": "core",
-      "slides": [38],
+      "slides": [
+        38
+      ],
       "derivation": "Local Excalidraw CLI 0.3.0 native core-frame PNG, existing Chromium, scale 1.5, no account/upload. Selected core with directions to main13 deployment and full-size editable detail.",
       "provenance": "Original reference-style drawing grounded in Bicep and a bounded architecture review. PaaS/private-endpoint boundaries, conditional paths, separate resident processing and unproved live/compliance acceptance remain distinct."
     },
@@ -40,11 +44,13 @@
       "pixel_width": 3600,
       "pixel_height": 1755,
       "source_svg": "diagrams/architecture/azure-deployment.svg",
-      "source_sha256": "719fa314770d10942c75cd11b64f9db055ec107b15084a3576911d492254375c",
+      "source_sha256": "e616562a60c9f363a3f08fc9808fbf3c90d31fd836988e6ff28044923837cef5",
       "source_native": "diagrams/architecture/azure-architecture.excalidraw",
-      "source_native_sha256": "4ca492d7ffc94741733be6d645c43cf07c2649ec130ba80d88f99548920417f9",
+      "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
       "source_frame": "deployment",
-      "slides": [13],
+      "slides": [
+        13
+      ],
       "derivation": "Local Excalidraw CLI 0.3.0 native deployment-frame PNG, existing Chromium, scale 1.5, no account/upload. Same source model, 2400x1170 wide frame; all projection text is 34 native pixels.",
       "provenance": "Full source-backed Azure responsibility view, including home receiving chain, retained SQL telemetry/history and on-read averages, separate resident target, supporting services and gated options. Materialization, sensor-to-Quality linkage, shared managed identity/live resident/device and compliance acceptance remain unproved. No new Azure service adoption or runtime behavior."
     },
