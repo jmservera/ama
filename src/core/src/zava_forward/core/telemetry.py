@@ -752,12 +752,14 @@ def operation(
         span_name = f"{verb} agent-tasks"
     elif name in {"invoke_workflow", "chat"}:
         attributes["gen_ai.operation.name"] = name
+        if provider not in {"azure.ai.openai", "microsoft.decision"}:
+            raise ValueError("Invalid telemetry provider.")
         if name == "chat":
-            if provider not in {"azure.ai.openai", "microsoft.decision"}:
-                raise ValueError("Invalid telemetry provider.")
             attributes["gen_ai.provider.name"] = provider
         elif capability in CAPABILITIES:
             attributes["gen_ai.agent.name"] = capability
+            # Required on invoke_agent spans, which the collector derives from these.
+            attributes["gen_ai.provider.name"] = provider
             span_name = f"invoke_workflow {capability}"
     remote = valid_traceparent(parent)
     runtime = None if _SUPPRESSED.get() else _runtime

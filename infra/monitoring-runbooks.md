@@ -116,7 +116,7 @@ The trace-only collector processor adds the exact
 `microsoft.foundry.project.id` ARM resource ID. For named application workflow
 spans it sets `gen_ai.agent.id` to the capability, changes the span name to
 `invoke_agent <capability>` and sets `gen_ai.operation.name=invoke_agent`.
-The registration's `otel_agent_id` must match that stable ID. Metrics retain
+Those spans also carry `gen_ai.provider.name` (default `azure.ai.openai`), which the OpenTelemetry GenAI conventions require on `invoke_agent`. The registration's `otel_agent_id` must match that stable ID. Metrics retain
 their existing conventions. Processor errors propagate rather than silently
 discarding attribution.
 
