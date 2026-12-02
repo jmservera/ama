@@ -21,6 +21,8 @@ from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
+from zava_forward.core import telemetry
+
 REGISTER = Path(__file__).resolve().parent / "law" / "law-source-register.json"
 NO_SOURCE = "No source is held for this topic. Do not rely on this system; ask the named owner."
 PARTIAL = "This source is held only in part, so the answer may be incomplete."
@@ -434,6 +436,12 @@ class LawStore:
         return out
 
     def sources(self):
+        with telemetry.operation("reference.read") as observation:
+            out = self._sources()
+            observation.reference("sources", results=len(out["sources"]))
+            return out
+
+    def _sources(self):
         rows = self.sql.all("SELECT s.*, v.version, v.status, v.effective, v.retrieved, v.reviewed, v.review_status, v.content_hash, v.completeness, v.completeness_note FROM reg_source s JOIN reg_version v ON v.source_id=s.id AND v.version=(SELECT MAX(version) FROM reg_version WHERE source_id=s.id) ORDER BY s.id")
         return dict(sources=[self._source(r) for r in rows], gaps=self.gaps())
 
@@ -442,6 +450,13 @@ class LawStore:
                 for r in self.sql.all("SELECT * FROM reg_gap ORDER BY id")]
 
     def source(self, source_id):
+        with telemetry.operation("reference.read") as observation:
+            observation.reference("source", source_id=source_id)
+            out = self._source_detail(source_id)
+            observation.reference("source", results=len(out["provisions"]))
+            return out
+
+    def _source_detail(self, source_id):
         found = self.sql.all("SELECT * FROM reg_source WHERE id=?", (source_id,))
         if not found:
             raise KeyError(source_id)
@@ -451,6 +466,14 @@ class LawStore:
         return dict(source=s, versions=versions, provisions=provisions)
 
     def provision(self, pid):
+        with telemetry.operation("reference.read") as observation:
+            out = self._provision(pid)
+            observation.reference(
+                "provision", source_id=out["source_id"], version=out["version"], ordinal=out["ordinal"]
+            )
+            return out
+
+    def _provision(self, pid):
         found = self.sql.all("SELECT p.*, v.status, v.effective, v.retrieved, v.review_status, v.completeness, v.completeness_note, s.title, s.official_url, s.authority_type FROM reg_provision p JOIN reg_version v ON v.source_id=p.source_id AND v.version=p.version JOIN reg_source s ON s.id=p.source_id WHERE p.id=?", (pid,))
         if not found:
             raise KeyError(pid)
@@ -462,7 +485,14 @@ class LawStore:
         The id binds source, saved version and ordinal, so a newer version is never substituted.
         The cited range is returned only when the re-split provision matches the stored text and hash.
         """
-        prov = self.provision(pid)
+        with telemetry.operation("reference.read") as observation:
+            return self._document(pid, observation)
+
+    def _document(self, pid, observation):
+        prov = self._provision(pid)
+        observation.reference(
+            "document", source_id=prov["source_id"], version=prov["version"], ordinal=prov["ordinal"]
+        )
         rows = self.sql.all(
             "SELECT content_hash, blob_path FROM reg_version WHERE source_id=? AND version=?",
             (prov["source_id"], prov["version"]),
@@ -471,7 +501,9 @@ class LawStore:
             raise KeyError(pid)
         raw = self.blobs.get(rows[0]["blob_path"])
         if sha256(raw) != rows[0]["content_hash"]:
+            observation.annotate(outcome="integrity_failed")
             raise SnapshotIntegrityError(pid)
+        observation.reference("document", size=len(raw))
         text = raw.decode("utf-8")
         latest = self.sql.all(
             "SELECT MAX(version) v FROM reg_version WHERE source_id=?", (prov["source_id"],)
@@ -523,6 +555,12 @@ class LawStore:
             or any(not isinstance(s, str) or not 1 <= len(s) <= 128 for s in source_ids)
         ):
             raise ValueError("Reference source scope must contain 1-32 bounded source IDs.")
+        with telemetry.operation("reference.read") as observation:
+            out = self._search(query, limit, source_ids)
+            observation.reference("search", results=len(out["results"]), query=query)
+            return out
+
+    def _search(self, query, limit, source_ids):
         q = query.lower()
         no_source = [g for g in self.gaps() if any(k in q for k in g["keywords"])]
         words = sorted(set(terms(q)))
@@ -535,7 +573,7 @@ class LawStore:
                 scope = " AND provision_id IN (SELECT id FROM reg_provision WHERE source_id IN (" + ",".join("?" * len(source_ids)) + "))"
                 params = [*words, *source_ids]
             for r in self.sql.all(self.sql.limited(f"SELECT provision_id, SUM(hits) score FROM reg_index WHERE term IN ({marks}){scope} GROUP BY provision_id ORDER BY score DESC, provision_id"), (*params, limit)):
-                p = self.provision(r["provision_id"])
+                p = self._provision(r["provision_id"])
                 p["text"] = p["text"][:400]
                 p["score"] = r["score"]
                 results.append(p)

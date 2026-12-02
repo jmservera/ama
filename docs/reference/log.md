@@ -16065,3 +16065,14 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   [AI-forward demo flow](../capstone/demo/runbook.md#ai-forward-flow-on-zf-2025-0031-2-december).
 * The 1,313 provisions figure was computed from the seed register, not read from the live store. The Documents tab
   reference links depend on open pull request #2707. The Linux build did not regenerate the delivered PDF.
+## [2026-12-02] add | Issue 2713 conversation telemetry gaps (Refs #2713)
+
+* Added [issue-2713-live-2026-12-02.md](./research/issue-2713-live-2026-12-02.md):
+  live query of CT-2c0189a6fa5a4fb4, the missing `db.transaction` and reference-read
+  causes, the `reference.read` spans, gap rows G11 to G15 and the per-criterion table.
+  The live post-fix check awaits deployment.
+
+## [2026-12-02] add | Foundry Monitor telemetry note (Refs #2715)
+
+* Added [issue-2715-foundry-monitor-2026-12-02.md](./research/issue-2715-foundry-monitor-2026-12-02.md):
+  live span counts, external-agent expectations, the provider attribute fix and the per-criterion table.

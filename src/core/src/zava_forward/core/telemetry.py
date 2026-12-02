@@ -34,6 +34,7 @@ OperationName = Literal[
     "messaging.publish",
     "messaging.process",
     "db.transaction",
+    "reference.read",
     "invoke_workflow",
     "chat",
 ]
@@ -440,7 +441,16 @@ _ANNOTATIONS = {
     "db_native_error": ("count", "db.response.status_code"),
     "db_sqlstate": ("code5", "zf.db.sqlstate"),
     "db_error_message": ("text", "exception.message"),
+    "reference_kind": ("code", "zf.reference.kind"),
+    "reference_source": ("id", "zf.reference.source_id"),
+    "reference_version": ("count", "zf.reference.version"),
+    "reference_ordinal": ("count", "zf.reference.ordinal"),
+    "reference_results": ("count", "zf.reference.results"),
+    "reference_bytes": ("count", "zf.reference.bytes"),
+    "reference_query_chars": ("count", "zf.reference.query_chars"),
+    "reference_query_hash": ("hex", "zf.reference.query.sha256"),
 }
+REFERENCE_KINDS = frozenset({"sources", "source", "provision", "document", "search", "grounding"})
 
 
 def _raising_frame(exc: BaseException) -> str:
@@ -622,6 +632,37 @@ class Observation:
         if seen:
             self.span.set_attribute("db.collection.names", sorted(seen))
 
+    def reference(
+        self,
+        kind: str,
+        *,
+        source_id: object = None,
+        version: object = None,
+        ordinal: object = None,
+        results: object = None,
+        size: object = None,
+        query: object = None,
+    ) -> None:
+        """Say which saved reference was read, by identifier and size only, never by content.
+
+        A search query contributes its length and SHA-256, not its words.
+        """
+        if self.span is None or kind not in REFERENCE_KINDS:
+            return
+        self.annotate(
+            reference_kind=kind,
+            reference_source=source_id,
+            reference_version=version,
+            reference_ordinal=ordinal,
+            reference_results=results,
+            reference_bytes=size,
+        )
+        if isinstance(query, str):
+            self.annotate(
+                reference_query_chars=len(query),
+                reference_query_hash=hashlib.sha256(query.encode()).hexdigest(),
+            )
+
     def http_status(self, status: int) -> None:
         code = status if 100 <= status <= 599 else 500
         self.attributes["http.response.status_code"] = code
@@ -687,6 +728,7 @@ def operation(
         "messaging.publish": "PRODUCER",
         "messaging.process": "CONSUMER",
         "db.transaction": "CLIENT",
+        "reference.read": "INTERNAL",
         "invoke_workflow": "INTERNAL",
         "chat": "CLIENT",
     }
@@ -710,12 +752,14 @@ def operation(
         span_name = f"{verb} agent-tasks"
     elif name in {"invoke_workflow", "chat"}:
         attributes["gen_ai.operation.name"] = name
+        if provider not in {"azure.ai.openai", "microsoft.decision"}:
+            raise ValueError("Invalid telemetry provider.")
         if name == "chat":
-            if provider not in {"azure.ai.openai", "microsoft.decision"}:
-                raise ValueError("Invalid telemetry provider.")
             attributes["gen_ai.provider.name"] = provider
         elif capability in CAPABILITIES:
             attributes["gen_ai.agent.name"] = capability
+            # Required on invoke_agent spans, which the collector derives from these.
+            attributes["gen_ai.provider.name"] = provider
             span_name = f"invoke_workflow {capability}"
     remote = valid_traceparent(parent)
     runtime = None if _SUPPRESSED.get() else _runtime

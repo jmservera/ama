@@ -146,6 +146,30 @@ class TelemetryTests(unittest.TestCase):
                 release.set()
                 telemetry.shutdown()
 
+    def test_named_invoke_span_carries_closed_provider(self) -> None:
+        with capture_telemetry() as captured:
+            with telemetry.operation("invoke_workflow", capability="funding-evidence"):
+                pass
+            with telemetry.operation(
+                "invoke_workflow", capability="gap-check", provider="microsoft.decision"
+            ):
+                pass
+            with (
+                self.assertRaises(ValueError),
+                telemetry.operation(
+                    "invoke_workflow",
+                    capability="gap-check",
+                    provider=CANARY,  # type: ignore[arg-type]
+                ),
+            ):
+                pass
+            first, second = captured.spans.get_finished_spans()
+            self.assertEqual((first.attributes or {})["gen_ai.provider.name"], "azure.ai.openai")
+            self.assertEqual(
+                (second.attributes or {})["gen_ai.provider.name"], "microsoft.decision"
+            )
+            self.assertNotIn(CANARY, str([first.attributes, second.attributes]))
+
     def test_parent_context_crosses_threads_without_baggage(self) -> None:
         with capture_telemetry() as captured:
             with telemetry.operation("invoke_workflow", capability="funding-evidence"):
@@ -182,6 +206,7 @@ class TelemetryTests(unittest.TestCase):
             self.assertEqual(spans[0].events, ())
             self.assertEqual((spans[0].attributes or {})["gen_ai.usage.input_tokens"], 7)
             self.assertNotIn("gen_ai.agent.name", spans[1].attributes or {})
+            self.assertNotIn("gen_ai.provider.name", spans[1].attributes or {})
             metrics = captured.metrics.get_metrics_data()
             assert metrics is not None
             serialized = metrics.to_json()

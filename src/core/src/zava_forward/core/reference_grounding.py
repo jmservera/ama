@@ -9,7 +9,7 @@ from datetime import UTC, date, datetime
 from typing import Any, Protocol
 from urllib.parse import quote, urlsplit
 
-from . import task_contracts
+from . import task_contracts, telemetry
 
 VERSION = "reference-grounding-2026-12-01.1"
 MAX_REFERENCES = 3
@@ -144,6 +144,16 @@ class ReferenceGrounding:
     def __call__(self, capability: str, question: str = "") -> dict[str, Any]:
         if capability not in TOPICS:
             raise ValueError("Unknown reference-grounding capability.")
+        with telemetry.operation("reference.read") as observation:
+            bundle = self._ground(capability, question)
+            observation.reference(
+                "grounding",
+                results=len(bundle["sources"]),
+                query=question,
+            )
+            return bundle
+
+    def _ground(self, capability: str, question: str) -> dict[str, Any]:
         bundle: dict[str, Any] = dict(
             version=VERSION, sources=[], gaps=[], notice=NOTICE, status="unavailable"
         )
