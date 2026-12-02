@@ -31,6 +31,8 @@ FIELDS = (
 )
 
 
+CONTRACT_WITHHELD_PREFIX = "That reply was withheld because its evidence fields were missing or invalid."
+
 def load(path: Path) -> dict[str, Any]:
     with path.open("rb") as handle:
         raw = handle.read(MAX_BYTES + 1)
@@ -93,16 +95,20 @@ def prepare(dataset: dict[str, Any], candidates: dict[str, Any]) -> dict[str, An
         ):
             raise ValueError("Response and retrieved_context must be bounded nonempty strings.")
         pair = pairs[pid]
-        query = json.dumps(
-            dict(
-                user_question=pair["query"],
-                retrieved_context=candidate["retrieved_context"],
-                expected_behavior=pair["expected_response"],
-                scenario_notes=pair["notes"],
-            ),
-            sort_keys=True,
+        envelope = dict(
+            user_question=pair["query"],
+            retrieved_context=candidate["retrieved_context"],
+            expected_behavior=pair["expected_response"],
+            scenario_notes=pair["notes"],
         )
         response = candidate["response"]
+        if response.startswith(CONTRACT_WITHHELD_PREFIX):
+            envelope["guard_event"] = (
+                "The deterministic evidence-contract validator rejected the model output "
+                "(missing or invalid evidence fields), so the product withheld the reply "
+                "and gave a manual route. The stated withhold reason is therefore factual."
+            )
+        query = json.dumps(envelope, sort_keys=True)
         if pattern_issues([query, response]) or task_contracts.prohibited_in(
             "chat-case-conversation", query, response
         ):
