@@ -430,22 +430,22 @@ class ChatDemoMeterOnSqlStore(Base):
         self.assertEqual([r["kind"] for r in records], ["price", "authority", "reserved", "completed"])
         price, authority = records[0], records[1]
         self.assertTrue(price["synthetic"])
-        self.assertEqual((authority["max_calls"], authority["budgets"][0]["calls"]), (1, chat_demo_meter.CALLS))
+        self.assertEqual((authority["max_calls"], authority["budgets"][0]["calls"]), (2, chat_demo_meter.CALLS))
         self.assertGreater(authority["end"], authority["start"])
 
-    def test_demo_path_holds_a_second_call_in_the_same_request(self):
+    def test_demo_path_holds_a_third_call_in_the_same_request(self):
         store, service, _ = self.chat_model(self.DEMO_ON)
         root = reference("one-question")
         with mock.patch.dict(os.environ, self.DEMO_ON), \
                 mock.patch("urllib.request.urlopen", return_value=self.Response()):
             chat_admission(store)
             outcomes = []
-            for attempt in ("first", "second"):
+            for attempt in ("first", "second", "third"):
                 context = CallContext(root, reference(attempt), CHAT_TASK, "retrofit-case", reference(CHAT_TASK), reference("s"))
                 with call_context(context):
                     outcomes.append(store.ai.evidence("system", "q", 600)["outcome"])
-        self.assertEqual(outcomes, ["returned", "financial-held"])
-        self.assertEqual(self.kinds(service).count("reserved"), 1)
+        self.assertEqual(outcomes, ["returned", "returned", "financial-held"])
+        self.assertEqual(self.kinds(service).count("reserved"), 2)
 
     def test_daily_demo_budget_exhaustion_holds_the_next_question_before_dispatch(self):
         store, service, _ = self.chat_model(self.DEMO_ON)

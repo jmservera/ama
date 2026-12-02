@@ -1479,7 +1479,7 @@ if __name__ == "__main__":
 
 
 class WithheldCommonWordsTests(unittest.TestCase):
-    def test_status_words_and_seed_markers_are_not_withheld_values(self):
+    def test_status_words_and_seed_markers_are_not_withheld_values(self) -> None:
         from zava_forward.core import projection
 
         raw = {"status": "open", "resident": {"name": "Pat Example"}}
