@@ -16038,3 +16038,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2697-live-2026-12-02.md](./research/issue-2697-live-2026-12-02.md):
   live reproduction, the rejected raw reply, ranked causes, the fix and the
   per-criterion table. The post-fix live check awaits deployment.
+
+## [2026-12-02] add | Demo profile gates and bypass table (Refs #2701)
+
+* Added [the gate table](./research/issue-2701-demo-bypassed-gates.md): release admission for the demo profile
+  with a named placeholder owner, the gates left as they were, and the post-demo customer decisions.

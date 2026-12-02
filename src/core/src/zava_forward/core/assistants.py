@@ -1400,6 +1400,9 @@ class Assistants:
             except Exception:
                 self.sql = False
                 self.schema_error = "Assistant schema unavailable; operator migration required. Continue ordinary case work manually."
+        self.env = env if env is not None else os.environ
+        if self.sql and self._demo_profile():
+            self._admit_demo(None)
         self.consumption = ai_consumption.Consumption(self)
         if isinstance(store.ai, Ai) and self.sql:
             store.ai.consumption = self.consumption
@@ -1734,12 +1737,36 @@ class Assistants:
             self.continuity(db), capability, constructed=not isinstance(self.store.ai, Ai)
         )
 
+    def _demo_profile(self):
+        from . import demo_release  # deferred: demo_release imports ai_registry, which imports this module
+
+        return demo_release.demo_profile(self.env)
+
+    def _admit_demo(self, db, capabilities=None):
+        """Demo profile only: record the bounded demo release for the current bindings, never in production."""
+        if db is None:
+            with self.transaction() as own:
+                return self._admit_demo(own, capabilities)
+        from . import demo_release
+
+        return demo_release.ensure_logged(
+            db, self.now(db), self.store.ai, capabilities=capabilities, env=self.env
+        )
+
     def admission(self, db, capability):
         """The retained denial for this task, or None when a matching release is in force. Read on the caller's connection."""
         ai = self.store.ai
-        return rel.admission(
-            db, capability, runtime_binding(capability, ai), self.now(db), live=isinstance(ai, Ai)
-        )
+        args = (db, capability, runtime_binding(capability, ai), self.now(db))
+        denied = rel.admission(*args, live=isinstance(ai, Ai))
+        if (
+            denied
+            and self._demo_profile()
+            and not rel.READ_ONLY.get()
+            and not hasattr(db, "once")
+            and self._admit_demo(db, (capability,))
+        ):
+            denied = rel.admission(*args, live=isinstance(ai, Ai))
+        return denied
 
     def authorize_user(self, user, capability):
         with self.transaction() as db:

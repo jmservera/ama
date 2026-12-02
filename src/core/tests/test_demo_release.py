@@ -93,6 +93,23 @@ class DemoRelease(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.provision(days=demo_release.MAX_DAYS + 1)
 
+    def test_demo_profile_admits_every_task_and_production_records_nothing(self) -> None:
+        def count() -> int:
+            row = self.db.execute("SELECT COUNT(*) FROM assistant_releases").fetchone()
+            return int(row[0])
+
+        for env in ({}, {"ZF_DEPLOYMENT_PROFILE": "production"}):
+            recorded = demo_release.admit_demo_traffic(self.db, self.now, self.ai, env=env)
+            self.assertEqual(recorded, [])
+        self.assertEqual(count(), 0)
+        demo = {"ZF_DEPLOYMENT_PROFILE": "demo"}
+        recorded = demo_release.admit_demo_traffic(self.db, self.now, self.ai, env=demo)
+        self.assertEqual(count(), len(recorded))
+        self.assertIn("quality-evidence", recorded)
+        self.assertIn("legacy:priority", recorded)
+        self.assertEqual(demo_release.admit_demo_traffic(self.db, self.now, self.ai, env=demo), [])
+        self.assertEqual(count(), len(recorded))
+
     def test_programme_manager_is_not_added_to_briefing_or_read_document(self) -> None:
         for task in ("briefing", "read_document"):
             self.assertNotIn("Retrofit Programme Manager", ai_registry.LEGACY[task]["roles"])
