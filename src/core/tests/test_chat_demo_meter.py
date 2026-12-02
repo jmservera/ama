@@ -79,7 +79,7 @@ class ChatDemoMeterTests(unittest.TestCase):
         self.assertEqual(price["end"], "2031-05-04T12:45:00+00:00")
         self.assertEqual((authority["start"], authority["end"]), (price["start"], price["end"]))
         self.assertEqual(authority["capability"], chat_demo_meter.TASK)
-        self.assertEqual(authority["max_calls"], 1)
+        self.assertEqual(authority["max_calls"], 2)
         (budget,) = authority["budgets"]
         self.assertEqual(
             (budget["calls"], budget["tokens"], budget["amount"]), (1000, 10000000, "100")

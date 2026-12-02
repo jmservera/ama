@@ -183,7 +183,20 @@ REFERENCE_REPLY_INSTRUCTIONS = (
     "the human or resident approval boundary. "
     "Keep the combined answer and handoff concise. Each section needs its own "
     "supporting citations; another section's sources cannot support it. "
+    "Every citation must be copied exactly from a key in the sources block, for example "
+    '"CASE-ID/stage" or "workflow/boundaries"; a bare CASE-ID is not a valid citation, and '
+    "the case id alone never counts. Use basis case when the answer rests on case facts. "
+    "Return only the JSON object, with no code fence or text around it. "
     'For abstention return only {"answer":"","citations":[]}.'
+)
+SOURCES_UNCHECKED_NOTE = (
+    "Sources could not be fully checked. Treat this as a draft and confirm it against the "
+    "case record. No record was changed. A person decides next steps."
+)
+REPAIR_INSTRUCTION = (
+    "Your previous reply could not be checked against the sources. Reply again with only the "
+    "JSON object described above. Cite only ids from the valid list, copied exactly. "
+    "Do not add statuses, figures or sources that are not in the sources block."
 )
 REFERENCE_REPLY_FIELDS = (
     "answer",
@@ -478,9 +491,11 @@ LIMIT_REACHED = (
 
 
 AGENT_DEPTH = 1
+CALLS_PER_REQUEST = 2
 CALLS_PER_REQUEST_BASIS = (
-    "Cap of one model call per question. A question refused before the model is called uses none. "
-    "When the provider reports no call count, one call is assumed."
+    "Cap of two model calls per question: one answer and at most one repair retry when the "
+    "first reply could not be matched to its sources. A question refused before the model is "
+    "called uses none. When the provider reports no call count, one call is assumed."
 )
 MEMORY_CAPS = dict(max_items=MEMORY_LIMIT, max_item_chars=MEMORY_MAX, prompt_injection=False)
 
@@ -508,7 +523,7 @@ def role_limits(role: object = None) -> dict[str, Any]:
     allowed = role in CHAT_ROLES
     return dict(
         access=allowed,
-        calls_per_request=1 if allowed else 0,
+        calls_per_request=CALLS_PER_REQUEST if allowed else 0,
         turns_per_thread=MAX_THREAD_TURNS if allowed else 0,
         output_tokens=OUTPUT_TOKENS if allowed else 0,
     )
@@ -792,72 +807,174 @@ def parse_reply(text: str, allowed: dict[str, str]) -> tuple[str, list[str]] | N
     return _reply_section(raw, allowed)
 
 
-def parse_reference_reply(text: str, allowed: dict[str, str]) -> list[tuple[str, list[str]]] | None:
-    """Typed authored sections plus supplied limits; reject malformed contracts."""
+@dataclass(frozen=True)
+class ReferenceReply:
+    """Sections to show plus how far the cited sources were checked."""
+
+    sections: list[tuple[str, list[str]]]
+    checked: bool
+    support: list[str]
+
+
+def citation_hint(sources: dict[str, str]) -> str:
+    return "Valid citation ids: " + ", ".join(sorted(sources)) + "."
+
+
+def _json_object(text: str) -> dict[str, Any] | None:
+    """The reply object, tolerating a code fence or prose around one JSON object."""
+    body = text.strip()
+    try:
+        raw = json.loads(body)
+    except ValueError:
+        start, end = body.find("{"), body.rfind("}")
+        if start < 0 or end <= start:
+            return None
+        try:
+            raw = json.loads(body[start : end + 1])
+        except ValueError:
+            return None
+    return raw if isinstance(raw, dict) else None
+
+
+def _resolve_citation(cite: object, allowed: dict[str, str]) -> list[str] | None:
+    """Permitted ids a reasonable variant of one citation names; None when it names none."""
+    if not isinstance(cite, str):
+        return None
+    name = cite.strip().strip("`'\"[]")
+    if name in allowed:
+        return [name]
+    folded = {key.casefold(): key for key in allowed}
+    if name.casefold() in folded:
+        return [folded[name.casefold()]]
+    if f"reference/{name}" in allowed:
+        return [f"reference/{name}"]
+    name = name.replace("\\", "/")
+    if name.casefold() in folded:
+        return [folded[name.casefold()]]
+    head, _, tail = name.partition("/")
+    if tail:
+        dotted = f"{head}/{tail.replace('/', '.')}"
+        if dotted.casefold() in folded:
+            return [folded[dotted.casefold()]]
+    case_keys = [
+        key
+        for key in allowed
+        if key.startswith(f"{name}/") and not name.startswith(("reference", "workflow"))
+    ]
+    if case_keys:
+        return case_keys
+    tails = [key for key in allowed if "/" in key and key.split("/", 1)[1] == name]
+    return tails[:1] if len(tails) == 1 else None
+
+
+def _relevant(answer: str, keys: list[str], allowed: dict[str, str], limit: int) -> list[str]:
+    words = {w for w in re.findall(r"[a-z0-9]{4,}", answer.casefold())}
+    scored = sorted(
+        ((len(words & set(re.findall(r"[a-z0-9]{4,}", allowed[k].casefold()))), k) for k in keys),
+        key=lambda item: (-item[0], item[1]),
+    )
+    chosen = [k for score, k in scored if score][:limit]
+    return chosen or [k for _, k in scored[:2]]
+
+
+def _citations(raw: object, answer: str, allowed: dict[str, str]) -> tuple[list[str], bool, bool]:
+    """Resolved citations, whether every one resolved, and whether a bare record id was widened."""
+    items = raw if isinstance(raw, list) else []
+    cites: list[str] = []
+    whole = lost = False
+    for item in items:
+        found = _resolve_citation(item, allowed)
+        if found is None:
+            lost = True
+        elif len(found) > 1:
+            whole = True
+            cites.extend(_relevant(answer, found, allowed, 6))
+        else:
+            cites.extend(found)
+    cites = list(dict.fromkeys(cites))[: MAX_CITATIONS - 4]
+    return cites, not lost and bool(cites), whole
+
+
+def _typed_parse(text: str, allowed: dict[str, str]) -> tuple[ReferenceReply | None, bool]:
+    try:
+        return parse_reference_reply(text, allowed), False
+    except ValueError:
+        return None, True
+
+
+def _sum_usage(
+    first: dict[str, int] | None, second: dict[str, int] | None
+) -> dict[str, int] | None:
+    if first is None or second is None:
+        return first if second is None else second
+    return {key: first[key] + second.get(key, 0) for key in first if key in second}
+
+
+def parse_reference_reply(text: str, allowed: dict[str, str]) -> ReferenceReply | None:
+    """Typed sections from a reply, tolerating reasonable variants of the contract.
+
+    A reply with no usable answer raises ValueError. A reply whose citations cannot all be
+    matched to the supplied sources is returned with checked=False: its text is then checked
+    against every supplied case and workflow source instead, never against invented ones.
+    """
     if len(text) > MAX_CONTENT:
         raise ValueError("reference-contract")
-    raw = json.loads(text)
-    if raw == {"answer": "", "citations": []}:
+    raw = _json_object(text)
+    if raw is None:
+        raise ValueError("reference-contract")
+    answer = raw.get("answer")
+    if not isinstance(answer, str):
+        raise ValueError("reference-contract")
+    if not answer.strip():
         return None
-    if (
-        not isinstance(raw, dict)
-        or set(raw) != set(REFERENCE_REPLY_FIELDS)
-        or not isinstance(raw["basis"], str)
-        or raw["basis"] not in REFERENCE_BASES
-        or raw["record_scope"] != "workflow/visibility"
-        or raw["reference_scope"] != "reference/status"
-        or not isinstance(raw["handoff"], dict)
-        or set(raw["handoff"]) != {"text", "citations"}
-    ):
-        raise ValueError("reference-contract")
-    main = _reply_section(raw, allowed, strict=True)
-    handoff = _reply_section(
-        {"answer": raw["handoff"]["text"], "citations": raw["handoff"]["citations"]},
-        allowed,
-        strict=True,
-    )
-    if main is None or handoff is None:
-        raise ValueError("reference-contract")
-    for cite in main[1]:
-        kind = (
-            "reference-status"
-            if cite == "reference/status"
-            else "reference"
-            if cite.startswith("reference/")
-            else "workflow"
-            if cite.startswith("workflow/")
-            else "case"
-        )
-        basis = "reference-status" if raw["basis"] == "reference/status" else raw["basis"]
-        if basis != kind:
-            raise ValueError("reference-contract")
+    answer = answer.strip()
+    cites, resolved, whole = _citations(raw.get("citations"), answer, allowed)
+    wide = [k for k in allowed if not k.startswith("reference/")]
+    checked = resolved
+    if not cites:
+        cites = _relevant(answer, [k for k in wide if k != "workflow/boundaries"], allowed, 6)
+    handoff = raw.get("handoff")
+    advice, advice_cites = "", []
+    if isinstance(handoff, dict) and isinstance(handoff.get("text"), str):
+        advice = handoff["text"].strip()
+        advice_cites = _citations(handoff.get("citations"), advice, allowed)[0] or cites
+    elif isinstance(handoff, str):
+        advice, advice_cites = handoff.strip(), cites
+    sections: list[tuple[str, list[str]]] = [(answer, cites)]
     visibility = allowed.get("workflow/visibility")
+    if visibility:
+        sections.append((visibility, ["workflow/visibility"]))
     status_text = allowed.get("reference/status")
-    if not visibility or not status_text:
+    if status_text:
+        try:
+            status = json.loads(status_text)
+        except ValueError:
+            raise ValueError("reference-contract") from None
+        if (
+            not isinstance(status, dict)
+            or not isinstance(status.get("notice"), str)
+            or not status["notice"].strip()
+            or not isinstance(status.get("status"), str)
+            or not isinstance(status.get("gaps"), list)
+            or any(not isinstance(gap, str) for gap in status["gaps"])
+        ):
+            raise ValueError("reference-contract")
+        limits = status["notice"] + "\nReference availability: " + status["status"] + "."
+        if status["gaps"]:
+            limits += "\nMissing reference evidence: " + "; ".join(status["gaps"])
+        sections.append((limits, ["reference/status"]))
+    if advice and len(advice) <= MAX_CONTENT:
+        sections.append((advice, advice_cites))
+    if len("\n\n".join(s[0] for s in sections)) > MAX_CONTENT:
+        sections = [s for s in sections if s[0] != advice]
+    if len("\n\n".join(s[0] for s in sections)) > MAX_CONTENT:
         raise ValueError("reference-contract")
-    status = json.loads(status_text)
-    if (
-        not isinstance(status, dict)
-        or not isinstance(status.get("notice"), str)
-        or not status["notice"].strip()
-        or not isinstance(status.get("status"), str)
-        or not isinstance(status.get("gaps"), list)
-        or any(not isinstance(gap, str) for gap in status["gaps"])
-    ):
-        raise ValueError("reference-contract")
-    limits = status["notice"] + "\nReference availability: " + status["status"] + "."
-    if status["gaps"]:
-        limits += "\nMissing reference evidence: " + "; ".join(status["gaps"])
-    sections = [
-        main,
-        (visibility, ["workflow/visibility"]),
-        (limits, ["reference/status"]),
-        handoff,
-    ]
-    citations = {c for _, cites in sections for c in cites}
-    if len(citations) > MAX_CITATIONS or len("\n\n".join(s[0] for s in sections)) > MAX_CONTENT:
-        raise ValueError("reference-contract")
-    return sections
+    support = (
+        cites
+        if checked and not whole
+        else list(dict.fromkeys([*cites, *(k for k in wide if k != "workflow/boundaries")]))
+    )
+    return ReferenceReply(sections, checked, support)
 
 
 class ChatPanel:
@@ -945,6 +1062,44 @@ class ChatPanel:
             return None
         pool = {**scoped, **WORKFLOW_RULES}
         return redact(body)[0], g_cites, {k: v for k, v in pool.items() if k in g_cites}
+
+    def _repair(
+        self,
+        system: str,
+        prompt: str,
+        raw: str,
+        sources: dict[str, str],
+        receipt: dict[str, Any],
+        root: str,
+    ) -> str | None:
+        """One more model call asking for the contract again; any failure keeps the first reply."""
+        assert self.model is not None
+        repair = f"{prompt}\n\n{block('previous_reply', raw, MAX_CONTENT)}\n\n{REPAIR_INSTRUCTION}"
+        if len(system) + len(repair) > MAX_INPUT_CHARS:
+            return None
+        context = CallContext(
+            root,
+            reference(uuid.uuid4().hex),
+            TASK,
+            "retrofit-case",
+            reference(TASK),
+            reference(system),
+            retry=1,
+        )
+        try:
+            with call_context(context):
+                result = self.model(system, repair)
+        except ModelUnavailable as exc:
+            receipt["model_calls"] = int(receipt["model_calls"]) + exc.calls
+            receipt["tokens"] = _sum_usage(receipt.get("tokens"), valid_usage(exc.usage))
+            return None
+        except Exception:
+            return None
+        if not isinstance(result, ModelReply):
+            return str(result)
+        receipt["model_calls"] = int(receipt["model_calls"]) + result.calls
+        receipt["tokens"] = _sum_usage(receipt.get("tokens"), valid_usage(result.usage))
+        return result.text
 
     @staticmethod
     def _receipt(tid: str, role: object = None) -> dict[str, Any]:
@@ -1332,7 +1487,10 @@ class ChatPanel:
                 )
                 system += skill_instruction
                 case_system += skill_instruction
-            if reference_bundle is not None and len(system) + len(prompt) > MAX_INPUT_CHARS:
+            if (
+                reference_bundle is not None
+                and len(system) + len(prompt) + len(citation_hint(sources)) > MAX_INPUT_CHARS
+            ):
                 sources = case_sources
                 reference_bundle = None
                 references_omitted = True
@@ -1340,6 +1498,8 @@ class ChatPanel:
                 source_json = json.dumps(sources, sort_keys=True)
                 parts[0] = block("sources", source_json, len(source_json))
                 prompt = "\n\n".join(parts)
+            if reference_bundle is not None and isinstance(skill, str):
+                prompt = f"{prompt}\n\n{citation_hint(sources)}"
             try:
                 task_contracts.enforce(TASK, {"question": masked, "case_facts": source_json})
             except task_contracts.ContractRefusal:
@@ -1430,12 +1590,29 @@ class ChatPanel:
                 else:
                     typed_reference = reference_bundle is not None and isinstance(skill, str)
                     sections: list[tuple[str, list[str]]] = []
+                    support: dict[int, list[str]] = {}
+                    checked = True
                     if typed_reference and kind != "withheld":
-                        try:
-                            sections = parse_reference_reply(raw, sources) or []
-                        except ValueError:
+                        reply_parse, failed = _typed_parse(raw, sources)
+                        if (
+                            (failed or (reply_parse is not None and not reply_parse.checked))
+                            and limits["calls_per_request"] >= 2
+                            and raw.strip()
+                        ):
+                            repaired = self._repair(system, prompt, raw, sources, receipt, root)
+                            if repaired is not None and not TOOLISH.search(repaired):
+                                second, second_failed = _typed_parse(repaired, sources)
+                                if not second_failed and (
+                                    failed or (second is not None and second.checked)
+                                ):
+                                    raw, reply_parse, failed = repaired, second, False
+                        if failed:
                             kind, text = "withheld", REFERENCE_CONTRACT_WITHHELD
                             receipt["withhold_reason"] = "reference-contract"
+                        elif reply_parse is not None:
+                            sections = reply_parse.sections
+                            checked = reply_parse.checked
+                            support = {0: reply_parse.support}
                     else:
                         legacy = parse_reply(raw, sources)
                         if legacy:
@@ -1458,10 +1635,11 @@ class ChatPanel:
                         unsupported = sorted(
                             {
                                 token
-                                for section, ids in sections
+                                for index, (section, ids) in enumerate(sections)
                                 for token in unsupported_claims(
                                     section,
-                                    [sources[c] for c in ids] + ([case_id] if case_id else []),
+                                    [sources[c] for c in support.get(index, ids)]
+                                    + ([case_id] if case_id else []),
                                     partial_reference=bool(
                                         reference_bundle
                                         and any(
@@ -1492,6 +1670,8 @@ class ChatPanel:
                         else:
                             kind, cites = "answer", parsed[1]
                             text = redact(parsed[0])[0]
+                            if not checked:
+                                text += "\n\n" + SOURCES_UNCHECKED_NOTE
                             if not typed_reference:
                                 text = visible_notice(text, cites)
                             if (

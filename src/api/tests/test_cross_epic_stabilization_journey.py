@@ -183,7 +183,7 @@ class CrossEpicStabilizationJourney(unittest.TestCase):
         self.assertFalse(chat["storage_approved"])
         self.assertIn("disabled", str(chat["activation"]))
         self.assertEqual(chat["limits"]["calls_per_turn"], 1)
-        self.assertEqual(chat["limits"]["retries"], 0)
+        self.assertEqual(chat["limits"]["retries"], 1)
         self.assertEqual(chat["limits"]["memory_used"], False)
         self.assertEqual(self.controlled_state(), before)
 

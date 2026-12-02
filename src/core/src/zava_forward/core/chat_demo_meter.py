@@ -114,7 +114,7 @@ def _seed(
             budgets=[
                 dict(id=reference(label + "-budget"), calls=CALLS, tokens=TOKENS, amount=AMOUNT)
             ],
-            max_calls=1,
+            max_calls=2,
             max_depth=1,
         )
     except Exception as error:
