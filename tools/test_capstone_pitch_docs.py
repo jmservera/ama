@@ -95,7 +95,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             for step in manifest["presentation_route"]["steps"]
         }
         expected = {
-            "S01": ("Not-for-profit", "resident benefit"),
+            "S01": ("Resident benefit", "accountable spend"),
             "S11A": ("UK processing is the target", "Proof comes before release"),
             "S15": ("Responsible AI", "NAMED HUMAN REVIEW"),
             "S17": ("UK GDPR", "retention", "rights", "Legal/DPO approval"),

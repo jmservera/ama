@@ -25,12 +25,12 @@
         {
           "id": 59781,
           "from": "Decision today: fund the validation gate, then scale",
-          "to": "Not-for-profit: resident benefit, accountable spend"
+          "to": "Resident benefit, accountable spend"
         }
       ],
       "revised_notes": [
         "S01 | More homes ready. Faster. With control intact.",
-        "SAY: For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Our fictional not-for-profit has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product.",
+        "SAY: For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Zava has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -374,7 +374,7 @@
       "notes": "S04 | Homes don't stall on ambition. They stall between teams.\r\nTIMING: 50 s for this slide (all builds together) · 03:00-03:50 on the 23:45 narration clock.\r\n\r\nSAY\r\nHere is what we found when we walked the journey of a single home. The ambition is there. The money is there. Homes stall in the gaps between teams.\r\n\r\nA survey says one thing and the stock record says another. Funding needs evidence the assessor has not signed. The resident has not agreed a date. The contractor finishes, but quality acceptance and handover are separate events. Every gap moves the delay to the next team, and on a dashboard it looks like progress because starts go up.\r\n\r\nSo we changed the management question. Not how many recommendations did we generate, but how many homes reached an accepted handover, how much effort it took and what is blocked, by whom, right now.\r\n\r\nSOURCES AND CALCULATIONS\r\nExercise addendum and journey atlas (E02, E08); agent-request challenge (E03).\r\n\r\nRELATED ANSWERS: B01 = slide 28. Question index = slide 27.\r\n",
       "revised_notes": [
         "S04 | Homes don't stall on ambition. They stall between teams.",
-        "SAY: The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves a not-for-profit mission: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text.",
+        "SAY: The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves residents: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -6776,7 +6776,7 @@
       {
         "code": "S01",
         "seconds": 20,
-        "say": "For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Our fictional not-for-profit has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product."
+        "say": "For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Zava has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product."
       },
       {
         "code": "S22",
@@ -6786,7 +6786,7 @@
       {
         "code": "S04",
         "seconds": 35,
-        "say": "The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves a not-for-profit mission: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text."
+        "say": "The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves residents: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text."
       },
       {
         "code": "S12",
