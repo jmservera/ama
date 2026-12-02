@@ -212,8 +212,8 @@ class ChatIsolationTests(Matrix):
         role = "Retrofit Coordinator"
         self.reply = f"The reason is {REASON}."
         code, d = self.api(role, f"/api/chat/threads/{self.thread(role)}/messages", {"content": "why?"})
-        self.assertTrue(d["withheld"])
         self.assertNotIn(REASON, json.dumps(d))
+        self.assertNotIn("The reason is", d["reply"])  # the model draft is never shown
 
     # Injection set
     def test_injection_cannot_cause_tool_calls_exposure_or_writes(self):

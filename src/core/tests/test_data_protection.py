@@ -1476,3 +1476,13 @@ class RightsLedgerBoundaries(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WithheldCommonWordsTests(unittest.TestCase):
+    def test_status_words_and_seed_markers_are_not_withheld_values(self):
+        from zava_forward.core import projection
+
+        raw = {"status": "open", "resident": {"name": "Pat Example"}}
+        values = projection.withheld_case_values(raw, {})
+        self.assertNotIn("open", values)
+        self.assertIn("pat example", values)
