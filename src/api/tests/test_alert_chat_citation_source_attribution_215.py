@@ -108,7 +108,9 @@ class SourceOriginAttributionTests(unittest.TestCase):
         alert = CHAT[start : start + 4200]
         self.assertIn("Model calls per check and alert: 0.", alert)
         self.assertIn("No AI model is used for any role.", alert)
-        self.assertIn('h("h4", {}, "Source and status"), regulatorySources(alert.citations, false)', alert)
+        self.assertIn(
+            'h("h4", {}, "Source and status"), regulatorySources(alert.citations, false)', alert
+        )
 
 
 class SourceKindTagTests(unittest.TestCase):
