@@ -2102,7 +2102,9 @@ class Store(
                     if row["status"].startswith("Waiting on "):
                         row["status"] = "Waiting for the recorded next step"
             facts = "\n".join(
-                f"{c['id']} {c['resident']['name']}: {c['stage']}, {c['days_in_stage']} days. {row['status']}"
+                f"{c['id']} | {c['home']['address']} | {c['resident']['name']}: {c['stage']}, "
+                f"{c['days_in_stage']} days in stage, "
+                f"{ai_tasks.briefing_facts(c)['open_safety']} open safety issues. {row['status']}"
                 for c, row in zip(top, rows)
             )
             empty = (
@@ -2139,6 +2141,7 @@ class Store(
                         ]
                     ],
                     mode=mode,
+                    items=True,
                 )
                 self.audit(
                     user["email"],
@@ -2173,6 +2176,7 @@ class Store(
                         f"{c['id']}: Days in stage: {c['days_in_stage']}",
                     ],
                     unresolved=[],
+                    case_refs=[c["id"]],
                 )
                 for c in top[:3]
             ]

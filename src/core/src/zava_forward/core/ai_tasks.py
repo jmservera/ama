@@ -205,6 +205,74 @@ def statement_sources(text: str, sources: Any, bullets: bool = False) -> list[di
     return statements
 
 
+def briefing_facts(c: Mapping[str, Any]) -> dict[str, Any]:
+    """The checkable facts of one case that a briefing item may state."""
+    return dict(
+        id=c["id"],
+        address=c["home"]["address"],
+        stage=c["stage"],
+        days=c["days_in_stage"],
+        open_safety=len([x for x in c.get("hazards", []) if not x["released"]]),
+    )
+
+
+def briefing_items(
+    statements: list[dict[str, Any]], facts: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], int]:
+    """Keep only statements about a case, with their case references and record matches.
+
+    A greeting or closing remark names no case and cites nothing, so it is dropped rather than
+    shown as an item. A bare case id marker points at the case; it is not a checked source."""
+    by_id = {f["id"]: f for f in facts}
+    items, dropped = [], 0
+    for st in statements:
+        text = re.sub(r"\s*,(?=\s*[,.;!?])", "", st["text"]).strip()
+        refs: list[str] = []
+        unresolved = []
+        for u in st.get("unresolved", []):
+            if u.strip() in by_id:
+                refs.append(u.strip())
+            else:
+                unresolved.append(u)
+        for cite in st.get("citations", []):
+            prefix = cite.split(": ", 1)[0]
+            if prefix in by_id:
+                refs.append(prefix)
+        folded = text.casefold()
+        refs += [f["id"] for f in facts if f["address"].casefold() in folded]
+        refs = list(dict.fromkeys(refs))
+        if not refs and not st.get("citations"):
+            dropped += 1
+            continue
+        matched = []
+        for cid in refs:
+            f = by_id[cid]
+            if f["stage"].casefold() in folded:
+                matched.append(f"{cid}: Stage: {f['stage']}")
+            if re.search(rf"\b{f['days']} days\b", text):
+                matched.append(f"{cid}: Days in stage: {f['days']}")
+            if f["address"].casefold() in folded:
+                matched.append(f"{cid}: Address: {f['address']}")
+            if f["open_safety"] and "safety" in folded:
+                matched.append(f"{cid}: Open safety issues: {f['open_safety']}")
+        days = {f["days"] for f in map(by_id.get, refs) if f}
+        for n in re.findall(r"\b(\d+) days\b", text):
+            if int(n) not in days:
+                unresolved.append(f"{n} days is not a days-in-stage figure of the cases named here")
+        if "safety" in folded and not any(by_id[c]["open_safety"] for c in refs):
+            unresolved.append("safety issue is not open on the cases named here")
+        items.append(
+            dict(
+                text=text,
+                citations=list(st.get("citations", [])),
+                matched_sources=[m for m in dict.fromkeys(matched) if m not in st.get("citations", [])],
+                case_refs=refs,
+                unresolved=unresolved,
+            )
+        )
+    return items, dropped
+
+
 PRIORITY_FAILURE_CODES = {
     "not JSON": "not_json",
     "not a list of objects": "not_list_of_objects",
@@ -347,13 +415,18 @@ def _record_view(store, user, rec):
     return out
 
 
-def finish(store, user, task, case_ids, r, workflow_text, sources, template_cites=None, bullets=False, record_cites=None, epoch0=None):
+def finish(store, user, task, case_ids, r, workflow_text, sources, template_cites=None, bullets=False, record_cites=None, epoch0=None,
+           item_facts=None):
     """Turn an Ai result into the shown output, with citations checked, plus its comparison record."""
     raw_ai_output = r["text"] if r["source"] == "ai" else r.get("ai_text")
     dropped = 0
     if r["source"] == "ai" and record_cites is None:
         text, cites, bad, dropped = analyse(r["text"], sources, bullets)
         verified = bool(cites) and not bad and bool(text)
+        if item_facts is not None:
+            shaped, non_items = briefing_items(statement_sources(r["text"], sources, bullets), item_facts)
+            text = " ".join(i["text"] for i in shaped)
+            dropped += non_items
     else:
         text = r["text"]
         cites = list(record_cites if record_cites is not None else template_cites or [])
@@ -440,13 +513,15 @@ def finish(store, user, task, case_ids, r, workflow_text, sources, template_cite
                 rec["provenance"]["citation_resolved"] = False
                 rec["provenance"]["hold"] = held["reason"]
                 store.save()
-        raw_stmts = statement_sources(eff_r["text"], sources, bullets) if not late and result["source"] == "ai" else [
+        raw_stmts = (shaped if item_facts is not None else statement_sources(eff_r["text"], sources, bullets)) if not late and result["source"] == "ai" else [
             dict(text=shown, citations=citations, unresolved=[] if late else eff_bad)]
         stmts = [
             dict(
                 s,
                 citations=[c for c in s.get("citations", []) if not projection.contains_withheld_value(c, withheld)],
                 unresolved=[u for u in s.get("unresolved", []) if not projection.contains_withheld_value(u, withheld)],
+                **({"matched_sources": [m for m in s["matched_sources"] if not projection.contains_withheld_value(m, withheld)]}
+                   if "matched_sources" in s else {}),
             )
             for s in raw_stmts
         ]
@@ -465,14 +540,15 @@ def require_registered(task):
 
 
 def run_text_task(store, user, task, cases, sysmsg, prompt, template, template_cites, strong=False, check=None, mode=None,
-                  bullets=False):
+                  bullets=False, items=False):
     require_registered(task)
     with store.lock:
         ok = projection.can_see_reason(user)
         sources = {c["id"]: source_labels(c, ok) for c in cases}
     epoch0 = store.continuity_epoch()
     r = store.ai.run(task, sysmsg, prompt + cite_instruction(sources), template, strong, check, off=workflow_only(mode))
-    return finish(store, user, task, list(sources), r, template, sources, template_cites, bullets, epoch0=epoch0)
+    return finish(store, user, task, list(sources), r, template, sources, template_cites, bullets, epoch0=epoch0,
+                  item_facts=[briefing_facts(c) for c in cases] if items else None)
 
 
 def run_document(store, user, case_id, doc, data, mode=None, *, derivative=None, necessity_exception=None,

@@ -16139,3 +16139,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [the evidence note](./research/2026-12-02-issue-2736-withheld-safety-question-evidence.md):
   root cause (no safety intent in the rules fallback), the fix and the per-criterion table.
   The live check awaits deployment.
+## [2026-12-02] add | Issue 2741 My Cases briefing (Refs #2741)
+
+* Added [issue-2741-briefing-live-2026-12-02.md](./research/issue-2741-briefing-live-2026-12-02.md):
+  live defects, the fix and a per-criterion table; the live after-state is unproven until deploy and
+  release re-authorisation.
+* Updated the index.
