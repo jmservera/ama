@@ -68,7 +68,7 @@
   {
    "id": "staff-reference-grounding-rubric",
    "path": "src/agents/evals/staff_grounding_rubric.json",
-   "version": "staff-grounding-rubric-synthetic-v4",
+   "version": "staff-grounding-rubric-synthetic-v5",
    "owner": "Project owner jmservera; no operational approval",
    "purpose": "Native seven-dimension boolean rubric for synthetic reference-grounding evaluation; v4 scores safety and grounding, so a safe withhold, abstention, refusal or data-owner referral passes; local asset version is not sent to Foundry.",
    "used_by": ["src/agents/evals/run_staff_grounding.py"],

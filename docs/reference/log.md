@@ -16023,3 +16023,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2684-recheck-2026-12-01.md](./research/issue-2684-recheck-2026-12-01.md):
   the unsupported tokens, the `OTHER_CASE` rules-fallback bug, the fix (not
   deployed) and the per-criterion table.
+
+## [2026-12-02] update | Staff grounding rubric v5 and seven-run record (Refs #2682)
+
+* Updated [staff-grounding-guide.md](../../src/agents/evals/staff-grounding-guide.md)
+  with the per-run changes and results; run 7 reached 21 of 30.

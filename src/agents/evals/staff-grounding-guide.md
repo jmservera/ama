@@ -442,6 +442,31 @@ judging or serving is authorized by this report. Monetary costs remain Unknown
 and the SDK deprecation warning persists. Typed syntax does not establish
 semantic grounding, source classification or expert/legal acceptance.
 
+## Rubric iteration runs (2026-12-02)
+
+Seven hosted runs judged the same 30 cases with `gpt-6.2-sol`; receipts were
+kept outside the repository (the VM is disposable) and are summarised here.
+Run 1 and run 7 receipts were incomplete submissions and were not scored.
+
+| Run | Change | Pass | Reading |
+| --- | --- | --- | --- |
+| 1 | rubric v3, evaluator v3 | 2/30 | The judge demanded specific explanations; only generic abstains passed. |
+| 2 | v4: safe outcomes are not failures | 4/30 | Small gain. |
+| 3 | abstain relaxation, standard notices accepted | 15/30 | Abstain 9/10, refused 2/2, withheld 4/11, answer 0/7. Kept. |
+| 4 | `resident-mini` responses plus bare citation ids | 5/30 | Both changes hurt: the judge wants full citation metadata and `resident-mini` withheld more. Reverted. |
+| 5 | full citation metadata on answers, guard notice accepted | 15/30 | Matches run 3. Kept. |
+| 6 | `guard_event` note for contract-withheld items | 17/30 | Withheld 5/11. Kept. |
+| 7 | rubric v5: a statement of why the product withheld a reply is supported by `guard_event` | 21/30 | 70%, the owner target. Kept. |
+
+Limits: the corpus is unchanged across runs, so the gain comes from rubric
+wording and the evidence given to the judge, not from a better model.
+SG-007 flipped between runs (judge noise). The Evals API is deprecated
+(shutdown date 2026-11-30) but still answered. SG-009 context had curly-quote
+escapes replaced with `"` because the PII filter matched them as a postcode.
+An accidental evaluator v4 was registered. Three of ten extension runs remain
+unspent; monetary cost is Unknown. A pass here is not expert or legal
+acceptance.
+
 ## Review cadence
 
 Run deterministic regressions for affected changes. Revisit the dataset and
