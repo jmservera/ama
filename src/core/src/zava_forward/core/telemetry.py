@@ -434,6 +434,10 @@ _ANNOTATIONS = {
     "outcome": ("code", "zf.outcome"),
     "provider_outcome": ("code", "zf.provider.outcome"),
     "source_count": ("count", "zf.sources.count"),
+    "question_hash": ("hex", "zf.question.sha256"),
+    "question_chars": ("count", "zf.question.chars"),
+    "rows_read": ("count", "zf.db.rows_read"),
+    "failure_reason": ("code", "zf.failure.reason"),
     "input_tokens": ("count", "gen_ai.usage.input_tokens"),
     "output_tokens": ("count", "gen_ai.usage.output_tokens"),
     "error_branch": ("detail", "zf.error.branch"),
@@ -521,12 +525,19 @@ def record_sql(sql: str) -> None:
         observation.tables(sql_tables(sql))
 
 
+def record_rows(count: int) -> None:
+    observation = current()
+    if observation is not None and observation.span is not None:
+        observation.rows(count)
+
+
 @dataclass
 class Observation:
     span: trace.Span | None
     attributes: dict[str, str | int]
     runtime: Runtime | None = field(repr=False)
     _tables: set[str] = field(default_factory=set, repr=False)
+    _rows: int = field(default=0, repr=False)
     parent: Observation | None = field(default=None, repr=False)
 
     def fail(self, reason: str = "error", *, detail: str | None = None) -> None:
@@ -662,6 +673,19 @@ class Observation:
                 reference_query_chars=len(query),
                 reference_query_hash=hashlib.sha256(query.encode()).hexdigest(),
             )
+
+    def rows(self, count: int) -> None:
+        """Add the rows a statement returned; only the running total reaches the span."""
+        if self.span is None or type(count) is not int or count < 0:
+            return
+        self._rows += count
+        self.span.set_attribute("zf.db.rows_read", self._rows)
+
+    def table_names(self) -> list[str]:
+        return sorted(self._tables)
+
+    def row_total(self) -> int:
+        return self._rows
 
     def http_status(self, status: int) -> None:
         code = status if 100 <= status <= 599 else 500

@@ -37,7 +37,13 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import Any
 
-from zava_forward.core import chat_demo_meter, gap_check, task_contracts, telemetry
+from zava_forward.core import (
+    agent_diagnostics,
+    chat_demo_meter,
+    gap_check,
+    task_contracts,
+    telemetry,
+)
 from zava_forward.core.ai_consumption import (
     HOLD_REASONS,
     CallContext,
@@ -1437,6 +1443,15 @@ class ChatPanel:
                 c.removeprefix("reference/"): ref_hashes[c] for c in reference_ids
             }
             _annotate_exchange(spans, masked, text, sources, receipt)
+            agent_diagnostics.record(
+                skill=skill if isinstance(skill, str) else GENERAL,
+                question=masked,
+                sources=list(sources),
+                outcome=kind,
+                reason=receipt.get("withhold_reason") or receipt.get("provider_outcome"),
+                model_calls=int(receipt.get("model_calls") or 0),
+                spans=spans,
+            )
             return reply
 
         model_name = "workflow-only"

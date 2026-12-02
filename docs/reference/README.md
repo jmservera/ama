@@ -118,6 +118,9 @@ CT-2c0189a6fa5a4fb4 had no `db.transaction` and why reference reads were silent,
 `reference.read` spans added.
 The [issue 2715 note](./research/issue-2715-foundry-monitor-2026-12-02.md) explains why the Foundry
 Monitor looks empty or error-only for external agents and records the provider attribute fix.
+The [issue 2708 note](./research/issue-2708-live-2026-12-02.md) records the
+assessment-preparation chat 500s, the shared-connection fix, the per-agent-call
+diagnostics and the telemetry gap list.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,
