@@ -30,7 +30,7 @@ class DispatchCompositionTests(Base):
                     ).fetchall()
                 ]
             spans = captured.spans.get_finished_spans()
-            workflow = next(s for s in spans if s.name == "invoke_workflow stock-prioritisation")
+            workflow = next(s for s in spans if s.name == "invoke_agent stock-prioritisation")
             provider = next(s for s in spans if s.name == "chat")
             self.assertEqual(p["state"], "ready")
             self.assertEqual(provider.parent.span_id, workflow.context.span_id)
@@ -51,7 +51,7 @@ class DispatchCompositionTests(Base):
             p = self.service.invoke(self.pm, "stock-prioritisation", "ZF-1")
             self.service.execute(p["id"])
             spans = captured.spans.get_finished_spans()
-            workflow = next(s for s in spans if s.name == "invoke_workflow stock-prioritisation")
+            workflow = next(s for s in spans if s.name == "invoke_agent stock-prioritisation")
             self.assertEqual((workflow.attributes or {})["error.type"], "error")
             self.assertNotIn("PRIVATE-PROVIDER-DETAIL", " ".join(s.to_json() for s in spans))
             self.assertNotEqual(self.service.detail(self.pm, p["id"])["state"], "ready")

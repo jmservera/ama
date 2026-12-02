@@ -513,7 +513,7 @@ class AzureAdvisorTests(unittest.TestCase):
             spans = captured.spans.get_finished_spans()
         self.assertEqual(result.label, "AI-generated")
         by_name = {span.name: span for span in spans}
-        workflow = by_name["invoke_workflow resident-assistant"]
+        workflow = by_name["invoke_agent resident-assistant"]
         call = by_name["chat"]
         assert call.parent is not None and workflow.context is not None
         self.assertEqual(call.parent.span_id, workflow.context.span_id)

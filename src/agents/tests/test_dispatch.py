@@ -110,7 +110,7 @@ class WorkerTests(unittest.TestCase):
             workflow = next(
                 s
                 for s in spans
-                if s.name.startswith("invoke_workflow")
+                if s.name.startswith("invoke_agent")
                 and (s.attributes or {}).get("error.type") == "timeout"
             )
             provider = next(s for s in spans if s.name == "chat")
@@ -314,7 +314,7 @@ class QueueTests(unittest.TestCase):
             by_name = {s.name: s for s in spans}
             producer = by_name["publish agent-tasks"]
             consumer = by_name["process agent-tasks"]
-            workflow = by_name["invoke_workflow stock-prioritisation"]
+            workflow = by_name["invoke_agent stock-prioritisation"]
             client = by_name["POST"]
             for child, parent in (
                 (consumer, producer),

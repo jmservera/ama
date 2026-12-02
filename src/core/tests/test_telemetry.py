@@ -282,9 +282,9 @@ class TelemetryTests(unittest.TestCase):
                 self.assertEqual(got["tokens"], 14)
             spans = captured.spans.get_finished_spans()
         by_name = {span.name: span for span in spans}
-        self.assertIn("invoke_workflow funding-draft", by_name)
-        self.assertIn("invoke_workflow read-document", by_name)
-        gap = by_name["invoke_workflow gap-check"]
+        self.assertIn("invoke_agent funding-draft", by_name)
+        self.assertIn("invoke_agent read-document", by_name)
+        gap = by_name["invoke_agent gap-check"]
         chat_span = by_name["chat"]
         assert chat_span.parent is not None and gap.context is not None
         self.assertEqual(chat_span.parent.span_id, gap.context.span_id)

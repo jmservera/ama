@@ -760,6 +760,7 @@ def operation(
         raise ValueError("Invalid telemetry operation.")
     attributes: dict[str, str | int] = {}
     span_name: str = name
+    span_only: dict[str, str] = {}
     if name.startswith("http."):
         verb = method if method in _METHODS else "_OTHER"
         attributes["http.request.method"] = verb
@@ -782,9 +783,13 @@ def operation(
             attributes["gen_ai.provider.name"] = provider
         elif capability in CAPABILITIES:
             attributes["gen_ai.agent.name"] = capability
-            # Required on invoke_agent spans, which the collector derives from these.
+            # Foundry needs native invoke_agent spans; the collector rewrite missed chat spans.
             attributes["gen_ai.provider.name"] = provider
-            span_name = f"invoke_workflow {capability}"
+            span_name = f"invoke_agent {capability}"
+            span_only = {
+                "gen_ai.operation.name": "invoke_agent",
+                "gen_ai.agent.id": capability,
+            }
     remote = valid_traceparent(parent)
     runtime = None if _SUPPRESSED.get() else _runtime
     span_context: AbstractContextManager[trace.Span | None] = nullcontext(None)
@@ -801,7 +806,7 @@ def operation(
             span_name,
             context=parent_context,
             kind=trace.SpanKind[kinds[name]],
-            attributes=attributes,
+            attributes={**attributes, **span_only},
             record_exception=False,
             set_status_on_exception=False,
         )
