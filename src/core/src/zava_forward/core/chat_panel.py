@@ -1694,8 +1694,7 @@ class ChatPanel:
                 body, cites, sources = rules
                 kind, text, source = "answer", body + "\n" + RULES_ONLY_NOTE, "decision-rules"
         ungrounded = kind == "withheld" and (
-            text == UNGROUNDED
-            or receipt.get("withhold_reason") in {"regulatory-output-guard"}
+            text == UNGROUNDED or receipt.get("withhold_reason") in {"regulatory-output-guard"}
         )
         if case_id and receipt["model_calls"] and (kind == "abstain" or ungrounded):
             rules = self._rules_answer(user, case_id, masked, skill)
