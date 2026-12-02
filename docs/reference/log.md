@@ -16128,4 +16128,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2737-chat-limits-2026-12-02.md](./research/issue-2737-chat-limits-2026-12-02.md):
   live evidence that scanner capabilities without a demo authority were held, the raised chat caps
   and multi-agent routing, with proof by unit tests only (no deploy).
+## [2026-12-02] add | Issue 2739 General chat trace identity (Refs #2739)
+
+* Added [issue-2739-general-trace-2026-12-02.md](./research/issue-2739-general-trace-2026-12-02.md):
+  live App Insights evidence that General chat spans exist but lose agent identity to a span
+  attribute limit of 16, the fix and regression tests; live post-fix verification is unproven.
 * Updated the index.

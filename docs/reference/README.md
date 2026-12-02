@@ -132,6 +132,8 @@ assessment-preparation chat 500s, the shared-connection fix, the per-agent-call
 diagnostics and the telemetry gap list.
 The [issue 2708 GenAI note](./research/issue-2708-genai-2026-12-02.md) confirms the gap-check,
 briefing and `general` chat telemetry gaps live and records the model, token and provider fixes.
+The [issue 2739 note](./research/issue-2739-general-trace-2026-12-02.md) explains why General chat
+spans reached App Insights without agent identity (a span attribute limit of 16) and records the fix.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,
@@ -2000,6 +2002,7 @@ or infra acceptance claimed.
 | [Issue 2599 SQL write-lock retry storm (#2599)](./research/issue-2599-sql-write-lock-retry-storm-2026-12-01.md) | Worker and scanner back-off, bounded requeue, agents standby explained; per-criterion table with live items unproven |
 | [Issue 2600 live provisioning, quarantine defect and spans (#2600)](./research/issue-2600-live-provisioning-2026-12-01.md) | Releases found in force, all four tasks dispatch, results quarantined by open suspension despite owner override; fix and per-criterion table |
 | [Issue 2710 employee chat UX proof (#2710)](./research/issue-2710-chat-ux-2026-12-02.md) | Local Playwright proof of shorter sources, header controls, clear-on-send and the icon close button; live Azure unproven |
+| [Issue 2739 General chat trace identity (#2739)](./research/issue-2739-general-trace-2026-12-02.md) | Live App Insights query, span attribute eviction root cause, fix and tests; live post-fix trace unproven |
 | [Issue 2701 demo profile gates (#2701)](./research/issue-2701-demo-bypassed-gates.md) | Gates that blocked demo features, demo release admission with a named placeholder owner, bypass table with post-demo customer decisions |
 | [Issue 2600 post-deploy live re-check (#2600)](./research/issue-2600-live-postdeploy-2026-12-01.md) | Quarantine fix deployed on 0000271; funding draft and Read with AI show model text; briefing withheld by role; priority fails validation; spans; per-criterion table |
 | [Issue 2600 priority validation class and live re-check, round 2 (#2600)](./research/issue-2600-live-round2-2026-12-01.md) | Revision 0000284 re-check, priority rejection has no content-free cause, new `validation_failure` code, per-criterion table |

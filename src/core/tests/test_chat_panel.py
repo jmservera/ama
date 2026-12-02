@@ -1119,6 +1119,29 @@ class HybridAttributionTests(unittest.TestCase):
                 self.assertEqual(by_name[name]["gen_ai.usage.input_tokens"], 40)
                 self.assertIn("gen_ai.conversation.id", by_name[name])
 
+    def test_general_agent_spans_keep_identity_under_production_span_limit(self) -> None:
+        def model(system: str, prompt: str) -> str:
+            with telemetry.operation("chat") as chat:
+                chat.model_call("generative", provider="azure-openai", deployment="d", model="m")
+                chat.usage(40, 7)
+            return self.UNGROUNDED_DRAFT
+
+        with patch.dict("os.environ", {"ZF_TRACE_CONTENT": "1"}):
+            with capture_telemetry() as captured:
+                self.ask(model, skill="general")
+                by_name = {span.name: span for span in captured.spans.get_finished_spans()}
+        for name in ("invoke_agent employee-assistant", "invoke_agent general"):
+            attrs = dict(by_name[name].attributes or {})
+            with self.subTest(span=name):
+                self.assertLessEqual(len(attrs), telemetry.MAX_SPAN_ATTRIBUTES)
+                self.assertEqual(attrs["gen_ai.operation.name"], "invoke_agent")
+                self.assertIn("gen_ai.agent.name", attrs)
+                self.assertEqual(attrs["gen_ai.agent.id"], attrs["gen_ai.agent.name"])
+                self.assertEqual(attrs["gen_ai.request.model"], "d")
+                self.assertEqual(attrs["zf.model.kind"], "generative")
+                self.assertIn("gen_ai.conversation.id", attrs)
+                self.assertIn("gen_ai.input.messages", attrs)
+
     def test_specialist_span_carries_conversation_and_turn_for_foundry(self) -> None:
         with patch.dict("os.environ", {"ZF_TRACE_CONTENT": "1"}):
             with capture_telemetry() as captured:

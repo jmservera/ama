@@ -388,6 +388,27 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(spans["invoke_agent gap-check"]["zf.model.kind"], "none")
         self.assertNotIn("gen_ai.usage.input_tokens", spans["invoke_agent gap-check"])
 
+    def test_no_model_reply_does_not_hide_a_recorded_model_call(self) -> None:
+        with capture_telemetry() as captured:
+            with telemetry.operation("invoke_workflow", capability="general"):
+                with telemetry.operation("chat") as chat:
+                    chat.model_call("generative", provider="azure-openai", deployment="d")
+                observation = telemetry.current()
+                assert observation is not None
+                observation.model_call("none")
+            spans = {s.name: dict(s.attributes or {}) for s in captured.spans.get_finished_spans()}
+        self.assertEqual(spans["invoke_agent general"]["zf.model.kind"], "generative")
+        self.assertEqual(spans["invoke_agent general"]["gen_ai.request.model"], "d")
+
+    def test_span_identity_survives_a_crowded_span(self) -> None:
+        with capture_telemetry() as captured:
+            with telemetry.operation("invoke_workflow", capability="general") as agent:
+                assert agent.span is not None
+                for i in range(telemetry.MAX_SPAN_ATTRIBUTES - 8):
+                    agent.span.set_attribute(f"zf.filler.{i}", i)
+            (span,) = captured.spans.get_finished_spans()
+        self.assertEqual(dict(span.attributes or {})["gen_ai.agent.id"], "general")
+
     def test_gap_check_content_is_fixed_text_and_opt_in(self) -> None:
         from zava_forward.core import gap_check
 
