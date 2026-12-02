@@ -16048,3 +16048,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2697-grounding-2026-12-02.md](./research/issue-2697-grounding-2026-12-02.md): reference citations and
   receipt fields for rules answers, local evidence and the per-criterion table. The live check awaits deployment.
+## [2026-12-02] add | Documents tab UX evidence (Refs #2705)
+
+* Added [issue-2705-live-2026-12-02.md](./research/issue-2705-live-2026-12-02.md):
+  result placement, gap-check wording, official reference links, local browser
+  proof and the per-criterion table. Deployment proof awaits an image release.

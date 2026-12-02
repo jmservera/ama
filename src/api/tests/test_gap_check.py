@@ -22,7 +22,7 @@ def answers(**over):
     return dict(model="microsoft-decision-1.1", answers=base, tokens=40)
 
 
-class GapCheckTests(unittest.TestCase):
+class GapCheckBase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         p = Path(self.tmp.name) / "zavaforward.json"
@@ -63,6 +63,8 @@ class GapCheckTests(unittest.TestCase):
             stored["ai_derivative"] = derivative
         return doc
 
+
+class GapCheckTests(GapCheckBase):
     def test_one_noul_question_per_required_item(self):
         result = self.store.gap_check(self.sam, "ZF-1")
         state, questions = self.calls[0]
@@ -160,6 +162,58 @@ class GapCheckTests(unittest.TestCase):
     def test_role_without_access_is_refused(self):
         with self.assertRaises(PermissionError):
             self.store.gap_check(dict(self.sam, role="Contractor"), "ZF-1")
+
+
+class GapCheckRouteReferenceTests(GapCheckBase):
+    def setUp(self):
+        super().setUp()
+        import threading
+        import urllib.request
+        from http.server import ThreadingHTTPServer
+
+        from zava_forward.core import lawstore
+
+        from zava_forward.api.server import App, make_handler
+
+        law = lawstore.LawStore(
+            os.path.join(self.tmp.name, "law.sqlite"), os.path.join(self.tmp.name, "blobs")
+        )
+        law.seed(Path(__file__).parents[3] / "docs/reference/regulatory", today="2026-12-01")
+        self.addCleanup(law.close)
+        self.httpd = ThreadingHTTPServer(
+            ("127.0.0.1", 0), make_handler(App(self.store, "zf-test", law=law))
+        )
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+        self.addCleanup(self.httpd.server_close)
+        self.addCleanup(self.httpd.shutdown)
+        base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
+        login = urllib.request.Request(
+            base + "/api/login",
+            json.dumps(dict(email=self.sam["email"], password="zf-test")).encode(),
+        )
+        cookie = urllib.request.urlopen(login).headers["Set-Cookie"].split(";")[0]
+
+        def call(path, body):
+            req = urllib.request.Request(
+                base + path, json.dumps(body).encode(), headers={"Cookie": cookie}
+            )
+            with urllib.request.urlopen(req) as r:
+                return json.loads(r.read())
+
+        self.call = call
+
+    def test_gap_rows_and_document_reads_carry_official_reference_ids(self):
+        checked = self.call("/api/cases/ZF-1/gap-check", {})
+        by_kind = {i["kind"]: i["references"] for i in checked["items"]}
+        self.assertEqual(set(by_kind), {"EPC", "Survey", "Design", "Consent"})
+        for kind, refs in by_kind.items():
+            with self.subTest(kind=kind):
+                self.assertTrue(refs["sources"])
+                self.assertTrue(refs["sources"][0]["citation"].startswith("reference/"))
+        self.assertIn("pas-2035", by_kind["Survey"]["sources"][0]["id"])
+        read = self.call("/api/cases/ZF-1/read-doc", {"id": self.doc["id"]})
+        self.assertEqual(read["references"]["kind"], "Survey")
+        self.assertTrue(read["references"]["sources"])
 
 
 class RegistryAndClientTests(unittest.TestCase):

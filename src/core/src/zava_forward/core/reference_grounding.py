@@ -88,6 +88,14 @@ LINK_HOSTS = (
     "assets.publishing.service.gov.uk",
 )
 ReferenceProvider = Callable[[str, str], dict[str, Any]]
+# Document type on the case Documents tab to the reference profile and question that find its rules.
+DOCUMENT_KIND_TOPICS = {
+    "EPC": ("stock-prioritisation", "energy performance certificate EPC energy efficiency"),
+    "Survey": ("assessment-preparation", "retrofit assessment survey"),
+    "Design": ("assessment-preparation", "retrofit design"),
+    "Consent": ("works-resident-coordination", "resident consent"),
+    "Funding evidence": ("funding-evidence", "funding evidence"),
+}
 
 
 class LawReader(Protocol):
@@ -232,4 +240,32 @@ def attach_snapshot(snapshot: dict[str, Any], bundle: dict[str, Any]) -> dict[st
         references=references,
         citations=citations,
         unknowns=sorted(set([*snapshot["unknowns"], NOTICE, *references["gaps"]])),
+    )
+
+
+def document_references(grounding: ReferenceProvider, kind: object) -> dict[str, Any] | None:
+    """Saved official reference documents for one document type; no excerpt text, links only."""
+    topic = DOCUMENT_KIND_TOPICS.get(kind) if isinstance(kind, str) else None
+    if topic is None:
+        return None
+    bundle = grounding(*topic)
+    keys = (
+        "id",
+        "title",
+        "provision",
+        "authority_type",
+        "status",
+        "review_status",
+        "completeness",
+        "official_url",
+    )
+    return dict(
+        kind=kind,
+        status=bundle["status"],
+        notice=bundle["notice"],
+        gaps=bundle["gaps"],
+        sources=[
+            {k: source[k] for k in keys} | {"citation": f"reference/{source['id']}"}
+            for source in bundle["sources"]
+        ],
     )
