@@ -195,7 +195,7 @@
         {
           "code": "S11",
           "seconds": 35,
-          "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. Container Apps avoids the cluster operations that AKS would add here. Split workers when measured load or recovery needs justify it. Sixty thousand homes is the case scale, not a concurrency result."
+          "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. Container Apps avoids the cluster operations that AKS would add here. Split workers when measured load or recovery needs justify it. Sixty thousand homes is the case scale, not a concurrency result. If a home's sensor data is too thin, too old or declined by the resident, we ignore it and staff review by hand."
         },
         {
           "code": "S13",
@@ -287,12 +287,12 @@
       37
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "82b8fe4c2f8b5d74a6c4f5167c7a38b46e0edf5bc9c27cda0869aefd73ce4544",
+    "candidate_sha256": "9e614a044ae3cd92b2a19ba8bec6024a1d6a9e1190900aec6e5592f23bed05ca",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "ada4561199e52c724f755c2096fdbd975ec8dcd4fed7f495b3bee8cadd58a09e",
-    "asset_catalog_sha256": "c9743882738e54f90e3332036ff26bfe0898a88091cbe68323bb5b16ce02693c",
-    "builder_sha256": "bae8eb2ec82ccb6edd526732dff53cfc18c17da579c416729e65d4fe187f6313",
+    "manifest_sha256": "3aa2cbc3f1e34714b0cf720d2f60ecf30dbb18b27e84325096cec1bcc6854b22",
+    "asset_catalog_sha256": "99b7987c8ee85df04298e99f1da3d172436e81b105db100609d2ff1d5255088c",
+    "builder_sha256": "462582ea74a5951708d69ce7d697fb7b9f0f53defe4525bb2533eb27172efe37",
     "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068"
   },
   "source_verification": {
@@ -343,13 +343,13 @@
     "all_checked_text_present": true,
     "renderer": "Microsoft PowerPoint 16.0 COM; existing PyMuPDF link reconstruction/readback",
     "raw_native_pdf_sha256": "8499975e48d99bd235a3c5b991b9b8ba15dce5e7d88a91e39ef0d41c008359ea",
-    "delivered_pdf_sha256": "00ea3336c015c8e01fd181bbec8ac29302e99fd55cbea277f5e9bc2a7f9c7e15"
+    "delivered_pdf_sha256": "4d1a0cadf960a7ef571aa605cdfcbfd9d218af49d21df81c92fb089e81795e8e"
   },
   "native": {
     "status": "render_pass_with_disclosed_bound_warnings",
     "renderer": "Microsoft PowerPoint 16.0 COM",
     "slides": 56,
-    "candidate_sha256": "82b8fe4c2f8b5d74a6c4f5167c7a38b46e0edf5bc9c27cda0869aefd73ce4544",
+    "candidate_sha256": "9e614a044ae3cd92b2a19ba8bec6024a1d6a9e1190900aec6e5592f23bed05ca",
     "render_size": [
       1600,
       900
@@ -503,7 +503,7 @@
     "reserve_seconds": 120,
     "demo_window": "00:30-02:20",
     "question_reserve": "13:00-15:00",
-    "speaker_script_sha256": "d94c87c8bca88096efbcd376d09d1f4754a6ffd7daa7bcd673aa6f2fdd5f4e44",
+    "speaker_script_sha256": "6e27ed6548fd69f99fe28e18d1cd5230d5b9182e171f8924fb9a5e4acda116cd",
     "questions_and_answers_sha256": "b0c9bb0c2ce78a2af5b4e78dc509c958b02c3d80ad952d77cdfef1626dec6e15",
     "runbook_sha256": "c8180fd3ce36a00f5af91079e57e51e6b2841b9d6530c658bed5068fe0e9ddee",
     "rehearsal_performed": false,

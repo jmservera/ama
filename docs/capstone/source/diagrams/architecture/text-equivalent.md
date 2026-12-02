@@ -25,7 +25,7 @@ deployment frame is a compact, connected projection of the same complete
 source model, including support services and gated options, not a third
 contradictory architecture. All its labels are at least 34 native pixels,
 about 12.1 pt at the approved 5.8-inch-high slide contain size. The CxO
-1600 x 850 view has a 26-pixel minimum, about 12 pt at 5.45 inches high.
+1760 x 850 view has a 26-pixel minimum, about 12 pt at 5.45 inches high.
 The detailed core view points to main page 13 and the full-size editable
 map rather than claiming all small control labels are main-slide text.
 
@@ -98,13 +98,15 @@ Read the simple view left to right:
    or Workbench sensor-aggregate integration.
 10. Insufficient, stale or declined telemetry preserves manual review with
     no priority effect. Averages are context, not diagnosis, consent,
-    task creation, quality acceptance or safety release.
+    task creation, quality acceptance or safety release. On the slide this
+    reads: sensor data that is too little, too old or declined by the
+    resident means staff review by hand; averages inform and never diagnose.
 
 The outer boundary is **logical application/data scope**, not a VNet, data
-residency guarantee or contractual provider boundary. It is one closed
-editable outline with a notch at its lower left: the Home sensors box stays
-outside, and the IoT Hub, Event Hubs, API telemetry service and SQL history
-boxes stay inside, so no outline line cuts through a label or node. Solid lines mean
+residency guarantee or contractual provider boundary. It is one plain
+editable rectangle. The left column (company login, resident website,
+Excel / OneDrive and Home sensors) stays outside it, aligned to its left, and
+every other box stays inside, so no outline line cuts through a label or node. Solid lines mean
 source-coded interactions; dashed paths mean separately gated integration
 or activation. AI remains untrusted advice across an evidence/decision
 boundary even where its box appears within the product concept.

@@ -12,7 +12,7 @@ The 15-minute slot includes 13:00 of planned narration/demo and 2:00 for questio
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.
 The shorter route replaces the former 24:30 narration plan. Original slide TIMING lines are historical reference only.
-Candidate SHA-256: `45a2b00fabd929072be7648b41b8717011c120aa862b01c63e0c21fe220e04f4`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `9e614a044ae3cd92b2a19ba8bec6024a1d6a9e1190900aec6e5592f23bed05ca`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 
@@ -80,7 +80,7 @@ SAY: We considered rules-only process improvement, a shared workflow with bounde
 
 One case service connects people, evidence and advice.
 
-SAY: One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. Container Apps avoids the cluster operations AKS would add. Sixty thousand homes is the case scale, not a concurrency result.
+SAY: One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. Container Apps avoids the cluster operations AKS would add. Sixty thousand homes is the case scale, not a concurrency result. If a home's sensor data is too thin, too old or declined by the resident, we ignore it and staff review by hand.
 
 ### 04:40-05:50 | page 15 / S13
 

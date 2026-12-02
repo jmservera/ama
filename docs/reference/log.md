@@ -16094,3 +16094,13 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   per-home cost at 15,600 and 31,200 homes and the cost-lowering levers with trade-offs.
 * Dropped the not-for-profit descriptor from the title slide and spoken route; updated B28, the cost
   model, the tokenomics brief and resource page. The PDF is a LibreOffice render.
+
+## [2026-12-02] update | Capstone slide 12 architecture graphic and telemetry caption
+
+* Widened the CxO architecture view to 1760 x 850, aligned the outside boxes (company login,
+  resident website, Excel / OneDrive, home sensors) to the left of a plain rectangular Application
+  boundary, and re-exported the SVG, Excalidraw source and PNG (headless Chromium, not the
+  Excalidraw CLI).
+* Rewrote the unclear telemetry caption in plain language: sensor data that is too little, too old
+  or declined by the resident means staff review by hand; averages never diagnose. Added one
+  sentence to the S11 speaker script and notes. The PDF is a LibreOffice render.

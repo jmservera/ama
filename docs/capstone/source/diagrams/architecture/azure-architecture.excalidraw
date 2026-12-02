@@ -474,8 +474,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ]
@@ -564,8 +564,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ],
@@ -621,8 +621,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ],
@@ -676,7 +676,7 @@
             "path": "src/importer/README.md",
             "line": 13,
             "anchor": "* Excel transition",
-            "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+            "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
             "classification": "Read-only file tooling; live OneDrive connector not established"
           }
         ]
@@ -715,7 +715,7 @@
             "path": "src/importer/README.md",
             "line": 13,
             "anchor": "* Excel transition",
-            "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+            "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
             "classification": "Read-only file tooling; live OneDrive connector not established"
           }
         ],
@@ -764,7 +764,7 @@
             "path": "src/importer/README.md",
             "line": 13,
             "anchor": "* Excel transition",
-            "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+            "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
             "classification": "Read-only file tooling; live OneDrive connector not established"
           }
         ],
@@ -842,8 +842,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
@@ -919,8 +919,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
@@ -934,25 +934,25 @@
           {
             "key": "gates",
             "path": "src/core/src/zava_forward/core/gates.py",
-            "line": 105,
+            "line": 107,
             "anchor": "def transition_allowed(",
-            "sha256": "acd9cd1ba8d4a505dc69523d68c5bf240543bad05224ffa01dc8fca1bf230a1d",
+            "sha256": "9c1d597d8a337e751a97ea9fb991761e0818f928a205f8a96d6421f1532d744b",
             "classification": "Explicit coded state-flow; unknown gates do not pass"
           },
           {
             "key": "chat",
             "path": "src/api/README.md",
-            "line": 750,
+            "line": 1039,
             "anchor": "## Employee chat with bounded skills",
-            "sha256": "65af217b9957d54f3850b9f80801afe4695410c16e8957e530d9659896511333",
+            "sha256": "01c15a9732ae26cb30d642ce3495789a64a327e593aaf9b424ffcd9deed712c4",
             "classification": "One selected skill and bounded call; no tools or case writes"
           },
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           }
         ]
@@ -1033,8 +1033,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
@@ -1048,25 +1048,25 @@
           {
             "key": "gates",
             "path": "src/core/src/zava_forward/core/gates.py",
-            "line": 105,
+            "line": 107,
             "anchor": "def transition_allowed(",
-            "sha256": "acd9cd1ba8d4a505dc69523d68c5bf240543bad05224ffa01dc8fca1bf230a1d",
+            "sha256": "9c1d597d8a337e751a97ea9fb991761e0818f928a205f8a96d6421f1532d744b",
             "classification": "Explicit coded state-flow; unknown gates do not pass"
           },
           {
             "key": "chat",
             "path": "src/api/README.md",
-            "line": 750,
+            "line": 1039,
             "anchor": "## Employee chat with bounded skills",
-            "sha256": "65af217b9957d54f3850b9f80801afe4695410c16e8957e530d9659896511333",
+            "sha256": "01c15a9732ae26cb30d642ce3495789a64a327e593aaf9b424ffcd9deed712c4",
             "classification": "One selected skill and bounded call; no tools or case writes"
           },
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           }
         ],
@@ -1114,8 +1114,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
@@ -1129,25 +1129,25 @@
           {
             "key": "gates",
             "path": "src/core/src/zava_forward/core/gates.py",
-            "line": 105,
+            "line": 107,
             "anchor": "def transition_allowed(",
-            "sha256": "acd9cd1ba8d4a505dc69523d68c5bf240543bad05224ffa01dc8fca1bf230a1d",
+            "sha256": "9c1d597d8a337e751a97ea9fb991761e0818f928a205f8a96d6421f1532d744b",
             "classification": "Explicit coded state-flow; unknown gates do not pass"
           },
           {
             "key": "chat",
             "path": "src/api/README.md",
-            "line": 750,
+            "line": 1039,
             "anchor": "## Employee chat with bounded skills",
-            "sha256": "65af217b9957d54f3850b9f80801afe4695410c16e8957e530d9659896511333",
+            "sha256": "01c15a9732ae26cb30d642ce3495789a64a327e593aaf9b424ffcd9deed712c4",
             "classification": "One selected skill and bounded call; no tools or case writes"
           },
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           }
         ],
@@ -1196,7 +1196,7 @@
             "path": "infra/modules/identity.bicep",
             "line": 6,
             "anchor": "@description('One user-assigned identity per workload so each gets only the roles it needs.')",
-            "sha256": "a4dbddf68dd447c8ccd1ba59ccd0c98bd8fc7f4bdd4c632c7afc58e03014c66a",
+            "sha256": "d4cd8bf2580a37e1e55c6649947f7f59b27287de6d632115e58ae59014d3602a",
             "classification": "Four workload managed identities; not employee or resident sign-in"
           }
         ]
@@ -1398,15 +1398,15 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           },
           {
             "key": "monitoring",
             "path": "infra/modules/monitoring.bicep",
             "line": 14,
-            "anchor": "resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {",
-            "sha256": "965834fe337c23697ea71ffa264a379ace04eddb684077f3b605ad6fdd8e7d93",
+            "anchor": "param allowPublicQueries bool = false",
+            "sha256": "b61d07c7a050fcca6310644cac4381aebbf2909878e9895c016b9fdb6e3aff1c",
             "classification": "Log Analytics/App Insights/AMPLS; platform diagnostics are not complete application tracing"
           },
           {
@@ -1514,16 +1514,16 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           }
         ]
@@ -1604,16 +1604,16 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           }
         ],
@@ -1661,16 +1661,16 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           }
         ],
@@ -1723,8 +1723,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ]
@@ -1805,8 +1805,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ],
@@ -1854,8 +1854,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ],
@@ -1908,16 +1908,16 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           },
           {
             "key": "infrastructure",
             "path": "infra/main.bicep",
             "line": 70,
-            "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-            "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+            "anchor": "param entraCredentialStore string = 'keyvault'",
+            "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
             "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
           }
         ]
@@ -1998,16 +1998,16 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           },
           {
             "key": "infrastructure",
             "path": "infra/main.bicep",
             "line": 70,
-            "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-            "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+            "anchor": "param entraCredentialStore string = 'keyvault'",
+            "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
             "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
           }
         ],
@@ -2055,16 +2055,16 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           },
           {
             "key": "infrastructure",
             "path": "infra/main.bicep",
             "line": 70,
-            "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-            "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+            "anchor": "param entraCredentialStore string = 'keyvault'",
+            "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
             "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
           }
         ],
@@ -2270,8 +2270,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ]
@@ -2437,7 +2437,7 @@
             "path": "src/importer/README.md",
             "line": 13,
             "anchor": "* Excel transition",
-            "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+            "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
             "classification": "Read-only file tooling; live OneDrive connector not established"
           }
         ]
@@ -2500,7 +2500,7 @@
             "path": "src/importer/README.md",
             "line": 13,
             "anchor": "* Excel transition",
-            "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+            "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
             "classification": "Read-only file tooling; live OneDrive connector not established"
           }
         ]
@@ -2539,7 +2539,7 @@
             "path": "src/importer/README.md",
             "line": 13,
             "anchor": "* Excel transition",
-            "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+            "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
             "classification": "Read-only file tooling; live OneDrive connector not established"
           }
         ]
@@ -2586,8 +2586,8 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           }
         ]
@@ -2657,8 +2657,8 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           }
         ]
@@ -2728,8 +2728,8 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           }
         ]
@@ -2767,8 +2767,8 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           }
         ]
@@ -2815,8 +2815,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ]
@@ -2886,8 +2886,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ]
@@ -2957,8 +2957,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ]
@@ -2996,8 +2996,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ]
@@ -3044,16 +3044,16 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           },
           {
             "key": "advice",
             "path": "src/agents/README.md",
-            "line": 755,
+            "line": 901,
             "anchor": "### Five retrofit assistants",
-            "sha256": "895b14bb9698c1df56f4eb0f91af21f57b1e2761bf839e1107f904547c6e65d9",
+            "sha256": "7751a32191ad2177556300c7e2f4e43a7558aa44e4cb1fc135d83dd4065e3c74",
             "classification": "Five source-coded proposal helpers; activation/benefit acceptance separate"
           }
         ]
@@ -3123,16 +3123,16 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           },
           {
             "key": "advice",
             "path": "src/agents/README.md",
-            "line": 755,
+            "line": 901,
             "anchor": "### Five retrofit assistants",
-            "sha256": "895b14bb9698c1df56f4eb0f91af21f57b1e2761bf839e1107f904547c6e65d9",
+            "sha256": "7751a32191ad2177556300c7e2f4e43a7558aa44e4cb1fc135d83dd4065e3c74",
             "classification": "Five source-coded proposal helpers; activation/benefit acceptance separate"
           }
         ]
@@ -3194,8 +3194,8 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           }
         ]
@@ -3233,8 +3233,8 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           }
         ]
@@ -3280,25 +3280,25 @@
           {
             "key": "transition",
             "path": "src/core/src/zava_forward/core/store.py",
-            "line": 667,
+            "line": 1510,
             "anchor": "    def advance(",
-            "sha256": "d1d20cfeaa2e0e82b2cdf3338561f7fa1161da8e09afbe5165459245e59ec19d",
+            "sha256": "1f22851cb2729288b5b171b5ec6b9b7d4a1970eaa5964b5c7a9dafa3eb548e41",
             "classification": "Controlled human case transition, not an AI action"
           },
           {
             "key": "advice",
             "path": "src/agents/README.md",
-            "line": 755,
+            "line": 901,
             "anchor": "### Five retrofit assistants",
-            "sha256": "895b14bb9698c1df56f4eb0f91af21f57b1e2761bf839e1107f904547c6e65d9",
+            "sha256": "7751a32191ad2177556300c7e2f4e43a7558aa44e4cb1fc135d83dd4065e3c74",
             "classification": "Five source-coded proposal helpers; activation/benefit acceptance separate"
           },
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           }
         ]
@@ -3390,7 +3390,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           },
           {
@@ -3398,7 +3398,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -3437,7 +3437,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           },
           {
@@ -3445,7 +3445,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ],
@@ -3494,7 +3494,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           },
           {
@@ -3502,7 +3502,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ],
@@ -3560,7 +3560,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -3729,7 +3729,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -3904,17 +3904,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "stream",
             "path": "src/api/src/zava_forward/api/iot_stream.py",
-            "line": 50,
+            "line": 54,
             "anchor": "class Activation:",
-            "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+            "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
             "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
           }
         ]
@@ -3959,17 +3959,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "stream",
             "path": "src/api/src/zava_forward/api/iot_stream.py",
-            "line": 50,
+            "line": 54,
             "anchor": "class Activation:",
-            "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+            "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
             "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
           }
         ],
@@ -4024,17 +4024,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "stream",
             "path": "src/api/src/zava_forward/api/iot_stream.py",
-            "line": 50,
+            "line": 54,
             "anchor": "class Activation:",
-            "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+            "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
             "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
           }
         ],
@@ -4083,7 +4083,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -4146,7 +4146,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -4185,7 +4185,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -4233,7 +4233,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -4296,7 +4296,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -4335,7 +4335,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -4383,15 +4383,15 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           },
           {
             "key": "stream",
             "path": "src/api/src/zava_forward/api/iot_stream.py",
-            "line": 50,
+            "line": 54,
             "anchor": "class Activation:",
-            "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+            "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
             "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
           }
         ]
@@ -4454,7 +4454,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -4493,7 +4493,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -4548,17 +4548,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
@@ -4603,17 +4603,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
@@ -4668,17 +4668,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
@@ -4738,9 +4738,9 @@
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           },
           {
@@ -4754,9 +4754,9 @@
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           }
         ]
@@ -4793,9 +4793,9 @@
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           },
           {
@@ -4809,9 +4809,9 @@
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           }
         ],
@@ -4858,9 +4858,9 @@
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           },
           {
@@ -4874,9 +4874,9 @@
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           }
         ],
@@ -4923,17 +4923,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           }
         ]
@@ -4994,9 +4994,9 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           }
         ]
@@ -5033,9 +5033,9 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           }
         ]
@@ -5081,9 +5081,9 @@
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           },
           {
@@ -5193,7 +5193,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           },
           {
@@ -5201,7 +5201,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -5447,15 +5447,15 @@
             "path": "infra/modules/identity.bicep",
             "line": 6,
             "anchor": "@description('One user-assigned identity per workload so each gets only the roles it needs.')",
-            "sha256": "a4dbddf68dd447c8ccd1ba59ccd0c98bd8fc7f4bdd4c632c7afc58e03014c66a",
+            "sha256": "d4cd8bf2580a37e1e55c6649947f7f59b27287de6d632115e58ae59014d3602a",
             "classification": "Four workload managed identities; not employee or resident sign-in"
           },
           {
             "key": "vault",
             "path": "infra/modules/keyvault.bicep",
             "line": 15,
-            "anchor": "resource vault 'Microsoft.KeyVault/vaults@2024-11-01' = {",
-            "sha256": "2b29f917a4155dd85cef35c8b053c0f0c7bb4913c4e0991f4068795aff763208",
+            "anchor": "@minValue(1)",
+            "sha256": "6da58c694d7d3ac1f1e6bf3d58bef82caf8196b380a42a1b61b2570c5f40f3b5",
             "classification": "Private Key Vault; secret-reference resolution by workload identity"
           },
           {
@@ -5569,8 +5569,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ]
@@ -5660,8 +5660,8 @@
             "key": "monitoring",
             "path": "infra/modules/monitoring.bicep",
             "line": 14,
-            "anchor": "resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {",
-            "sha256": "965834fe337c23697ea71ffa264a379ace04eddb684077f3b605ad6fdd8e7d93",
+            "anchor": "param allowPublicQueries bool = false",
+            "sha256": "b61d07c7a050fcca6310644cac4381aebbf2909878e9895c016b9fdb6e3aff1c",
             "classification": "Log Analytics/App Insights/AMPLS; platform diagnostics are not complete application tracing"
           },
           {
@@ -5669,7 +5669,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -5759,8 +5759,8 @@
             "key": "alerts",
             "path": "infra/modules/operationalMonitoring.bicep",
             "line": 17,
-            "anchor": "var runbookBase = 'https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md'",
-            "sha256": "4b904511e8bd8584719695ac76864a78d0d6a9483619bff4597240247eaba4cc",
+            "anchor": "param enableAiLimitAlerts bool = false",
+            "sha256": "9405e3a633b1edf530fa4a7510a76bcc61690f7a37cd0cc24a1fa59d0b103766",
             "classification": "Candidate alerts gated; budgets notify rather than hard-stop spending"
           }
         ]
@@ -5815,8 +5815,8 @@
             "key": "infrastructure",
             "path": "infra/main.bicep",
             "line": 70,
-            "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-            "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+            "anchor": "param entraCredentialStore string = 'keyvault'",
+            "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
             "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
           }
         ]
@@ -5862,8 +5862,8 @@
             "key": "infrastructure",
             "path": "infra/main.bicep",
             "line": 70,
-            "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-            "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+            "anchor": "param entraCredentialStore string = 'keyvault'",
+            "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
             "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
           }
         ],
@@ -5919,8 +5919,8 @@
             "key": "infrastructure",
             "path": "infra/main.bicep",
             "line": 70,
-            "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-            "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+            "anchor": "param entraCredentialStore string = 'keyvault'",
+            "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
             "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
           }
         ],
@@ -5968,16 +5968,16 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           },
           {
@@ -6023,16 +6023,16 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           },
           {
@@ -6088,16 +6088,16 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           },
           {
@@ -6154,7 +6154,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -6170,7 +6170,7 @@
             "path": "src/core/src/zava_forward/core/resident_preview.py",
             "line": 24,
             "anchor": "FIELD_CATALOG =",
-            "sha256": "4d34049a99b9afcbd8d4e15032f831282aefe72693b3f944d2692a1e336e9250",
+            "sha256": "a71ccca5e84233f8a12e8c09adedd0591385935cb286c8b043809a2eb87421be",
             "classification": "Field-limited resident view; separate identity and own-case grants"
           }
         ]
@@ -6209,7 +6209,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -6225,7 +6225,7 @@
             "path": "src/core/src/zava_forward/core/resident_preview.py",
             "line": 24,
             "anchor": "FIELD_CATALOG =",
-            "sha256": "4d34049a99b9afcbd8d4e15032f831282aefe72693b3f944d2692a1e336e9250",
+            "sha256": "a71ccca5e84233f8a12e8c09adedd0591385935cb286c8b043809a2eb87421be",
             "classification": "Field-limited resident view; separate identity and own-case grants"
           }
         ],
@@ -6274,7 +6274,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -6290,7 +6290,7 @@
             "path": "src/core/src/zava_forward/core/resident_preview.py",
             "line": 24,
             "anchor": "FIELD_CATALOG =",
-            "sha256": "4d34049a99b9afcbd8d4e15032f831282aefe72693b3f944d2692a1e336e9250",
+            "sha256": "a71ccca5e84233f8a12e8c09adedd0591385935cb286c8b043809a2eb87421be",
             "classification": "Field-limited resident view; separate identity and own-case grants"
           }
         ],
@@ -6625,7 +6625,7 @@
             "path": "src/importer/README.md",
             "line": 13,
             "anchor": "* Excel transition",
-            "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+            "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
             "classification": "Read-only file tooling; live OneDrive connector not established"
           }
         ]
@@ -6680,7 +6680,7 @@
             "path": "src/importer/README.md",
             "line": 13,
             "anchor": "* Excel transition",
-            "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+            "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
             "classification": "Read-only file tooling; live OneDrive connector not established"
           }
         ],
@@ -6745,7 +6745,7 @@
             "path": "src/importer/README.md",
             "line": 13,
             "anchor": "* Excel transition",
-            "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+            "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
             "classification": "Read-only file tooling; live OneDrive connector not established"
           }
         ],
@@ -6810,8 +6810,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ]
@@ -6857,8 +6857,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ],
@@ -6914,8 +6914,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ],
@@ -6992,32 +6992,32 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
             "key": "gates",
             "path": "src/core/src/zava_forward/core/gates.py",
-            "line": 105,
+            "line": 107,
             "anchor": "def transition_allowed(",
-            "sha256": "acd9cd1ba8d4a505dc69523d68c5bf240543bad05224ffa01dc8fca1bf230a1d",
+            "sha256": "9c1d597d8a337e751a97ea9fb991761e0818f928a205f8a96d6421f1532d744b",
             "classification": "Explicit coded state-flow; unknown gates do not pass"
           },
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           },
           {
             "key": "chat",
             "path": "src/api/README.md",
-            "line": 750,
+            "line": 1039,
             "anchor": "## Employee chat with bounded skills",
-            "sha256": "65af217b9957d54f3850b9f80801afe4695410c16e8957e530d9659896511333",
+            "sha256": "01c15a9732ae26cb30d642ce3495789a64a327e593aaf9b424ffcd9deed712c4",
             "classification": "One selected skill and bounded call; no tools or case writes"
           }
         ]
@@ -7055,32 +7055,32 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
             "key": "gates",
             "path": "src/core/src/zava_forward/core/gates.py",
-            "line": 105,
+            "line": 107,
             "anchor": "def transition_allowed(",
-            "sha256": "acd9cd1ba8d4a505dc69523d68c5bf240543bad05224ffa01dc8fca1bf230a1d",
+            "sha256": "9c1d597d8a337e751a97ea9fb991761e0818f928a205f8a96d6421f1532d744b",
             "classification": "Explicit coded state-flow; unknown gates do not pass"
           },
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           },
           {
             "key": "chat",
             "path": "src/api/README.md",
-            "line": 750,
+            "line": 1039,
             "anchor": "## Employee chat with bounded skills",
-            "sha256": "65af217b9957d54f3850b9f80801afe4695410c16e8957e530d9659896511333",
+            "sha256": "01c15a9732ae26cb30d642ce3495789a64a327e593aaf9b424ffcd9deed712c4",
             "classification": "One selected skill and bounded call; no tools or case writes"
           }
         ],
@@ -7128,32 +7128,32 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
             "key": "gates",
             "path": "src/core/src/zava_forward/core/gates.py",
-            "line": 105,
+            "line": 107,
             "anchor": "def transition_allowed(",
-            "sha256": "acd9cd1ba8d4a505dc69523d68c5bf240543bad05224ffa01dc8fca1bf230a1d",
+            "sha256": "9c1d597d8a337e751a97ea9fb991761e0818f928a205f8a96d6421f1532d744b",
             "classification": "Explicit coded state-flow; unknown gates do not pass"
           },
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           },
           {
             "key": "chat",
             "path": "src/api/README.md",
-            "line": 750,
+            "line": 1039,
             "anchor": "## Employee chat with bounded skills",
-            "sha256": "65af217b9957d54f3850b9f80801afe4695410c16e8957e530d9659896511333",
+            "sha256": "01c15a9732ae26cb30d642ce3495789a64a327e593aaf9b424ffcd9deed712c4",
             "classification": "One selected skill and bounded call; no tools or case writes"
           }
         ],
@@ -7206,16 +7206,16 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           }
         ]
@@ -7253,16 +7253,16 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           }
         ],
@@ -7310,16 +7310,16 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           }
         ],
@@ -7380,8 +7380,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ]
@@ -7419,8 +7419,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ],
@@ -7468,8 +7468,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ],
@@ -7526,8 +7526,8 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           }
         ]
@@ -7565,8 +7565,8 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           }
         ],
@@ -7614,8 +7614,8 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           }
         ],
@@ -7726,8 +7726,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
@@ -7797,8 +7797,8 @@
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           }
         ]
@@ -7860,8 +7860,8 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           }
         ]
@@ -7931,16 +7931,16 @@
             "key": "model",
             "path": "infra/modules/foundry.bicep",
             "line": 16,
-            "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-            "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+            "anchor": "param userPrincipalIds array",
+            "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
             "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
           },
           {
             "key": "advice",
             "path": "src/agents/README.md",
-            "line": 755,
+            "line": 901,
             "anchor": "### Five retrofit assistants",
-            "sha256": "895b14bb9698c1df56f4eb0f91af21f57b1e2761bf839e1107f904547c6e65d9",
+            "sha256": "7751a32191ad2177556300c7e2f4e43a7558aa44e4cb1fc135d83dd4065e3c74",
             "classification": "Five source-coded proposal helpers; activation/benefit acceptance separate"
           }
         ]
@@ -8053,9 +8053,9 @@
           {
             "key": "sensors",
             "path": "docs/reference/research/iot-sensor-analytics-research-plan.md",
-            "line": 31,
+            "line": 51,
             "anchor": "## Bounded streaming engineering",
-            "sha256": "65f3648901092b351141318a3f26a144d91c9f1f978cbe2140605c308cc99570",
+            "sha256": "2a69b9577dbecea1051bc927f14003d29c6ac3cd98b6800698d54723c06157f2",
             "classification": "Source/dated synthetic exercise; live device/consent/analysis acceptance separate"
           },
           {
@@ -8063,7 +8063,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           }
         ]
@@ -8100,9 +8100,9 @@
           {
             "key": "sensors",
             "path": "docs/reference/research/iot-sensor-analytics-research-plan.md",
-            "line": 31,
+            "line": 51,
             "anchor": "## Bounded streaming engineering",
-            "sha256": "65f3648901092b351141318a3f26a144d91c9f1f978cbe2140605c308cc99570",
+            "sha256": "2a69b9577dbecea1051bc927f14003d29c6ac3cd98b6800698d54723c06157f2",
             "classification": "Source/dated synthetic exercise; live device/consent/analysis acceptance separate"
           },
           {
@@ -8110,7 +8110,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           }
         ],
@@ -8157,9 +8157,9 @@
           {
             "key": "sensors",
             "path": "docs/reference/research/iot-sensor-analytics-research-plan.md",
-            "line": 31,
+            "line": 51,
             "anchor": "## Bounded streaming engineering",
-            "sha256": "65f3648901092b351141318a3f26a144d91c9f1f978cbe2140605c308cc99570",
+            "sha256": "2a69b9577dbecea1051bc927f14003d29c6ac3cd98b6800698d54723c06157f2",
             "classification": "Source/dated synthetic exercise; live device/consent/analysis acceptance separate"
           },
           {
@@ -8167,7 +8167,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           }
         ],
@@ -8225,7 +8225,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -8264,7 +8264,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ],
@@ -8313,7 +8313,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ],
@@ -8375,15 +8375,15 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           },
           {
             "key": "stream",
             "path": "src/api/src/zava_forward/api/iot_stream.py",
-            "line": 50,
+            "line": 54,
             "anchor": "class Activation:",
-            "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+            "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
             "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
           }
         ]
@@ -8422,15 +8422,15 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           },
           {
             "key": "stream",
             "path": "src/api/src/zava_forward/api/iot_stream.py",
-            "line": 50,
+            "line": 54,
             "anchor": "class Activation:",
-            "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+            "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
             "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
           }
         ],
@@ -8479,15 +8479,15 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           },
           {
             "key": "stream",
             "path": "src/api/src/zava_forward/api/iot_stream.py",
-            "line": 50,
+            "line": 54,
             "anchor": "class Activation:",
-            "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+            "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
             "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
           }
         ],
@@ -8555,17 +8555,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           },
           {
@@ -8618,17 +8618,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           },
           {
@@ -8691,17 +8691,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           },
           {
@@ -8761,17 +8761,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
@@ -8816,17 +8816,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
@@ -8881,17 +8881,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "sql",
             "path": "infra/modules/sql.bicep",
             "line": 34,
-            "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-            "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+            "anchor": "var serverless = sqlTier == 'serverless'",
+            "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
             "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
           },
           {
@@ -8948,7 +8948,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -9011,7 +9011,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -9072,9 +9072,9 @@
           {
             "key": "stream",
             "path": "src/api/src/zava_forward/api/iot_stream.py",
-            "line": 50,
+            "line": 54,
             "anchor": "class Activation:",
-            "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+            "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
             "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
           }
         ]
@@ -9137,15 +9137,15 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           },
           {
             "key": "stream",
             "path": "src/api/src/zava_forward/api/iot_stream.py",
-            "line": 50,
+            "line": 54,
             "anchor": "class Activation:",
-            "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+            "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
             "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
           }
         ]
@@ -9206,17 +9206,17 @@
           {
             "key": "consumer",
             "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-            "line": 410,
+            "line": 419,
             "anchor": "class SensorConsumer:",
-            "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+            "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
             "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
           },
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           }
         ]
@@ -9284,15 +9284,15 @@
             "path": "infra/modules/identity.bicep",
             "line": 6,
             "anchor": "@description('One user-assigned identity per workload so each gets only the roles it needs.')",
-            "sha256": "a4dbddf68dd447c8ccd1ba59ccd0c98bd8fc7f4bdd4c632c7afc58e03014c66a",
+            "sha256": "d4cd8bf2580a37e1e55c6649947f7f59b27287de6d632115e58ae59014d3602a",
             "classification": "Four workload managed identities; not employee or resident sign-in"
           },
           {
             "key": "vault",
             "path": "infra/modules/keyvault.bicep",
             "line": 15,
-            "anchor": "resource vault 'Microsoft.KeyVault/vaults@2024-11-01' = {",
-            "sha256": "2b29f917a4155dd85cef35c8b053c0f0c7bb4913c4e0991f4068795aff763208",
+            "anchor": "@minValue(1)",
+            "sha256": "6da58c694d7d3ac1f1e6bf3d58bef82caf8196b380a42a1b61b2570c5f40f3b5",
             "classification": "Private Key Vault; secret-reference resolution by workload identity"
           },
           {
@@ -9339,15 +9339,15 @@
             "path": "infra/modules/identity.bicep",
             "line": 6,
             "anchor": "@description('One user-assigned identity per workload so each gets only the roles it needs.')",
-            "sha256": "a4dbddf68dd447c8ccd1ba59ccd0c98bd8fc7f4bdd4c632c7afc58e03014c66a",
+            "sha256": "d4cd8bf2580a37e1e55c6649947f7f59b27287de6d632115e58ae59014d3602a",
             "classification": "Four workload managed identities; not employee or resident sign-in"
           },
           {
             "key": "vault",
             "path": "infra/modules/keyvault.bicep",
             "line": 15,
-            "anchor": "resource vault 'Microsoft.KeyVault/vaults@2024-11-01' = {",
-            "sha256": "2b29f917a4155dd85cef35c8b053c0f0c7bb4913c4e0991f4068795aff763208",
+            "anchor": "@minValue(1)",
+            "sha256": "6da58c694d7d3ac1f1e6bf3d58bef82caf8196b380a42a1b61b2570c5f40f3b5",
             "classification": "Private Key Vault; secret-reference resolution by workload identity"
           },
           {
@@ -9404,15 +9404,15 @@
             "path": "infra/modules/identity.bicep",
             "line": 6,
             "anchor": "@description('One user-assigned identity per workload so each gets only the roles it needs.')",
-            "sha256": "a4dbddf68dd447c8ccd1ba59ccd0c98bd8fc7f4bdd4c632c7afc58e03014c66a",
+            "sha256": "d4cd8bf2580a37e1e55c6649947f7f59b27287de6d632115e58ae59014d3602a",
             "classification": "Four workload managed identities; not employee or resident sign-in"
           },
           {
             "key": "vault",
             "path": "infra/modules/keyvault.bicep",
             "line": 15,
-            "anchor": "resource vault 'Microsoft.KeyVault/vaults@2024-11-01' = {",
-            "sha256": "2b29f917a4155dd85cef35c8b053c0f0c7bb4913c4e0991f4068795aff763208",
+            "anchor": "@minValue(1)",
+            "sha256": "6da58c694d7d3ac1f1e6bf3d58bef82caf8196b380a42a1b61b2570c5f40f3b5",
             "classification": "Private Key Vault; secret-reference resolution by workload identity"
           },
           {
@@ -9619,8 +9619,8 @@
             "key": "monitoring",
             "path": "infra/modules/monitoring.bicep",
             "line": 14,
-            "anchor": "resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {",
-            "sha256": "965834fe337c23697ea71ffa264a379ace04eddb684077f3b605ad6fdd8e7d93",
+            "anchor": "param allowPublicQueries bool = false",
+            "sha256": "b61d07c7a050fcca6310644cac4381aebbf2909878e9895c016b9fdb6e3aff1c",
             "classification": "Log Analytics/App Insights/AMPLS; platform diagnostics are not complete application tracing"
           },
           {
@@ -9628,7 +9628,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ]
@@ -9666,8 +9666,8 @@
             "key": "monitoring",
             "path": "infra/modules/monitoring.bicep",
             "line": 14,
-            "anchor": "resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {",
-            "sha256": "965834fe337c23697ea71ffa264a379ace04eddb684077f3b605ad6fdd8e7d93",
+            "anchor": "param allowPublicQueries bool = false",
+            "sha256": "b61d07c7a050fcca6310644cac4381aebbf2909878e9895c016b9fdb6e3aff1c",
             "classification": "Log Analytics/App Insights/AMPLS; platform diagnostics are not complete application tracing"
           },
           {
@@ -9675,7 +9675,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ],
@@ -9723,8 +9723,8 @@
             "key": "monitoring",
             "path": "infra/modules/monitoring.bicep",
             "line": 14,
-            "anchor": "resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {",
-            "sha256": "965834fe337c23697ea71ffa264a379ace04eddb684077f3b605ad6fdd8e7d93",
+            "anchor": "param allowPublicQueries bool = false",
+            "sha256": "b61d07c7a050fcca6310644cac4381aebbf2909878e9895c016b9fdb6e3aff1c",
             "classification": "Log Analytics/App Insights/AMPLS; platform diagnostics are not complete application tracing"
           },
           {
@@ -9732,7 +9732,7 @@
             "path": "infra/modules/iothub.bicep",
             "line": 50,
             "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-            "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+            "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
             "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
           }
         ],
@@ -9785,8 +9785,8 @@
             "key": "alerts",
             "path": "infra/modules/operationalMonitoring.bicep",
             "line": 17,
-            "anchor": "var runbookBase = 'https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md'",
-            "sha256": "4b904511e8bd8584719695ac76864a78d0d6a9483619bff4597240247eaba4cc",
+            "anchor": "param enableAiLimitAlerts bool = false",
+            "sha256": "9405e3a633b1edf530fa4a7510a76bcc61690f7a37cd0cc24a1fa59d0b103766",
             "classification": "Candidate alerts gated; budgets notify rather than hard-stop spending"
           }
         ]
@@ -9824,8 +9824,8 @@
             "key": "alerts",
             "path": "infra/modules/operationalMonitoring.bicep",
             "line": 17,
-            "anchor": "var runbookBase = 'https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md'",
-            "sha256": "4b904511e8bd8584719695ac76864a78d0d6a9483619bff4597240247eaba4cc",
+            "anchor": "param enableAiLimitAlerts bool = false",
+            "sha256": "9405e3a633b1edf530fa4a7510a76bcc61690f7a37cd0cc24a1fa59d0b103766",
             "classification": "Candidate alerts gated; budgets notify rather than hard-stop spending"
           }
         ],
@@ -9873,8 +9873,8 @@
             "key": "alerts",
             "path": "infra/modules/operationalMonitoring.bicep",
             "line": 17,
-            "anchor": "var runbookBase = 'https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md'",
-            "sha256": "4b904511e8bd8584719695ac76864a78d0d6a9483619bff4597240247eaba4cc",
+            "anchor": "param enableAiLimitAlerts bool = false",
+            "sha256": "9405e3a633b1edf530fa4a7510a76bcc61690f7a37cd0cc24a1fa59d0b103766",
             "classification": "Candidate alerts gated; budgets notify rather than hard-stop spending"
           }
         ],
@@ -9923,15 +9923,15 @@
             "path": "infra/modules/identity.bicep",
             "line": 6,
             "anchor": "@description('One user-assigned identity per workload so each gets only the roles it needs.')",
-            "sha256": "a4dbddf68dd447c8ccd1ba59ccd0c98bd8fc7f4bdd4c632c7afc58e03014c66a",
+            "sha256": "d4cd8bf2580a37e1e55c6649947f7f59b27287de6d632115e58ae59014d3602a",
             "classification": "Four workload managed identities; not employee or resident sign-in"
           },
           {
             "key": "vault",
             "path": "infra/modules/keyvault.bicep",
             "line": 15,
-            "anchor": "resource vault 'Microsoft.KeyVault/vaults@2024-11-01' = {",
-            "sha256": "2b29f917a4155dd85cef35c8b053c0f0c7bb4913c4e0991f4068795aff763208",
+            "anchor": "@minValue(1)",
+            "sha256": "6da58c694d7d3ac1f1e6bf3d58bef82caf8196b380a42a1b61b2570c5f40f3b5",
             "classification": "Private Key Vault; secret-reference resolution by workload identity"
           },
           {
@@ -10100,8 +10100,8 @@
             "key": "monitoring",
             "path": "infra/modules/monitoring.bicep",
             "line": 14,
-            "anchor": "resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {",
-            "sha256": "965834fe337c23697ea71ffa264a379ace04eddb684077f3b605ad6fdd8e7d93",
+            "anchor": "param allowPublicQueries bool = false",
+            "sha256": "b61d07c7a050fcca6310644cac4381aebbf2909878e9895c016b9fdb6e3aff1c",
             "classification": "Log Analytics/App Insights/AMPLS; platform diagnostics are not complete application tracing"
           }
         ]
@@ -10175,8 +10175,8 @@
             "key": "alerts",
             "path": "infra/modules/operationalMonitoring.bicep",
             "line": 17,
-            "anchor": "var runbookBase = 'https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md'",
-            "sha256": "4b904511e8bd8584719695ac76864a78d0d6a9483619bff4597240247eaba4cc",
+            "anchor": "param enableAiLimitAlerts bool = false",
+            "sha256": "9405e3a633b1edf530fa4a7510a76bcc61690f7a37cd0cc24a1fa59d0b103766",
             "classification": "Candidate alerts gated; budgets notify rather than hard-stop spending"
           }
         ]
@@ -10283,7 +10283,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -10291,7 +10291,7 @@
             "path": "src/core/src/zava_forward/core/resident_preview.py",
             "line": 24,
             "anchor": "FIELD_CATALOG =",
-            "sha256": "4d34049a99b9afcbd8d4e15032f831282aefe72693b3f944d2692a1e336e9250",
+            "sha256": "a71ccca5e84233f8a12e8c09adedd0591385935cb286c8b043809a2eb87421be",
             "classification": "Field-limited resident view; separate identity and own-case grants"
           }
         ]
@@ -10330,7 +10330,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -10338,7 +10338,7 @@
             "path": "src/core/src/zava_forward/core/resident_preview.py",
             "line": 24,
             "anchor": "FIELD_CATALOG =",
-            "sha256": "4d34049a99b9afcbd8d4e15032f831282aefe72693b3f944d2692a1e336e9250",
+            "sha256": "a71ccca5e84233f8a12e8c09adedd0591385935cb286c8b043809a2eb87421be",
             "classification": "Field-limited resident view; separate identity and own-case grants"
           }
         ],
@@ -10387,7 +10387,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -10395,7 +10395,7 @@
             "path": "src/core/src/zava_forward/core/resident_preview.py",
             "line": 24,
             "anchor": "FIELD_CATALOG =",
-            "sha256": "4d34049a99b9afcbd8d4e15032f831282aefe72693b3f944d2692a1e336e9250",
+            "sha256": "a71ccca5e84233f8a12e8c09adedd0591385935cb286c8b043809a2eb87421be",
             "classification": "Field-limited resident view; separate identity and own-case grants"
           }
         ],
@@ -10449,7 +10449,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -10496,7 +10496,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -10553,7 +10553,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -10622,8 +10622,8 @@
             "key": "infrastructure",
             "path": "infra/main.bicep",
             "line": 70,
-            "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-            "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+            "anchor": "param entraCredentialStore string = 'keyvault'",
+            "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
             "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
           }
         ]
@@ -10669,8 +10669,8 @@
             "key": "infrastructure",
             "path": "infra/main.bicep",
             "line": 70,
-            "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-            "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+            "anchor": "param entraCredentialStore string = 'keyvault'",
+            "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
             "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
           }
         ],
@@ -10726,8 +10726,8 @@
             "key": "infrastructure",
             "path": "infra/main.bicep",
             "line": 70,
-            "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-            "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+            "anchor": "param entraCredentialStore string = 'keyvault'",
+            "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
             "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
           }
         ],
@@ -10780,16 +10780,16 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           },
           {
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ]
@@ -10827,16 +10827,16 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           },
           {
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ],
@@ -10884,16 +10884,16 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           },
           {
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ],
@@ -10946,8 +10946,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
@@ -10963,7 +10963,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           }
         ]
@@ -11001,8 +11001,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
@@ -11018,7 +11018,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           }
         ],
@@ -11066,8 +11066,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           },
           {
@@ -11083,7 +11083,7 @@
             "path": "infra/live-simulator-job.bicep",
             "line": 18,
             "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-            "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+            "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
             "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
           }
         ],
@@ -11132,7 +11132,7 @@
             "path": "infra/resident-demo.bicep",
             "line": 14,
             "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-            "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+            "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
             "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
           },
           {
@@ -11281,16 +11281,16 @@
             "key": "storage",
             "path": "infra/modules/storage.bicep",
             "line": 58,
-            "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-            "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+            "anchor": "properties: {",
+            "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
             "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
           },
           {
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ]
@@ -11368,8 +11368,8 @@
             "key": "compute",
             "path": "infra/modules/containerapps.bicep",
             "line": 119,
-            "anchor": "import os, sys",
-            "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+            "anchor": "name: 'dns-${prefix}'",
+            "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
             "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
           }
         ]
@@ -11446,17 +11446,17 @@
           {
             "key": "analysis",
             "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-            "line": 21,
+            "line": 369,
             "anchor": "def analyse_retained(",
-            "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+            "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
             "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
           },
           {
             "key": "qualityHelper",
             "path": "src/core/src/zava_forward/core/assistants.py",
-            "line": 48,
+            "line": 109,
             "anchor": "    \"quality-evidence\": dict(",
-            "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+            "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
             "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
           }
         ]
@@ -11603,44 +11603,44 @@
       },
       "gates": {
         "path": "src/core/src/zava_forward/core/gates.py",
-        "line": 105,
+        "line": 107,
         "anchor": "def transition_allowed(",
-        "sha256": "acd9cd1ba8d4a505dc69523d68c5bf240543bad05224ffa01dc8fca1bf230a1d",
+        "sha256": "9c1d597d8a337e751a97ea9fb991761e0818f928a205f8a96d6421f1532d744b",
         "classification": "Explicit coded state-flow; unknown gates do not pass"
       },
       "transition": {
         "path": "src/core/src/zava_forward/core/store.py",
-        "line": 667,
+        "line": 1510,
         "anchor": "    def advance(",
-        "sha256": "d1d20cfeaa2e0e82b2cdf3338561f7fa1161da8e09afbe5165459245e59ec19d",
+        "sha256": "1f22851cb2729288b5b171b5ec6b9b7d4a1970eaa5964b5c7a9dafa3eb548e41",
         "classification": "Controlled human case transition, not an AI action"
       },
       "advice": {
         "path": "src/agents/README.md",
-        "line": 755,
+        "line": 901,
         "anchor": "### Five retrofit assistants",
-        "sha256": "895b14bb9698c1df56f4eb0f91af21f57b1e2761bf839e1107f904547c6e65d9",
+        "sha256": "7751a32191ad2177556300c7e2f4e43a7558aa44e4cb1fc135d83dd4065e3c74",
         "classification": "Five source-coded proposal helpers; activation/benefit acceptance separate"
       },
       "chat": {
         "path": "src/api/README.md",
-        "line": 750,
+        "line": 1039,
         "anchor": "## Employee chat with bounded skills",
-        "sha256": "65af217b9957d54f3850b9f80801afe4695410c16e8957e530d9659896511333",
+        "sha256": "01c15a9732ae26cb30d642ce3495789a64a327e593aaf9b424ffcd9deed712c4",
         "classification": "One selected skill and bounded call; no tools or case writes"
       },
       "files": {
         "path": "src/importer/README.md",
         "line": 13,
         "anchor": "* Excel transition",
-        "sha256": "45a6c58cde567214c0a2faf98a713e83a49210a05d8bb567ff46794f4049386c",
+        "sha256": "1c32fc2adb0713791c218605ba6175271f4d426600e8ee9a27f4ebf8c0faf7a8",
         "classification": "Read-only file tooling; live OneDrive connector not established"
       },
       "sensors": {
         "path": "docs/reference/research/iot-sensor-analytics-research-plan.md",
-        "line": 31,
+        "line": 51,
         "anchor": "## Bounded streaming engineering",
-        "sha256": "65f3648901092b351141318a3f26a144d91c9f1f978cbe2140605c308cc99570",
+        "sha256": "2a69b9577dbecea1051bc927f14003d29c6ac3cd98b6800698d54723c06157f2",
         "classification": "Source/dated synthetic exercise; live device/consent/analysis acceptance separate"
       },
       "intake": {
@@ -11652,16 +11652,16 @@
       },
       "consumer": {
         "path": "src/core/src/zava_forward/core/sensor_consumer.py",
-        "line": 410,
+        "line": 419,
         "anchor": "class SensorConsumer:",
-        "sha256": "b8f3ac1a8550423af3252a6262e631ab5772f49938f07e7eaaf1a8f84d49048b",
+        "sha256": "2da5783747223924eb78434b0b6659a1d4376ea5017818c323bb8dfc5e0b303c",
         "classification": "Validated idempotent SQL append and restricted owned data-quality exceptions"
       },
       "analysis": {
         "path": "src/core/src/zava_forward/core/sensor_analysis_store.py",
-        "line": 21,
+        "line": 369,
         "anchor": "def analyse_retained(",
-        "sha256": "c23cb33eaec02af2dba4d4d5d69fe042b549f1165a08dfd621903c8718a3ff09",
+        "sha256": "cedf89246d99c4f1f44b08773ceb92a6a97ddcd873f6809abe8c9772e79013db",
         "classification": "Read-only retained analysis; no task, case write, ranking or diagnosis"
       },
       "averages": {
@@ -11673,30 +11673,30 @@
       },
       "qualityHelper": {
         "path": "src/core/src/zava_forward/core/assistants.py",
-        "line": 48,
+        "line": 109,
         "anchor": "    \"quality-evidence\": dict(",
-        "sha256": "14a3cb43ceeef93c656b653ebc4f962c97026d3be9585a479900ff4a5477f4d6",
+        "sha256": "9422b112721fc6bd1aa4ee807604d15e158ec8ca959fff3578bfa0d0fbb4b495",
         "classification": "Current quality helper uses measure/checklist/document evidence; telemetry linkage is a gated proposal"
       },
       "stream": {
         "path": "src/api/src/zava_forward/api/iot_stream.py",
-        "line": 50,
+        "line": 54,
         "anchor": "class Activation:",
-        "sha256": "30cb7b5b1d313b3229ee9168237c3e754362086e8c8b5e9344717af8bf35054d",
+        "sha256": "f6704ccd311d419fb8fc314685b2e039ae08720f58468b17d564b07329b5a4f8",
         "classification": "Source-coded finite Event Hubs SDK adapter; separate live activation"
       },
       "resident": {
         "path": "src/core/src/zava_forward/core/resident_preview.py",
         "line": 24,
         "anchor": "FIELD_CATALOG =",
-        "sha256": "4d34049a99b9afcbd8d4e15032f831282aefe72693b3f944d2692a1e336e9250",
+        "sha256": "a71ccca5e84233f8a12e8c09adedd0591385935cb286c8b043809a2eb87421be",
         "classification": "Field-limited resident view; separate identity and own-case grants"
       },
       "infrastructure": {
         "path": "infra/main.bicep",
         "line": 70,
-        "anchor": "@description('Enable direct model calls from the existing MVP API. Leave false for the proposed separate agent-runner topology; true grants the API model invocation rights and configures AI_ENDPOINT.')",
-        "sha256": "427b06171904ee1cb714274cc4a42b9075d06146e2ca7deef98cf1021b20dc96",
+        "anchor": "param entraCredentialStore string = 'keyvault'",
+        "sha256": "da7faaf097e0fcf721d99c40eceb70f971a54b3ba70419e7b09c16625e1bfc7e",
         "classification": "Selected shared-API source realization; enableApiAi and background workloads have independent conditions"
       },
       "network": {
@@ -11709,43 +11709,43 @@
       "compute": {
         "path": "infra/modules/containerapps.bicep",
         "line": 119,
-        "anchor": "import os, sys",
-        "sha256": "cfc8d557b4320e3572c22c0fbf3c44d4170b7a69d77e40cb573ee1510bceea85",
+        "anchor": "name: 'dns-${prefix}'",
+        "sha256": "534cb050844a100c0ac60617093e4e8c2226b78ebc46ae35e990e38f19a7b9b3",
         "classification": "Shared API/EasyAuth and conditional workloads; direct-demo and internal profiles are distinct"
       },
       "sql": {
         "path": "infra/modules/sql.bicep",
         "line": 34,
-        "anchor": "resource server 'Microsoft.Sql/servers@2024-05-01-preview' = {",
-        "sha256": "b3d90d793141cd937612c271423e6edc1d83b83fcdec24f7532f7c1c3599ac4e",
+        "anchor": "var serverless = sqlTier == 'serverless'",
+        "sha256": "3ef83117c4ab3d69f1a32fda0f9cab1e906d10f597b812a83d76741cb0a18080",
         "classification": "Managed SQL service outside VNet; contained-user/grant initialization separate"
       },
       "storage": {
         "path": "infra/modules/storage.bicep",
         "line": 58,
-        "anchor": "deleteRetentionPolicy: { enabled: true, days: 30 }",
-        "sha256": "612c218c2321490c296a67a37a37340fd3108e2495b57db72261e3f5eb1391e1",
+        "anchor": "properties: {",
+        "sha256": "6d6864ef9c2f5464220fdd3d7d79a6d19c93d6b1de6b30e5792be8255f667f24",
         "classification": "Authored Blob containers and queues; quarantine/retention configuration is not accepted scanner or erasure proof"
       },
       "model": {
         "path": "infra/modules/foundry.bicep",
         "line": 16,
-        "anchor": "resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {",
-        "sha256": "f5b87329335efb35e615936370ba657ff65bc950ffacd2ce7d8e0fa2b8ea9e05",
+        "anchor": "param userPrincipalIds array",
+        "sha256": "62680aa40c3f055303829b33858bcc2935023aa9d63d9ed5d0ec68bfc2deab0d",
         "classification": "Foundry account/project/deployments; direct API inference conditional; GlobalStandard is not UK processing proof"
       },
       "deviceTransport": {
         "path": "infra/modules/iothub.bicep",
         "line": 50,
         "anchor": "resource telemetryNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {",
-        "sha256": "78ed8ea40c95608d07f6ef465805350d88c30f6c509b7edf3438a63a1a2f509e",
+        "sha256": "c6307c6fb64d40ab8790a8daf714904adfc0373e24b2fa75e96c50fdadc00fa4",
         "classification": "B1 Hub/private Event Hub adapter; routing-ready, SDK wiring and live consumer acceptance separate"
       },
       "workloadIdentity": {
         "path": "infra/modules/identity.bicep",
         "line": 6,
         "anchor": "@description('One user-assigned identity per workload so each gets only the roles it needs.')",
-        "sha256": "a4dbddf68dd447c8ccd1ba59ccd0c98bd8fc7f4bdd4c632c7afc58e03014c66a",
+        "sha256": "d4cd8bf2580a37e1e55c6649947f7f59b27287de6d632115e58ae59014d3602a",
         "classification": "Four workload managed identities; not employee or resident sign-in"
       },
       "registry": {
@@ -11758,22 +11758,22 @@
       "vault": {
         "path": "infra/modules/keyvault.bicep",
         "line": 15,
-        "anchor": "resource vault 'Microsoft.KeyVault/vaults@2024-11-01' = {",
-        "sha256": "2b29f917a4155dd85cef35c8b053c0f0c7bb4913c4e0991f4068795aff763208",
+        "anchor": "@minValue(1)",
+        "sha256": "6da58c694d7d3ac1f1e6bf3d58bef82caf8196b380a42a1b61b2570c5f40f3b5",
         "classification": "Private Key Vault; secret-reference resolution by workload identity"
       },
       "monitoring": {
         "path": "infra/modules/monitoring.bicep",
         "line": 14,
-        "anchor": "resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {",
-        "sha256": "965834fe337c23697ea71ffa264a379ace04eddb684077f3b605ad6fdd8e7d93",
+        "anchor": "param allowPublicQueries bool = false",
+        "sha256": "b61d07c7a050fcca6310644cac4381aebbf2909878e9895c016b9fdb6e3aff1c",
         "classification": "Log Analytics/App Insights/AMPLS; platform diagnostics are not complete application tracing"
       },
       "alerts": {
         "path": "infra/modules/operationalMonitoring.bicep",
         "line": 17,
-        "anchor": "var runbookBase = 'https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md'",
-        "sha256": "4b904511e8bd8584719695ac76864a78d0d6a9483619bff4597240247eaba4cc",
+        "anchor": "param enableAiLimitAlerts bool = false",
+        "sha256": "9405e3a633b1edf530fa4a7510a76bcc61690f7a37cd0cc24a1fa59d0b103766",
         "classification": "Candidate alerts gated; budgets notify rather than hard-stop spending"
       },
       "productionEdge": {
@@ -11794,7 +11794,7 @@
         "path": "infra/resident-demo.bicep",
         "line": 14,
         "anchor": "@description('Existing SQL logical server FQDN and database; runtime access is the read-only view principal only.')",
-        "sha256": "389723779fe25ef927cf8a2bb99923a0850b545d69e7c1eed1b0a558341377a7",
+        "sha256": "04938277333ef014fbe20c6e5e19af2c61c3c5d38a4094f8aa115a7f4b454f07",
         "classification": "Separate synthetic resident showcase; its configured SQL dependency does not prove shared staff SQL"
       },
       "residentModel": {
@@ -11808,7 +11808,7 @@
         "path": "infra/live-simulator-job.bicep",
         "line": 18,
         "anchor": "@description('Owner approval reference for sending synthetic readings to the hub. Empty refuses the deployment.')",
-        "sha256": "0847c5c1259d2e3414dc9950d9c32201f905948d43ebc1111b8bd494f2597b50",
+        "sha256": "ecd1065d723f01663519b902f20c8b7c1c28b133ae4ec6db4572cef6b663cb57",
         "classification": "Conditional synthetic job and referenced existing certificate mount; not provisioned by main"
       }
     }
