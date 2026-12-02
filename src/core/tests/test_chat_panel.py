@@ -1157,6 +1157,26 @@ class HybridAttributionTests(unittest.TestCase):
     def test_abstain_with_case_falls_back_but_general_chat_does_not(self) -> None:
         self.assertEqual(self.ask(lambda s, p: "{}")["answer_source"], "decision-rules-fallback")
 
+    def test_safety_rules_question_is_answered_from_the_record_not_withheld(self) -> None:
+        for skill in ("general", "quality-evidence"):
+            for model in (lambda s, p: "{}", None):
+                with self.subTest(skill=skill, model=model is not None):
+                    reply = self.ask(model, "What are the non-compliant safety rules?", skill=skill)
+                    self.assertEqual(reply["kind"], "answer")
+                    self.assertEqual(reply["answer_source"], "decision-rules")
+                    self.assertIn("independent restart decision", reply["reply"])
+                    self.assertEqual(reply["consumption"]["model_calls"], 0)
+                    self.assertTrue(
+                        [c for c in reply["citations"] if c["id"] == "workflow/safety-sequence"]
+                    )
+
+    def test_safety_rules_question_keeps_telemetry(self) -> None:
+        with capture_telemetry() as captured:
+            self.ask(None, "What are the non-compliant safety rules?")
+            names = {span.name for span in captured.spans.get_finished_spans()}
+        self.assertIn("invoke_agent employee-assistant", names)
+        self.assertIn("invoke_agent general", names)
+
     def test_no_fallback_for_withheld_actions_or_refusals(self) -> None:
         action = json.dumps(dict(answer="I have approved it.", citations=["ZF-4/stage"]))
         reply = self.ask(lambda s, p: action)

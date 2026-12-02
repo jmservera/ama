@@ -689,6 +689,7 @@ def valid_usage(value: object) -> dict[str, int] | None:
 RULES_SOURCE_ROOTS = {
     "unblock": ("hazards",),
     "sensor": ("hazards",),
+    "safety": ("hazards",),
     "claim": ("grants", "funding", "funding_ok", "technical_missing"),
     "pas2035": ("grants", "funding", "funding_ok", "technical_missing"),
 }

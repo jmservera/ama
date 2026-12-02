@@ -156,6 +156,34 @@ class UnblockTests(unittest.TestCase):
             with self.subTest(q=q):
                 self.assertEqual(intent(q), "status")
 
+    def test_safety_rule_questions_get_a_cited_rules_answer(self) -> None:
+        for question in (
+            "What are the non-compliant safety rules?",
+            "Which safety requirements are not met?",
+            "Is this case safety compliant?",
+        ):
+            with self.subTest(question=question):
+                self.assertEqual(intent(question), "safety")
+                kind, text, cites = answer("ZF-1", question, self._facts())
+                self.assertEqual(kind, "answer")
+                self.assertIn("Damp, open", text)
+                self.assertIn("independent restart decision", text)
+                self.assertIn("A named person decides", text)
+                self.assertIn("ZF-1/hazards.0.category", cites)
+                self.assertIn("workflow/safety-sequence", cites)
+                for word in self.BANNED:
+                    self.assertNotIn(word, text.casefold(), word)
+
+    def test_wrong_question_reads_as_blocked_and_unblock_wins_for_fixes(self) -> None:
+        self.assertEqual(intent("What is wrong in this case?"), "blocked")
+        self.assertEqual(intent("How can we fix this safety issue?"), "unblock")
+        self.assertEqual(intent("What is wrong with the funding?"), "funding")
+
+    def test_safety_answer_without_hazards_says_none_recorded(self) -> None:
+        facts = case_facts(_detail(1), reason_visible=True)
+        _, text, _ = answer("ZF-1", "What are the safety rules?", facts)
+        self.assertIn("No open safety item is recorded", text)
+
     def test_plain_blocked_question_is_unchanged(self) -> None:
         _, text, _ = answer("ZF-1", "Why is this case blocked?", self._facts())
         self.assertNotIn("cannot book a visit", text)

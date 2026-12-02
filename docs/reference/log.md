@@ -16134,3 +16134,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   live App Insights evidence that General chat spans exist but lose agent identity to a span
   attribute limit of 16, the fix and regression tests; live post-fix verification is unproven.
 * Updated the index.
+## [2026-12-02] add | Withheld safety-rules question evidence (Refs #2736)
+
+* Added [the evidence note](./research/2026-12-02-issue-2736-withheld-safety-question-evidence.md):
+  root cause (no safety intent in the rules fallback), the fix and the per-criterion table.
+  The live check awaits deployment.
