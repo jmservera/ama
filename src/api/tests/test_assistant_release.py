@@ -330,6 +330,51 @@ class Release(Base):
                 ).fetchall()
             ]
 
+    def demo_service(self, profile):
+        self.drop()
+        self.provider.model_version = "gpt-test-1"
+        env = config()
+        if profile is not None:
+            env["ZF_DEPLOYMENT_PROFILE"] = profile
+        return self.other_env(env)
+
+    def other_env(self, env):
+        store = self.open_store()
+        store.ai = self.provider
+        service = assistants.Assistants(store, env)
+        self.addCleanup(store.db.close)
+        self.addCleanup(service.stop)
+        return service
+
+    def test_demo_profile_admits_synthetic_traffic_with_a_named_placeholder_owner(self):
+        service = self.demo_service("demo")
+        with service.transaction() as db:
+            self.assertIsNone(service.admission(db, CAP))
+            (rec,) = rel.releases(db, CAP)
+        self.assertIn("RAI task owner", rec["approved_by"])
+        self.assertEqual(rec["approver"]["email"], "demo-release-owner@zava-demo.example")
+        binding = assistants.runtime_binding(CAP, service.store.ai)
+        self.assertEqual(
+            (rec["prompt_version"], rec["data_version"]),
+            (binding["prompt_version"], binding["data_version"]),
+        )
+
+    def test_demo_profile_does_not_supersede_a_matching_release_or_widen_to_other_values(self):
+        service = self.demo_service("demo")
+        with service.transaction() as db:
+            first = rel.releases(db, CAP)[0]["id"]
+            self.assertIsNone(service.admission(db, CAP))
+            self.assertEqual([r["id"] for r in rel.releases(db, CAP)], [first])
+        for profile in (None, "production", "Demo", "demo "):
+            with self.subTest(profile=profile):
+                other = self.demo_service(profile)
+                with other.transaction() as db:
+                    self.assertEqual(rel.releases(db, CAP), [])
+                    denial = other.admission(db, CAP)
+                    self.assertIn("no approved release matches", denial["reason"])
+                    self.assertIn("OQ-017", denial["owner"])
+                    self.assertEqual(rel.releases(db, CAP), [])
+
     def test_absent_release_denies_with_zero_calls_and_retains_denial(self):
         self.drop()
         p = self.service.invoke(self.pm, CAP, "ZF-1")
