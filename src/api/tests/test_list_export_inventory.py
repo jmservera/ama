@@ -81,6 +81,7 @@ EXEMPT = {
     "/api/exceptions/recovery": "One exception decision; the exception register exports.",
     "/api/chat/regulatory/threads/": "Conversation content is never exported (RULE-026).",
     "/api/chat/threads/": "Conversation content is never exported (RULE-026).",
+    "/api/law/documents/": "One saved document, read and copied on screen.",
     "/api/law/provisions/": "The text of one provision, read on screen.",
     "/api/law/sources/": "The provisions of one source; the sources list exports.",
     "/api/packages/": "One package action; the packages list exports.",

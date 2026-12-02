@@ -425,6 +425,20 @@ def _guard_law_provision(prov: dict, telemetry: GuardTelemetry, today: str) -> d
     return out
 
 
+def _guard_law_document(doc: dict, telemetry: GuardTelemetry, today: str) -> dict:
+    from urllib.parse import urlsplit
+
+    from zava_forward.core.reference_grounding import LINK_HOSTS, NOTICE
+
+    out = _guard_law_provision(doc, telemetry, today)
+    url = out.get("official_url") or ""
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.hostname not in LINK_HOSTS:
+        out["official_url"] = None
+    out["notice"] = NOTICE
+    return out
+
+
 def _guard_law_search(found: dict, telemetry: GuardTelemetry, today: str) -> dict:
     out = dict(found)
     statuses = []
@@ -1140,6 +1154,18 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                             return self._json(200, _guard_law_source_detail(app.law.source(parts[3]), app.guard_telemetry, day))
                         if len(parts) == 4 and parts[:3] == ["api", "law", "provisions"]:
                             return self._json(200, _guard_law_provision(app.law.provision(parts[3]), app.guard_telemetry, day))
+                        if len(parts) == 4 and parts[:3] == ["api", "law", "documents"]:
+                            from zava_forward.core.reference_grounding import DISPLAYABLE_SOURCES
+
+                            if parts[3].partition("@v")[0] not in DISPLAYABLE_SOURCES:
+                                return self._json(403, {"error": "This saved document cannot be shown in full. Use the excerpt, or ask the named source owner."})
+                            try:
+                                doc = app.law.document(parts[3])
+                            except lawstore.SnapshotIntegrityError:
+                                return self._json(409, {"error": "This saved document could not be verified against its recorded copy, so nothing is shown. Owner: application support. Next action: report it; do not rely on another version."})
+                            except OSError:
+                                return self._json(503, {"error": "This saved document could not be read. Owner: application support. Next action: try again shortly."})
+                            return self._json(200, _guard_law_document(doc, app.guard_telemetry, day))
                         if parts == ["api", "law", "search"]:
                             return self._json(200, _guard_law_search(app.law.search(q.get("q", [""])[0][:200]), app.guard_telemetry, day))
                 except rulecards.RuleError as exc:

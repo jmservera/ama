@@ -16028,3 +16028,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Updated [staff-grounding-guide.md](../../src/agents/evals/staff-grounding-guide.md)
   with the per-run changes and results; run 7 reached 21 of 30.
+
+## [2026-12-02] add | Grounding document popup evidence (Refs #2693)
+
+* Added [the evidence note](./research/2026-12-02-issue-2693-grounding-document-popup-evidence.md)
+  with the per-criterion table and screenshots under `research/grounding-popup-2693/`.

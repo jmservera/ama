@@ -179,7 +179,7 @@ const employeeChat = (() => {
           outcome: outcomeNames[answer.kind] || "unknown",
           routing: answer.routing && answer.routing.text ? answer.routing.text : "",
           detail: `Skill: ${answer.skill}. ${usageNote(answer.consumption)}${view.detail}`,
-          sources: (answer.citations || []).map(sourceLine),
+          sources: (answer.citations || []).map((citation) => ({ text: sourceLine(citation), reference: window.GroundingReader?.referenceId(citation.id) || "" })),
         });
         if (input.value === draft) {
           input.value = "";

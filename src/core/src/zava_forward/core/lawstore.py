@@ -55,29 +55,43 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def split_provisions(text):
-    """Split Markdown into (heading_path, text) provisions at headings, skipping the frontmatter."""
+def _split(text):
+    """Yield (heading_path, body, first_line, last_line) per provision; lines index text.split("\n"), last inclusive."""
     lines = text.split("\n")
+    offset = 0
     if lines and lines[0].strip() == "---":
         end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), 0)
-        lines = lines[end + 1:]
+        offset = end + 1
     stack, out, buf, path = [], [], [], "Introduction"
-    def flush():
+    start = offset
+
+    def flush(stop):
         body = "\n".join(buf).strip()
         if body:
-            out.append((path, body))
-    for line in lines:
-        m = HEADING.match(line)
+            out.append((path, body, start, stop))
+
+    for i in range(offset, len(lines)):
+        m = HEADING.match(lines[i])
         if m:
-            flush()
+            flush(i - 1)
             buf.clear()
+            start = i
             level = len(m.group(1))
             stack[:] = [(lv, t) for lv, t in stack if lv < level] + [(level, m.group(2))]
             path = " > ".join(t for _, t in stack)
         else:
-            buf.append(line)
-    flush()
+            buf.append(lines[i])
+    flush(len(lines) - 1)
     return out
+
+
+def split_provisions(text):
+    """Split Markdown into (heading_path, text) provisions at headings, skipping the frontmatter."""
+    return [(path, body) for path, body, _, _ in _split(text)]
+
+
+class SnapshotIntegrityError(Exception):
+    """The saved copy no longer matches its recorded hash."""
 
 
 def terms(text):
@@ -441,6 +455,65 @@ class LawStore:
         if not found:
             raise KeyError(pid)
         return self._source(found[0])
+
+    def document(self, pid):
+        """Whole saved document behind one provision id, verified against its recorded hash.
+
+        The id binds source, saved version and ordinal, so a newer version is never substituted.
+        The cited range is returned only when the re-split provision matches the stored text and hash.
+        """
+        prov = self.provision(pid)
+        rows = self.sql.all(
+            "SELECT content_hash, blob_path FROM reg_version WHERE source_id=? AND version=?",
+            (prov["source_id"], prov["version"]),
+        )
+        if not rows:
+            raise KeyError(pid)
+        raw = self.blobs.get(rows[0]["blob_path"])
+        if sha256(raw) != rows[0]["content_hash"]:
+            raise SnapshotIntegrityError(pid)
+        text = raw.decode("utf-8")
+        latest = self.sql.all(
+            "SELECT MAX(version) v FROM reg_version WHERE source_id=?", (prov["source_id"],)
+        )[0]["v"]
+        cited, reason = (
+            None,
+            "The saved copy was read in full, but the cited passage could not be matched to an exact location in it.",
+        )
+        parts = _split(text)
+        if 0 < prov["ordinal"] <= len(parts):
+            path, body, first, last = parts[prov["ordinal"] - 1]
+            if (
+                path == prov["heading_path"]
+                and body == prov["text"]
+                and sha256(body.encode()) == prov["hash"]
+            ):
+                cited, reason = (
+                    dict(
+                        ordinal=prov["ordinal"], heading_path=path, start_line=first, end_line=last
+                    ),
+                    "",
+                )
+        return dict(
+            id=prov["id"],
+            source_id=prov["source_id"],
+            version=prov["version"],
+            latest_version=latest,
+            title=prov["title"],
+            heading_path=prov["heading_path"],
+            authority_type=prov["authority_type"],
+            status=prov["status"],
+            effective=prov["effective"],
+            retrieved=prov["retrieved"],
+            review_status=prov["review_status"],
+            completeness=prov["completeness"],
+            caveats=prov["caveats"],
+            official_url=prov["official_url"],
+            content_hash=rows[0]["content_hash"],
+            text=text,
+            cited=cited,
+            cited_reason=reason,
+        )
 
     def search(self, query, limit=10, *, source_ids=None):
         """Keyword retrieval with caveats. Gap topics are answered as no source held, never guessed."""

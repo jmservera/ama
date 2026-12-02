@@ -165,7 +165,13 @@ window.ChatWidget = (() => {
         const details = node("details");
         details.append(node("summary", `Sources (${sources.length})`));
         const list = node("ul");
-        for (const source of sources) list.append(node("li", source));
+        for (const source of sources) {
+          const entry = typeof source === "string" ? { text: source } : source;
+          const li = node("li", entry.text);
+          const open = entry.reference && window.GroundingReader ? window.GroundingReader.button(`reference/${entry.reference}`) : null;
+          if (open) li.append(" ", open);
+          list.append(li);
+        }
         details.append(list);
         if (!sources.length) details.append(node("p", "No supporting source was provided. Check with a person before relying on this reply."));
         item.append(details);
@@ -204,7 +210,7 @@ window.ChatWidget = (() => {
       window.scrollBy?.({ top: box.bottom + margin - panel.top, behavior: "auto" });
     }
     function externalFocus(event) {
-      if (root.hidden || root.contains(event.target) || launcher.contains(event.target)) return;
+      if (root.hidden || root.contains(event.target) || launcher.contains(event.target) || event.target?.closest?.(".grounding-reader")) return;
       if (!stayOpen) hide(false);
       else if (typeof event.target?.getBoundingClientRect === "function") revealBeside(event.target);
     }
