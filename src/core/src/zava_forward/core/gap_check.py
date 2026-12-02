@@ -153,7 +153,28 @@ def _text(doc: dict[str, Any], data: bytes, eff_deriv: Any, eff_text: Any) -> st
     return data.decode("utf-8", errors="replace")
 
 
+def _record_exchange(items: list[dict[str, Any]]) -> None:
+    """Content events for Foundry: the fixed item questions and the per-item result.
+
+    No document text, name or case identifier is passed. `exchange` is off unless
+    ZF_TRACE_CONTENT=1.
+    """
+    observation = telemetry.current()
+    if observation is not None:
+        observation.exchange(
+            "\n".join(f"{kind}: {text}" for kind, text in ITEMS.items()),
+            "\n".join(
+                f"{i['kind']}: {i['status']}"
+                + ("" if i["probability"] is None else f" ({i['probability']})")
+                for i in items
+            ),
+        )
+
+
 def _abstain(reason: str, documents: list[dict[str, Any]], calls: int = 0) -> dict[str, Any]:
+    observation = telemetry.current()
+    if observation is not None:
+        observation.annotate(outcome="abstained", failure_reason=reason)
     return dict(
         task=TASK,
         source="template",
@@ -298,6 +319,10 @@ def _run(
             )
         else:
             items.append(dict(kind=kind, probability=None, status=STATUS_UNCHECKED, source=None))
+    observation = telemetry.current()
+    if observation is not None:
+        observation.annotate(outcome="proposed")
+    _record_exchange(items)
     return dict(
         task=TASK,
         source="decision",

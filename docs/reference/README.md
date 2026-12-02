@@ -126,6 +126,8 @@ Monitor looks empty or error-only for external agents and records the provider a
 The [issue 2708 note](./research/issue-2708-live-2026-12-02.md) records the
 assessment-preparation chat 500s, the shared-connection fix, the per-agent-call
 diagnostics and the telemetry gap list.
+The [issue 2708 GenAI note](./research/issue-2708-genai-2026-12-02.md) confirms the gap-check,
+briefing and `general` chat telemetry gaps live and records the model, token and provider fixes.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,

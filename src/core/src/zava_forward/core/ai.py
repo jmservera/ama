@@ -19,7 +19,7 @@ import urllib.request
 import uuid
 from collections.abc import Mapping
 from dataclasses import replace
-from . import ai_consumption, ai_prompts, ai_transport, data_protection, export_fields, task_contracts, telemetry
+from . import agent_diagnostics, ai_consumption, ai_prompts, ai_transport, data_protection, export_fields, task_contracts, telemetry
 
 SCOPE = "https://cognitiveservices.azure.com"
 DECISION_SCOPE = "https://ai.azure.com"
@@ -407,6 +407,32 @@ class Ai:
             envelope["outcome"] = "provider-unavailable"
         return envelope
 
+    @staticmethod
+    def _record_call(capability, user, result, receipt):
+        """Content-free call diagnostics for the legacy text tasks; the prompt holds resident names."""
+        if result.get("registered") is False:
+            reason = "not-registered"
+        elif result.get("enabled") is False:
+            reason = "not-enabled"
+        elif result.get("error"):
+            reason = "model-unavailable"
+        elif result.get("validated") is False:
+            reason = "output-failed-validation"
+        elif result.get("quarantined"):
+            reason = "result-discarded"
+        elif result.get("source") != "ai":
+            reason = "template-fallback"
+        else:
+            reason = None
+        agent_diagnostics.record(
+            skill=capability,
+            question=user if isinstance(user, str) else "",
+            outcome="completed" if reason is None else "fallback",
+            reason=reason,
+            model_calls=1 if receipt.get("usage") else 0,
+            spans=[telemetry.current()],
+        )
+
     def run(self, task, system, user, template, strong=False, check=None, off=False):
         """Return dict(text, source, model, validated, reason, latency_ms). Falls back to the template on any failure.
 
@@ -418,6 +444,7 @@ class Ai:
 
         def out(**kw):
             kw["model"] = ai_consumption.bounded_model(kw.get("model"))
+            self._record_call(capability, user, kw, receipt)
             return dict(kw, **receipt, task=task, release=selected,
                         prompt_version=ai_prompts.version(task) if task in ai_prompts.PROMPTS else None,
                         latency_ms=round((time.perf_counter() - t0) * 1000, 1))
