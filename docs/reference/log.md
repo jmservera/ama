@@ -16086,3 +16086,11 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   live reproduction, the busy-connection root cause, the per-agent-call
   diagnostics, the telemetry gap list and the per-criterion table. The live
   post-fix check awaits deployment.
+
+## [2026-12-02] update | Capstone deck cost review and Azure recost
+
+* Added [capstone-deck-cost-review-2026-12-02.md](./research/capstone-deck-cost-review-2026-12-02.md):
+  findings fixed, the 12 hour x 5 day recost (USD 465-1,421 a month, USD 335 persistent),
+  per-home cost at 15,600 and 31,200 homes and the cost-lowering levers with trade-offs.
+* Dropped the not-for-profit descriptor from the title slide and spoken route; updated B28, the cost
+  model, the tokenomics brief and resource page. The PDF is a LibreOffice render.

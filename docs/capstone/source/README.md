@@ -1,8 +1,7 @@
 ---
 title: Capstone Authoring Source
 description: Complete native-template and JSON editing contract, retained media and technology-decision evidence
-ms.date: 2026-12-01
-ms.topic: how-to
+ms.date: 2026-12-02
 ---
 
 ## Source Authority
@@ -65,7 +64,10 @@ JSON, catalog, all referenced media and both scripts above. The old 18-slide
 authoring inventory does not recreate the current deck.
 
 The custom show has nineteen slides. B28 covers the full illustrative Azure
-envelope, including model use; B27 follows with a separate proposed budget
+envelope, including model use, for a 12 hour, 5 day uptime window with one
+replica per app (2 December 2026 recost: USD 465 low, 1,421 high, 335
+persistent), per-home cost at 15,600 and 31,200 homes, and a service table with
+cost-lowering levers and trade-offs; B27 follows with a separate proposed budget
 policy before the preserved S18 inference scenario. Neither alters the six
 protected financial calculations. The cost-model hash is recorded in the delivery
 receipt and its arithmetic/pool allocation is checked against the slide source.

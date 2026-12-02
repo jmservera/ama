@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-12-01
+ms.date: 2026-12-02
 ms.topic: overview
 ---
 
@@ -40,6 +40,11 @@ the 21 of 30 Foundry evaluation and the gates the demo profile bypasses) and the
 [runtime agent graph](../capstone/source/diagrams/agents/text-equivalent.md)
 drawn on S13. Live proof of the grounding popup, reference citations and demo
 gates is unproven until the demo image is released.
+
+The [2 December capstone cost review](./research/capstone-deck-cost-review-2026-12-02.md)
+recosts Azure for a 12 hour, 5 day uptime window (USD 465-1,421 a month, USD 335
+persistent), gives per-home cost at 15,600 and 31,200 homes and lists the levers
+to lower persistent cost with their trade-offs.
 
 The [1 December CxO presentation review](../capstone/source/review-2026-12-01.md)
 connects the original five responsibilities to permissioned channels,
