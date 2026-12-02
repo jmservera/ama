@@ -1502,6 +1502,13 @@ class ChatPanel:
                 if self.references is not None
                 else None
             )
+            if (
+                reference_bundle is not None
+                and not reference_bundle["sources"]
+                and (not isinstance(skill, str) or skill == GENERAL)
+            ):
+                # A question with no matching terms still offers the topic's own documents.
+                reference_bundle = self.references(skill if isinstance(skill, str) else GENERAL, "")
             if reference_bundle is not None:
                 sources = {**sources, **citation_sources(reference_bundle)}
                 ref_hashes.update(
