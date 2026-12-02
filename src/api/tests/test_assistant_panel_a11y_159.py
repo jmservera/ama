@@ -1275,11 +1275,21 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
                 page.evaluate("() => document.activeElement?.id"), "employee-chat-title"
             )
 
-            # Keyboard Tab to Close chat and activate via Enter -> closes and restores launcher.
+            # Keyboard Tab through About and Chat size to the icon Close chat button, then Enter.
             page.keyboard.press("Tab")
             self.assertEqual(
-                page.evaluate("() => document.activeElement?.textContent"), "Close chat"
+                page.evaluate("() => document.activeElement?.textContent"), "About this chat"
             )
+            page.keyboard.press("Tab")
+            self.assertEqual(
+                page.evaluate("() => document.activeElement?.textContent"), "Chat size"
+            )
+            page.keyboard.press("Tab")
+            self.assertEqual(
+                page.evaluate("() => document.activeElement?.getAttribute('aria-label')"),
+                "Close chat",
+            )
+            self.assertEqual(page.evaluate("() => document.activeElement?.textContent"), "")
             page.keyboard.press("Enter")
             panel.wait_for(state="hidden")
             self.assertEqual(launcher.get_attribute("aria-expanded"), "false")
@@ -1292,7 +1302,7 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             panel.wait_for(state="visible")
             page.keyboard.press("Tab")
             self.assertEqual(
-                page.evaluate("() => document.activeElement?.textContent"), "Close chat"
+                page.evaluate("() => document.activeElement?.textContent"), "About this chat"
             )
             page.keyboard.press("Shift+Tab")
             self.assertEqual(
@@ -1305,14 +1315,10 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
                 )
             )
 
-            # Tab back into #employee-chat: launcher -> Close chat -> About -> Chat size (Enter).
+            # Tab back into #employee-chat: launcher -> About -> Chat size (Enter).
             page.keyboard.press("Tab")
             self.assertEqual(
                 page.evaluate("() => document.activeElement?.id"), "employee-chat-launcher"
-            )
-            page.keyboard.press("Tab")
-            self.assertEqual(
-                page.evaluate("() => document.activeElement?.textContent"), "Close chat"
             )
             page.keyboard.press("Tab")
             self.assertEqual(
@@ -1500,6 +1506,14 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             # Move focus back inside #employee-chat and press Escape to close and restore launcher.
             page.locator("#employee-chat .chat-widget-size button").focus()
             page.keyboard.press("Escape")
+            # The first Escape closes the open Chat size panel and keeps the chat open.
+            self.assertFalse(
+                page.evaluate("() => document.querySelector('#employee-chat .chat-widget-size').open")
+            )
+            self.assertEqual(
+                page.evaluate("() => document.activeElement?.textContent"), "Chat size"
+            )
+            page.keyboard.press("Escape")
             panel.wait_for(state="hidden")
             self.assertFalse(launcher.is_hidden())
             self.assertEqual(launcher.get_attribute("aria-expanded"), "false")
@@ -1598,7 +1612,7 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             ]
             self.assertEqual(len(status_ax), 1)
 
-            # Keyboard Tab order: heading -> Close -> About -> Chat size -> log -> question -> Send.
+            # Keyboard Tab order: heading -> About -> Chat size -> Close -> log -> question -> Send.
             for _ in range(4):
                 page.keyboard.press("Tab")
             self.assertEqual(
@@ -1670,10 +1684,14 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
                     "() => document.querySelector('#employee-chat [role=\"log\"] details')?.open"
                 )
             )
-            self.assertIn(case_id, panel.locator('[role="log"] details ul').inner_text())
+            sources = panel.locator('[role="log"] details ul')
+            self.assertIn("Source 1:", sources.inner_text())
+            self.assertNotIn(case_id, sources.inner_text())
+            self.assertIn(case_id, sources.text_content() or "")
+            self.assertEqual(sources.locator("details summary").first.inner_text(), "Full reference text")
 
-            # Keyboard skill selection: Tab to question -> Tab to skill -> ArrowDown -> Shift+Tab.
-            page.keyboard.press("Tab")
+            # Keyboard skill selection: question -> Tab to skill -> ArrowDown -> Shift+Tab.
+            page.locator("#employee-chat-question").focus()
             self.assertEqual(
                 page.evaluate("() => document.activeElement?.id"), "employee-chat-question"
             )

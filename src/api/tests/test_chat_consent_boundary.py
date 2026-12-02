@@ -143,7 +143,7 @@ class ConsentBoundaryTests(roles.Matrix):
     def test_web_labels_rule_answers_in_text_not_colour_and_announces_status(self) -> None:
         js = (WEB / "chat.js").read_text()
         for needle in (
-            '"[Workflow rule]"',
+            '"Workflow rule"',
             "Deterministic decision or workflow rule (not generative AI; no record changed)",
             "(0 generative calls)",
             "Answer added. Check the sources before relying on it.",

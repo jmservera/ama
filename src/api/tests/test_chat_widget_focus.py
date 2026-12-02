@@ -303,6 +303,43 @@ ui.dispose();
 """
         )
 
+    def test_question_clears_on_send_and_returns_with_an_alert_on_failure(self) -> None:
+        self.run_node(
+            r"""
+(async () => {
+  const h = harness();
+  h.employee.install();
+  const opening = h.launcher.onclick();
+  h.resolve("/api/chat/skills", {skills: []});
+  h.resolve("/api/chat/status", {warning: "Synthetic only.",
+    retention: "Local.", storage_approved: false});
+  await turn();
+  await opening;
+  const ui = h.nodes();
+  ui.input.value = "First question";
+  const sent = ui.form.onsubmit({preventDefault() {}});
+  assert.equal(ui.input.value, "", "Box is empty as soon as the question is sent");
+  ui.input.value = "Newer text";
+  await turn();
+  h.reject("/api/chat/unstored-ask", new Error("Offline."));
+  await sent;
+  assert.equal(ui.input.value, "First question\n\nNewer text");
+  assert.equal(ui.error.hidden, false);
+  assert.match(ui.error.textContent,
+    /^Your question was not sent\. Your text is back in the box\. Please try again\./);
+  assert.equal(ui.form.dataset.unsaved, "true");
+  const again = ui.form.onsubmit({preventDefault() {}});
+  assert.equal(ui.input.value, "", "Cleared again on the next send");
+  await turn();
+  h.resolve("/api/chat/unstored-ask", {reply: "Rules reply", skill: "general", kind: "fallback",
+    label: "Workflow-only", workflow_only: true, citations: []});
+  await again;
+  assert.equal(ui.input.value, "");
+  h.employee.reset();
+})().catch(error => { console.error(error); process.exitCode = 1; });
+"""
+        )
+
     def test_panel_states_limits_and_per_turn_consumption(self) -> None:
         self.run_node(
             r"""

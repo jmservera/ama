@@ -59,13 +59,18 @@ const employeeChat = (() => {
       + "A question over a cap gets workflow-only help; continue with the ordinary case workflow.";
   }
   const RULE_PARTS = ["ga" + "te.", "work.", "waiting_on", "hazards.", "sensor.source", "sensor.conflict", "sensor.watch", "sensor.thresholds", "sensor.health", "sensor.freshness", "sensor.not_retained"];
-  function sourceLine(source) {
+  function sourceKind(source) {
     const id = String(source.id || "");
     const kind = source.source_kind || (id.startsWith("workflow/") ? "workflow-rule"
       : RULE_PARTS.some(part => id.includes("/" + part)) ? "decision-rule" : "case-record");
-    const tag = kind === "workflow-rule" ? "[Workflow rule]" : kind === "decision-rule" ? "[Decision rule]"
-      : kind === "regulatory-reference" ? "[Regulatory reference]" : "[Case record]";
-    return `${tag} ${id}: ${source.text}`;
+    return kind === "workflow-rule" ? "Workflow rule" : kind === "decision-rule" ? "Decision rule"
+      : kind === "regulatory-reference" ? "Regulatory reference" : "Case record";
+  }
+  function sourceLine(source) {
+    return `[${sourceKind(source)}] ${String(source.id || "")}: ${source.text}`;
+  }
+  function sourceLabel(source, index) {
+    return `Source ${index + 1}: ${sourceKind(source)}`;
   }
   const ORIGIN = "Answer origin: ";
   const RULE_LABEL = ORIGIN + "Deterministic decision or workflow rule (not generative AI; no record changed)";
@@ -164,6 +169,9 @@ const employeeChat = (() => {
       if (!question) { ui.fail("Type a question first."); ui.focusInput(); return; }
       const draft = input.value, skill = select.value;
       ui.clearError();
+      input.value = "";
+      delete input.dataset.caseDirty;
+      delete ui.form.dataset.unsaved;
       ui.busy(true);
       ui.setStatus("Asking the assistant.");
       ui.message("user", question);
@@ -186,18 +194,16 @@ const employeeChat = (() => {
           outcome: outcomeNames[answer.kind] || "unknown",
           routing: answer.routing && answer.routing.text ? answer.routing.text : "",
           detail: `Skill: ${answer.skill}. ${usageNote(answer.consumption)}${view.detail}`,
-          sources: (answer.citations || []).map((citation) => ({ text: sourceLine(citation), reference: window.GroundingReader?.referenceId(citation.id) || "" })),
+          sources: (answer.citations || []).map((citation, index) => ({ label: sourceLabel(citation, index), text: sourceLine(citation), reference: window.GroundingReader?.referenceId(citation.id) || "" })),
         });
-        if (input.value === draft) {
-          input.value = "";
-          delete input.dataset.caseDirty;
-          delete ui.form.dataset.unsaved;
-        }
         ui.setStatus(statusFor(answer.kind));
       } catch (error) {
         if (!current()) return;
         if ([401, 403, 404].includes(error.status)) { deny(); return; }
-        ui.fail(`Chat unavailable: ${error.message} Owner: application support. Next action: try again or continue with the ordinary workflow.`);
+        input.value = input.value ? `${draft}\n\n${input.value}` : draft;
+        input.dataset.caseDirty = "true";
+        ui.form.dataset.unsaved = "true";
+        ui.fail(`Your question was not sent. Your text is back in the box. Please try again. Chat unavailable: ${error.message} Owner: application support. Next action: try again or continue with the ordinary workflow.`);
       } finally {
         if (current()) ui.busy(false);
       }

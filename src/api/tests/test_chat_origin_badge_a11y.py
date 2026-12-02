@@ -48,10 +48,11 @@ class OriginBadgeAnnouncementTests(unittest.TestCase):
         self.assertEqual(body.count('const check = " Check the sources."'), 1)
 
     def test_rule_tags_distinguish_workflow_decision_and_case_record(self) -> None:
-        body = function_body("sourceLine")
-        for tag in ("[Workflow rule]", "[Decision rule]", "[Case record]"):
+        body = function_body("sourceKind")
+        for tag in ("Workflow rule", "Decision rule", "Case record"):
             self.assertIn(tag, body)
-        self.assertNotIn("[Generative model]", body)
+        self.assertNotIn("Generative model", body)
+        self.assertIn("[${sourceKind(source)}]", function_body("sourceLine"))
 
     def test_live_status_text_differs_for_answer_and_withheld_replies(self) -> None:
         body = function_body("statusFor")

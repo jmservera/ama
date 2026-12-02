@@ -113,11 +113,12 @@ class SourceOriginAttributionTests(unittest.TestCase):
 
 class SourceKindTagTests(unittest.TestCase):
     def test_chat_citations_are_tagged_by_kind_in_text(self) -> None:
-        start = CHAT.index("function sourceLine(")
+        start = CHAT.index("function sourceKind(")
         body = CHAT[start : CHAT.index("function attribution(", start)]
-        for tag in ("[Workflow rule]", "[Decision rule]", "[Case record]"):
+        for tag in ("Workflow rule", "Decision rule", "Case record"):
             self.assertIn(tag, body)
-        self.assertIn("return `${tag} ${id}: ${source.text}`;", body)
+        self.assertIn("return `[${sourceKind(source)}] ${String(source.id || \"\")}: ${source.text}`;", body)
+        self.assertIn("return `Source ${index + 1}: ${sourceKind(source)}`;", body)
 
     def test_lookup_citations_state_status_dates_and_the_no_source_case(self) -> None:
         start = CHAT.index("function regulatorySources(")
@@ -145,8 +146,8 @@ class CitationDisclosureTests(unittest.TestCase):
             "No supporting source was provided. Check with a person before relying on this reply.",
             WIDGET,
         )
-        self.assertIn("(answer.citations || []).map((citation) =>", CHAT)
-        self.assertIn("text: sourceLine(citation)", CHAT)
+        self.assertIn("(answer.citations || []).map((citation, index) =>", CHAT)
+        self.assertIn("label: sourceLabel(citation, index), text: sourceLine(citation)", CHAT)
 
     def test_explicit_expanded_and_controls_state_is_declared_on_the_panel_disclosure(
         self,
