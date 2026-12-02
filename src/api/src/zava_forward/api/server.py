@@ -1,4 +1,5 @@
 """HTTP server: sign-in, JSON API and static front end. Binds to loopback."""
+
 import base64
 import binascii
 import json
@@ -23,12 +24,38 @@ from zava_forward.core.container_hardening import (
     prepare_private_scratch,
 )
 from zava_forward.core.diagnostic_logging import install_diagnostic_redaction
-from zava_forward.core import ai_consumption, ai_registry, chat_demo_meter, controls, form_export, form_review, forms, heldout_eval, profile, tokenomics_comparison
+from zava_forward.core import (
+    ai_consumption,
+    ai_registry,
+    chat_demo_meter,
+    controls,
+    form_export,
+    form_review,
+    forms,
+    heldout_eval,
+    profile,
+    tokenomics_comparison,
+)
 
 from zava_forward.core import identity, list_export, projection, quality, ranking, taskqueues
 
-from zava_forward.core import data_protection, exception_register, lawstore, rulecards, rule_engine, staff_intake
-from zava_forward.api import auth, build_info, eval_report_cache, plain_language, sensor_badges, simulator_admin, welcome
+from zava_forward.core import (
+    data_protection,
+    exception_register,
+    lawstore,
+    rulecards,
+    rule_engine,
+    staff_intake,
+)
+from zava_forward.api import (
+    auth,
+    build_info,
+    eval_report_cache,
+    plain_language,
+    sensor_badges,
+    simulator_admin,
+    welcome,
+)
 from zava_forward.api.workbench import navigation
 from zava_forward.api.listener import NonBlockingAcceptMixin
 from zava_forward.agents.chat import AI_SUSPENDED, CHAT_MAX_TOKENS, ChatModel
@@ -39,7 +66,20 @@ from zava_forward.core.assistants import Assistants
 from zava_forward.core.forecast_reads import ForecastTimeout
 from zava_forward.core.chat_isolation import DEMO_DISCLAIMER, ChatForbidden, ChatIsolation
 from zava_forward.core.chat_privacy import ChatNotApproved, WARNING as CHAT_WARNING
-from zava_forward.core.chat_panel import ChatPanel, chat_skills, TASK as CHAT_TASK, MAX_INPUT_CHARS, MAX_HISTORY_CHARS, MAX_THREAD_TURNS, all_role_limits, role_limits, AGENT_DEPTH, MEMORY_CAPS, CALLS_PER_REQUEST_BASIS
+from zava_forward.core.chat_panel import (
+    ChatPanel,
+    chat_skills,
+    TASK as CHAT_TASK,
+    MAX_INPUT_CHARS,
+    MAX_HISTORY_CHARS,
+    MAX_THREAD_TURNS,
+    all_role_limits,
+    role_limits,
+    AGENT_DEPTH,
+    MEMORY_CAPS,
+    CALLS_PER_REQUEST,
+    CALLS_PER_REQUEST_BASIS,
+)
 from zava_forward.core.regulatory_chat import RegulatoryChat, TASK as REGULATORY_TASK
 from zava_forward.core.regulatory_output_guard import (
     ADVISORY_REVIEW_TEXT,
@@ -62,11 +102,24 @@ from zava_forward.core.aftercare_store import DocumentStateStore
 from zava_forward.core.synthetic import sensor_scenarios
 
 WEB = Path(__file__).resolve().parent / "web"
-TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-         ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp"}
+TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".webp": "image/webp",
+}
 OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-SECURITY = {"X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000"}
+OSM_ATTRIBUTION = (
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+)
+SECURITY = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Cache-Control": "no-store",
+    "Strict-Transport-Security": "max-age=31536000",
+}
 
 
 HELD_EXPORT_FILENAME = "held-form-draft-export.json"
@@ -75,14 +128,19 @@ HELD_EXPORT_FILENAME = "held-form-draft-export.json"
 def held_download_enabled(provider_name, env=None):
     """Default-OFF, synthetic-demo-only Held draft download. The switch is an operator attestation, not a data check."""
     env = os.environ if env is None else env
-    return (env.get("ZF_FORM_HELD_DOWNLOAD") or "") == "synthetic-demo-only" \
-        and (env.get("ZF_DEPLOYMENT_PROFILE") or "") == "demo" and provider_name != "trusted-proxy"
+    return (
+        (env.get("ZF_FORM_HELD_DOWNLOAD") or "") == "synthetic-demo-only"
+        and (env.get("ZF_DEPLOYMENT_PROFILE") or "") == "demo"
+        and provider_name != "trusted-proxy"
+    )
 
 
 def saved_export_ids_are_text(saved):
     """A saved copy whose field ids are not text cannot be compared; the core answers it as Invalid."""
     fields = saved.get("fields")
-    return not isinstance(fields, list) or all(isinstance(row, dict) and isinstance(row.get("field_id"), str) for row in fields)
+    return not isinstance(fields, list) or all(
+        isinstance(row, dict) and isinstance(row.get("field_id"), str) for row in fields
+    )
 
 
 def chat_admission(store):
@@ -93,7 +151,9 @@ def chat_admission(store):
         # Demo-only: the SQL release record covers retained legacy tasks and always denies the chat task; suspension still applies.
         chat_demo_meter.ensure(store, CHAT_MAX_TOKENS)
         return AI_SUSPENDED if store.continuity_block(CHAT_TASK) else None
-    return store.release_block(CHAT_TASK, store.ai.fast) or (AI_SUSPENDED if store.continuity_block(CHAT_TASK) else None)
+    return store.release_block(CHAT_TASK, store.ai.fast) or (
+        AI_SUSPENDED if store.continuity_block(CHAT_TASK) else None
+    )
 
 
 def ai_observability_url(env: Mapping[str, str] | None = None) -> str | None:
@@ -101,7 +161,11 @@ def ai_observability_url(env: Mapping[str, str] | None = None) -> str | None:
     env = os.environ if env is None else env
     url = (env.get("ZF_AI_OBSERVABILITY_URL") or "").strip()
     parts = urlparse(url)
-    return url if parts.scheme == "https" and parts.netloc and not parts.username and not parts.password else None
+    return (
+        url
+        if parts.scheme == "https" and parts.netloc and not parts.username and not parts.password
+        else None
+    )
 
 
 def tile_config(env=None):
@@ -112,10 +176,16 @@ def tile_config(env=None):
         if env.get("ZF_ENV") == "production":
             return dict(url=None, attribution="", host=None)
         return dict(url=OSM_URL, attribution=OSM_ATTRIBUTION, host="https://tile.openstreetmap.org")
-    parts = urlparse(url.replace("{s}", "a").replace("{z}", "0").replace("{x}", "0").replace("{y}", "0"))
+    parts = urlparse(
+        url.replace("{s}", "a").replace("{z}", "0").replace("{x}", "0").replace("{y}", "0")
+    )
     if parts.scheme != "https" or not parts.netloc:
-        sys.exit("ZF_TILE_URL must be an https URL such as https://tiles.example.org/{z}/{x}/{y}.png")
-    return dict(url=url, attribution=env.get("ZF_TILE_ATTRIBUTION", ""), host=f"https://{parts.netloc}")
+        sys.exit(
+            "ZF_TILE_URL must be an https URL such as https://tiles.example.org/{z}/{x}/{y}.png"
+        )
+    return dict(
+        url=url, attribution=env.get("ZF_TILE_ATTRIBUTION", ""), host=f"https://{parts.netloc}"
+    )
 
 
 class App:
@@ -127,8 +197,13 @@ class App:
         self.time = timecap or TimeCapture(store)
         self.tiles = tile_config()
         self.resident_site = welcome.resident_site_url()
-        self.csp = "default-src 'self'; img-src 'self' data: blob:" + (f" {self.tiles['host']}" if self.tiles["host"] else "") + "; frame-ancestors 'none'"
+        self.csp = (
+            "default-src 'self'; img-src 'self' data: blob:"
+            + (f" {self.tiles['host']}" if self.tiles["host"] else "")
+            + "; frame-ancestors 'none'"
+        )
         self.provider = provider or auth.make_provider(store, password or secrets.token_urlsafe(9))
+
         # The provider call is agents code; the API composes it in process until the queue transport (#144) replaces it.
         def fenced(*args):
             ai = store.ai  # Resolved once: the object checked is the object called.
@@ -137,24 +212,48 @@ class App:
             return ai.evidence(*args)
 
         self.guard_telemetry = GuardTelemetry()
-        self.assistants = Assistants(store, provider=AgentWorker(fenced).provider_call, transport=lambda: store.ai, guard_telemetry=self.guard_telemetry, references=references)
+        self.assistants = Assistants(
+            store,
+            provider=AgentWorker(fenced).provider_call,
+            transport=lambda: store.ai,
+            guard_telemetry=self.guard_telemetry,
+            references=references,
+        )
         self.chat = ChatIsolation(store)
         self.chat.sensors = self.assistants.sensors
-        self.panel = ChatPanel(self.chat, ChatModel(
-            AgentWorker(lambda *args: store.ai.evidence(*args)),
-            admission=lambda: chat_admission(store)), guard_telemetry=self.guard_telemetry, references=references)
+        self.panel = ChatPanel(
+            self.chat,
+            ChatModel(
+                AgentWorker(lambda *args: store.ai.evidence(*args)),
+                admission=lambda: chat_admission(store),
+            ),
+            guard_telemetry=self.guard_telemetry,
+            references=references,
+        )
         self.simulation, self.simulation_reason = None, "not-configured"
         try:
-            self.simulation = simulation_lane.Lane.open(os.environ, working=(getattr(store, "db_path", ""),))
+            self.simulation = simulation_lane.Lane.open(
+                os.environ, working=(getattr(store, "db_path", ""),)
+            )
         except simulation_lane.Unavailable as error:
             self.simulation_reason = error.code
         self.law = law
         # Constructed synthetic allowlist only: never homes=None and never live case binding.
         scenarios = sensor_scenarios.retrofit_exercise_scenarios()
         scenario_homes = sorted({str(x["rows"][0]["home_id"]) for x in scenarios})
-        self.aftercare = AftercareService(DocumentStateStore(store), homes=scenario_homes, cohort=scenario_homes, scenarios=scenarios)
+        self.aftercare = AftercareService(
+            DocumentStateStore(store),
+            homes=scenario_homes,
+            cohort=scenario_homes,
+            scenarios=scenarios,
+        )
         self.regulatory = RegulatoryChat(
-            self.chat, law, regulatory_chat.answer, regulatory_chat.purpose, regulatory_chat.refusal, guard_telemetry=self.guard_telemetry
+            self.chat,
+            law,
+            regulatory_chat.answer,
+            regulatory_chat.purpose,
+            regulatory_chat.refusal,
+            guard_telemetry=self.guard_telemetry,
         )
         self.law_lock = threading.Lock()
         self.engine = None
@@ -185,8 +284,10 @@ class App:
             return dict(lane.state(), added=lane.observe())
         if isinstance(ai, Ai):
             ai.simulation_verifier = lane.verify  # trusted composition owns the verifier
-        return dict(lane.request(ai, self.simulation_admission(self.assistants)),
-                    proposal_state=lane.state())
+        return dict(
+            lane.request(ai, self.simulation_admission(self.assistants)),
+            proposal_state=lane.state(),
+        )
 
     def rule_engine(self):
         if self.law is None:
@@ -203,15 +304,32 @@ class App:
             return {"status": "evaluated", "safe_route": rule_engine.SAFE_ROUTE}
         except Exception:
             logging.getLogger(__name__).exception("Rule evaluation unavailable for %s", case_id)
-            return {"status": "unknown", "error": "Rule checks unavailable; work was saved.",
-                    "safe_route": rule_engine.SAFE_ROUTE}
+            return {
+                "status": "unknown",
+                "error": "Rule checks unavailable; work was saved.",
+                "safe_route": rule_engine.SAFE_ROUTE,
+            }
 
 
-LIST_EXPORTS = frozenset({"/api/packages.csv", "/api/workorders.csv", "/api/handoffs.csv", "/api/visits.csv", "/api/funding.csv",
-                          "/api/finance.csv", "/api/asset/stock-queue.csv", "/api/checklists.csv", "/api/form-schemas.csv"})
-EXPORT_KINDS = {"/api/finance.csv": "finance_queue", "/api/asset/stock-queue.csv": "stock_queue",
-                "/api/form-schemas.csv": "forms",
-                "/api/handoffs/unaccepted.csv": "handoffs"}
+LIST_EXPORTS = frozenset(
+    {
+        "/api/packages.csv",
+        "/api/workorders.csv",
+        "/api/handoffs.csv",
+        "/api/visits.csv",
+        "/api/funding.csv",
+        "/api/finance.csv",
+        "/api/asset/stock-queue.csv",
+        "/api/checklists.csv",
+        "/api/form-schemas.csv",
+    }
+)
+EXPORT_KINDS = {
+    "/api/finance.csv": "finance_queue",
+    "/api/asset/stock-queue.csv": "stock_queue",
+    "/api/form-schemas.csv": "forms",
+    "/api/handoffs/unaccepted.csv": "handoffs",
+}
 
 
 def _parse_max_age_hours(raw):
@@ -236,11 +354,31 @@ def _max_age_hours(url):
 
 def concern_export_row(item):
     """Tracking fields of an aftercare concern; the resident's own words and the history stay in the application."""
-    keep = ("id", "home_ref", "kind", "raised_by", "route", "channel", "recorded_by", "next_update", "unresolved", "overdue")
+    keep = (
+        "id",
+        "home_ref",
+        "kind",
+        "raised_by",
+        "route",
+        "channel",
+        "recorded_by",
+        "next_update",
+        "unresolved",
+        "overdue",
+    )
     return {**{k: item.get(k) for k in keep}, "owner": item["owner"]["label"]}
 
 
-PROPOSAL_EXPORT_FIELDS = ("id", "case_id", "capability", "display_state", "state", "stale", "epoch_current", "relied_on")
+PROPOSAL_EXPORT_FIELDS = (
+    "id",
+    "case_id",
+    "capability",
+    "display_state",
+    "state",
+    "stale",
+    "epoch_current",
+    "relied_on",
+)
 
 
 def proposal_export_row(item):
@@ -248,8 +386,12 @@ def proposal_export_row(item):
     verified = item.get("verification") or {}
     review = item.get("review") or {}
     row = {k: item.get(k) for k in PROPOSAL_EXPORT_FIELDS}
-    row["source_state"] = "Source changed since drafted" if item.get("stale") else "Source unchanged"
-    row["source_verified"] = bool(verified) and verified.get("signature") == item.get("source_signature")
+    row["source_state"] = (
+        "Source changed since drafted" if item.get("stale") else "Source unchanged"
+    )
+    row["source_verified"] = bool(verified) and verified.get("signature") == item.get(
+        "source_signature"
+    )
     row["source_verified_at"] = verified.get("at")
     row["review_decision"] = review.get("action")
     row["reviewed_at"] = review.get("at")
@@ -630,16 +772,42 @@ def _guard_checkpoint_payload(payload: dict, telemetry: GuardTelemetry, today: s
 
 def law_source_rows(listing):
     """The law viewer list as plain rows: sources held, then topics with no source held."""
-    held = [dict(kind="Source held", title=x["title"], status=x["status"], completeness=x["completeness"], effective=x["effective"],
-                 retrieved=x["retrieved"], version=x["version"], review_status=x.get("review_status"), reviewed=x.get("reviewed"),
-                 authority_type=x.get("authority_type"), official_url=x.get("official_url"),
-                 supersession="Superseded or historical, not the current authority" if x["status"] == "historical" else "Not superseded",
-                 note=" ".join(x["caveats"])) for x in listing["sources"]]
-    gaps = [dict(kind="No source held", title=g["topic"], note=f'{g["answer"]} {g["reason"]}') for g in listing["gaps"]]
+    held = [
+        dict(
+            kind="Source held",
+            title=x["title"],
+            status=x["status"],
+            completeness=x["completeness"],
+            effective=x["effective"],
+            retrieved=x["retrieved"],
+            version=x["version"],
+            review_status=x.get("review_status"),
+            reviewed=x.get("reviewed"),
+            authority_type=x.get("authority_type"),
+            official_url=x.get("official_url"),
+            supersession="Superseded or historical, not the current authority"
+            if x["status"] == "historical"
+            else "Not superseded",
+            note=" ".join(x["caveats"]),
+        )
+        for x in listing["sources"]
+    ]
+    gaps = [
+        dict(kind="No source held", title=g["topic"], note=f"{g['answer']} {g['reason']}")
+        for g in listing["gaps"]
+    ]
     return held + gaps
 
 
-SCHEMA_EXPORT_FIELDS = ("definition", "digest", "approval", "approval_evidence", "source_policy_status", "recorded_by", "recorded_at")
+SCHEMA_EXPORT_FIELDS = (
+    "definition",
+    "digest",
+    "approval",
+    "approval_evidence",
+    "source_policy_status",
+    "recorded_by",
+    "recorded_at",
+)
 
 
 def list_rows(s, u, path, q):
@@ -705,40 +873,113 @@ def get_kind(path):
     if path in EXPORT_KINDS:
         return EXPORT_KINDS[path]
     if path in LIST_EXPORTS:
-        return path[len("/api/"):]
-    return {"/api/ranking/policy": "ranking", "/api/ranking/snapshot": "ranking", "/api/ranking/publication": "ranking", "/api/ai/priority": "ai_priority", "/api/facets": "facets", "/api/stats": "stats",
-            "/api/map": "map", "/api/visits": "visits", "/api/funding": "funding", "/api/briefing": "briefing",
-            "/api/audit-check": "audit", "/api/handoffs": "handoffs", "/api/handoffs/unaccepted": "handoffs", "/api/handoffs/unowned": "handoffs", "/api/handoffs/escalated": "handoffs", "/api/packages": "packages",
-            "/api/workorders": "workorders", "/api/checklists": "checklists", "/api/ai/report": "ai_report", "/api/ai/cohort-evaluation": "ai_report", "/api/ai/heldout-evaluation": "ai_report", "/api/ai/candidate-comparison": "ai_report", "/api/asset/stock-queue": "stock_queue", "/api/resident/choice-queue": "resident_choice_queue", "/api/finance": "finance_queue", "/api/finance/exposure": "finance_queue", "/api/governance": "governance", "/api/continuity": "continuity", "/api/exceptions": "exceptions", "/api/continuity/export": "continuity_export", "/api/retention": "retention", "/api/data-protection": "data_protection"}.get(path, "unknown")
+        return path[len("/api/") :]
+    return {
+        "/api/ranking/policy": "ranking",
+        "/api/ranking/snapshot": "ranking",
+        "/api/ranking/publication": "ranking",
+        "/api/ai/priority": "ai_priority",
+        "/api/facets": "facets",
+        "/api/stats": "stats",
+        "/api/map": "map",
+        "/api/visits": "visits",
+        "/api/funding": "funding",
+        "/api/briefing": "briefing",
+        "/api/audit-check": "audit",
+        "/api/handoffs": "handoffs",
+        "/api/handoffs/unaccepted": "handoffs",
+        "/api/handoffs/unowned": "handoffs",
+        "/api/handoffs/escalated": "handoffs",
+        "/api/packages": "packages",
+        "/api/workorders": "workorders",
+        "/api/checklists": "checklists",
+        "/api/ai/report": "ai_report",
+        "/api/ai/cohort-evaluation": "ai_report",
+        "/api/ai/heldout-evaluation": "ai_report",
+        "/api/ai/candidate-comparison": "ai_report",
+        "/api/asset/stock-queue": "stock_queue",
+        "/api/resident/choice-queue": "resident_choice_queue",
+        "/api/finance": "finance_queue",
+        "/api/finance/exposure": "finance_queue",
+        "/api/governance": "governance",
+        "/api/continuity": "continuity",
+        "/api/exceptions": "exceptions",
+        "/api/continuity/export": "continuity_export",
+        "/api/retention": "retention",
+        "/api/data-protection": "data_protection",
+    }.get(path, "unknown")
 
 
-GOVERNANCE_ACTIONS = {"protocol-freeze": "protocol_freeze", "protocol-approve": "protocol_approve", "benefits-record": "benefits_record",
-                      "benefits-approve": "benefits_approve", "release": "release_record", "breach": "breach_record", "restart": "breach_restart",
-                      "evidence-record": "rai_evidence_record", "value-claim-record": "value_claim_record",
-                      "value-claim-confirm": "value_claim_confirm", "pilot-enrol": "pilot_enrol"}
-CONTINUITY_ACTIONS = {"restart-propose": "restart_propose", "restart-decide": "restart_decide", "change": "change_record",
-                      "change-reverse": "change_reverse"}
+GOVERNANCE_ACTIONS = {
+    "protocol-freeze": "protocol_freeze",
+    "protocol-approve": "protocol_approve",
+    "benefits-record": "benefits_record",
+    "benefits-approve": "benefits_approve",
+    "release": "release_record",
+    "breach": "breach_record",
+    "restart": "breach_restart",
+    "evidence-record": "rai_evidence_record",
+    "value-claim-record": "value_claim_record",
+    "value-claim-confirm": "value_claim_confirm",
+    "pilot-enrol": "pilot_enrol",
+}
+CONTINUITY_ACTIONS = {
+    "restart-propose": "restart_propose",
+    "restart-decide": "restart_decide",
+    "change": "change_record",
+    "change-reverse": "change_reverse",
+}
 QUALITY_ACTIONS = {
-    "quality-submit": lambda s, u, cid, b: s.submit_quality(u, cid, b.get("measure"), b.get("submitted_by"), b.get("source"), b.get("items"), b.get("context_revision")),
-    "quality-accept": lambda s, u, cid, b: s.accept_quality(u, cid, b.get("index"), b.get("note", "")),
-    "quality-return": lambda s, u, cid, b: s.return_quality(u, cid, b.get("index"), b.get("reason"), b.get("defect"), b.get("owner")),
-    "quality-fix": lambda s, u, cid, b: s.record_fix(u, cid, b.get("index"), b.get("fixed_by"), b.get("note", "")),
-    "quality-reinspect": lambda s, u, cid, b: s.reinspect_quality(u, cid, b.get("index"), b.get("result"), b.get("note", "")),
-    "quality-handover": lambda s, u, cid, b: s.hand_over_quality(u, cid, b.get("index"), b.get("note"), b.get("resident_told")),
-    "quality-aftercare": lambda s, u, cid, b: s.add_aftercare(u, cid, b.get("index"), b.get("note")),
+    "quality-submit": lambda s, u, cid, b: s.submit_quality(
+        u,
+        cid,
+        b.get("measure"),
+        b.get("submitted_by"),
+        b.get("source"),
+        b.get("items"),
+        b.get("context_revision"),
+    ),
+    "quality-accept": lambda s, u, cid, b: s.accept_quality(
+        u, cid, b.get("index"), b.get("note", "")
+    ),
+    "quality-return": lambda s, u, cid, b: s.return_quality(
+        u, cid, b.get("index"), b.get("reason"), b.get("defect"), b.get("owner")
+    ),
+    "quality-fix": lambda s, u, cid, b: s.record_fix(
+        u, cid, b.get("index"), b.get("fixed_by"), b.get("note", "")
+    ),
+    "quality-reinspect": lambda s, u, cid, b: s.reinspect_quality(
+        u, cid, b.get("index"), b.get("result"), b.get("note", "")
+    ),
+    "quality-handover": lambda s, u, cid, b: s.hand_over_quality(
+        u, cid, b.get("index"), b.get("note"), b.get("resident_told")
+    ),
+    "quality-aftercare": lambda s, u, cid, b: s.add_aftercare(
+        u, cid, b.get("index"), b.get("note")
+    ),
 }
 WO_ACTIONS = {
     "appointment-control": lambda s, u, wid, b: s.appointment_control(u, wid, b),
-    "reissue": lambda s, u, wid, b: s.reissue_work_order(u, wid, b.get("scope"), b.get("reason"), b.get("resident_bindings")),
-    "appointment": lambda s, u, wid, b: s.record_wo_appointment(u, wid, b.get("outcome"), b.get("date", "")),
+    "reissue": lambda s, u, wid, b: s.reissue_work_order(
+        u, wid, b.get("scope"), b.get("reason"), b.get("resident_bindings")
+    ),
+    "appointment": lambda s, u, wid, b: s.record_wo_appointment(
+        u, wid, b.get("outcome"), b.get("date", "")
+    ),
     "complete": lambda s, u, wid, b: s.complete_work_order(u, wid, b.get("note", "")),
-    "correct": lambda s, u, wid, b: s.correct_work_order(u, wid, b.get("reason"), b.get("scope", ""), b.get("resident_bindings")),
+    "correct": lambda s, u, wid, b: s.correct_work_order(
+        u, wid, b.get("reason"), b.get("scope", ""), b.get("resident_bindings")
+    ),
     "withdraw": lambda s, u, wid, b: s.withdraw_work_order(u, wid, b.get("reason")),
 }
 
 
 def filt(q):
-    return {k: q[k][0] for k in ("stage", "area", "wave", "owner", "contractor", "flag", "queue") if q.get(k) and q[k][0]}
+    return {
+        k: q[k][0]
+        for k in ("stage", "area", "wave", "owner", "contractor", "flag", "queue")
+        if q.get(k) and q[k][0]
+    }
 
 
 def num(q, key, default, lo, hi):
@@ -769,22 +1010,36 @@ def _printable(value) -> str:
 def _log_sensor_unavailable(path: str, exc: BaseException) -> None:
     """Record the cause class and raise site only; the message may carry connection details."""
     frame = traceback.extract_tb(exc.__traceback__)[-1:]
-    where = f"{Path(frame[0].filename).name}:{frame[0].lineno}:{frame[0].name}" if frame else "unknown"
+    where = (
+        f"{Path(frame[0].filename).name}:{frame[0].lineno}:{frame[0].name}" if frame else "unknown"
+    )
     logging.getLogger(__name__).warning(
-        "sensor-unavailable GET %s status=503 exc=%s at=%s", _printable(path), type(exc).__name__, where
+        "sensor-unavailable GET %s status=503 exc=%s at=%s",
+        _printable(path),
+        type(exc).__name__,
+        where,
     )
 
 
 def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
-    assets = StaticAssets({
-        "/" + path.relative_to(WEB).as_posix(): (path, TYPES.get(path.suffix, "application/octet-stream"))
-        for path in WEB.rglob("*") if path.is_file() and WEB in path.resolve().parents
-    })
+    assets = StaticAssets(
+        {
+            "/" + path.relative_to(WEB).as_posix(): (
+                path,
+                TYPES.get(path.suffix, "application/octet-stream"),
+            )
+            for path in WEB.rglob("*")
+            if path.is_file() and WEB in path.resolve().parents
+        }
+    )
+
     class H(BaseHTTPRequestHandler):
         server_version = "ZavaForward"
         # The Easy Auth sidecar pools upstream connections; HTTP/1.0 close-per-response made it fail with empty-body 500s (issue 810).
         protocol_version = "HTTP/1.1"
-        timeout = 300  # idle keep-alive connections are reaped well after the sidecar's own idle limit
+        timeout = (
+            300  # idle keep-alive connections are reaped well after the sidecar's own idle limit
+        )
 
         def log_message(self, *a):
             pass
@@ -797,17 +1052,31 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
             except ValueError:
                 path = ""
             if code >= 500 or (path.startswith("/vendor/") and code not in (200, 304)):
-                logging.getLogger(__name__).warning("http-response %s %s status=%s", _printable(getattr(self, "command", None)), _printable(path), code)
+                logging.getLogger(__name__).warning(
+                    "http-response %s %s status=%s",
+                    _printable(getattr(self, "command", None)),
+                    _printable(path),
+                    code,
+                )
             started = getattr(self, "_request_started", None)
-            if started is not None and path.startswith("/api/") and time.monotonic() - started > 1.0:
+            if (
+                started is not None
+                and path.startswith("/api/")
+                and time.monotonic() - started > 1.0
+            ):
                 logging.getLogger(__name__).warning(
                     "http-slow %s %s status=%s seconds=%.1f",
-                    _printable(getattr(self, "command", None)), _printable(path), code, time.monotonic() - started,
+                    _printable(getattr(self, "command", None)),
+                    _printable(path),
+                    code,
+                    time.monotonic() - started,
                 )
             super().send_response(code, message)
 
         def end_headers(self):
-            self._response_started = True  # set before the flush so a socket-write failure counts as started
+            self._response_started = (
+                True  # set before the flush so a socket-write failure counts as started
+            )
             super().end_headers()
 
         def parse_request(self):
@@ -819,8 +1088,12 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 # Assume the body stays unread (every method) so it can never be parsed as the next pipelined request; _body() lifts this once it has read it.
                 self.close_connection = True
             if ok:
-                scope = telemetry.operation("http.server", root=True,
-                                            parent=self.headers.get("traceparent"), method=self.command)
+                scope = telemetry.operation(
+                    "http.server",
+                    root=True,
+                    parent=self.headers.get("traceparent"),
+                    method=self.command,
+                )
                 self._telemetry_observation = scope.__enter__()
                 self._telemetry_scope = scope
             return ok
@@ -868,32 +1141,75 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 path = ""
             method, name = _printable(getattr(self, "command", None)), type(exc).__name__
             sent = self._response_started
-            if isinstance(exc, ConnectionError) and (sent or self._body_read_failed or not self._request_parsed):
+            if isinstance(exc, ConnectionError) and (
+                sent or self._body_read_failed or not self._request_parsed
+            ):
                 # The client left while the request or response was in flight; nobody is left to answer.
                 phase = "request-read" if not sent else "response-write"
-                logging.getLogger(__name__).warning("http-error %s %s client-disconnect exc=%s phase=%s", method, _printable(path), name, phase)
+                logging.getLogger(__name__).warning(
+                    "http-error %s %s client-disconnect exc=%s phase=%s",
+                    method,
+                    _printable(path),
+                    name,
+                    phase,
+                )
                 return
             frame = traceback.extract_tb(exc.__traceback__)[-1:] or [None]
-            where = f"{Path(frame[0].filename).name}:{frame[0].lineno}:{frame[0].name}" if frame[0] else "unknown"
-            retry_safe = method in ("GET", "HEAD") or (method == "POST" and path == "/api/chat/threads")
+            where = (
+                f"{Path(frame[0].filename).name}:{frame[0].lineno}:{frame[0].name}"
+                if frame[0]
+                else "unknown"
+            )
+            retry_safe = method in ("GET", "HEAD") or (
+                method == "POST" and path == "/api/chat/threads"
+            )
             if not sent and retry_safe and is_write_lock_busy(exc):
                 # Another writer held the SQL write lock for the 15 s timeout (issues #2237 and #2245). Safe methods, and chat thread creation (one insert and commit, so a lock timeout leaves nothing to repeat). Any other failed POST may follow a committed step, so it keeps the 500 path.
-                logging.getLogger(__name__).warning("http-error %s %s status=503 exc=%s cause=sql-write-lock-busy at=%s", method, _printable(path), name, where)
+                logging.getLogger(__name__).warning(
+                    "http-error %s %s status=503 exc=%s cause=sql-write-lock-busy at=%s",
+                    method,
+                    _printable(path),
+                    name,
+                    where,
+                )
                 self._headers_buffer = []
                 try:
-                    self._json(503, {"error": "The service is busy saving other work. Owner: application support. Next action: wait a few seconds and try again, and if it continues report the time of the failure to application support."}, extra={"Retry-After": "5"})
+                    self._json(
+                        503,
+                        {
+                            "error": "The service is busy saving other work. Owner: application support. Next action: wait a few seconds and try again, and if it continues report the time of the failure to application support."
+                        },
+                        extra={"Retry-After": "5"},
+                    )
                 except Exception:
-                    logging.getLogger(__name__).warning("http-error %s %s 503 response not delivered", method, _printable(path))
+                    logging.getLogger(__name__).warning(
+                        "http-error %s %s 503 response not delivered", method, _printable(path)
+                    )
                 return
             # A token value: the diagnostic redaction withholds any argument with a space or other non-token text.
             cause = "sql-write-lock-busy" if is_write_lock_busy(exc) else "other"
-            logging.getLogger(__name__).error("http-error %s %s status=500 exc=%s at=%s response_started=%s cause=%s", method, _printable(path), name, where, sent, cause)
+            logging.getLogger(__name__).error(
+                "http-error %s %s status=500 exc=%s at=%s response_started=%s cause=%s",
+                method,
+                _printable(path),
+                name,
+                where,
+                sent,
+                cause,
+            )
             if not sent:
                 self._headers_buffer = []
                 try:
-                    self._json(500, {"error": "The service hit an unexpected error. Owner: application support. Next action: try again, and if it continues report the time of the failure to application support."})
+                    self._json(
+                        500,
+                        {
+                            "error": "The service hit an unexpected error. Owner: application support. Next action: try again, and if it continues report the time of the failure to application support."
+                        },
+                    )
                 except Exception:
-                    logging.getLogger(__name__).warning("http-error %s %s 500 response not delivered", method, _printable(path))
+                    logging.getLogger(__name__).warning(
+                        "http-error %s %s 500 response not delivered", method, _printable(path)
+                    )
 
         def _send(self, code, body, ctype="application/json", extra=None):
             raw = body if isinstance(body, bytes) else body.encode()
@@ -913,8 +1229,12 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
             self._send(code, json.dumps(obj), extra=extra)
 
         def _csv(self, filename, rows):
-            return self._send(200, list_export.to_csv(rows), "text/csv; charset=utf-8",
-                              {"Content-Disposition": f'attachment; filename="{filename}"'})
+            return self._send(
+                200,
+                list_export.to_csv(rows),
+                "text/csv; charset=utf-8",
+                {"Content-Disposition": f'attachment; filename="{filename}"'},
+            )
 
         def _cookie(self):
             m = SimpleCookie(self.headers.get("Cookie", "")).get("zf_session")
@@ -941,7 +1261,9 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 if n < 0 or n > 8_000_000 or self.headers.get("Transfer-Encoding"):
                     raise ValueError("Too large")
             except ValueError:
-                self.close_connection = True  # the body stays unread, so the connection cannot be reused
+                self.close_connection = (
+                    True  # the body stays unread, so the connection cannot be reused
+                )
                 raise
             try:
                 raw = self.rfile.read(n)
@@ -971,7 +1293,11 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 return self._send(200, "ok", "text/plain")
             if not url.path.startswith("/api/"):
                 if url.path == "/sign-in":
-                    target = "/.auth/login/aad?post_login_redirect_uri=%2Fapp" if app.provider.name == "trusted-proxy" else "/app"
+                    target = (
+                        "/.auth/login/aad?post_login_redirect_uri=%2Fapp"
+                        if app.provider.name == "trusted-proxy"
+                        else "/app"
+                    )
                     if app.provider.name == "trusted-proxy":
                         switch = parse_qs(url.query, keep_blank_values=True).get("switch") == ["1"]
                         if switch:
@@ -980,12 +1306,30 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         else:
                             print("auth flow: sign-in-started", flush=True)
                     return self._send(302, "", extra={"Location": target})
-                name = "welcome.html" if url.path in ("/", "") else "index.html" if url.path == "/app" else url.path.lstrip("/")
+                name = (
+                    "welcome.html"
+                    if url.path in ("/", "")
+                    else "index.html"
+                    if url.path == "/app"
+                    else url.path.lstrip("/")
+                )
                 f = (WEB / name).resolve()
                 if WEB in f.parents and f.is_file():
-                    if app.provider.name == "trusted-proxy" and url.path not in ("/", "/welcome.html", "/style.css", "/zava-logo.png") and not (self._user() if name.endswith(".html") else app.provider.authenticate(self.headers)):
+                    if (
+                        app.provider.name == "trusted-proxy"
+                        and url.path not in ("/", "/welcome.html", "/style.css", "/zava-logo.png")
+                        and not (
+                            self._user()
+                            if name.endswith(".html")
+                            else app.provider.authenticate(self.headers)
+                        )
+                    ):
                         if self.headers.get("X-MS-CLIENT-PRINCIPAL"):
-                            return self._send(403, '<h1>Account not authorised</h1><p>Your account needs a provisioned workbench role.</p><a href="/.auth/logout?post_logout_redirect_uri=%2F">Sign out</a>', "text/html; charset=utf-8")
+                            return self._send(
+                                403,
+                                '<h1>Account not authorised</h1><p>Your account needs a provisioned workbench role.</p><a href="/.auth/logout?post_logout_redirect_uri=%2F">Sign out</a>',
+                                "text/html; charset=utf-8",
+                            )
                         return self._send(302, "", extra={"Location": "/sign-in"})
                     asset = assets.get("/" + name)
                     if asset is None:
@@ -1039,45 +1383,85 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     rows = list_rows(s, u, url.path, q)
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
-                return self._send(200, list_export.to_csv(rows), "text/csv; charset=utf-8",
-                                  {"Content-Disposition": f'attachment; filename="{url.path.rsplit("/", 1)[-1]}"'})
+                return self._send(
+                    200,
+                    list_export.to_csv(rows),
+                    "text/csv; charset=utf-8",
+                    {
+                        "Content-Disposition": f'attachment; filename="{url.path.rsplit("/", 1)[-1]}"'
+                    },
+                )
             if url.path in ("/api/progress", "/api/closed-cases", "/api/closed-cases.csv"):
                 from zava_forward.api import progress
+
                 try:
-                    read = progress.dashboard if url.path == "/api/progress" else progress.closed_cases
+                    read = (
+                        progress.dashboard if url.path == "/api/progress" else progress.closed_cases
+                    )
                     values = parse_qs(url.query, keep_blank_values=True)
                     result = read(s, u, values)
                     if url.path == "/api/closed-cases.csv":
-                        return self._send(200, progress.closed_csv(result), "text/csv; charset=utf-8",
-                                          {"Content-Disposition": 'attachment; filename="closed-cases-page.csv"'})
+                        return self._send(
+                            200,
+                            progress.closed_csv(result),
+                            "text/csv; charset=utf-8",
+                            {"Content-Disposition": 'attachment; filename="closed-cases-page.csv"'},
+                        )
                     return self._json(200, result)
                 except progress.DateRangeError as error:
-                    return self._json(400, {"error": str(error), "reasons": {"fields": ["start", "end"]}})
+                    return self._json(
+                        400, {"error": str(error), "reasons": {"fields": ["start", "end"]}}
+                    )
                 except ValueError as error:
                     return self._json(400, {"error": str(error)})
                 except PermissionError as error:
                     return self._json(403, {"error": str(error)})
             if url.path == "/api/coordinator":
                 from zava_forward.core import coordinator
+
                 try:
                     values = parse_qs(url.query, keep_blank_values=True)
                     if any(len(items) != 1 for items in values.values()):
                         raise ValueError("Repeated coordinator parameters are not supported.")
-                    return self._json(200, coordinator.read(s, u, {k: v[0] for k, v in values.items()}))
+                    return self._json(
+                        200, coordinator.read(s, u, {k: v[0] for k, v in values.items()})
+                    )
                 except ValueError as error:
                     return self._json(400, {"error": str(error)})
                 except PermissionError as error:
                     return self._json(403, {"error": str(error)})
-            progress_q = parse_qs(url.query, keep_blank_values=True) if url.path in ("/api/stats", "/api/cases.csv") else {}
+            progress_q = (
+                parse_qs(url.query, keep_blank_values=True)
+                if url.path in ("/api/stats", "/api/cases.csv")
+                else {}
+            )
             if "report" in progress_q:
                 from zava_forward.core import progress
+
                 try:
                     q = progress_q
                     if q["report"] != ["progress"]:
                         raise ValueError("Choose the progress report.")
-                    accepted = {"report", "as_of", "start", "view", "ready", "capacity", "duration", "weeks",
-                                "stage", "area", "wave", "owner", "contractor", "flag", "queue"}
-                    if set(q) - accepted or any(len(values) != 1 or not values[0].strip() for values in q.values()):
+                    accepted = {
+                        "report",
+                        "as_of",
+                        "start",
+                        "view",
+                        "ready",
+                        "capacity",
+                        "duration",
+                        "weeks",
+                        "stage",
+                        "area",
+                        "wave",
+                        "owner",
+                        "contractor",
+                        "flag",
+                        "queue",
+                    }
+                    if set(q) - accepted or any(
+                        len(values) != 1 or not values[0].strip() for values in q.values()
+                    ):
                         raise ValueError("Unknown, empty or repeated progress report parameter.")
                     scenario = {}
                     for key in ("ready", "capacity", "duration", "weeks"):
@@ -1086,13 +1470,21 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                                 scenario[key] = int(q[key][0])
                             except ValueError:
                                 raise ValueError(f"{key} must be a whole number.") from None
-                    result = s.progress_report(u, as_of=q.get("as_of", [None])[0],
-                                               start=q.get("start", [None])[0],
-                                               view=q.get("view", ["mine"])[0], filters=filt(q),
-                                               scenario=scenario or None)
+                    result = s.progress_report(
+                        u,
+                        as_of=q.get("as_of", [None])[0],
+                        start=q.get("start", [None])[0],
+                        view=q.get("view", ["mine"])[0],
+                        filters=filt(q),
+                        scenario=scenario or None,
+                    )
                     if url.path.endswith(".csv"):
-                        return self._send(200, progress.export_csv(result), "text/csv; charset=utf-8",
-                                          {"Content-Disposition": 'attachment; filename="progress.csv"'})
+                        return self._send(
+                            200,
+                            progress.export_csv(result),
+                            "text/csv; charset=utf-8",
+                            {"Content-Disposition": 'attachment; filename="progress.csv"'},
+                        )
                     return self._json(200, result)
                 except ValueError as error:
                     return self._json(400, {"error": str(error)})
@@ -1100,22 +1492,45 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     return self._json(403, {"error": str(error)})
             if url.path == "/api/aftercare/concerns.csv":
                 actor = {"name": u.get("name"), "role": u.get("role")}
-                status, payload = app.aftercare.handle("GET", "/api/aftercare/concerns", actor, None, {k: v[0] for k, v in q.items() if v})
+                status, payload = app.aftercare.handle(
+                    "GET",
+                    "/api/aftercare/concerns",
+                    actor,
+                    None,
+                    {k: v[0] for k, v in q.items() if v},
+                )
                 if status != 200:
                     return self._json(status, payload)
-                return self._csv("aftercare-concerns.csv", [concern_export_row(c) for c in payload["items"]])
+                return self._csv(
+                    "aftercare-concerns.csv", [concern_export_row(c) for c in payload["items"]]
+                )
             if url.path == "/api/aftercare" or url.path.startswith("/api/aftercare/"):
-                return self._aftercare("GET", u, url.path, None, {k: v[0] for k, v in q.items() if v})
+                return self._aftercare(
+                    "GET", u, url.path, None, {k: v[0] for k, v in q.items() if v}
+                )
             if url.path.startswith("/api/chat"):
                 return self._chat(u, url.path, None)
             form_parts = url.path.strip("/").split("/")
-            if url.path == "/api/form-schemas" or (
-                    len(form_parts) == 4 and form_parts[:2] == ["api", "cases"]
-                    and form_parts[3] in ("form-candidates", "form-review")) or (
-                    len(form_parts) == 6 and form_parts[:2] == ["api", "cases"]
-                    and form_parts[3] == "form-review" and form_parts[5] == "held-export") or (
-                    len(form_parts) == 6 and form_parts[:2] == ["api", "cases"]
-                    and form_parts[3] == "form-review" and form_parts[5] == "proposal-freshness"):
+            if (
+                url.path == "/api/form-schemas"
+                or (
+                    len(form_parts) == 4
+                    and form_parts[:2] == ["api", "cases"]
+                    and form_parts[3] in ("form-candidates", "form-review")
+                )
+                or (
+                    len(form_parts) == 6
+                    and form_parts[:2] == ["api", "cases"]
+                    and form_parts[3] == "form-review"
+                    and form_parts[5] == "held-export"
+                )
+                or (
+                    len(form_parts) == 6
+                    and form_parts[:2] == ["api", "cases"]
+                    and form_parts[3] == "form-review"
+                    and form_parts[5] == "proposal-freshness"
+                )
+            ):
                 return self._forms(u, url.path, None)
             if url.path.startswith("/api/buildings/"):
                 try:
@@ -1124,7 +1539,9 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         return self._json(404, {"error": "Building not found."})
                     return self._json(200, s.building_view(u, unquote(parts[2])))
                 except KeyError:
-                    return self._json(404, {"error": "Building not found; shared context is unknown."})
+                    return self._json(
+                        404, {"error": "Building not found; shared context is unknown."}
+                    )
                 except ValueError as e:
                     return self._json(400, {"error": str(e)})
                 except PermissionError as e:
@@ -1145,29 +1562,78 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         if parts == ["api", "law", "watch"]:
                             raw_as_of = (q.get("as_of") or [""])[0].strip()
                             as_of = rulecards._day(raw_as_of) if raw_as_of else day
-                            return self._json(200, watch_summary(app.law, today=as_of, telemetry=app.guard_telemetry))
+                            return self._json(
+                                200,
+                                watch_summary(app.law, today=as_of, telemetry=app.guard_telemetry),
+                            )
                         if parts == ["api", "law", "sources"]:
-                            return self._json(200, _guard_law_sources_payload(app.law.sources(), app.guard_telemetry, day))
+                            return self._json(
+                                200,
+                                _guard_law_sources_payload(
+                                    app.law.sources(), app.guard_telemetry, day
+                                ),
+                            )
                         if parts == ["api", "law", "sources.csv"]:
-                            return self._csv("law-sources.csv", law_source_rows(_guard_law_sources_payload(app.law.sources(), app.guard_telemetry, day)))
+                            return self._csv(
+                                "law-sources.csv",
+                                law_source_rows(
+                                    _guard_law_sources_payload(
+                                        app.law.sources(), app.guard_telemetry, day
+                                    )
+                                ),
+                            )
                         if len(parts) == 4 and parts[:3] == ["api", "law", "sources"]:
-                            return self._json(200, _guard_law_source_detail(app.law.source(parts[3]), app.guard_telemetry, day))
+                            return self._json(
+                                200,
+                                _guard_law_source_detail(
+                                    app.law.source(parts[3]), app.guard_telemetry, day
+                                ),
+                            )
                         if len(parts) == 4 and parts[:3] == ["api", "law", "provisions"]:
-                            return self._json(200, _guard_law_provision(app.law.provision(parts[3]), app.guard_telemetry, day))
+                            return self._json(
+                                200,
+                                _guard_law_provision(
+                                    app.law.provision(parts[3]), app.guard_telemetry, day
+                                ),
+                            )
                         if len(parts) == 4 and parts[:3] == ["api", "law", "documents"]:
                             from zava_forward.core.reference_grounding import DISPLAYABLE_SOURCES
 
                             if parts[3].partition("@v")[0] not in DISPLAYABLE_SOURCES:
-                                return self._json(403, {"error": "This saved document cannot be shown in full. Use the excerpt, or ask the named source owner."})
+                                return self._json(
+                                    403,
+                                    {
+                                        "error": "This saved document cannot be shown in full. Use the excerpt, or ask the named source owner."
+                                    },
+                                )
                             try:
                                 doc = app.law.document(parts[3])
                             except lawstore.SnapshotIntegrityError:
-                                return self._json(409, {"error": "This saved document could not be verified against its recorded copy, so nothing is shown. Owner: application support. Next action: report it; do not rely on another version."})
+                                return self._json(
+                                    409,
+                                    {
+                                        "error": "This saved document could not be verified against its recorded copy, so nothing is shown. Owner: application support. Next action: report it; do not rely on another version."
+                                    },
+                                )
                             except OSError:
-                                return self._json(503, {"error": "This saved document could not be read. Owner: application support. Next action: try again shortly."})
-                            return self._json(200, _guard_law_document(doc, app.guard_telemetry, day))
+                                return self._json(
+                                    503,
+                                    {
+                                        "error": "This saved document could not be read. Owner: application support. Next action: try again shortly."
+                                    },
+                                )
+                            return self._json(
+                                200, _guard_law_document(doc, app.guard_telemetry, day)
+                            )
                         if parts == ["api", "law", "search"]:
-                            return self._json(200, _guard_law_search(app.law.search(q.get("q", [""])[0][:200]), app.guard_telemetry, day))
+                            return self._json(
+                                200,
+                                _guard_law_search(
+                                    app.law.search(q.get("q", [""])[0][:200]),
+                                    app.guard_telemetry,
+                                    day,
+                                ),
+                            )
                 except rulecards.RuleError as exc:
                     return self._json(400, {"error": str(exc)})
                 except KeyError:
@@ -1180,23 +1646,57 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     if url.path == "/api/assistants":
                         return self._json(200, app.assistants.registry(u))
                     if url.path == "/api/assistants/forecast":
-                        return self._json(200, app.assistants.forecast(u, num(q, "period_seconds", 86400, 60, 2592000)))
+                        return self._json(
+                            200,
+                            app.assistants.forecast(
+                                u, num(q, "period_seconds", 86400, 60, 2592000)
+                            ),
+                        )
                     if url.path == "/api/assistants/rai-metrics":
                         now = datetime.now(UTC)
-                        return self._json(200, app.assistants.rai_metrics(
-                            u, q.get("from", [(now - timedelta(days=1)).isoformat()])[0], q.get("to", [now.isoformat()])[0]))
+                        return self._json(
+                            200,
+                            app.assistants.rai_metrics(
+                                u,
+                                q.get("from", [(now - timedelta(days=1)).isoformat()])[0],
+                                q.get("to", [now.isoformat()])[0],
+                            ),
+                        )
                     if url.path == "/api/assistants/proposals":
-                        return self._json(200, app.assistants.listing(u, q.get("case_id", [None])[0], q.get("after", [""])[0]))
+                        return self._json(
+                            200,
+                            app.assistants.listing(
+                                u, q.get("case_id", [None])[0], q.get("after", [""])[0]
+                            ),
+                        )
                     if url.path == "/api/assistants/proposals.csv":
-                        every = all_proposals(lambda after: app.assistants.listing(u, q.get("case_id", [None])[0], after))
-                        return self._csv("assistant-proposals.csv", [proposal_export_row(p) for p in every])
+                        every = all_proposals(
+                            lambda after: app.assistants.listing(
+                                u, q.get("case_id", [None])[0], after
+                            )
+                        )
+                        return self._csv(
+                            "assistant-proposals.csv", [proposal_export_row(p) for p in every]
+                        )
                     parts = url.path.strip("/").split("/")
                     if len(parts) == 4 and parts[:3] == ["api", "assistants", "proposals"]:
-                        return self._json(200, app.assistants.detail(u, parts[3], num(q, "history_offset", 0, 0, 1000000)))
+                        return self._json(
+                            200,
+                            app.assistants.detail(
+                                u, parts[3], num(q, "history_offset", 0, 0, 1000000)
+                            ),
+                        )
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
                 except ForecastTimeout:
-                    return self._json(503, {"state": "unavailable", "error": "The forecast could not finish in time. Nothing was changed. Try again shortly, or continue ordinary case work manually."}, extra={"Retry-After": "30"})
+                    return self._json(
+                        503,
+                        {
+                            "state": "unavailable",
+                            "error": "The forecast could not finish in time. Nothing was changed. Try again shortly, or continue ordinary case work manually.",
+                        },
+                        extra={"Retry-After": "30"},
+                    )
                 except KeyError:
                     return self._json(404, {"error": "Proposal not found."})
                 except ValueError as e:
@@ -1204,21 +1704,41 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 except Exception as e:
                     if is_write_lock_busy(e):
                         raise  # The common safe-method path answers 503 with Retry-After and logs the cause (issue #350).
-                    logging.getLogger(__name__).warning("http-error GET %s status=503 exc=%s", _printable(url.path), type(e).__name__)
-                    return self._json(503, {"error": "Assistant service unavailable; continue ordinary case work manually."})
+                    logging.getLogger(__name__).warning(
+                        "http-error GET %s status=503 exc=%s",
+                        _printable(url.path),
+                        type(e).__name__,
+                    )
+                    return self._json(
+                        503,
+                        {
+                            "error": "Assistant service unavailable; continue ordinary case work manually."
+                        },
+                    )
                 return self._json(404, {"error": "Not found."})
             if url.path == "/api/me":
                 admin_only = u.get("role") == identity.ADMIN_ROLE_NAME
-                recipients = [dict(code=p["code"], name=p["name"], email=p["email"], role=p["role"]) for p in identity.people(s)]
-                out = projection.me_payload(u, {} if admin_only else s.counts(u), list(s.staff.values()) + recipients)
+                recipients = [
+                    dict(code=p["code"], name=p["name"], email=p["email"], role=p["role"])
+                    for p in identity.people(s)
+                ]
+                out = projection.me_payload(
+                    u, {} if admin_only else s.counts(u), list(s.staff.values()) + recipients
+                )
                 out["account"] = app.provider.account(self.headers, u)
-                token = self.headers.get("X-MS-TOKEN-AAD-ACCESS-TOKEN") if app.provider.name == "trusted-proxy" else None
+                token = (
+                    self.headers.get("X-MS-TOKEN-AAD-ACCESS-TOKEN")
+                    if app.provider.name == "trusted-proxy"
+                    else None
+                )
                 out["services"] = dict(
                     photo=bool(token),
                     law_alerts=app.law is not None,
                     assistants=u.get("role") in projection.STAFF_ROLES,
                     cases=projection.allowed(u, "cases"),
-                    ai_observability_url=ai_observability_url() if u.get("role") in projection.STAFF_ROLES else None,
+                    ai_observability_url=ai_observability_url()
+                    if u.get("role") in projection.STAFF_ROLES
+                    else None,
                 )
                 out["map"] = dict(tiles=app.tiles["url"], attribution=app.tiles["attribution"])
                 out["navigation"] = navigation(u)
@@ -1229,19 +1749,31 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 return self._json(200, out)
             if url.path == "/api/account/photo":
                 try:
-                    token = self.headers.get("X-MS-TOKEN-AAD-ACCESS-TOKEN") if app.provider.name == "trusted-proxy" else None
+                    token = (
+                        self.headers.get("X-MS-TOKEN-AAD-ACCESS-TOKEN")
+                        if app.provider.name == "trusted-proxy"
+                        else None
+                    )
                     raw, kind = profile.own_photo(token)
                     return self._send(200, raw, kind)
                 except profile.PhotoError as error:
                     return self._json(error.status, {"error": str(error)})
             if url.path in ("/api/cases", "/api/cases.csv"):
-                view, text, sort = q.get("view", ["mine"])[0], q.get("q", [""])[0], q.get("sort", ["urgent"])[0]
+                view, text, sort = (
+                    q.get("view", ["mine"])[0],
+                    q.get("q", [""])[0],
+                    q.get("sort", ["urgent"])[0],
+                )
                 try:
                     taskqueues.validate_queue(q.get("queue", [""])[0])
                     if url.path.endswith(".csv"):
                         rows = s.list_cases(u, view, text, filt(q), sort)
-                        return self._send(200, s.export_csv(rows), "text/csv; charset=utf-8",
-                                          {"Content-Disposition": 'attachment; filename="cases.csv"'})
+                        return self._send(
+                            200,
+                            s.export_csv(rows),
+                            "text/csv; charset=utf-8",
+                            {"Content-Disposition": 'attachment; filename="cases.csv"'},
+                        )
                     limit, offset = num(q, "limit", 50, 1, 100), num(q, "offset", 0, 0, 10**9)
                 except ValueError as e:
                     return self._json(400, {"error": str(e)})
@@ -1249,7 +1781,9 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     return self._json(403, {"error": str(e)})
                 try:
                     after = q.get("after", [""])[0][:100] or None
-                    return self._json(200, s.page_cases(u, view, text, filt(q), sort, limit, offset, after))
+                    return self._json(
+                        200, s.page_cases(u, view, text, filt(q), sort, limit, offset, after)
+                    )
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
             if url.path == "/api/ranking/policy":
@@ -1270,18 +1804,31 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 return self._json(200, {"recommendation": s.latest_priority(u)})
             if url.path == "/api/time/status":
                 return self._json(200, app.time.status(u))
-            if url.path in ("/api/time/mine", "/api/time/report", "/api/time/mine.csv", "/api/time/report.csv"):
+            if url.path in (
+                "/api/time/mine",
+                "/api/time/report",
+                "/api/time/mine.csv",
+                "/api/time/report.csv",
+            ):
                 try:
                     as_csv = url.path.endswith(".csv")
                     if url.path.removesuffix(".csv").endswith("report"):
                         if u["role"] not in MANAGER_ROLES:
                             raise PermissionError("Only a manager can see the time report.")
                         report = app.time.report()
-                        return self._csv("time-report.csv", report["by_activity"]) if as_csv else self._json(200, report)
+                        return (
+                            self._csv("time-report.csv", report["by_activity"])
+                            if as_csv
+                            else self._json(200, report)
+                        )
                     rows = app.time.mine(u)
-                    return self._csv("my-time-entries.csv", rows) if as_csv else self._json(200, rows)
+                    return (
+                        self._csv("my-time-entries.csv", rows) if as_csv else self._json(200, rows)
+                    )
                 except PermissionError as e:
-                    return self._json(403, {"error": str(e), "enabled": app.time.status()["enabled"]})
+                    return self._json(
+                        403, {"error": str(e), "enabled": app.time.status()["enabled"]}
+                    )
             if url.path in ("/api/continuity", "/api/continuity/export"):
                 try:
                     if url.path == "/api/continuity":
@@ -1291,7 +1838,9 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     return self._json(403, {"error": str(e)})
             if url.path == "/api/exceptions":
                 try:
-                    return self._json(200, s.exception_register(u, exception_register.staff_from_env(os.environ)))
+                    return self._json(
+                        200, s.exception_register(u, exception_register.staff_from_env(os.environ))
+                    )
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
             if url.path == "/api/data-protection":
@@ -1317,20 +1866,28 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 try:
                     limit = _max_age_hours(url)
                 except ValueError:
-                    return self._json(400, {"error": "max_age_hours must be a positive number of hours."})
+                    return self._json(
+                        400, {"error": "max_age_hours must be a positive number of hours."}
+                    )
                 try:
                     rows = s.unaccepted_handoffs(u, max_age_hours=limit)
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
                 if url.path.endswith(".csv"):
-                    return self._send(200, list_export.to_csv(rows), "text/csv; charset=utf-8",
-                                      {"Content-Disposition": 'attachment; filename="unaccepted-handoffs.csv"'})
+                    return self._send(
+                        200,
+                        list_export.to_csv(rows),
+                        "text/csv; charset=utf-8",
+                        {"Content-Disposition": 'attachment; filename="unaccepted-handoffs.csv"'},
+                    )
                 return self._json(200, rows)
             if url.path in ("/api/handoffs/unowned", "/api/handoffs/escalated"):
                 try:
                     limit = _max_age_hours(url)
                 except ValueError:
-                    return self._json(400, {"error": "max_age_hours must be a positive number of hours."})
+                    return self._json(
+                        400, {"error": "max_age_hours must be a positive number of hours."}
+                    )
                 as_of_param = parse_qs(url.query, keep_blank_values=True).get("as_of", [None])[0]
                 as_of_arg = as_of_param if as_of_param not in (None, "") else None
                 try:
@@ -1352,14 +1909,26 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                             limit = int(paging["limit"][0]) if "limit" in paging else 50
                             offset = int(paging["offset"][0]) if "offset" in paging else 0
                         except ValueError:
-                            return self._json(400, {"error": "limit and offset must be whole numbers."})
+                            return self._json(
+                                400, {"error": "limit and offset must be whole numbers."}
+                            )
                         if not 1 <= limit <= 100 or offset < 0:
-                            return self._json(400, {"error": "limit must be 1 to 100 and offset 0 or more."})
+                            return self._json(
+                                400, {"error": "limit must be 1 to 100 and offset 0 or more."}
+                            )
                     if url.path == "/api/packages":
-                        rows = s.list_packages(u) if limit is None else s.list_packages(u, limit, offset)
+                        rows = (
+                            s.list_packages(u)
+                            if limit is None
+                            else s.list_packages(u, limit, offset)
+                        )
                     else:
                         case = q.get("case", [None])[0]
-                        rows = s.list_work_orders(u, case) if limit is None else s.list_work_orders(u, case, limit, offset)
+                        rows = (
+                            s.list_work_orders(u, case)
+                            if limit is None
+                            else s.list_work_orders(u, case, limit, offset)
+                        )
                     return self._json(200, rows)
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
@@ -1374,7 +1943,9 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 except ValueError as e:
                     return self._json(404, {"error": str(e)})
             if get_kind(url.path) == "field_intake":
-                return self._json(*staff_intake.handle(s, u, "GET", url.path.strip("/").split("/")[2:], None))
+                return self._json(
+                    *staff_intake.handle(s, u, "GET", url.path.strip("/").split("/")[2:], None)
+                )
             if url.path == "/api/checklists":
                 return self._json(200, quality.CHECKLISTS)
             if url.path == "/api/facets":
@@ -1387,8 +1958,10 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     sensor_arg = q.get("sensors", ["0"])
                     if sensor_arg not in (["0"], ["1"]):
                         raise ValueError("sensors must be 0 or 1.")
-                    sensors = (lambda ids: app.assistants.map_sensors(u, ids)) if sensor_arg == ["1"] else (
-                        lambda ids: {i: sensor_map.fixed("not-loaded") for i in ids}
+                    sensors = (
+                        (lambda ids: app.assistants.map_sensors(u, ids))
+                        if sensor_arg == ["1"]
+                        else (lambda ids: {i: sensor_map.fixed("not-loaded") for i in ids})
                     )
                     return self._json(200, s.map_view(filt(q), bbox(q), z, sensors))
                 except ValueError as e:
@@ -1407,62 +1980,99 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 return self._json(200, {"items": rows, "total": len(rows)})
             if url.path == "/api/resident/choice-queue":
                 try:
-                    return self._json(200, s.resident_choice_queue(u, num(q, "limit", 50, 1, 100), num(q, "offset", 0, 0, 10**9)))
+                    return self._json(
+                        200,
+                        s.resident_choice_queue(
+                            u, num(q, "limit", 50, 1, 100), num(q, "offset", 0, 0, 10**9)
+                        ),
+                    )
                 except ValueError as e:
                     return self._json(400, {"error": str(e)})
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
             if url.path == "/api/resident/choice-queue.csv":
                 from zava_forward.api import resident_choice_export
+
                 try:
-                    page = s.resident_choice_queue(u, num(q, "limit", 50, 1, 100), num(q, "offset", 0, 0, 10**9))
+                    page = s.resident_choice_queue(
+                        u, num(q, "limit", 50, 1, 100), num(q, "offset", 0, 0, 10**9)
+                    )
                 except ValueError as e:
                     return self._json(400, {"error": str(e)})
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
                 body = resident_choice_export.choice_queue_csv(page)
-                return self._send(200, body, "text/csv; charset=utf-8",
-                                  {"Content-Disposition": f'attachment; filename="{resident_choice_export.FILENAME}"'})
+                return self._send(
+                    200,
+                    body,
+                    "text/csv; charset=utf-8",
+                    {
+                        "Content-Disposition": f'attachment; filename="{resident_choice_export.FILENAME}"'
+                    },
+                )
             if url.path == "/api/ai/report":
                 if u["role"] not in MANAGER_ROLES:
-                    return self._json(403, {"error": "Only a manager can see the AI evaluation report."})
+                    return self._json(
+                        403, {"error": "Only a manager can see the AI evaluation report."}
+                    )
                 from zava_forward.core import ai_registry
 
                 from zava_forward.agents import ai_eval, chat_eval
+
                 try:
                     q = parse_qs(url.query, keep_blank_values=True)
-                    if set(q) - {"start", "end", "as_of"} or any(len(v) != 1 or not v[0] for v in q.values()):
+                    if set(q) - {"start", "end", "as_of"} or any(
+                        len(v) != 1 or not v[0] for v in q.values()
+                    ):
                         raise ValueError("Invalid consumption reporting period.")
                     now = datetime.now(UTC)
-                    start = q.get("start", [now.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()])[0]
+                    start = q.get(
+                        "start",
+                        [now.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()],
+                    )[0]
                     end = q.get("end", [now.isoformat()])[0]
                     as_of = q.get("as_of", [now.isoformat()])[0]
                     ai_consumption.report_period(start, end, as_of)
-                    consumption = dict(coverage="unavailable", token_cost="Unknown",
-                                       cost_per_accepted_proposal="Unknown",
-                                       cost_per_accepted_outcome=dict(
-                                           cost=None, quality_floor="not-met-or-unknown",
-                                           reason="unpriced: reconciled billing record absent"),
-                                       reason="Durable SQL consumption ledger unavailable.")
+                    consumption = dict(
+                        coverage="unavailable",
+                        token_cost="Unknown",
+                        cost_per_accepted_proposal="Unknown",
+                        cost_per_accepted_outcome=dict(
+                            cost=None,
+                            quality_floor="not-met-or-unknown",
+                            reason="unpriced: reconciled billing record absent",
+                        ),
+                        reason="Durable SQL consumption ledger unavailable.",
+                    )
                     if app.assistants.sql:
                         try:
-                            consumption = app.assistants.consumption.report(start=start, end=end, as_of=as_of)
+                            consumption = app.assistants.consumption.report(
+                                start=start, end=end, as_of=as_of
+                            )
                         except ai_consumption.DispatchHeld as error:
                             consumption["reason"] = str(error)
                     evaluation = dict(eval_report_cache.cached(ai_eval.run_eval, ai_eval.GOLDEN))
                     heldout_suite = heldout_eval.canonical_offline_heldout_suite()
                     evaluation["held_out"] = heldout_eval.compact_report_summary(heldout_suite)
-                    evaluation["tokenomics_comparison"] = tokenomics_comparison.compact_comparison_summary(
-                        tokenomics_comparison.canonical_offline_candidate_comparison(heldout_suite)
+                    evaluation["tokenomics_comparison"] = (
+                        tokenomics_comparison.compact_comparison_summary(
+                            tokenomics_comparison.canonical_offline_candidate_comparison(
+                                heldout_suite
+                            )
+                        )
                     )
                     live_bounds = {k: q[k][0] for k in ("start", "end", "as_of") if k in q}
                     return self._json(
                         200,
                         {
                             "evaluation": evaluation,
-                            "chat_evaluation": eval_report_cache.cached(chat_eval.run_eval, chat_eval.GOLDEN),
+                            "chat_evaluation": eval_report_cache.cached(
+                                chat_eval.run_eval, chat_eval.GOLDEN
+                            ),
                             "live": (
-                                s.ai_live_report(u, assistants_service=app.assistants, **live_bounds)
+                                s.ai_live_report(
+                                    u, assistants_service=app.assistants, **live_bounds
+                                )
                                 if isinstance(s, Store)
                                 else s.ai_live_report(u, **live_bounds)
                             ),
@@ -1474,21 +2084,31 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     return self._json(400, {"error": str(error)})
             if url.path == "/api/ai/cohort-evaluation":
                 if u["role"] not in MANAGER_ROLES:
-                    return self._json(403, {"error": "Only a manager can see the cohort evaluation record."})
+                    return self._json(
+                        403, {"error": "Only a manager can see the cohort evaluation record."}
+                    )
                 if url.query:
                     return self._json(400, {"error": "Unknown cohort evaluation parameter."})
                 from zava_forward.agents import ai_eval
+
                 return self._json(200, ai_eval.cohort_evaluation_export())
             if url.path == "/api/ai/heldout-evaluation":
                 if u["role"] not in MANAGER_ROLES:
-                    return self._json(403, {"error": "Only a manager can see the held-out AI evaluation record."})
+                    return self._json(
+                        403, {"error": "Only a manager can see the held-out AI evaluation record."}
+                    )
                 if url.query:
                     return self._json(400, {"error": "Unknown held-out evaluation parameter."})
                 suite = heldout_eval.canonical_offline_heldout_suite()
-                return self._json(200, {
-                    "held_out": suite,
-                    "tokenomics_comparison": tokenomics_comparison.canonical_offline_candidate_comparison(suite),
-                })
+                return self._json(
+                    200,
+                    {
+                        "held_out": suite,
+                        "tokenomics_comparison": tokenomics_comparison.canonical_offline_candidate_comparison(
+                            suite
+                        ),
+                    },
+                )
             if url.path.startswith("/api/docs/"):
                 try:
                     _, _, _, cid, did = url.path.split("/")
@@ -1498,23 +2118,31 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
                 except DocumentStoreError:
-                    return self._json(502, {"error": "The document store is not available. Try again shortly."})
+                    return self._json(
+                        502, {"error": "The document store is not available. Try again shortly."}
+                    )
                 safe = "".join(ch for ch in name if ch.isalnum() or ch in " ._-")
-                return self._send(200, raw, mime, {"Content-Disposition": f'attachment; filename="{safe}"'})
+                return self._send(
+                    200, raw, mime, {"Content-Disposition": f'attachment; filename="{safe}"'}
+                )
             if url.path.startswith("/api/cases/") and url.path.endswith("/sensor-summary"):
                 parts = url.path.strip("/").split("/")
                 if len(parts) != 4:
                     return self._json(404, {"error": "Case not found."})
                 cid = unquote(parts[2])
                 if url.query or not 1 <= len(cid) <= 64:
-                    return self._json(400, {"error": "Choose one bounded case ID without query parameters."})
+                    return self._json(
+                        400, {"error": "Choose one bounded case ID without query parameters."}
+                    )
                 return self._json(200, app.assistants.map_sensors(u, [cid])[cid])
             if url.path.startswith("/api/cases/") and url.path.endswith("/sensors"):
                 parts = url.path.strip("/").split("/")
                 if len(parts) != 4:
                     return self._json(404, {"error": "Case not found."})
                 try:
-                    return self._json(200, sensor_badges.annotate(app.assistants.sensors(u, unquote(parts[2]))))
+                    return self._json(
+                        200, sensor_badges.annotate(app.assistants.sensors(u, unquote(parts[2])))
+                    )
                 except PermissionError as e:
                     return self._json(403, {"error": str(e)})
                 except KeyError:
@@ -1523,7 +2151,12 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     return self._json(400, {"error": str(e)})
                 except Exception as exc:
                     _log_sensor_unavailable(url.path, exc)
-                    return self._json(503, {"error": "Sensor readings unavailable; continue the ordinary quality check manually."})
+                    return self._json(
+                        503,
+                        {
+                            "error": "Sensor readings unavailable; continue the ordinary quality check manually."
+                        },
+                    )
             if url.path.startswith("/api/cases/") and url.path.endswith("/sensor-drafts"):
                 parts = url.path.strip("/").split("/")
                 if len(parts) != 4:
@@ -1581,13 +2214,17 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     return self._json(400, {"error": str(e)})
             if url.path.startswith("/api/cases/"):
                 from zava_forward.api import nomination_routes
+
                 d = s.detail(url.path.rsplit("/", 1)[1], u)
                 if not d:
                     return self._json(404, {"error": "Case not found."})
                 d = nomination_routes.project_case_nomination_routes(d, user=u)
                 if parse_qs(url.query).get("view", [None])[0] == "nomination-routes-html":
                     if not nomination_routes.nomination_routes_visible(u):
-                        return self._json(403, {"error": "Your role does not include referral and challenge routes."})
+                        return self._json(
+                            403,
+                            {"error": "Your role does not include referral and challenge routes."},
+                        )
                     html_doc = nomination_routes.render_accessible_nomination_route_html(d, user=u)
                     return self._send(200, html_doc.encode("utf-8"), "text/html; charset=utf-8")
                 return self._json(200, d)
@@ -1607,22 +2244,32 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         case_id = (query or {}).get("case", [None])[0]
                         if case_id:
                             app.store.detail(case_id, user)
-                        return self._json(200, _guard_alerts_payload(engine.alerts(user, case_id), app.guard_telemetry, day))
+                        return self._json(
+                            200,
+                            _guard_alerts_payload(
+                                engine.alerts(user, case_id), app.guard_telemetry, day
+                            ),
+                        )
                     if body is not None and len(parts) == 4 and parts[2] == "checks":
                         if body:
                             raise ValueError("Check inputs, trigger and time are server-derived.")
                         app.store.detail(parts[3], user)
                         checkpoint = engine.run(app.store, parts[3])
                         checkpoint["checks"] = [
-                            c for c in checkpoint["checks"]
+                            c
+                            for c in checkpoint["checks"]
                             if user["role"] in c["audience"] or user["email"] == c["decision_owner"]
                         ]
-                        return self._json(200, _guard_checkpoint_payload(checkpoint, app.guard_telemetry, day))
+                        return self._json(
+                            200, _guard_checkpoint_payload(checkpoint, app.guard_telemetry, day)
+                        )
                     if body is not None and len(parts) == 5 and parts[2] == "alerts":
                         if app.provider.name != "trusted-proxy":
                             raise PermissionError("Alert decisions require a trusted named owner.")
                         if set(body) != {"note"}:
-                            raise ValueError("Only note is accepted; actor and date are server-derived.")
+                            raise ValueError(
+                                "Only note is accepted; actor and date are server-derived."
+                            )
                         engine.disposition(user, parts[3], parts[4], body["note"])
                         return self._json(200, {"ok": True})
             except PermissionError as exc:
@@ -1632,12 +2279,20 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
             except ValueError as exc:
                 if app.law is not None and hasattr(app.store, "db"):
                     return self._json(400, {"error": str(exc)})
-                return self._json(503, {"status": "unknown", "error": str(exc),
-                                        "safe_route": rule_engine.SAFE_ROUTE})
+                return self._json(
+                    503,
+                    {"status": "unknown", "error": str(exc), "safe_route": rule_engine.SAFE_ROUTE},
+                )
             except Exception:
                 logging.getLogger(__name__).exception("Rule alert service unavailable")
-                return self._json(503, {"status": "unknown", "error": "Rule alert service unavailable.",
-                                        "safe_route": rule_engine.SAFE_ROUTE})
+                return self._json(
+                    503,
+                    {
+                        "status": "unknown",
+                        "error": "Rule alert service unavailable.",
+                        "safe_route": rule_engine.SAFE_ROUTE,
+                    },
+                )
             return self._json(404, {"error": "Rule alert route not found."})
 
         def _rulecards(self, user, path, body):
@@ -1646,8 +2301,15 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
             parts = [unquote(p) for p in path.strip("/").split("/")]
             if body is not None:
                 capability = rulecards.AUTHOR if len(parts) == 3 else rulecards.OWNER
-                if app.provider.name != "trusted-proxy" or capability not in user.get("rule_roles", []):
-                    return self._json(403, {"error": "A provisioned rule author or named owner capability is required."})
+                if app.provider.name != "trusted-proxy" or capability not in user.get(
+                    "rule_roles", []
+                ):
+                    return self._json(
+                        403,
+                        {
+                            "error": "A provisioned rule author or named owner capability is required."
+                        },
+                    )
             if app.law is None:
                 return self._json(503, {"error": "The law store is not loaded."})
             rules = app.law.rules
@@ -1658,20 +2320,50 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     day = datetime.now(UTC).date().isoformat()
                     if body is None:
                         if len(parts) == 3:
-                            pairs = [_guard_rulecard_dict(app.law, c, day, app.guard_telemetry) for c in rules.cards()]
-                            return self._json(200, {"cards": [p[0] for p in pairs], "output_guard": merge_guard_statuses([p[1] for p in pairs], telemetry=app.guard_telemetry)})
+                            pairs = [
+                                _guard_rulecard_dict(app.law, c, day, app.guard_telemetry)
+                                for c in rules.cards()
+                            ]
+                            return self._json(
+                                200,
+                                {
+                                    "cards": [p[0] for p in pairs],
+                                    "output_guard": merge_guard_statuses(
+                                        [p[1] for p in pairs], telemetry=app.guard_telemetry
+                                    ),
+                                },
+                            )
                         if len(parts) == 4 and parts[3] == "reviews":
-                            return self._json(200, _guard_rule_reviews_payload(rules.reviews(), app.guard_telemetry, day))
+                            return self._json(
+                                200,
+                                _guard_rule_reviews_payload(
+                                    rules.reviews(), app.guard_telemetry, day
+                                ),
+                            )
                         if len(parts) == 4:
                             history = rules.history(parts[3])
                             if not history:
                                 return self._json(404, {"error": "Card not found."})
-                            pairs = [_guard_rulecard_dict(app.law, c, day, app.guard_telemetry) for c in history]
-                            return self._json(200, {"versions": [p[0] for p in pairs], "active_version": rules.is_active(parts[3]), "output_guard": merge_guard_statuses([p[1] for p in pairs], telemetry=app.guard_telemetry)})
+                            pairs = [
+                                _guard_rulecard_dict(app.law, c, day, app.guard_telemetry)
+                                for c in history
+                            ]
+                            return self._json(
+                                200,
+                                {
+                                    "versions": [p[0] for p in pairs],
+                                    "active_version": rules.is_active(parts[3]),
+                                    "output_guard": merge_guard_statuses(
+                                        [p[1] for p in pairs], telemetry=app.guard_telemetry
+                                    ),
+                                },
+                            )
                     elif len(parts) == 3:
                         allowed = {"card_id", *rulecards.FIELDS}
                         if set(body) - allowed:
-                            raise ValueError("Only card fields are accepted; authority is server-derived.")
+                            raise ValueError(
+                                "Only card fields are accepted; authority is server-derived."
+                            )
                         owner = body.get("approver")
                         if not isinstance(owner, str):
                             raise ValueError("approver must be a provisioned staff email.")
@@ -1681,33 +2373,71 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                             # An Entra-derived identity names one tenant object id; it cannot equal any staff email.
                             person = dict(email=owner, role=projection.STAFF_ROLES[0])
                         if not person or person.get("role") not in projection.STAFF_ROLES:
-                            raise ValueError("approver must be a provisioned staff email or an Entra staff identity.")
+                            raise ValueError(
+                                "approver must be a provisioned staff email or an Entra staff identity."
+                            )
                         fields = {k: v for k, v in body.items() if k != "card_id"}
                         fields["approver"] = person["email"].strip().lower()
                         cid = body.get("card_id")
                         cid = cid.strip() if isinstance(cid, str) else cid
-                        if identity.is_entra(user) and not identity.link(app.store, user, strict=True):
+                        if identity.is_entra(user) and not identity.link(
+                            app.store, user, strict=True
+                        ):
                             raise rulecards.RuleError("identity continuity is unavailable")
-                        version = rules.propose(cid, user["email"].strip().lower(), rulecards.AUTHOR, **fields)
-                        pairs = [_guard_rulecard_dict(app.law, c, day, app.guard_telemetry) for c in rules.history(cid)]
-                        return self._json(201, {"version": version, "versions": [p[0] for p in pairs], "output_guard": merge_guard_statuses([p[1] for p in pairs], telemetry=app.guard_telemetry)})
+                        version = rules.propose(
+                            cid, user["email"].strip().lower(), rulecards.AUTHOR, **fields
+                        )
+                        pairs = [
+                            _guard_rulecard_dict(app.law, c, day, app.guard_telemetry)
+                            for c in rules.history(cid)
+                        ]
+                        return self._json(
+                            201,
+                            {
+                                "version": version,
+                                "versions": [p[0] for p in pairs],
+                                "output_guard": merge_guard_statuses(
+                                    [p[1] for p in pairs], telemetry=app.guard_telemetry
+                                ),
+                            },
+                        )
                     elif len(parts) == 6:
                         if set(body) - {"note"}:
-                            raise ValueError("Only note is accepted; authority and event dates are server-derived.")
+                            raise ValueError(
+                                "Only note is accepted; authority and event dates are server-derived."
+                            )
                         cid, version, action = parts[3], int(parts[4]), parts[5]
-                        actions = {"approve": rules.approve, "activate": rules.activate, "hold": rules.hold,
-                                   "release": rules.release, "retire": rules.retire}
+                        actions = {
+                            "approve": rules.approve,
+                            "activate": rules.activate,
+                            "hold": rules.hold,
+                            "release": rules.release,
+                            "retire": rules.retire,
+                        }
                         if action not in actions or not 1 <= version <= 2147483647:
                             return self._json(404, {"error": "Rule action not found."})
-                        if identity.is_entra(user) and not identity.link(app.store, user, strict=True):
+                        if identity.is_entra(user) and not identity.link(
+                            app.store, user, strict=True
+                        ):
                             raise rulecards.RuleError("identity continuity is unavailable")
                         args = (cid, version, user["email"].strip().lower(), rulecards.OWNER)
                         if action == "hold":
                             rules.hold(*args, note=body.get("note"))
                         else:
                             actions[action](*args)
-                        pairs = [_guard_rulecard_dict(app.law, c, day, app.guard_telemetry) for c in rules.history(cid)]
-                        return self._json(200, {"versions": [p[0] for p in pairs], "output_guard": merge_guard_statuses([p[1] for p in pairs], telemetry=app.guard_telemetry)})
+                        pairs = [
+                            _guard_rulecard_dict(app.law, c, day, app.guard_telemetry)
+                            for c in rules.history(cid)
+                        ]
+                        return self._json(
+                            200,
+                            {
+                                "versions": [p[0] for p in pairs],
+                                "output_guard": merge_guard_statuses(
+                                    [p[1] for p in pairs], telemetry=app.guard_telemetry
+                                ),
+                            },
+                        )
             except rulecards.RuleError as e:
                 return self._json(409, {"error": str(e)})
             except ValueError as e:
@@ -1728,28 +2458,60 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     c.current_user(user)
                     demo = ai_registry.demo_activation_honoured(CHAT_TASK)
                     dec = c.privacy.decision()
-                    return self._json(200, {
-                        "warning": CHAT_WARNING, "retention": dec["retention"],
-                        "storage_approved": dec["approved"],
-                        "provider_position": dec["provider_position"],
-                        "activation": "demo-only" if demo else "disabled; approval evidence required",
-                        "demo_activation": demo,
-                        "demo_disclaimer": (ai_registry.DEMO_ACTIVATION["disclaimer"] + (" AI answers are on hold: an open suspension covers AI work, so replies use rules only." if s.continuity_block(CHAT_TASK) else "")) if demo else None,
-                        "role_limits": all_role_limits(), "your_role_limits": role_limits(c.current_user(user).get("role")),
-                        "output_guard": app.guard_telemetry.snapshot(),
-                        "limits": {"calls_per_turn": 1, "calls_per_request": 1, "retries": 0, "output_tokens": 600,
-                                   "turns_per_thread": MAX_THREAD_TURNS,
-                                   "context_chars": MAX_INPUT_CHARS, "history_chars": MAX_HISTORY_CHARS,
-                                   "memory_used": False, "memory_caps": dict(MEMORY_CAPS), "agent_depth": AGENT_DEPTH,
-                                   "calls_per_request_basis": CALLS_PER_REQUEST_BASIS, "authority": "engineering caps, not spend authorization"}})
+                    return self._json(
+                        200,
+                        {
+                            "warning": CHAT_WARNING,
+                            "retention": dec["retention"],
+                            "storage_approved": dec["approved"],
+                            "provider_position": dec["provider_position"],
+                            "activation": "demo-only"
+                            if demo
+                            else "disabled; approval evidence required",
+                            "demo_activation": demo,
+                            "demo_disclaimer": (
+                                ai_registry.DEMO_ACTIVATION["disclaimer"]
+                                + (
+                                    " AI answers are on hold: an open suspension covers AI work, so replies use rules only."
+                                    if s.continuity_block(CHAT_TASK)
+                                    else ""
+                                )
+                            )
+                            if demo
+                            else None,
+                            "role_limits": all_role_limits(),
+                            "your_role_limits": role_limits(c.current_user(user).get("role")),
+                            "output_guard": app.guard_telemetry.snapshot(),
+                            "limits": {
+                                "calls_per_turn": 1,
+                                "calls_per_request": CALLS_PER_REQUEST,
+                                "retries": 1,
+                                "output_tokens": 600,
+                                "turns_per_thread": MAX_THREAD_TURNS,
+                                "context_chars": MAX_INPUT_CHARS,
+                                "history_chars": MAX_HISTORY_CHARS,
+                                "memory_used": False,
+                                "memory_caps": dict(MEMORY_CAPS),
+                                "agent_depth": AGENT_DEPTH,
+                                "calls_per_request_basis": CALLS_PER_REQUEST_BASIS,
+                                "authority": "engineering caps, not spend authorization",
+                            },
+                        },
+                    )
                 if parts and parts[0] == "regulatory":
                     self._regulatory_access(user)
                     if not post and parts == ["regulatory", "status"]:
-                        return self._json(200, {"label": "synthetic-demo", "enabled": True,
-                                               "privacy": app.regulatory.privacy_status(user),
-                                               "usage": app.regulatory.usage_status(user),
-                                               "output_guard": app.guard_telemetry.snapshot(),
-                                               "warning": CHAT_WARNING})
+                        return self._json(
+                            200,
+                            {
+                                "label": "synthetic-demo",
+                                "enabled": True,
+                                "privacy": app.regulatory.privacy_status(user),
+                                "usage": app.regulatory.usage_status(user),
+                                "output_guard": app.guard_telemetry.snapshot(),
+                                "warning": CHAT_WARNING,
+                            },
+                        )
                     if not post and parts == ["regulatory", "inbox"]:
                         return self._json(200, app.regulatory.inbox(user))
                     if not post and parts == ["regulatory", "usage"]:
@@ -1764,10 +2526,18 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         if parts[3] == "ask" and set(body) - {plain_language.FIELD} == {"content"}:
                             plain, body = plain_language.split_flag(body)
                             with app.law_lock:
-                                return self._json(200, plain_language.apply(
-                                    app.regulatory.ask(user, parts[2], body["content"]), plain, telemetry=app.guard_telemetry))
+                                return self._json(
+                                    200,
+                                    plain_language.apply(
+                                        app.regulatory.ask(user, parts[2], body["content"]),
+                                        plain,
+                                        telemetry=app.guard_telemetry,
+                                    ),
+                                )
                         if parts[3] == "doubt" and set(body) == {"turn"}:
-                            return self._json(200, app.regulatory.doubt(user, parts[2], body["turn"]))
+                            return self._json(
+                                200, app.regulatory.doubt(user, parts[2], body["turn"])
+                            )
                         raise ValueError("Only content for ask or turn for doubt is accepted.")
                     return self._json(404, {"error": "Regulatory chat route not found."})
                 if not post and parts == ["threads"]:
@@ -1776,8 +2546,13 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     trusted = app.provider.name == "trusted-proxy"
                     role = user["role"] if trusted else current["role"]
                     permitted = not trusted or "regulatory_chat" in user.get("rule_roles", [])
-                    threads = [t for t in threads if not t["title"].startswith(REGULATORY_TASK + ":")
-                               or permitted and t["owner_role"] == role]
+                    threads = [
+                        t
+                        for t in threads
+                        if not t["title"].startswith(REGULATORY_TASK + ":")
+                        or permitted
+                        and t["owner_role"] == role
+                    ]
                     return self._json(200, threads)
                 if not post and len(parts) == 2 and parts[0] == "threads":
                     current = c.current_user(user)
@@ -1791,7 +2566,13 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 if not post and parts == ["memory"]:
                     return self._json(200, c.privacy.list_memory(c.current_user(user)))
                 if not post and parts == ["memory", "status"]:
-                    return self._json(200, c.privacy.memory_status(c.current_user(user), (parse_qs(urlparse(self.path).query).get("task") or [""])[0]))
+                    return self._json(
+                        200,
+                        c.privacy.memory_status(
+                            c.current_user(user),
+                            (parse_qs(urlparse(self.path).query).get("task") or [""])[0],
+                        ),
+                    )
                 if post and parts == ["unstored-ask"]:
                     if set(body) - {"content", "skill", "case_id", plain_language.FIELD}:
                         app.panel.record_validation_refused(user)
@@ -1804,13 +2585,31 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     u = c.current_user(user)
                     if c.privacy.decision()["approved"]:
                         raise ValueError("Chat storage is approved. Use a chat thread.")
-                    return self._json(200, plain_language.apply(app.panel.ask_unstored(
-                        u, str(body.get("case_id") or ""), body.get("content"), skill=body.get("skill")), plain, telemetry=app.guard_telemetry))
+                    return self._json(
+                        200,
+                        plain_language.apply(
+                            app.panel.ask_unstored(
+                                u,
+                                str(body.get("case_id") or ""),
+                                body.get("content"),
+                                skill=body.get("skill"),
+                            ),
+                            plain,
+                            telemetry=app.guard_telemetry,
+                        ),
+                    )
                 if post and parts == ["threads"]:
                     u = c.current_user(user)
                     if body.get("case_id") and s.detail(body["case_id"], u) is None:
                         raise ChatNotFound("case")
-                    return self._json(200, {"id": c.privacy.start_thread(u, body.get("case_id", ""), body.get("task", ""))})
+                    return self._json(
+                        200,
+                        {
+                            "id": c.privacy.start_thread(
+                                u, body.get("case_id", ""), body.get("task", "")
+                            )
+                        },
+                    )
                 if post and len(parts) == 3 and parts[0] == "threads":
                     tid = parts[1]
                     try:
@@ -1845,16 +2644,30 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         if "skill" in body and body["skill"] is None:
                             app.panel.record_validation_refused(u, tid)
                             raise ValueError("Choose a listed skill or omit skill for legacy chat.")
-                        return self._json(200, plain_language.apply(
-                            app.panel.ask(u, tid, body.get("content"), skill=body.get("skill")), plain, telemetry=app.guard_telemetry))
+                        return self._json(
+                            200,
+                            plain_language.apply(
+                                app.panel.ask(u, tid, body.get("content"), skill=body.get("skill")),
+                                plain,
+                                telemetry=app.guard_telemetry,
+                            ),
+                        )
                     if parts[2] == "proposals":
                         # Proposal-only: the existing assistants path queues it for the independent review.
                         c.privacy._require()
                         t = s.chat_resume(u, tid)
                         if not t["case_id"]:
                             raise ValueError("Open the panel from a case to request a proposal.")
-                        p = app.assistants.invoke(u, str(body.get("capability") or ""), t["case_id"])
-                        s.chat_add_message(u, tid, "assistant", "Proposal requested. It needs a separate source check and role review before anything changes.", evidence=[p["id"]] if isinstance(p, dict) and p.get("id") else ())
+                        p = app.assistants.invoke(
+                            u, str(body.get("capability") or ""), t["case_id"]
+                        )
+                        s.chat_add_message(
+                            u,
+                            tid,
+                            "assistant",
+                            "Proposal requested. It needs a separate source check and role review before anything changes.",
+                            evidence=[p["id"]] if isinstance(p, dict) and p.get("id") else (),
+                        )
                         return self._json(202, p)
                     if parts[2] == "archive":
                         return self._json(200, s.chat_archive(u, tid))
@@ -1862,15 +2675,31 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         s.chat_delete(u, tid)
                         return self._json(200, {"ok": True})
                 if not post and parts == ["breakglass", "notices"]:
-                    return self._json(200, {"notices": c.access_notices(user), "disclaimer": DEMO_DISCLAIMER})
+                    return self._json(
+                        200, {"notices": c.access_notices(user), "disclaimer": DEMO_DISCLAIMER}
+                    )
                 if post and parts == ["memory"]:
-                    return self._json(200, {"id": c.privacy.add_memory(c.current_user(user), body.get("content", ""), task=str(body.get("task") or ""))})
+                    return self._json(
+                        200,
+                        {
+                            "id": c.privacy.add_memory(
+                                c.current_user(user),
+                                body.get("content", ""),
+                                task=str(body.get("task") or ""),
+                            )
+                        },
+                    )
                 if post and parts == ["memory", "opt-in"]:
                     c.privacy.opt_in(c.current_user(user), body.get("acknowledged"))
                     return self._json(200, {"ok": True})
                 if post and parts == ["memory", "opt-out"]:
                     return self._json(200, {"deleted": c.privacy.opt_out(c.current_user(user))})
-                if post and len(parts) == 3 and parts[0] == "memory" and parts[2] in ("edit", "delete"):
+                if (
+                    post
+                    and len(parts) == 3
+                    and parts[0] == "memory"
+                    and parts[2] in ("edit", "delete")
+                ):
                     u = c.current_user(user)
                     if parts[2] == "edit":
                         c.privacy.edit_memory(u, parts[1], body.get("content", ""))
@@ -1881,12 +2710,21 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     c.privacy.set_global(c.current_user(user), body.get("enabled") is True)
                     return self._json(200, {"ok": True})
                 if post and parts == ["memory", "task"]:
-                    c.privacy.set_task(c.current_user(user), str(body.get("task") or ""), body.get("enabled") is True)
+                    c.privacy.set_task(
+                        c.current_user(user),
+                        str(body.get("task") or ""),
+                        body.get("enabled") is True,
+                    )
                     return self._json(200, {"ok": True})
                 if post and parts == ["memory", "erase"]:
                     return self._json(200, {"erased": c.erase_memory(user)})
                 if post and parts == ["breakglass"]:
-                    return self._json(200, c.break_glass(user, body.get("target"), body.get("purpose"), body.get("minutes", 15)))
+                    return self._json(
+                        200,
+                        c.break_glass(
+                            user, body.get("target"), body.get("purpose"), body.get("minutes", 15)
+                        ),
+                    )
             except (ChatNotFound, LookupError):
                 return self._json(404, {"error": "Not found."})
             except (ChatForbidden, ChatNotApproved, PermissionError) as e:
@@ -1894,16 +2732,28 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
             except (ValueError, TypeError) as e:
                 return self._json(400, {"error": str(e)})
             except ConflictError:
-                return self._json(409, {"error": "Someone else changed this at the same moment. Reload and try again."})
+                return self._json(
+                    409,
+                    {
+                        "error": "Someone else changed this at the same moment. Reload and try again."
+                    },
+                )
             except Exception:
                 if parts and parts[0] == "regulatory":
                     logging.getLogger(__name__).exception("Synthetic regulatory chat unavailable")
-                    return self._json(503, {"error": "Regulatory chat failed. A stored turn or inbox receipt may already exist; reload before retrying. Use the independent human safety route."})
+                    return self._json(
+                        503,
+                        {
+                            "error": "Regulatory chat failed. A stored turn or inbox receipt may already exist; reload before retrying. Use the independent human safety route."
+                        },
+                    )
                 raise
             return self._json(404, {"error": "Not found."})
 
         def _regulatory_access(self, user):
-            if app.provider.name == "trusted-proxy" and "regulatory_chat" not in user.get("rule_roles", []):
+            if app.provider.name == "trusted-proxy" and "regulatory_chat" not in user.get(
+                "rule_roles", []
+            ):
                 raise ChatForbidden("A separately assigned RegulatoryChat capability is required.")
 
         def _forms(self, user, path, body):
@@ -1913,29 +2763,70 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     if body is None:
                         return self._json(200, {"schemas": forms.list_schemas(app.store, user)})
                     return self._json(201, forms.register_schema(app.store, user, body))
-                if len(parts) == 5 and parts[:2] == ["api", "form-schemas"] and parts[4] == "approval":
-                    if not isinstance(body, dict) or set(body) != {"evidence"} or not parts[3].isdigit():
+                if (
+                    len(parts) == 5
+                    and parts[:2] == ["api", "form-schemas"]
+                    and parts[4] == "approval"
+                ):
+                    if (
+                        not isinstance(body, dict)
+                        or set(body) != {"evidence"}
+                        or not parts[3].isdigit()
+                    ):
                         return self._json(400, {"error": "Send only the approval evidence text."})
-                    return self._json(200, forms.approve_schema(app.store, user, parts[2], int(parts[3]), body["evidence"]))
+                    return self._json(
+                        200,
+                        forms.approve_schema(
+                            app.store, user, parts[2], int(parts[3]), body["evidence"]
+                        ),
+                    )
                 if len(parts) == 7:
                     if not held_download_enabled(app.provider.name):
                         return self._json(404, {"error": "Not found."})
                     if not isinstance(body, dict) or body.get("draft_id") != unquote(parts[4]):
-                        return self._json(400, {"error": "Supply the saved Held export of this working review."})
+                        return self._json(
+                            400, {"error": "Supply the saved Held export of this working review."}
+                        )
                     saved = body if saved_export_ids_are_text(body) else {}
-                    checked = form_export.export_freshness(app.store, user, unquote(parts[2]), saved)
-                    return self._send(200, json.dumps(checked), "application/json; charset=utf-8", {"Cache-Control": "private, no-store"})
+                    checked = form_export.export_freshness(
+                        app.store, user, unquote(parts[2]), saved
+                    )
+                    return self._send(
+                        200,
+                        json.dumps(checked),
+                        "application/json; charset=utf-8",
+                        {"Cache-Control": "private, no-store"},
+                    )
                 if len(parts) == 6 and parts[5] == "proposal-freshness":
-                    return self._send(200, json.dumps(form_review.proposal_freshness(app.store, user, unquote(parts[2]), unquote(parts[4]))), "application/json; charset=utf-8", {"Cache-Control": "private, no-store"})
+                    return self._send(
+                        200,
+                        json.dumps(
+                            form_review.proposal_freshness(
+                                app.store, user, unquote(parts[2]), unquote(parts[4])
+                            )
+                        ),
+                        "application/json; charset=utf-8",
+                        {"Cache-Control": "private, no-store"},
+                    )
                 if len(parts) == 6:
                     if not held_download_enabled(app.provider.name):
                         return self._json(404, {"error": "Not found."})
-                    export = form_export.draft_export(app.store, user, unquote(parts[2]), unquote(parts[4]))
+                    export = form_export.draft_export(
+                        app.store, user, unquote(parts[2]), unquote(parts[4])
+                    )
                     if export.get("status") != "Held":
-                        return self._json(409, {"error": export.get("notice") or "The Held draft is unavailable."})
-                    return self._send(200, json.dumps(export), "application/json; charset=utf-8", {
-                        "Content-Disposition": f'attachment; filename="{HELD_EXPORT_FILENAME}"',
-                        "Cache-Control": "private, no-store"})
+                        return self._json(
+                            409, {"error": export.get("notice") or "The Held draft is unavailable."}
+                        )
+                    return self._send(
+                        200,
+                        json.dumps(export),
+                        "application/json; charset=utf-8",
+                        {
+                            "Content-Disposition": f'attachment; filename="{HELD_EXPORT_FILENAME}"',
+                            "Cache-Control": "private, no-store",
+                        },
+                    )
                 if parts[3] == "form-review":
                     if body is None:
                         view = form_review.view(app.store, user, parts[2])
@@ -1944,12 +2835,21 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         return self._json(200, view)
                     return self._json(201, form_review.action(app.store, user, parts[2], body))
                 if body is None:
-                    return self._json(200, {"batches": forms.list_candidates(app.store, user, parts[2])})
+                    return self._json(
+                        200, {"batches": forms.list_candidates(app.store, user, parts[2])}
+                    )
                 return self._json(201, forms.stage_candidates(app.store, user, parts[2], body))
             except DocumentStoreError:
-                return self._json(502, {"error": "The document store is unavailable. Reload before retrying; no approval or submission occurred."})
+                return self._json(
+                    502,
+                    {
+                        "error": "The document store is unavailable. Reload before retrying; no approval or submission occurred."
+                    },
+                )
             except ConflictError:
-                return self._json(409, {"error": "The form or source changed. Reload before retrying."})
+                return self._json(
+                    409, {"error": "The form or source changed. Reload before retrying."}
+                )
             except PermissionError as error:
                 return self._json(403, {"error": str(error)})
             except KeyError:
@@ -1957,23 +2857,52 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
             except ValueError as error:
                 return self._json(400, {"error": str(error)})
             except Exception as error:
-                logging.getLogger(__name__).error("Form operation failed (%s)", type(error).__name__)
-                return self._json(503, {"error": "Form storage failed. Reload before retrying; no approval or submission occurred."})
+                logging.getLogger(__name__).error(
+                    "Form operation failed (%s)", type(error).__name__
+                )
+                return self._json(
+                    503,
+                    {
+                        "error": "Form storage failed. Reload before retrying; no approval or submission occurred."
+                    },
+                )
 
         def _procurement(self, s, u, parts, body):
             """Package, capacity and work-order writes. Returns the refreshed list the screen shows."""
             controls.refuse_bulk(body)
             kind, rest = parts[1], parts[2:]
             if kind == "packages" and not rest:
-                s.create_package(u, body.get("name"), body.get("period_from"), body.get("period_to"), body.get("scope"), body.get("contract_ref"), body.get("contract_version"))
+                s.create_package(
+                    u,
+                    body.get("name"),
+                    body.get("period_from"),
+                    body.get("period_to"),
+                    body.get("scope"),
+                    body.get("contract_ref"),
+                    body.get("contract_version"),
+                )
             elif kind == "packages" and len(rest) == 2 and rest[1] == "rescope":
                 s.rescope_package(u, rest[0], body.get("scope"), body.get("reason"))
             elif kind == "packages" and len(rest) == 2 and rest[1] == "capacity":
-                s.set_capacity(u, rest[0], body.get("contractor"), body.get("offered"), body.get("committed"), body.get("evidence", ""), body.get("details"))
+                s.set_capacity(
+                    u,
+                    rest[0],
+                    body.get("contractor"),
+                    body.get("offered"),
+                    body.get("committed"),
+                    body.get("evidence", ""),
+                    body.get("details"),
+                )
             elif kind == "packages" and len(rest) == 2 and rest[1] == "consultation":
                 s.record_consultation(u, rest[0], body)
             elif kind == "workorders" and not rest:
-                s.issue_work_order(u, body.get("package"), body.get("case_id"), body.get("scope", ""), body.get("resident_bindings"))
+                s.issue_work_order(
+                    u,
+                    body.get("package"),
+                    body.get("case_id"),
+                    body.get("scope", ""),
+                    body.get("resident_bindings"),
+                )
             elif kind == "workorders" and len(rest) == 2 and rest[1] in WO_ACTIONS:
                 WO_ACTIONS[rest[1]](s, u, rest[0], body)
             else:
@@ -1982,7 +2911,10 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 return dict(packages=s.list_packages(u), work_orders=s.list_work_orders(u))
             except Exception as error:
                 from zava_forward.core.appointments import AppointmentCommittedError
-                raise AppointmentCommittedError("The procurement change committed. Reload its history; do not repeat it.") from error
+
+                raise AppointmentCommittedError(
+                    "The procurement change committed. Reload its history; do not repeat it."
+                ) from error
 
         def do_POST(self):
             url = urlparse(self.path)
@@ -1994,17 +2926,33 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 if url.path in ("/api/bulk-edits/preview", "/api/bulk-edits/apply"):
                     actor = self._user()
                     if actor:
-                        app.store.audit(actor["email"], "bulk_edit_rejected", "-", "Malformed bulk request object.")
-                if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() == "application/x-www-form-urlencoded":
-                    return self._json(400, {"error": "This form needs scripts turned on to send. Nothing was recorded; turn scripts on and try again, or use the manual route."})
+                        app.store.audit(
+                            actor["email"],
+                            "bulk_edit_rejected",
+                            "-",
+                            "Malformed bulk request object.",
+                        )
+                if (self.headers.get("Content-Type") or "").split(";")[
+                    0
+                ].strip().lower() == "application/x-www-form-urlencoded":
+                    return self._json(
+                        400,
+                        {
+                            "error": "This form needs scripts turned on to send. Nothing was recorded; turn scripts on and try again, or use the manual route."
+                        },
+                    )
                 return self._json(400, {"error": "Could not read that."})
             if url.path == "/api/login":
                 if not hasattr(app.provider, "login"):
-                    return self._json(404, {"error": "Sign-in is handled by your organisation's single sign-on."})
+                    return self._json(
+                        404, {"error": "Sign-in is handled by your organisation's single sign-on."}
+                    )
                 tok = app.provider.login(body.get("email"), body.get("password"))
                 if not tok:
                     return self._json(401, {"error": "Email or password not recognised."})
-                ck = f"zf_session={tok}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800" + ("; Secure" if os.environ.get("ZF_SECURE_COOKIE") else "")
+                ck = f"zf_session={tok}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800" + (
+                    "; Secure" if os.environ.get("ZF_SECURE_COOKIE") else ""
+                )
                 return self._json(200, {"ok": True}, {"Set-Cookie": ck})
             u = self._user()
             if not u:
@@ -2012,7 +2960,12 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
             if app.provider.name == "trusted-proxy" and self.headers.get("X-ZF-CSRF") != "1":
                 return self._json(403, {"error": "Missing request header."})
             if u.get("view_only") and url.path != "/api/logout":
-                return self._json(403, {"error": "Administrator access shows every option but changes nothing; a staff role is needed to act."})
+                return self._json(
+                    403,
+                    {
+                        "error": "Administrator access shows every option but changes nothing; a staff role is needed to act."
+                    },
+                )
             if simulator_admin.handles(url.path):
                 return self._json(*simulator_admin.handle(app.store, u, "POST", url.path, body))
             if url.path == "/api/logout":
@@ -2021,16 +2974,29 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         print("auth flow: account-switch-requested", flush=True)
                     else:
                         print("auth flow: sign-out-requested", flush=True)
-                return self._json(200, app.provider.logout_response(switch=body.get("switchAccount") is True), {"Set-Cookie": "zf_session=; Max-Age=0; Path=/"})
+                return self._json(
+                    200,
+                    app.provider.logout_response(switch=body.get("switchAccount") is True),
+                    {"Set-Cookie": "zf_session=; Max-Age=0; Path=/"},
+                )
             s = app.store
             if not projection.allowed(u, "post", "POST"):
                 turn = url.path.strip("/").split("/")
-                if len(turn) == 5 and turn[:3] == ["api", "chat", "threads"] and turn[4] in ("messages", "ask"):
+                if (
+                    len(turn) == 5
+                    and turn[:3] == ["api", "chat", "threads"]
+                    and turn[4] in ("messages", "ask")
+                ):
                     app.panel.record_rejected(u, turn[3])
                 if turn == ["api", "chat", "unstored-ask"]:
                     app.panel.record_rejected_unstored(u)
                 if url.path in ("/api/bulk-edits/preview", "/api/bulk-edits/apply"):
-                    s.audit(u["email"], "bulk_edit_rejected", "-", "Role cannot use administrative bulk edits.")
+                    s.audit(
+                        u["email"],
+                        "bulk_edit_rejected",
+                        "-",
+                        "Role cannot use administrative bulk edits.",
+                    )
                 return self._json(403, {"error": "Your role does not include this."})
             if url.path.startswith("/api/law/alerts/") or url.path.startswith("/api/law/checks/"):
                 return self._rule_alerts(u, url.path, body)
@@ -2041,29 +3007,63 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
             if url.path.startswith("/api/chat"):
                 return self._chat(u, url.path, body)
             parts = url.path.strip("/").split("/")
-            if url.path == "/api/form-schemas" or (
-                    len(parts) == 5 and parts[:2] == ["api", "form-schemas"] and parts[4] == "approval") or (
-                    len(parts) == 4 and parts[:2] == ["api", "cases"]
-                    and parts[3] in ("form-candidates", "form-review")) or (
-                    len(parts) == 7 and parts[:2] == ["api", "cases"]
-                    and parts[3] == "form-review" and parts[5:] == ["held-export", "freshness"]):
+            if (
+                url.path == "/api/form-schemas"
+                or (
+                    len(parts) == 5
+                    and parts[:2] == ["api", "form-schemas"]
+                    and parts[4] == "approval"
+                )
+                or (
+                    len(parts) == 4
+                    and parts[:2] == ["api", "cases"]
+                    and parts[3] in ("form-candidates", "form-review")
+                )
+                or (
+                    len(parts) == 7
+                    and parts[:2] == ["api", "cases"]
+                    and parts[3] == "form-review"
+                    and parts[5:] == ["held-export", "freshness"]
+                )
+            ):
                 return self._forms(u, url.path, body)
             try:
                 if url.path == "/api/ranking/publish":
-                    from zava_forward.core.ranking_publication import ArchiveWriteUncertainError, DurabilityUnconfirmedError
+                    from zava_forward.core.ranking_publication import (
+                        ArchiveWriteUncertainError,
+                        DurabilityUnconfirmedError,
+                    )
+
                     try:
                         return self._json(200, s.publish_ranking_snapshot(u))
                     except ArchiveWriteUncertainError:
-                        return self._json(409, {"error": "The ranking record may or may not be stored: the archive did not confirm the write and nothing was rolled back. It has been audited as unconfirmed; publish again to confirm it, or ask a named owner to check the archive before relying on it.",
-                                                "outcome": "committed_unconfirmed"})
+                        return self._json(
+                            409,
+                            {
+                                "error": "The ranking record may or may not be stored: the archive did not confirm the write and nothing was rolled back. It has been audited as unconfirmed; publish again to confirm it, or ask a named owner to check the archive before relying on it.",
+                                "outcome": "committed_unconfirmed",
+                            },
+                        )
                     except DurabilityUnconfirmedError:
-                        return self._json(409, {"error": "The ranking record was written but its archive folder could not be confirmed as durable. It has been audited as unconfirmed; ask a named owner to check the archive before relying on it.",
-                                                "outcome": "committed_unconfirmed"})
+                        return self._json(
+                            409,
+                            {
+                                "error": "The ranking record was written but its archive folder could not be confirmed as durable. It has been audited as unconfirmed; ask a named owner to check the archive before relying on it.",
+                                "outcome": "committed_unconfirmed",
+                            },
+                        )
                 if url.path == "/api/exceptions/recovery":
                     try:
-                        return self._json(200, s.request_exception_recovery(
-                            u, exception_register.staff_from_env(os.environ),
-                            body.get("key"), body.get("action"), body.get("reason")))
+                        return self._json(
+                            200,
+                            s.request_exception_recovery(
+                                u,
+                                exception_register.staff_from_env(os.environ),
+                                body.get("key"),
+                                body.get("action"),
+                                body.get("reason"),
+                            ),
+                        )
                     except PermissionError as e:
                         return self._json(403, {"error": str(e)})
                     except ValueError as e:
@@ -2074,35 +3074,72 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     return self._json(200, s.bulk_edit_apply(u, body))
                 if url.path == "/api/handoffs/escalate-overdue":
                     if u["role"] not in MANAGER_ROLES:
-                        raise PermissionError("Only a programme manager can escalate overdue handoffs.")
+                        raise PermissionError(
+                            "Only a programme manager can escalate overdue handoffs."
+                        )
                     limit = _parse_max_age_hours(body.get("max_age_hours"))
                     as_of_raw = body.get("as_of")
                     if as_of_raw is not None and not isinstance(as_of_raw, str):
                         raise ValueError("Ageing needs an as-of time with a timezone.")
                     from zava_forward.core.sqlstore import CommittedReloadError
+
                     try:
-                        return self._json(200, s.escalate_overdue_handoffs(
-                            u,
-                            as_of=as_of_raw or None,
-                            max_age_hours=limit,
-                            reason=body.get("reason"),
-                        ))
+                        return self._json(
+                            200,
+                            s.escalate_overdue_handoffs(
+                                u,
+                                as_of=as_of_raw or None,
+                                max_age_hours=limit,
+                                reason=body.get("reason"),
+                            ),
+                        )
                     except CommittedReloadError as error:
                         return self._json(409, {"error": str(error), "outcome": "committed"})
                 if len(parts) == 4 and parts[:2] == ["api", "assistants"] and parts[3] == "invoke":
                     return self._json(202, app.assistants.invoke(u, parts[2], body.get("case_id")))
-                if url.path in ("/api/assistants/simulation/quality/observe", "/api/assistants/simulation/quality/request"):
+                if url.path in (
+                    "/api/assistants/simulation/quality/observe",
+                    "/api/assistants/simulation/quality/request",
+                ):
                     return self._json(200, app.simulation_act(u, url.path.rsplit("/", 1)[1]))
                 if url.path == "/api/assistants/releases":
                     return self._json(201, app.assistants.record_release(u, body))
-                if len(parts) == 5 and parts[:3] == ["api", "assistants", "releases"] and parts[4] in ("suspend", "revoke"):
-                    return self._json(200, app.assistants.change_release(
-                        u, parts[3], "suspended" if parts[4] == "suspend" else "revoked", body.get("reason")))
-                if len(parts) == 5 and parts[:3] == ["api", "assistants", "proposals"] and parts[4] == "review":
-                    return self._json(200, app.assistants.review(
-                        u, parts[3], body.get("action"), body.get("revision"), body.get("note", ""),
-                        body.get("output"), body.get("source_verified", False)))
-                if len(parts) == 5 and parts[:3] == ["api", "assistants", "proposals"] and parts[4] == "challenge":
+                if (
+                    len(parts) == 5
+                    and parts[:3] == ["api", "assistants", "releases"]
+                    and parts[4] in ("suspend", "revoke")
+                ):
+                    return self._json(
+                        200,
+                        app.assistants.change_release(
+                            u,
+                            parts[3],
+                            "suspended" if parts[4] == "suspend" else "revoked",
+                            body.get("reason"),
+                        ),
+                    )
+                if (
+                    len(parts) == 5
+                    and parts[:3] == ["api", "assistants", "proposals"]
+                    and parts[4] == "review"
+                ):
+                    return self._json(
+                        200,
+                        app.assistants.review(
+                            u,
+                            parts[3],
+                            body.get("action"),
+                            body.get("revision"),
+                            body.get("note", ""),
+                            body.get("output"),
+                            body.get("source_verified", False),
+                        ),
+                    )
+                if (
+                    len(parts) == 5
+                    and parts[:3] == ["api", "assistants", "proposals"]
+                    and parts[4] == "challenge"
+                ):
                     return self._json(200, app.assistants.challenge(u, parts[3], body))
                 if url.path == "/api/time/acknowledge":
                     ver = app.time.acknowledge(u)
@@ -2112,42 +3149,73 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     if u["role"] not in MANAGER_ROLES:
                         raise PermissionError("Only a manager can request the enabling action.")
                     refs = app.time.request_enable(u)
-                    s.audit(u["email"], "time_capture_enable_requested", "-", f"as {u['role']}; DPIA {refs['dpia_ref']}; consultation {refs['consultation_ref']}; notice {refs['notice_ref']}")
+                    s.audit(
+                        u["email"],
+                        "time_capture_enable_requested",
+                        "-",
+                        f"as {u['role']}; DPIA {refs['dpia_ref']}; consultation {refs['consultation_ref']}; notice {refs['notice_ref']}",
+                    )
                     return self._json(200, app.time.status(u))
                 if url.path == "/api/time/enable":
                     if u["role"] not in MANAGER_ROLES:
                         raise PermissionError("Only a manager can take the enabling action.")
                     refs = app.time.activate(u)
-                    s.audit(u["email"], "time_capture_enabled", "-", f"requested by {refs['requested_by']} ({refs['requested_role']}), enabled as {u['role']}; DPIA {refs['dpia_ref']}; consultation {refs['consultation_ref']}; notice {refs['notice_ref']}")
+                    s.audit(
+                        u["email"],
+                        "time_capture_enabled",
+                        "-",
+                        f"requested by {refs['requested_by']} ({refs['requested_role']}), enabled as {u['role']}; DPIA {refs['dpia_ref']}; consultation {refs['consultation_ref']}; notice {refs['notice_ref']}",
+                    )
                     return self._json(200, app.time.status(u))
                 if url.path == "/api/time":
                     s._case(body.get("case_id"))
-                    app.time.record(u, body.get("case_id"), body.get("minutes"), body.get("activity"))
+                    app.time.record(
+                        u, body.get("case_id"), body.get("minutes"), body.get("activity")
+                    )
                     return self._json(200, {"ok": True})
                 if url.path == "/api/ledger/digest":
                     if u["role"] not in MANAGER_ROLES:
                         raise PermissionError("Only a manager can write a ledger digest.")
-                    return self._json(200, {"written": os.path.basename(s.write_digest()), "report": s.verify_ledger()})
+                    return self._json(
+                        200,
+                        {
+                            "written": os.path.basename(s.write_digest()),
+                            "report": s.verify_ledger(),
+                        },
+                    )
                 if parts[:2] == ["api", "continuity"] and len(parts) == 3 and parts[2] == "suspend":
                     from zava_forward.core.continuity import IncidentCommittedError
+
                     try:
                         result = s.suspend(u, body)
                     except IncidentCommittedError as error:
                         return self._json(409, {"error": str(error), "outcome": "committed"})
                     return self._json(200, result)
-                if parts[:2] == ["api", "continuity"] and len(parts) == 3 and parts[2] in CONTINUITY_ACTIONS:
+                if (
+                    parts[:2] == ["api", "continuity"]
+                    and len(parts) == 3
+                    and parts[2] in CONTINUITY_ACTIONS
+                ):
                     from zava_forward.core.continuity import IncidentCommittedError
+
                     try:
                         if parts[2] == "restart-decide":
-                            result = s.restart_decide(u, body, trusted_route=app.provider.name == "trusted-proxy")
+                            result = s.restart_decide(
+                                u, body, trusted_route=app.provider.name == "trusted-proxy"
+                            )
                         else:
                             result = getattr(s, CONTINUITY_ACTIONS[parts[2]])(u, body)
                     except IncidentCommittedError as error:
                         return self._json(409, {"error": str(error), "outcome": "committed"})
                     return self._json(200, result)
-                if parts[:2] == ["api", "governance"] and len(parts) == 3 and parts[2] in GOVERNANCE_ACTIONS:
+                if (
+                    parts[:2] == ["api", "governance"]
+                    and len(parts) == 3
+                    and parts[2] in GOVERNANCE_ACTIONS
+                ):
                     if parts[2] == "evidence-record":
                         from zava_forward.core.governance import GovernanceCommittedError
+
                         try:
                             result = s.rai_evidence_record(u, body)
                         except GovernanceCommittedError as error:
@@ -2155,9 +3223,16 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         try:
                             encoded = json.dumps(result)
                         except Exception:
-                            logging.getLogger(__name__).exception("RAI claim persisted; response encoding failed")
-                            return self._json(409, {"error": "The claim was recorded. Reload and reconcile its event reference before another action.",
-                                                    "outcome": "committed"})
+                            logging.getLogger(__name__).exception(
+                                "RAI claim persisted; response encoding failed"
+                            )
+                            return self._json(
+                                409,
+                                {
+                                    "error": "The claim was recorded. Reload and reconcile its event reference before another action.",
+                                    "outcome": "committed",
+                                },
+                            )
                         return self._send(200, encoded)
                     return self._json(200, getattr(s, GOVERNANCE_ACTIONS[parts[2]])(u, body))
                 if url.path == "/api/import-check":
@@ -2165,7 +3240,9 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         try:
                             data = base64.b64decode(body["xlsx_base64"], validate=True)
                         except (ValueError, TypeError):
-                            raise ValueError("We could not read that file. Choose an .xlsx or CSV file.")
+                            raise ValueError(
+                                "We could not read that file. Choose an .xlsx or CSV file."
+                            )
                         return self._json(200, s.import_check_workbook(body.get("name"), data))
                     return self._json(200, s.import_check(body.get("text", "")))
                 if url.path == "/api/ai/candidate-comparison":
@@ -2226,16 +3303,27 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     return self._json(200, comparison)
                 if url.path == "/api/ai/priority":
                     from zava_forward.core.sqlstore import CommittedReloadError
+
                     try:
                         return self._json(200, s.ai_priority(u, body.get("n", 5), body.get("mode")))
                     except CommittedReloadError as error:
                         return self._json(409, {"error": str(error), "outcome": "committed"})
                 if len(parts) == 5 and parts[:3] == ["api", "ai", "review"]:
-                    return self._json(200, s.review_ai(u, parts[3], parts[4], body.get("reason", ""), body.get("text")))
-                if len(parts) == 4 and parts[:2] == ["api", "workorders"] and parts[3] in staff_intake.ACTIONS:
+                    return self._json(
+                        200,
+                        s.review_ai(
+                            u, parts[3], parts[4], body.get("reason", ""), body.get("text")
+                        ),
+                    )
+                if (
+                    len(parts) == 4
+                    and parts[:2] == ["api", "workorders"]
+                    and parts[3] in staff_intake.ACTIONS
+                ):
                     return self._json(*staff_intake.handle(s, u, "POST", parts[2:], body))
                 if parts[:2] == ["api", "packages"] or parts[:2] == ["api", "workorders"]:
                     from zava_forward.core.appointments import AppointmentCommittedError
+
                     try:
                         result = self._procurement(s, u, parts, body)
                     except AppointmentCommittedError as error:
@@ -2243,16 +3331,25 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     try:
                         raw = json.dumps(result).encode("utf-8")
                     except Exception:
-                        return self._json(409, {
-                            "error": "The procurement change committed. Reload its history; do not repeat it.",
-                            "outcome": "committed",
-                        })
+                        return self._json(
+                            409,
+                            {
+                                "error": "The procurement change committed. Reload its history; do not repeat it.",
+                                "outcome": "committed",
+                            },
+                        )
                     return self._send(200, raw)
                 if len(parts) == 5 and parts[:3] == ["api", "ai", "priority"]:
                     from zava_forward.core.resident_decisions import ResidentCommittedError
                     from zava_forward.core.sqlstore import CommittedReloadError
+
                     try:
-                        return self._json(200, s.resolve_priority(u, parts[3], parts[4], body.get("reason", ""), body.get("items")))
+                        return self._json(
+                            200,
+                            s.resolve_priority(
+                                u, parts[3], parts[4], body.get("reason", ""), body.get("items")
+                            ),
+                        )
                     except (ResidentCommittedError, CommittedReloadError) as error:
                         return self._json(409, {"error": str(error), "outcome": "committed"})
                 if len(parts) == 4 and parts[:2] == ["api", "cases"]:
@@ -2303,13 +3400,21 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     with s.lock:
                         prior_stage = s._case(cid)["stage"]
                     if act == "call":
-                        s.log_call(u, cid, body.get("outcome"), body.get("note"), body.get("channel", "Phone"))
+                        s.log_call(
+                            u,
+                            cid,
+                            body.get("outcome"),
+                            body.get("note"),
+                            body.get("channel", "Phone"),
+                        )
                     elif act == "decision":
                         s.set_decision(u, cid, body.get("status"), body.get("note", ""))
                     elif act == "handover":
                         s.hand_over(u, cid, body.get("to"), body.get("note", ""), metadata=body)
                     elif act == "return":
-                        s.return_case(u, cid, body.get("to_stage"), body.get("reason"), metadata=body)
+                        s.return_case(
+                            u, cid, body.get("to_stage"), body.get("reason"), metadata=body
+                        )
                     elif act == "reopen":
                         s.reopen_case(u, cid, body.get("reason"), metadata=body)
                     elif act == "offer-handoff":
@@ -2330,9 +3435,23 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         s.home_case_record_version(u, cid, body)
                         return self._json(200, s.home_case_view(u, cid))
                     elif act == "hazard-raise":
-                        s.raise_hazard(u, cid, body.get("category"), body.get("priority"), body.get("note", ""), metadata=body)
+                        s.raise_hazard(
+                            u,
+                            cid,
+                            body.get("category"),
+                            body.get("priority"),
+                            body.get("note", ""),
+                            metadata=body,
+                        )
                     elif act == "hazard-refer":
-                        s.refer_hazard(u, cid, body.get("index"), body.get("to"), body.get("job"), metadata=body)
+                        s.refer_hazard(
+                            u,
+                            cid,
+                            body.get("index"),
+                            body.get("to"),
+                            body.get("job"),
+                            metadata=body,
+                        )
                     elif act == "hazard-receive":
                         s.receive_hazard(u, cid, body.get("index"), body.get("evidence"))
                     elif act == "hazard-accept":
@@ -2342,7 +3461,9 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     elif act == "hazard-repaired":
                         s.record_repair(u, cid, body.get("index"), body.get("evidence"))
                     elif act == "hazard-release":
-                        s.release_hazard(u, cid, body.get("index"), body.get("note", ""), body.get("evidence"))
+                        s.release_hazard(
+                            u, cid, body.get("index"), body.get("note", ""), body.get("evidence")
+                        )
                     elif act in QUALITY_ACTIONS:
                         QUALITY_ACTIONS[act](s, u, cid, body)
                     elif act == "advance":
@@ -2359,7 +3480,9 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                             raw = base64.b64decode(body.get("data", ""), validate=True)
                         except (binascii.Error, ValueError):
                             raise ValueError("Could not read that file.")
-                        s.add_document(u, cid, body.get("name"), body.get("kind"), raw, metadata=body)
+                        s.add_document(
+                            u, cid, body.get("name"), body.get("kind"), raw, metadata=body
+                        )
                     elif act == "rescan-doc":
                         return self._json(200, s.rescan_document(u, cid, body.get("id")))
                     elif act == "legal-hold":
@@ -2386,36 +3509,64 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     elif act == "resident":
                         from zava_forward.api import nomination_routes
                         from zava_forward.core.resident_decisions import ResidentCommittedError
+
                         action_name = body.get("action") if isinstance(body, dict) else None
-                        if isinstance(action_name, str) and action_name in nomination_routes.NOMINATION_ROUTE_ACTIONS:
-                            body = nomination_routes.build_route_action_payload(action_name, body, user=u)
+                        if (
+                            isinstance(action_name, str)
+                            and action_name in nomination_routes.NOMINATION_ROUTE_ACTIONS
+                        ):
+                            body = nomination_routes.build_route_action_payload(
+                                action_name, body, user=u
+                            )
                         try:
                             s.resident_action(u, cid, body)
                         except ResidentCommittedError as error:
                             return self._json(409, {"error": str(error), "outcome": "committed"})
                         try:
-                            detail = nomination_routes.project_case_nomination_routes(s.detail(cid, u), user=u)
+                            detail = nomination_routes.project_case_nomination_routes(
+                                s.detail(cid, u), user=u
+                            )
                             detail["rule_checks"] = app.check_case(cid, "data_change")
                         except Exception:
-                            logging.getLogger(__name__).exception("Resident record persisted; response projection failed")
-                            return self._json(409, {
-                                "error": "The resident change was recorded, but confirmation failed. Reload and reconcile its history before another action.",
-                                "outcome": "committed",
-                            })
+                            logging.getLogger(__name__).exception(
+                                "Resident record persisted; response projection failed"
+                            )
+                            return self._json(
+                                409,
+                                {
+                                    "error": "The resident change was recorded, but confirmation failed. Reload and reconcile its history before another action.",
+                                    "outcome": "committed",
+                                },
+                            )
                         try:
                             raw = json.dumps(detail).encode("utf-8")
                         except Exception:
-                            logging.getLogger(__name__).exception("Resident record persisted; response encoding failed")
-                            return self._json(409, {
-                                "error": "The resident change was recorded, but confirmation failed. Reload its history before another action.",
-                                "outcome": "committed",
-                            })
+                            logging.getLogger(__name__).exception(
+                                "Resident record persisted; response encoding failed"
+                            )
+                            return self._json(
+                                409,
+                                {
+                                    "error": "The resident change was recorded, but confirmation failed. Reload its history before another action.",
+                                    "outcome": "committed",
+                                },
+                            )
                         return self._send(200, raw)
                     elif act in ("finance", "grant", "technical"):
-                        getattr(s, {"finance": "finance_action", "grant": "grant_action", "technical": "technical_action",
-                                    "resident": "resident_action"}[act])(u, cid, body)
+                        getattr(
+                            s,
+                            {
+                                "finance": "finance_action",
+                                "grant": "grant_action",
+                                "technical": "technical_action",
+                                "resident": "resident_action",
+                            }[act],
+                        )(u, cid, body)
                     elif act == "funding-draft":
-                        return self._json(200, dict(s.detail(cid, u), ai=s.funding_draft(u, cid, body.get("mode"))))
+                        return self._json(
+                            200,
+                            dict(s.detail(cid, u), ai=s.funding_draft(u, cid, body.get("mode"))),
+                        )
                     elif act == "funding":
                         s.funding_step(u, cid, body.get("action"), body.get("text", ""), body=body)
                     elif act == "draft":
@@ -2425,18 +3576,31 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         return self._json(404, {"error": "Not found."})
                     detail = s.detail(cid, u)
                     detail["rule_checks"] = app.check_case(
-                        cid, "step_transition" if detail["stage"] != prior_stage else "data_change")
+                        cid, "step_transition" if detail["stage"] != prior_stage else "data_change"
+                    )
                     return self._json(200, detail)
             except quality.QualityOutcomeError as e:
                 return self._json(503, {"error": str(e), "outcome": "committed"})
             except DocumentStoreError:
-                return self._json(502, {"error": "The document store is not available. Try again shortly."})
+                return self._json(
+                    502, {"error": "The document store is not available. Try again shortly."}
+                )
             except ArchiveStorageError as e:
                 return self._json(503, {"error": str(e)})
             except ConflictError:
                 if url.path in ("/api/bulk-edits/preview", "/api/bulk-edits/apply"):
-                    return self._json(409, {"error": "Preview blocked, changed or already used. Request a fresh preview before applying."})
-                return self._json(409, {"error": "Someone else changed this at the same moment. Reload and try again."})
+                    return self._json(
+                        409,
+                        {
+                            "error": "Preview blocked, changed or already used. Request a fresh preview before applying."
+                        },
+                    )
+                return self._json(
+                    409,
+                    {
+                        "error": "Someone else changed this at the same moment. Reload and try again."
+                    },
+                )
             except GateError as e:
                 refusal = {"error": "Not ready yet.", "reasons": e.reasons}
                 if e.rules:
@@ -2451,15 +3615,26 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 return self._json(404, {"error": "Case not found."})
             except ValueError as e:
                 from zava_forward.core.nomination_route import HazardRouted
+
                 if isinstance(e, HazardRouted):
                     return self._json(400, dict(e.route, error=str(e)))
                 return self._json(400, {"error": str(e)})
             except Exception:
                 if url.path in ("/api/bulk-edits/preview", "/api/bulk-edits/apply"):
                     logging.getLogger(__name__).exception("Administrative bulk edit failed")
-                    return self._json(503, {"error": "Bulk edit failed; the outcome may be unknown. Reload case history and request a fresh preview before retrying."})
+                    return self._json(
+                        503,
+                        {
+                            "error": "Bulk edit failed; the outcome may be unknown. Reload case history and request a fresh preview before retrying."
+                        },
+                    )
                 if url.path.startswith("/api/assistants"):
-                    return self._json(503, {"error": "Assistant service unavailable; continue ordinary case work manually."})
+                    return self._json(
+                        503,
+                        {
+                            "error": "Assistant service unavailable; continue ordinary case work manually."
+                        },
+                    )
                 raise
             return self._json(404, {"error": "Not found."})
 
@@ -2511,7 +3686,9 @@ def _serve() -> None:
     if app.provider.name == "password" and not os.environ.get("ZF_PASSWORD"):
         print(f"Sign in with any staff email and the password {password}")
     app.assistants.start()
-    threading.Thread(target=_warm_report_evaluations, name="report-eval-warmup", daemon=True).start()
+    threading.Thread(
+        target=_warm_report_evaluations, name="report-eval-warmup", daemon=True
+    ).start()
     try:
         _Server((host, port), make_handler(app)).serve_forever()
     finally:

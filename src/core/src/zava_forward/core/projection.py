@@ -368,6 +368,12 @@ _BENIGN_VISIBILITY_TOKENS = frozenset(
         "sms",
         "in person",
         "waiting for the recorded next step",
+        "open",
+        "closed",
+        "pending",
+        "complete",
+        "in progress",
+        "not started",
     )
     + APPOINTMENT_STATUS
 )

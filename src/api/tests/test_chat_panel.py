@@ -627,13 +627,13 @@ class PanelTests(roles.Matrix):
     def test_status_reports_role_limits_and_bounds(self) -> None:
         status = self.api(ROLE, "/api/chat/status")[1]
         limits = status["limits"]
-        self.assertEqual((limits["calls_per_request"], limits["memory_used"]), (1, False))
+        self.assertEqual((limits["calls_per_request"], limits["memory_used"]), (2, False))
         self.assertEqual(
             (limits["context_chars"], limits["history_chars"]),
             (chat_panel.MAX_INPUT_CHARS, chat_panel.MAX_HISTORY_CHARS),
         )
         roles_report = status["role_limits"]
-        self.assertEqual(roles_report[ROLE]["calls_per_request"], 1)
+        self.assertEqual(roles_report[ROLE]["calls_per_request"], 2)
         self.assertEqual(status["your_role_limits"], roles_report[ROLE])
         for role in ("Contractor", "Application Administrator"):
             self.assertEqual(
@@ -648,11 +648,11 @@ class PanelTests(roles.Matrix):
         first = self.ask(tid)[1]
         receipt = first["consumption"]
         self.assertEqual(first["kind"], "answer")
-        self.assertEqual((receipt["calls_per_request"], receipt["memory_used"]), (1, False))
+        self.assertEqual((receipt["calls_per_request"], receipt["memory_used"]), (2, False))
         self.assertEqual(receipt["thread_turns_used"], 1)
         self.assertTrue(0 < receipt["context_chars"] <= receipt["context_limit_chars"])
         self.assertLessEqual(receipt["history_chars"], receipt["history_limit_chars"])
-        self.assertEqual(receipt["role_limits"]["calls_per_request"], 1)
+        self.assertEqual(receipt["role_limits"]["calls_per_request"], 2)
         with patch.object(chat_panel, "MAX_THREAD_TURNS", 2):
             self.assertEqual(self.ask(tid)[1]["kind"], "answer")
             self.prompts.clear()
@@ -880,7 +880,7 @@ class PanelTests(roles.Matrix):
             status = self.api(ROLE, "/api/chat/status")[1]
             self.assertTrue(status["retention"])
             self.assertEqual(status["limits"]["calls_per_turn"], 1)
-            self.assertEqual(status["limits"]["retries"], 0)
+            self.assertEqual(status["limits"]["retries"], 1)
             with patch.dict(os.environ, {k: "" for k in APPROVED}):
                 status = self.api(ROLE, "/api/chat/status")[1]
                 self.assertIs(status["storage_approved"], False)
@@ -1192,7 +1192,7 @@ class PanelTests(roles.Matrix):
         tid = self.thread()
         body = {"content": "Stage?", "skill": "general"}
         self.api(ROLE, f"/api/chat/threads/{tid}/ask", body)
-        limit = len(chat_panel.SYSTEM) + len(self.prompts[-1])
+        limit = len(chat_panel.SYSTEM) + len(self.prompts[0].split("\n\nValid citation ids:")[0])
         self.prompts.clear()
         tid = self.thread()
         with patch.object(chat_panel, "MAX_INPUT_CHARS", limit):
@@ -1396,12 +1396,12 @@ class DemoActivationGuardrailPersistenceTests(Base):
     def test_a_per_call_gate_stays_in_force(self) -> None:
         tid = self.thread_id()
         self.assert_model_answered(self.ask(tid=tid))
-        # The authority allows one call per request root: a second dispatch is held before the transport.
+        # The authority allows two calls per request root (one repair retry): a third dispatch is held.
         root = reference("one-request")
-        outcomes = [self.chat_dispatch(a, root)["outcome"] for a in ("first", "second")]
-        self.assertEqual(outcomes, ["returned", "financial-held"])
-        self.assertEqual(self.kinds().count("reserved"), 2)
-        self.assertEqual(len(self.sent), 2)
+        outcomes = [self.chat_dispatch(a, root)["outcome"] for a in ("first", "second", "third")]
+        self.assertEqual(outcomes, ["returned", "returned", "financial-held"])
+        self.assertEqual(self.kinds().count("reserved"), 3)
+        self.assertEqual(len(self.sent), 3)
         # The thread-turn limit is enforced before dispatch.
         before = len(self.sent)
         with patch.object(chat_panel, "MAX_THREAD_TURNS", 1):

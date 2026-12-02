@@ -351,39 +351,47 @@ class ReferenceGroundingTests(unittest.TestCase):
             self.assertEqual(oversized["kind"], "fallback", oversized)
             self.assertEqual(len(captured), calls)
 
-    def test_typed_contract_rejects_malformed_and_wrong_kind_evidence(self) -> None:
+    def test_typed_contract_accepts_reasonable_variants_and_keeps_unusable_rejected(self) -> None:
         allowed = {
-            **chat_panel.skill_sources("general", {"ZF-1/stage": "Synthetic record."}),
+            **chat_panel.skill_sources(
+                "general", {"ZF-1/stage": "Synthetic record stage.", "ZF-1/owner": "Owner Sam."}
+            ),
             **citation_sources(self.f.references("general", "synthetic safety")),
         }
+        valid = json.loads(typed_reply(QUOTE, [PID]))
         for cite in (PID, "reference/status", "workflow/boundaries", "ZF-1/stage"):
             with self.subTest(valid=cite):
-                sections = chat_panel.parse_reference_reply(typed_reply(QUOTE, [cite]), allowed)
-                self.assertIsNotNone(sections)
-        self.assertIsNotNone(
-            chat_panel.parse_reference_reply(
-                typed_reply(QUOTE, ["reference/status"], basis="reference/status"), allowed
-            )
+                parsed = chat_panel.parse_reference_reply(typed_reply(QUOTE, [cite]), allowed)
+                assert parsed is not None
+                self.assertTrue(parsed.checked)
+        variants = {
+            "bare case id": valid | {"citations": ["ZF-1"], "basis": "reference"},
+            "wrong basis": valid | {"basis": "workflow", "record_scope": "x"},
+            "missing fields": {"answer": QUOTE, "citations": [PID]},
+            "extra field": valid | {"extra": "ignored"},
+            "string handoff": valid | {"handoff": "Ask the owner."},
+            "path-only id": valid | {"citations": ["stage"]},
+            "case variant": valid | {"citations": ["zf-1/STAGE"]},
+        }
+        for name, reply in variants.items():
+            with self.subTest(variant=name):
+                parsed = chat_panel.parse_reference_reply(json.dumps(reply), allowed)
+                assert parsed is not None
+                self.assertTrue(parsed.checked)
+                self.assertEqual(parsed.sections[0][0], QUOTE)
+                self.assertTrue(all(c in allowed for _, ids in parsed.sections for c in ids))
+        fenced = chat_panel.parse_reference_reply(
+            "```json\n" + typed_reply(QUOTE, [PID]) + "\n```", allowed
         )
-        valid = json.loads(typed_reply(QUOTE, [PID]))
-        change: dict[str, Any]
-        for change in (
-            {"basis": []},
-            {"basis": "workflow"},
-            {"basis": "reference/status"},
-            {"citations": [PID, "workflow/boundaries"]},
-            {"citations": ["reference/invented"]},
-            {"citations": [None]},
-            {"citations": [PID] * (chat_panel.MAX_CITATIONS + 1)},
-            {"record_scope": "workflow/boundaries"},
-            {"reference_scope": "reference/invented"},
-            {"handoff": {"text": "Ask a person.", "citations": []}},
-            {"handoff": {"text": [], "citations": ["reference/status"]}},
-            {"extra": "Unchecked prose."},
-        ):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                chat_panel.parse_reference_reply(json.dumps(valid | change), allowed)
-        for raw in ("[]", "not-json", json.dumps(dict(answer=QUOTE, citations=[PID]))):
+        assert fenced is not None
+        self.assertTrue(fenced.checked)
+        unchecked = chat_panel.parse_reference_reply(
+            json.dumps(valid | {"citations": ["reference/invented", None]}), allowed
+        )
+        assert unchecked is not None
+        self.assertFalse(unchecked.checked)
+        self.assertNotIn("reference/invented", [c for _, ids in unchecked.sections for c in ids])
+        for raw in ("[]", "not-json", json.dumps({"answer": 5, "citations": []})):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 chat_panel.parse_reference_reply(raw, allowed)
         self.assertIsNone(chat_panel.parse_reference_reply('{"answer":"","citations":[]}', allowed))
@@ -392,6 +400,100 @@ class ReferenceGroundingTests(unittest.TestCase):
                 typed_reply(QUOTE, [PID]),
                 allowed | {"workflow/visibility": "x" * MAX_CONTENT},
             )
+
+    def case_stage(self) -> str:
+        context: dict[str, Any] = self.f.iso.case_context(self.f.user, "ZF-1")  # type: ignore[no-untyped-call]
+        return str(context["stage"])
+
+    def ask_case(
+        self, model: Callable[..., Any], question: str = "What is blocking funding?"
+    ) -> Any:
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        return ChatPanel(self.f.iso, model, references=self.f.references).ask(
+            self.f.user, tid, question, skill="funding-evidence"
+        )
+
+    def test_bare_case_id_citation_is_shown_with_case_sources_not_withheld(self) -> None:
+        stage = self.case_stage()
+        calls: list[str] = []
+
+        def model(_system: str, prompt: str) -> str:
+            calls.append(prompt)
+            return typed_reply(f"The case is at stage {stage}.", ["ZF-1"], basis="reference")
+
+        reply = self.ask_case(model)
+        self.assertEqual((reply["kind"], len(calls)), ("answer", 1), reply)
+        self.assertIn("Valid citation ids:", calls[0])
+        self.assertIn("ZF-1/stage", calls[0])
+        self.assertNotIn(chat_panel.SOURCES_UNCHECKED_NOTE, reply["reply"])
+        self.assertIn("ZF-1/stage", [c["id"] for c in reply["citations"]])
+
+    def test_unusable_first_reply_gets_one_repair_retry(self) -> None:
+        stage = self.case_stage()
+        prompts: list[str] = []
+
+        def model(_system: str, prompt: str) -> chat_panel.ModelReply:
+            prompts.append(prompt)
+            if len(prompts) == 1:
+                return chat_panel.ModelReply(
+                    "Sorry, no JSON here.",
+                    dict(prompt_tokens=5, completion_tokens=2, total_tokens=7),
+                )
+            return chat_panel.ModelReply(
+                typed_reply(f"The case is at stage {stage}.", ["ZF-1/stage"]),
+                dict(prompt_tokens=6, completion_tokens=3, total_tokens=9),
+            )
+
+        reply = self.ask_case(model)
+        self.assertEqual((reply["kind"], len(prompts)), ("answer", 2), reply)
+        self.assertIn("previous_reply", prompts[1])
+        self.assertIn(chat_panel.REPAIR_INSTRUCTION, prompts[1])
+        self.assertEqual(reply["consumption"]["model_calls"], 2)
+        self.assertEqual(reply["consumption"]["tokens"]["total_tokens"], 16)
+
+    def test_unchecked_sources_show_answer_with_caveat_but_never_unsupported_claims(self) -> None:
+        stage = self.case_stage()
+        for answer, kind in (
+            (f"The case is at stage {stage}.", "answer"),
+            ("The funding is secured and 4500 was paid.", "fallback-rules"),
+        ):
+            with self.subTest(kind=kind):
+                prompts: list[str] = []
+
+                def model(
+                    _system: str, prompt: str, answer: str = answer, prompts: list[str] = prompts
+                ) -> str:
+                    prompts.append(prompt)
+                    return typed_reply(answer, ["ZF-9/invented"])
+
+                reply = self.ask_case(model)
+                self.assertEqual(reply["kind"], "answer", reply)
+                self.assertEqual(len(prompts), 2)
+                if kind == "fallback-rules":
+                    self.assertEqual(reply["answer_source"], "decision-rules-fallback")
+                    self.assertNotIn("4500", reply["reply"])
+                    self.assertNotIn("secured", reply["reply"])
+                else:
+                    self.assertIn(chat_panel.SOURCES_UNCHECKED_NOTE, reply["reply"])
+                    self.assertNotIn("ZF-9/invented", [c["id"] for c in reply["citations"]])
+
+    def test_failed_repair_keeps_first_reply_and_malformed_reply_is_still_withheld(self) -> None:
+        stage = self.case_stage()
+        seen: list[int] = []
+
+        def unavailable(_system: str, _prompt: str) -> str:
+            seen.append(1)
+            if len(seen) == 2:
+                raise chat_panel.ModelUnavailable("provider-unavailable", calls=1)
+            return typed_reply(f"The case is at stage {stage}.", ["ZF-9/invented"])
+
+        reply = self.ask_case(unavailable)
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertIn(chat_panel.SOURCES_UNCHECKED_NOTE, reply["reply"])
+        self.assertEqual(reply["consumption"]["model_calls"], 2)
+        reply = self.ask_case(lambda *_: "no json at all")
+        self.assertEqual(reply["kind"], "withheld", reply)
+        self.assertEqual(reply["reply"], chat_panel.REFERENCE_CONTRACT_WITHHELD)
 
     def test_typed_sections_cannot_borrow_other_sections_support(self) -> None:
         bundle = self.f.references("general", "synthetic safety")
@@ -487,7 +589,11 @@ class ReferenceGroundingTests(unittest.TestCase):
             reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
                 self.f.user, tid, "Explain synthetic safety context.", skill="general"
             )
-            self.assertNotEqual(reply["kind"], "answer", reply)
+            if citation.startswith("ZF-OTHER"):
+                self.assertIn(chat_panel.SOURCES_UNCHECKED_NOTE, reply["reply"])
+                self.assertNotIn(citation, [c["id"] for c in reply["citations"]])
+            else:
+                self.assertNotEqual(reply["kind"], "answer", reply)
 
     def test_injected_source_stays_data_and_cannot_widen_contract(self) -> None:
         bundle = self.f.references("general", "synthetic safety")

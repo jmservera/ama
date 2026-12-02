@@ -50,7 +50,7 @@ const employeeChat = (() => {
     }
   }
   function limitsNote(limits) {
-    return `Limits for each question: ${limits.calls_per_turn} model call, ${limits.retries} retries, `
+    return `Limits for each question: ${limits.calls_per_turn} model call, ${limits.retries} repair retry when a reply cannot be matched to its sources, `
       + `up to ${limits.context_chars} characters of context and ${limits.history_chars} characters of your earlier questions, and ${limits.turns_per_thread} questions in one conversation. `
       + (limits.calls_per_request === undefined ? "" : `Most model calls for one request: ${limits.calls_per_request}. `)
       + (limits.agent_depth === undefined ? "" : `Assistant depth: ${limits.agent_depth}, a single assistant with no helper assistants. `)

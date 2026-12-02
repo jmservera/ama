@@ -16033,3 +16033,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [the evidence note](./research/2026-12-02-issue-2693-grounding-document-popup-evidence.md)
   with the per-criterion table and screenshots under `research/grounding-popup-2693/`.
+## [2026-12-02] add | Issue 2697 withheld assistant replies (Refs #2697)
+
+* Added [issue-2697-live-2026-12-02.md](./research/issue-2697-live-2026-12-02.md):
+  live reproduction, the rejected raw reply, ranked causes, the fix and the
+  per-criterion table. The post-fix live check awaits deployment.
