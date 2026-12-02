@@ -145,7 +145,8 @@ class CitationDisclosureTests(unittest.TestCase):
             "No supporting source was provided. Check with a person before relying on this reply.",
             WIDGET,
         )
-        self.assertIn("sources: (answer.citations || []).map(sourceLine)", CHAT)
+        self.assertIn("(answer.citations || []).map((citation) =>", CHAT)
+        self.assertIn("text: sourceLine(citation)", CHAT)
 
     def test_explicit_expanded_and_controls_state_is_declared_on_the_panel_disclosure(
         self,
