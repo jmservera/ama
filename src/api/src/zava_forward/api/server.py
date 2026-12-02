@@ -64,6 +64,7 @@ from zava_forward.core import sensor_map, sensor_review_draft, simulation_lane, 
 from zava_forward.core.ai import Ai, may_carry_captured_readings
 from zava_forward.core.assistants import Assistants
 from zava_forward.core.forecast_reads import ForecastTimeout
+from zava_forward.core.reference_grounding import document_references
 from zava_forward.core.chat_isolation import DEMO_DISCLAIMER, ChatForbidden, ChatIsolation
 from zava_forward.core.chat_privacy import ChatNotApproved, WARNING as CHAT_WARNING
 from zava_forward.core.chat_panel import (
@@ -238,6 +239,7 @@ class App:
         except simulation_lane.Unavailable as error:
             self.simulation_reason = error.code
         self.law = law
+        self.references = references
         # Constructed synthetic allowlist only: never homes=None and never live case binding.
         scenarios = sensor_scenarios.retrofit_exercise_scenarios()
         scenario_homes = sorted({str(x["rows"][0]["home_id"]) for x in scenarios})
@@ -3492,20 +3494,40 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     elif act == "retention-approve":
                         s.approve_retention_deletion(u, cid, body.get("id"))
                     elif act == "read-doc":
-                        return self._json(
-                            200,
-                            s.read_document(
-                                u,
-                                cid,
-                                body.get("id"),
-                                body.get("mode"),
-                                derivative=body.get("ai_derivative", body.get("derivative")),
-                                derivative_text=body.get("derivative_text"),
-                                necessity_exception=body.get("necessity_exception"),
+                        read = s.read_document(
+                            u,
+                            cid,
+                            body.get("id"),
+                            body.get("mode"),
+                            derivative=body.get("ai_derivative", body.get("derivative")),
+                            derivative_text=body.get("derivative_text"),
+                            necessity_exception=body.get("necessity_exception"),
+                        )
+                        kind = next(
+                            (
+                                d.get("kind")
+                                for d in (s.detail(cid, u) or {}).get("documents", [])
+                                if d.get("id") == body.get("id")
                             ),
+                            None,
+                        )
+                        return self._json(
+                            200, dict(read, references=document_references(app.references, kind))
                         )
                     elif act == "gap-check":
-                        return self._json(200, s.gap_check(u, cid))
+                        checked = s.gap_check(u, cid)
+                        return self._json(
+                            200,
+                            dict(
+                                checked,
+                                items=[
+                                    dict(
+                                        i, references=document_references(app.references, i["kind"])
+                                    )
+                                    for i in checked["items"]
+                                ],
+                            ),
+                        )
                     elif act == "resident":
                         from zava_forward.api import nomination_routes
                         from zava_forward.core.resident_decisions import ResidentCommittedError

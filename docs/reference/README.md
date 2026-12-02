@@ -103,6 +103,8 @@ The [issue 2697 note](./research/issue-2697-live-2026-12-02.md) records the with
 Employee assistant replies, their causes and the fix.
 The [issue 2697 grounding note](./research/issue-2697-grounding-2026-12-02.md) records the
 reference citations and receipt fields added to rules answers.
+The [issue 2705 note](./research/issue-2705-live-2026-12-02.md) records the case Documents
+tab changes: result placement, gap-check wording and official reference links.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,

@@ -2437,8 +2437,30 @@ function documentsPanel(c, id, refresh) {
     });
     return refresh(() => api(`/api/cases/${encodeURIComponent(id)}/upload`, { ...metadata, name: f.name, kind: documentKind, data }), submitted);
   };
-  const read = async (d) => {
+  const showOut = (row) => {
+    out.dataset.documentId = row.dataset.documentId;
+    row.append(out);
+  };
+  const reveal = () => {
+    out.setAttribute("tabindex", "-1");
+    out.setAttribute("aria-live", "polite");
+    out.focus();
+    out.scrollIntoView({ block: "nearest" });
+  };
+  const withLabel = (button, label) => { button?.setAttribute("aria-label", label); return button; };
+  const referenceLinks = (refs, kind) => {
+    const sources = refs?.sources || [];
+    if (!sources.length) return h("p", { class: "muted", "data-reference-links": "" }, `No saved official reference for ${kind} is available. Ask the named owner.`);
+    return h("div", { "data-reference-links": "" },
+      h("p", { class: "muted" }, `Official references for ${kind}:`),
+      h("ul", { class: "list" }, sources.map((r) => h("li", {}, `${r.title}. `,
+        withLabel(window.GroundingReader?.button(r.citation), `Read saved document: ${r.title}, for ${kind}`),
+        r.official_url ? h("a", { href: r.official_url, rel: "noopener" }, " Official source") : null))),
+      h("p", { class: "muted" }, refs.notice));
+  };
+  const read = async (d, row) => {
     if (!confirmCaseDraftReplacement(out)) return;
+    showOut(row);
     out.replaceChildren(h("p", { class: "muted" }, "Reading..."));
     app.dispatchEvent(new Event("ai-review-change"));
     try {
@@ -2451,12 +2473,14 @@ function documentsPanel(c, id, refresh) {
             text.textContent = replacement;
             text.setAttribute("aria-label", "Reviewed replacement document text");
           }
-        }));
+        }), referenceLinks(r.references, d.kind));
       app.dispatchEvent(new Event("ai-review-change"));
+      reveal();
     } catch (e) {
       const error = h("p", { class: "err", role: "alert" }, e.message);
       if (out.querySelector('[data-case-dirty="true"]')) out.append(error);
       else out.replaceChildren(error);
+      reveal();
     }
   };
   const gapOut = h("div", { role: "status", "aria-live": "polite", "data-gap-check": "" });
@@ -2466,11 +2490,12 @@ function documentsPanel(c, id, refresh) {
       const r = await api(`/api/cases/${encodeURIComponent(id)}/gap-check`, {});
       const rows = r.items.map((i) => h("li", {},
         `${i.kind}: ${i.status}${i.probability === null ? "" : `, probability ${i.probability.toFixed(2)}`}. `,
-        i.source ? h("a", { href: i.source.url }, `Source: ${i.source.name}`) : "No source document. A person checks."));
+        i.source ? h("a", { href: i.source.url }, `Source: ${i.source.name}`) : "No source document. A person checks.",
+        referenceLinks(i.references, i.kind)));
       gapOut.replaceChildren(
         h("p", { class: "muted" }, r.source === "decision"
-          ? `Source: Microsoft Decision model (${r.model}). Model calls: ${r.model_calls}. Unapproved. No record changed.`
-          : `Source: no model answer (${r.reason}). Model calls: ${r.model_calls}. ${r.manual_route}`),
+          ? `Source: Microsoft Decision model (${r.model}). Model calls: ${r.model_calls}. This is an AI estimate and a suggestion. A person has not approved it. The case and its documents are unchanged. Next: check each item against its document, then add or request any document that is missing.`
+          : `Source: no model answer (${r.reason}). Model calls: ${r.model_calls}. The case and its documents are unchanged. ${r.manual_route}`),
         h("ul", { class: "list" }, rows));
     } catch (e) {
       gapOut.replaceChildren(h("p", { class: "err", role: "alert" }, `${e.message} Use the checklist above and read the documents.`));
@@ -2478,13 +2503,16 @@ function documentsPanel(c, id, refresh) {
   };
   return h("section", { class: "card" }, h("h2", {}, "Documents"),
     h("p", {}, c.checklist.map((x) => h("span", { class: `flag${x.present ? "" : " danger"}` }, `${x.present ? "Have" : "Need"}: ${x.kind}`))),
-    c.documents.length ? h("ul", { class: "list" }, c.documents.map((d) => h("li", { class: "row between" },
+    c.documents.length ? h("ul", { class: "list" }, c.documents.map((d) => { const row = h("li", { "data-document-id": d.id },
+      h("div", { class: "row between" },
       h("span", {}, h("a", { href: `/api/docs/${encodeURIComponent(id)}/${d.id}` }, d.name), ` ${d.kind}, ${fmtDate(d.at)}, ${d.by}`,
         h("span", { class: "muted" }, ` Source: ${d.source || "Unknown (legacy)"}; source version: ${d.source_version || "Unknown (legacy)"}; reason: ${d.reason || "Unknown (legacy)"}.`)),
-      !d.generated && h("button", { class: "alt", onclick: () => read(d) }, "Read with AI")))) : h("p", {}, "No documents yet."),
+      !d.generated && h("button", { class: "alt", onclick: () => read(d, row) }, "Read with AI")));
+      if (out.dataset.documentId === String(d.id)) row.append(out);
+      return row; })) : h("p", {}, "No documents yet."),
     h("div", { class: "row" }, h("button", { class: "alt", onclick: gapCheck }, "Check Documents for Gaps")),
     gapOut,
-    recordedChangeForm("doc-upload", "Add document", [h("div", { class: "row" }, kind, file)], upload), out);
+    recordedChangeForm("doc-upload", "Add document", [h("div", { class: "row" }, kind, file)], upload), c.documents.some((d) => String(d.id) === out.dataset.documentId) ? null : out);
 }
 
 const fundingAi = {};

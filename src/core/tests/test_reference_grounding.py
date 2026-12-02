@@ -18,6 +18,7 @@ from zava_forward.core import assistants, chat_panel, task_contracts
 from zava_forward.core.chat_panel import REFERENCE_LIMIT_NOTE, WITHHELD, ChatPanel
 from zava_forward.core.chatthreads import MAX_CONTENT
 from zava_forward.core.reference_grounding import (
+    DOCUMENT_KIND_TOPICS,
     MAX_CONTEXT_CHARS,
     NOTICE,
     TOPICS,
@@ -25,6 +26,7 @@ from zava_forward.core.reference_grounding import (
     attach_snapshot,
     canonical,
     citation_sources,
+    document_references,
 )
 
 SID = "safety-and-quality-standard-2024"
@@ -130,6 +132,25 @@ class ReferenceGroundingTests(unittest.TestCase):
                 bundle = references(capability)
                 self.assertTrue(bundle["sources"], bundle)
                 self.assertTrue(all(s["source_id"] in allowed for s in bundle["sources"]))
+
+    def test_document_kinds_map_to_official_reference_links_without_excerpts(self) -> None:
+        law: Any = type(self.f.law)(
+            str(self.f.root / "kinds.sqlite"), str(self.f.root / "kinds-blobs")
+        )
+        self.addCleanup(law.close)
+        law.seed(Path(__file__).parents[3] / "docs/reference/regulatory", today="2026-12-01")
+        references = ReferenceGrounding(law, clock=lambda: NOW)
+        for kind in DOCUMENT_KIND_TOPICS:
+            with self.subTest(kind=kind):
+                found = document_references(references, kind)
+                assert found is not None
+                self.assertTrue(found["sources"], found)
+                for source in found["sources"]:
+                    self.assertEqual(source["citation"], f"reference/{source['id']}")
+                    self.assertTrue(source["official_url"].startswith("https://"))
+                    self.assertNotIn("text", source)
+        self.assertIsNone(document_references(references, "Photo"))
+        self.assertEqual(document_references(ReferenceGrounding(None), "EPC")["sources"], [])  # type: ignore[index]
 
     def test_status_dates_integrity_and_official_origin_fail_closed(self) -> None:
         original = self.f.law.provision(PID)
