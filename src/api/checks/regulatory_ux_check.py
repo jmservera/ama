@@ -638,7 +638,7 @@ def run(axe_path: Path | None) -> dict[str, Any]:
             expect(conflict).to_contain_text("Lookup status: conflict")
             expect(conflict.locator("blockquote")).to_have_count(2)
             expect(conflict).to_contain_text("Turn sent to Juan Manuel Servera's exercise inbox")
-            expect(conflict.locator("button")).to_have_attribute("aria-disabled", "true")
+            expect(conflict.locator(":scope > button.alt")).to_have_attribute("aria-disabled", "true")
             expect(page.locator("#regulatory-usage")).to_contain_text("1 conflicts")
             inbox = fixture.call("/api/chat/regulatory/inbox", email="exercise-owner@example.test")[
                 1
