@@ -16,7 +16,7 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
-CONTRACT_VERSION = "2026-11-23.1"
+CONTRACT_VERSION = "2026-12-01.1"
 NOT_CLAIMED = "DPO and Legal approval is not claimed; it stays under #121."
 
 
@@ -55,7 +55,11 @@ def _contract(
 
 def _assistant(purpose: str, audience: str, rationale: str) -> dict[str, Any]:
     return _contract(
-        purpose, audience, dict(case_id=("str", 64), source_snapshot=("str", 40000)), rationale
+        purpose,
+        audience,
+        dict(case_id=("str", 64), source_snapshot=("str", 40000)),
+        rationale + " Bounded public reference excerpts may provide background, not case "
+        "facts or an approved operational rule.",
     )
 
 
@@ -131,7 +135,8 @@ CONTRACTS = {
         "Answer questions about a case with cited sources",
         "Retrofit Coordinator, Retrofit Programme Manager",
         dict(question=("str", 2000), case_facts=("str", 30000)),
-        "The question and the cited case facts for one case.",
+        "The question, cited case facts and bounded public regulatory reference excerpts. "
+        "Reference copies do not establish case facts or an approved operational rule.",
     ),
     "aftercare-concern-pack": _contract(
         "Draft an optional aftercare concern pack for the named owner",

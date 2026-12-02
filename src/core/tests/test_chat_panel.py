@@ -58,6 +58,32 @@ class PureTests(unittest.TestCase):
         ):
             self.assertIsNone(parse_reply(text, self.SOURCES), text)
 
+    def test_reference_aliases_are_allowlisted_canonical_and_deduplicated(self) -> None:
+        pid = "synthetic-quality@v1#0001"
+        allowed = {
+            **self.SOURCES,
+            f"reference/{pid}": "Synthetic public reference",
+            "reference/status": "Reference copies only",
+            "workflow/boundaries": "Human decisions only",
+        }
+        text = json.dumps(
+            dict(answer="Synthetic reference.", citations=[pid, f"reference/{pid}", pid])
+        )
+        self.assertEqual(parse_reply(text, allowed), ("Synthetic reference.", [f"reference/{pid}"]))
+        for cite in (
+            "synthetic-quality@v2#0001",
+            "synthetic-quality@v1#0002",
+            f"reference/reference/{pid}",
+            "status",
+            "boundaries",
+            "stage",
+            "ZF-2/stage",
+        ):
+            with self.subTest(cite=cite):
+                self.assertIsNone(
+                    parse_reply(json.dumps(dict(answer="x", citations=[cite])), allowed)
+                )
+
     def test_sources_flatten_projected_case_only(self) -> None:
         found = permitted_sources(
             "ZF-1", dict(stage="Survey", resident=dict(adjustment="None"), empty="")

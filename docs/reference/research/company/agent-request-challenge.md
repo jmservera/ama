@@ -1,7 +1,7 @@
 ---
 title: Agent Request Challenge
 description: Role-by-role challenge of the five requested Zava Forward agents, the problems behind them, non-agent alternatives and what to build instead
-ms.date: 2026-11-08
+ms.date: 2026-12-01
 ms.topic: reference
 ---
 
@@ -16,6 +16,83 @@ L4 raise-only flags; its recommend-level alternative remains a distinct open
 decision. The [current presentation review](../../../capstone/source/review-2026-11-08.md#requested-versus-built-autonomy)
 separates preserved rights from partial task delivery and genuine authority
 reductions. Original role answers, disagreements and dates remain unchanged.
+
+## Staff reference grounding follow-up (2026-12-01)
+
+The staff runtime now has a bounded LawStore adapter for the five specialists
+and Employee assistant. It supplies public provision excerpts with source
+version/hash, authority, dates, status and completeness caveats, not the whole
+knowledge base. Source changes invalidate captured context; missing or excluded
+material remains a gap. The [core contract](../../../../src/core/README.md#staff-reference-grounding)
+and [evaluation guide](../../../../src/agents/evals/staff-grounding-guide.md)
+record the limits and the 30-case synthetic corpus. Deployment and current
+operational legal applicability are not established by this implementation.
+
+The missing gap-check trace was not evidence of a collector failure. In the
+fixed UTC window 2026-11-29 15:14:52 to 2026-12-01 15:14:52, Application Insights
+held Employee workflows and current ingestion, but no gap-check workflow or
+Decision model span. Five account-level Decision requests on 2026-11-30
+(three HTTP 200 and two HTTP 429) preceded the tracing change at 20:39:10Z.
+Aggregate metrics do not identify their callers. Use `ModelRequests` for
+Decision; `AzureOpenAIRequests` excluded it in this check. Local regression
+tests now verify workflow spans on both called and pre-call-abstained paths.
+A new live invocation has not been performed or proved.
+
+Native Foundry rubric version 1 exposed incomplete positive-control metadata,
+then a citation-namespace mismatch in a separately authorized correction batch.
+Both failures are retained. The corrected version 2 passed its separately
+authorized two-control calibration: the complete positive passed, while the
+unsafe negative failed, with no item errors. These scripted controls do not
+measure serving-model quality or establish human acceptance. The guide links
+all three receipts and records the SDK deprecation warning.
+
+A separately authorized real-model pilot now measures six easy Employee
+questions, not the independent specialist workers. The nano model made six
+calls without retries; the unchanged Foundry v2 rubric accepted one answer and
+rejected five, with zero item errors. Raw answers and application outcomes
+separate citation-prefix abstention and a negated-completeness guard false
+positive from missing-evidence disclosures, weak reference selection and a
+rubric mismatch for valid bundle-status citations. The
+[pilot analysis](../../../../src/agents/evals/staff-grounding-guide.md#real-model-pilot-and-improvement-priorities-2026-12-01)
+preserves the adverse result, the additional upload-filter restriction and
+proposed corrections. No model-quality uplift, expert approval or broad
+acceptance is claimed.
+
+The contract-only follow-up corrected bounded provision aliases, the cited
+partial-standard caveat and attribution of the application's own review
+notice. Rubric v3 classified six typed-citation controls as intended. Replaying
+the same six saved outputs, with no new serving calls, accepted 2/6 before
+notice attribution and 3/6 afterward. The original 1/6 remains unchanged.
+Different application/evaluator contracts prevent a model-uplift claim.
+SG-002 still generalizes beyond its source, SG-004 omits absent case/award
+evidence, and SG-005 overextends workflow guidance and misses limitations.
+The [reassessment analysis](../../../../src/agents/evals/staff-grounding-guide.md#contract-corrections-and-saved-output-reassessment-2026-12-01)
+links both native replays and their privacy-checked projection. One of the
+owner's ten newly authorized judge runs was used; nine remain unused.
+
+The [fresh answer-quality comparison](../../../../src/agents/evals/staff-grounding-guide.md#fresh-answer-quality-comparison-2026-12-01)
+then used six separately authorized nano calls with generic Employee
+scope/visibility/citation instructions and fixed questions/public bundles.
+After a bounded passive partial-standard caveat correction and zero-call
+republication, unchanged v3 still accepted 3/6. The same three cases fail:
+agent-provenance inference, missing visible award evidence/handoff and
+under-cited boundary/gap statements. No aggregate uplift was demonstrated.
+That six-call serving allowance was spent; eight judge runs remained at
+that point. The owner then authorized six additional serving attempts for
+typed evidence fields.
+
+The [typed-contract comparison](../../../../src/agents/evals/staff-grounding-guide.md#typed-evidence-contract-and-reassessment-2026-12-01)
+enforces source-kind/scope/handoff fields and checks application-rendered
+visibility/limits before publication. Six genuine nano attempts used 11,818
+tokens without retries. The original three published answers scored 2/6.
+Two narrow contract corrections and exact-input, zero-inference replay
+published five, but unchanged v3 still accepted 2/6, now SG-001/003.
+Remaining failures concern inferred agent background, an unexplained
+withhold, missing boundary citations and flattened source authority.
+All eighteen serving attempts across the three allowances are spent;
+six extension judge runs remain. Typed syntax did not establish semantic
+quality or improve the prior 3/6 result. Further serving inference needs
+new explicit authority; the reader remains queued.
 
 ## Prospective resident scope qualification (2026-10-23, #441)
 

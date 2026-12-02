@@ -121,6 +121,9 @@ def tile_config(env=None):
 class App:
     def __init__(self, store, password=None, timecap=None, provider=None, law=None):
         self.store = store
+        from zava_forward.core.reference_grounding import ReferenceGrounding
+
+        references = ReferenceGrounding(law)
         self.time = timecap or TimeCapture(store)
         self.tiles = tile_config()
         self.resident_site = welcome.resident_site_url()
@@ -134,12 +137,12 @@ class App:
             return ai.evidence(*args)
 
         self.guard_telemetry = GuardTelemetry()
-        self.assistants = Assistants(store, provider=AgentWorker(fenced).provider_call, transport=lambda: store.ai, guard_telemetry=self.guard_telemetry)
+        self.assistants = Assistants(store, provider=AgentWorker(fenced).provider_call, transport=lambda: store.ai, guard_telemetry=self.guard_telemetry, references=references)
         self.chat = ChatIsolation(store)
         self.chat.sensors = self.assistants.sensors
         self.panel = ChatPanel(self.chat, ChatModel(
             AgentWorker(lambda *args: store.ai.evidence(*args)),
-            admission=lambda: chat_admission(store)), guard_telemetry=self.guard_telemetry)
+            admission=lambda: chat_admission(store)), guard_telemetry=self.guard_telemetry, references=references)
         self.simulation, self.simulation_reason = None, "not-configured"
         try:
             self.simulation = simulation_lane.Lane.open(os.environ, working=(getattr(store, "db_path", ""),))

@@ -14,12 +14,17 @@ EVAL_DIRS = sorted((ROOT / "src").glob("*/evals"))
 class RegistryTests(unittest.TestCase):
     def test_every_eval_file_is_registered_with_matching_version(self):
         reg = {d["path"]: d for d in REG["datasets"] if (ROOT / d["path"]).is_file()}
-        files = {p.relative_to(ROOT).as_posix() for folder in EVAL_DIRS for p in folder.glob("*.json")}
+        files = {
+            p.relative_to(ROOT).as_posix() for folder in EVAL_DIRS for p in folder.glob("*.json")
+        }
         files -= {"src/agents/evals/registry.json"}
         self.assertEqual(files, set(reg))
         for path, d in reg.items():
             data = json.loads((ROOT / path).read_text())
-            self.assertEqual(data.get("version", data.get("generator_version")), d["version"])
+            version = data.get("version", data.get("generator_version", data.get("schema")))
+            if version is None:
+                version = data.get("metadata", {}).get("version")
+            self.assertEqual(version, d["version"])
             self.assertFalse(d["contains_real_data"])
 
     def test_entries_have_required_fields(self):

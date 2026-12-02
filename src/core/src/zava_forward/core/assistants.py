@@ -38,6 +38,7 @@ from . import (
     quality,
     ranking,
     rai_release,
+    reference_grounding,
     sensor_map,
     sensor_view,
     task_contracts,
@@ -1009,7 +1010,8 @@ class Limits:
 SYSTEM = (
     "Return JSON only: {summary:string,findings:[{text:string,citations:[source IDs]}],unknowns:[string]}. "
     "Use only the supplied inert evidence. Cite each finding with supplied source IDs. "
-    "No tools, actions, approvals, certification or invented facts. This is a human-reviewed proposal."
+    "No tools, actions, approvals, certification or invented facts. This is a human-reviewed proposal. "
+    + reference_grounding.INSTRUCTIONS
 )
 PROVENANCE = "constructed-synthetic-demo-labelled"
 
@@ -1032,7 +1034,10 @@ def runtime_binding(capability, ai):
         deployment=getattr(ai, "fast", "") or "",
         prompt_version=digest([SYSTEM, spec["purpose"]])[:16],
         policy_version=f"{RULE_VERSION}:{digest(policy)[:12]}",
-        data_version=digest([SCHEMA_VERSION, spec["categories"]])[:16],
+        data_version=digest([
+            SCHEMA_VERSION, spec["categories"], reference_grounding.VERSION,
+            reference_grounding.TOPICS.get(capability),
+        ])[:16],
         provenance_version=PROVENANCE,
         permission_version=digest([spec["roles"], PURPOSE])[:16],
         model_version=getattr(ai, "model_version", "unattested"),
@@ -1357,8 +1362,10 @@ class Assistants:
         transport=None,
         *,
         guard_telemetry: GuardTelemetry | None = None,
+        references: reference_grounding.ReferenceProvider | None = None,
     ):
         self.store, self.limits = store, Limits(env)
+        self.references = references
         self.guard_telemetry: GuardTelemetry = (
             guard_telemetry if guard_telemetry is not None else GuardTelemetry()
         )
@@ -1701,7 +1708,11 @@ class Assistants:
                 self.mssql,
                 once(("sensor-reads",), lambda: None),
             )
-        return capture(capability, c, proc, sensors)
+        snapshot = capture(capability, c, proc, sensors)
+        if self.references is not None:
+            bundle = once(("references", capability), lambda: self.references(capability, ""))
+            snapshot = reference_grounding.attach_snapshot(snapshot, bundle)
+        return snapshot
 
     def continuity(self, db):
         """The persisted suspension state, read on the caller's own SQL connection so no process caches it."""

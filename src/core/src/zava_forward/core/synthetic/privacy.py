@@ -223,7 +223,9 @@ def public_issues(root: Path, *, check_sources: bool = False) -> list[str]:
                         if issue == "missing_synthetic_label"
                     )
                 elif contract.get("marker_field"):
-                    marker = value.get(contract["marker_field"])
+                    marker: object = value
+                    for field in contract["marker_field"].split("."):
+                        marker = marker.get(field) if isinstance(marker, dict) else None
                     if not isinstance(marker, str) or not re.search(
                         r"synthetic|constructed", marker, re.I
                     ):

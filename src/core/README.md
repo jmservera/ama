@@ -2,7 +2,7 @@
 title: Zava Forward core library
 description: Domain, store, ledger, law store, chat storage and synthetic-data documentation for the core project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-11-18
+ms.date: 2026-12-01
 ms.topic: reference
 ---
 
@@ -16,6 +16,68 @@ synthetic receipt](../../infra/monitoring-runbooks.md#explicit-otlp-instrumentat
 SQL audit/consent/release/consumption remain authoritative. No prompts, outputs,
 SQL text, business identifiers or model reasoning are added to diagnostics.
 Agent 365 and direct Azure export are deferred.
+
+## Staff reference grounding
+
+The API injects `ReferenceGrounding(law)` into the five specialists and Employee
+chat. The adapter reads the existing versioned LawStore, not the knowledge-base
+filesystem. A capability allowlist and keyword query select at most three
+provisions; each excerpt is at most 700 characters and the context at most 6,000.
+No source is fetched from the internet during a staff turn.
+
+Reference citations retain provision ID, source version/hash, authority, status,
+effective/retrieval dates, completeness, review status and caveats. Historical,
+consultation, future-effective, malformed, integrity-failed and unapproved-origin
+matches are excluded. Unreviewed and partial copies remain labelled background,
+not activated rules. Missing configuration and source gaps are explicit; database
+failures propagate. The partial BSI overview does not supply licensed PAS text.
+
+Specialist snapshots capture reference bytes before dispatch, so the worker
+needs no LawStore access. Reference changes participate in source signatures.
+Chat retrieves only after its admission/refusal checks and rechecks the context
+before publishing. Changed context withholds the answer. Reference-backed chat
+replies include a fixed human-review notice; specialist unknowns retain it.
+References cannot establish resident consent, a case fact, an award or approval.
+Resident answers and rules-first paths are unchanged.
+
+Employee chat accepts a bare provision ID only when it maps directly to a
+supplied `reference/` key; it publishes the canonical key and removes
+duplicates. Case, workflow and bundle-status keys remain exact. The negative
+"does not include the complete standard text" caveat avoids the lexical
+completion check only when an actually cited provision is marked partial.
+The passive "the complete standard is not held in this source" has the same
+bounded exception, as does the exact licensed-document-not-held construction.
+Other completion assertions, statuses and numbers remain checked.
+For explicit advisory turns with references, the model must return the
+answer and citations plus a source-kind `basis`, exact `record_scope` and
+`reference_scope` pointers, and a separately cited `handoff`. Invalid,
+unknown or wrong-kind evidence fields withhold the draft. The application
+accepts the exact known `reference/status` ID as a `reference-status` kind
+alias only; it cannot stand for a provision or case kind. The application
+reconciles actual record visibility, reference notice and material gaps
+before checks, then publishes the same flat reply and citation array.
+Each authored section is checked against only its own citations; the
+mandatory notice cannot support an unrelated status or figure. All assembled
+text is checked for isolation, action and regulatory violations. The union
+of citations and assembled text stay within the existing limits.
+
+Legacy chat with no selected skill keeps its existing parser and post-check
+notice. Reference-free, omitted-reference and rules-first turns are unchanged.
+
+Employee instructions require claims to stay within their cited source's
+scope, explicit disclosure of case visibility and material gaps, and separate
+citations for distinct workflow/reference claims. The supplied visibility
+and bundle-status entries support those disclosures; they do not establish
+case facts or legal applicability. These instructions do not alter the
+shared specialist prompt or add case claims after output validation.
+
+Chat measures the final serialized input against its hard cap. If optional
+references do not fit, it keeps the original case/history context and discloses
+the omission; an over-budget case-only prompt still does not call the model.
+
+The shared prompt, data binding and task-contract version changed. Existing
+release evidence must be renewed; this implementation does not grant activation
+or legal approval. See the [synthetic evaluation guide](../agents/evals/staff-grounding-guide.md).
 
 ## Model provider data-handling and region position contract (2026-11-15, Refs #163)
 
@@ -286,13 +348,23 @@ contractors (`PR-002`).
 five registered assistants and all six retained legacy task families, together
 with an independently labelled synthetic held-out split, categorical expected
 outcomes, full expected-answer prose, critical-error definitions, cohorts,
-sample floors and human-authorized thresholds bound to `HELDOUT-FREEZE-2026-10-15`
+sample floors and human-authorized thresholds bound to
+`HELDOUT-FREEZE-2026-12-01-GROUNDING`
 by statically pinned `FROZEN_THRESHOLDS_DIGEST` and `FROZEN_MANIFEST_DIGEST`
 (flagging `capability_version_drift` if live assistant or legacy prompt/policy/task
 versions change without an explicit re-freeze). `check_prompt_tuning_isolation` renders all five
 assistant request payloads and all six legacy prompt templates (plus any caller
 prompts or tuning examples) and fails closed if any held-out case identifier or
 six-word expected-answer shingle leaks into prompts or tuning.
+
+The owner authorized the 2026-12-01 synthetic-only renewal after five staff
+prompt fingerprints changed for reference grounding. It retains the same 16
+cases, expected outcomes and thresholds, with a separate fixed approval and
+manifest digest. `historical_heldout_manifest()` returns the original
+`HELDOUT-FREEZE-2026-10-15`, including its unchanged approval and digest; its
+stale prompt versions still fail the drift guard. Historical case labels are
+reused, not newly reviewed. Neither manifest grants serving-model acceptance,
+legal approval or live release.
 
 `evaluate_heldout` executes the offline validators across controls, ambiguity,
 abstention, source integrity and factual support without network calls, recording
@@ -3780,6 +3852,9 @@ payload is scanned; extra/missing files, wrong labels or hash mismatches fail.
 Sensor rows use `source_type=SYNTHETIC`; scale homes/events inherit the exact
 hash-bound manifest label; chat/households use Boolean row labels.
 Public fixture metadata exemptions never exempt their contents from scanning.
+Registered native evaluation datasets can name a nested string marker such as
+`metadata.system_name`; missing or non-object intermediate fields fail the
+label check. This does not bypass recursive content or declared-label scans.
 Regexes detect email, UK phone, NI and postcode patterns, not all real names,
 addresses or contextual identification. The exact fictional scale-home
 `TE[0-8] 1ST` field has a narrow exception. Runtime chat can be personal.

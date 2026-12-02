@@ -317,7 +317,7 @@ class HeldoutEvalTest(unittest.TestCase):
         self.assertEqual(len(report["actual_serving_version"]["mismatches"]), 1)
 
     def test_canonical_freeze_constants_are_statically_pinned_to_canonical_freeze_id(self) -> None:
-        self.assertEqual(heldout_eval.CANONICAL_FREEZE_ID, "HELDOUT-FREEZE-2026-10-15")
+        self.assertEqual(heldout_eval.CANONICAL_FREEZE_ID, "HELDOUT-FREEZE-2026-12-01-GROUNDING")
         self.assertEqual(len(heldout_eval.FROZEN_THRESHOLDS_DIGEST), 64)
         self.assertEqual(len(heldout_eval.FROZEN_MANIFEST_DIGEST), 64)
         with mock.patch(
@@ -337,6 +337,50 @@ class HeldoutEvalTest(unittest.TestCase):
         freeze = heldout_eval.check_heldout_freeze(manifest)
         self.assertTrue(freeze["frozen"])
         self.assertEqual(freeze["manifest_digest"], heldout_eval.FROZEN_MANIFEST_DIGEST)
+
+    def test_grounding_renewal_preserves_the_historical_manifest_and_approval(self) -> None:
+        with mock.patch(
+            "zava_forward.core.heldout_eval.approve_manifest",
+            side_effect=AssertionError("frozen manifests must not be signed dynamically"),
+        ):
+            historical = heldout_eval.historical_heldout_manifest()
+            renewed = heldout_eval.canonical_heldout_manifest()
+        historical_digest = "b4a23f199c8df85baa735d88556ac9054ba5531fee60882457452d41c4a2712a"
+        self.assertEqual(heldout_eval.manifest_body_digest(historical), historical_digest)
+        self.assertEqual(
+            historical["threshold_approval"],
+            {
+                "approved_by": "Claire Whittaker (Head of Building Safety & Compliance)",
+                "approved_at": "2026-11-12T11:00:00Z",
+                "thresholds_digest": heldout_eval.FROZEN_THRESHOLDS_DIGEST,
+                "manifest_digest": historical_digest,
+            },
+        )
+        self.assertEqual(renewed["held_out"], historical["held_out"])
+        self.assertEqual(renewed["thresholds"], historical["thresholds"])
+        self.assertEqual(renewed["renewal"]["previous_manifest_digest"], historical_digest)
+        self.assertNotEqual(renewed["threshold_approval"], historical["threshold_approval"])
+        self.assertEqual(renewed["threshold_approval"]["approved_by"], "jmservera")
+        self.assertEqual(renewed["threshold_approval"]["approved_at"], "2026-12-01T19:31:53Z")
+        changed_versions = {
+            f"{capability}.{key}"
+            for capability, versions in historical["capability_versions"].items()
+            for key, value in versions.items()
+            if renewed["capability_versions"][capability][key] != value
+        }
+        self.assertEqual(changed_versions, {f"{cap}.prompt" for cap in assistants.REGISTRY})
+
+    def test_historical_freeze_still_rejects_the_changed_grounding_prompts(self) -> None:
+        historical = heldout_eval.historical_heldout_manifest()
+        freeze = heldout_eval.check_heldout_freeze(historical)
+        self.assertFalse(freeze["ready_for_evaluation"])
+        self.assertEqual(
+            set(freeze["drifted_capability_versions"]),
+            {f"{cap}.prompt" for cap in assistants.REGISTRY},
+        )
+        self.assertIn("capability_version_drift", freeze["blockers"])
+        self.assertNotIn("manifest_digest_mismatch", freeze["blockers"])
+        self.assertNotIn("thresholds_digest_mismatch", freeze["blockers"])
 
     def test_live_capability_version_drift_blocks_heldout_freeze(self) -> None:
         manifest = heldout_eval.canonical_heldout_manifest()

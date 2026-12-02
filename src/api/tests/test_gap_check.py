@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 from dataset import change_metadata
+from telemetry_support import capture_telemetry
 from zava_forward.core import ai_registry, gap_check, rai_release
 from zava_forward.core.ai import Ai, DecisionUnavailable
 from zava_forward.core.store import Store
@@ -84,6 +85,28 @@ class GapCheckTests(unittest.TestCase):
         before = deepcopy(self.store._case("ZF-1"))
         self.store.gap_check(self.sam, "ZF-1")
         self.assertEqual(self.store._case("ZF-1"), before)
+
+    def test_workflow_trace_exists_for_called_and_pre_call_abstained_paths(self):
+        with capture_telemetry() as captured:
+            result = self.store.gap_check(self.sam, "ZF-1")
+        spans = captured.spans.get_finished_spans()
+        workflow = [
+            s for s in spans if (s.attributes or {}).get("gen_ai.agent.name") == "gap-check"
+        ]
+        self.assertTrue(workflow)
+        self.assertEqual(result["model_calls"], 1)
+        with (
+            capture_telemetry() as captured,
+            mock.patch.dict(os.environ, {"ZF_CHAT_DEMO_ACTIVATION": ""}),
+        ):
+            result = self.store.gap_check(self.sam, "ZF-1")
+        self.assertEqual(result["model_calls"], 0)
+        self.assertTrue(
+            any(
+                (s.attributes or {}).get("gen_ai.agent.name") == "gap-check"
+                for s in captured.spans.get_finished_spans()
+            )
+        )
 
     def test_abstains_on_transport_failure_and_rate_limit(self):
         for reason in ("rate-limited", "unavailable", "malformed-response"):

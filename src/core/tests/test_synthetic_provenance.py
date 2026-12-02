@@ -173,6 +173,36 @@ class PrivacyMutationTests(unittest.TestCase):
             check=False,
         )
 
+    def test_nested_metadata_marker_requires_label_and_still_scans_content(self) -> None:
+        pack = self.root / privacy.PACK
+        pack.mkdir(parents=True)
+        location = "src/agents/evals/native.json"
+        payload = self.root / location
+        payload.parent.mkdir(parents=True)
+        (pack / "provenance-register.json").write_text(
+            json.dumps(
+                {
+                    "datasets": [
+                        {
+                            "id": "DS-SYNTHETIC-NATIVE",
+                            "visibility": "public",
+                            "location": location,
+                            "validation": {"marker_field": "metadata.system_name"},
+                        }
+                    ]
+                }
+            )
+        )
+        for metadata, content, expected in (
+            ({"system_name": "Synthetic evaluation"}, "Safe text", []),
+            ({}, "Safe text", [f"{location}:missing_synthetic_label"]),
+            ("Synthetic evaluation", "Safe text", [f"{location}:missing_synthetic_label"]),
+            ({"system_name": "Synthetic evaluation"}, SAMPLES["email"], [f"{location}:email"]),
+        ):
+            with self.subTest(metadata=metadata):
+                payload.write_text(json.dumps({"metadata": metadata, "content": content}))
+                self.assertEqual(privacy.public_issues(self.root), expected)
+
     def test_public_cli_and_source_audit_are_independent(self) -> None:
         clean = self.cli("--public-root", str(ROOT))
         self.assertEqual(clean.returncode, 0, clean.stderr)

@@ -15901,6 +15901,41 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   presenter materials; exact validation and unperformed checks are bound in
   the [delivery receipt](../capstone/source/validation.json).
 
+## [2026-12-01] query | Staff reference grounding and Decision trace diagnosis
+
+* Updated the [agent research synthesis](research/company/agent-request-challenge.md#staff-reference-grounding-follow-up-2026-12-01)
+  with bounded LawStore grounding, source/case/approval boundaries and the
+  30-case synthetic evaluation corpus.
+* Recorded the fixed-window trace diagnosis: Decision requests predated
+  instrumentation; current shared ingestion works and no new live gap-check
+  was performed.
+* Linked the native Foundry rubric guide and preserved the two failed scripted
+  controls. The intended positive omitted authority/hash metadata; hosted
+  execution does not establish calibration, staff-model quality or legal
+  approval. SDK deprecation and unperformed publication checks remain explicit.
+
+## [2026-12-01] validation | Staff grounding rubric calibration
+
+* Preserved the original positive-control failure and a second failure caused
+  by the evaluator rejecting the valid application citation namespace.
+* Corrected citation normalization and published-metadata handling in rubric
+  version 2. Its separately authorized final batch accepted the complete
+  positive and rejected the unsafe negative, with no item errors. The
+  [evaluation guide](../../src/agents/evals/staff-grounding-guide.md#recorded-calibration-and-limits)
+  links all three receipts. Actual serving-model quality remains unmeasured.
+
+## [2026-12-01] correction | Staff grounding evaluation provenance
+
+* Registered the native dataset, derived CSV, rubric and three retained
+  calibration receipts in the evaluation and public provenance registries.
+  The checker reads the native dataset's nested synthetic marker while keeping
+  recursive privacy-pattern scans. CSV label inheritance is explicitly recorded.
+* Added synthetic root labels to the scripted-control receipts without changing
+  run identifiers, inputs or original outcomes. The original committed records
+  remain in history.
+* The earlier held-out freeze rejects the changed staff prompt fingerprints.
+  Its approvals and hashes remain unchanged; no new human approval, serving-model
+  acceptance or publication clearance is inferred.
 ## [2026-12-01] add | Issue 2600 priority validation class, round 2 (Refs #2600)
 
 * Added [issue-2600-live-round2-2026-12-01.md](./research/issue-2600-live-round2-2026-12-01.md):
@@ -15920,8 +15955,76 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2600-live-round3-2026-12-01.md](./research/issue-2600-live-round3-2026-12-01.md):
   live `no_cited_items` on revision `0000290`, the priority prompt that never
   listed citable labels (local fix, not deployed) and the per-criterion table.
+
+## [2026-12-01] evaluation | First real-model staff-grounding pilot
+
+* Added the [six-response pilot receipt](../../src/agents/evals/staff_grounding_model_pilot_v1.json)
+  and registered its synthetic questions, case-free scenarios and generated
+  responses. Six genuine nano calls and one pinned-v2 Foundry run completed
+  without retries: one passed, five failed, zero item errors.
+* Updated the [evaluation analysis](../../src/agents/evals/staff-grounding-guide.md#real-model-pilot-and-improvement-priorities-2026-12-01),
+  [agent synthesis](research/company/agent-request-challenge.md#staff-reference-grounding-follow-up-2026-12-01)
+  and index. Separated the earlier expected mixed-control 50 percent from
+  actual published-response failures and the evaluator's bundle-status
+  citation mismatch.
+* Recorded the easy-only Employee scope, conservative upload quarantine,
+  exhausted six-call serving allowance and two remaining additional judge
+  runs. Runtime prompts, guards and rubric criteria are unchanged; proposed
+  improvements have not been implemented or measured.
+
+## [2026-12-01] correction | Staff grounding contracts and native reassessment
+
+* Corrected supplied provision aliases, the cited partial-standard caveat and
+  attribution of the application's own reference notice, retaining the
+  case/role, status/number and human-approval boundaries.
+* Registered the [v3 typed-citation calibration](../../src/agents/evals/staff_grounding_calibration_v3.json)
+  and [saved-output reassessment](../../src/agents/evals/staff_grounding_contract_reassessment_v1.json).
+  All six calibration classifications matched. Native replays accepted 2/6
+  before notice attribution and 3/6 afterward, with zero errors or new serving
+  calls. The original 1/6 v2 pilot remains unchanged.
+* Updated the [analysis](../../src/agents/evals/staff-grounding-guide.md#contract-corrections-and-saved-output-reassessment-2026-12-01),
+  synthesis, dictionary and index. Different application/evaluator contracts
+  do not prove model uplift; three answer-quality gaps and the easy-only
+  Employee scope remain. One of ten newly authorized judge runs was used.
+
+## [2026-12-01] evaluation | Fresh Employee evidence-scope comparison
+
+* Clarified Employee source-scope, visibility, missing-evidence and citation
+  obligations without changing specialist prompts, reference profiles or
+  frozen approvals. Six new nano calls consumed the authorized serving
+  allowance, with no retries and 10,097 total tokens.
+* Preserved the original five-answer/one-withhold capture. Corrected the
+  exact passive partial-standard limitation under the existing cited-partial
+  condition; negative status/number controls remain enforced. Zero-call
+  replay republished all six captured outputs.
+* Registered the [fresh-answer report](../../src/agents/evals/staff_grounding_answer_quality_v1.json)
+  and updated the [analysis](../../src/agents/evals/staff-grounding-guide.md#fresh-answer-quality-comparison-2026-12-01),
+  synthesis, dictionary and index. Unchanged native v3 still accepts 3/6:
+  no aggregate uplift, the same three cases fail, and no broad acceptance
+  is established. Two of ten new judge runs are spent; eight remain.
+
+## [2026-12-01] evaluation | Typed Employee evidence responsibility
+
+* Enforced typed source-kind, scope and separately cited handoff fields for
+  reference-bearing Employee advisory turns. Actual visibility/limits are
+  reconciled before guards; per-section support prevents metadata from
+  supporting unrelated claims. Legacy and specialist contracts remain.
+* Registered the [six-call capture](../../src/agents/evals/staff_grounding_typed_evidence_v1.json)
+  and [zero-inference reassessment](../../src/agents/evals/staff_grounding_typed_reassessment_v1.json).
+  Six new nano attempts used 11,818 tokens without retries. A narrow status-kind
+  alias and cited-partial caveat correction raised publication from three to
+  five answers; unchanged native v3 still accepted 2/6 with zero errors.
+* Updated the [analysis](../../src/agents/evals/staff-grounding-guide.md#typed-evidence-contract-and-reassessment-2026-12-01),
+  provenance, dictionary, synthesis and index. No aggregate uplift or broader
+  acceptance is claimed. All eighteen serving attempts are spent, six
+  extension judge runs remain, and the reader is still queued.
 ## [2026-12-01] add | Issue 2684 recheck after PR 2685 (Refs #2684)
 
 * Added [issue-2684-recheck-2026-12-01.md](./research/issue-2684-recheck-2026-12-01.md):
   the unsupported tokens, the `OTHER_CASE` rules-fallback bug, the fix (not
   deployed) and the per-criterion table.
+
+## [2026-12-02] update | Staff grounding rubric v5 and seven-run record (Refs #2682)
+
+* Updated [staff-grounding-guide.md](../../src/agents/evals/staff-grounding-guide.md)
+  with the per-run changes and results; run 7 reached 21 of 30.

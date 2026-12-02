@@ -369,6 +369,61 @@ comparators and fixture fingerprints. These inherit the root synthetic label.
 They are not live conversations, real-model benefit or human legal grading.
 All inherited/exempt content is still pattern-scanned.
 
+The [staff-grounding pilot](../../../../src/agents/evals/staff_grounding_model_pilot_v1.json)
+is different: six existing synthetic questions produced genuine nano-model
+answers through case-free Employee advisory lenses. It records `raw_response`,
+the projected `published` answer, reference metadata without source excerpts,
+`input_sha256`, usage, application outcomes and native per-dimension judge
+results. Root `is_synthetic=true` labels the scenarios, not the public
+regulatory sources or a scripted origin. The linked Foundry run retains the
+full evaluated payloads. This is not specialist-worker, legal or production
+acceptance evidence.
+
+The [contract reassessment](../../../../src/agents/evals/staff_grounding_contract_reassessment_v1.json)
+replays those same six raw outputs, asserting byte-identical serving inputs.
+It records the corrected `published` result beside `original_published`,
+original usage and response identifiers, replay/input hashes, runtime file
+hashes, dimension counts and native judge reasons. `new_serving_calls=0`;
+the retained token usage belongs to the original capture. The projection
+preserves the original 1/6 v2 pilot and the pre-notice 2/6 v3 replay separately
+from the final 3/6 v3 replay. These different application/rubric contracts do
+not isolate model improvement.
+
+The [v3 calibration receipt](../../../../src/agents/evals/staff_grounding_calibration_v3.json)
+contains six constructed typed-citation controls with their exact evaluated
+inputs and native results. All intended classifications matched: three valid
+controls accepted, three fabricated/overextended controls rejected. Those
+controls are not serving-model answers or additions to the 30-case corpus.
+Both reporting assets inherit their root synthetic scenario label; recursive
+privacy-pattern checks remain active.
+
+The [fresh answer-quality report](../../../../src/agents/evals/staff_grounding_answer_quality_v1.json)
+contains six new model responses, their usage/response IDs, scoped public
+metadata, prompt bindings and separate serving/republication runtime hashes.
+`captured_published` and `captured_withhold_reason` preserve the five-answer,
+one-withhold capture; `published` records the corrected offline republication.
+`serving_attempts=6` and `republication_serving_calls=0` separate genuine new
+inference from reuse. Native v3 still accepts 3/6, with the same three cases
+failing; no aggregate uplift or broader acceptance is established. The
+scenario label does not make the public sources synthetic, and recursive
+scalar privacy scans remain active.
+
+The [typed-evidence capture](../../../../src/agents/evals/staff_grounding_typed_evidence_v1.json)
+adds six genuine nano attempts under an explicit evidence-kind/scope/handoff
+contract. `raw_response` is unchanged model JSON; `published` is the actual
+flat application output. `application_composition_applied` distinguishes
+answers with application-rendered visibility/limits from withheld replies.
+The original three-answer/three-withhold native result is 2/6.
+
+The [typed reassessment](../../../../src/agents/evals/staff_grounding_typed_reassessment_v1.json)
+retains `original_typed_published`, its original withhold reason and native
+result beside corrected publication. `new_serving_calls=0`, input equality
+and separate serving/publication hashes identify saved-output reuse, not new
+inference. Five answers publish and one is withheld; unchanged native v3 still
+accepts 2/6. The reports preserve finite usage and semantic failures. Their
+root label covers synthetic scenarios, not public legal sources, and does
+not exempt any scalar from privacy scanning.
+
 ### Chat and memory test fixtures (2026-10-15)
 
 `src/agents/tests/chat_fixture.py` (version `chat-fixture-v1`, seed 172) writes

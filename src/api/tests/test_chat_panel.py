@@ -46,6 +46,22 @@ def envelope(text: str | None, outcome: str = "returned") -> dict[str, Any]:
     return dict(outcome=outcome, text=text, usage=None, source="ai", model="synthetic")
 
 
+def typed(answer: str, cites: list[str]) -> str:
+    """A reply in the typed evidence contract used for skill and general questions."""
+    basis = "workflow" if cites[0].startswith("workflow/") else "case"
+    handoff = dict(text="A person reviews the answer.", citations=["workflow/boundaries"])
+    return json.dumps(
+        dict(
+            answer=answer,
+            citations=cites,
+            basis=basis,
+            record_scope="workflow/visibility",
+            reference_scope="reference/status",
+            handoff=handoff,
+        )
+    )
+
+
 class PanelTests(roles.Matrix):
     @classmethod
     def setUpClass(cls) -> None:
@@ -83,6 +99,11 @@ class PanelTests(roles.Matrix):
         first = re.search(r'"(ZF-1/[^"]+)"', prompt)
         assert first
         return envelope(json.dumps(dict(answer="From the case card.", citations=[first.group(1)])))
+
+    def cite_first_typed(self, prompt: str) -> dict[str, Any]:
+        first = re.search(r'"(ZF-1/[^"]+)"', prompt)
+        assert first
+        return envelope(typed("From the case card.", [first.group(1)]))
 
     def email(self, role: str) -> str:
         return next(s["email"] for s in self.store.data["staff"] if s["role"] == role)
@@ -432,6 +453,7 @@ class PanelTests(roles.Matrix):
         self.assertIn("chatCasePanel(id)", (WEB / "app.js").read_text())
 
     def test_all_five_skills_and_general_use_one_bounded_model_turn(self) -> None:
+        self.model = self.cite_first_typed
         tid = self.thread()
         before = copy.deepcopy(self.store.cases["ZF-1"])
         for skill in (*REGISTRY, "general"):
@@ -445,7 +467,10 @@ class PanelTests(roles.Matrix):
             self.assertEqual(len(self.prompts), 1)
             self.assertIn(f"Selected advisory skill: {skill}.", self.systems[-1])
             self.assertTrue(
-                all(c["id"].startswith(("ZF-1/", "workflow/")) for c in answer["citations"])
+                all(
+                    c["id"].startswith(("ZF-1/", "workflow/", "reference/"))
+                    for c in answer["citations"]
+                )
             )
         self.assertEqual(self.store.cases["ZF-1"], before)
         code, skills = self.api(ROLE, "/api/chat/skills")
@@ -455,9 +480,7 @@ class PanelTests(roles.Matrix):
     def test_general_help_has_workflow_sources_and_no_record(self) -> None:
         tid = str(self.api(ROLE, "/api/chat/threads", {})[1]["id"])
         self.model = lambda _p: envelope(
-            json.dumps(
-                dict(answer="A person reviews decisions.", citations=["workflow/boundaries"])
-            )
+            typed("A person reviews decisions.", ["workflow/boundaries"])
         )
         code, answer = self.api(
             ROLE,
@@ -467,7 +490,10 @@ class PanelTests(roles.Matrix):
         self.assertEqual((code, answer["kind"], answer["context"]), (200, "answer", "general"))
         self.assertIn("No case or home record is visible", self.prompts[-1])
         self.assertNotIn("ZF-1/", self.prompts[-1])
-        self.assertEqual([c["id"] for c in answer["citations"]], ["workflow/boundaries"])
+        self.assertEqual(
+            [c["id"] for c in answer["citations"]],
+            ["workflow/boundaries", "workflow/visibility", "reference/status"],
+        )
         self.model = lambda _p: envelope(None, "timeout")
         self.assertEqual(
             self.api(ROLE, f"/api/chat/threads/{tid}/ask", {"content": "Help", "skill": "general"})[
@@ -502,6 +528,7 @@ class PanelTests(roles.Matrix):
         self.assertEqual(self.api(ROLE, f"/api/chat/threads/{tid}")[1]["messages"], [])
 
     def test_skill_question_outcome_audit_contains_reference_not_content(self) -> None:
+        self.model = self.cite_first_typed
         tid = self.thread()
         body = {"content": "CANARY private@example.test", "skill": "assessment-preparation"}
         code, answer = self.api(ROLE, f"/api/chat/threads/{tid}/ask", body)
@@ -515,9 +542,7 @@ class PanelTests(roles.Matrix):
         self.assertIn('"question_seq": 1', serialized.replace('\\"', '"'))
 
     def test_skill_help_never_bypasses_role_projection_or_privacy_gate(self) -> None:
-        self.model = lambda _p: envelope(
-            json.dumps(dict(answer="Check the workflow.", citations=["workflow/boundaries"]))
-        )
+        self.model = lambda _p: envelope(typed("Check the workflow.", ["workflow/boundaries"]))
         for role in roles.ROLES:
             if role == "Contractor":
                 self.assertEqual(self.api(role, "/api/chat/skills")[0], 403)
@@ -1158,7 +1183,10 @@ class PanelTests(roles.Matrix):
                 finally:
                     case["stage"] = stage
 
-    def test_skill_context_limit_counts_selected_system_and_preserves_audit(self) -> None:
+    @patch.object(chat_panel, "citation_sources", return_value={})
+    def test_skill_context_limit_counts_selected_system_and_preserves_audit(
+        self, _reference_sources: MagicMock
+    ) -> None:
         from zava_forward.core import chat_panel
 
         tid = self.thread()
@@ -1608,6 +1636,7 @@ class AttributionRenderTests(unittest.TestCase):
             {"id": "ZF-1/gate.x", "text": "B"},
             {"id": "ZF-1/stage", "text": "C"},
             {"id": "ZF-1/anything", "text": "D", "source_kind": "decision-rule"},
+            {"id": "reference/provision", "text": "E", "source_kind": "regulatory-reference"},
         ]
         called = {"model_calls": 1}
         got = self.render(
@@ -1646,6 +1675,7 @@ class AttributionRenderTests(unittest.TestCase):
             "[Decision rule] ZF-1/gate.x: B",
             "[Case record] ZF-1/stage: C",
             "[Decision rule] ZF-1/anything: D",
+            "[Regulatory reference] reference/provision: E",
         ):
             self.assertIn(tag, rules)
         self.assertIn(
