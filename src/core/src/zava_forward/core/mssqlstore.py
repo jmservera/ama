@@ -108,6 +108,7 @@ def is_write_lock_busy(exc: BaseException | None) -> bool:
     return False
 
 
+_BUSY = "Connection is busy with results for another command"
 _SQLSTATE = re.compile(r"[0-9A-Z]{5}")
 
 
@@ -124,6 +125,17 @@ def driver_sqlstate(exc: BaseException | None) -> str:
     return ""
 
 
+def is_link_busy(exc: BaseException | None) -> bool:
+    """True when the driver refused a statement because earlier results were unread on the link."""
+    seen: set[int] = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if type(exc).__module__.split(".")[0] in _DRIVER_MODULES and _BUSY in str(exc):
+            return True
+        exc = exc.__cause__ or exc.__context__
+    return False
+
+
 LOCK_RETRY_ATTEMPTS = 8
 LOCK_RETRY_BASE = 1.0
 LOCK_RETRY_CAP = 30.0
@@ -131,6 +143,7 @@ LINK_RETRY_ATTEMPTS = 4  # extra reconnects, with backoff, while the store start
 _sleep = time.sleep
 _log = logging.getLogger(__name__)
 
+DRAIN_LIMIT = 8  # result sets skipped after a write statement
 _PROGRESS = re.compile(r"(?i)\bcommunication link\b|connection (?:is )?(?:dead|closed|reset)|08S01|08001|08003|08007|timeout expired|TCP Provider")
 
 
@@ -219,6 +232,28 @@ class _Conn:
         self.raw = self.driver.connect(self.conn_str, autocommit=True, **({"attrs_before": self.attrs} if self.attrs else {}))
 
     @staticmethod
+    def _drain(cur):
+        """Read past trailing row-count results of a statement with no rows, so none stay open on the shared link.
+
+        A write that fires a trigger or runs a batch reports more than one result; the driver refuses the next
+        statement on the connection while any is unread (issue #2708). The statement already succeeded, so a
+        failure here is never raised over it."""
+        try:
+            for _ in range(DRAIN_LIMIT):
+                if not cur.nextset():
+                    break
+        except Exception as e:
+            _log.warning("SQL trailing results not drained exc=%s", type(e).__name__)
+
+    @staticmethod
+    def _close(cur):
+        try:
+            if cur is not None:
+                cur.close()
+        except Exception as e:
+            _log.warning("SQL cursor not closed exc=%s", type(e).__name__)
+
+    @staticmethod
     def _rewrite(sql):
         # key and user are reserved words in T-SQL; the shared SQL uses them as plain column names.
         if re.search(r"\bmeta\b", sql):
@@ -234,20 +269,34 @@ class _Conn:
         with guard:
             starting = bool(getattr(self, "startup_retries", 0))
             attempts = 2 + (LINK_RETRY_ATTEMPTS if starting else 0)
+            busied, previous = False, None
             for attempt in range(attempts):
                 try:
                     if self.raw is None:
                         self._connect()
                     cur = self.raw.cursor()
+                    previous, self.last = getattr(self, "last", None), cur
                     (cur.executemany if many else cur.execute)(sql, args)
                     rowcount = cur.rowcount
                     if getattr(cur, "description", None) is None:
+                        self._drain(cur)
+                        self._close(cur)
                         return _Cursor(cur, None, rowcount)
-                    return _Cursor(cur, [tuple(r) for r in cur.fetchall()], rowcount)
+                    rows = [tuple(r) for r in cur.fetchall()]
+                    telemetry.record_rows(len(rows))
+                    return _Cursor(cur, rows, rowcount)
                 except self.driver.Error as e:
+                    busy = _BUSY in str(e)
                     dead = bool(_PROGRESS.search(str(e)))
                     if dead:
                         self.raw = None
+                    if busy and not busied:
+                        # An earlier statement left results unread on the shared link. This one never started, so
+                        # repeating it once is safe even inside a transaction (issue #2708).
+                        busied = True
+                        _log.warning("SQL link busy with unread results; statement repeated once")
+                        self._close(previous)
+                        continue
                     if attempt == attempts - 1 or not dead or self.in_tran:
                         raise
                     if attempt and starting:
@@ -314,7 +363,8 @@ class _Conn:
         if self.raw is None:
             return
         try:
-            self.raw.cursor().execute("IF @@TRANCOUNT > 0 ROLLBACK TRAN")
+            with self.__dict__.setdefault("guard", threading.RLock()):
+                self.raw.cursor().execute("IF @@TRANCOUNT > 0 ROLLBACK TRAN")
         except BaseException:
             try:
                 self.raw.close()

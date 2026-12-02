@@ -94,7 +94,7 @@ from zava_forward.core.chatthreads import ChatNotFound
 from zava_forward.core.documents import DocumentStoreError
 from zava_forward.core.ranking_publication import ArchiveStorageError
 from zava_forward.core.factory import open_store
-from zava_forward.core.mssqlstore import is_write_lock_busy
+from zava_forward.core.mssqlstore import driver_sqlstate, is_link_busy, is_write_lock_busy
 from zava_forward.api.timecapture import TimeCapture
 from zava_forward.api.static_assets import StaticAssets
 from zava_forward.core.store import MANAGER_ROLES, ConflictError, GateError, Store
@@ -1189,15 +1189,22 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     )
                 return
             # A token value: the diagnostic redaction withholds any argument with a space or other non-token text.
-            cause = "sql-write-lock-busy" if is_write_lock_busy(exc) else "other"
+            cause = (
+                "sql-write-lock-busy"
+                if is_write_lock_busy(exc)
+                else "sql-link-busy"
+                if is_link_busy(exc)
+                else "other"
+            )
             logging.getLogger(__name__).error(
-                "http-error %s %s status=500 exc=%s at=%s response_started=%s cause=%s",
+                "http-error %s %s status=500 exc=%s at=%s response_started=%s cause=%s sqlstate=%s",
                 method,
                 _printable(path),
                 name,
                 where,
                 sent,
                 cause,
+                driver_sqlstate(exc) or "none",
             )
             if not sent:
                 self._headers_buffer = []

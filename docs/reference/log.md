@@ -16080,3 +16080,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2710-chat-ux-2026-12-02.md](./research/issue-2710-chat-ux-2026-12-02.md) with screenshots and raw
   results: per-criterion local proof; the live deployment is unproven.
+## [2026-12-02] add | Issue 2708 chat failures and telemetry gaps (Refs #2708)
+
+* Added [issue-2708-live-2026-12-02.md](./research/issue-2708-live-2026-12-02.md):
+  live reproduction, the busy-connection root cause, the per-agent-call
+  diagnostics, the telemetry gap list and the per-criterion table. The live
+  post-fix check awaits deployment.

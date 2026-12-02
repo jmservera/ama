@@ -27,6 +27,7 @@ from .ai import may_carry_captured_readings
 from .doc_controls import is_available_case_document
 from .mssqlstore import driver_sqlstate, is_write_lock_busy
 from . import (
+    agent_diagnostics,
     ai_consumption,
     challenges,
     continuity,
@@ -4225,12 +4226,20 @@ class Assistants:
         envelope, output, failure = shape_result(
             task, result, self.limits, guard_telemetry=self.guard_telemetry
         )
+        safe_outcome = telemetry.safe_code(result.get("outcome"), "failed")
         if failure:
-            safe_outcome = telemetry.safe_code(result.get("outcome"), "failed")
             observation.fail(
                 "timeout" if safe_outcome == "timeout" else "error",
                 detail=f"ProposalFailed:{safe_outcome}",
             )
+        agent_diagnostics.record(
+            skill=task["capability"],
+            question=prompt,
+            outcome="failed" if failure else "completed",
+            reason=safe_outcome.lower().replace("_", "-") if failure else None,
+            model_calls=1 if result.get("usage") else 0,
+            spans=[observation],
+        )
         try:
             self._guard_local.already_guarded = True
             try:

@@ -22,6 +22,7 @@ WITHHELD = "<withheld>"
 REDACTED = "<redacted>"
 MAX_MESSAGE = 300
 METER_LOGGER = "zava_forward.core.ai_consumption"
+AGENT_CALL_LOGGER = "zava_forward.core.agent_call"
 _TOKEN = re.compile(r"[A-Za-z0-9./][A-Za-z0-9._:/=-]{0,127}")
 SENSITIVE = re.compile(
     r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
@@ -170,7 +171,7 @@ def install_diagnostic_redaction(*, console: bool = True, structured: bool = Fal
     """Idempotently redact every log record in this process.
 
     With `console`, a stderr handler exists and the AI meter logger passes INFO, so the content-free
-    `AI_LIMIT_BREACH` and `AI_USAGE` markers reach the container console.
+    `AI_LIMIT_BREACH`, `AI_USAGE` and `agent-call` markers reach the container console.
     """
     global _original
     if _original is None:
@@ -182,6 +183,7 @@ def install_diagnostic_redaction(*, console: bool = True, structured: bool = Fal
                 level=logging.WARNING, format="%(asctime)s %(name)s %(levelname)s %(message)s"
             )
         logging.getLogger(METER_LOGGER).setLevel(logging.INFO)
+        logging.getLogger(AGENT_CALL_LOGGER).setLevel(logging.INFO)
         if structured:
             for handler in logging.getLogger().handlers:
                 if isinstance(handler, logging.StreamHandler) and not isinstance(
