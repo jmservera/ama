@@ -548,7 +548,7 @@ def run(axe_path: Path | None) -> dict[str, Any]:
             )
             scan(page, axe, reports, "cited-answer", strict_contrast=True)
             scan_mid_fade(page, axe, reports, "cited-answer-fade")
-            doubt = chat.locator(".regulatory-turn button").first
+            doubt = chat.locator(".regulatory-turn > button.alt").last
             doubt.focus()
             page.keyboard.press("Enter")
             expect(chat.locator(":scope > p[role=status]")).to_contain_text("exercise inbox")
