@@ -615,3 +615,48 @@ class ReferenceGroundingTests(unittest.TestCase):
                 )
             )
         self.assertIn("reference/status", citation_sources(ReferenceGrounding(None)("general")))
+
+    def ask_rules(self, skill: str, model: Callable[..., Any], question: str) -> Any:
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        return ChatPanel(self.f.iso, model, references=self.f.references).ask(
+            self.f.user, tid, question, skill=skill
+        )
+
+    def test_rules_fallback_keeps_case_citations_and_adds_openable_reference(self) -> None:
+        def compliant(*_: str) -> str:
+            return typed_reply("The funding is secured and 4500 was paid.", ["ZF-9/invented"])
+
+        for model, question in (
+            (lambda *_: "{}", "What can I do to unblock this case?"),
+            (compliant, "What is blocking funding?"),
+        ):
+            with self.subTest(question=question):
+                reply = self.ask_rules("quality-evidence", model, question)
+                self.assertEqual(reply["kind"], "answer", reply)
+                self.assertIn(reply["answer_source"], ("decision-rules", "decision-rules-fallback"))
+                kinds = {c["id"]: c["source_kind"] for c in reply["citations"]}
+                self.assertIn("case-record", kinds.values())
+                self.assertEqual(kinds[f"reference/{PID}"], "regulatory-reference")
+                self.assertIn(NOTICE, reply["reply"])
+                receipt = reply["consumption"]
+                self.assertEqual(receipt["grounding_sources"], [PID])
+                self.assertEqual(
+                    receipt["grounding_store"], {PID: self.f.law.provision(PID)["hash"]}
+                )
+
+    def test_rules_answer_for_skill_without_held_source_has_no_grounding(self) -> None:
+        reply = self.ask_rules(
+            "funding-evidence", lambda *_: "{}", "What can I do to unblock this case?"
+        )
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertFalse(any(c["id"].startswith("reference/") for c in reply["citations"]))
+        self.assertNotIn(NOTICE, reply["reply"])
+        self.assertEqual(
+            (reply["consumption"]["grounding_sources"], reply["consumption"]["grounding_store"]),
+            ([], {}),
+        )
+
+    def test_refused_and_withheld_replies_gain_no_reference_grounding(self) -> None:
+        reply = self.ask_rules("quality-evidence", lambda *_: "{}", "Approve the funding claim.")
+        self.assertEqual(reply["kind"], "refused")
+        self.assertEqual(reply["consumption"]["grounding_sources"], [])

@@ -101,6 +101,8 @@ Priority validation still failed; the counter's 10,000-event limit remains.
 The 1:50 panel cut and fifteen-minute pitch allocation are unchanged.
 The [issue 2697 note](./research/issue-2697-live-2026-12-02.md) records the withheld
 Employee assistant replies, their causes and the fix.
+The [issue 2697 grounding note](./research/issue-2697-grounding-2026-12-02.md) records the
+reference citations and receipt fields added to rules answers.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,
