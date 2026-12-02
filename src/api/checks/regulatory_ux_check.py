@@ -477,7 +477,7 @@ def run(axe_path: Path | None) -> dict[str, Any]:
             expect(alerts.locator(".regulatory-alert .plain-explanation")).to_be_visible()
             check_plain_empty_states(page)
             # Real sequential Tab and reverse traversal, not only programmatic focus.
-            last_link = alerts.locator("a").last
+            last_link = alerts.locator("a, button").filter(has_not_text="Refresh alerts").last
             last_link.focus()
             page.keyboard.press("Tab")
             expect(page.get_by_role("button", name="Refresh alerts", exact=True)).to_be_focused()
