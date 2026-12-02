@@ -23,3 +23,13 @@ class TableTraceTests(unittest.TestCase):
         t.execute("INSERT INTO law_provisions (a) VALUES (?)", (1,))
         self.assertEqual(seen, ["assistant_tasks", "assistant_events", "cases", "law_provisions"])
         self.assertTrue(_SQL_TABLE.pattern)
+
+
+class InheritedContextTests(unittest.TestCase):
+    def test_child_span_carries_conversation_id(self):
+        from zava_forward.core import telemetry
+
+        with telemetry.operation("invoke_workflow", capability="funding-evidence") as parent:
+            parent.annotate(conversation_id="CT-abc123")
+            with telemetry.operation("db.transaction") as child:
+                self.assertEqual(child.context, {"conversation_id": "CT-abc123"})
