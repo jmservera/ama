@@ -16056,3 +16056,12 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## 2026-12-02 - Live law store seeded
 
 * The live law store (Azure SQL `reg_*` tables and `law-snapshots` blobs) was empty, so chat answered "Reference availability: no-source". It was seeded with 16 sources, 16 versions, 1313 provisions and 4 gaps from `docs/reference/regulatory` through a Container Apps job on an image built with `infra/law-seed.Dockerfile`. Tooling: `infra/scripts/seed_law_store.py`. Refs #2697.
+
+## [2026-12-02] update | Capstone pitch and demo AI grounding
+
+* Rewrote S13 (agent, helper, law store and information-source graph), S15 (Foundry evaluation 21 of 30) and S21
+  (decisions for the customer after the demo) in the deck source, rebalanced the 670 s route and added the
+  [agent graph](../capstone/source/diagrams/agents/text-equivalent.md) and an
+  [AI-forward demo flow](../capstone/demo/runbook.md#ai-forward-flow-on-zf-2025-0031-2-december).
+* The 1,313 provisions figure was computed from the seed register, not read from the live store. The Documents tab
+  reference links depend on open pull request #2707. The Linux build did not regenerate the delivered PDF.

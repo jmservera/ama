@@ -1,8 +1,8 @@
 {
-  "source_as_of": "2026-12-01",
+  "source_as_of": "2026-12-02",
   "status": "partial",
-  "revision": "CxO product refresh: 19-slide main custom show, agent/task/model architecture at S13, fresh repository delivery snapshot, public arXiv result and Foundry conversation finale. All 56 physical pages and fixed destinations retained.",
-  "status_limit": "Fresh native Build/Verify/Render and local guards; prepared, not rehearsed or human-accepted. Changed native pages have no revised-frame warnings except S09's inherited footer-style measurement (15.6 pt vs 14.4 available; all visible text inspected). 26 other source-revised and 178 inherited warnings remain. Retained diagram provenance failures are not repaired. Fresh signed-in Foundry selection, projector/keyboard/real AT, independent exact-head review and hosted CI were not performed. No push or operational change.",
+  "revision": "2 December AI grounding update: S13 agent, helper, law store and information-source graph (native shapes), S15 Foundry evaluation result, S21 demo-bypassed gate decisions and AI-forward runbook, route still 670 s. Prior: CxO product refresh: 19-slide main custom show, agent/task/model architecture at S13, fresh repository delivery snapshot, public arXiv result and Foundry conversation finale. All 56 physical pages and fixed destinations retained.",
+  "status_limit": "2 December: Linux pwsh Build only; native Windows Render and the delivered PDF were not regenerated, so the PDF is stale for S13, S15 and S21. Earlier text follows. Fresh native Build/Verify/Render and local guards; prepared, not rehearsed or human-accepted. Changed native pages have no revised-frame warnings except S09's inherited footer-style measurement (15.6 pt vs 14.4 available; all visible text inspected). 26 other source-revised and 178 inherited warnings remain. Retained diagram provenance failures are not repaired. Fresh signed-in Foundry selection, projector/keyboard/real AT, independent exact-head review and hosted CI were not performed. No push or operational change.",
   "package": {
     "status": "pass",
     "slides": 56,
@@ -287,10 +287,10 @@
       37
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "a1821d866ef114f88704d020be68b99d97b40fafc55a5052e6fd3c1ce0e0f026",
+    "candidate_sha256": "82b8fe4c2f8b5d74a6c4f5167c7a38b46e0edf5bc9c27cda0869aefd73ce4544",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "ec332070cccc2df1e069a562271f60da89b578a175a530368162b1d13969932f",
+    "manifest_sha256": "ada4561199e52c724f755c2096fdbd975ec8dcd4fed7f495b3bee8cadd58a09e",
     "asset_catalog_sha256": "c9743882738e54f90e3332036ff26bfe0898a88091cbe68323bb5b16ce02693c",
     "builder_sha256": "bae8eb2ec82ccb6edd526732dff53cfc18c17da579c416729e65d4fe187f6313",
     "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068"
@@ -349,7 +349,7 @@
     "status": "render_pass_with_disclosed_bound_warnings",
     "renderer": "Microsoft PowerPoint 16.0 COM",
     "slides": 56,
-    "candidate_sha256": "a1821d866ef114f88704d020be68b99d97b40fafc55a5052e6fd3c1ce0e0f026",
+    "candidate_sha256": "82b8fe4c2f8b5d74a6c4f5167c7a38b46e0edf5bc9c27cda0869aefd73ce4544",
     "render_size": [
       1600,
       900
@@ -503,9 +503,9 @@
     "reserve_seconds": 120,
     "demo_window": "00:30-02:20",
     "question_reserve": "13:00-15:00",
-    "speaker_script_sha256": "960a30a9c6e8ad43c7c936d07a5f5ef7163a175c40778c93dad07f4889afd91f",
-    "questions_and_answers_sha256": "7a64b0345ce50f0eba7d1ad7a7533873503990a6ba4ed36f765dde3e87dc2691",
-    "runbook_sha256": "b6a29737332e75a6da32d1de407c4706be793eedac8d6eea198a9cf916e4efcd",
+    "speaker_script_sha256": "360abc7d5e7e6160cc1f95a73f6e6c8b41854107a956e13320167bbf36de9fe3",
+    "questions_and_answers_sha256": "2dfe26fc4e3eef64698d9b37e49c36ef24ab4dcf94e0981cb3f04e3b7c48f075",
+    "runbook_sha256": "2b4f61d805ebbe4acd3da48abd6486abc3c30d2428150135d416322ad1e4ffda",
     "rehearsal_performed": false,
     "current_review": "docs/capstone/source/review-2026-12-01.md",
     "runbook_refresh": {
