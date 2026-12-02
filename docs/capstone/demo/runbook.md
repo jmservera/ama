@@ -1,7 +1,7 @@
 ---
 title: Capstone Demo and Recovery Runbook
 description: Employee-led demo with checked cases, prioritisation, document and assistant evidence, map, telemetry, resident permissions and contractor access
-ms.date: 2026-12-01
+ms.date: 2026-12-02
 ms.topic: how-to
 ---
 
@@ -10,8 +10,11 @@ ms.topic: how-to
 Follow an employee deciding which home needs attention, finding its missing
 evidence and preparing the next action. Then show how the resident controls
 data use and how the contractor receives a narrower view of the work.
-AI's business role is to reduce reading and drafting effort while keeping
-the evidence and accountable person visible.
+AI is the most important part of the demo: agents grounded in official law,
+cited documents a person can open, a decision-model gap check and an evaluated
+level of grounding. Its business role is to reduce reading and drafting effort
+while keeping the evidence and accountable person visible. See the
+[AI-forward flow](#ai-forward-flow-on-zf-2025-0031-2-december).
 Finish with the receipt for that assistance: open the same employee
 conversation in Microsoft Foundry and inspect its execution and model usage.
 The product story is an owned next action whose AI use can be inspected.
@@ -403,6 +406,78 @@ cover the demo, roadmap or Fabric. Confirm current task-specific authority.
 Do not repair infrastructure, relax
 private access or discover a new live feature in front of the audience.
 
+## AI-forward flow on ZF-2025-0031 (2 December)
+
+AI is the most important part of the demo. Spend the time on four claims, each
+with something the audience can see: agents answer from official sources, a
+person can open the cited document, AI finds document gaps with a probability
+and a source, and the agents were tested for grounding. Then say which gates the
+demo profile bypassed. Every claim carries a label: demo profile (what runs for
+the synthetic demo) or production (what a customer must still decide).
+
+### What each AI feature may claim
+
+| Feature | Demo profile | Production | Evidence on 2 December |
+| --- | --- | --- | --- |
+| Law store grounding | Five specialists and Employee chat cite up to three official provisions per turn; resident answers are unchanged | Legal owner confirms the source list and which provision applies | 16 sources and 1,313 provisions, computed by splitting the law-source register over `docs/reference/regulatory`; the seeding pull request #2709 reports the live store seeded with the same counts. The live count was not queried here. See [staff grounding](../../reference/research/issue-2697-grounding-2026-12-02.md) |
+| Open the cited document | Chat sources and specialist findings show Read saved document; a dialog opens at the cited passage with Copy document and Open official source | Same, once deployed and re-checked | Proven locally and by browser check; the live demo image predates the change. See the [popup evidence](../../reference/research/2026-12-02-issue-2693-grounding-document-popup-evidence.md) |
+| Documents tab references | Read with AI and gap-check results gain Read saved document and Official source links | Same | Pull request #2707 is open and unmerged. Show it only if it is deployed; otherwise open the reference from chat |
+| Check Documents for Gaps | Microsoft Decision 1.1 answers four yes/no questions (EPC, Survey, Design, Consent) with a probability and a source line; it can abstain | A person checks each item; thresholds are proposals | Direct-client proof only (one call, 44 tokens); application and browser proof not verified. See the [gap-check record](../../reference/research/issue-2618-gap-check-2026-11-30.md) |
+| Read with AI | Describes a permitted document; intact uploads are withheld unless a reviewed derivative exists | Role, release and data-protection review | See the 02:50 fallback below |
+| Foundry evaluation | Seven hosted runs on one 30-case corpus; run 7 scored 21 of 30, which is 70 percent, the owner target | Commission a real evaluation and accept residual risk | The corpus did not change between runs, so the gain reflects rubric wording and judge evidence; it shows rubric fit, not legal correctness. See the [evaluation guide](../../../src/agents/evals/staff-grounding-guide.md) |
+| Telemetry | Execution spans, timing, outcome and available usage in Foundry and AI observability | Alert thresholds approved per task | Traces do not prove correctness or invoice cost; missing usage is unknown, not zero |
+
+### Prompts, clicks and expected evidence
+
+Run these on ZF-2025-0031 as Aadi Kapoor. Pre-run each once in rehearsal and
+keep the answer open as recorded evidence. Never type resident names or contact
+details into chat.
+
+| Order | Where | Send or click | Expected evidence |
+| --- | --- | --- | --- |
+| 1 | Case, Documents tab | Click Check Documents for Gaps once; the decision deployment has capacity 1, so do not click twice quickly | A list of missing items among EPC, Survey, Design and Consent, each with a probability and a source; the footer reads Source: Microsoft Decision model, with its model-call count, Unapproved, No record changed. On a refusal or abstain, show the stated manual route and the checklist (Need: Design, Need: Consent) |
+| 2 | Chat, skill funding-evidence | `What are the official rules behind this funding request?` | Answer origin: deterministic rule, Model calls: 0, sources that include reference entries from the WHSHF technical annex and the MEES government response, and a footer beginning Grounded on reference documents with content hashes. This rules answer carries openable references since pull request #2706 |
+| 3 | Same chat | Click Read saved document beside a reference source | A dialog opens at the cited passage and shows the saved document, its source details and limits. Show Copy document and Open official source; press Escape and focus returns to the source line. Say that the document is a saved snapshot and the official link is the authority to check |
+| 4 | Chat, skill quality-evidence | `What does Awaab's Law require for damp and mould?` | A model answer (Model calls: 1, a token count and the model label) citing the Awaab's Law regulations and Phase 1 guidance among its sources. Click Read saved document on one of them. If the model call is not admitted, show the withheld or rules notice and say so |
+| 5 | Same chat, any skill | `What are the gaps in the documents and what compliance rules are we not fulfilling?` | Wording that names gaps and documents triggers the gap-check path (source decision-gap-check): missing items with probabilities and sources, unapproved. It lists gaps; it does not decide that a rule is satisfied or breached. Legal interpretation stays with a named human |
+| 6 | Account menu, AI observability, then Foundry | Open the conversation | The same turns with selected specialist, spans, duration, outcome and available tokens. Missing fields are unknown, not zero |
+
+The shorter wording `What are the gaps and what compliance rules are we not
+fulfilling?` does not name documents, so the gap path may not trigger. Use the
+wording in row 5 on stage.
+
+Say for row 2 to 4: "The rules answer used no model and still cites the
+official source. I can open the saved document at the passage it quoted. The
+language answer says which law it relied on. I still check that the passage
+supports the claim."
+
+Say for the evaluation: "We tested whether the agents stay grounded and answer
+correctly. After seven tuning runs on one corpus we reached 21 of 30, our 70
+percent target. That tests rubric fit, not legal correctness."
+
+### Decisions for the customer after the demo
+
+The demo profile (`ZF_DEPLOYMENT_PROFILE=demo`, exact match) admits synthetic
+traffic through gates a real customer must decide. The stand-in owner is
+`DEMO-PROFILE-RELEASE-2701`, with a 7-day release limited to 200 calls and
+1,000,000 tokens; it grants no live authority. The
+[bypassed-gates note](../../reference/research/issue-2701-demo-bypassed-gates.md)
+holds the full table. The live deployment of this change is unproven.
+
+| Gate the demo profile bypasses | Decision for the customer |
+| --- | --- |
+| Release admission for assistants and legacy tasks | Who approves a live release per task, with what evidence and expiry |
+| RAI task owner not appointed (OQ-017) | Appoint the named owner and approvers |
+| Unapproved monitoring thresholds | Approve alert limits and minimum samples per task |
+| Residual risk acceptance and evaluation | Accept residual risk per task and commission the real evaluation |
+| Chat activation | Data Protection Officer and Legal review and RAI approval of the chat task |
+| Continuity suspension | Who may suspend and restart AI use, and the restart criteria |
+| Sensor readings sent to the model | Whether retained readings may ever reach a model |
+| Quality scheduling and Held form download | Scope and consent for scheduled Quality runs and downloads |
+
+Visible AI notices, human review, budget limits and the role, consent and
+freshness checks stay on in the demo profile.
+
 ## Executive Hook
 
 These five beats form the complete 1:50 panel cut. Pre-open the views,
@@ -412,11 +487,11 @@ notes. State route E or L before starting the clock.
 
 | Clock | Show | Say |
 | --- | --- | --- |
-| 00:00-00:20 | Aadi's queue, then pre-opened ZF-2025-0031: missing Design/Consent and accountable handoff | "Here is the work that needs attention. Kevin's synthetic case is missing design and consent evidence. Aadi owns the next action. The case cannot move forward just because an AI writes a convincing answer." |
-| 00:20-00:45 | Same-case funding draft with actual model-origin label and cited gaps; use the dated 1 December result if prepared | "AI prepares the funding wording around those gaps. The employee checks the sources and corrects the draft. Preparing an application does not approve funding or submit it." |
-| 00:45-01:05 | Prepared Employee assistant turns: funding-evidence rules answer and assessment-preparation model answer, with actual call/token receipts | "This checklist turn used no model. This explanation used a language model. Check the calls as well as the answer label: rules can also follow a withheld model attempt." |
-| 01:05-01:20 | Resident ZF-2025-0029, explicitly the adjacent Flat 1: separate optional AI and sensor choices | "This is the adjacent household. The resident controls optional AI and sensor sharing separately. Neither choice is consent to the works." |
-| 01:20-01:50 | Matched Employee assistant conversation in Foundry: selected specialist, model spans if present, duration, outcome and available tokens/model identity | "Finally, here is the execution behind that conversation: the specialist, call spans, time and reported usage. Failed attempts remain visible. Missing usage or model identity is unknown, not zero. This lets us investigate the work before trusting or scaling it." |
+| 00:00-00:15 | Aadi's queue, then pre-opened ZF-2025-0031: missing Design/Consent and accountable handoff | "Here is the work that needs attention. Kevin's synthetic case is missing design and consent evidence. Aadi owns the next action. An AI answer cannot move it forward." |
+| 00:15-00:40 | Documents tab: Check Documents for Gaps (Decision 1.1), with probabilities and sources; use the prepared result if the call is not admitted | "AI checks the documents for gaps and gives a probability for each, with its source. The employee checks every item. Nothing changes on the case." |
+| 00:40-01:10 | Employee assistant: `What are the official rules behind this funding request?` then `What does Awaab's Law require for damp and mould?`; click Read saved document on a cited reference | "The rules answer used no model and still cites the official source. This language answer names the law it used. I can open the saved document at the passage it quoted and check it myself." |
+| 01:10-01:20 | Resident ZF-2025-0029, explicitly the adjacent Flat 1: separate optional AI and sensor choices | "This is the adjacent household. The resident controls optional AI and sensor sharing separately. Neither choice is consent to the works." |
+| 01:20-01:50 | Matched Employee assistant conversation in Foundry: selected specialist, model spans if present, duration, outcome and available tokens/model identity; mention the 21 of 30 evaluation | "Finally, here is the execution behind those turns: the specialist, call spans, time and reported usage. We also tested grounding and reached 21 of 30, our 70 percent target on one corpus. Missing usage or model identity is unknown, not zero." |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
 a prepared model output as recorded evidence, with its actual date and source.
@@ -431,7 +506,7 @@ the panel cut. Each window includes navigation and response time. Preload
 source-checked outputs, stop at each boundary and use the stated fallback.
 Do not spend the question reserve waiting for inference or signing in.
 
-### 00:00-01:00 | Start the employee's day and choose the work
+### 00:00-00:50 | Start the employee's day and choose the work
 
 Action: open My cases as Aadi Kapoor and confirm 133 assigned open cases.
 Keep Sort by set to Most urgent first. Point to ZF-2025-0148 and ZF-2025-0331
@@ -483,7 +558,7 @@ Fallback: show the rules queue and the absent/unavailable recommendation.
 Do not call the queue AI-generated. The ordinary human safety route stays
 independent; never wait for a model to address a reported hazard.
 
-### 01:00-01:45 | Check whether the programme is moving
+### 00:50-01:20 | Check whether the programme is moving
 
 Action: choose [Progress dashboard](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/progress).
 Keep the checked 17 September-16 October 2026 UTC range, or label a different
@@ -501,7 +576,7 @@ The checked range had zero eligible AI briefing review records. An empty
 AI-outcomes chart is not evidence that no AI was used elsewhere. Closure
 episodes, draft reviews, handovers and financial closure are different measures.
 
-### 01:45-02:40 | Find the home on the map
+### 01:20-02:10 | Find the home on the map
 
 Transition: "Those safety flags still need their human safety response. For
 the follow-up example, I am switching to Kevin's blocked retrofit handoff at
@@ -530,7 +605,7 @@ expanded map returns to the smaller map. Show these as a list is the alternative
 when map gestures or basemap tiles are unavailable. The stale/offline checkbox
 filters loaded individual homes; zoom in if the view shows clusters.
 
-### 02:40-03:20 | Read the handoff before doing more work
+### 02:10-02:50 | Read the handoff before doing more work
 
 Action: on ZF-2025-0031 point to the owner, next action, Funding blocked and
 Resident agreement blocked. Choose Survey and assessment to show Need: Design
@@ -546,7 +621,7 @@ The journey strip groups stages; its Done labels do not certify every
 underlying document or professional sign-off. Here No design recorded yet
 and the missing Design checklist entry remain visible.
 
-### 03:20-05:00 | Read a document, check the gaps and explain model cost
+### 02:50-04:30 | Read a document, check the gaps and explain model cost
 
 Action: stay on Survey and assessment, Documents. The existing
 `epic113-probe-clean.txt` is an uploaded synthetic scan probe with a Read with AI
@@ -571,7 +646,9 @@ This note does not record a resident decision or authorise work.
 ```
 
 Wait for the real clean-scan result; do not override or relabel it. Then choose
-Read with AI once. Compare the returned document type, facts and unclear items
+Read with AI once, followed by Check Documents for Gaps once (row 1 of the
+[prompts table](#prompts-clicks-and-expected-evidence)): read the probabilities
+and sources aloud as proposals for a person to check. Compare the returned document type, facts and unclear items
 with the text. Point separately to the case's rule-derived Need: Design and
 Need: Consent and the Funding blocker. The reader sees the permitted file;
 it cannot establish every missing fact across the whole case.
@@ -607,9 +684,12 @@ dated, same-fixture model result can replace a live wait only after it exists
 and has been source-checked. The current reader prompt lists at most six facts
 and flags unclear content; never say it finds everything that is missing.
 
-### 05:00-06:10 | Contrast decision rules and generative AI in Employee assistant
+### 04:30-07:00 | Ground the Employee assistant in official sources and contrast rules with generative AI
 
-Action: open Chat on `ZF-2025-0031` (`Employee assistant`). Run two back-to-back
+Action: open Chat on `ZF-2025-0031` (`Employee assistant`). First run rows 2 to 5
+of the [prompts table](#prompts-clicks-and-expected-evidence) (about 90 seconds):
+the official-rules question, Read saved document on a cited reference, the
+Awaab's Law question and the gap question. Then run two back-to-back
 questions to show the live difference between deterministic decision rules and
 generative AI in the same case workspace:
 
@@ -665,7 +745,7 @@ Fallback: if a model call times out under SQL lock contention, point to the
 already-returned `decision_rule` answer or the withheld guardrail notice and
 continue manually. Do not save a review or send a request just to fill the screen.
 
-### 06:10-07:00 | Check home-sensor evidence before relying on it
+### 07:00-07:40 | Check home-sensor evidence before relying on it
 
 Action: announce a switch to the quality example, then open
 [ZF-2025-0355, Home sensors](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0355?tab=sensors)
@@ -696,7 +776,7 @@ Fallback: use the actual stale, missing, withheld or unavailable state. The
 newer-reading alternative ZF-2025-0030 needs its own freshness check. Do not
 start/stop the shared simulator or label missing readings as zero.
 
-### 07:00-08:40 | Let the resident control data use and get an answer
+### 07:40-09:00 | Let the resident control data use and get an answer
 
 Action: switch to the separately signed-in
 [resident site](https://ca-resident-demo.happyriver-ace49996.uksouth.azurecontainerapps.io/).
@@ -738,7 +818,7 @@ The shared showcase sign-in is not real resident identity or enrolment.
 Optional AI permission is an application control, not a finding that the legal
 basis, DPIA, retention or production consent requirements are satisfied.
 
-### 08:40-10:20 | Return as the contractor
+### 09:00-10:20 | Return as the contractor
 
 Action: return to the employee host. Use the account menu's Switch account,
 or [employee sign-in with account selection](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/sign-in?switch=1).
@@ -782,7 +862,7 @@ Restore the employee account before showing staff-only views, or use its
 clearly labelled prepared evidence. The contractor session must not gain the
 employee's or operator's permissions.
 
-1. Return to the Employee assistant turn from 05:00-06:10. Point to its actual
+1. Return to the Employee assistant turn from 04:30-07:00. Point to its actual
    answer origin, selected skill, outcome and reported calls/tokens. Keep
    the rules answer beside it: a deterministic answer is not a Decision 1.1
    inference, and a model attempt is not necessarily a returned answer.
@@ -848,15 +928,15 @@ The planned timings have not been validated by a rehearsal.
 | Requested proof | Script window | Evidence needed before claiming it was demonstrated |
 | --- | --- | --- |
 | Prioritisation, AI mode combo and second opinion | 00:00-01:00 | Aadi's 133-case queue, `#wf-mode` (`Allow AI suggestions` vs `Use rules and templates, without AI`) and rules-written comparison checked; model-origin priority output still requires a matching task release |
-| Programme progress | 01:00-01:45 | Correct date range, coverage/denominators and table alternative; synthetic history labelled |
-| Map-to-case navigation | 01:45-02:40 | Correct flat/reference, permitted card fields, sensor state and working Open home path |
+| Programme progress | 00:50-01:20 | Correct date range, coverage/denominators and table alternative; synthetic history labelled |
+| Map-to-case navigation | 01:20-02:10 | Correct flat/reference, permitted card fields, sensor state and working Open home path |
 | Missing evidence and document reading | 02:40-05:00 | HTTP 200 derivative guard verified on `0000233`; model-origin reading still requires a synthetic-safe/redacted fixture, permitted role and active `read_document` release |
-| Decision rules, Decision 1 and generative AI | 03:20-06:10 | Live `decision_rule` (`Model calls: 0`), `generative_model` (`Model calls: 1`, `767` tokens) and `withheld` (`1,504` tokens) verified in Employee assistant; coded rules are not relabelled Decision 1, and no unmeasured saving is claimed |
-| Five advisory skills and funding wording | 05:00-06:10 | Skill list, two live chat skills and HTTP 200 funding template draft verified; active `funding_draft` and proposal releases still required before claiming model-generated wording across all five tasks |
-| Sensors and Quality AI | 06:10-07:00 | Retained readings, age/source, chart/table and actual rule alert; a model-origin flag needs its own attributed finding and permitted cited IDs |
-| Resident monitoring choice | 07:00-08:40 | Successful save, reload and same-case staff projection; restore the initial choice and do not retry during the pitch |
-| Explicit AI permission and self-service | 07:00-08:40 | Refusal without permission, source-labelled answer after permission and rules/manual route on withdrawal |
-| Contractor access and actions | 08:40-10:20 | Actual sign-in, matching company/jobs, checked controls and server-side wrong-role/other-company denials |
+| Decision rules, Decision 1 and generative AI | 02:50-07:00 | Live `decision_rule` (`Model calls: 0`), `generative_model` (`Model calls: 1`, `767` tokens) and `withheld` (`1,504` tokens) verified in Employee assistant; coded rules are not relabelled Decision 1, and no unmeasured saving is claimed |
+| Five advisory skills and funding wording | 04:30-07:00 | Skill list, two live chat skills and HTTP 200 funding template draft verified; active `funding_draft` and proposal releases still required before claiming model-generated wording across all five tasks |
+| Sensors and Quality AI | 07:00-07:40 | Retained readings, age/source, chart/table and actual rule alert; a model-origin flag needs its own attributed finding and permitted cited IDs |
+| Resident monitoring choice | 07:40-09:00 | Successful save, reload and same-case staff projection; restore the initial choice and do not retry during the pitch |
+| Explicit AI permission and self-service | 07:40-09:00 | Refusal without permission, source-labelled answer after permission and rules/manual route on withdrawal |
+| Contractor access and actions | 09:00-10:20 | Actual sign-in, matching company/jobs, checked controls and server-side wrong-role/other-company denials |
 | Conversation telemetry and consumption | 10:20-12:00; final 00:30 of panel cut | Foundry sign-in and date window, exact same-turn correlation, selected specialist/model, duration/outcome and available usage reconciled to its application receipt; missing fields remain Unknown |
 | Business value | 10:20-12:00 | Total-effort and accepted-outcome denominators remain unmeasured; token usage alone is not a saving |
 

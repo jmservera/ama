@@ -33,6 +33,14 @@ unperformed live smoke are explicit.
 The pilot covers Employee advisory lenses only;
 specialist-worker quality and broader acceptance remain unmeasured.
 
+The 2 December AI grounding update to the capstone pitch and demo adds the
+[AI-forward runbook flow](../capstone/demo/runbook.md#ai-forward-flow-on-zf-2025-0031-2-december)
+(law store questions, opening the cited document, the Decision 1.1 gap check,
+the 21 of 30 Foundry evaluation and the gates the demo profile bypasses) and the
+[runtime agent graph](../capstone/source/diagrams/agents/text-equivalent.md)
+drawn on S13. Live proof of the grounding popup, reference citations and demo
+gates is unproven until the demo image is released.
+
 The [1 December CxO presentation review](../capstone/source/review-2026-12-01.md)
 connects the original five responsibilities to permissioned channels,
 specialists and task helpers. It separates rules, Decision 1.1 document

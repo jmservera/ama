@@ -31,6 +31,14 @@ The [1 December review](./review-2026-12-01.md) records the current CxO story,
 fresh GitHub denominators, actual model bindings, public arXiv status and
 Foundry conversation finale. S13/page 15 is now the main-route agent
 architecture: it reuses a native page without moving any physical target.
+The 2 December AI grounding update keeps the 56 pages and the 15-minute
+budget. S13/page 15 now draws the five runtime agents, their task helpers, the
+law store grounding and the other information sources as native shapes (no new
+media); S15/page 17 adds the Foundry evaluation result (21 of 30, 70 percent,
+one corpus) and S21/page 25 lists the gates the demo profile bypasses as
+customer decisions. The editable Mermaid source and text equivalent are in
+[agent graph](./diagrams/agents/text-equivalent.md). Route seconds moved from
+S06, S08, S09, S11, S14, S19 and B28 to S13, S15 and S21 and still total 670.
 The [27 November review](./review-2026-11-27.md) retains history coverage,
 current-source versus dated-live evidence, the full assessment challenge and
 validation limits. No architecture, deployment, model or financial authority
@@ -45,6 +53,7 @@ changes through this authoring update.
 | [assets/media](./assets/media/) | All 36 original embedded media files, not flattened pictures of whole slides |
 | [Official product icons](./assets/official/README.md) | Fabric and Power BI source SVGs, native PNG derivatives, permitted-use guidance and archive provenance |
 | [DT resident journey](./diagrams/discovery-journey/text-equivalent.md) | Editable Excalidraw, same-geometry SVG/PNG, deterministic generator and provision-linked method/pain/gain/decision trace |
+| [Runtime agent graph](./diagrams/agents/text-equivalent.md) | Mermaid source and text equivalent for the five agents, task helpers, law store grounding and information sources drawn as native shapes on main page 15 |
 | [Application and Azure architecture views](./diagrams/architecture/text-equivalent.md) | Original CxO Excalidraw for main page 12; full deployment frame on new main page 13; complete Bicep-grounded Azure source plus core frame for B10/page 38; native renders, generator, icon rights and explicit trust/acceptance limits |
 | [Invoke-Capstone.ps1](../../../tools/capstone/Invoke-Capstone.ps1) | Current ExportSource, Build, Verify and native Render entry point |
 | [Native shape helper](../../../tools/cowork-native-recovery/Invoke-StoryReview.ps1) | Existing XML/native-shape functions used by the current builder; its historical standalone workflow is not the current build command |

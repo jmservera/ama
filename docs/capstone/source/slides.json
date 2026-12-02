@@ -1546,7 +1546,7 @@
       "part_number": 14,
       "baseline_number": 14,
       "notes": "S13 | 189 backlog items, 16 epics, one coherent product.\r\nTIMING: 50 s for this slide (all builds together) · 12:40-13:30 on the 23:45 narration clock.\r\n\r\nSAY\r\nBehind the workbench is a real, structured product backlog. 189 items across 16 epics, generated from the business requirements, the product requirements and the architecture decisions.\r\n\r\n54 are delivered, 24 are in progress and 111 are queued and ready to be picked up in dependency order. Every item traces back to a requirement and forward to a pull request with its evidence.\r\n\r\nThis is what makes the plan credible: we are not asking you to imagine a product. We are showing you the inventory of one, and the order we will build the rest in.\r\n\r\nSOURCES AND CALCULATIONS\r\nAMA Plan project snapshot (E20): 189 items; labels: 16 epic, 110 feature, 34 story, 29 other; status 54 Done, 24 In Progress, 111 Todo. Per-epic counts computed from item area labels (items outside the 16 epic areas: 28).\r\n",
-      "title": "Five business responsibilities, supported by focused agents",
+      "title": "Five agents, grounded in law, documents and cases",
       "layout": "native",
       "keep_ids": [
         39457,
@@ -1556,7 +1556,7 @@
       "headers": [
         {
           "id": 39459,
-          "text": "Five business responsibilities, supported by focused agents",
+          "text": "Five agents, grounded in law, documents and cases",
           "size": 28,
           "box": [
             0.6,
@@ -1567,7 +1567,7 @@
         },
         {
           "id": 39462,
-          "text": "Task boundaries, not extra decision-makers. Runtime agents and development agents are different.",
+          "text": "Task boundaries, not extra decision-makers. Helper pairing is explanatory; runtime and development agents differ.",
           "size": 12,
           "box": [
             0.6,
@@ -1579,250 +1579,623 @@
       ],
       "elements": [
         {
-          "key": "responsibility-0",
+          "key": "sources-heading",
           "box": [
             0.6,
-            1.77,
-            2.29,
-            0.5
+            1.62,
+            2.6,
+            0.3
           ],
-          "geometry": "rect",
-          "fill": "173F35"
+          "text": "INFORMATION SOURCES",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
         },
         {
-          "key": "responsibility-label-0",
-          "box": [
-            0.6699999999999999,
-            1.87,
-            2.15,
-            0.34
-          ],
-          "text": "Stock",
-          "size": 18,
-          "color": "FFFFFF",
-          "bold": true,
-          "align": "ctr"
-        },
-        {
-          "key": "responsibility-1",
-          "box": [
-            3.06,
-            1.77,
-            2.29,
-            0.5
-          ],
-          "geometry": "rect",
-          "fill": "173F35"
-        },
-        {
-          "key": "responsibility-label-1",
-          "box": [
-            3.13,
-            1.87,
-            2.15,
-            0.34
-          ],
-          "text": "Assessment",
-          "size": 18,
-          "color": "FFFFFF",
-          "bold": true,
-          "align": "ctr"
-        },
-        {
-          "key": "responsibility-2",
-          "box": [
-            5.52,
-            1.77,
-            2.29,
-            0.5
-          ],
-          "geometry": "rect",
-          "fill": "173F35"
-        },
-        {
-          "key": "responsibility-label-2",
-          "box": [
-            5.59,
-            1.87,
-            2.15,
-            0.34
-          ],
-          "text": "Funding",
-          "size": 18,
-          "color": "FFFFFF",
-          "bold": true,
-          "align": "ctr"
-        },
-        {
-          "key": "responsibility-3",
-          "box": [
-            7.9799999999999995,
-            1.77,
-            2.29,
-            0.5
-          ],
-          "geometry": "rect",
-          "fill": "173F35"
-        },
-        {
-          "key": "responsibility-label-3",
-          "box": [
-            8.049999999999999,
-            1.87,
-            2.15,
-            0.34
-          ],
-          "text": "Coordination",
-          "size": 18,
-          "color": "FFFFFF",
-          "bold": true,
-          "align": "ctr"
-        },
-        {
-          "key": "responsibility-4",
-          "box": [
-            10.44,
-            1.77,
-            2.29,
-            0.5
-          ],
-          "geometry": "rect",
-          "fill": "173F35"
-        },
-        {
-          "key": "responsibility-label-4",
-          "box": [
-            10.51,
-            1.87,
-            2.15,
-            0.34
-          ],
-          "text": "Quality",
-          "size": 18,
-          "color": "FFFFFF",
-          "bold": true,
-          "align": "ctr"
-        },
-        {
-          "key": "hierarchy-heading",
+          "key": "source-0",
           "box": [
             0.6,
-            2.48,
-            6.1,
-            0.32
+            1.95,
+            2.6,
+            0.78
           ],
-          "text": "HOW THE WORK IS DIVIDED",
+          "geometry": "rect",
+          "fill": "FFF1D6"
+        },
+        {
+          "key": "source-title-0",
+          "box": [
+            0.72,
+            2.03,
+            2.4,
+            0.3
+          ],
+          "text": "Law store",
           "size": 14,
           "color": "173F35",
           "bold": true
+        },
+        {
+          "key": "source-body-0",
+          "box": [
+            0.72,
+            2.35,
+            2.4,
+            0.28
+          ],
+          "text": "16 sources, 1,313 provisions",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "source-1",
+          "box": [
+            0.6,
+            2.79,
+            2.6,
+            0.78
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "source-title-1",
+          "box": [
+            0.72,
+            2.87,
+            2.4,
+            0.3
+          ],
+          "text": "Case information",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "source-body-1",
+          "box": [
+            0.72,
+            3.19,
+            2.4,
+            0.28
+          ],
+          "text": "SQL, role-scoped",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "source-2",
+          "box": [
+            0.6,
+            3.63,
+            2.6,
+            0.78
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "source-title-2",
+          "box": [
+            0.72,
+            3.71,
+            2.4,
+            0.3
+          ],
+          "text": "Documents",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "source-body-2",
+          "box": [
+            0.72,
+            4.03,
+            2.4,
+            0.28
+          ],
+          "text": "Blob uploads",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "source-3",
+          "box": [
+            0.6,
+            4.47,
+            2.6,
+            0.78
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "source-title-3",
+          "box": [
+            0.72,
+            4.55,
+            2.4,
+            0.3
+          ],
+          "text": "Decision model",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "source-body-3",
+          "box": [
+            0.72,
+            4.87,
+            2.4,
+            0.28
+          ],
+          "text": "Microsoft Decision 1.1",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "source-4",
+          "box": [
+            0.6,
+            5.31,
+            2.6,
+            0.78
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "source-title-4",
+          "box": [
+            0.72,
+            5.39,
+            2.4,
+            0.3
+          ],
+          "text": "Telemetry",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "source-body-4",
+          "box": [
+            0.72,
+            5.71,
+            2.4,
+            0.28
+          ],
+          "text": "Spans to Foundry",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "sources-arrow",
+          "box": [
+            3.26,
+            3.55,
+            0.24,
+            0.3
+          ],
+          "geometry": "rightArrow",
+          "fill": "D8AC4B"
         },
         {
           "key": "channels-panel",
           "box": [
-            0.6,
-            2.97,
-            6.1,
-            0.64
+            3.6,
+            1.62,
+            9.13,
+            0.5
           ],
           "geometry": "rect",
-          "fill": "E8F1ED"
+          "fill": "173F35"
         },
         {
           "key": "channels",
           "box": [
-            0.8,
-            3.09,
-            5.7,
-            0.37
+            3.75,
+            1.7,
+            8.83,
+            0.34
           ],
-          "text": "Employee + resident assistants",
-          "size": 22,
+          "text": "Employee + resident assistants  |  chosen skill or keyword routing",
+          "size": 16,
+          "color": "FFFFFF",
+          "bold": true
+        },
+        {
+          "key": "specialists-heading",
+          "box": [
+            3.6,
+            2.2,
+            9.13,
+            0.28
+          ],
+          "text": "Selected specialist (a General agent is the fallback)",
+          "size": 12,
           "color": "173F35",
           "bold": true
         },
         {
-          "key": "dispatch",
+          "key": "agent-0",
           "box": [
-            0.83,
-            3.67,
-            5.65,
-            0.3
-          ],
-          "text": "Chosen skill or bounded keyword routing",
-          "size": 16,
-          "color": "173F35",
-          "bold": false
-        },
-        {
-          "key": "specialists-panel",
-          "box": [
-            0.6,
-            4.12,
-            6.1,
-            0.64
+            3.6,
+            2.5,
+            1.7,
+            0.66
           ],
           "geometry": "rect",
-          "fill": "E8F1ED"
+          "fill": "173F35"
         },
         {
-          "key": "specialists",
+          "key": "agent-label-0",
           "box": [
-            0.8,
-            4.25,
-            5.7,
-            0.36
+            3.65,
+            2.55,
+            1.5999999999999999,
+            0.56
           ],
-          "text": "Selected specialist + task-specific helpers",
-          "size": 20,
+          "text": "Stock\nprioritisation",
+          "size": 12,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "agent-arrow-0",
+          "box": [
+            4.35,
+            3.2,
+            0.2,
+            0.26
+          ],
+          "geometry": "downArrow",
+          "fill": "D8AC4B"
+        },
+        {
+          "key": "helper-0",
+          "box": [
+            3.6,
+            3.5,
+            1.7,
+            0.86
+          ],
+          "geometry": "rect",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "helper-label-0",
+          "box": [
+            3.65,
+            3.53,
+            1.5999999999999999,
+            0.8
+          ],
+          "text": "Priority\nsuggestion",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "agent-1",
+          "box": [
+            5.458,
+            2.5,
+            1.7,
+            0.66
+          ],
+          "geometry": "rect",
+          "fill": "173F35"
+        },
+        {
+          "key": "agent-label-1",
+          "box": [
+            5.508,
+            2.55,
+            1.5999999999999999,
+            0.56
+          ],
+          "text": "Assessment\npreparation",
+          "size": 12,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "agent-arrow-1",
+          "box": [
+            6.208,
+            3.2,
+            0.2,
+            0.26
+          ],
+          "geometry": "downArrow",
+          "fill": "D8AC4B"
+        },
+        {
+          "key": "helper-1",
+          "box": [
+            5.458,
+            3.5,
+            1.7,
+            0.86
+          ],
+          "geometry": "rect",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "helper-label-1",
+          "box": [
+            5.508,
+            3.53,
+            1.5999999999999999,
+            0.8
+          ],
+          "text": "Read with AI +\nCheck Documents\nfor Gaps",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "agent-2",
+          "box": [
+            7.315,
+            2.5,
+            1.7,
+            0.66
+          ],
+          "geometry": "rect",
+          "fill": "173F35"
+        },
+        {
+          "key": "agent-label-2",
+          "box": [
+            7.365,
+            2.55,
+            1.5999999999999999,
+            0.56
+          ],
+          "text": "Funding\nevidence",
+          "size": 12,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "agent-arrow-2",
+          "box": [
+            8.065,
+            3.2,
+            0.2,
+            0.26
+          ],
+          "geometry": "downArrow",
+          "fill": "D8AC4B"
+        },
+        {
+          "key": "helper-2",
+          "box": [
+            7.315,
+            3.5,
+            1.7,
+            0.86
+          ],
+          "geometry": "rect",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "helper-label-2",
+          "box": [
+            7.365,
+            3.53,
+            1.5999999999999999,
+            0.8
+          ],
+          "text": "Draft\napplication",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "agent-3",
+          "box": [
+            9.173,
+            2.5,
+            1.7,
+            0.66
+          ],
+          "geometry": "rect",
+          "fill": "173F35"
+        },
+        {
+          "key": "agent-label-3",
+          "box": [
+            9.223,
+            2.55,
+            1.5999999999999999,
+            0.56
+          ],
+          "text": "Works and resident\ncoordination",
+          "size": 12,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "agent-arrow-3",
+          "box": [
+            9.923,
+            3.2,
+            0.2,
+            0.26
+          ],
+          "geometry": "downArrow",
+          "fill": "D8AC4B"
+        },
+        {
+          "key": "helper-3",
+          "box": [
+            9.173,
+            3.5,
+            1.7,
+            0.86
+          ],
+          "geometry": "rect",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "helper-label-3",
+          "box": [
+            9.223,
+            3.53,
+            1.5999999999999999,
+            0.8
+          ],
+          "text": "Briefing, message,\nsummary",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "agent-4",
+          "box": [
+            11.03,
+            2.5,
+            1.7,
+            0.66
+          ],
+          "geometry": "rect",
+          "fill": "173F35"
+        },
+        {
+          "key": "agent-label-4",
+          "box": [
+            11.08,
+            2.55,
+            1.5999999999999999,
+            0.56
+          ],
+          "text": "Quality\nevidence",
+          "size": 12,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "agent-arrow-4",
+          "box": [
+            11.78,
+            3.2,
+            0.2,
+            0.26
+          ],
+          "geometry": "downArrow",
+          "fill": "D8AC4B"
+        },
+        {
+          "key": "helper-4",
+          "box": [
+            11.03,
+            3.5,
+            1.7,
+            0.86
+          ],
+          "geometry": "rect",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "helper-label-4",
+          "box": [
+            11.08,
+            3.53,
+            1.5999999999999999,
+            0.8
+          ],
+          "text": "Quality evidence\nsuggestion",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "helpers-heading",
+          "box": [
+            3.6,
+            4.38,
+            9.13,
+            0.26
+          ],
+          "text": "TASK HELPERS (subagents), grouped under the nearest specialist",
+          "size": 12,
           "color": "173F35",
           "bold": true
         },
         {
-          "key": "specialist-scope",
+          "key": "grounding-panel",
           "box": [
-            0.83,
-            4.84,
-            5.65,
+            3.6,
+            4.68,
+            9.13,
             0.6
           ],
-          "text": "Read evidence; check a gap; prepare a draft.\nSmaller context and contracts; no extra approval rights.",
-          "size": 16,
+          "geometry": "rect",
+          "fill": "FFF1D6"
+        },
+        {
+          "key": "grounding-title",
+          "box": [
+            3.75,
+            4.73,
+            8.83,
+            0.26
+          ],
+          "text": "LAW STORE GROUNDING",
+          "size": 13,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "grounding-body",
+          "box": [
+            3.75,
+            4.99,
+            8.83,
+            0.26
+          ],
+          "text": "Specialists and Employee chat cite up to 3 official provisions; the citation opens the saved document.",
+          "size": 12,
           "color": "173F35",
           "bold": false
-        },
-        {
-          "key": "execution-boundary",
-          "box": [
-            0.6,
-            5.54,
-            6.1,
-            0.46
-          ],
-          "text": "Logical agents do not each need a separate service.",
-          "size": 16,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "routing-heading",
-          "box": [
-            7.03,
-            2.48,
-            5.7,
-            0.32
-          ],
-          "text": "CHOOSE THE ENGINE BY TASK",
-          "size": 14,
-          "color": "173F35",
-          "bold": true
         },
         {
           "key": "engine-panel-0",
           "box": [
-            7.03,
-            2.97,
-            5.7,
-            0.87
+            3.6,
+            5.36,
+            2.55,
+            0.74
           ],
           "geometry": "rect",
           "fill": "E8F1ED"
@@ -1830,36 +2203,36 @@
         {
           "key": "engine-title-0",
           "box": [
-            7.22,
-            3.0700000000000003,
-            5.32,
-            0.34
+            3.7,
+            5.4,
+            2.3499999999999996,
+            0.3
           ],
           "text": "RULES / no model call",
-          "size": 18,
+          "size": 13,
           "color": "173F35",
           "bold": true
         },
         {
           "key": "engine-body-0",
           "box": [
-            7.22,
-            3.43,
-            5.32,
-            0.29
+            3.7,
+            5.72,
+            2.3499999999999996,
+            0.28
           ],
-          "text": "Ranking, known fields, consent and state gates",
-          "size": 15,
+          "text": "Ranking, known checks",
+          "size": 12,
           "color": "173F35",
           "bold": false
         },
         {
           "key": "engine-panel-1",
           "box": [
-            7.03,
-            3.99,
-            5.7,
-            0.87
+            6.165,
+            5.36,
+            3.55,
+            0.74
           ],
           "geometry": "rect",
           "fill": "FFF1D6"
@@ -1867,36 +2240,36 @@
         {
           "key": "engine-title-1",
           "box": [
-            7.22,
-            4.09,
-            5.32,
-            0.34
+            6.265,
+            5.4,
+            3.3499999999999996,
+            0.3
           ],
           "text": "DECISION 1.1 / typed probability",
-          "size": 18,
+          "size": 13,
           "color": "173F35",
           "bold": true
         },
         {
           "key": "engine-body-1",
           "box": [
-            7.22,
-            4.45,
-            5.32,
-            0.29
+            6.265,
+            5.72,
+            3.3499999999999996,
+            0.28
           ],
-          "text": "Semantic yes/no document checks; can abstain",
-          "size": 15,
+          "text": "Gap check; can abstain",
+          "size": 12,
           "color": "173F35",
           "bold": false
         },
         {
           "key": "engine-panel-2",
           "box": [
-            7.03,
-            5.01,
-            5.7,
-            0.87
+            9.73,
+            5.36,
+            3.0,
+            0.74
           ],
           "geometry": "rect",
           "fill": "E8F1ED"
@@ -1904,26 +2277,26 @@
         {
           "key": "engine-title-2",
           "box": [
-            7.22,
-            5.109999999999999,
-            5.32,
-            0.34
+            9.83,
+            5.4,
+            2.8,
+            0.3
           ],
           "text": "STANDARD LLM / language",
-          "size": 18,
+          "size": 13,
           "color": "173F35",
           "bold": true
         },
         {
           "key": "engine-body-2",
           "box": [
-            7.22,
-            5.47,
-            5.32,
-            0.29
+            9.83,
+            5.72,
+            2.8,
+            0.28
           ],
-          "text": "Read, explain and draft from permitted evidence",
-          "size": 15,
+          "text": "Read, explain, draft",
+          "size": 12,
           "color": "173F35",
           "bold": false
         },
@@ -1931,9 +2304,9 @@
           "key": "authority-panel",
           "box": [
             0.6,
-            6.12,
+            6.2,
             12.13,
-            0.46
+            0.4
           ],
           "geometry": "rect",
           "fill": "173F35"
@@ -1942,12 +2315,12 @@
           "key": "authority",
           "box": [
             0.8,
-            6.21,
+            6.25,
             11.73,
-            0.28
+            0.3
           ],
           "text": "One case authority: permissions, source checks, finite calls and human decisions.",
-          "size": 16,
+          "size": 15,
           "color": "FFFFFF",
           "bold": true
         }
@@ -1963,7 +2336,8 @@
       ],
       "revised_notes": [
         "S13 | Five responsibilities. Focused agents. One controlled workflow.",
-        "SAY: The brief's five agents are business responsibilities. We split the software underneath them: employee and resident assistants provide different entry points, selected specialists get limited case context, and task helpers read a document or prepare a draft. That makes each contract easier to test and limits what a failure can affect. Rules handle ranking and known checks with no model call. Decision 1.1 handles bounded semantic yes-or-no document checks and returns a probability. A standard language model reads, explains and drafts. Coding and research agents built the product; they are not extra runtime decision-makers. More agents does not mean more authority or a model call for every step.",
+        "SAY: The brief's five agents are business responsibilities, and each is grounded. The demo's law store holds 16 official sources and 1,313 provisions, so specialist answers cite a provision you can open. Case records, documents and a Microsoft decision model supply the rest, and telemetry records the calls. Employee and resident assistants are different entry points; a selected specialist gets limited case context and task helpers read a document or check gaps. Rules handle ranking and known checks with no model call. Decision 1.1 returns a probability for each document question. A standard language model reads, explains and drafts. Coding and research agents built the product; they are not runtime decision-makers. More agents does not mean more authority or a model call for every step.",
+        "AI GROUNDING (2 DECEMBER): the law store counts 16 sources and 1,313 provisions, computed by splitting the committed law-source register over docs/reference/regulatory (register retrieved 19 September 2026); pull request 2709 reports the live store seeded with the same counts, not queried here. Specialist and Employee chat answers cite at most three official provisions (700 characters each, 6,000-character context); resident answers are unchanged. The helper-under-specialist pairing is an explanatory grouping of registered tasks. Source: docs/capstone/source/diagrams/agents/text-equivalent.md; src/core/README.md Staff reference grounding.",
         "BUSINESS CONTRACT: the brief names five end-to-end responsibilities, not a limit of five prompts, software classes or deployments. Programme coordination keeps owned case work together. Employee and resident assistants are different permissioned entry points. A selected specialist and small document/wording tasks divide work without creating new accountable case owners.",
         "WHY SPLIT: task-specific context, typed input/output contracts, independent evaluation and failure isolation. Explicit employee skill selection wins; deterministic keyword routing can choose a specialist where permitted. Ambiguity and role restrictions retain general help. This does not fan out to every proposal task. Nested spans do not establish independently autonomous subagents.",
         "MODEL PLACEMENT: coded policy/ranking/required-record/consent/state checks use no model. Decision 1.1 gap_check asks four bounded semantic yes/no questions per permitted document and returns typed probability/support, not narrative or an approval. A generative language model prepares source-linked explanations, document descriptions and funding wording. A probability is not deterministic certainty or calibrated accuracy.",
@@ -2634,7 +3008,7 @@
             3.51,
             0.58
           ],
-          "text": "Five proposals + chat\nSource + meaning review",
+          "text": "Cited provisions + Foundry\neval 21/30 = 70%",
           "size": 16
         },
         {
@@ -2672,7 +3046,8 @@
       ],
       "revised_notes": [
         "S15 | Responsible AI: models suggest. People decide.",
-        "SAY: Responsible AI needs a named reviewer with evidence, competence and time to correct or reject before anything affects a resident. Models cannot consent, diagnose hazards, commit funding or accept works. An unsupported answer can be withheld, and ordinary case work remains available. Fairness, critical errors and reviewer effectiveness are release criteria. The synthetic demo proves neither production readiness nor operational RAI acceptance.",
+        "SAY: Responsible AI needs a named reviewer with evidence, competence and time to correct or reject before anything affects a resident. Models cannot consent, diagnose hazards, commit funding or accept works. Grounding helps: staff answers cite official provisions, and a Foundry evaluation of the agents reached 21 of 30, our 70 percent target, after seven tuning runs on one corpus. That shows rubric fit, not legal correctness. Fairness, critical errors and reviewer effectiveness are release criteria. The synthetic demo proves neither production readiness nor operational RAI acceptance.",
+        "EVAL EVIDENCE: src/agents/evals/staff-grounding-guide.md records seven hosted Foundry runs on one 30-case corpus judged with gpt-6.2-sol; run 7 (rubric v5) scored 21/30 = 70%. The corpus did not change across runs, so the gain reflects rubric wording and the evidence given to the judge. One case is judge noise, the Evals API is deprecated, cost is unknown, and a pass is not legal or expert acceptance.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/adrs/0002-pilot-readiness-architecture.md; docs/ideas/typesafe-system-one-agent-fit.md; src/agents/README.md; src/api/README.md; docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -3379,7 +3754,7 @@
       "part_number": 24,
       "baseline_number": 24,
       "notes": "S21 | Decision today: fund the validation gate.\r\nTIMING: 60 s for this slide (all builds together) · 21:30-22:30 on the 23:45 narration clock.\r\n\r\nSAY\r\nSo here is the decision I am asking for today: fund Phase 0, six to eight weeks to validate one connected journey.\r\n\r\nThe scope is one connected journey and a paired comparator. The owners are named roles: the programme defines accepted progress, Finance sets the cost boundary and approves the spend, the technical owner proves the deployment, and control reviewers own acceptance.\r\n\r\nWe measure accepted handovers per week, preparation and review time, rework and the cost per accepted outcome. When quality, control and net value clear the bar, we scale. That is a small, finite commitment that buys a decision-quality answer, on the way to 88 homes a week.\r\n\r\nSOURCES AND CALCULATIONS\r\nDecision card from the authoring package S16 (E02, E10, E11, E13).\r\n\r\nRELATED ANSWERS: B15 = slide 42. Question index = slide 27.\r\n",
-      "title": "Prove the need. Choose the smallest next step.",
+      "title": "Prove the need. Decide what the demo bypassed.",
       "layout": "native",
       "keep_ids": [
         31648,
@@ -3389,7 +3764,7 @@
       "headers": [
         {
           "id": 31650,
-          "text": "Prove the need. Choose the smallest next step.",
+          "text": "Prove the need. Decide what the demo bypassed.",
           "size": 30,
           "box": [
             0.6,
@@ -3400,7 +3775,7 @@
         },
         {
           "id": 31653,
-          "text": "Sources: measurement design and acceptance boundaries. Separate execution authority required.",
+          "text": "Sources: demo-bypassed gates (issue 2701), measurement design. Separate execution authority required.",
           "size": 12,
           "box": [
             0.6,
@@ -3415,23 +3790,23 @@
           "key": "preserve-fill",
           "box": [
             0.6,
-            1.88,
+            1.62,
             12.13,
-            0.62
+            0.46
           ],
-          "fill": "173F35",
-          "geometry": "rect"
+          "geometry": "rect",
+          "fill": "173F35"
         },
         {
           "key": "preserve",
           "box": [
             0.82,
-            2.01,
+            1.7,
             11.69,
-            0.36
+            0.32
           ],
           "text": "PRESERVE THE CURRENT FOUNDATION  |  Evaluate a need, not a service count.",
-          "size": 16,
+          "size": 15,
           "color": "FAF9F6",
           "bold": true
         },
@@ -3439,14 +3814,23 @@
           "key": "stage-0-number",
           "box": [
             0.6,
-            2.99,
-            0.79,
-            0.79
+            2.22,
+            0.56,
+            0.56
+          ],
+          "geometry": "ellipse",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "stage-0-numeral",
+          "box": [
+            0.6,
+            2.22,
+            0.56,
+            0.56
           ],
           "text": "1",
-          "size": 19,
-          "geometry": "ellipse",
-          "fill": "E8F1ED",
+          "size": 18,
           "color": "173F35",
           "bold": true,
           "align": "ctr",
@@ -3455,60 +3839,50 @@
         {
           "key": "stage-0-title",
           "box": [
-            1.6099999999999999,
-            2.99,
-            2.86,
-            0.83
+            1.28,
+            2.18,
+            3.1,
+            0.3
           ],
-          "text": "Prove the\ncurrent journey",
-          "size": 22,
+          "text": "Prove the current journey",
+          "size": 16,
+          "color": "173F35",
           "bold": true
-        },
-        {
-          "key": "stage-0-rule",
-          "box": [
-            0.6,
-            4.15,
-            3.87,
-            0.015
-          ],
-          "fill": "C7D8CF",
-          "geometry": "rect"
         },
         {
           "key": "stage-0-body",
           "box": [
-            0.6,
-            4.46,
-            3.87,
-            1
+            1.28,
+            2.5,
+            3.1,
+            0.28
           ],
-          "text": "Journey, access and recovery\nCorrelated traces + usage\nResident and staff effort",
-          "size": 17
-        },
-        {
-          "key": "stage-0-arrow",
-          "box": [
-            4.17,
-            3.25,
-            0.35,
-            0.22
-          ],
-          "fill": "D8AC4B",
-          "geometry": "rightArrow"
+          "text": "Journey, access, recovery, traces",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
         },
         {
           "key": "stage-1-number",
           "box": [
-            4.7299999999999995,
-            2.99,
-            0.79,
-            0.79
+            4.73,
+            2.22,
+            0.56,
+            0.56
+          ],
+          "geometry": "ellipse",
+          "fill": "FFF1D6"
+        },
+        {
+          "key": "stage-1-numeral",
+          "box": [
+            4.73,
+            2.22,
+            0.56,
+            0.56
           ],
           "text": "2",
-          "size": 19,
-          "geometry": "ellipse",
-          "fill": "FFF1D6",
+          "size": 18,
           "color": "885500",
           "bold": true,
           "align": "ctr",
@@ -3517,60 +3891,50 @@
         {
           "key": "stage-1-title",
           "box": [
-            5.739999999999999,
-            2.99,
-            2.86,
-            0.83
+            5.41,
+            2.18,
+            3.1,
+            0.3
           ],
-          "text": "Compare\nportfolio insight",
-          "size": 22,
+          "text": "Compare portfolio insight",
+          "size": 16,
+          "color": "173F35",
           "bold": true
-        },
-        {
-          "key": "stage-1-rule",
-          "box": [
-            4.7299999999999995,
-            4.15,
-            3.87,
-            0.015
-          ],
-          "fill": "C7D8CF",
-          "geometry": "rect"
         },
         {
           "key": "stage-1-body",
           "box": [
-            4.7299999999999995,
-            4.46,
-            3.87,
-            1
+            5.41,
+            2.5,
+            3.1,
+            0.28
           ],
-          "text": "SQL/read-model vs Fabric/PBI\nSame cohort and history\nQuality and complete cost",
-          "size": 17
-        },
-        {
-          "key": "stage-1-arrow",
-          "box": [
-            8.299999999999999,
-            3.25,
-            0.35,
-            0.22
-          ],
-          "fill": "D8AC4B",
-          "geometry": "rightArrow"
+          "text": "SQL/read-model vs Fabric/PBI",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
         },
         {
           "key": "stage-2-number",
           "box": [
             8.86,
-            2.99,
-            0.79,
-            0.79
+            2.22,
+            0.56,
+            0.56
+          ],
+          "geometry": "ellipse",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "stage-2-numeral",
+          "box": [
+            8.86,
+            2.22,
+            0.56,
+            0.56
           ],
           "text": "3",
-          "size": 19,
-          "geometry": "ellipse",
-          "fill": "EFEAF8",
+          "size": 18,
           "color": "173F35",
           "bold": true,
           "align": "ctr",
@@ -3579,53 +3943,280 @@
         {
           "key": "stage-2-title",
           "box": [
-            9.87,
-            2.99,
-            2.86,
-            0.83
+            9.54,
+            2.18,
+            3.1,
+            0.3
           ],
-          "text": "Test context\nand oversight",
-          "size": 22,
+          "text": "Test context and oversight",
+          "size": 16,
+          "color": "173F35",
           "bold": true
-        },
-        {
-          "key": "stage-2-rule",
-          "box": [
-            8.86,
-            4.15,
-            3.87,
-            0.015
-          ],
-          "fill": "C7D8CF",
-          "geometry": "rect"
         },
         {
           "key": "stage-2-body",
           "box": [
-            8.86,
-            4.46,
-            3.87,
-            1
+            9.54,
+            2.5,
+            3.1,
+            0.28
           ],
-          "text": "Context: SQL vs ontology\nAgent 365: gated proposal\nPrivacy and ingestion proof",
-          "size": 17
+          "text": "SQL vs ontology; Agent 365 gate",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "gates-heading",
+          "box": [
+            0.6,
+            2.98,
+            12.13,
+            0.3
+          ],
+          "text": "DECISIONS AFTER THE DEMO  |  gates the demo profile bypasses",
+          "size": 14,
+          "color": "885500",
+          "bold": true
+        },
+        {
+          "key": "gate-0",
+          "box": [
+            0.6,
+            3.32,
+            3.87,
+            1.1
+          ],
+          "geometry": "rect",
+          "fill": "FFF8E8"
+        },
+        {
+          "key": "gate-title-0",
+          "box": [
+            0.72,
+            3.3899999999999997,
+            3.63,
+            0.28
+          ],
+          "text": "1  Release approval",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "gate-body-0",
+          "box": [
+            0.72,
+            3.7199999999999998,
+            3.63,
+            0.66
+          ],
+          "text": "Who approves each live release, with what evidence and expiry. The demo records a 7-day stand-in.",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "gate-1",
+          "box": [
+            4.73,
+            3.32,
+            3.87,
+            1.1
+          ],
+          "geometry": "rect",
+          "fill": "FFF8E8"
+        },
+        {
+          "key": "gate-title-1",
+          "box": [
+            4.8500000000000005,
+            3.3899999999999997,
+            3.63,
+            0.28
+          ],
+          "text": "2  RAI task owner (OQ-017)",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "gate-body-1",
+          "box": [
+            4.8500000000000005,
+            3.7199999999999998,
+            3.63,
+            0.66
+          ],
+          "text": "Appoint the named owner. The demo uses the stand-in DEMO-PROFILE-RELEASE-2701.",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "gate-2",
+          "box": [
+            8.86,
+            3.32,
+            3.87,
+            1.1
+          ],
+          "geometry": "rect",
+          "fill": "FFF8E8"
+        },
+        {
+          "key": "gate-title-2",
+          "box": [
+            8.979999999999999,
+            3.3899999999999997,
+            3.63,
+            0.28
+          ],
+          "text": "3  Monitoring thresholds",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "gate-body-2",
+          "box": [
+            8.979999999999999,
+            3.7199999999999998,
+            3.63,
+            0.66
+          ],
+          "text": "Approve alert limits and minimum samples per task. The demo stamps a stand-in approver.",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "gate-3",
+          "box": [
+            0.6,
+            4.52,
+            3.87,
+            1.1
+          ],
+          "geometry": "rect",
+          "fill": "FFF8E8"
+        },
+        {
+          "key": "gate-title-3",
+          "box": [
+            0.72,
+            4.59,
+            3.63,
+            0.28
+          ],
+          "text": "4  Risk acceptance, evaluation",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "gate-body-3",
+          "box": [
+            0.72,
+            4.92,
+            3.63,
+            0.66
+          ],
+          "text": "Accept residual risk per task and commission a real evaluation. Demo evidence is synthetic.",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "gate-4",
+          "box": [
+            4.73,
+            4.52,
+            3.87,
+            1.1
+          ],
+          "geometry": "rect",
+          "fill": "FFF8E8"
+        },
+        {
+          "key": "gate-title-4",
+          "box": [
+            4.8500000000000005,
+            4.59,
+            3.63,
+            0.28
+          ],
+          "text": "5  Chat activation",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "gate-body-4",
+          "box": [
+            4.8500000000000005,
+            4.92,
+            3.63,
+            0.66
+          ],
+          "text": "Data Protection Officer and Legal review, plus RAI approval, before staff chat goes live.",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "gate-5",
+          "box": [
+            8.86,
+            4.52,
+            3.87,
+            1.1
+          ],
+          "geometry": "rect",
+          "fill": "FFF8E8"
+        },
+        {
+          "key": "gate-title-5",
+          "box": [
+            8.979999999999999,
+            4.59,
+            3.63,
+            0.28
+          ],
+          "text": "6  Suspension and sensor data",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "gate-body-5",
+          "box": [
+            8.979999999999999,
+            4.92,
+            3.63,
+            0.66
+          ],
+          "text": "Who may suspend and restart AI, and whether sensor readings may reach a model.",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
         },
         {
           "key": "separate-authority-fill",
           "box": [
             0.6,
-            5.97,
+            5.82,
             12.13,
             0.62
           ],
-          "fill": "FFF1D6",
-          "geometry": "rect"
+          "geometry": "rect",
+          "fill": "FFF1D6"
         },
         {
           "key": "separate-authority",
           "box": [
             0.82,
-            6.1,
+            5.95,
             11.69,
             0.36
           ],
@@ -3644,8 +4235,9 @@
         "docs/capstone/source/review-2026-12-01.md"
       ],
       "revised_notes": [
-        "S21 | Prove the need. Choose the smallest next step.",
-        "SAY: My recommendation is one bounded validation of the same-home journey before expanding authority. Programme owns scope; Finance, Quality, Engagement and Digital supply their review evidence. Compare the workflow with and without AI on accepted outcomes, total handling effort, critical misses, recovery and full cost. Keep the simpler route if AI loses. Finish the requested task breadth first. Fabric, richer context and enterprise agent oversight remain options for an evidenced need. Agree owners and the review point now; return with a costed plan for separate approval.",
+        "S21 | Prove the need. Decide what the demo bypassed.",
+        "SAY: My recommendation is one bounded validation of the same-home journey before expanding authority. The demo profile bypasses release approval, the RAI task owner, monitoring thresholds, risk acceptance, chat activation and the sensor-to-model limit. Each needs a customer decision before real use. Compare the workflow with and without AI on accepted outcomes, handling effort, critical misses, recovery and full cost; keep the simpler route if AI loses. Fabric, richer context and agent oversight remain options for an evidenced need. Agree owners and the review point now; return with a costed plan for separate approval.",
+        "DEMO-BYPASSED GATES: docs/reference/research/issue-2701-demo-bypassed-gates.md lists each gate the demo profile (ZF_DEPLOYMENT_PROFILE=demo) admits through, the stand-in owner DEMO-PROFILE-RELEASE-2701 with 200 calls and 1,000,000 tokens over 7 days, and the customer decision for each. Visible notices, human review, budget limits and role, consent and freshness checks stay. Live deployment of the change is unproven.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/reference/research/company/pilot-measurement-challenge.md; docs/reference/research/microsoft-fabric-fit-assessment.md; docs/capstone/source/roadmap-recommendations.md; .copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md; docs/capstone/source/review-2026-11-27.md",
         "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
@@ -6189,7 +6781,7 @@
       {
         "code": "S22",
         "seconds": 10,
-        "say": "This is synthetic data. Follow the missing evidence, the next owner and, at the end, the conversation's AI usage."
+        "say": "This is synthetic data. Watch a law question, the cited document and, at the end, the conversation's AI usage."
       },
       {
         "code": "S04",
@@ -6203,18 +6795,18 @@
       },
       {
         "code": "S08",
-        "seconds": 45,
-        "say": "We considered rules-only process improvement, a shared workflow with bounded AI, and wider automation. I chose the middle path. Rules own predictable checks; models help interpret and prepare evidence. It gives us an inspectable alternative to handing the programme to one general-purpose chatbot. The original brief already reserved professional approval and resident choice. Fuller assessment and funding drafts, and automated coordination actions, remain scope to prove. Quality can flag a concern, never accept its own work."
+        "seconds": 40,
+        "say": "We considered rules-only process improvement, a shared workflow with bounded AI, and wider automation. I chose the middle path. Rules own predictable checks; models help interpret and prepare evidence. It gives us an inspectable alternative to handing the programme to one general-purpose chatbot. Fuller assessment and funding drafts, and automated coordination actions, remain scope to prove. Quality can flag a concern, never accept its own work."
       },
       {
         "code": "S11",
-        "seconds": 35,
-        "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. Container Apps avoids the cluster operations that AKS would add here. Split workers when measured load or recovery needs justify it. Sixty thousand homes is the case scale, not a concurrency result."
+        "seconds": 30,
+        "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. Container Apps avoids the cluster operations AKS would add. Sixty thousand homes is the case scale, not a concurrency result."
       },
       {
         "code": "S13",
-        "seconds": 50,
-        "say": "The brief's five agents are business responsibilities. We split the software underneath them: employee and resident assistants provide different entry points, selected specialists get limited case context, and task helpers read a document or prepare a draft. That makes each contract easier to test and limits what a failure can affect. Rules handle ranking and known checks with no model call. Decision 1.1 handles bounded semantic yes-or-no document checks and returns a probability. A standard language model reads, explains and drafts. Coding and research agents built the product; they are not extra runtime decision-makers. More agents does not mean more authority or a model call for every step."
+        "seconds": 70,
+        "say": "The brief's five agents are business responsibilities, and each is grounded. The demo's law store holds 16 official sources and 1,313 provisions, so specialist answers cite a provision you can open. Case records, documents and a Microsoft decision model supply the rest, and telemetry records the calls. Employee and resident assistants are different entry points; a selected specialist gets limited case context and task helpers read a document or check gaps. Rules handle ranking and known checks with no model call. Decision 1.1 returns a probability for each document question. A standard language model reads, explains and drafts. Coding and research agents built the product; they are not runtime decision-makers. More agents does not mean more authority or a model call for every step."
       },
       {
         "code": "S11A",
@@ -6223,8 +6815,8 @@
       },
       {
         "code": "S15",
-        "seconds": 40,
-        "say": "Responsible AI needs a named reviewer with evidence, competence and time to correct or reject before anything affects a resident. Models cannot consent, diagnose hazards, commit funding or accept works. An unsupported answer can be withheld, and ordinary case work remains available. Fairness, critical errors and reviewer effectiveness are release criteria. The synthetic demo proves neither production readiness nor operational RAI acceptance."
+        "seconds": 50,
+        "say": "Responsible AI needs a named reviewer with evidence, competence and time to correct or reject before anything affects a resident. Models cannot consent, diagnose hazards, commit funding or accept works. Grounding helps: staff answers cite official provisions, and a Foundry evaluation of the agents reached 21 of 30, our 70 percent target, after seven tuning runs on one corpus. That shows rubric fit, not legal correctness. Fairness, critical errors and reviewer effectiveness are release criteria. The synthetic demo proves neither production readiness nor operational RAI acceptance."
       },
       {
         "code": "S17",
@@ -6233,8 +6825,8 @@
       },
       {
         "code": "B28",
-        "seconds": 45,
-        "say": "Tokens are only part of the bill. Identified persistent services cost about USD 335 monthly. With compute, storage, logs, security and AI, the dated illustrative Azure envelope is USD 435-1,260. A UK-only model choice needs repricing. Provisioned SQL and scheduled jobs remain when apps sleep; temporary QA databases and human work are extra. The measured synthetic AI batch used 2,522 tokens, but we lack the accepted-outcome denominator. This is planning, not an invoice or maximum bill."
+        "seconds": 40,
+        "say": "Tokens are only part of the bill. Identified persistent services cost about USD 335 monthly. With compute, storage, logs, security and AI, the dated illustrative Azure envelope is USD 435-1,260. A UK-only model choice needs repricing. Provisioned SQL and scheduled jobs remain when apps sleep; human work is extra. The measured synthetic AI batch used 2,522 tokens, but we lack the accepted-outcome denominator. This is planning, not an invoice or maximum bill."
       },
       {
         "code": "B27",
@@ -6248,28 +6840,28 @@
       },
       {
         "code": "S14",
-        "seconds": 35,
-        "say": "Adoption must reduce work rather than create another system to maintain. Existing file tooling previews declared spreadsheets, preserves row lineage and quarantines conflicts; familiar exports support comparison. That is not a completed web import or housing-system integration. Start with one agreed mapping and reconciliation. Include the effort displaced onto colleagues, residents and contractors when measuring value."
+        "seconds": 30,
+        "say": "Adoption must reduce work rather than create another system. Existing file tooling previews declared spreadsheets, preserves row lineage and quarantines conflicts. That is not a completed web import or housing-system integration. Start with one agreed mapping and reconciliation, and count the effort displaced onto colleagues, residents and contractors."
       },
       {
         "code": "S09",
-        "seconds": 45,
-        "say": "We began with the housing problem, requirements and journey hypotheses. Iteration exposed missing ownership and consent boundaries. A painful rebuild then passed checks while losing usable sign-in: the issue count had hidden an integration failure. We retained that failure and tightened identity, case scope and real-journey checks. Later work added resident choice, sensor evidence, typed document checks and conversation traces. Research, Plan and Implement records explain those choices. The milestone is a usable, inspectable next action, not the volume of code produced."
+        "seconds": 35,
+        "say": "We began with the housing problem, requirements and journey hypotheses. Iteration exposed missing ownership and consent boundaries. A painful rebuild passed checks while losing usable sign-in: the issue count had hidden an integration failure. We kept that failure and tightened identity, case scope and real-journey checks. Later work added resident choice, sensor evidence, typed document checks and conversation traces. The milestone is a usable, inspectable next action, not code volume."
       },
       {
         "code": "S06",
-        "seconds": 35,
-        "say": "I refreshed GitHub this morning: 387 repository issues, 285 completed, 93 open and nine not planned. There are 2,239 merged pull requests. The counters include research, correction, dependency and documentation work. They show the breadth of delivery, not 285 proven features or a housing benefit. The product evidence remains the journey, its controls and the outcomes we can reproduce."
+        "seconds": 30,
+        "say": "I refreshed GitHub this morning: 387 repository issues, 285 completed, 93 open and nine not planned, with 2,239 merged pull requests. The counters include research, correction and documentation work. They show the breadth of delivery, not 285 proven features or a housing benefit."
       },
       {
         "code": "S19",
-        "seconds": 30,
-        "say": "That failure led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: it is not a universal productivity result. For this product, test the journey people actually use."
+        "seconds": 25,
+        "say": "That failure led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, at extra resource cost. It is one task with incomplete judging and billing, not a universal productivity result."
       },
       {
         "code": "S21",
-        "seconds": 50,
-        "say": "My recommendation is one bounded validation of the same-home journey before expanding authority. Programme owns scope; Finance, Quality, Engagement and Digital supply their review evidence. Compare the workflow with and without AI on accepted outcomes, total handling effort, critical misses, recovery and full cost. Keep the simpler route if AI loses. Finish the requested task breadth first. Fabric, richer context and enterprise agent oversight remain options for an evidenced need. Agree owners and the review point now; return with a costed plan for separate approval."
+        "seconds": 60,
+        "say": "My recommendation is one bounded validation of the same-home journey before expanding authority. The demo profile bypasses release approval, the RAI task owner, monitoring thresholds, risk acceptance, chat activation and the sensor-to-model limit. Each needs a customer decision before real use. Compare the workflow with and without AI on accepted outcomes, handling effort, critical misses, recovery and full cost; keep the simpler route if AI loses. Fabric, richer context and agent oversight remain options for an evidenced need. Agree owners and the review point now; return with a costed plan for separate approval."
       },
       {
         "code": "S23",
