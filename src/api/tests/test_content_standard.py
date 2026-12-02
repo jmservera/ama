@@ -30,6 +30,7 @@ AUDITED_FILES = (
     "aftercare.js",
     "case-workspace.js",
     "chat-widget.js",
+    "grounding-reader.js",
     "async-action.js",
     "fields.js",
     "progress.js",

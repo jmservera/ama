@@ -79,6 +79,14 @@ TOPICS = {
         ),
     ),
 }
+# Only these saved copies may be read whole; other register sources stay excerpt-only.
+DISPLAYABLE_SOURCES = frozenset(sid for _, allowed in TOPICS.values() for sid in allowed)
+LINK_HOSTS = (
+    "www.gov.uk",
+    "www.legislation.gov.uk",
+    "www.bsigroup.com",
+    "assets.publishing.service.gov.uk",
+)
 ReferenceProvider = Callable[[str, str], dict[str, Any]]
 
 
@@ -163,13 +171,7 @@ class ReferenceGrounding:
                 or (effective and effective > today)
                 or source["retrieved"] > today
                 or urlsplit(url).scheme != "https"
-                or urlsplit(url).hostname
-                not in (
-                    "www.gov.uk",
-                    "www.legislation.gov.uk",
-                    "www.bsigroup.com",
-                    "assets.publishing.service.gov.uk",
-                )
+                or urlsplit(url).hostname not in LINK_HOSTS
                 or hashlib.sha256(source["text"].encode()).hexdigest() != source["hash"]
             ):
                 excluded += 1

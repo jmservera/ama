@@ -279,6 +279,56 @@ class MssqlStoreTests(StoreTests):
     test_ledger_ddl_maps_every_append_only_table = None
 
 
+class DocumentTests(LawBase):
+    def provision_of(self, source_id, version=1, ordinal=2):
+        return f"{source_id}@v{version}#{ordinal:04d}"
+
+    def test_split_with_lines_matches_the_stored_provisions(self):
+        text = "---\ntitle: x\n---\nintro\n# A\nbody a\n\n## B\nbody b\n"
+        self.assertEqual(lawstore.split_provisions(text), [("Introduction", "intro"), ("A", "body a"), ("A > B", "body b")])
+        spans = [(p, a, b) for p, _, a, b in lawstore._split(text)]
+        self.assertEqual(spans, [("Introduction", 3, 3), ("A", 4, 6), ("A > B", 7, 9)])
+
+    def test_document_returns_whole_verified_copy_with_exact_cited_range(self):
+        pid = self.provision_of("pas-2035-bsi-overview")
+        doc = self.law.document(pid)
+        raw = (self.reg / "retrofit-standards-and-funding" / "pas-2035-2023-bsi-overview.md").read_text()
+        self.assertEqual(doc["text"], raw)
+        self.assertEqual((doc["version"], doc["latest_version"]), (1, 1))
+        cited = doc["cited"]
+        lines = doc["text"].split("\n")
+        self.assertEqual("\n".join(lines[cited["start_line"]:cited["end_line"] + 1]).strip().endswith(self.law.provision(pid)["text"]), True)
+        self.assertEqual(doc["cited_reason"], "")
+
+    def test_document_is_version_specific_after_a_newer_version(self):
+        sid = "pas-2035-bsi-overview"
+        path = self.reg / "retrofit-standards-and-funding" / "pas-2035-2023-bsi-overview.md"
+        old = path.read_text()
+        path.write_text(old + "\n\n## Added later\n\nNewer text.\n")
+        self.law.seed(self.reg, today="2026-10-16")
+        first = self.law.document(self.provision_of(sid, 1))
+        self.assertEqual((first["version"], first["latest_version"], first["text"]), (1, 2, old))
+        second = self.law.document(self.provision_of(sid, 2, 1))
+        self.assertIn("Newer text.", second["text"])
+
+    def test_tampered_copy_is_refused(self):
+        blob = next((Path(self.tmp.name) / "blobs" / "pas-2035-bsi-overview").glob("v1-*.md"))
+        blob.chmod(0o644)
+        blob.write_bytes(blob.read_bytes() + b"x")
+        with self.assertRaises(lawstore.SnapshotIntegrityError):
+            self.law.document(self.provision_of("pas-2035-bsi-overview"))
+
+    def test_unmatched_provision_gets_no_location(self):
+        with patch.object(lawstore, "_split", return_value=[("Other heading", "Other text", 0, 1)] * 50):
+            doc = self.law.document(self.provision_of("pas-2035-bsi-overview"))
+        self.assertIsNone(doc["cited"])
+        self.assertIn("could not be matched", doc["cited_reason"])
+
+    def test_unknown_id_is_a_key_error(self):
+        with self.assertRaises(KeyError):
+            self.law.document("pas-2035-bsi-overview@v9#0001")
+
+
 class ViewerTests(LawBase):
     def setUp(self):
         super().setUp()
@@ -327,6 +377,28 @@ class ViewerTests(LawBase):
         self.assertIn("caveats", p)
         self.assertEqual(self.get("/api/law/search?q=leasehold")[1]["no_source_held"][0]["id"], "gap-leasehold")
         self.assertEqual(self.get("/api/law/sources/nope")[0], 404)
+
+    def test_document_route_is_role_gated_allowlisted_and_verified(self):
+        pid = "pas-2035-bsi-overview@v1%230002"
+        status, doc = self.get(f"/api/law/documents/{pid}")
+        self.assertEqual(status, 200)
+        self.assertEqual((doc["version"], doc["source_id"]), (1, "pas-2035-bsi-overview"))
+        self.assertTrue(doc["text"].startswith("---") or doc["text"])
+        self.assertIsNotNone(doc["cited"])
+        self.assertIn("current legal applicability is not verified", doc["notice"])
+        self.assertTrue(doc["official_url"].startswith("https://"))
+        status, body = self.get("/api/law/documents/mees-consultation-2025@v1%230001")
+        self.assertEqual(status, 403)
+        self.assertIn("excerpt", body["error"])
+        self.assertEqual(self.get("/api/law/documents/pas-2035-bsi-overview@v9%230001")[0], 404)
+        blob = next((Path(self.tmp.name) / "blobs" / "pas-2035-bsi-overview").glob("v1-*.md"))
+        blob.chmod(0o644)
+        blob.write_bytes(blob.read_bytes() + b"x")
+        status, body = self.get(f"/api/law/documents/{pid}")
+        self.assertEqual(status, 409)
+        self.assertNotIn("text", body)
+        self.user = dict(self.user, role="Contractor")
+        self.assertEqual(self.get(f"/api/law/documents/{pid}")[0], 403)
 
     def test_viewer_is_read_only_and_role_gated(self):
         req = urllib.request.Request(self.url + "/api/law/sources", data=b"{}", method="POST", headers={"Content-Type": "application/json"})
