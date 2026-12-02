@@ -16123,3 +16123,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2740-read-button-evidence](./research/2026-12-02-issue-2740-read-button-evidence.md):
   cause and fix for the missing Read saved document button, local proof only (no deploy), and
   updated the index.
+## [2026-12-02] add | Issue 2737 chat limits and failed live calls (Refs #2737)
+
+* Added [issue-2737-chat-limits-2026-12-02.md](./research/issue-2737-chat-limits-2026-12-02.md):
+  live evidence that scanner capabilities without a demo authority were held, the raised chat caps
+  and multi-agent routing, with proof by unit tests only (no deploy).
+* Updated the index.

@@ -64,7 +64,7 @@ from zava_forward.core.chat_isolation import (
     neutralise,
 )
 from zava_forward.core.chat_privacy import MEMORY_LIMIT, MEMORY_MAX, redact
-from zava_forward.core.chat_routing import route_question
+from zava_forward.core.chat_routing import AGENT_NAMES, route_question
 from zava_forward.core.chatthreads import MAX_CONTENT, MAX_EVIDENCE, ChatNotFound, user_key
 from zava_forward.core.mssqlstore import is_write_lock_busy
 from zava_forward.core.reference_grounding import (
@@ -483,7 +483,7 @@ MAX_INPUT_CHARS = 16000
 MAX_HISTORY_CHARS = 4000
 SAVE_LOCK_RETRIES = 2
 MAX_QUESTION_CHARS = 1000
-MAX_THREAD_TURNS = 30
+MAX_THREAD_TURNS = 100
 OUTPUT_TOKENS = 600
 CHAT_ROLES = (
     "Retrofit Coordinator",
@@ -505,12 +505,19 @@ LIMIT_REACHED = (
 )
 
 
-AGENT_DEPTH = 1
-CALLS_PER_REQUEST = 2
+AGENT_DEPTH = chat_demo_meter.CHAT_AGENT_DEPTH
+CALLS_PER_REQUEST = chat_demo_meter.CHAT_CALLS_PER_REQUEST
 CALLS_PER_REQUEST_BASIS = (
-    "Cap of two model calls per question: one answer and at most one repair retry when the "
-    "first reply could not be matched to its sources. A question refused before the model is "
-    "called uses none. When the provider reports no call count, one call is assumed."
+    "Cap of six model calls per question: one answer per consulted agent (the general agent "
+    "consults at most three specialist agents when a question needs several) and repair "
+    "retries, while calls remain, when a reply could not be matched to its sources. A question "
+    "answered by one agent uses one call and at most one repair. A question refused before the "
+    "model is called uses none. When the provider reports no call count, one call is assumed."
+)
+SUB_AGENT_MISSING_NOTE = "No usable reply from:"
+SUB_AGENT_NOTE = (
+    "You are consulted for one part of a wider question. Answer only the part that concerns "
+    "your focus and say so if the evidence does not cover it."
 )
 MEMORY_CAPS = dict(max_items=MEMORY_LIMIT, max_item_chars=MEMORY_MAX, prompt_injection=False)
 
@@ -1100,6 +1107,73 @@ class ChatPanel:
             grounded,
         )
 
+    def _consult(
+        self,
+        agents: list[str],
+        system_for: Callable[[str], str],
+        prompt: str,
+        root: str,
+        receipt: dict[str, Any],
+        limit: int = CALLS_PER_REQUEST,
+    ) -> list[tuple[str | None, str, str]]:
+        """One model call per sub-agent, each in its own agent span and one level below the root.
+
+        Returns (agent, reply, system) for each agent that answered. When none answered, the first
+        failure is raised so the caller handles it like a single failed call.
+        """
+        assert self.model is not None
+        replies: list[tuple[str | None, str, str]] = []
+        failure: Exception | None = None
+        receipt.update(model_calls=0, tokens=None)
+        for agent in agents:
+            if int(receipt["model_calls"]) >= limit:
+                break
+            agent_system = system_for(agent)
+            if len(agent_system) + len(prompt) > MAX_INPUT_CHARS:
+                continue
+            context = CallContext(
+                root,
+                reference(uuid.uuid4().hex),
+                TASK,
+                "retrofit-case",
+                reference(TASK),
+                reference(agent_system),
+                depth=AGENT_DEPTH,
+            )
+            try:
+                with telemetry.operation("invoke_workflow", capability=agent):
+                    with call_context(context):
+                        result = self.model(agent_system, prompt)
+            except ModelUnavailable as exc:
+                receipt["model_calls"] = int(receipt["model_calls"]) + exc.calls
+                receipt["tokens"] = _sum_usage(receipt.get("tokens"), valid_usage(exc.usage))
+                receipt.setdefault("sub_agent_failures", []).append(agent)
+                failure = failure or exc
+                continue
+            except Exception as exc:
+                logging.getLogger(__name__).warning(
+                    "Employee chat sub-agent unavailable (%s)", type(exc).__name__
+                )
+                receipt.setdefault("sub_agent_failures", []).append(agent)
+                failure = failure or exc
+                continue
+            if isinstance(result, ModelReply):
+                receipt["model_calls"] = int(receipt["model_calls"]) + result.calls
+                receipt["tokens"] = _sum_usage(receipt.get("tokens"), valid_usage(result.usage))
+                receipt.update(
+                    provider_outcome=result.outcome,
+                    meter_id=result.meter_id,
+                    meter_root=result.meter_root,
+                )
+                replies.append((agent, result.text, agent_system))
+            else:
+                receipt["model_calls"] = int(receipt["model_calls"]) + 1
+                receipt["provider_outcome"] = "returned"
+                replies.append((agent, str(result), agent_system))
+        if not replies:
+            raise failure or ModelUnavailable("input-limit", calls=0)
+        return replies
+
     def _repair(
         self,
         system: str,
@@ -1108,6 +1182,7 @@ class ChatPanel:
         sources: dict[str, str],
         receipt: dict[str, Any],
         root: str,
+        depth: int = 1,
     ) -> str | None:
         """One more model call asking for the contract again; any failure keeps the first reply."""
         assert self.model is not None
@@ -1121,6 +1196,7 @@ class ChatPanel:
             "retrofit-case",
             reference(TASK),
             reference(system),
+            depth=depth,
             retry=1,
         )
         try:
@@ -1483,6 +1559,7 @@ class ChatPanel:
                 return finish("answer", text, cites, model, GAP_SOURCE)
         kind, text, cites = "abstain", ABSTAIN, []
         references_omitted = False
+        unanswered: list[str] = []
         rules_first = bool(
             case_id
             and sources
@@ -1564,6 +1641,20 @@ class ChatPanel:
                 prompt = "\n\n".join(parts)
             if reference_bundle is not None and isinstance(skill, str):
                 prompt = f"{prompt}\n\n{citation_hint(sources)}"
+            sub_agents = [
+                a for a in (routing or {}).get("agents", []) if skill == GENERAL and a in REGISTRY
+            ]
+            consulted = len(sub_agents) > 1
+
+            def system_for(agent: str) -> str:
+                base = SYSTEM
+                if reference_bundle is not None:
+                    base += " " + REFERENCE_INSTRUCTIONS + REFERENCE_REPLY_INSTRUCTIONS
+                return (
+                    f"{base} Selected advisory skill: {agent}. "
+                    f"Purpose: {REGISTRY[agent]['purpose']}. {BOUNDARY} {SUB_AGENT_NOTE}"
+                )
+
             try:
                 task_contracts.enforce(TASK, {"question": masked, "case_facts": source_json})
             except task_contracts.ContractRefusal:
@@ -1582,24 +1673,31 @@ class ChatPanel:
                 return finish("fallback", LIMIT_REACHED, [], model_name)
             try:
                 receipt["model_calls"] = 1
+                replies: list[tuple[str | None, str, str]] = [(None, "", system)]
                 root = reference(uuid.uuid4().hex)
                 context = CallContext(
                     root, root, TASK, "retrofit-case", reference(TASK), reference(system)
                 )
-                with call_context(context):
-                    result = self.model(system, prompt)
-                if isinstance(result, ModelReply):
-                    raw = result.text
-                    receipt.update(
-                        model_calls=result.calls,
-                        tokens=valid_usage(result.usage),
-                        provider_outcome=result.outcome,
-                        meter_id=result.meter_id,
-                        meter_root=result.meter_root,
+                if consulted:
+                    replies = self._consult(
+                        sub_agents, system_for, prompt, root, receipt, limits["calls_per_request"]
                     )
                 else:
-                    raw = str(result)
-                    receipt["provider_outcome"] = "returned"
+                    with call_context(context):
+                        result = self.model(system, prompt)
+                    if isinstance(result, ModelReply):
+                        raw = result.text
+                        receipt.update(
+                            model_calls=result.calls,
+                            tokens=valid_usage(result.usage),
+                            provider_outcome=result.outcome,
+                            meter_id=result.meter_id,
+                            meter_root=result.meter_root,
+                        )
+                    else:
+                        raw = str(result)
+                        receipt["provider_outcome"] = "returned"
+                    replies = [(None, raw, system)]
                 model_name = getattr(self.model, "name", "") or "model"
             except ModelUnavailable as exc:
                 receipt.update(
@@ -1610,8 +1708,8 @@ class ChatPanel:
                     meter_root=exc.meter_root,
                 )
                 hold_note = hold_reason_sentence(exc.reason) if exc.outcome == "spend-held" else ""
-                raw, kind, text = (
-                    "",
+                replies = [(None, "", system)]
+                kind, text = (
                     "fallback",
                     SUSPENDED_FALLBACK
                     if exc.outcome == "ai-suspended"
@@ -1627,7 +1725,8 @@ class ChatPanel:
                     "Employee chat model unavailable (%s)", type(error).__name__
                 )
                 receipt["provider_outcome"] = "provider-unavailable"
-                raw, kind, text = "", "fallback", FALLBACK
+                replies = [(None, "", system)]
+                kind, text = "fallback", FALLBACK
             current = iso.current_user(user)
             store.chat_resume(current, tid)
             current_ctx = iso.case_context(current, case_id) if case_id else None
@@ -1643,12 +1742,12 @@ class ChatPanel:
                 )
                 current_sources = {**current_sources, **citation_sources(current_bundle)}
                 if current_bundle != reference_bundle:
-                    raw, kind, text = "", "withheld", WITHHELD
+                    replies, kind, text = [(None, "", system)], "withheld", WITHHELD
             if current["role"] != user["role"] or current_sources != sources:
-                raw, kind, text = "", "withheld", WITHHELD
+                replies, kind, text = [(None, "", system)], "withheld", WITHHELD
                 receipt["withhold_reason"] = "scope-changed"
             if kind != "fallback":
-                if TOOLISH.search(raw):
+                if any(TOOLISH.search(reply) for _, reply, _ in replies):
                     kind, text = "withheld", WITHHELD
                     receipt["withhold_reason"] = "tool-like-output"
                 else:
@@ -1656,31 +1755,47 @@ class ChatPanel:
                     sections: list[tuple[str, list[str]]] = []
                     support: dict[int, list[str]] = {}
                     checked = True
-                    if typed_reference and kind != "withheld":
-                        reply_parse, failed = _typed_parse(raw, sources)
-                        if (
-                            (failed or (reply_parse is not None and not reply_parse.checked))
-                            and limits["calls_per_request"] >= 2
-                            and raw.strip()
-                        ):
-                            repaired = self._repair(system, prompt, raw, sources, receipt, root)
-                            if repaired is not None and not TOOLISH.search(repaired):
-                                second, second_failed = _typed_parse(repaired, sources)
-                                if not second_failed and (
-                                    failed or (second is not None and second.checked)
-                                ):
-                                    raw, reply_parse, failed = repaired, second, False
-                        if failed:
-                            kind, text = "withheld", REFERENCE_CONTRACT_WITHHELD
-                            receipt["withhold_reason"] = "reference-contract"
-                        elif reply_parse is not None:
-                            sections = reply_parse.sections
-                            checked = reply_parse.checked
-                            support = {0: reply_parse.support}
-                    else:
-                        legacy = parse_reply(raw, sources)
-                        if legacy:
-                            sections = [legacy]
+                    for agent, raw, agent_system in replies:
+                        if typed_reference and kind != "withheld":
+                            reply_parse, failed = _typed_parse(raw, sources)
+                            if (
+                                (failed or (reply_parse is not None and not reply_parse.checked))
+                                and receipt["model_calls"] < limits["calls_per_request"]
+                                and raw.strip()
+                            ):
+                                repaired = self._repair(
+                                    agent_system,
+                                    prompt,
+                                    raw,
+                                    sources,
+                                    receipt,
+                                    root,
+                                    AGENT_DEPTH if agent else 1,
+                                )
+                                if repaired is not None and not TOOLISH.search(repaired):
+                                    second, second_failed = _typed_parse(repaired, sources)
+                                    if not second_failed and (
+                                        failed or (second is not None and second.checked)
+                                    ):
+                                        raw, reply_parse, failed = repaired, second, False
+                            if failed and consulted:
+                                unanswered.append(str(agent))
+                            elif failed:
+                                kind, text = "withheld", REFERENCE_CONTRACT_WITHHELD
+                                receipt["withhold_reason"] = "reference-contract"
+                            elif reply_parse is not None:
+                                heading = f"{AGENT_NAMES[agent]}: " if agent else ""
+                                support[len(sections)] = reply_parse.support
+                                checked = checked and reply_parse.checked
+                                first, *rest = reply_parse.sections
+                                sections += [(heading + first[0], first[1]), *rest]
+                        else:
+                            legacy = parse_reply(raw, sources)
+                            if legacy:
+                                sections.append(legacy)
+                    if consulted and not sections and kind != "withheld":
+                        kind, text = "withheld", REFERENCE_CONTRACT_WITHHELD
+                        receipt["withhold_reason"] = "reference-contract"
                     parsed = (
                         (
                             "\n\n".join(section[0] for section in sections),
@@ -1795,6 +1910,10 @@ class ChatPanel:
             ref_hashes.update(grounded)
         if kind == "answer" and references_omitted:
             text += "\n\n" + REFERENCE_LIMIT_NOTE
+        missing = [*receipt.get("sub_agent_failures", []), *unanswered]
+        if kind == "answer" and missing:
+            names = ", ".join(AGENT_NAMES[a] for a in dict.fromkeys(missing) if a in AGENT_NAMES)
+            text += f"\n\n{SUB_AGENT_MISSING_NOTE} {names}."
         return finish(kind, text, cites, model_name, source)
 
 

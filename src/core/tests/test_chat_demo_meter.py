@@ -79,13 +79,30 @@ class ChatDemoMeterTests(unittest.TestCase):
         self.assertEqual(price["end"], "2031-05-04T12:45:00+00:00")
         self.assertEqual((authority["start"], authority["end"]), (price["start"], price["end"]))
         self.assertEqual(authority["capability"], chat_demo_meter.TASK)
-        self.assertEqual(authority["max_calls"], 2)
+        self.assertEqual(
+            (authority["max_calls"], authority["max_depth"]),
+            (chat_demo_meter.CHAT_CALLS_PER_REQUEST, chat_demo_meter.CHAT_AGENT_DEPTH),
+        )
         (budget,) = authority["budgets"]
         self.assertEqual(
             (budget["calls"], budget["tokens"], budget["amount"]), (1000, 10000000, "100")
         )
         self.assertIn(chat_demo_meter.TASK, target.ai.synthetic_price_capabilities)
         self.assertIn("other", target.ai.synthetic_price_capabilities)
+
+    def test_assistant_capability_is_seeded_so_scanner_calls_are_not_held(self) -> None:
+        ledger = FakeLedger()
+        target = store(ledger)
+        self.assertFalse(
+            chat_demo_meter.ensure_assistant(target, "funding-evidence", 600, {}, NOON)
+        )
+        self.assertEqual(ledger.authorities, [])
+        self.assertTrue(
+            chat_demo_meter.ensure_assistant(target, "funding-evidence", 600, OVERRIDE_ENV, NOON)
+        )
+        (authority,) = ledger.authorities
+        self.assertEqual(authority["capability"], "funding-evidence")
+        self.assertIn("funding-evidence", target.ai.synthetic_price_capabilities)
 
     def test_usage_warning_appears_only_past_the_soft_limit(self) -> None:
         ledger = FakeLedger()
