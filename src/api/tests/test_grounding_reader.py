@@ -49,6 +49,40 @@ class ReaderRenderingTests(unittest.TestCase):
         )
         self.assertEqual(out, ["pas-2035-bsi-overview@v1#0003", None, None, None])
 
+    def test_ordinals_wider_than_four_digits_still_open(self) -> None:
+        out = run_node('[g.referenceId("reference/uk-gdpr-current-text@v2#12345")]')
+        self.assertEqual(out, ["uk-gdpr-current-text@v2#12345"])
+
+    def test_every_grounded_reference_id_opens_the_reader(self) -> None:
+        import tempfile
+
+        from zava_forward.core import reference_grounding as rg
+        from zava_forward.core.lawstore import LawStore
+
+        root = Path(__file__).resolve().parents[3] / "docs" / "reference" / "regulatory"
+        with tempfile.TemporaryDirectory() as tmp:
+            store = LawStore(db_path=f"{tmp}/law.db", blob_dir=f"{tmp}/blobs")
+            store.seed(root)
+            grounding = rg.ReferenceGrounding(store)
+            keys = [
+                key
+                for capability in rg.TOPICS
+                for key in rg.citation_sources(grounding(capability, ""))
+                if key != "reference/status"
+            ]
+        self.assertGreaterEqual(len({k.partition("@v")[0] for k in keys}), 6)
+        self.assertEqual(
+            run_node(f"{json.dumps(keys)}.map(k => g.referenceId(k))"),
+            [k.removeprefix("reference/") for k in keys],
+        )
+
+    def test_regulatory_lookup_and_alert_sources_offer_the_reader(self) -> None:
+        chat = (WEB / "chat.js").read_text()
+        body = chat[
+            chat.index("function regulatorySources") : chat.index("function regulatoryAlertsPanel")
+        ]
+        self.assertIn("GroundingReader?.button(`reference/${source.id}`)", body)
+
     def test_links_must_be_https_on_allowed_hosts_without_credentials(self) -> None:
         urls = [
             "https://www.gov.uk/guidance/x",

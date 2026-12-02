@@ -337,13 +337,15 @@ function regulatorySources(citations, withPrefix = true) {
   }
   for (const source of citations || []) {
     const link = `/api/law/provisions/${encodeURIComponent(source.id)}`;
+    const open = window.GroundingReader?.button(`reference/${source.id}`);
     list.append(h("li", {},
       source.source_id || source.link?.startsWith("/api/law/provisions/") ? h("a", { href: link, target: "_blank", rel: "noopener" }, `${source.id} (source record, opens new tab)`) : h("code", {}, source.id),
       ` | Status: ${source.status || "unknown"} | Effective: ${source.effective || "unknown"} | Retrieved/observed: ${source.retrieved || "unknown"}`,
       source.review_status ? ` | Review: ${source.review_status}` : "",
       source.completeness ? ` | Completeness: ${source.completeness}` : "",
       source.currentness ? ` | ${source.currentness}` : "",
-      source.excerpt_truncated ? " | Short excerpt; open source record for the full provision." : ""));
+      source.excerpt_truncated ? " | Short excerpt; open source record for the full provision." : "",
+      open ? [" ", open] : null));
   }
   return list;
 }

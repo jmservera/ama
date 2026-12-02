@@ -16118,3 +16118,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   live baseline, local proof and test evidence for removing the plain-language checkbox and role
   notes from the Regulatory alerts panel.
 * Updated the index.
+## [2026-12-02] add | Issue 2740 Read saved document button (Refs #2740)
+
+* Added [issue-2740-read-button-evidence](./research/2026-12-02-issue-2740-read-button-evidence.md):
+  cause and fix for the missing Read saved document button, local proof only (no deploy), and
+  updated the index.

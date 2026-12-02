@@ -3,7 +3,7 @@
 // In-page reader for the whole saved document behind a reference. Source text only ever reaches the
 // page through createElement and textContent, so saved Markdown cannot add script, forms or media.
 (function (root) {
-  const ID = /^[a-z0-9-]+@v\d+#\d{4}$/;
+  const ID = /^[a-z0-9-]+@v\d+#\d{4,}$/;
   const LINK_HOSTS = ["www.gov.uk", "www.legislation.gov.uk", "www.bsigroup.com", "assets.publishing.service.gov.uk"];
   const MAX_DEPTH = 4;
 

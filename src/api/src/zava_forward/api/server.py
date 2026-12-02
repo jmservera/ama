@@ -1606,20 +1606,6 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                                 ),
                             )
                         if len(parts) == 4 and parts[:3] == ["api", "law", "documents"]:
-                            from zava_forward.core.reference_grounding import DISPLAYABLE_SOURCES
-
-                            if parts[3].partition("@v")[0] not in DISPLAYABLE_SOURCES:
-                                with telemetry.operation("reference.read") as observation:
-                                    observation.reference(
-                                        "document", source_id=parts[3].partition("@v")[0]
-                                    )
-                                    observation.annotate(outcome="refused")
-                                return self._json(
-                                    403,
-                                    {
-                                        "error": "This saved document cannot be shown in full. Use the excerpt, or ask the named source owner."
-                                    },
-                                )
                             try:
                                 doc = app.law.document(parts[3])
                             except lawstore.SnapshotIntegrityError:
