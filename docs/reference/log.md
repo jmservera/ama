@@ -16269,3 +16269,6 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2770-live-2026-12-03.md](./research/issue-2770-live-2026-12-03.md) with a screenshot: live probes, gate analysis and per-criterion table.
 * Updated the index.
+## [2026-12-03] update | Issue 2772 live proof
+
+* Updated [issue-2772-specialist-screens-split-2026-12-03.md](./research/issue-2772-specialist-screens-split-2026-12-03.md) with live Playwright proof on revision 0000327 and five live screenshots in `research/screenshots/issue-2772/live/`; AC7 live telemetry stays unproven.
