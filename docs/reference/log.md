@@ -16306,3 +16306,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2782-final-live-2026-12-03.md](./research/issue-2782-final-live-2026-12-03.md) and the report [baseline-cycle-2026-12-03.md](../capstone/demo/baseline-cycle-2026-12-03.md): live check, reset dry run, apply and re-check; receiver failures diagnosed as transient lock-busy and Event Hub connect faults.
 * Updated `scripts/demo/README.md` and `src/api/README.md` (ZF_BUILD_COMMIT) and the index.
+## [2026-12-03] add | Issue 2773 live proof of the provenance label fix
+
+* Added [issue 2773 r3 note](./research/2026-12-03-issue-2773-live-r3.md) with its evidence folder: revision timeline and a content-free log comparison showing no 8-character `gap.source` withhold on revisions 0000329 and 0000330, remaining 10-character and 9-character withholds, and a per-criterion table.
+* Updated the index.
