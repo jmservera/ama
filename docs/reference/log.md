@@ -16252,3 +16252,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2785-grant-blocked-figure-2026-12-03.md](./research/issue-2785-grant-blocked-figure-2026-12-03.md): definition, local evidence and per-criterion table.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2768 failed proposals queue
+
+* Added [issue-2768-live-2026-12-03.md](./research/issue-2768-live-2026-12-03.md): live causes, queue order fix and per-criterion table.
+* Updated the index.

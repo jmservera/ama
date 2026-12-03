@@ -531,6 +531,24 @@ class ListingReadsOnce(Base):
                       datetime.fromtimestamp(now + 3600, timezone.utc).isoformat())
             self.assertIn("status", self.service.rai_metrics(self.pm, *window))
 
+    def test_listing_leads_with_actionable_proposals_and_pages_by_rank(self):
+        ready = self.run_ready("funding-evidence")
+        others = [self.service.invoke(self.pm, cap, "ZF-1")["id"]
+                  for cap in ("stock-prioritisation", "assessment-preparation", "works-resident-coordination")]
+        with self.service.transaction() as db:
+            for tid, state in zip(others, ("disabled", "failed", "stale")):
+                db.execute("UPDATE assistant_tasks SET state=? WHERE id=?", (state, tid))
+        rows = self.service.listing(self.pm)["proposals"]
+        order = {"ready": 0, "stale": 3, "failed": 4, "disabled": 5}
+        self.assertEqual(rows[0]["id"], ready["id"])
+        ranks = [(order.get(p["state"], 2), p["id"]) for p in rows]
+        self.assertEqual(ranks, sorted(ranks))
+        self.assertEqual([p["state"] for p in rows if p["id"] in others], ["stale", "failed", "disabled"])
+        rest = self.service.listing(self.pm, after=rows[1]["id"])["proposals"]
+        self.assertEqual([p["id"] for p in rest], [p["id"] for p in rows[2:]])
+        with self.assertRaises(ValueError):
+            self.service.listing(self.pm, after="0" * 64)
+
     def test_listing_repeats_under_the_write_lock_when_a_revocation_was_skipped(self):
         self.service.scan()
         real = self.service._listing

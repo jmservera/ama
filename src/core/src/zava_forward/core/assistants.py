@@ -2750,6 +2750,14 @@ class Assistants:
         with self.transaction() as db:
             return self._view(db, user, tid, history_offset)
 
+    # Ready and waiting proposals precede history, so failed and disabled rows do not bury the queue.
+    _LISTING_RANKS = {"ready": 0, "pending": 1, "leased": 1, "stale": 3, "failed": 4, "disabled": 5}
+    _LISTING_DEFAULT_RANK = 2
+    _LISTING_RANK_SQL = (
+        "(CASE state WHEN 'ready' THEN 0 WHEN 'pending' THEN 1 WHEN 'leased' THEN 1 "
+        "WHEN 'stale' THEN 3 WHEN 'failed' THEN 4 WHEN 'disabled' THEN 5 ELSE 2 END)"
+    )
+
     def listing(self, user, case_id=None, after=""):
         if case_id is not None and (not isinstance(case_id, str) or not 1 <= len(case_id) <= 64):
             raise ValueError("Choose a bounded case ID.")
@@ -2802,9 +2810,17 @@ class Assistants:
                     )
                 args += tuple(values)
         if after:
-            where += " AND id>?"
-            args += (after,)
-        query = f"SELECT id,capability,{self.ROW_COLUMNS} FROM assistant_tasks {where} ORDER BY id"
+            # Actionable proposals come first; the cursor carries the row's rank so paging stays keyset-based.
+            held = db.execute("SELECT state FROM assistant_tasks WHERE id=?", (after,)).fetchone()
+            if held is None:
+                raise ValueError("Invalid proposal cursor.")
+            rank = self._LISTING_RANKS.get(held[0], self._LISTING_DEFAULT_RANK)
+            where += f" AND ({self._LISTING_RANK_SQL}>? OR ({self._LISTING_RANK_SQL}=? AND id>?))"
+            args += (rank, rank, after)
+        query = (
+            f"SELECT id,capability,{self.ROW_COLUMNS} FROM assistant_tasks {where} "
+            f"ORDER BY {self._LISTING_RANK_SQL},id"
+        )
         if self.mssql:
             query += " OFFSET 0 ROWS FETCH NEXT 50 ROWS ONLY"
         else:

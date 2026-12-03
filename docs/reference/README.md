@@ -2745,3 +2745,5 @@ The [issue 2736 live verification note](./research/issue-2736-live-verify2-2026-
 The [issue 2736 revision 0000315 note](./research/issue-2736-live-verify3-2026-12-03.md) records the live re-check (case chat withholds persist, Read saved document works, staff grounding 0 of 6), the isolation-withheld mechanism and a log-only gate diagnostic, with isolation unchanged.
 
 The [issue 2783 demo baseline reset note](./research/issue-2783-demo-baseline-reset-live-2026-12-03.md) records the reset script, its read-only live dry run on the demo deployment, the drift found and a per-criterion proven/unproven table.
+
+The [issue 2768 failed proposals note](./research/issue-2768-live-2026-12-03.md) records why the demo proposals queue is mostly failed (spend hold fixed by #2737, history never deleted, listing ordered by hash id), the state-ranked queue order fix and a per-criterion proven/unproven table.
