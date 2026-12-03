@@ -388,7 +388,25 @@ class ReferenceGroundingTests(unittest.TestCase):
         line = logs.records[0].getMessage()
         self.assertIn("gate=reply scope=other-case match_len=8 field=", line)
         self.assertNotIn("<withheld>", line)
+        self.assertIn("unsupported=0 classes=none guard=none reply_chars=", line)
         self.assertNotIn("syn-loft", line)
+
+    def test_unsupported_withhold_line_has_no_placeholder_after_redaction(self) -> None:
+        draft = typed_reply("The case is verified.", ["workflow/boundaries"])
+        tid = self.f.store.chat_create_thread(self.f.user)["id"]
+        diagnostic_logging.install_diagnostic_redaction(console=False)
+        self.addCleanup(diagnostic_logging.uninstall_diagnostic_redaction)
+        with self.assertLogs(chat_panel.__name__, level="WARNING") as logs:
+            ChatPanel(self.f.iso, lambda *_: draft, references=self.f.references).ask(
+                self.f.user, tid, "Explain synthetic safety context.", skill="general"
+            )
+        line = logs.records[0].getMessage()
+        self.assertIn(
+            "reason=unsupported-status gate=none scope=none match_len=None field=none", line
+        )
+        self.assertIn("unsupported=1 classes=status guard=none", line)
+        self.assertNotIn("<withheld>", line)
+        self.assertNotIn("verified", line)
 
     def test_partial_reference_limitation_accepts_complete_standard_wordings(self) -> None:
         asked = "Is the BSI overview the full PAS 2035 standard?"
@@ -740,6 +758,77 @@ class ReferenceGroundingTests(unittest.TestCase):
                 ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
                 self.assertEqual(reply["kind"], "withheld", reply)
                 self.assertEqual(reply["consumption"]["withhold_reason"], reason)
+
+    def test_withhold_diagnostic_is_content_free_and_kept_on_the_receipt(self) -> None:
+        bundle = self.f.references("general", "synthetic safety")
+        for draft, reason, gate in (
+            (
+                typed_reply("The case is verified.", ["workflow/boundaries"]),
+                "unsupported-status",
+                None,
+            ),
+            (
+                typed_reply("The case is certified 777001.", ["workflow/boundaries"]),
+                "unsupported-number-and-status",
+                None,
+            ),
+            (
+                typed_reply("The statutory duty is satisfied.", ["workflow/boundaries"]),
+                "regulatory-output-guard",
+                "duty-satisfied",
+            ),
+        ):
+            with self.subTest(reason=reason):
+                tid = self.f.store.chat_create_thread(self.f.user)["id"]
+                with self.assertLogs(chat_panel.__name__, "WARNING") as logged:
+                    reply = ChatPanel(
+                        self.f.iso,
+                        lambda *_, response=draft: response,
+                        references=lambda *_, value=bundle: value,
+                    ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
+                self.assertEqual(reply["kind"], "withheld", reply)
+                diag = reply["consumption"]["withhold_diagnostic"]
+                self.assertEqual(diag["gate"], reason)
+                if gate:
+                    self.assertEqual(diag["guard_violations"], [gate])
+                    self.assertEqual(diag["unsupported_count"], 0)
+                else:
+                    self.assertGreaterEqual(diag["unsupported_count"], 1)
+                    self.assertEqual(diag["guard_violations"], [])
+                self.assertGreater(diag["reply_chars"], 0)
+                blob = json.dumps(diag) + " ".join(logged.output)
+                for secret in ("verified", "certified", "777001", "statutory"):
+                    self.assertNotIn(secret, blob)
+                self.assertIn(f"reason={reason}", logged.output[0])
+                self.assertIn(f"unsupported={diag['unsupported_count']}", logged.output[0])
+
+    def test_regulatory_citation_carries_typed_version_hash_and_authority(self) -> None:
+        bundle = self.f.references("general", "synthetic safety")
+        tid = self.f.store.chat_create_thread(self.f.user)["id"]
+        reply = ChatPanel(
+            self.f.iso,
+            lambda *_: typed_reply(QUOTE, [PID]),
+            references=lambda *_, value=bundle: value,
+        ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
+        self.assertEqual(reply["kind"], "answer", reply)
+        source = bundle["sources"][0]
+        cited = {c["id"]: c for c in reply["citations"]}[f"reference/{PID}"]
+        self.assertEqual(
+            cited["reference"],
+            dict(
+                source_id=source["source_id"],
+                version=source["version"],
+                content_hash=source["content_hash"],
+                authority_type=source["authority_type"],
+            ),
+        )
+        self.assertTrue(
+            all(
+                "reference" not in c
+                for c in reply["citations"]
+                if c["source_kind"] != "regulatory-reference"
+            )
+        )
 
     def test_supplied_metadata_is_guarded_before_publication(self) -> None:
         for gap, reason in (

@@ -827,6 +827,30 @@ def unsupported_reason(tokens: list[str]) -> str:
     return "unsupported-number" if has_number else "unsupported-status"
 
 
+def withhold_diagnostic(
+    reason: str,
+    *,
+    unsupported: list[str],
+    guard_violations: tuple[str, ...],
+    reply_chars: int,
+    output_tokens: int,
+) -> dict[str, Any]:
+    """Content-free record of why a reply was withheld: counts, classes and fixed names only.
+
+    Token values, reply text and guard reason text are never copied, so it is safe to keep on the
+    receipt and to log. Every string is a short token that the diagnostic log filter keeps.
+    """
+    classes = sorted({"number" if any(c.isdigit() for c in t) else "status" for t in unsupported})
+    return dict(
+        gate=reason,
+        unsupported_count=len(unsupported),
+        unsupported_classes=classes,
+        guard_violations=[v.replace("_", "-") for v in guard_violations],
+        reply_chars=reply_chars,
+        output_tokens=output_tokens,
+    )
+
+
 def _reply_section(
     raw: object, allowed: dict[str, str], *, strict: bool = False
 ) -> tuple[str, list[str]] | None:
@@ -1478,6 +1502,8 @@ class ChatPanel:
         over_limit = limits["calls_per_request"] < 1 or prior_turns >= limits["turns_per_thread"]
 
         ref_hashes: dict[str, str] = {}
+        # Typed provenance of each retrieved provision, so a consumer need not parse citation text.
+        ref_meta: dict[str, dict[str, Any]] = {}
 
         def finish(
             kind: str,
@@ -1557,6 +1583,10 @@ class ChatPanel:
             )
             if routing:
                 reply["routing"] = routing
+            reply["citations"] = [
+                dict(c, reference=ref_meta[c["id"]]) if c["id"] in ref_meta else c
+                for c in reply["citations"]
+            ]
             reference_ids = [c for c in cites if c.startswith("reference/") and c in ref_hashes]
             receipt["grounding_sources"] = [c.removeprefix("reference/") for c in reference_ids]
             receipt["grounding_store"] = {
@@ -1598,7 +1628,10 @@ class ChatPanel:
                 return finish("answer", text, cites, model, GAP_SOURCE)
         kind, text, cites = "abstain", ABSTAIN, []
         references_omitted = False
-        isolation_gate = ("-", "-", None, "-")
+        isolation_gate = ("none", "none", None, "none")
+        unsupported_tokens: list[str] = []
+        guard_violations: tuple[str, ...] = ()
+        reply_chars = 0
         unanswered: list[str] = []
         rules_first = bool(
             case_id
@@ -1637,6 +1670,17 @@ class ChatPanel:
                 sources = {**sources, **citation_sources(reference_bundle)}
                 ref_hashes.update(
                     {f"reference/{s['id']}": s["content_hash"] for s in reference_bundle["sources"]}
+                )
+                ref_meta.update(
+                    {
+                        f"reference/{s['id']}": dict(
+                            source_id=s["source_id"],
+                            version=s["version"],
+                            content_hash=s["content_hash"],
+                            authority_type=s["authority_type"],
+                        )
+                        for s in reference_bundle["sources"]
+                    }
                 )
             kept = [
                 m
@@ -1892,6 +1936,8 @@ class ChatPanel:
                                 )
                             }
                         )
+                        unsupported_tokens = unsupported
+                        reply_chars = len(parsed[0])
                         if cite_withheld or iso._withheld(user, thread, parsed[0]):
                             kind, text = "withheld", WITHHELD
                             receipt["withhold_reason"] = "isolation-withheld"
@@ -1905,11 +1951,14 @@ class ChatPanel:
                         elif ACTION_CLAIM.search(normalise_policy_text(parsed[0])):
                             kind, text = "withheld", WITHHELD
                             receipt["withhold_reason"] = "action-claim"
-                        elif not inspect_regulatory_output(
-                            parsed[0],
-                            on_violation="reject",
-                            telemetry=self.guard_telemetry,
+                        elif not (
+                            guard_decision := inspect_regulatory_output(
+                                parsed[0],
+                                on_violation="reject",
+                                telemetry=self.guard_telemetry,
+                            )
                         ).passed:
+                            guard_violations = tuple(guard_decision.violations)
                             kind, text = "withheld", WITHHELD
                             receipt["withhold_reason"] = "regulatory-output-guard"
                         elif unsupported:
@@ -1932,11 +1981,28 @@ class ChatPanel:
         elif sources and not rules_first:
             kind, text = "fallback", FALLBACK
         if kind == "withheld":
+            spent = receipt.get("tokens")
+            diagnostic = withhold_diagnostic(
+                str(receipt.get("withhold_reason", "unknown")),
+                unsupported=unsupported_tokens,
+                guard_violations=guard_violations,
+                reply_chars=reply_chars,
+                output_tokens=int(spent.get("completion_tokens") or 0)
+                if isinstance(spent, dict)
+                else 0,
+            )
+            receipt["withhold_diagnostic"] = diagnostic
             logging.getLogger(__name__).warning(
-                "chat-withheld skill=%s reason=%s gate=%s scope=%s match_len=%s field=%s",
+                "chat-withheld skill=%s reason=%s gate=%s scope=%s match_len=%s field=%s"
+                " unsupported=%s classes=%s guard=%s reply_chars=%s out_tokens=%s",
                 skill,
                 receipt.get("withhold_reason", "unknown"),
                 *isolation_gate,
+                diagnostic["unsupported_count"],
+                "/".join(diagnostic["unsupported_classes"]) or "none",
+                "/".join(diagnostic["guard_violations"]) or "none",
+                diagnostic["reply_chars"],
+                diagnostic["output_tokens"],
             )
         source = None
         if rules_first:
