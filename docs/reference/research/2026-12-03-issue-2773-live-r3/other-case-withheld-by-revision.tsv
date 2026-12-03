@@ -1,0 +1,11 @@
+rev	lines	last_utc	match_len and field (content-free)
+0323	42	2026-12-03T09:30:07	match_len=6 field=document_history.n.reason/documents.n.reason
+0323	2	2026-12-03T09:13:41	match_len=10 field=finance.invoices.n.status
+0325	2	2026-12-03T10:58:35	match_len=8 field=contacts.n.purpose/documents.n.analysis.gap.source
+0327	7	2026-12-03T12:24:29	match_len=8 field=contacts.n.purpose/documents.n.analysis.gap.source
+0327	2	2026-12-03T12:08:31	match_len=10 field=finance.invoices.n.status
+0328	10	2026-12-03T13:13:06	match_len=8 field=contacts.n.purpose/documents.n.analysis.gap.source
+0328	1	2026-12-03T13:11:26	match_len=10 field=finance.invoices.n.status
+0328	1	2026-12-03T13:13:32	match_len=9 field=service_requests.n.route
+0329	2	2026-12-03T13:24:01	match_len=10 field=finance.invoices.n.status
+0329	1	2026-12-03T13:27:48	match_len=9 field=service_requests.n.route

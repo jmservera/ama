@@ -5318,7 +5318,7 @@ resource, before configuring the two deployment names. The resident
 `aoai-resident-469` resource and its budget are not an employee fallback.
 
 An owner-authorized redeploy needs a newly reviewed immutable employee API
-image built with `docker build -f src/api/Dockerfile src`, containing the
+image built with `docker build -f src/api/Dockerfile --build-arg "ZF_BUILD_COMMIT=$(git rev-parse HEAD)" src` (or `tools/build_demo_images.py`; without the argument the demo check reports `commit=unknown`), containing the
 updated API web assets and core package. Preserve existing SQL/Blob/Entra
 configuration, identities, probes and data. Configure the employee AI settings
 above separately under its release/budget authorization if AI is wanted.

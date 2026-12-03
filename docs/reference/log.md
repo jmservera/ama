@@ -16318,3 +16318,19 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Reordered the 65-page deck into speaking order (pitch pages 1 to 30, additional content, question index, appendix), replaced the pitch custom show with named PowerPoint sections, and retimed the route to a 40-minute interview (21:30 of content, a 0:30 buffer, 18:00 for questions). Removed the speaking-order PDF added earlier the same day.
 * Updated the [3 December review](../capstone/source/review-2026-12-03.md), the runbook and the capstone READMEs for the new page numbers and blocks.
 
+## [2026-12-03] update | Issue 2782 final live baseline cycle
+
+* Added [issue-2782-final-live-2026-12-03.md](./research/issue-2782-final-live-2026-12-03.md) and the report [baseline-cycle-2026-12-03.md](../capstone/demo/baseline-cycle-2026-12-03.md): live check, reset dry run, apply and re-check; receiver failures diagnosed as transient lock-busy and Event Hub connect faults.
+* Updated `scripts/demo/README.md` and `src/api/README.md` (ZF_BUILD_COMMIT) and the index.
+## [2026-12-03] add | Issue 2773 live proof of the provenance label fix
+
+* Added [issue 2773 r3 note](./research/2026-12-03-issue-2773-live-r3.md) with its evidence folder: revision timeline and a content-free log comparison showing no 8-character `gap.source` withhold on revisions 0000329 and 0000330, remaining 10-character and 9-character withholds, and a per-criterion table.
+* Updated the index.
+
+## [2026-12-03] add | Issue 2771 live verification
+
+* Added [issue-2771-live-verify-2026-12-03.md](./research/issue-2771-live-verify-2026-12-03.md) with scripts, screenshots and redacted output: live Draft with AI, edit and Send Email on revision 0000331, chat and App Insights spans, the staff grounding eval (2 of 6) and a per-criterion table. The live draft is the template path because release admission denies the model.
+## [2026-12-03] add | Issue 2781 live cohort read
+
+* Added [issue 2781 cohort note](./research/2026-12-03-issue-2781-cohort-live.md): store probe, three causes of the misread, the 0355 control apply and a per-criterion table.
+* Updated the index.

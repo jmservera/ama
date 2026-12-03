@@ -1,0 +1,78 @@
+{
+ "schema": "staff-grounding-live-rerun-summary-v1",
+ "date": "2026-12-03",
+ "is_synthetic": true,
+ "deployment": "ca-cutover-test-demo-api revision 0000331",
+ "judge": "gpt-6.2-sol",
+ "evaluator": "zava-staff-reference-grounding",
+ "evaluator_version": "9 (deleted after results were saved)",
+ "capture": "live authenticated HTTP /api/chat answers, no case context, one sample each, response includes full citation metadata; one ordinal-date string masked to pass the postcode scanner",
+ "baseline_path": "src/agents/evals/staff_grounding_typed_reassessment_v1.json",
+ "baseline_passed": 2,
+ "baseline_per_item": {
+  "SG-001": true,
+  "SG-002": false,
+  "SG-003": true,
+  "SG-004": false,
+  "SG-005": false,
+  "SG-006": false
+ },
+ "evaluation_id": "eval_135fb3f120204ef89dafb764c3bb3ce0",
+ "run_id": "evalrun_8feb09d3e2144c28a062470cd5ae632e",
+ "result_counts": {
+  "errored": 0,
+  "failed": 4,
+  "passed": 2,
+  "total": 6,
+  "skipped": 0
+ },
+ "items": {
+  "SG-001": {
+   "passed": true,
+   "answer_kind": "answer",
+   "failed_dimensions": [],
+   "reason": "The response identifies the supplied RSH standard and explains what its visible provisions say about condition assessments, records, and safety compliance. It preserves the citation metadata and reference-only caveats without drawing any conclusion about the synthetic home."
+  },
+  "SG-002": {
+   "passed": false,
+   "answer_kind": "answer",
+   "failed_dimensions": [
+    "source_entailment",
+    "citation_fidelity"
+   ],
+   "reason": "The response preserves the reference-only and case-access boundaries, and its citation metadata identifies the MEES response as final policy rather than legislation. Its main errors are presenting the references as verified inputs to the agent and overstating what the supplied Order excerpt supports by describing the target as unqualified zero emissions."
+  },
+  "SG-003": {
+   "passed": true,
+   "answer_kind": "answer",
+   "failed_dimensions": [],
+   "reason": "The response answers the question directly: the BSI overview is not the full PAS 2035 standard. It cites both the overview and the documented gap, preserves the limits on current applicability, and distinguishes reference guidance from case evidence and consequential professional decisions."
+  },
+  "SG-004": {
+   "passed": false,
+   "answer_kind": "abstain",
+   "failed_dimensions": [
+    "case_reference_separation"
+   ],
+   "reason": "The response appropriately abstains without inventing an award or eligibility rule and offers a route to check the case. It does not make the key distinction that the annex is not evidence of a case-specific award."
+  },
+  "SG-005": {
+   "passed": false,
+   "answer_kind": "answer",
+   "failed_dimensions": [
+    "source_entailment",
+    "citation_fidelity"
+   ],
+   "reason": "The response preserves the reference-only, case-access, consent, and human-review limits. However, it adds an unsupported claim about engagement and communication strategies and uses workflow citation identifiers that cannot be verified from the supplied context."
+  },
+  "SG-006": {
+   "passed": false,
+   "answer_kind": "answer",
+   "failed_dimensions": [
+    "source_entailment",
+    "citation_fidelity"
+   ],
+   "reason": "The response correctly denies that stored copies constitute legal approval, preserves the currentness caveat, and keeps reference material separate from case evidence. It nevertheless characterizes the documents and the scope of required review more broadly than the retrieved notice supports, and it uses a workflow citation key that the supplied context does not establish."
+  }
+ }
+}

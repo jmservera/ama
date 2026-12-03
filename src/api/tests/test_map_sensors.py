@@ -105,6 +105,10 @@ class MapSensors(Seed, ta.ApiTests):
         self.assertNotIn("temperature_c", s)
         self.assertNotIn("observed_at", s)
 
+    def test_declined_home_without_readings_is_withheld_not_missing(self) -> None:
+        self.put(0, consent="declined")
+        self.assertEqual(self.sensor()["state"], "consent-withheld")
+
     def test_only_quality_evidence_roles_see_values(self) -> None:
         self.put(2, offset=120)
         for role, person in self.people.items():

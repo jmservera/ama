@@ -70,6 +70,9 @@ def summary(db: Any, home_id: str, now: float, mssql: bool = False) -> dict[str,
     try:
         latest = _latest(db, mssql, home_id, now)
         if latest is None:
+            # A declined home reads as withheld even without readings, not as a missing sensor.
+            if sensor_view.consent(db, home_id, (), mssql) == "declined":
+                return fixed("consent-withheld")
             return fixed("no-readings")
         if sensor_view.consent(db, home_id, {latest["sensor_id"]}, mssql) != "granted":
             return fixed("consent-withheld")
