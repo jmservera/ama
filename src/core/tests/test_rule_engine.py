@@ -798,7 +798,9 @@ class EngineTests(unittest.TestCase):
                 dialect="mssql",
                 ledger=ledger,
                 run=statements.append,
-                all=lambda *_: [{"ledger_type_desc": "APPEND_ONLY_LEDGER_TABLE"}],
+                all=lambda q, *_: (
+                    [] if "WHERE" not in q else [{"ledger_type_desc": "APPEND_ONLY_LEDGER_TABLE"}]
+                ),
             )
             law = SimpleNamespace(sql=sql, rules=SimpleNamespace(transaction=nullcontext))
             rule_engine.RuleEngine(law)

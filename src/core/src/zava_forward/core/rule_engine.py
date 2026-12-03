@@ -259,6 +259,10 @@ class RuleEngine:
     def __init__(self, law: Any) -> None:
         self.law = law
         self.sql = law.sql
+        if self.sql.dialect == "mssql" and self._schema_current():
+            # The DDL below is idempotent, but its transaction can queue on the SQL write lock
+            # for 15 s (issue #2736).
+            return
         with law.rules.transaction():
             for table, sqlite, mssql in zip(TABLES, SQLITE_DDL, MSSQL_DDL, strict=True):
                 if self.sql.dialect == "mssql":
@@ -285,6 +289,21 @@ class RuleEngine:
                             f"BEFORE {op} ON {table} BEGIN "
                             f"SELECT RAISE(ABORT, '{table} is append-only'); END"
                         )
+
+    def _schema_current(self) -> bool:
+        """Read-only: every table exists with its append-only guard.
+
+        A wrong ledger kind is not current, so the locked path reports it."""
+        kinds = {
+            r["name"]: r["ledger_type_desc"]
+            for r in self.sql.all("SELECT name, ledger_type_desc FROM sys.tables")
+        }
+        if not set(TABLES) <= set(kinds):
+            return False
+        if self.sql.ledger:
+            return all(kinds[t] == "APPEND_ONLY_LEDGER_TABLE" for t in TABLES)
+        triggers = {r["name"] for r in self.sql.all("SELECT name FROM sys.triggers")}
+        return {f"{t}_append_only" for t in TABLES} <= triggers
 
     def _citations(self, card: dict[str, Any], day: str) -> tuple[list[dict[str, Any]], str]:
         return citation_eligibility(self.law, card, day)

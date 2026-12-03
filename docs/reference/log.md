@@ -16179,3 +16179,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2736-sg003-local-2026-12-03.md](./research/issue-2736-sg003-local-2026-12-03.md) with its evidence folder: real-model replay of the `unsupported-status` withhold on the BSI overview question, the answer-shaping fix, and the finding that typed citation metadata is already in the live reply.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2736 alert endpoint 503
+
+* Added [issue-2736-alert503-2026-12-03.md](./research/issue-2736-alert503-2026-12-03.md): the SQL write-lock timeout behind the 15 s alert 503 triplets, the fix and the per-criterion table.
+* Updated the index.
