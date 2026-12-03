@@ -20,3 +20,6 @@ support/synthetic-data/**/answer-key/
 
 # Assistant test sandboxes must never be tracked
 /src/api/.assistant-test-*/
+
+# PowerPoint lock files left by the native render helper
+~$*

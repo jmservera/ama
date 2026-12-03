@@ -16185,6 +16185,11 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2736-alert503-2026-12-03.md](./research/issue-2736-alert503-2026-12-03.md): the SQL write-lock timeout behind the 15 s alert 503 triplets, the fix and the per-criterion table.
 * Updated the index.
 
+## [2026-12-03] update | Capstone product argument and Phase 2 source check
+
+* Added the [product-argument change map and owner decisions](../capstone/source/review-2026-12-03.md). Reworked the 13-slide custom show around stakes, users, options, earned autonomy, GBP value/cost and a bounded pilot; preserved 56 physical pages and fixed navigation.
+* Updated the source guide, working-set and pitch indexes, timed script, Q&A and demo runbook. The demo ends at the home's owned next action; a missing blocked-grant aggregate uses a count-free fallback. No new aggregate, rehearsal or housing benefit is claimed.
+* Added a [reviewed regulatory update](./regulatory/README.md#reviewed-update-phase-2-commencement-2026-12-03): MHCLG confirms Phase 2 commencement on 30 November. The supplied parliamentary statement returned HTTP 403. Immutable snapshots and live rules are unchanged; Legal approval remains required.
 ## [2026-12-03] add | Issue 2736 live verification of revision 0000320
 
 * Added [issue-2736-live-verify8-2026-12-03.md](./research/issue-2736-live-verify8-2026-12-03.md) with screenshots: alert 503 no longer seen on case pages, chat, briefing, saved-document and span checks, the read-first fix for the assistant GET routes, and the per-criterion table.
@@ -16209,6 +16214,10 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2772-specialist-screens-split-2026-12-03.md](./research/issue-2772-specialist-screens-split-2026-12-03.md): home selection and case view split, specialist links, local screenshots and per-criterion table.
 * Updated the index and the design system component inventory.
+## [2026-12-03] update | Capstone v3: personas, one traced question and appendix additions
+
+* Updated the [3 December product-argument review](../capstone/source/review-2026-12-03.md): new route with persona and end-to-end pages, the open-items list, the old-page map and the resilience evidence.
+* Updated the [demo runbook](../capstone/demo/runbook.md) with persona cues, the law-question beat and the optional panellist beat, and the index entry for the capstone working set.
 
 ## [2026-12-03] add | Issue 2737 live latency baseline and fix
 
@@ -16235,6 +16244,11 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2737-live-verify-r324-2026-12-03.md](./research/issue-2737-live-verify-r324-2026-12-03.md) with its evidence folder: live check of the isolation-reason fix (#2774), a staff grounding rerun (1 of 6 against a 2 of 6 baseline), multi-agent and safety question withhold reasons, App Insights spans and a per-criterion table.
 * Updated the index.
 
+## [2026-12-03] update | Capstone deck: deployed models, evals, persona visuals and objective wording
+
+* Updated the [capstone working set](../capstone/README.md) and its [3 December review](../capstone/source/review-2026-12-03.md) (version 3b): pages 20-22 and 30, the notes and the [runbook](../capstone/demo/runbook.md) name the deployed models read from Azure (GPT-4.1 nano for staff, GPT-4.1 mini for residents per the runbook, Decision 1.1 for the gap check); GPT-6.2 is the evaluation judge only.
+* Added a spoken evals page (31) and an evaluation-runs appendix page (64) built from the committed `staff_grounding_*` result files and the staff-grounding guide, with the guide's limits; page 5 now has a portrait of Aadi Kapoor and Fluent icons in under 130 words; pages 7 and 8 call the EPC C aim an objective, keep "forecast" for the 15,600-home workload and label the chart a target path.
+* Added the persona assets and their provenance to the asset catalog. The deck is 64 pages; the Q&A index is on page 33.
 ## [2026-12-03] add | Issue 2781 demo baseline specification
 
 * Added [demo-baseline.md](../capstone/demo/demo-baseline.md) and the evidence note [issue-2781-live-2026-12-03.md](./research/issue-2781-live-2026-12-03.md) with a read-only probe and result summary.

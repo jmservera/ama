@@ -1,0 +1,86 @@
+{
+  "task_id": "capstone-slide5-margins-and-review-fixes",
+  "task_slug": "capstone-slide5-margins-and-review-fixes",
+  "session_name": "Capstone pitch fixes",
+  "parent_task": {
+    "task_id": "capstone-models-evals-personas",
+    "task_slug": "capstone-models-evals-personas",
+    "state_path": ".copilot-tracking/rpi-sessions/2026-12-03/capstone-pitch-fixes/capstone-models-evals-personas-state.json"
+  },
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-03/capstone-models-evals-personas-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-03/capstone-slide5-margins-and-review-fixes-plan.md",
+    "critique": null,
+    "changes": ".copilot-tracking/changes/2026-12-03/capstone-slide5-margins-and-review-fixes-changes.md",
+    "review": null
+  },
+  "documents": {
+    "research": [],
+    "plan": [
+      ".copilot-tracking/plans/2026-12-03/capstone-slide5-margins-and-review-fixes-plan.md"
+    ],
+    "critique": [],
+    "changes": [
+      ".copilot-tracking/changes/2026-12-03/capstone-slide5-margins-and-review-fixes-changes.md"
+    ],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {
+      "decision": "Automatic progression boundary",
+      "status": "through-review",
+      "evidence": "User request 2026-12-03: go ahead, run a full RPI"
+    },
+    {
+      "decision": "Automatic session scope",
+      "status": "current",
+      "evidence": "Findings RV-001 and RV-002 of .copilot-tracking/reviews/logs/2026-12-03/capstone-product-argument-v3-review.md; write boundary docs/capstone and tools/capstone on branch docs/capstone-product-argument; no deployment, role, network or spending change; apply the AMA Presentation Communications Strategist instructions to slide changes"
+    },
+    {
+      "decision": "Research decision participation",
+      "status": "agent-owned",
+      "evidence": "default for automatic"
+    },
+    {
+      "decision": "Planning decision participation",
+      "status": "agent-owned",
+      "evidence": "default for automatic"
+    },
+    {
+      "decision": "Review decision participation",
+      "status": "agent-owned",
+      "evidence": "default for automatic"
+    },
+    {
+      "decision": "Follow-up decision participation",
+      "status": "agent-owned",
+      "evidence": "default for automatic"
+    },
+    {
+      "decision": "Planning critique",
+      "status": "skip",
+      "evidence": "child loop default"
+    },
+    {
+      "decision": "Review step",
+      "status": "skip",
+      "evidence": "child loop default; the user can ask for a new review"
+    },
+    {
+      "decision": "Owner request",
+      "status": "confirmed",
+      "evidence": "User input: \"Increase textbox margins in slide 5 to make it look better\""
+    }
+  ],
+  "blockers": [],
+  "next_action": {
+    "phase": "Follow-up",
+    "action": "Push, update the PR, record completion"
+  },
+  "prioritized_follow_ups": []
+}

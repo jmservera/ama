@@ -265,6 +265,17 @@ function Add-NativeShape {
         if ($Element.valign -notin @('t', 'ctr', 'b')) { throw "Invalid vertical anchor: $($Element.key)" }
         $Body.SelectSingleNode('a:bodyPr', $Namespaces).SetAttribute('anchor', $Element.valign)
     }
+    if ($Element.inset) {
+        $Inset = @($Element.inset)
+        if ($Inset.Count -eq 1) { $Inset = @($Inset[0], $Inset[0], $Inset[0], $Inset[0]) }
+        if ($Inset.Count -ne 4 -or @($Inset | Where-Object { [double]::IsNaN([double]$_) -or [double]::IsInfinity([double]$_) -or $_ -lt 0 -or $_ -gt 0.5 }).Count) {
+            throw "Invalid text inset: $($Element.key)"
+        }
+        $BodyProperties = $Body.SelectSingleNode('a:bodyPr', $Namespaces)
+        foreach ($Pair in @(@('lIns', 0), @('tIns', 1), @('rIns', 2), @('bIns', 3))) {
+            $BodyProperties.SetAttribute($Pair[0], [string][int][Math]::Round([double]$Inset[$Pair[1]] * 914400))
+        }
+    }
     if ($Element.text) {
         $Color = '173F35'
         if ($Element.color) { $Color = $Element.color }

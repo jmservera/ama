@@ -67,8 +67,8 @@ supporting detail will change, not the importance of the source.
 | `social-housing-regulation/social-housing-regulation-act-2023.md` | Enacted primary legislation; current commencement and amendments require consolidated-source checks | Low for framework, medium for commencement detail | Check legislation.gov.uk quarterly and before relying on a provision |
 | `social-housing-regulation/social-housing-safety-and-quality-standard-2024.md` | Regulatory standard effective from 1 April 2024 | Medium | Check RSH consumer standards and regulatory publications quarterly |
 | `social-housing-regulation/awaabs-law-hazards-in-social-housing-regulations-2025.md` | Phase 1 regulations in force from 27 October 2025 | Low for Phase 1, subject to amendment | Check SI 2025/1042 monthly and after MHCLG announcements |
-| `social-housing-regulation/awaabs-law-phase-1-guidance-2025.md` | Official non-statutory implementation guidance | Medium | Check the GOV.UK publication monthly and after regulation changes |
-| `social-housing-regulation/awaabs-law-phase-2-guidance-2026.md` | Official non-statutory guidance for planned commencement on 30 November 2026 | High until commencement | Check legislation.gov.uk and GOV.UK weekly until commencement, then monthly for six months |
+| `social-housing-regulation/awaabs-law-phase-1-guidance-2025.md` | Phase 1 guidance snapshot; check the expanded Phase 2 scope before current use | Medium | Check the GOV.UK publication monthly and after regulation changes |
+| `social-housing-regulation/awaabs-law-phase-2-guidance-2026.md` | Pre-commencement guidance snapshot; MHCLG confirms commencement on 30 November 2026 in the reviewed update below | High for implementation detail | Check legislation.gov.uk and GOV.UK monthly for six months after commencement |
 | `social-housing-regulation/awaabs-law-phase-2-hazards-guidance-2026.md` | Official non-statutory guidance; the local copy contains limited introductory material | High | Check the GOV.UK publication weekly until a complete stable version is confirmed |
 | `data-protection/uk-gdpr-current-text.md` | Working consolidated local baseline as retrieved on 19 September 2026 | High for automated-decision rules; lower for core principles | Check consolidated legislation and ICO guidance monthly and before each production release |
 | `data-protection/uk-gdpr-adopted-text.md` | Historical comparison only; not the current operational authority | Low relevance, high obsolescence | Retain for comparison; do not use for current Article 22 rules |
@@ -79,6 +79,21 @@ supporting detail will change, not the importance of the source.
 Phase 3 of Awaab's Law is not represented by an implementing instrument in
 this collection. Monitor MHCLG, legislation.gov.uk and GOV.UK monthly, moving
 to weekly checks when draft regulations are laid.
+
+## Reviewed Update: Phase 2 Commencement (2026-12-03)
+
+The [MHCLG collection](https://www.gov.uk/government/collections/awaabs-law-in-the-social-rented-sector)
+and [30 November announcement](https://www.gov.uk/government/news/social-tenants-get-stronger-protections-from-unsafe-homes),
+checked 3 December 2026, confirm that Phase 2 commenced in England on
+30 November 2026. Excess cold and the other listed significant hazards are
+no longer a future-phase presentation claim. These are official guidance
+and announcement sources, not a consolidated legislative check.
+
+The [presentation evidence record](../../capstone/source/review-2026-12-03.md#checked-evidence)
+records the hazard list and clocks, source dates and the supplied parliamentary
+link's HTTP 403. The local snapshots remain unchanged. Legal must verify the
+current implementing provisions and approve operational interpretation before
+a rule is activated; no live rule or compliance decision changes here.
 
 ## Reviewed Update: Presentation Paper and Cowork v2 Claims (2026-10-29)
 
