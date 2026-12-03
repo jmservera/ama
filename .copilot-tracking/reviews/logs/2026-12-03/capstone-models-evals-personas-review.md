@@ -113,6 +113,7 @@ This summary is derived from Decision History, not a second decision record. The
 | RD-007 | RV-004        | agent           | accepted         | rpi-implement        | rpi-implement     | agent | none                    | Keep the source names                   | Verified against the baseline line.                                            |
 | RD-008 | RV-005        | agent           | accepted         | rpi-implement        | rpi-implement     | agent | none                    | Tighten guards and tests                | Plan asked for lookups; mutant isolation verified by reading.                  |
 | RD-009 | outcome       | agent           | Defects found    | none                 | none              | agent | none                    | Start the follow-up child task          | Five non-blocking implementation defects accepted; owner request added.        |
+| RD-010 | continuation  | agent           | child task complete | rpi-implement     | rpi-implement     | agent | none                    | Session acceptance recorded             | Child capstone-slide5-margins-and-review-fixes fixed RV-001 to RV-005 (RV-004 partly: one-line footer box cannot hold the baseline source names, residual risk accepted) and the page 5 margin request; validated, not reviewed; pushed at aa5babc55. |
 
 ## Validation Evidence
 
