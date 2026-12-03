@@ -58,6 +58,8 @@ Choose bounded AI only while it beats workflow and rules
 
 SAY: Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. Staffing alone may remove the bottleneck more directly, so we test that comparison first. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place.
 
+ACTION: Depth on request: If a technical panellist wants the alternatives, open page 35 (bounded AI against workflow and rules) or page 36 (integrate or replace the housing system), then return to this page.
+
 ### 03:55-04:40 | page 8 / S07
 
 From the brief to bounded design.
@@ -75,6 +77,8 @@ SAY: Every prototype taught us something we kept. Iteration exposed missing owne
 We stress-tested the economics before we wrote the product.
 
 SAY: Before building, we stress-tested the economics with twenty what-if scenarios. A historical housing-association benchmark of 6,082 pounds a home puts works for 15,600 homes at about 95 million pounds. The conditional grant, half the benchmark per home, is about 47 million. That assumes every home and cost is eligible and every claim succeeds. An award is not cash, and the fictional 20,000-pound package stays separate.
+
+ACTION: Depth on request: For the per-home case and cash exposure, open page 43; for whether delivery doubles, open page 42.
 
 ### 06:05-06:40 | page 11 / S06
 
@@ -94,11 +98,15 @@ One case service connects people, evidence and advice.
 
 SAY: One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. We chose Container Apps over AKS: it runs the HTTP service and bounded workers without operating Kubernetes, and AKS needs a measured networking or scheduling reason. SQL keeps case state transactional and auditable; Fabric and Power BI are a later comparison. Sixty thousand homes is the case scale, not a concurrency result, so load testing is still to do. If a home's sensor data is too thin, too old or declined, we ignore it and staff review by hand.
 
+ACTION: Depth on request: For the full application architecture, open page 44; for why Container Apps and SQL rather than AKS or a data platform, stay here and use the notes.
+
 ### 08:30-09:05 | page 14 / S11A
 
 UK processing is the target. Proof comes before release.
 
 SAY: Sensors enter validated SQL history through the receiving chain. For real data our proposed boundary is UK application, storage and Standard-model inference. This drawing also includes Global and Sweden options, so it does not prove a UK-only deployment. Identity, provider access and backups need separate review, and Legal and the Data Protection Officer must approve real-data processing.
+
+ACTION: Depth on request: For the UK data boundary and migration options, open page 56.
 
 ### 09:05-10:00 | page 15 / S13
 
@@ -106,17 +114,23 @@ Five bounded agents prepare the next action
 
 SAY: Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works.
 
+ACTION: Depth on request: For where rules, the decision model and generation each fit, open page 38; for whether this is really agentic, open page 48.
+
 ### 10:00-10:40 | page 16 / S25
 
 One question, end to end
 
 SAY: Here is the question Aadi asks in the demo, traced end to end. He signs in with Microsoft Entra, and the API checks his role and case scope. He chooses the Quality evidence agent. The law store supplies provisions, 1,313 from 16 sources, and a model drafts the answer. A schema, citation and freshness check runs; a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed.
 
+ACTION: Depth on request: For hallucination and prompt injection, open page 55; for what proves the AI is real, open page 45.
+
 ### 10:40-11:30 | page 17 / S15
 
 Autonomy is earned through task-specific evidence
 
 SAY: Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work.
+
+ACTION: Depth on request: For the full autonomy matrix, open page 37; for what stops a person rubber-stamping, open page 41.
 
 ### 11:30-12:00 | page 18 / S14
 
@@ -130,6 +144,8 @@ Secure by design: every home record sits inside three boundaries.  [build 1 of 3
 
 SAY: This is the source architecture, not proof that the complete route is accepted live. Every home record sits inside three boundaries. One Container Apps API owns workflow and scoped help; Entra authenticates and the API rechecks role, case and field. SQL holds cases and audit, Blob holds evidence, and model outputs remain proposals. Private endpoints, managed identities, edge and monitoring settings are authored controls, not acceptance by diagram. Sensors ask for human review; resident reports bypass telemetry. Current end-to-end staff, role, SQL and AI acceptance still needs its own evidence.
 
+ACTION: Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53.
+
 ### 13:10-13:45 | page 22 / S17
 
 People keep authority over each consequential decision
@@ -142,17 +158,23 @@ We measure whether the answers are right
 
 SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means.
 
+ACTION: Depth on request: For each evaluation run, open page 65.
+
 ### 14:15-14:50 | page 24 / S19
 
 Published learning: test the product people can use.
 
 SAY: The sign-in failure in our build history led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: not a universal productivity result. For this product, we test the journey people actually use.
 
+ACTION: Depth on request: For the full study, open page 47.
+
 ### 14:50-16:30 | page 25 / S21
 
 Agree a bounded pilot with an explicit reversal test
 
 SAY: This is a concrete proposal built from our synthetic data, for you to confirm or change. Pilot in Locality B, the former coalfield towns: 348 homes with the most damp reports and the hardest stock. Split them into two arms of 174: the same workflow with and without AI, for 16 weeks from 1 February. At the synthetic baseline each arm completes about 20 accepted homes, so the read is directional. The bar is 30 percent more accepted homes a week with no rise in rework. Technology costs about 1,400 pounds, up to 4,000 if usage runs high; Finance adds people and review time. Decide by 29 January. If rules match AI after review effort, we keep the simpler route.
+
+ACTION: Depth on request: For what must happen before a pilot or production decision, open page 49; for go-live and ownership, open page 51.
 
 ### 16:30-16:40 | page 26 / S22
 
@@ -330,6 +352,8 @@ SAY: This is the evidence boundary. We know the synthetic workflow and its trace
 What it costs, and what sits behind it
 
 SAY: What does it cost? The platform runs for about 357 pounds a month: the database and evidence store, secure networking, three small applications, monitoring and sensor intake. The pilot, 16 weeks over 348 homes, is about 1,400 pounds of technology, up to 4,000 if usage runs high. For all 15,600 homes it is about 9,600 pounds a year, up to 17,900: roughly a pound a home. People, integration and assurance come on top; the pilot sizes them and Finance sets the all-in figure.
+
+ACTION: Depth on request: For the technology cost today, open page 39; for the Tokenomics unit and runaway use, open pages 59 to 61.
 
 ### 20:20-20:50 | page 29 / S27
 

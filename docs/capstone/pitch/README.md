@@ -14,6 +14,10 @@ decision is not production approval, renewed spending authority or a Fabric
 purchase. Preserve resident choice, independent professional review and
 Finance authority throughout.
 
+A reader new to the project should start with the
+[panel orientation](./panel-orientation.md), a one-page guide to the argument,
+the pages and what is and is not proven.
+
 Use the [current PPTX](../deck/zava-forward-cowork-v2-draft.pptx) and
 [PDF](../deck/zava-forward.pdf),
 [generated main-route notes](./speaker-script.md),
@@ -50,20 +54,33 @@ describe the conditional future. Keep one factual core across those registers.
 
 The current route is the deck itself in physical order: pages 1-30 are the pitch,
 pages 31-33 are additional content and the rest is the question index and
-appendix. The pitch follows the
-[3 December product-argument change map](../source/review-2026-12-03.md).
-Who the product serves (page 6, with Aadi Kapoor's portrait and icons) and the options comparison (page 7, a
-chip-free copy of page 35) precede the demo; one demo question is traced end to
-end on page 16 straight after it, and page 23 shows how the answers are measured (a separate judge model scores them against a rubric; zero to three of six baseline questions pass today); the agent graph remains on page 15. Build counts and study detail are Q&A material. The
-[speaker script](./speaker-script.md) gives the
-spoken text, deliberate jumps and complete embedded runbook. Demo at 03:10,
-slides again at 05:00, planned close at 12:30, buffer until 13:00, then at
-least two minutes for questions. The panel interview is 45 minutes including questions (Mervyn's guidance, 3 December), so this route is the opening and the rest is conversation. Page 28 states what the platform costs by service, with the pilot and production forecasts. Page 29 (a chip-free copy of page 62) leads with about GBP 1 per home a year,
-illustrative, and compares annual GBP technology assumptions
-with conditional grant claim equivalents; all-in pilot cost remains open.
-Pages 32 and 61 retain the earlier inference scenario and model-policy detail
-for questions. The short and extended demos inspect a matched Foundry
-receipt briefly, then return to the home's owner, evidence and deadline.
+appendix. The [panel orientation](./panel-orientation.md) is the one-page
+guide for a reader who has not seen the project; the pitch follows the
+[3 December change map](../source/review-2026-12-03.md).
+
+The pitch has five blocks inside a 40-minute interview that includes the
+questions (Mervyn's guidance, 3 December). Context, problem, stakeholders and
+stakes take pages 1-6 (2:55); options, architecture, trade-offs, evidence and
+the recommendation take pages 7-25 (13:35); the demo takes page 26 and the live
+demo at 16:40-18:30; risks, limitations, cost and the close take pages 27-30
+(3:00). Planned content ends at 21:30, a 0:30 buffer follows and 18:00 remains
+for questions and discussion, so the route is the opening and the rest is
+conversation. The [speaker script](./speaker-script.md) gives the spoken text,
+the depth to open if a question asks for it and the complete embedded runbook.
+
+Who the product serves is page 6, with Aadi Kapoor's portrait and icons. The
+options comparison is page 7, a chip-free copy of page 35. One demo question is
+traced end to end on page 16, before the demo, and page 23 shows how the answers
+are measured (a separate judge model scores them against a rubric; zero to three
+of six baseline questions pass today). The agent graph is page 15. Build counts
+and study detail are Q&A material. Page 28 states what the platform costs by
+service, with the pilot and production forecasts. Page 29, a chip-free copy of
+page 62, leads with about GBP 1 per home a year, illustrative, and compares
+annual GBP technology assumptions with conditional grant claim equivalents;
+all-in pilot cost remains open. Pages 32 and 61 retain the earlier inference
+scenario and model-policy detail for questions. The short and extended demos
+inspect a matched Foundry receipt briefly, then return to the home's owner,
+evidence and deadline.
 The [public arXiv paper](https://arxiv.org/abs/2611.38898v1) now carries the
 published exploratory finding; it is not peer-review acceptance.
 See the [1 December review](../source/review-2026-12-01.md) for current claims,
