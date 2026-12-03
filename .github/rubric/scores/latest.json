@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-03T08:49:03+00:00",
-  "commit": "6fd8d6f0b095af0db14155c9703617892b7d088c",
+  "scored_at": "2026-12-03T09:36:06+00:00",
+  "commit": "075d3267d80d78da31535768a638a69c6ba311d8",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47068866049",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47076263377",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "9b7e9f763ff3744fbdd2b81e2dd7cc0f567bbcac8ff6714cd0f3845d6b129a62",
+    "solution-code": "9d7a96505b72ed33eff56d5c7743f2e17c75b98b84c9949b39bee68d9316c2a6",
     "infrastructure": "c26b214b178d04740069a278a7c262ce37aa1d3ef87aa6ab7d9357cced9c52f9",
     "capstone-deck": "b3b999273789d72f0876f4698f92a4f170b59985b2e0715e30d84a77f798d98f",
     "pitch": "fae9c669a2d79b177276d8615ef3546f09dd39a0c4dfe9fbfd6fccf44d464e29",
@@ -122,7 +122,7 @@
     "B6": {
       "score": 4,
       "evidence": [],
-      "rationale": "Open criterion reassessed. Capstone deck and pitch files are absent from this diff (code-only PR consolidating briefing write transactions), so no new readiness evidence exists. Good (4) unchanged from baseline."
+      "rationale": "Open criterion reassessed. Capstone deck and pitch files are absent from this diff (code-only PR narrowing an isolation withhold rule), so no new readiness evidence exists. Good (4) unchanged from baseline."
     },
     "B7": {
       "score": 5,
