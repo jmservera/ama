@@ -156,6 +156,20 @@ class BaselineCase(unittest.TestCase):
         self.assertIn(own, case["documents"])
         self.assertEqual(seed.repair_baseline(self.store)["files_removed"], 0)
 
+    def test_repair_pins_waiting_on_to_the_owner_once_and_audits(self) -> None:
+        case = self.store.cases[seed.BASELINE_CASE]
+        case["owner"], case["waiting_on"] = OWNER, "Helen Marsden"
+        result = seed.repair_baseline(self.store)
+        self.assertTrue(result["waiting_on_pinned"])
+        self.assertEqual(case["waiting_on"], OWNER)
+        self.assertEqual(case[seed.PIN_MARK]["waiting_on_was"], "Helen Marsden")
+        entries = [
+            e for e in self.store.audit_entries() if e["action"].endswith("_baseline_repaired")
+        ]
+        self.assertEqual(len(entries), 1)
+        self.assertIn("demo baseline reset", entries[0]["detail"])
+        self.assertFalse(seed.repair_baseline(self.store)["applied"])
+
 
 if __name__ == "__main__":
     unittest.main()

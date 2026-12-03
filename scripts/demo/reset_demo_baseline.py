@@ -104,6 +104,7 @@ class HttpApi:
         headers = {"Cookie": self._cookie, "Accept": "application/json"}
         if data is not None:
             headers["Content-Type"] = "application/json"
+            headers["X-ZF-CSRF"] = "1"
         request = urllib.request.Request(
             self.base + path, data=data, method=method, headers=headers
         )

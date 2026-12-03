@@ -49,11 +49,27 @@ class FlagshipTests(unittest.TestCase):
     def test_uploaded_design_and_ai_proposal_fail(self) -> None:
         case = good_case()
         case["checklist"][2]["present"] = True
-        checks = cdb.check_flagship(case, [{"case_id": "ZF-2025-0031"}])
+        checks = cdb.check_flagship(
+            case,
+            [
+                {"case_id": "ZF-2025-0031", "state": "ready"},
+                {"case_id": "ZF-2025-0031", "state": "disabled"},
+                {"case_id": "ZF-2025-0031", "state": "rejected", "review": {"action": "reject"}},
+            ],
+        )
         failed = [c.name for c in checks if c.status == cdb.FAIL]
         self.assertEqual(
             failed, ["EPC and Survey present, Design and Consent absent", "0 AI suggestions"]
         )
+        self.assertIn("1 unreviewed", checks[-1].detail)
+
+    def test_ledger_history_rows_are_not_suggestions(self) -> None:
+        rows = [
+            {"case_id": "ZF-2025-0031", "state": "disabled"},
+            {"case_id": "ZF-2025-0031", "state": "failed"},
+            {"case_id": "ZF-2025-0031", "state": "rejected", "review": {"action": "reject"}},
+        ]
+        self.assertEqual(set(statuses(cdb.check_flagship(good_case(), rows))), {cdb.PASS})
 
     def test_confirmed_handoff_fails(self) -> None:
         case = good_case()
@@ -63,9 +79,14 @@ class FlagshipTests(unittest.TestCase):
 
 class SensorTests(unittest.TestCase):
     def items(self, granted: int, declined: int) -> list[dict]:
-        rows = [{"sensor": {"state": "fresh"}}] * granted
-        rows += [{"sensor": {"state": "consent-withheld"}}] * declined
-        return rows + [{"sensor": {"state": "not-loaded"}}] * 50
+        home = iter(cdb.COHORT_HOMES)
+        rows = [{"id": next(home), "sensor": {"state": "fresh"}} for _ in range(granted)]
+        rows += [
+            {"id": next(home), "sensor": {"state": "consent-withheld"}} for _ in range(declined)
+        ]
+        # homes outside the cohort never count, whatever their state
+        rows += [{"id": f"ZF-2025-9{n:03d}", "sensor": {"state": "fresh"}} for n in range(70)]
+        return rows
 
     def test_ten_ten_mix(self) -> None:
         ok = {"state": "ok", "freshness": "fresh", "readings": [1], "latest": {}}
@@ -75,7 +96,7 @@ class SensorTests(unittest.TestCase):
 
     def test_wrong_mix_fails(self) -> None:
         ok = {"state": "ok", "freshness": "fresh", "readings": [1]}
-        self.assertEqual(cdb.check_sensors(self.items(50, 21), ok, ok)[0].status, cdb.FAIL)
+        self.assertEqual(cdb.check_sensors(self.items(11, 9), ok, ok)[0].status, cdb.FAIL)
 
 
 class OutcomeTests(unittest.TestCase):

@@ -26,6 +26,6 @@ make demo-reset APPLY=1 ARGS="--out ~/demo-reset-run"   # writes before.json, af
 
 ## What it cannot do
 
-The deployed staff API has no route for these, so they are reported as manual findings with the command to run, never claimed as reset: removing the seeded Design and Consent files on ZF-2025-0031 (`demo_document_seed revert`, SQL principal), restoring owner and handoff state, the resident sensor choice on ZF-2025-0029, and the 10/10 consent mix and its expiry (`tools/demo_consent_mix.py apply --window-days N`, SQL principal). `--prune-retry-events` is accepted and reports that nothing is deleted.
+The deployed staff API has no route for these, so they are reported as manual findings with the command to run, never claimed as reset: removing the seeded Design and Consent files on ZF-2025-0031 (`demo_document_seed repair-baseline`, SQL principal; it also pins `waiting_on` to the owner), restoring owner and handoff state, the resident sensor choice on ZF-2025-0029, and the 10/10 consent mix and its expiry (`tools/demo_consent_mix.py merge-apply --window-days N --declined ... --granted ...` on a live store, which keeps other controls; `apply` replaces all of them). `--prune-retry-events` is accepted and reports that nothing is deleted.
 
 Exit codes: 0 baseline met, 1 drift (dry run or check), 2 refused, 3 applied with manual items left.

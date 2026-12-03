@@ -16272,3 +16272,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-03] update | Issue 2772 live proof
 
 * Updated [issue-2772-specialist-screens-split-2026-12-03.md](./research/issue-2772-specialist-screens-split-2026-12-03.md) with live Playwright proof on revision 0000327 and five live screenshots in `research/screenshots/issue-2772/live/`; AC7 live telemetry stays unproven.
+## [2026-12-03] add | Issue 2782 live baseline apply
+
+* Added [issue-2782-live-apply-2026-12-03.md](./research/issue-2782-live-apply-2026-12-03.md) with job scripts, before and after output and a per-criterion table; the prune is unproven (ledger table).
+* Updated the index and `capstone/demo/baseline-fix-2026-12-03.md`.
