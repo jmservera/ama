@@ -14,7 +14,7 @@ from typing import Any
 from unittest.mock import patch
 
 from regulatory_fixture import Fixture
-from zava_forward.core import assistants, chat_panel, task_contracts
+from zava_forward.core import assistants, chat_panel, diagnostic_logging, task_contracts
 from zava_forward.core.chat_panel import (
     REFERENCE_LIMIT_NOTE,
     WITHHELD,
@@ -339,9 +339,24 @@ class ReferenceGroundingTests(unittest.TestCase):
             )
         self.assertEqual(reply["kind"], "withheld", reply)
         self.assertIn(
-            "reason=isolation-withheld gate=reply other-case match_len=8", "\n".join(logs.output)
+            "reason=isolation-withheld gate=reply scope=other-case match_len=8 field=",
+            "\n".join(logs.output),
         )
         self.assertNotIn("syn-loft", "\n".join(logs.output))
+
+    def test_the_gate_diagnostic_survives_the_log_redaction(self) -> None:
+        draft = typed_reply("The syn-loft work is blocked.", ["workflow/boundaries"])
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        diagnostic_logging.install_diagnostic_redaction(console=False)
+        self.addCleanup(diagnostic_logging.uninstall_diagnostic_redaction)
+        with self.assertLogs(chat_panel.__name__, level="WARNING") as logs:
+            ChatPanel(self.f.iso, lambda *_: draft, references=self.f.references).ask(
+                self.f.user, tid, "What is blocking this case?", skill="general"
+            )
+        line = logs.records[0].getMessage()
+        self.assertIn("gate=reply scope=other-case match_len=8 field=", line)
+        self.assertNotIn("<withheld>", line)
+        self.assertNotIn("syn-loft", line)
 
     def test_partial_reference_limitation_accepts_complete_standard_wordings(self) -> None:
         asked = "Is the BSI overview the full PAS 2035 standard?"

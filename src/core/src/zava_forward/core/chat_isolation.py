@@ -146,9 +146,9 @@ class ChatIsolation:
         return projection.contains_withheld_value(reply, withheld)
 
     def withheld_match(self, user, thread, text):
-        """Where a withheld value matched in text (own case or another case) and its length.
+        """Where a withheld value matched in text: scope, value length and field paths. Never the value.
 
-        Diagnostic only: it never returns the value."""
+        Diagnostic only. Every part is a short token so the diagnostic log filter keeps it."""
         cid = thread.get("case_id") or ""
         own = projection.withheld_scope_values(self.store, user, [cid] if cid else [], out_of_scope={})
         found = projection.first_withheld_value(text, own)
@@ -157,7 +157,10 @@ class ChatIsolation:
             wider = projection.withheld_scope_values(self.store, user, [cid] if cid else [])
             found = projection.first_withheld_value(text, wider)
             scope = "other-case"
-        return "tool-like" if TOOLISH.search(text) and found is None else f"{scope} match_len={None if found is None else len(found)}"
+        if found is None:
+            return ("tool-like" if TOOLISH.search(text) else "none", None, "-")
+        fields = projection.withheld_value_fields(self.store, found, [cid] if scope == "own-case" else None)
+        return (scope, len(found), "/".join(fields)[:120] or "-")
 
     def scrub_thread(self, user, thread):
         """Re-apply live case access and field-level visibility to a resumed chat thread."""

@@ -573,6 +573,24 @@ def withheld_scope_values(
     return tuple(sorted(found, key=len, reverse=True))
 
 
+def withheld_value_fields(
+    store: Any, value: str, case_ids: Iterable[str] | None = None, limit: int = 3
+) -> tuple[str, ...]:
+    """Field paths (key names only, list items as `n`) where a normalized value sits in the stored cases.
+
+    Diagnostic only: it names where a withheld value lives and never returns the value."""
+    cases_map: Mapping[str, Any] = getattr(store, "cases", {}) or {}
+    wanted = None if case_ids is None else set(case_ids)
+    paths: set[str] = set()
+    for cid, raw_case in cases_map.items():
+        if (wanted is not None and cid not in wanted) or not isinstance(raw_case, Mapping):
+            continue
+        for path, val in _collect_case_strings(raw_case, skip_ai_fields=True):
+            if normalize_visibility_text(val) == value:
+                paths.add(".".join("n" if seg == "*" else re.sub(r"[^A-Za-z0-9_-]", "_", seg) for seg in path))
+    return tuple(sorted(paths)[:limit])
+
+
 def first_withheld_value(text: Any, withheld: Iterable[str]) -> str | None:
     """The first normalized withheld string found in text under boundary-safe matching."""
     nt = normalize_visibility_text(text)
