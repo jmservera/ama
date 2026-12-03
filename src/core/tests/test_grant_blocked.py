@@ -1,12 +1,18 @@
 """Portfolio figure: indicative grant held up by missing Design or Consent evidence (issue 2785)."""
+
 import unittest
 
 from zava_forward.core import insights
 
 
 def case(cid, kinds, measures, status="Not started", closed=False):
-    return dict(id=cid, closed=closed, funding=dict(status=status), measures=measures,
-                documents=[dict(kind=k, generated=True) for k in kinds])
+    return dict(
+        id=cid,
+        closed=closed,
+        funding=dict(status=status),
+        measures=measures,
+        documents=[dict(kind=k, generated=True) for k in kinds],
+    )
 
 
 class GrantBlockedTests(unittest.TestCase):
