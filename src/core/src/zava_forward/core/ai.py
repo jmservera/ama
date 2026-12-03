@@ -367,11 +367,22 @@ class Ai:
         except Exception as error:
             if isinstance(error, urllib.error.HTTPError):
                 error.close()  # releases the absolute deadline that owns the connection
-            self.consumption.complete(rid, None, None, "timeout" if isinstance(error, TimeoutError) else "provider-unavailable")
+            if isinstance(error, TimeoutError):
+                outcome = "timeout"
+            elif self._model_rate_limit(error):
+                outcome = "rate-limited"
+            else:
+                outcome = "provider-unavailable"
+            self.consumption.complete(rid, None, None, outcome)
             raise
         if model != "unattested" and result.get("model") != model:
             raise ModelMismatch(result.get("model"))
         return result
+
+    def _model_rate_limit(self, error):
+        """A 429 from the configured model endpoint is rejected before processing and is not billed."""
+        return (isinstance(error, urllib.error.HTTPError) and error.code == 429
+                and str(error.url).startswith(f"{self.endpoint}/openai/deployments/"))
 
     def _chat(self, deployment, system, user, max_tokens=700, receipt=None):
         receipt = {} if receipt is None else receipt

@@ -5,8 +5,9 @@ pool then reads the document (the existing `read_document` path, which stores th
 runs the existing read-only gap check, and records a bounded result on the document. Nothing here
 approves, edits or files anything: the summary and the gap items stay AI proposals for a person.
 
-Only fixed labels are stored, never exception text. A document left `queued` or `running` with no
-job in this process (for example after a restart) is reported as `interrupted`.
+Only fixed labels are stored, never exception text. A document left `queued` or `running` for more
+than 15 minutes with no job in this process (for example after a restart) is reported as
+`interrupted`; a younger one may be running on another replica and stays pending.
 `ZF_AUTO_DOC_ANALYSIS=0` turns the automatic run off.
 """
 
@@ -21,6 +22,7 @@ from typing import Any
 from . import gap_check
 
 PENDING = ("queued", "running")
+STALE_SECONDS = 900
 FAILED_TEXT = "The automatic check could not finish. Use Read with AI or Check Documents for Gaps."
 INTERRUPTED_TEXT = (
     "The automatic check was interrupted. Use Read with AI or Check Documents for Gaps."
@@ -35,6 +37,17 @@ def enabled(env: Any = None) -> bool:
 
 def _now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def _stale(queued_at: Any) -> bool:
+    """A pending job may run on another replica, so only an old or undated one counts as lost."""
+    try:
+        queued = datetime.fromisoformat(str(queued_at))
+    except ValueError:
+        return True
+    if queued.tzinfo is None:
+        queued = queued.replace(tzinfo=UTC)
+    return (datetime.now(UTC) - queued).total_seconds() > STALE_SECONDS
 
 
 class DocAnalysis:
@@ -130,7 +143,11 @@ class DocAnalysis:
             analysis = deepcopy(doc.get("analysis"))
             if not isinstance(analysis, dict):
                 continue
-            if analysis.get("state") in PENDING and (case_id, doc["id"]) not in active:
+            if (
+                analysis.get("state") in PENDING
+                and (case_id, doc["id"]) not in active
+                and _stale(analysis.get("queued_at"))
+            ):
                 analysis.update(state="interrupted", message=INTERRUPTED_TEXT)
             rows.append(
                 dict(

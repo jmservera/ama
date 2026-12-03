@@ -28,6 +28,9 @@ SCHEMA = "ai-consumption-v1"
 PARTITION = "ai-consumption"
 MAX_EVENTS = 10000
 UNKNOWN = "Unknown"
+REJECTED_USAGE: dict[str, int | None] = dict(
+    prompt_tokens=0, completion_tokens=0, total_tokens=0, cached_tokens=0, reasoning_tokens=0
+)
 DISPATCH_START_CAP_SECONDS = 8.0
 DISPATCH_DRIFT_MARGIN_SECONDS = 1.0
 COMPONENTS = ("hosting", "review", "correction", "assurance", "support")
@@ -1090,7 +1093,7 @@ class Consumption:
 
     def complete_in(self, db: Any, rid: str, value: object, model: object, outcome: str) -> None:
         """Settle once in the caller's transaction (or an owned one); the first completion wins."""
-        if outcome not in ("returned", "timeout", "provider-unavailable"):
+        if outcome not in ("returned", "timeout", "provider-unavailable", "rate-limited"):
             raise ValueError("Closed provider outcome required.")
         opaque(rid)
         meter: tuple[str, str, int, str, str] | None = None
@@ -1106,12 +1109,15 @@ class Consumption:
             price = next(
                 r for r in records if r["kind"] == "price" and r["id"] == reservation["price"]
             )
-            used = usage(value)
+            # A rate-limit rejection returns no completion and is not billed, so it settles at zero
+            # instead of leaving an unknown liability that holds the rest of the budget window.
+            rejected = outcome == "rate-limited"
+            used = REJECTED_USAGE if rejected else usage(value)
             safe_model = bounded_model(model)
             charge = self._charge(price, used) if used else None
             reason = None
             if (
-                model != reservation["model"]
+                (model != reservation["model"] and not rejected)
                 or used is None
                 or charge is None
                 or self.port.now(db) >= reservation["at"] + 40

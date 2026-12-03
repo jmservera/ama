@@ -1,0 +1,26 @@
+// Q4 general spans and chat children, 09:49-09:55 (shared demo: includes other workers' traffic)
+Name                  Success    TableName      TimeGenerated                 Conv                 Intok    Mk          Model     Why
+--------------------  ---------  -------------  ----------------------------  -------------------  -------  ----------  --------  ------------------------------
+chat                  True       PrimaryResult  2026-12-03T09:49:07.3612813Z                       1409     generative  standard
+invoke_agent general  True       PrimaryResult  2026-12-03T09:49:25.8262752Z  CT-c14de7f5c5d1406f           rule
+invoke_agent general  True       PrimaryResult  2026-12-03T09:49:34.8980772Z  CT-ccf5bd75746a470d           rule
+chat                  True       PrimaryResult  2026-12-03T09:49:44.5258991Z                       1409     generative  standard
+invoke_agent general  True       PrimaryResult  2026-12-03T09:49:47.0773244Z  CT-36c73cc6e88f4046           rule
+invoke_agent general  True       PrimaryResult  2026-12-03T09:50:21.9384222Z  CT-aefbd14dc0bc42cf  8068     generative  standard
+invoke_agent general  True       PrimaryResult  2026-12-03T09:50:26.3567552Z  CT-348d4060d0a041d7  2626     generative  standard
+chat                  True       PrimaryResult  2026-12-03T09:50:27.7536684Z  CT-aefbd14dc0bc42cf  4038     generative  standard
+chat                  True       PrimaryResult  2026-12-03T09:50:27.8665549Z  CT-348d4060d0a041d7  2626     generative  standard
+chat                  True       PrimaryResult  2026-12-03T09:50:29.445091Z   CT-aefbd14dc0bc42cf  4030     generative  standard
+chat                  True       PrimaryResult  2026-12-03T09:50:56.5292237Z  CT-348d4060d0a041d7  1558     generative  standard
+invoke_agent general  True       PrimaryResult  2026-12-03T09:51:10.0715325Z  CT-ea0e41bcbee748dc  8068     generative  standard
+chat                  True       PrimaryResult  2026-12-03T09:51:10.9123145Z  CT-ea0e41bcbee748dc  4038     generative  standard
+chat                  True       PrimaryResult  2026-12-03T09:51:12.5581208Z  CT-ea0e41bcbee748dc  4030     generative  standard
+invoke_agent general  True       PrimaryResult  2026-12-03T09:51:40.6384252Z  CT-aff5a4e15c564bbe  4038     generative  standard
+chat                  True       PrimaryResult  2026-12-03T09:51:42.7106894Z  CT-aff5a4e15c564bbe  4038     generative  standard
+chat                  False      PrimaryResult  2026-12-03T09:51:46.3802345Z  CT-aff5a4e15c564bbe           generative  standard  HTTPError:http_429
+invoke_agent general  True       PrimaryResult  2026-12-03T09:52:36.6786051Z  CT-ed52ab5e4c354432           rule
+invoke_agent general  True       PrimaryResult  2026-12-03T09:52:55.825568Z   CT-ed52ab5e4c354432           generative  standard
+chat                  False      PrimaryResult  2026-12-03T09:53:01.667968Z   CT-ed52ab5e4c354432           generative  standard  DispatchHeld:liability-unknown
+chat                  False      PrimaryResult  2026-12-03T09:53:04.3488686Z  CT-ed52ab5e4c354432           generative  standard  DispatchHeld:liability-unknown
+chat                  False      PrimaryResult  2026-12-03T09:53:52.2095097Z  CT-ed52ab5e4c354432           generative  standard  DispatchHeld:liability-unknown
+chat                  True       PrimaryResult  2026-12-03T09:54:25.2248455Z                       1409     generative  standard

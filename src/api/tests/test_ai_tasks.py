@@ -151,6 +151,25 @@ class TasksMixin:
         self.assertTrue(contradicted["unresolved"])
         self.assertEqual((contradicted["citations"], contradicted["citation_basis"]), ([], "none"))
 
+    def test_briefing_items_resolve_a_marker_listing_several_case_ids(self):
+        facts = [
+            dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=0),
+            dict(id="ZF-2", address="2 Low Road", stage="Survey", days=9, open_safety=0),
+        ]
+        items, _ = ai_tasks.briefing_items(
+            [
+                dict(text="The longest waits are 5 days and 9 days.", citations=[], unresolved=["ZF-1, ZF-2"]),
+                dict(text="1 High Street has waited 5 days.", citations=[], unresolved=["ZF-1, ZF-9"]),
+            ],
+            facts,
+        )
+        listed, partial = items
+        self.assertEqual(listed["case_refs"], ["ZF-1", "ZF-2"])
+        self.assertEqual((listed["citation_basis"], listed["unresolved"]), ("record_match", []))
+        self.assertEqual(listed["citations"], ["ZF-1: Days in stage: 5", "ZF-2: Days in stage: 9"])
+        self.assertEqual((partial["case_refs"], partial["unresolved"]), (["ZF-1"], ["ZF-1, ZF-9"]))
+        self.assertEqual(partial["citation_basis"], "none")
+
     def test_statement_references_preserve_valid_unresolved_and_dropped_output(self):
         sources = {"ZF-1": ["Stage: Survey booked"]}
         raw = (

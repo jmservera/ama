@@ -1,0 +1,62 @@
+// Q1 agent and chat spans, 3 days
+// AppDependencies | where TimeGenerated > ago(3d) | where Name startswith 'invoke_agent' or Name=='chat' | summarize n=count(), failed=countif(Success==false), t0=min(TimeGenerated), t1=max(TimeGenerated) by Name | order by n desc | take 12
+Name                                      TableName      Failed    N     T0                            T1
+----------------------------------------  -------------  --------  ----  ----------------------------  ----------------------------
+chat                                      PrimaryResult  1687      2442  2026-11-30T13:34:00.3097088Z  2026-12-03T09:54:25.2248455Z
+invoke_agent funding-evidence             PrimaryResult  721       792   2026-11-30T16:58:56.3570595Z  2026-12-03T09:53:40.9973227Z
+invoke_agent assessment-preparation       PrimaryResult  716       747   2026-11-30T23:04:08.5763826Z  2026-12-03T09:38:50.6315152Z
+invoke_agent employee-assistant           PrimaryResult  16        555   2026-11-30T17:17:12.801614Z   2026-12-03T09:53:39.2189939Z
+invoke_agent works-resident-coordination  PrimaryResult  171       198   2026-11-30T17:18:13.4220642Z  2026-12-03T09:50:54.5844876Z
+invoke_agent briefing                     PrimaryResult  0         181   2026-11-30T17:17:12.3321971Z  2026-12-03T09:54:23.4534804Z
+invoke_agent general                      PrimaryResult  0         124   2026-12-02T22:11:49.5278523Z  2026-12-03T09:52:55.825568Z
+invoke_agent quality-evidence             PrimaryResult  14        83    2026-11-30T17:41:49.6992601Z  2026-12-03T09:53:01.6615013Z
+invoke_agent priority                     PrimaryResult  0         69    2026-11-30T17:17:11.72607Z    2026-12-01T20:51:10.3754724Z
+invoke_agent stock-prioritisation         PrimaryResult  5         37    2026-11-30T14:32:46.2580364Z  2026-12-03T09:38:34.5692897Z
+invoke_agent funding-draft                PrimaryResult  0         29    2026-11-30T17:17:12.355261Z   2026-12-01T22:17:33.7474633Z
+invoke_agent read-document                PrimaryResult  0         25    2026-12-01T00:35:10.2730433Z  2026-12-03T07:37:54.5719615Z
+
+// Q2 failed chat spans by reason
+// AppDependencies | where TimeGenerated > ago(3d) and Name=='chat' and Success==false | extend p=parse_json(Properties) | summarize n=count(), t0=min(TimeGenerated), t1=max(TimeGenerated) by why=tostring(p['otel.status_description']), br=tostring(p['zf.error.branch']) | order by n desc
+TableName      Br                                 N     T0                            T1                            Why
+-------------  ---------------------------------  ----  ----------------------------  ----------------------------  ------------------------------------
+PrimaryResult  ai_consumption.py:875:reserve      1602  2026-12-01T22:31:29.3505115Z  2026-12-02T22:50:24.4449988Z  DispatchHeld:authority-unknown
+PrimaryResult                                     35    2026-11-30T13:34:00.3097088Z  2026-11-30T16:58:57.5132939Z
+PrimaryResult  ai_consumption.py:875:reserve      29    2026-12-03T02:14:49.6426238Z  2026-12-03T09:53:52.2095097Z  DispatchHeld:liability-unknown
+PrimaryResult  ai.py:358:_request_body            6     2026-12-02T00:57:43.8473349Z  2026-12-03T09:51:46.3802345Z  HTTPError:http_429
+PrimaryResult  ai_consumption.py:875:reserve      4     2026-11-30T22:48:42.8486668Z  2026-12-03T07:36:32.0576463Z  DispatchHeld:authority-expired
+PrimaryResult  mssqlstore.py:242:_run             3     2026-12-01T01:22:07.0750691Z  2026-12-02T14:20:33.6112467Z  ProgrammingError:sql_error
+PrimaryResult                                     2     2026-11-30T18:45:00.0685379Z  2026-11-30T19:44:55.9628573Z  DispatchHeld:authority-expired
+PrimaryResult  ai_transport.py:61:first_byte      2     2026-12-03T08:02:08.9745123Z  2026-12-03T08:02:11.2046516Z  DispatchWithdrawn:fence-stalled
+PrimaryResult  ai_consumption.py:875:reserve      2     2026-12-02T00:58:15.4245973Z  2026-12-02T07:03:26.569487Z   DispatchHeld:request-call-limit
+PrimaryResult                                     1     2026-11-30T20:35:18.0697669Z  2026-11-30T20:35:18.0697669Z  ProgrammingError:unhandled_exception
+PrimaryResult  exceptions.py:583:raise_exception  1     2026-11-30T22:44:09.6596949Z  2026-11-30T22:44:09.6596949Z  ProgrammingError:unhandled_exception
+
+// Q3 429 then held, slot 09:00-09:30
+// AppDependencies | where TimeGenerated between (datetime(2026-12-03T09:10:00Z) .. datetime(2026-12-03T09:25:00Z)) and Name=='chat' and Success==false | extend p=parse_json(Properties) | project TimeGenerated, DurationMs, why=tostring(p['otel.status_description']) | order by TimeGenerated asc | take 25
+DurationMs    TableName      TimeGenerated                 Why
+------------  -------------  ----------------------------  ------------------------------
+327.871       PrimaryResult  2026-12-03T09:13:46.3201479Z  HTTPError:http_429
+85.099        PrimaryResult  2026-12-03T09:13:49.1938391Z  DispatchHeld:liability-unknown
+82.534        PrimaryResult  2026-12-03T09:13:51.7885089Z  DispatchHeld:liability-unknown
+69.678        PrimaryResult  2026-12-03T09:13:54.2764666Z  DispatchHeld:liability-unknown
+70.374        PrimaryResult  2026-12-03T09:13:56.8317386Z  DispatchHeld:liability-unknown
+75.72         PrimaryResult  2026-12-03T09:14:02.435104Z   DispatchHeld:liability-unknown
+72.287        PrimaryResult  2026-12-03T09:14:04.9275536Z  DispatchHeld:liability-unknown
+1117.803      PrimaryResult  2026-12-03T09:14:09.8064149Z  DispatchHeld:liability-unknown
+4657.07       PrimaryResult  2026-12-03T09:14:41.712664Z   DispatchHeld:liability-unknown
+813.348       PrimaryResult  2026-12-03T09:14:57.0872763Z  DispatchHeld:liability-unknown
+318.78        PrimaryResult  2026-12-03T09:21:58.265881Z   HTTPError:http_429
+79.756        PrimaryResult  2026-12-03T09:22:00.9738696Z  DispatchHeld:liability-unknown
+66.604        PrimaryResult  2026-12-03T09:22:06.7649122Z  DispatchHeld:liability-unknown
+68.708        PrimaryResult  2026-12-03T09:22:09.3492974Z  DispatchHeld:liability-unknown
+68.446        PrimaryResult  2026-12-03T09:22:11.9960475Z  DispatchHeld:liability-unknown
+116.652       PrimaryResult  2026-12-03T09:22:14.5720884Z  DispatchHeld:liability-unknown
+603.389       PrimaryResult  2026-12-03T09:22:34.6808817Z  DispatchHeld:liability-unknown
+656.05        PrimaryResult  2026-12-03T09:22:43.0721537Z  DispatchHeld:liability-unknown
+720.329       PrimaryResult  2026-12-03T09:22:52.0554831Z  DispatchHeld:liability-unknown
+671.574       PrimaryResult  2026-12-03T09:23:00.6079657Z  DispatchHeld:liability-unknown
+2586.89       PrimaryResult  2026-12-03T09:23:13.7608525Z  DispatchHeld:liability-unknown
+1897.283      PrimaryResult  2026-12-03T09:23:36.5924126Z  DispatchHeld:liability-unknown
+550.163       PrimaryResult  2026-12-03T09:23:55.5363745Z  DispatchHeld:liability-unknown
+557.772       PrimaryResult  2026-12-03T09:24:03.7639004Z  DispatchHeld:liability-unknown
+

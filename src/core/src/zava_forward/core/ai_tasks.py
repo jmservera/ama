@@ -230,8 +230,10 @@ def briefing_items(
         refs: list[str] = []
         unresolved = []
         for u in st.get("unresolved", []):
-            if u.strip() in by_id:
-                refs.append(u.strip())
+            # A model may list several case ids in one marker, such as "ZF-1, ZF-2".
+            parts = [x.strip() for x in re.split(r"[,;]", u) if x.strip()]
+            if parts and all(x in by_id for x in parts):
+                refs.extend(parts)
             else:
                 unresolved.append(u)
         for cite in st.get("citations", []):

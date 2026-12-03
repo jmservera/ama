@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "name": "at least one seeded case read by the live model shows a deliberate gap",
+      "ok": true,
+      "detail": "{\"ZF-2025-0148\": {\"present\": 1, \"missing\": 1, \"no_model_answer\": false}, \"ZF-2025-0331\": {\"present\": 0, \"missing\": 0, \"no_model_answer\": true}, \"ZF-2025-0150\": {\"present\": 0, \"missing\": 2, \"no_model_answer\": false}, \"ZF-2025-0151\": {\"present\": 0, \"missing\": 0, \"no_model_answer\": true}, \"ZF-2025-0031\": {\"present\": 2, \"missing\": 2, \"no_model_answer\": false}}"
+    },
+    {
+      "name": "region is polite live status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upload returns before analysis completes",
+      "ok": false,
+      "detail": "5.95s, first state ['done']"
+    },
+    {
+      "name": "result appears automatically without a click",
+      "ok": true,
+      "detail": "done"
+    }
+  ],
+  "sampled": 5,
+  "gap_results": {
+    "ZF-2025-0148": {
+      "present": 1,
+      "missing": 1,
+      "no_model_answer": false
+    },
+    "ZF-2025-0331": {
+      "present": 0,
+      "missing": 0,
+      "no_model_answer": true
+    },
+    "ZF-2025-0150": {
+      "present": 0,
+      "missing": 2,
+      "no_model_answer": false
+    },
+    "ZF-2025-0151": {
+      "present": 0,
+      "missing": 0,
+      "no_model_answer": true
+    },
+    "ZF-2025-0031": {
+      "present": 2,
+      "missing": 2,
+      "no_model_answer": false
+    }
+  },
+  "seconds_to_result": 5.0,
+  "upload_returned_s": 5.95,
+  "first_state": [
+    "done"
+  ],
+  "final_state": "done",
+  "final_text_has_summary": true,
+  "final_text_present": 0,
+  "final_text_missing": 0
+}

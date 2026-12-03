@@ -16218,3 +16218,28 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Updated the [3 December product-argument review](../capstone/source/review-2026-12-03.md): new route with persona and end-to-end pages, the open-items list, the old-page map and the resilience evidence.
 * Updated the [demo runbook](../capstone/demo/runbook.md) with persona cues, the law-question beat and the optional panellist beat, and the index entry for the capstone working set.
+
+## [2026-12-03] add | Issue 2737 live latency baseline and fix
+
+* Added [issue 2737 live latency note](./research/issue-2737-live-latency-2026-12-03.md) with the revision 0000325 baseline, the start budget fix and the per-criterion table.
+* Updated the index.
+
+## [2026-12-03] add | Issue 2739 general agent traces and failed model calls
+
+* Added [issue-2739-live-2026-12-03.md](./research/issue-2739-live-2026-12-03.md) with App Insights queries, a Playwright general chat probe and a per-criterion table.
+* Recorded the defect where one provider 429 held the rest of a 15 minute budget slot, and the local fix in `ai_consumption.py` and `ai.py`.
+* Updated the index.
+
+## [2026-12-03] add | Issue 2741 live round 2 briefing multi-id markers
+
+* Added [issue-2741-live-r2-2026-12-03.md](./research/issue-2741-live-r2-2026-12-03.md): live briefing re-probe, the multi-id marker defect and fix, per-criterion table.
+
+## [2026-12-03] update | Issue 2767 live seed and multi-replica fix
+
+* Added [issue 2767 live proof note](./research/issue-2767-live-2026-12-03-r2.md): live seed of Aadi Kapoor's cases, live checks of automatic analysis and the multi-replica interrupted defect fixed locally.
+* Updated the index.
+
+## [2026-12-03] add | Issue 2737 live verification of revision 0000324
+
+* Added [issue-2737-live-verify-r324-2026-12-03.md](./research/issue-2737-live-verify-r324-2026-12-03.md) with its evidence folder: live check of the isolation-reason fix (#2774), a staff grounding rerun (1 of 6 against a 2 of 6 baseline), multi-agent and safety question withhold reasons, App Insights spans and a per-criterion table.
+* Updated the index.

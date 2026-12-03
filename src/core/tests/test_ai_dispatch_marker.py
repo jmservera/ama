@@ -33,6 +33,7 @@ class Ledger:
 
     def __init__(self, **holds: str) -> None:
         self.holds = holds
+        self.settled: list[str] = []
 
     def hold(self, step: str) -> None:
         if self.holds.get(step):
@@ -45,7 +46,8 @@ class Ledger:
     def dispatch_check(self, rid: str) -> None:
         self.hold("check")
 
-    def complete(self, *args: Any, **kwargs: Any) -> None:
+    def complete(self, rid: str, value: Any, model: Any, outcome: str) -> None:
+        self.settled.append(outcome)
         self.hold("complete")
 
 
@@ -151,6 +153,27 @@ class DispatchWitness(unittest.TestCase):
             with self.subTest(outcome):
                 attempts, envelope = self.handed_off(error)
                 self.assertEqual((attempts, envelope["outcome"]), (1, outcome))
+
+    def test_only_a_model_endpoint_429_settles_as_rate_limited(self) -> None:
+        model_url = f"{self.ai.endpoint}/openai/deployments/d/chat/completions"
+        for error, outcome in (
+            (urllib.error.HTTPError(model_url, 429, "x", Message(), io.BytesIO()), "rate-limited"),
+            (
+                urllib.error.HTTPError(model_url, 500, "x", Message(), io.BytesIO()),
+                "provider-unavailable",
+            ),
+            (
+                urllib.error.HTTPError(
+                    "https://other.invalid/t", 429, "x", Message(), io.BytesIO()
+                ),
+                "provider-unavailable",
+            ),
+            (TimeoutError("synthetic"), "timeout"),
+        ):
+            with self.subTest(outcome=outcome, error=repr(error)):
+                self.ai.consumption = Ledger()
+                self.handed_off(error)
+                self.assertEqual(self.ai.consumption.settled, [outcome])
 
     def test_opener_construction_failure_is_not_an_attempt(self) -> None:
         with (
