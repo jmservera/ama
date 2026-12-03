@@ -1,11 +1,18 @@
 """Portfolio figure: indicative grant held up by missing Design or Consent evidence (issue 2785)."""
 
 import unittest
+from typing import Any
 
 from zava_forward.core import insights
 
 
-def case(cid, kinds, measures, status="Not started", closed=False):
+def case(
+    cid: str,
+    kinds: list[str],
+    measures: Any,
+    status: str = "Not started",
+    closed: bool = False,
+) -> dict[str, Any]:
     return dict(
         id=cid,
         closed=closed,
@@ -16,7 +23,7 @@ def case(cid, kinds, measures, status="Not started", closed=False):
 
 
 class GrantBlockedTests(unittest.TestCase):
-    def test_counts_only_open_unconfirmed_homes_missing_design_or_consent(self):
+    def test_counts_only_open_unconfirmed_homes_missing_design_or_consent(self) -> None:
         cases = [
             case("A", ["EPC", "Survey"], "loft insulation; dMEV ventilation"),
             case("B", ["EPC", "Survey", "Design"], ["Air source heat pump"]),

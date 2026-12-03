@@ -1,4 +1,5 @@
 """Read-only views over the case data: filters, statistics, map, visits, handover suggestions."""
+from typing import Any
 from collections import Counter, defaultdict
 from . import taskqueues, tokenomics
 from .resident_decisions import resident_status
@@ -110,7 +111,7 @@ def _measures(c):
     return [x.strip() for x in m.split(";") if x.strip()] if isinstance(m, str) else list(m)
 
 
-def grant_blocked(cases):
+def grant_blocked(cases: list[dict[str, Any]]) -> dict[str, Any]:
     """Indicative grant held up in open, unconfirmed-funding homes that lack Design or Consent evidence.
 
     Deterministic: counts and a fixed schedule only, no clock and no randomness."""
