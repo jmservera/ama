@@ -126,6 +126,20 @@ class GeneratedDatasetTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    def test_grant_blocked_figure_is_deterministic_and_includes_the_demo_case(self):
+        cases = self.data["cases"]
+        once = insights.grant_blocked(cases)
+        self.assertEqual(once, insights.grant_blocked(cases))
+        stats = insights.stats(cases, self.data["staff"], ai_consumption_economics={})
+        self.assertEqual(stats["grant_blocked"], once)
+        self.assertGreater(once["homes"], 0)
+        self.assertGreater(once["amount_gbp"], 0)
+        c = next(x for x in cases if x["id"] == "ZF-2025-0031")
+        self.assertFalse({"Design", "Consent"} & {d["kind"] for d in c["documents"]})
+        self.assertEqual(insights.grant_blocked([c])["homes"], 1)
+        rest = [x for x in cases if x["id"] != "ZF-2025-0031"]
+        self.assertEqual(insights.grant_blocked(rest)["homes"], once["homes"] - 1)
+
     def test_same_seed_date_and_register_are_byte_deterministic(self):
         second = Path(self.tmp.name) / "second.json"
         with patch.object(builder, "load_register", return_value=register()):

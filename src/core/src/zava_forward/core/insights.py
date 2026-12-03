@@ -6,6 +6,7 @@ from .resident_decisions import resident_status
 from .stock import support_coverage, support_status
 from .export_fields import map_case
 from . import sensor_map
+from .doc_controls import is_available_case_document
 
 STAGE_ORDER = ["Home identified", "Checking lease", "Rescheduled", "Contacting resident", "Contact paused",
                "Survey being booked", "Survey booked", "Survey write-up", "Design starting", "Design in progress",
@@ -96,6 +97,42 @@ def facets(cases):
         sorts=SORTS)
 
 
+# Synthetic indicative grant value per measure in GBP. A demo schedule, not a grant award or a funder rate.
+SYNTHETIC_GRANT_GBP = {
+    "Air source heat pump": 7500, "External wall insulation": 6000, "External wall insulation (block)": 6000,
+    "Internal wall insulation": 4500, "Cavity wall insulation": 1200, "loft insulation": 600, "loft top-up": 400,
+    "dMEV ventilation": 350, "heating controls": 250, "Boiler replacement": 0, "structural repair": 0}
+GRANT_BLOCKED_LABEL = "Synthetic indicative value for the demo, not a grant award."
+
+
+def _measures(c):
+    m = c.get("measures") or []
+    return [x.strip() for x in m.split(";") if x.strip()] if isinstance(m, str) else list(m)
+
+
+def grant_blocked(cases):
+    """Indicative grant held up in open, unconfirmed-funding homes that lack Design or Consent evidence.
+
+    Deterministic: counts and a fixed schedule only, no clock and no randomness."""
+    homes = amount = design = consent = unpriced = 0
+    for c in cases:
+        if c["closed"] or c["funding"]["status"] == "Confirmed":
+            continue
+        kinds = {d["kind"] for d in c["documents"] if is_available_case_document(d)}
+        if {"Design", "Consent"} <= kinds:
+            continue
+        homes += 1
+        design += "Design" not in kinds
+        consent += "Consent" not in kinds
+        for m in _measures(c):
+            if m in SYNTHETIC_GRANT_GBP:
+                amount += SYNTHETIC_GRANT_GBP[m]
+            else:
+                unpriced += 1
+    return dict(homes=homes, amount_gbp=amount, design=design, consent=consent, unpriced=unpriced,
+                label=GRANT_BLOCKED_LABEL)
+
+
 def stats(cases, staff, *, recommendations=None, ai_consumption_economics=None):
     open_ = [c for c in cases if not c["closed"]]
     by_stage = Counter(c["stage"] for c in open_)
@@ -130,6 +167,7 @@ def stats(cases, staff, *, recommendations=None, ai_consumption_economics=None):
         contractors=[dict(name=k, **v) for k, v in sorted(contractors.items())],
         team=[dict(code=s["code"], name=s["name"], role=s["role"], open=load[s["code"]],
                    hazards=sum(1 for c in open_ if c["owner_code"] == s["code"] and has_hazard(c))) for s in staff],
+        grant_blocked=grant_blocked(cases),
         ai_consumption_economics=econ)
 
 
