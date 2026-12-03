@@ -734,12 +734,17 @@ function aiBox() {
         ? h("time", { datetime: b.generated_at }, new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "long" }).format(refreshed))
         : "Not provided. Refresh to request current records."),
       h("h3", {}, ai ? "Generated briefing and its sources" : "Rules-derived summary and its sources"),
-      h("ol", { class: "briefing-statements" }, (b.statements || [{ text: b.text, citations: [], unresolved: [] }]).map(statement => h("li", {},
-        h("p", {}, statement.text),
-        h("p", { class: "muted", "data-statement-basis": "" }, `Why listed: one of the first permitted open cases in the fixed ranking. ${ai ? "Wording by AI." : "Wording by rules."}`),
-        h("details", {}, h("summary", {}, `Sources used (${statement.citations.length})`),
-          statement.citations.length ? h("ul", {}, statement.citations.map(cite => h("li", {}, source(cite, b.source_case_ids || [])))) : h("p", {}, "No statement references were provided. Check the case record."),
-          statement.unresolved?.length ? h("p", { class: "err" }, `These references do not match the record: ${statement.unresolved.join("; ")}. Do not rely on this statement.`) : null)))),
+      ai && !(b.statements || []).length
+        ? h("p", { class: "err", "data-briefing-empty": "" }, "No statement named a case with a checked source, so none is listed. Choose Use rules and templates, without AI, or open a case from the list.")
+        : h("ol", { class: "briefing-statements" }, (b.statements || [{ text: b.text, citations: [], unresolved: [] }]).map(statement => h("li", {},
+          h("p", {}, statement.text),
+          h("p", { class: "muted", "data-statement-basis": "" }, `Why listed: one of the first permitted open cases in the fixed ranking. ${ai ? "Wording by AI." : "Wording by rules."}`),
+          statement.case_refs?.length ? h("p", { "data-statement-cases": "" }, statement.case_refs.length === 1 ? "Open case: " : "Open cases: ",
+            statement.case_refs.flatMap((id, i) => [i ? ", " : "", h("a", { href: `#/case/${encodeURIComponent(id)}` }, id)])) : null,
+          h("details", {}, h("summary", {}, `Sources used (${statement.citations.length})`),
+            statement.citations.length ? h("ul", {}, statement.citations.map(cite => h("li", {}, source(cite, b.source_case_ids || [])))) : h("p", {}, statement.case_refs?.length ? "The wording did not cite a checked source. Check the case record." : "No statement references were provided. Check the case record."),
+            statement.matched_sources?.length ? h("div", { "data-matched-sources": "" }, h("p", { class: "muted" }, "Found in the case record, not cited by the AI. A match does not show the statement is correct."), h("ul", {}, statement.matched_sources.map(cite => h("li", {}, source(cite, b.source_case_ids || []))))) : null,
+            statement.unresolved?.length ? h("p", { class: "err" }, `These references do not match the record: ${statement.unresolved.join("; ")}. Do not rely on this statement.`) : null)))),
       h("p", {}, "References show what was cited, not whether the statement is correct. Correct the draft or explain why you will not use it below. Recorded reviews cannot be undone."),
       h("p", { class: "muted", "data-briefing-feedback": "" }, "Something wrong or missing? If review controls are shown, choose Edit this draft to correct it, or Do not use this draft and give a reason. Your reason is kept in the audit log as feedback. If Edit this draft is unavailable, or the review is already recorded, Refresh briefing may reuse the cached draft for an unverified briefing with unchanged records. If the sources still do not match, choose Use rules and templates, without AI, or continue with ordinary case work."),
       aiNotes(b), h("button", { type: "button", class: "alt", onclick: () => load() }, "Refresh briefing"));

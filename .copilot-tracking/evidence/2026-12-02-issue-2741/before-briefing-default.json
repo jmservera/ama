@@ -1,0 +1,140 @@
+{
+  "status": 200,
+  "body": {
+    "text": "Good morning. The safety issue with one open safety concern remains on the case ZF-2025-0122, which is in final checks before ordering and has been waiting 372 days for Karen Lawson to obtain evidence and an independent decision to restart retrofit work. The cases with the longest waiting times are ZF-2025-0122 (372 days), ZF-2025-0257 (253 days), and ZF-2025-0505 (217 days), all stopped until Karen Lawson obtains evidence and makes an independent decision to restart retrofit work. Additionally, the cases waiting for the block programme, ZF-2025-0148 (215 days) and ZF-2025-0331 (116 days), are also on hold until Helen Marsden provides the necessary updates.",
+    "source": "ai",
+    "model": "standard",
+    "validated": true,
+    "reason": null,
+    "meter_id": "a94bd25496f1d9bc02d90aa300335477579b303185d5fce5495395cec1c87f37",
+    "meter_root": "54d7256b59d971b464974be56c49bd4362b5daf722a3ede77d22868727bad393",
+    "configuration": "c7c331ed89a582b90f2d324b88f49fc7515eadc15d12660a30f5a8d80d74cff4",
+    "prompt_hash": "aaf7d43f75ef56c15d56833610e01bdb25f65bbd5a18855030a729f3c28b4f5e",
+    "usage": {
+      "prompt_tokens": 1275,
+      "completion_tokens": 241,
+      "total_tokens": 1516,
+      "cached_tokens": 1152,
+      "reasoning_tokens": 0
+    },
+    "returned_model": "gpt-4.1-nano-2025-04-14",
+    "task": "briefing",
+    "release": {
+      "id": "2f54009efe23457ba63cef9006697a7e",
+      "version": "demo-2600-2026-11-30",
+      "digest": "fabd4ca32121baeaa7f30223d93bc6f1951d1e54531e60e30272e25fa2d98b44"
+    },
+    "prompt_version": "b4b77f4cf772b67e",
+    "latency_ms": 1968.2,
+    "citations": [
+      "ZF-2025-0122: Open safety issues: 1"
+    ],
+    "unresolved": [
+      "ZF-2025-0122: 372 days; ZF-2025-0257: 253 days; ZF-2025-0505: 217 days",
+      "ZF-2025-0148: 215 days; ZF-2025-0331: 116 days"
+    ],
+    "dropped_uncited": 0,
+    "verified": false,
+    "approval": "Not reviewed",
+    "instruction_status": "Not an instruction",
+    "envelope": {
+      "task": "briefing",
+      "task_version": "2026-10-15.1",
+      "registered": true,
+      "registry_version": "2026-10-15.1",
+      "prompt_version": "b4b77f4cf772b67e",
+      "case_ids": [
+        "ZF-2025-0122",
+        "ZF-2025-0257",
+        "ZF-2025-0505",
+        "ZF-2025-0148",
+        "ZF-2025-0331",
+        "ZF-2026-0622",
+        "ZF-2026-0870",
+        "ZF-2026-0973"
+      ],
+      "case_version": 4085,
+      "source_versions": {
+        "ZF-2025-0122": "05d865a2b4910a1a",
+        "ZF-2025-0257": "d33c117b1c04383c",
+        "ZF-2025-0505": "b40523fbc7f7324f",
+        "ZF-2025-0148": "a2bbb17f323b7ca4",
+        "ZF-2025-0331": "2aba0ac208394952",
+        "ZF-2026-0622": "340a51ad7c71a089",
+        "ZF-2026-0870": "92989246db06cd51",
+        "ZF-2026-0973": "5314ec4021efd2d0"
+      },
+      "provider": "azure-openai",
+      "deployment": "standard",
+      "model": "standard",
+      "outcome": "proposed",
+      "failure": null,
+      "approval": "Not reviewed",
+      "approved": false,
+      "reviewer_function": "Retrofit Programme Manager",
+      "release": {
+        "id": "2f54009efe23457ba63cef9006697a7e",
+        "version": "demo-2600-2026-11-30",
+        "digest": "fabd4ca32121baeaa7f30223d93bc6f1951d1e54531e60e30272e25fa2d98b44"
+      },
+      "usage": {
+        "prompt_tokens": 1275,
+        "completion_tokens": 241,
+        "total_tokens": 1516,
+        "cached_tokens": 1152,
+        "reasoning_tokens": 0
+      },
+      "meter_id": "a94bd25496f1d9bc02d90aa300335477579b303185d5fce5495395cec1c87f37",
+      "meter_root": "54d7256b59d971b464974be56c49bd4362b5daf722a3ede77d22868727bad393",
+      "configuration": "c7c331ed89a582b90f2d324b88f49fc7515eadc15d12660a30f5a8d80d74cff4",
+      "prompt_hash": "aaf7d43f75ef56c15d56833610e01bdb25f65bbd5a18855030a729f3c28b4f5e"
+    },
+    "record_id": "f212c00f7ea2",
+    "continuity_epoch": 1,
+    "mode": "ai",
+    "generated_at": "2026-12-02T23:00:09+00:00",
+    "source_case_ids": [
+      "ZF-2025-0122",
+      "ZF-2025-0257",
+      "ZF-2025-0505",
+      "ZF-2025-0148",
+      "ZF-2025-0331",
+      "ZF-2026-0622",
+      "ZF-2026-0870",
+      "ZF-2026-0973"
+    ],
+    "statements": [
+      {
+        "text": "Good morning.",
+        "citations": [],
+        "unresolved": []
+      },
+      {
+        "text": "The safety issue with one open safety concern remains on the case ZF-2025-0122, which is in final checks before ordering and has been waiting 372 days for Karen Lawson to obtain evidence and an independent decision to restart retrofit work.",
+        "citations": [
+          "ZF-2025-0122: Open safety issues: 1"
+        ],
+        "unresolved": []
+      },
+      {
+        "text": "The cases with the longest waiting times are ZF-2025-0122 (372 days), ZF-2025-0257 (253 days), and ZF-2025-0505 (217 days), all stopped until Karen Lawson obtains evidence and makes an independent decision to restart retrofit work.",
+        "citations": [],
+        "unresolved": [
+          "ZF-2025-0122: 372 days; ZF-2025-0257: 253 days; ZF-2025-0505: 217 days"
+        ]
+      },
+      {
+        "text": "Additionally, the cases waiting for the block programme, ZF-2025-0148 (215 days) and ZF-2025-0331 (116 days), are also on hold until Helen Marsden provides the necessary updates.",
+        "citations": [],
+        "unresolved": [
+          "ZF-2025-0148: 215 days; ZF-2025-0331: 116 days"
+        ]
+      }
+    ],
+    "scope": "programme",
+    "scope_label": "All programme cases",
+    "case_count": 443,
+    "summary_count": 8,
+    "label": "AI suggestion, not approved. Unverified: its sources do not match the case record"
+  }
+}

@@ -4124,10 +4124,14 @@ class Assistants:
 
         def call():
             gate = self._dispatch_gate(task)
-            if task["capability"] == "quality-evidence":
-                from . import chat_demo_meter  # deferred: ai_registry imports this module
+            from . import chat_demo_meter  # deferred: ai_registry imports this module
 
+            if task["capability"] == "quality-evidence":
                 chat_demo_meter.ensure_quality(self.store, self.limits.output_tokens)
+            else:
+                chat_demo_meter.ensure_assistant(
+                    self.store, task["capability"], self.limits.output_tokens
+                )
             try:
                 context = ai_consumption.CallContext(
                     ai_consumption.reference(task["id"]),

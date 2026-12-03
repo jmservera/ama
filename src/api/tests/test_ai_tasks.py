@@ -70,6 +70,64 @@ class TasksMixin:
             empty["statements"], [dict(text=empty["text"], citations=[], unresolved=[])]
         )
 
+    def test_ai_briefing_drops_greeting_and_gives_each_item_sources_and_case_links(self):
+        cases = [self.store._case(c["id"]) for c in self.store.list_cases(self.sam)[:2]]
+        first, second = cases
+        self.out["text"] = (
+            "Good morning. "
+            f"{first['home']['address']} has been at {first['stage']} for "
+            f"{first['days_in_stage']} days. [[{first['id']}]] "
+            f"{second['home']['address']} is at {second['stage']}, "
+            f"{second['days_in_stage']} days,. [[{second['id']}: Stage: {second['stage']}]] "
+            "Have a good day."
+        )
+        result = self.store.briefing(self.sam)
+        self.assertEqual(result["source"], "ai")
+        texts = [s["text"] for s in result["statements"]]
+        self.assertEqual(len(texts), 2)
+        self.assertFalse(any("Good morning" in t or "good day" in t for t in texts))
+        self.assertNotIn("Good morning", result["text"])
+        record = next(r for r in self.records() if r["id"] == result["record_id"])
+        self.assertEqual(record["shown_output"], result["text"])
+        by_case = {s["case_refs"][0]: s for s in result["statements"]}
+        self.assertEqual(set(by_case), {first["id"], second["id"]})
+        self.assertNotIn(",.", by_case[second["id"]]["text"])
+        self.assertEqual(by_case[first["id"]]["unresolved"], [])
+        self.assertIn(f"{first['id']}: Stage: {first['stage']}", by_case[first["id"]]["matched_sources"])
+        self.assertIn(f"{second['id']}: Stage: {second['stage']}", by_case[second["id"]]["citations"])
+        self.assertNotIn(f"{second['id']}: Stage: {second['stage']}", by_case[second["id"]]["matched_sources"])
+        self.assertFalse(result["verified"])
+
+    def test_ai_briefing_flags_figures_the_case_record_does_not_hold(self):
+        case = self.store._case(self.store.list_cases(self.sam)[0]["id"])
+        wrong = case["days_in_stage"] + 7
+        self.out["text"] = f"{case['home']['address']} has waited {wrong} days. [[{case['id']}]]"
+        result = self.store.briefing(self.sam)
+        (statement,) = result["statements"]
+        self.assertTrue(any(f"{wrong} days" in u for u in statement["unresolved"]))
+        self.assertFalse(any(f"{wrong} days" in m for m in statement["matched_sources"]))
+
+    def test_rules_briefing_items_open_their_case(self):
+        result = self.store.briefing(self.sam, mode="workflow")
+        for statement in result["statements"]:
+            self.assertEqual(statement["case_refs"], [statement["citations"][0].split(": ")[0]])
+
+    def test_briefing_items_drop_non_items_and_tidy_text(self):
+        facts = [dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=0)]
+        items, dropped = ai_tasks.briefing_items(
+            [
+                dict(text="Good morning.", citations=[], unresolved=[]),
+                dict(text="1 High Street has waited 5 days,. Safety first.", citations=[], unresolved=["ZF-1"]),
+            ],
+            facts,
+        )
+        self.assertEqual(dropped, 1)
+        (item,) = items
+        self.assertEqual(item["text"], "1 High Street has waited 5 days. Safety first.")
+        self.assertEqual(item["case_refs"], ["ZF-1"])
+        self.assertEqual(item["matched_sources"], ["ZF-1: Days in stage: 5", "ZF-1: Address: 1 High Street"])
+        self.assertEqual(item["unresolved"], ["safety issue is not open on the cases named here"])
+
     def test_statement_references_preserve_valid_unresolved_and_dropped_output(self):
         sources = {"ZF-1": ["Stage: Survey booked"]}
         raw = (
@@ -1088,6 +1146,14 @@ class NegativeControls(unittest.TestCase):
         self.assertTrue(any(v["distinct_orders"] > 1 for v in s["variation"]))
         self.assertGreater(s["added_value"]["ai_minus_deterministic"], 0)
         self.assertEqual(sum(s["reviewer"]["counts"].values()), 10)
+
+
+class BriefingUiGuard(unittest.TestCase):
+    def test_briefing_items_render_case_links_matched_sources_and_empty_state(self):
+        app = Path(ai_tasks.__file__).parents[4].joinpath("api/src/zava_forward/api/web/app.js")
+        text = app.read_text(encoding="utf-8")
+        for marker in ("data-statement-cases", "data-matched-sources", "data-briefing-empty", "statement.case_refs"):
+            self.assertIn(marker, text)
 
 
 class Endpoints(unittest.TestCase):

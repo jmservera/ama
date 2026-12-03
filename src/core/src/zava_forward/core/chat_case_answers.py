@@ -24,7 +24,7 @@ CHAT_BOUNDARY = "workflow/chat-boundary"
 AI_CONSENT = "workflow/ai-consent-boundary"
 DOMAIN_BOUNDARY = "workflow/domain-boundary"
 ORIGIN_RULE = "[Origin: decision_rule]"
-RULES_FIRST = frozenset({"unblock", "claim", "pas2035", "sensor"})
+RULES_FIRST = frozenset({"unblock", "claim", "pas2035", "sensor", "safety"})
 HAZARD_WORDS = re.compile(r"damp|mould|mold|ventil|moisture|condens", re.I)
 # Fixed workflow rules, citable by id. They are rules, not recorded facts about any case.
 RULES: dict[str, str] = {
@@ -87,9 +87,14 @@ INTENTS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
             r"get\s+(?:this|it|the\s+case)\s+moving)\b",
         ),
         (
+            "safety",
+            r"\b(safety\s+(?:rules?|requirements?|checks?|steps?|sequence|hold|stops?|compliance)|"
+            r"compl(?:iant|iance))\b",
+        ),
+        (
             "blocked",
             r"\b(block\w*|stuck|stall\w*|paus\w*|stop\w*|held\s+up|delay\w*|"
-            r"why|not\s+moving|reason|problem|hazard\w*)\b",
+            r"why|not\s+moving|reason|problem|hazard\w*|wrong|issues?)\b",
         ),
         (
             "missing",
@@ -390,6 +395,24 @@ def _unblock(r: Reply) -> None:
         _next(r)
 
 
+def _safety(r: Reply) -> None:
+    r.say(
+        "This chat restates the recorded safety items and the workflow safety sequence. "
+        "A named person decides whether a safety rule is met.",
+        [CHAT_BOUNDARY],
+    )
+    hazards = _indexes(r.facts, "hazards")
+    if hazards:
+        r.say("Open safety items on the record:")
+        for i in hazards:
+            line, cites = r.cited(partial(_hazard_line, r, i))
+            r.say(f"* {line}", cites)
+    else:
+        r.say("No open safety item is recorded on this case.")
+    r.say(RULES[SAFETY_SEQUENCE], [SAFETY_SEQUENCE])
+    _blocked(r)
+
+
 def _hazard_line(r: Reply, i: int) -> str:
     parts = [r.fact(f"hazards.{i}.{k}") for k in ("category", "state", "owner")]
     category, state, owner = parts
@@ -665,6 +688,7 @@ ANSWERS = {
     "pas2035": _pas2035,
     "sensor": _sensor,
     "unblock": _unblock,
+    "safety": _safety,
     "funding": _funding,
     "blocked": _blocked,
     "missing": _missing,

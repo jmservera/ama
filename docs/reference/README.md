@@ -120,6 +120,8 @@ The [issue 2705 note](./research/issue-2705-live-2026-12-02.md) records the case
 tab changes: result placement, gap-check wording and official reference links.
 The [issue 2738 note](./research/issue-2738-alerts-ai-notice-2026-12-02.md) records the
 Regulatory alerts panel change: no plain-language checkbox or role notes, an AI-generated notice.
+The [issue 2737 note](./research/issue-2737-chat-limits-2026-12-02.md) records why live
+model calls were rejected and the raised chat limits for several sub-agents.
 The [issue 2713 note](./research/issue-2713-live-2026-12-02.md) records why conversation
 CT-2c0189a6fa5a4fb4 had no `db.transaction` and why reference reads were silent, and the
 `reference.read` spans added.
@@ -130,6 +132,8 @@ assessment-preparation chat 500s, the shared-connection fix, the per-agent-call
 diagnostics and the telemetry gap list.
 The [issue 2708 GenAI note](./research/issue-2708-genai-2026-12-02.md) confirms the gap-check,
 briefing and `general` chat telemetry gaps live and records the model, token and provider fixes.
+The [issue 2739 note](./research/issue-2739-general-trace-2026-12-02.md) explains why General chat
+spans reached App Insights without agent identity (a span attribute limit of 16) and records the fix.
 
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,
@@ -1924,6 +1928,7 @@ or infra acceptance claimed.
 | [Capstone Tokenomics slide B28 and per-criterion status (#435)](./research/capstone-pitch-435-live-2026-11-25.md) | Owner-directed appendix slide B28 added to the capstone deck (56 slides), validation by reload and render, manifest drift and unproven criteria stated | 2026-11-25 |
 | [Grounding document popup evidence (#2693)](./research/2026-12-02-issue-2693-grounding-document-popup-evidence.md) | Role-scoped whole-document route, safe Markdown reader, local tests and Playwright proof for R1-R3 and U1-U6; U3 and U5 unproven, live demo not redeployed |
 | [Read saved document button evidence (#2740)](./research/2026-12-02-issue-2740-read-button-evidence.md) | Cause (unwired lookup panel, document allowlist 403), fix, local proof and per-criterion table; live demo not redeployed |
+| [Withheld safety-rules question evidence (#2736)](./research/2026-12-02-issue-2736-withheld-safety-question-evidence.md) | Root cause (missing safety intent in the rules fallback), fix, local proof; live demo not redeployed |
 | [Anonymous protected API 401 proof (#2310)](./research/2026-11-25-issue-2310-anonymous-api-401-proof.md) | Existing tests for 401 on browser-style anonymous API requests and Entra page redirect pass locally (45 tests); live demo app redirects anonymous API requests at the platform layer, unproven live |
 | [Capstone pitch Tokenomics status, eighth pass (#435)](./research/capstone-pitch-435-live-2026-11-23c.md) | Stale "batch not run" wording fixed in the spoken script and Q&A brief, computed timing check, criterion 3 tick still unsupported | 2026-11-23 |
 | [Five assistants live demo evidence (#107)](./research/issue-107-live-assistants-evidence-2026-11-18.md) | Two unticked criteria: independent-worker revocation, restart and allowance races proven on local disposable SQL Server 2022 (7 tests) plus SQLite proxies; live demo denies all five assistants with no provider call, approved-release and delivered-build criterion unproven (OQ-017 approver gap) |
@@ -1998,6 +2003,7 @@ or infra acceptance claimed.
 | [Issue 2599 SQL write-lock retry storm (#2599)](./research/issue-2599-sql-write-lock-retry-storm-2026-12-01.md) | Worker and scanner back-off, bounded requeue, agents standby explained; per-criterion table with live items unproven |
 | [Issue 2600 live provisioning, quarantine defect and spans (#2600)](./research/issue-2600-live-provisioning-2026-12-01.md) | Releases found in force, all four tasks dispatch, results quarantined by open suspension despite owner override; fix and per-criterion table |
 | [Issue 2710 employee chat UX proof (#2710)](./research/issue-2710-chat-ux-2026-12-02.md) | Local Playwright proof of shorter sources, header controls, clear-on-send and the icon close button; live Azure unproven |
+| [Issue 2739 General chat trace identity (#2739)](./research/issue-2739-general-trace-2026-12-02.md) | Live App Insights query, span attribute eviction root cause, fix and tests; live post-fix trace unproven |
 | [Issue 2701 demo profile gates (#2701)](./research/issue-2701-demo-bypassed-gates.md) | Gates that blocked demo features, demo release admission with a named placeholder owner, bypass table with post-demo customer decisions |
 | [Issue 2600 post-deploy live re-check (#2600)](./research/issue-2600-live-postdeploy-2026-12-01.md) | Quarantine fix deployed on 0000271; funding draft and Read with AI show model text; briefing withheld by role; priority fails validation; spans; per-criterion table |
 | [Issue 2600 priority validation class and live re-check, round 2 (#2600)](./research/issue-2600-live-round2-2026-12-01.md) | Revision 0000284 re-check, priority rejection has no content-free cause, new `validation_failure` code, per-criterion table |
@@ -2709,3 +2715,5 @@ The [issue 2627 ledger read note](./research/issue-2627-perf-ledger-read-2026-11
 The [issue 2684 note](./research/issue-2684-live-2026-12-01.md) records why the funding-blocker chat answer on ZF-2025-0029 was withheld (the guard counted the case id digits as unsupported figures), the content-free `withhold_reason` receipt code and regression tests (not deployed), the stray crash-looping container on revision 0000287 that made `/healthz` slow (removed on revision 0000288), and a per-criterion proven/unproven table.
 
 The [issue 2684 recheck note](./research/issue-2684-recheck-2026-12-01.md) records why the funding-blocker answer stayed withheld after PR 2685 (the model cited the wrong source and the rules fallback misread the full case id as another case), the `OTHER_CASE` fix with its regression tests (not deployed), the repeated stray-container revisions and a per-criterion proven/unproven table.
+
+The [issue 2741 briefing note](./research/issue-2741-briefing-live-2026-12-02.md) records the live AI briefing defects (greeting as item 1, merged cases, no source references), the item-shaping fix with per-item case links and matched sources (not deployed), and a per-criterion proven/unproven table.

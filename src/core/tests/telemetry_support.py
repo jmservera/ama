@@ -8,7 +8,7 @@ from unittest.mock import patch
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import InMemoryMetricReader
 from opentelemetry.sdk.resources import Resource
-from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace import SpanLimits, TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.sdk.trace.sampling import ParentBased, TraceIdRatioBased
@@ -27,7 +27,12 @@ def capture_telemetry(ratio: float = 1.0) -> Iterator[CapturedTelemetry]:
     spans, reader = InMemorySpanExporter(), InMemoryMetricReader()
     resource = Resource({"service.name": "test", "service.version": "test"})
     traces = TracerProvider(
-        resource=resource, sampler=ParentBased(TraceIdRatioBased(ratio)), shutdown_on_exit=False
+        resource=resource,
+        sampler=ParentBased(TraceIdRatioBased(ratio)),
+        shutdown_on_exit=False,
+        span_limits=SpanLimits(
+            max_attributes=telemetry.MAX_SPAN_ATTRIBUTES, max_events=0, max_links=0
+        ),
     )
     traces.add_span_processor(SimpleSpanProcessor(spans))
     meters = MeterProvider(resource=resource, metric_readers=[reader], shutdown_on_exit=False)

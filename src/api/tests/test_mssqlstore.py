@@ -572,7 +572,7 @@ class MssqlChatDemoMeter(assistants.MssqlFixture, continuity.ChatDemoMeterOnSqlS
         self.assertEqual(len(records), 4)
         self.assertTrue(by_kind["price"]["synthetic"])
         authority = by_kind["authority"]
-        self.assertEqual((authority["max_calls"], authority["budgets"][0]["calls"]), (2, chat_demo_meter.CALLS))
+        self.assertEqual((authority["max_calls"], authority["budgets"][0]["calls"]), (chat_demo_meter.CHAT_CALLS_PER_REQUEST, chat_demo_meter.CALLS))
 
 
 @unittest.skipUnless(ON, "needs a SQL Server (ZF_TEST_MSSQL=1)")

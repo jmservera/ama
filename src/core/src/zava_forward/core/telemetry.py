@@ -84,6 +84,8 @@ _TABLE = re.compile(
     r"\b(?:FROM|JOIN|INTO|UPDATE)\s+\[?(?:dbo\.|\[dbo\]\.)?\[?([A-Za-z_][A-Za-z0-9_]{0,63})", re.I
 )
 _MAX_TABLES = 16
+# The SDK evicts the oldest attribute when a span is full, and the identity keys are the oldest.
+MAX_SPAN_ATTRIBUTES = 64
 _CURRENT: contextvars.ContextVar[Observation | None] = contextvars.ContextVar(
     "zf_telemetry_observation", default=None
 )
@@ -245,7 +247,7 @@ def initialize(service: str) -> None:
             resource=resource,
             shutdown_on_exit=False,
             sampler=ParentBased(TraceIdRatioBased(config.sample_ratio)),
-            span_limits=SpanLimits(max_attributes=16, max_events=0, max_links=0),
+            span_limits=SpanLimits(max_attributes=MAX_SPAN_ATTRIBUTES, max_events=0, max_links=0),
         )
         traces.add_span_processor(
             BatchSpanProcessor(
@@ -614,7 +616,9 @@ class Observation:
         node: Observation | None = self
         passed_agent = False
         while node is not None:
-            if node is self or node._is_agent() or not passed_agent:
+            keep = kind in {"none", "rule"} and node._model_kind in {"generative", "decision"}
+            # A later rules or no-model reply must not hide a model call the span already recorded.
+            if (node is self or node._is_agent() or not passed_agent) and not keep:
                 node.annotate(**values)
                 node._model_kind = kind
                 if node is not self and node._is_agent() and isinstance(provider_name, str):

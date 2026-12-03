@@ -8,7 +8,7 @@ from pathlib import Path
 import dataset
 from zava_forward.core.chat_isolation import ChatIsolation
 from zava_forward.core.chat_panel import ChatPanel, ModelUnavailable
-from zava_forward.core.chat_routing import route_question
+from zava_forward.core.chat_routing import MAX_SUB_AGENTS, route_question
 from zava_forward.core.store import Store
 
 PM = "Retrofit Programme Manager"
@@ -29,10 +29,25 @@ class RouteQuestionTests(unittest.TestCase):
         self.assertIn("General agent", r["text"])
         self.assertIn("general agent answers it", r["reason"])
 
-    def test_tie_across_agents_stays_general(self) -> None:
+    def test_question_needing_two_agents_lists_both(self) -> None:
         r = route_question("grant quality", "general", PM)
-        self.assertEqual(r["agent"], "general")
+        self.assertEqual((r["agent"], r["routed"]), ("general", True))
+        self.assertEqual(r["agents"], ["funding-evidence", "quality-evidence"])
         self.assertIn("more than one agent", r["reason"])
+        self.assertTrue(r["text"].startswith("Routed to the Funding evidence agent and Quality"))
+
+    def test_sub_agents_are_capped_and_a_stray_word_is_ignored(self) -> None:
+        r = route_question(
+            "grant claim quality inspection stock epc schedule access appointment", "general", PM
+        )
+        self.assertEqual(len(r["agents"]), MAX_SUB_AGENTS)
+        r = route_question(
+            "grant claim and quality inspection plus a stray schedule", "general", PM
+        )
+        self.assertEqual(r["agents"], ["funding-evidence", "quality-evidence"])
+
+    def test_single_match_has_no_agent_list(self) -> None:
+        self.assertNotIn("agents", route_question("Any quality defect?", "general", PM))
 
     def test_agent_for_other_roles_stays_general(self) -> None:
         r = route_question("Check the grant claim", "general", LIAISON)
