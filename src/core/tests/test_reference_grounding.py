@@ -311,6 +311,46 @@ class ReferenceGroundingTests(unittest.TestCase):
         )
         self.assertEqual(reply["kind"], "answer", reply)
 
+    def test_case_chat_falls_back_to_rules_when_typed_reply_is_unusable(self) -> None:
+        truncated = typed_reply("The case is blocked.", ["workflow/boundaries"])[:60]
+        capped = {"prompt_tokens": 9000, "completion_tokens": 600, "total_tokens": 9600}
+
+        def cut_off(*_: str) -> chat_panel.ModelReply:
+            return chat_panel.ModelReply(truncated, usage=capped)
+
+        for model, case_id, expected in (
+            (cut_off, "ZF-1", "answer"),
+            (cut_off, None, "withheld"),
+            (lambda *_: truncated, "ZF-1", "withheld"),
+        ):
+            with self.subTest(case_id=case_id):
+                tid = self.f.store.chat_create_thread(self.f.user, case_id=case_id)["id"]
+                reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
+                    self.f.user, tid, "What is blocking this case?", skill="general"
+                )
+                self.assertEqual(reply["kind"], expected, reply)
+
+    def test_partial_reference_limitation_accepts_complete_standard_wordings(self) -> None:
+        asked = "Is the BSI overview the full PAS 2035 standard?"
+        for wording in (
+            "No, it is not the complete PAS 2035 standard.",
+            "It lacks the complete standard text.",
+            "It is not a complete standard.",
+        ):
+            self.assertEqual(
+                unsupported_claims(wording, ["x"], partial_reference=True, question=asked),
+                [],
+                wording,
+            )
+        self.assertEqual(
+            unsupported_claims("It is not the complete standard.", ["x"], question=asked),
+            ["complete"],
+        )
+        self.assertEqual(
+            unsupported_claims("The work is complete.", ["x"], partial_reference=True),
+            ["complete"],
+        )
+
     def test_unsupported_claims_still_catch_figures_status_words_and_unasked_numbers(self) -> None:
         asked = "Is the BSI overview the full PAS 2035 standard?"
         self.assertEqual(unsupported_claims("PAS 2035 is partial.", ["x"], question=asked), [])

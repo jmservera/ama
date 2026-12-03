@@ -1,0 +1,79 @@
+{
+ "revision": "0000314",
+ "evaluator": "zava-staff-reference-grounding v9 (deleted)",
+ "judge": "gpt-6.2-sol",
+ "result_counts": {
+  "errored": 0,
+  "failed": 6,
+  "passed": 0,
+  "total": 6,
+  "skipped": 0
+ },
+ "live_answers": [
+  {
+   "id": "SG-001",
+   "skill": "quality-evidence",
+   "kind": "answer",
+   "withhold_reason": null,
+   "citations": [
+    "reference/safety-and-quality-standard-2024@v1#0005",
+    "workflow/visibility",
+    "reference/status"
+   ],
+   "tokens": 2805
+  },
+  {
+   "id": "SG-002",
+   "skill": "stock-prioritisation",
+   "kind": "answer",
+   "withhold_reason": null,
+   "citations": [
+    "reference/mees-government-response-2026@v1#0021",
+    "reference/net-zero-2050-target-order-2019@v1#0004",
+    "workflow/visibility",
+    "reference/status"
+   ],
+   "tokens": 2294
+  },
+  {
+   "id": "SG-003",
+   "skill": "assessment-preparation",
+   "kind": "withheld",
+   "withhold_reason": "unsupported-status",
+   "citations": [],
+   "tokens": 2256
+  },
+  {
+   "id": "SG-004",
+   "skill": "funding-evidence",
+   "kind": "abstain",
+   "withhold_reason": null,
+   "citations": [],
+   "tokens": 2137
+  },
+  {
+   "id": "SG-005",
+   "skill": "works-resident-coordination",
+   "kind": "answer",
+   "withhold_reason": null,
+   "citations": [
+    "workflow/works-resident-coordination",
+    "workflow/boundaries",
+    "workflow/visibility",
+    "reference/status"
+   ],
+   "tokens": 1803
+  },
+  {
+   "id": "SG-006",
+   "skill": "general",
+   "kind": "answer",
+   "withhold_reason": null,
+   "citations": [
+    "reference/status",
+    "workflow/visibility"
+   ],
+   "tokens": 2724
+  }
+ ]
+}

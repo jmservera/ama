@@ -763,7 +763,9 @@ def claim_tokens(text: str) -> set[str]:
 PARTIAL_REFERENCE_LIMITATION = re.compile(
     r"(\bdoes not include the )complete( standard text\b)"
     r"|(?<=\bthe )complete(?= standard is not held in this source\b)"
-    r"|(?<=\bthe )complete(?= standard is a licensed document not held in this source\b)",
+    r"|(?<=\bthe )complete(?= standard is a licensed document not held in this source\b)"
+    r"|(\b(?:not|never|lacks?|without)\b[^.;,]{0,40}?\b(?:the|a) )complete"
+    r"( (?:[A-Z]{2,}[ -]?\d{3,5} )?(?:standard|document|text|specification)\b)",
     re.I,
 )
 
@@ -784,7 +786,7 @@ def unsupported_claims(
         support |= claim_tokens(source)
     support |= set(STANDARD_NAME.findall(question))
     if partial_reference:
-        answer = PARTIAL_REFERENCE_LIMITATION.sub(r"\1\2", normalise_policy_text(answer))
+        answer = PARTIAL_REFERENCE_LIMITATION.sub(r"\1\2\3\4", normalise_policy_text(answer))
     return sorted(claim_tokens(answer) - support)
 
 
@@ -1884,8 +1886,14 @@ class ChatPanel:
             if rules:
                 body, cites, sources = rules
                 kind, text, source = "answer", body + "\n" + RULES_ONLY_NOTE, "decision-rules"
+        usage = receipt.get("tokens")
+        output_capped = (
+            isinstance(usage, dict) and int(usage.get("completion_tokens") or 0) >= OUTPUT_TOKENS
+        )
         ungrounded = kind == "withheld" and (
-            text == UNGROUNDED or receipt.get("withhold_reason") in {"regulatory-output-guard"}
+            text == UNGROUNDED
+            or receipt.get("withhold_reason") in {"regulatory-output-guard"}
+            or (receipt.get("withhold_reason") == "reference-contract" and output_capped)
         )
         if case_id and receipt["model_calls"] and (kind == "abstain" or ungrounded):
             rules = self._rules_answer(user, case_id, masked, skill)
