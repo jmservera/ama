@@ -2719,3 +2719,4 @@ The [issue 2684 recheck note](./research/issue-2684-recheck-2026-12-01.md) recor
 The [issue 2741 briefing note](./research/issue-2741-briefing-live-2026-12-02.md) records the live AI briefing defects (greeting as item 1, merged cases, no source references), the item-shaping fix with per-item case links and matched sources (not deployed), and a per-criterion proven/unproven table.
 
 The [issue 2741 citations note](./research/issue-2741-briefing-citations-2026-12-03.md) records record-matched citations on AI briefing items (labelled by origin, never counted as verified) and its per-criterion proven/unproven table.
+The [issue 2741 live verification note](./research/issue-2741-live-verify-2026-12-03.md) records the live check of demo revision 0000313 (briefing, chat sources, alerts panel, App Insights spans and a staff grounding rerun) with a per-criterion table and follow-ups.
