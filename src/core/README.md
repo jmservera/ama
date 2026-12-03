@@ -715,6 +715,13 @@ owned workflow-only alerts. It does not copy historical proposal text into the
 consumption stream. Historical calls and the separate resident SQL accounting
 remain explicitly unjoined.
 
+A provider call settles as `returned`, `timeout`, `provider-unavailable` or
+`rate-limited`. Only an HTTP 429 from the configured model endpoint is settled
+`rate-limited`: the request was rejected before processing, so it records zero
+tokens and zero charge, still counts against the call budget and is not held. Every
+other failure, and any settlement at or after 40 seconds, stays `liability-unknown`
+and holds the budget window (issue #2739).
+
 `report(...)["by_capability"]` attributes, per assistant capability, calls,
 proposals, measured total tokens, human-accepted proposals and mean tokens per
 accepted proposal. Any value without complete measured tokens or an accepted

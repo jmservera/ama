@@ -16214,3 +16214,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue 2737 live latency note](./research/issue-2737-live-latency-2026-12-03.md) with the revision 0000325 baseline, the start budget fix and the per-criterion table.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2739 general agent traces and failed model calls
+
+* Added [issue-2739-live-2026-12-03.md](./research/issue-2739-live-2026-12-03.md) with App Insights queries, a Playwright general chat probe and a per-criterion table.
+* Recorded the defect where one provider 429 held the rest of a 15 minute budget slot, and the local fix in `ai_consumption.py` and `ai.py`.
+* Updated the index.
