@@ -515,7 +515,7 @@
     "manifest_sha256": "30acb917f13cde5e06950e0e2bb57d39b9e44f86a4ef42b84de300ea21534cff",
     "asset_catalog_sha256": "5538cabb09b5b973551d1e28dada85d624bd4f2cf918da0ae9649b3f9f51d253",
     "builder_sha256": "bec2c2275d0863ed6138c99e2bc574320c5a4f5997acd8bf9cc63ed9a3a3c5fd",
-    "native_helper_sha256": "1aa8b71426b6bee0641f1f053e5ea8673c519ae862749e09afa18c2f4702881f"
+    "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
   },
   "source_verification": {
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
@@ -525,7 +525,7 @@
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
     "candidate_sha256": "8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40",
-    "pdf_sha256": "1106c0678e7e5c9ec2ac09106781d0c8536cab73d25bc3f110731093faa32739",
+    "pdf_sha256": "9d8c69fc91f2901cef5541fe9a00ed663b82b7f37d1ed851897ab54a4ea1358f",
     "pages": 65,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
