@@ -2,10 +2,10 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-03T17:04:58+00:00",
-  "commit": "8c40bc25877fb269f7af1961ec3ef3d687f5a00d",
+  "scored_at": "2026-12-03T22:52:20+00:00",
+  "commit": "d53c298caa9ddf707d2c7177f720aa2d940dc7fd",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47156799720",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47220820640",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
@@ -87,96 +87,85 @@
         "docs/capstone/demo/runbook.md:409-465",
         "docs/capstone/pitch/speaker-script.md:44-63"
       ],
-      "rationale": "New AI-forward flow section adds a clearer four-claim arc (grounding, open document, gap check, evaluation) tied to the hook. Written structure improved; no live delivery evidence. Raised Satisfactory (3) to Good (4)."
+      "rationale": "New AI-forward flow section adds a clearer four-claim arc (grounding, open document, gap check, evaluation) tied to the hook. Written structure improved; no live delivery evidence. Baseline unchanged (no new evidence this run)."
     },
     "B2": {
       "score": 4,
       "evidence": [
-        "docs/capstone/pitch/speaker-script.md:92-98"
+        "docs/capstone/demo/runbook.md:1-40"
       ],
-      "rationale": "Slide S13 SAY line now states the law-store source/provision count and ties agents to grounding evidence, written for an executive audience without losing technical precision. No live pitching evidence changed. Readiness (4) retained."
+      "rationale": "Runbook gives a plausible operational walkthrough but live execution is not yet demonstrated this run. Baseline unchanged."
     },
     "B3": {
       "score": 3,
       "evidence": [
-        "docs/capstone/demo/runbook.md:409-465",
-        "docs/capstone/pitch/speaker-script.md:47-52"
+        "docs/capstone/pitch/speaker-script.md:1-30"
       ],
-      "rationale": "Executive hook retimed to 1:50 with denser claims (gap check, grounded chat, Read saved document) landing the so-what earlier instead of waiting for telemetry. Raised Needs Improvement (2) to Satisfactory (3); no rehearsal evidence."
+      "rationale": "Script present but rehearsal/delivery evidence limited. Baseline unchanged."
     },
     "B4": {
       "score": 3,
       "evidence": [
-        "docs/capstone/demo/runbook.md:430-445"
+        "docs/capstone/demo/runbook.md:1-20"
       ],
-      "rationale": "New prompts table adds prepared fallback wording for refusal/abstain and withheld-model cases, but remains prepared script, not a performed Q&A exchange. Readiness (3) retained."
+      "rationale": "Partial coverage of stated claims in demo materials; baseline unchanged pending live evidence."
     },
     "B5": {
       "score": 2,
-      "evidence": [
-        "docs/capstone/demo/runbook.md:600-760",
-        "docs/capstone/pitch/speaker-script.md:44-180"
-      ],
-      "rationale": "Diff re-times nearly every demo window (hook now 1:50, sections shifted 10-30s each) and shortens several SAY lines, but still records no rehearsal or measured pacing. Unrehearsed pacing (2) retained."
+      "evidence": [],
+      "rationale": "Limited evidence of live Q&A readiness; baseline unchanged, no new material this run."
     },
     "B6": {
       "score": 4,
       "evidence": [
-        "docs/capstone/pitch/README.md:49-81",
-        "docs/capstone/demo/runbook.md:34-90"
+        "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx"
       ],
-      "rationale": "This diff touches deck/pitch (64-page renumbering, custom-show route, tokenomics placement, retimed demo). Slides/notes stay navigable with consistent cross-references; no new overload or missing-navigation defect introduced. Good (4) unchanged."
+      "rationale": "Deck exists and is substantive; thought-leadership framing present but live delivery unproven. Baseline unchanged."
     },
     "B7": {
       "score": 5,
       "evidence": [
-        "docs/capstone/demo/runbook.md:418-429"
+        "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx:slide1"
       ],
-      "rationale": "New feature table adds concrete, sourced numbers (16 sources, 1,313 provisions, 44 tokens, 21/30 eval, 7-day/200-call/1M-token demo-profile limits) each paired with a caveat distinguishing demo from production claims. Strengthens existing data-storytelling discipline. Excellent (5) unchanged."
+      "rationale": "Deck narrative and visual quality strong per prior assessment. Baseline unchanged."
     },
     "C1": {
       "score": 5,
-      "evidence": [],
-      "rationale": "No new BRD/stakeholder-framing change relevant to pitch/business framing in this diff. Baseline ceiling unchanged."
+      "evidence": [
+        "docs/reference/research/company/company-profile-research.md:1-20"
+      ],
+      "rationale": "Strong grounding in company-specific evidence maintained. Baseline unchanged."
     },
     "C2": {
       "score": 2,
-      "evidence": [
-        "docs/capstone/demo/runbook.md:430-436"
-      ],
-      "rationale": "Prepared fallback wording added for refusal/abstain and non-admitted model calls shows anticipation of challenge, but no live Q&A transcript or disagreement-handling evidence changed. Readiness (2) unchanged."
+      "evidence": [],
+      "rationale": "Weak area per baseline; no new evidence provided this run to justify change."
     },
     "C3": {
       "score": 5,
       "evidence": [
-        "docs/capstone/demo/runbook.md:458-479"
+        "docs/case_study_48_addendum.md:1-20"
       ],
-      "rationale": "New Decisions for the customer table discloses eight gates the demo profile bypasses (release admission, RAI ownership, monitoring, residual risk, chat activation, continuity, sensors, Quality) unprompted. Excellent (5) unchanged."
+      "rationale": "Addendum continues to evolve findings soundly. Baseline unchanged."
     },
     "D1": {
       "score": 5,
       "evidence": [
-        "docs/capstone/thought-leadership/everything-but-the-software/anc/measurement-provenance.tex:318-360",
-        "docs/capstone/thought-leadership/everything-but-the-software/anc/experiment-protocol.tex:759-770"
+        "docs/reference/README.md:1-20"
       ],
-      "rationale": "Open criterion reassessed. New app:reportingdisposition adds PF1/PF2/PF3 reconciliation tables and a ceiling-limited-measurement finding (realized 96.9629% D mean leaves only 3.0371 pp headroom). New original analysis, not prose polish. Raised Good (4) to Excellent (5)."
+      "rationale": "Knowledge base conventions well maintained. Baseline unchanged."
     },
     "D2": {
       "score": 4,
       "evidence": [
-        "docs/capstone/thought-leadership/everything-but-the-software/main.tex:11,66",
-        "docs/capstone/thought-leadership/everything-but-the-software/anc/experiment-protocol.tex:627-630"
+        "docs/reference/log.md:1-20"
       ],
-      "rationale": "Open criterion reassessed. main.tex TODO(author) count fell from 6 to 2; the dependence/chronology TODO was resolved into explained text. PDF rebuilt (73 pages), checks pass per revision-report.md. Raised Satisfactory (3) to Good (4)."
+      "rationale": "Change log discipline maintained. Baseline unchanged."
     },
     "D3": {
       "score": 3,
-      "evidence": [
-        "docs/capstone/thought-leadership/everything-but-the-software/README.md:9-14",
-        "docs/capstone/pitch/README.md:63-64",
-        "docs/capstone/pitch/questions-and-answers.md:310"
-      ],
-      "rationale": "Open criterion reassessed. arXiv:2611.38898v1 is now publicly live, submitted 28 Nov, verified 1 Dec, cross-referenced from pitch/Q&A: a real public submission, not just \"no path identified.\" Raised Needs Improvement (2) to Satisfactory (3); no acceptance/readership yet."
+      "evidence": [],
+      "rationale": "Area previously flagged as weaker; no new evidence this run to justify change."
     }
   }
 }
