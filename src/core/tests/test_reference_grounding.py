@@ -15,7 +15,12 @@ from unittest.mock import patch
 
 from regulatory_fixture import Fixture
 from zava_forward.core import assistants, chat_panel, task_contracts
-from zava_forward.core.chat_panel import REFERENCE_LIMIT_NOTE, WITHHELD, ChatPanel
+from zava_forward.core.chat_panel import (
+    REFERENCE_LIMIT_NOTE,
+    WITHHELD,
+    ChatPanel,
+    unsupported_claims,
+)
 from zava_forward.core.chatthreads import MAX_CONTENT
 from zava_forward.core.reference_grounding import (
     DOCUMENT_KIND_TOPICS,
@@ -277,6 +282,49 @@ class ReferenceGroundingTests(unittest.TestCase):
             self.f.user, tid, "Explain synthetic safety context.", skill="general"
         )
         self.assertEqual((reply["kind"], reply["reply"]), ("withheld", WITHHELD))
+
+    def test_general_question_without_reference_match_is_answered_not_scope_changed(self) -> None:
+        reply_text = typed_reply("I can explain the workflow boundaries.", ["workflow/boundaries"])
+        for case_id in ("ZF-1", None):
+            for model in (lambda *_: reply_text, None):
+                with self.subTest(case_id=case_id, model=model is not None):
+                    tid = self.f.store.chat_create_thread(self.f.user, case_id=case_id)["id"]
+                    reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
+                        self.f.user, tid, "Hello", skill="general"
+                    )
+                    self.assertNotEqual(reply["reply"], WITHHELD, reply)
+                    if model is not None:
+                        self.assertEqual(reply["kind"], "answer", reply)
+
+    def test_named_standard_in_the_question_and_complete_details_are_not_ungrounded(self) -> None:
+        draft = typed_reply(
+            "The BSI overview is not the full PAS 2035 standard; the licensed text is not held.",
+            ["reference/status"],
+            handoff=dict(
+                text="Use the licensed PAS 2035 text for complete details.",
+                citations=["reference/status"],
+            ),
+        )
+        tid = self.f.store.chat_create_thread(self.f.user)["id"]
+        reply = ChatPanel(self.f.iso, lambda *_: draft, references=self.f.references).ask(
+            self.f.user, tid, "Is the BSI overview the full PAS 2035 standard?", skill="general"
+        )
+        self.assertEqual(reply["kind"], "answer", reply)
+
+    def test_unsupported_claims_still_catch_figures_status_words_and_unasked_numbers(self) -> None:
+        asked = "Is the BSI overview the full PAS 2035 standard?"
+        self.assertEqual(unsupported_claims("PAS 2035 is partial.", ["x"], question=asked), [])
+        self.assertEqual(
+            unsupported_claims("PAS 2036 is partial.", ["x"], question=asked), ["2036"]
+        )
+        self.assertEqual(
+            unsupported_claims("It costs 2035 pounds.", ["x"], question="Cost?"), ["2035"]
+        )
+        self.assertEqual(unsupported_claims("See the complete details.", ["x"]), [])
+        self.assertEqual(unsupported_claims("The work is complete.", ["x"]), ["complete"])
+        self.assertEqual(
+            unsupported_claims("The complete record shows 12.", ["x"]), ["12", "complete"]
+        )
 
     def test_application_reference_notice_has_one_supplied_status_citation(self) -> None:
         for citations in ([PID], [PID, PID]):
