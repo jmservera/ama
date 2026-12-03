@@ -16198,4 +16198,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-03] add | Issue 2736 isolation gate collision on an ordinary upload reason
 
 * Added [issue-2736-isolation-reason-2026-12-03.md](./research/issue-2736-isolation-reason-2026-12-03.md): cause of the live isolation-withheld regression, the one-word upload reason skip and the per-criterion table.
+## [2026-12-03] add | Issue 2767 Aadi Kapoor case documents and automatic analysis
+
+* Added [issue-2767-live-2026-12-03.md](./research/issue-2767-live-2026-12-03.md): live read-only probe of the demo cases, the synthetic document seed, asynchronous summary and gap analysis after upload, the local Playwright proof and the per-criterion table.
 * Updated the index.

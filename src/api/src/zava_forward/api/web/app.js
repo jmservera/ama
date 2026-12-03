@@ -2507,6 +2507,48 @@ function documentsPanel(c, id, refresh) {
       gapOut.replaceChildren(h("p", { class: "err", role: "alert" }, `${e.message} Use the checklist above and read the documents.`));
     }
   };
+  const analysisOut = h("div", { role: "status", "aria-live": "polite", "aria-atomic": "false", "data-doc-analysis": "" });
+  const analysisPending = (rows) => rows.some((r) => r.state === "queued" || r.state === "running");
+  const analysisRow = (r) => {
+    const name = r.name || "Document";
+    if (r.state === "queued" || r.state === "running") {
+      return h("li", { "data-analysis-state": r.state }, `Checking ${name}: reading it and looking for gaps…`);
+    }
+    if (r.state !== "done") {
+      return h("li", { "data-analysis-state": r.state }, `${name}: ${r.message || "The automatic check could not finish."}`);
+    }
+    const gap = r.gap;
+    const items = gap && gap.outcome === "proposed"
+      ? h("ul", { class: "list" }, gap.items.map((i) => h("li", {}, `${i.kind}: ${i.status}${i.probability === null ? "" : `, probability ${i.probability.toFixed(2)}`}`)))
+      : h("p", { class: "muted" }, "No gap result from the model. Use the checklist above and read the documents.");
+    return h("li", { "data-analysis-state": "done" }, h("strong", {}, name),
+      h("p", {}, r.summary ? `Summary: ${r.summary}` : "No summary was produced. Read the document."),
+      items);
+  };
+  const renderAnalysis = (rows) => {
+    if (!rows.length) { analysisOut.replaceChildren(); return; }
+    const waiting = analysisPending(rows);
+    analysisOut.replaceChildren(
+      h("p", { class: "muted" }, waiting
+        ? "Checking the uploaded documents. This page updates by itself when the checks finish."
+        : "Automatic checks finished. These are AI suggestions that a person has not approved. Check each item against its document."),
+      h("ul", { class: "list" }, rows.map(analysisRow)));
+  };
+  const pollAnalysis = async () => {
+    if (!analysisOut.isConnected) return;
+    let rows;
+    try {
+      const res = await fetch(`/api/cases/${encodeURIComponent(id)}/doc-analysis`, { signal: routeController.signal });
+      if (!res.ok) throw new Error("not ok");
+      rows = (await res.json()).documents;
+    } catch (e) {
+      if (e.name !== "AbortError") analysisOut.replaceChildren(h("p", { class: "err" }, "The automatic check result could not be loaded. Use Read with AI or Check Documents for Gaps."));
+      return;
+    }
+    renderAnalysis(rows);
+    if (analysisPending(rows)) setTimeout(pollAnalysis, 3000);
+  };
+  if (c.documents.some((d) => d.analysis)) setTimeout(pollAnalysis, 250);
   return h("section", { class: "card" }, h("h2", {}, "Documents"),
     h("p", {}, c.checklist.map((x) => h("span", { class: `flag${x.present ? "" : " danger"}` }, `${x.present ? "Have" : "Need"}: ${x.kind}`))),
     c.documents.length ? h("ul", { class: "list" }, c.documents.map((d) => { const row = h("li", { "data-document-id": d.id },
@@ -2518,6 +2560,7 @@ function documentsPanel(c, id, refresh) {
       return row; })) : h("p", {}, "No documents yet."),
     h("div", { class: "row" }, h("button", { class: "alt", onclick: gapCheck }, "Check Documents for Gaps")),
     gapOut,
+    analysisOut,
     recordedChangeForm("doc-upload", "Add document", [h("div", { class: "row" }, kind, file)], upload), c.documents.some((d) => String(d.id) === out.dataset.documentId) ? null : out);
 }
 

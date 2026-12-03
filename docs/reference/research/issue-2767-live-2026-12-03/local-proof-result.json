@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "name": "every owned case has seeded files",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "at least 30% have a deliberate gap",
+      "ok": true,
+      "detail": "4/10"
+    },
+    {
+      "name": "upload returns before the 2 s model call and the region shows checking",
+      "ok": true,
+      "detail": "upload returned in 0.30s"
+    },
+    {
+      "name": "region is polite live status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "result appears without any click",
+      "ok": true,
+      "detail": "Automatic checks finished. These are AI suggestions that a person has not approved. Check each item against its document"
+    },
+    {
+      "name": "polling used the doc-analysis route",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "seeded gap case shows Design and Consent as likely missing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "seeded valid case shows all four items likely present",
+      "ok": true,
+      "detail": "Source: Microsoft Decision model (keyword-stand-in). Model calls: 5. This is an AI estimate and a suggestion. A person has not approved it. The case and its documents are unchanged. Next: check each i"
+    },
+    {
+      "name": "no page errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "seed_report": {
+    "owner_cases": 10,
+    "cases_to_seed": 10,
+    "gap_cases": 4,
+    "files_to_write": 38,
+    "applied": true,
+    "files_written": 38
+  },
+  "seeded_cases": {
+    "ZF-A00": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design",
+        "Consent"
+      ],
+      "gap": null
+    },
+    "ZF-A01": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design"
+      ],
+      "gap": "no-consent-file"
+    },
+    "ZF-A02": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design",
+        "Consent"
+      ],
+      "gap": null
+    },
+    "ZF-A03": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design",
+        "Consent"
+      ],
+      "gap": "blank-design-unsigned-consent"
+    },
+    "ZF-A04": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design",
+        "Consent"
+      ],
+      "gap": null
+    },
+    "ZF-A05": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design",
+        "Consent"
+      ],
+      "gap": null
+    },
+    "ZF-A06": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design"
+      ],
+      "gap": "no-consent-file"
+    },
+    "ZF-A07": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design",
+        "Consent"
+      ],
+      "gap": null
+    },
+    "ZF-A08": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design",
+        "Consent"
+      ],
+      "gap": "blank-design-unsigned-consent"
+    },
+    "ZF-A09": {
+      "kinds": [
+        "EPC",
+        "Survey",
+        "Design",
+        "Consent"
+      ],
+      "gap": null
+    }
+  },
+  "pending_text": "Checking the uploaded documents. This page updates by itself when the checks finish.\n\nChecking new-design.txt: reading it and looking for gaps\u2026",
+  "done_text": "Automatic checks finished. These are AI suggestions that a person has not approved. Check each item against its document.\n\nnew-design.txt\n\nSummary: AI reading is not switched on here. The file is stored.\n\nEPC: likely present, probability 0.95\nSurvey: likely present, probability 0.93\nDesign: likely present, probability 0.92\nConsent: likely present, probability 0.94",
+  "gap_case_text": "Source: Microsoft Decision model (keyword-stand-in). Model calls: 4. This is an AI estimate and a suggestion. A person has not approved it. The case and its documents are unchanged. Next: check each item against its document, then add or request any document that is missing.\n\nEPC: likely present, probability 0.95. Source: epc-certificate.txt\n\nNo saved official reference for EPC is available. Ask the named owner.\n\nSurvey: likely present, probability 0.93. Source: condition-survey.txt\n\nNo saved official reference for Survey is available. Ask the named owner.\n\nDesign: likely missing, probability 0.07. Source: epc-certificate.txt\n\nNo saved official reference for Design is available. Ask the named owner.\n\nConsent: likely missing, probability 0.08. Source: epc-certificate.txt\n\nNo saved official reference for Consent is available. Ask the named owner."
+}
