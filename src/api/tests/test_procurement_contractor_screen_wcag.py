@@ -646,7 +646,7 @@ class ProcurementContractorScreenWcagTests(unittest.TestCase):
                     for el in all_sections
                     if "screen-record" not in el["attrs"].get("class", "").split()
                 ]
-                # Issue 2772: the case view has no queue panel, only the selected home and a way back.
+                # Issue 2772: the case view has only the selected home and a way back.
                 self.assertEqual(len(shell_sections), 1)
                 self.assertEqual(shell_sections[0]["attrs"].get("aria-label"), "Evidence for C-1")
                 if is_resident:
