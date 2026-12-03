@@ -492,6 +492,60 @@ class ConsumptionTests(unittest.TestCase):
         with self.assertRaisesRegex(DispatchHeld, "liability-unknown"):
             self.ledger.reserve(self.context("after-timeout"), MODEL, 1000, 100)
 
+    def test_rate_limit_rejection_settles_at_zero_and_does_not_hold_the_window(self) -> None:
+        self.authorize()
+        ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        self.ledger.complete(ticket, None, None, "rate-limited")
+        done = next(r for r in self.records() if r["kind"] == "completed")
+        self.assertFalse(done["held"])
+        self.assertEqual(done["outcome"], "rate-limited")
+        self.assertEqual(done["tokens"]["total_tokens"], 0)
+        self.assertEqual(amount(done["charge"]), 0)
+        admitted = self.ledger.reserve(self.context("after-429"), MODEL, 1000, 100)
+        self.complete(admitted)
+        report = self.report()
+        self.assertEqual(report["unknown_liabilities"], 0)
+        self.assertEqual(report["failures"], 1)
+        self.assertEqual(self.ledger.window_use(START, END), (2, 120))
+
+    def test_rate_limit_settlement_keeps_the_reservation_age_guard(self) -> None:
+        self.authorize()
+        ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        self.port.clock += 40
+        self.ledger.complete(ticket, None, None, "rate-limited")
+        self.assertTrue(next(r for r in self.records() if r["kind"] == "completed")["held"])
+        with self.assertRaisesRegex(DispatchHeld, "liability-unknown"):
+            self.ledger.reserve(self.context("late"), MODEL, 1000, 100)
+
+    def test_other_provider_failures_still_hold_the_window(self) -> None:
+        for outcome in ("provider-unavailable", "timeout"):
+            with self.subTest(outcome=outcome):
+                tag = reference(outcome)
+                self.authorize(
+                    authority=f"authority-{outcome}",
+                    start=START,
+                    end=END,
+                    budgets=[
+                        dict(
+                            id=reference(outcome + "-budget"),
+                            calls=100,
+                            tokens=100000,
+                            amount="100",
+                        )
+                    ],
+                    capability=outcome,
+                )
+                ctx = self.context(outcome, capability=outcome, root=tag)
+                ticket = self.ledger.reserve(ctx, MODEL, 1000, 100)
+                self.ledger.complete(ticket, None, None, outcome)
+                with self.assertRaisesRegex(DispatchHeld, "liability-unknown"):
+                    self.ledger.reserve(
+                        self.context(outcome + "-next", capability=outcome, root=tag),
+                        MODEL,
+                        1000,
+                        100,
+                    )
+
     def test_stale_reservation_cannot_dispatch_or_clear_its_hold(self) -> None:
         self.authorize()
         ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)

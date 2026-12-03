@@ -122,6 +122,8 @@ The [issue 2738 note](./research/issue-2738-alerts-ai-notice-2026-12-02.md) reco
 Regulatory alerts panel change: no plain-language checkbox or role notes, an AI-generated notice.
 The [issue 2737 note](./research/issue-2737-chat-limits-2026-12-02.md) records why live
 model calls were rejected and the raised chat limits for several sub-agents.
+The [issue 2737 live latency note](./research/issue-2737-live-latency-2026-12-03.md) records the
+live reply-time baseline, the 20 s start budget and the per-criterion proof table.
 The [issue 2713 note](./research/issue-2713-live-2026-12-02.md) records why conversation
 CT-2c0189a6fa5a4fb4 had no `db.transaction` and why reference reads were silent, and the
 `reference.read` spans added.
@@ -1938,6 +1940,7 @@ or infra acceptance claimed.
 | [Issue 2736 live verification of revision 0000320](./research/issue-2736-live-verify8-2026-12-03.md) | Alert 503 gone as the test user, chat, briefing and span checks, assistant GET routes read without the write lock, per-criterion table |
 | [Issue 2736 withhold diagnostic and typed citation metadata](./research/issue-2736-withhold-diag-2026-12-03.md) | Live SG-005 probe on revision 0000321, content-free withhold diagnostic, typed reference block on citations, per-criterion table |
 | [Issue 2736 isolation gate collision on an ordinary upload reason](./research/issue-2736-isolation-reason-2026-12-03.md) | Live regression on 0000322/0000323, colliding value `review`, narrow gate fix, per-criterion table |
+| [Issue 2767 live proof and multi-replica defect](./research/issue-2767-live-2026-12-03-r2.md) | Live seed of Aadi Kapoor's cases (670 cases, 40% gaps), live automatic analysis, the multi-replica interrupted defect fixed locally, per-criterion table |
 | [Anonymous protected API 401 proof (#2310)](./research/2026-11-25-issue-2310-anonymous-api-401-proof.md) | Existing tests for 401 on browser-style anonymous API requests and Entra page redirect pass locally (45 tests); live demo app redirects anonymous API requests at the platform layer, unproven live |
 | [Capstone pitch Tokenomics status, eighth pass (#435)](./research/capstone-pitch-435-live-2026-11-23c.md) | Stale "batch not run" wording fixed in the spoken script and Q&A brief, computed timing check, criterion 3 tick still unsupported | 2026-11-23 |
 | [Five assistants live demo evidence (#107)](./research/issue-107-live-assistants-evidence-2026-11-18.md) | Two unticked criteria: independent-worker revocation, restart and allowance races proven on local disposable SQL Server 2022 (7 tests) plus SQLite proxies; live demo denies all five assistants with no provider call, approved-release and delivered-build criterion unproven (OQ-017 approver gap) |
@@ -2729,6 +2732,8 @@ The [issue 2741 briefing note](./research/issue-2741-briefing-live-2026-12-02.md
 
 The [issue 2741 citations note](./research/issue-2741-briefing-citations-2026-12-03.md) records record-matched citations on AI briefing items (labelled by origin, never counted as verified) and its per-criterion proven/unproven table.
 The [issue 2741 live verification note](./research/issue-2741-live-verify-2026-12-03.md) records the live check of demo revision 0000313 (briefing, chat sources, alerts panel, App Insights spans and a staff grounding rerun) with a per-criterion table and follow-ups.
+
+The [issue 2741 live round 2 note](./research/issue-2741-live-r2-2026-12-03.md) records the live re-probe of revision 0000324, the multi-id marker defect that withheld briefing sources, its fix and a per-criterion table.
 
 The [issue 2736 live verification note](./research/issue-2736-live-verify2-2026-12-03.md) records the live check of demo revision 0000314 (case chat withholds, App Insights spans, staff grounding 0 of 6), the local fallback and limitation fixes, and a per-criterion table.
 

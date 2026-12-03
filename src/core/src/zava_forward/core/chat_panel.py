@@ -30,6 +30,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 import unicodedata
 import uuid
 from collections.abc import Callable
@@ -515,6 +516,12 @@ CALLS_PER_REQUEST_BASIS = (
     "model is called uses none. When the provider reports no call count, one call is assumed."
 )
 SUB_AGENT_MISSING_NOTE = "No usable reply from:"
+# The ledger holds the model for the rest of the slot when a reservation settles more than 40
+# seconds after it was taken (liability-unknown). A call runs at most 20 seconds, so no further
+# call (sub-agent or repair) starts once this much of the question has elapsed, and the agents
+# skipped are named in the reply.
+MODEL_START_BUDGET_SECONDS = 20.0
+_clock = time.monotonic
 SUB_AGENT_NOTE = (
     "You are consulted for one part of a wider question. Answer only the part that concerns "
     "your focus and say so if the evidence does not cover it."
@@ -1062,6 +1069,10 @@ def parse_reference_reply(text: str, allowed: dict[str, str]) -> ReferenceReply 
     return ReferenceReply(sections, checked, support)
 
 
+def _over_start_budget(started: float | None) -> bool:
+    return started is not None and _clock() - started > MODEL_START_BUDGET_SECONDS
+
+
 class ChatPanel:
     def __init__(
         self,
@@ -1178,6 +1189,7 @@ class ChatPanel:
         root: str,
         receipt: dict[str, Any],
         limit: int = CALLS_PER_REQUEST,
+        started: float | None = None,
     ) -> list[tuple[str | None, str, str]]:
         """One model call per sub-agent, each in its own agent span and one level below the root.
 
@@ -1193,6 +1205,9 @@ class ChatPanel:
                 break
             agent_system = system_for(agent)
             if len(agent_system) + len(prompt) > MAX_INPUT_CHARS:
+                continue
+            if replies and _over_start_budget(started):
+                receipt.setdefault("sub_agent_failures", []).append(agent)
                 continue
             context = CallContext(
                 root,
@@ -1454,6 +1469,7 @@ class ChatPanel:
         skill: object = None,
         trace_scope: ExitStack,
     ) -> dict[str, Any]:
+        request_started = _clock()
         iso, store = self.iso, self.iso.store
         hold_note = ""
         thread = store.chat_resume(user, tid)
@@ -1770,7 +1786,13 @@ class ChatPanel:
                 )
                 if consulted:
                     replies = self._consult(
-                        sub_agents, system_for, prompt, root, receipt, limits["calls_per_request"]
+                        sub_agents,
+                        system_for,
+                        prompt,
+                        root,
+                        receipt,
+                        limits["calls_per_request"],
+                        request_started,
                     )
                 else:
                     with call_context(context):
@@ -1852,6 +1874,7 @@ class ChatPanel:
                                 (failed or (reply_parse is not None and not reply_parse.checked))
                                 and receipt["model_calls"] < limits["calls_per_request"]
                                 and raw.strip()
+                                and not _over_start_budget(request_started)
                             ):
                                 repaired = self._repair(
                                     agent_system,
@@ -1884,6 +1907,11 @@ class ChatPanel:
                             if legacy:
                                 sections.append(legacy)
                     if consulted and not sections and kind != "withheld":
+                        unanswered.extend(
+                            str(agent)
+                            for agent, _, _ in replies
+                            if agent and str(agent) not in unanswered
+                        )
                         kind, text = "withheld", REFERENCE_CONTRACT_WITHHELD
                         receipt["withhold_reason"] = "reference-contract"
                     if reference_bundle:
@@ -2055,7 +2083,10 @@ class ChatPanel:
         if kind == "answer" and references_omitted:
             text += "\n\n" + REFERENCE_LIMIT_NOTE
         missing = [*receipt.get("sub_agent_failures", []), *unanswered]
-        if kind == "answer" and missing:
+        if missing and (
+            kind == "answer"
+            or (kind == "withheld" and receipt.get("withhold_reason") == "reference-contract")
+        ):
             names = ", ".join(AGENT_NAMES[a] for a in dict.fromkeys(missing) if a in AGENT_NAMES)
             text += f"\n\n{SUB_AGENT_MISSING_NOTE} {names}."
         return finish(kind, text, cites, model_name, source)

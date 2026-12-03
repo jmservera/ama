@@ -1,0 +1,10 @@
+[
+  {
+    "TableName": "PrimaryResult",
+    "agentcalls": "321",
+    "breach": "3",
+    "held": "0",
+    "mx": "2026-12-03T09:54:01.4089215Z",
+    "unk": "0"
+  }
+]
