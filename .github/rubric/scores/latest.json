@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-03T08:32:17+00:00",
-  "commit": "1758421ed834374427751f794d596477a8fcc09c",
+  "scored_at": "2026-12-03T08:49:03+00:00",
+  "commit": "6fd8d6f0b095af0db14155c9703617892b7d088c",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47066346869",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47068866049",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "d06a935d0c00a688e14b21db0bc1ac0bcc14e4be40b6ae96a2a4fbc79c1b8203",
+    "solution-code": "9b7e9f763ff3744fbdd2b81e2dd7cc0f567bbcac8ff6714cd0f3845d6b129a62",
     "infrastructure": "c26b214b178d04740069a278a7c262ce37aa1d3ef87aa6ab7d9357cced9c52f9",
     "capstone-deck": "b3b999273789d72f0876f4698f92a4f170b59985b2e0715e30d84a77f798d98f",
     "pitch": "fae9c669a2d79b177276d8615ef3546f09dd39a0c4dfe9fbfd6fccf44d464e29",
@@ -60,10 +60,10 @@
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/telemetry.py:86-90",
-        "docs/reference/research/issue-2739-general-trace-2026-12-02.md:9-16"
+        "src/core/src/zava_forward/core/chat_panel.py:830-851",
+        "docs/reference/research/issue-2736-withhold-diag-2026-12-03.md:9-16"
       ],
-      "rationale": "MAX_SPAN_ATTRIBUTES raised 16 to 64 fixes a measured production defect, proven with live App Insights queries and a throwaway comparison container. This diff's write-transaction consolidation (src/core/src/zava_forward/core/ai_tasks.py, src/core/src/zava_forward/core/store.py) is consistent with ..."
+      "rationale": "withhold_diagnostic adds content-free gate/count/class/token observability on withheld replies (receipt and log), fixing an opaque placeholder bug seen live (issue-2736). New tests assert no leakage. Ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
