@@ -37,6 +37,10 @@ The [demo baseline specification](../capstone/demo/demo-baseline.md) (issue 2781
 lists every entity, field and value the demo must hold on 14 December, with
 its [evidence note](./research/issue-2781-live-2026-12-03.md).
 
+The runbook Reset and check section (issue 2786) has its own
+[evidence note](./research/issue-2786-live-2026-12-03.md): the live check, the
+reset dry run and the owner decisions of 3 December.
+
 The 2 December AI grounding update to the capstone pitch and demo adds the
 [AI-forward runbook flow](../capstone/demo/runbook.md#ai-forward-flow-on-zf-2025-0031-2-december)
 (law store questions, opening the cited document, the Decision 1.1 gap check,
@@ -1945,6 +1949,8 @@ or infra acceptance claimed.
 | [Issue 2736 withhold diagnostic and typed citation metadata](./research/issue-2736-withhold-diag-2026-12-03.md) | Live SG-005 probe on revision 0000321, content-free withhold diagnostic, typed reference block on citations, per-criterion table |
 | [Issue 2736 isolation gate collision on an ordinary upload reason](./research/issue-2736-isolation-reason-2026-12-03.md) | Live regression on 0000322/0000323, colliding value `review`, narrow gate fix, per-criterion table |
 | [Issue 2767 live proof and multi-replica defect](./research/issue-2767-live-2026-12-03-r2.md) | Live seed of Aadi Kapoor's cases (670 cases, 40% gaps), live automatic analysis, the multi-replica interrupted defect fixed locally, per-criterion table |
+| [Issue 2773 evaluation regression and live re-run](./research/2026-12-03-issue-2773-eval-regression.md) | Why the last three evaluations scored below the 21/30 run and seven live re-runs |
+| [Issue 2773 live re-run on revision 0000327](./research/2026-12-03-issue-2773-live-r2.md) | Two further live evaluations, remaining isolation withholds, provenance label fix, per-criterion table |
 | [Anonymous protected API 401 proof (#2310)](./research/2026-11-25-issue-2310-anonymous-api-401-proof.md) | Existing tests for 401 on browser-style anonymous API requests and Entra page redirect pass locally (45 tests); live demo app redirects anonymous API requests at the platform layer, unproven live |
 | [Capstone pitch Tokenomics status, eighth pass (#435)](./research/capstone-pitch-435-live-2026-11-23c.md) | Stale "batch not run" wording fixed in the spoken script and Q&A brief, computed timing check, criterion 3 tick still unsupported | 2026-11-23 |
 | [Five assistants live demo evidence (#107)](./research/issue-107-live-assistants-evidence-2026-11-18.md) | Two unticked criteria: independent-worker revocation, restart and allowance races proven on local disposable SQL Server 2022 (7 tests) plus SQLite proxies; live demo denies all five assistants with no provider call, approved-release and delivered-build criterion unproven (OQ-017 approver gap) |
@@ -2023,6 +2029,7 @@ or infra acceptance claimed.
 | [Issue 2701 demo profile gates (#2701)](./research/issue-2701-demo-bypassed-gates.md) | Gates that blocked demo features, demo release admission with a named placeholder owner, bypass table with post-demo customer decisions |
 | [Issue 2600 post-deploy live re-check (#2600)](./research/issue-2600-live-postdeploy-2026-12-01.md) | Quarantine fix deployed on 0000271; funding draft and Read with AI show model text; briefing withheld by role; priority fails validation; spans; per-criterion table |
 | [Issue 2785 grant-blocked figure (#2785)](./research/issue-2785-grant-blocked-figure-2026-12-03.md) | Definition, local evidence and per-criterion table for the "GBP X of grant blocked by N homes" tile (synthetic) |
+| [Issue 2770 demo regulatory alerts (#2770)](./research/issue-2770-live-2026-12-03.md) | Live evidence that no alert shows, the four gates behind it, the plain panel proof and a per-criterion table (synthetic demo) |
 | [Issue 2600 priority validation class and live re-check, round 2 (#2600)](./research/issue-2600-live-round2-2026-12-01.md) | Revision 0000284 re-check, priority rejection has no content-free cause, new `validation_failure` code, per-criterion table |
 | [Issue 2600 priority citation defect and live re-check, round 3 (#2600)](./research/issue-2600-live-round3-2026-12-01.md) | Live `no_cited_items` on revision 0000290, priority prompt lacked citable labels, local fix, per-criterion table |
 | [Issue 2310 anonymous API 401 on revision 0000072 (#2310)](./research/issue-2310-live-2026-11-25-r72.md) | Code and tests pass; live browser-style API calls get 302 from platform auth; per-criterion table |
@@ -2745,3 +2752,5 @@ The [issue 2736 live verification note](./research/issue-2736-live-verify2-2026-
 The [issue 2736 revision 0000315 note](./research/issue-2736-live-verify3-2026-12-03.md) records the live re-check (case chat withholds persist, Read saved document works, staff grounding 0 of 6), the isolation-withheld mechanism and a log-only gate diagnostic, with isolation unchanged.
 
 The [issue 2783 demo baseline reset note](./research/issue-2783-demo-baseline-reset-live-2026-12-03.md) records the reset script, its read-only live dry run on the demo deployment, the drift found and a per-criterion proven/unproven table.
+
+The [issue 2768 failed proposals note](./research/issue-2768-live-2026-12-03.md) records why the demo proposals queue is mostly failed (spend hold fixed by #2737, history never deleted, listing ordered by hash id), the state-ranked queue order fix and a per-criterion proven/unproven table.

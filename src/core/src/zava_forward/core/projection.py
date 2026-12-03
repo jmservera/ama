@@ -456,6 +456,21 @@ def _is_one_word_upload_reason(norm_val: str, path: tuple[str, ...]) -> bool:
     )
 
 
+_PROVENANCE_LABELS = frozenset(("template", "decision", "model"))
+
+
+def _is_provenance_label(norm_val: str, path: tuple[str, ...]) -> bool:
+    """A closed provenance label such as `template` in a document analysis names no person or case.
+
+    Reference text legitimately contains these words, so they are not withheld values."""
+    return (
+        norm_val in _PROVENANCE_LABELS
+        and len(path) >= 3
+        and path[0] in _UPLOAD_REASON_ROOTS
+        and path[-2:] in (("gap", "source"), ("analysis", "summary_source"))
+    )
+
+
 def _is_plain_iso_date(norm_val: str, path: tuple[str, ...]) -> bool:
     if path and path[-1] in ("unavailable", "dob", "date_of_birth"):
         return False
@@ -486,6 +501,7 @@ def withheld_case_values(
             or _is_plain_iso_date(nv, path)
             or _is_role_label(nv, path)
             or _is_one_word_upload_reason(nv, path)
+            or _is_provenance_label(nv, path)
         ):
             continue
         high_sens = _is_high_sensitivity_path(path)
@@ -543,7 +559,8 @@ def out_of_scope_values(
                 or nv in _BENIGN_VISIBILITY_TOKENS
                 or _is_plain_iso_date(nv, path)
                 or _is_role_label(nv, path)
-            or _is_one_word_upload_reason(nv, path)
+                or _is_one_word_upload_reason(nv, path)
+                or _is_provenance_label(nv, path)
             ):
                 continue
             if not contractor and re.match(r"^zf-\d+$", nv):

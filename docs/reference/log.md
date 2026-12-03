@@ -16252,3 +16252,23 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2785-grant-blocked-figure-2026-12-03.md](./research/issue-2785-grant-blocked-figure-2026-12-03.md): definition, local evidence and per-criterion table.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2768 failed proposals queue
+
+* Added [issue-2768-live-2026-12-03.md](./research/issue-2768-live-2026-12-03.md): live causes, queue order fix and per-criterion table.
+* Updated the index.
+## [2026-12-03] add | Issue 2773 live re-run on revision 0000327
+
+* Added [issue 2773 r2 note](./research/2026-12-03-issue-2773-live-r2.md) with its evidence folder: two further live evaluations, remaining isolation withholds, local provenance-label fix and a per-criterion table.
+* Updated the index, including the first-pass note.
+## [2026-12-03] add | Issue 2786 runbook Reset and check
+
+* Added the Reset and check section, the exact opening line and the resident draft Send beat to the capstone demo runbook; regenerated the speaker script through its builder and refreshed the validation hashes.
+* Added [issue-2786-live-2026-12-03.md](./research/issue-2786-live-2026-12-03.md) with the live check, reset dry run, owner decisions and per-criterion table, and a full-cycle section in the baseline report.
+## [2026-12-03] add | Issue 2770 demo regulatory alerts
+
+* Added [issue-2770-live-2026-12-03.md](./research/issue-2770-live-2026-12-03.md) with a screenshot: live probes, gate analysis and per-criterion table.
+* Updated the index.
+## [2026-12-03] update | Issue 2772 live proof
+
+* Updated [issue-2772-specialist-screens-split-2026-12-03.md](./research/issue-2772-specialist-screens-split-2026-12-03.md) with live Playwright proof on revision 0000327 and five live screenshots in `research/screenshots/issue-2772/live/`; AC7 live telemetry stays unproven.

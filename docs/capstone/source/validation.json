@@ -503,9 +503,9 @@
     "reserve_seconds": 120,
     "demo_window": "00:30-02:20",
     "question_reserve": "13:00-15:00",
-    "speaker_script_sha256": "6e27ed6548fd69f99fe28e18d1cd5230d5b9182e171f8924fb9a5e4acda116cd",
+    "speaker_script_sha256": "6027cfe70ec4264b66a0782515f9cce7b2980b914b4de92a5ee6c150d90c4877",
     "questions_and_answers_sha256": "b0c9bb0c2ce78a2af5b4e78dc509c958b02c3d80ad952d77cdfef1626dec6e15",
-    "runbook_sha256": "c8180fd3ce36a00f5af91079e57e51e6b2841b9d6530c658bed5068fe0e9ddee",
+    "runbook_sha256": "a662eb921d388a93df5574183fa9f722ee9910cd037f599bbce0675d1e4df5bf",
     "rehearsal_performed": false,
     "current_review": "docs/capstone/source/review-2026-12-01.md",
     "runbook_refresh": {

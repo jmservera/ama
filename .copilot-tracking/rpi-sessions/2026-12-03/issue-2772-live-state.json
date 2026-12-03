@@ -1,18 +1,21 @@
 {
-  "task_id": "issue-2772-ci",
-  "task_slug": "issue-2772-ci-fix",
-  "parent_task": null,
+  "task_id": "issue-2772-proof",
+  "task_slug": "issue-2772-proof",
+  "parent_task": {
+    "task_id": "issue-2772-ci",
+    "task_slug": "issue-2772-ci-fix"
+  },
   "mode": "automatic",
   "active_phase": "Follow-up",
   "status": "completed",
   "session_status": "running",
   "artifact_paths": {
-    "research": ".copilot-tracking/research/2026-12-03-issue-2772-ci-research.md",
-    "plan": ".copilot-tracking/plans/2026-12-03-issue-2772-ci-plan.md",
-    "details": ".copilot-tracking/details/2026-12-03-issue-2772-ci-details.md",
-    "critique": ".copilot-tracking/plans/2026-12-03-issue-2772-ci-critique.md",
-    "changes": ".copilot-tracking/changes/2026-12-03-issue-2772-ci-changes.md",
-    "review": ".copilot-tracking/reviews/2026-12-03-issue-2772-ci-review.md"
+    "research": ".copilot-tracking/research/2026-12-03-issue-2772-proof-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-03-issue-2772-proof-plan.md",
+    "details": ".copilot-tracking/details/2026-12-03-issue-2772-proof-details.md",
+    "critique": ".copilot-tracking/plans/2026-12-03-issue-2772-proof-critique.md",
+    "changes": ".copilot-tracking/changes/2026-12-03-issue-2772-proof-changes.md",
+    "review": ".copilot-tracking/reviews/2026-12-03-issue-2772-proof-review.md"
   },
   "confirmed_decisions": [
     {
@@ -21,32 +24,38 @@
       "evidence": "worker brief"
     },
     {
-      "decision": "Research executed (CI failure reproduction)",
+      "decision": "Research executed; Planning Readiness Ready",
       "status": "recorded",
-      "evidence": ".copilot-tracking/research/2026-12-03-issue-2772-ci-research.md"
+      "evidence": ".copilot-tracking/research/2026-12-03-issue-2772-proof-research.md"
     },
     {
       "decision": "Critique executed once; proceed",
       "status": "recorded",
-      "evidence": ".copilot-tracking/plans/2026-12-03-issue-2772-ci-critique.md"
+      "evidence": ".copilot-tracking/plans/2026-12-03-issue-2772-proof-critique.md"
     },
     {
-      "decision": "Review executed once; conformant locally, hosted CI unobserved",
+      "decision": "Review executed once; conformant for evidence-only change",
       "status": "recorded",
-      "evidence": ".copilot-tracking/reviews/2026-12-03-issue-2772-ci-review.md"
+      "evidence": ".copilot-tracking/reviews/2026-12-03-issue-2772-proof-review.md"
     }
   ],
   "blockers": [],
   "next_action": {
     "phase": "Follow-up",
-    "action": "Observe hosted CI after owner push"
+    "action": "Owner selects follow-up; hosted CI unobserved"
   },
   "prioritized_follow_ups": [
     {
       "rank": 1,
-      "task": "Observe hosted CI on the pushed head",
-      "rationale": "Hosted run unobserved",
-      "evidence": "changes record"
+      "task": "Live chat and telemetry probe for AC7",
+      "rationale": "Only unproven criterion",
+      "evidence": ".copilot-tracking/changes/2026-12-03-issue-2772-proof-changes.md"
+    },
+    {
+      "rank": 2,
+      "task": "Investigate first-load case view latency",
+      "rationale": "One run exceeded 2 minutes",
+      "evidence": "research note live section"
     }
   ]
 }
