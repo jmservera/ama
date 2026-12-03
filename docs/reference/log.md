@@ -16220,3 +16220,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue-2739-live-2026-12-03.md](./research/issue-2739-live-2026-12-03.md) with App Insights queries, a Playwright general chat probe and a per-criterion table.
 * Recorded the defect where one provider 429 held the rest of a 15 minute budget slot, and the local fix in `ai_consumption.py` and `ai.py`.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2741 live round 2 briefing multi-id markers
+
+* Added [issue-2741-live-r2-2026-12-03.md](./research/issue-2741-live-r2-2026-12-03.md): live briefing re-probe, the multi-id marker defect and fix, per-criterion table.
+* Updated the index.

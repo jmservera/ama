@@ -2732,6 +2732,8 @@ The [issue 2741 briefing note](./research/issue-2741-briefing-live-2026-12-02.md
 The [issue 2741 citations note](./research/issue-2741-briefing-citations-2026-12-03.md) records record-matched citations on AI briefing items (labelled by origin, never counted as verified) and its per-criterion proven/unproven table.
 The [issue 2741 live verification note](./research/issue-2741-live-verify-2026-12-03.md) records the live check of demo revision 0000313 (briefing, chat sources, alerts panel, App Insights spans and a staff grounding rerun) with a per-criterion table and follow-ups.
 
+The [issue 2741 live round 2 note](./research/issue-2741-live-r2-2026-12-03.md) records the live re-probe of revision 0000324, the multi-id marker defect that withheld briefing sources, its fix and a per-criterion table.
+
 The [issue 2736 live verification note](./research/issue-2736-live-verify2-2026-12-03.md) records the live check of demo revision 0000314 (case chat withholds, App Insights spans, staff grounding 0 of 6), the local fallback and limitation fixes, and a per-criterion table.
 
 The [issue 2736 revision 0000315 note](./research/issue-2736-live-verify3-2026-12-03.md) records the live re-check (case chat withholds persist, Read saved document works, staff grounding 0 of 6), the isolation-withheld mechanism and a log-only gate diagnostic, with isolation unchanged.
