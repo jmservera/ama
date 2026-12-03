@@ -573,20 +573,25 @@ def withheld_scope_values(
     return tuple(sorted(found, key=len, reverse=True))
 
 
-def contains_withheld_value(text: Any, withheld: Iterable[str]) -> bool:
-    """True when text contains any normalized withheld string under boundary-safe matching."""
+def first_withheld_value(text: Any, withheld: Iterable[str]) -> str | None:
+    """The first normalized withheld string found in text under boundary-safe matching."""
     nt = normalize_visibility_text(text)
     if not nt:
-        return False
+        return None
     for w in withheld:
         if not w:
             continue
         if len(w) <= 7 and w[0].isalnum() and w[-1].isalnum():
             if re.search(rf"(?<![0-9a-z]){re.escape(w)}(?![0-9a-z])", nt):
-                return True
+                return w
         elif w in nt:
-            return True
-    return False
+            return w
+    return None
+
+
+def contains_withheld_value(text: Any, withheld: Iterable[str]) -> bool:
+    """True when text contains any normalized withheld string under boundary-safe matching."""
+    return first_withheld_value(text, withheld) is not None
 
 
 def redact_staff_detail(user, d):

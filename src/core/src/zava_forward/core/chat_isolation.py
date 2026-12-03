@@ -145,6 +145,20 @@ class ChatIsolation:
         withheld = projection.withheld_scope_values(self.store, user, [cid] if cid else [])
         return projection.contains_withheld_value(reply, withheld)
 
+    def withheld_match(self, user, thread, text):
+        """Where a withheld value matched in text (own case or another case) and its length.
+
+        Diagnostic only: it never returns the value."""
+        cid = thread.get("case_id") or ""
+        own = projection.withheld_scope_values(self.store, user, [cid] if cid else [], out_of_scope={})
+        found = projection.first_withheld_value(text, own)
+        scope = "own-case"
+        if found is None:
+            wider = projection.withheld_scope_values(self.store, user, [cid] if cid else [])
+            found = projection.first_withheld_value(text, wider)
+            scope = "other-case"
+        return "tool-like" if TOOLISH.search(text) and found is None else f"{scope} match_len={None if found is None else len(found)}"
+
     def scrub_thread(self, user, thread):
         """Re-apply live case access and field-level visibility to a resumed chat thread."""
         u = self.current_user(user)
