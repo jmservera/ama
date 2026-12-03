@@ -1,10 +1,12 @@
 """Deterministic synthetic queue fixtures; never approval, certification or payment."""
 from collections import Counter
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 
 from zava_forward.core import insights, quality
 import zf_names as names
 
+LONDON = ZoneInfo("Europe/London")
 NOTE = "Synthetic exercise fixture; evidence unverified, not an operational approval."
 
 
@@ -119,6 +121,42 @@ def enrich(data, as_of, source_orders):
                 milestone_ref="")], status="Received", exceptions=[], commitment=None, hold=None, disposition=None,
                 disposition_by=None, payment_status="Not payable yet", payment_note=NOTE, received_by=geo["email"],
                 received_name=geo["name"], received_at=stamp, is_synthetic=True))
+    pin_demo_baseline(data, as_of)
+
+
+BASELINE_CASE = "ZF-2025-0031"
+BASELINE_HANDOFF_AGE_DAYS = 5
+BASELINE_HANDOFF_WINDOW_HOURS = 72
+
+
+def pin_demo_baseline(data, as_of):
+    """Pin the capstone demo case (issue 2782) from seed and as-of date only; no-op if the case is absent."""
+    case = next((c for c in data["cases"] if c["id"] == BASELINE_CASE), None)
+    if case is None:
+        return
+    # EPC and Survey present; Design and Consent stay Need.
+    case["documents"] = [d for d in case["documents"] if d["kind"] in ("EPC", "Survey")]
+    for kind in ("EPC", "Survey"):
+        if not any(d["kind"] == kind for d in case["documents"]):
+            raise ValueError(f"{BASELINE_CASE} must hold a generated {kind} document.")
+    # Assessment not done: only a Booked forward Assessment, never an Attended one.
+    case["appointments"] = [a for a in case["appointments"]
+                            if not (a["type"] == "Assessment" and a["outcome"] == "Attended")]
+    if not any(a["type"] == "Assessment" and a["outcome"] == "Booked" for a in case["appointments"]):
+        raise ValueError(f"{BASELINE_CASE} must hold a Booked Assessment.")
+    case["funding_ok"] = False
+    case["decision"] = dict(status="Not yet asked", by=None, at=None)
+    case["waiting_on"] = case["owner"]
+    case["reason"] = "to take the next step"
+    handoff = case.get("handoff")
+    if not handoff or handoff["state"] != "Offered":
+        raise ValueError(f"{BASELINE_CASE} must hold an Offered handoff.")
+    # Overdue and unconfirmed against the demo date: offered five days earlier at 09:00 London time.
+    offered = datetime.combine(as_of - timedelta(days=BASELINE_HANDOFF_AGE_DAYS), time(9, 0), tzinfo=LONDON)
+    handoff.update(from_code=case["owner_code"], from_name=case["owner"], offered_by=case["owner"],
+                   offered_at=offered.isoformat(timespec="minutes"),
+                   due_at=(offered + timedelta(hours=BASELINE_HANDOFF_WINDOW_HOURS)).astimezone(UTC).isoformat(),
+                   answered_at=None, answer_note="")
 
 
 # Lifecycle states that would record a person's or a funder's outcome are deferred, never invented.
