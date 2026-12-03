@@ -14,6 +14,13 @@ Published title: *Everything but the Software: Stable Retention, Missing Feature
 or measured readership. The manuscript, results and historical revision
 records are unchanged by this status update.
 
+The same preprint is also listed on
+[alphaXiv](https://www.alphaxiv.org/abs/2611.38898), an open discussion layer
+for arXiv papers, where it carries the title, abstract and PDF and shows the
+submission date of 28 November 2026. The page was checked on 4 December 2026.
+That is a second public place where readers outside the cohort can find and
+discuss it; it records no readership, comments or citations.
+
 ## Final editorial pass, 26 November
 
 The [revision record](./anc/revision-report.md#final-arxiv-release-pass-26-november)
