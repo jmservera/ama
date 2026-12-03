@@ -10,8 +10,8 @@ Usage (from an environment with the src projects installed):
     python tools/demo_consent_mix.py select-readings HOME_ID...  # cohort whose granted homes alone
                                                             # cover half of all homes (issue 2191);
                                                             # the granted count goes to stderr
-    python tools/demo_consent_mix.py plan [--granted N] HOME_ID...   # print the plan, no writes
-    python tools/demo_consent_mix.py apply [--granted N] HOME_ID...  # SensorConsumer.configure
+    python tools/demo_consent_mix.py plan [--granted N] [--window-days D] HOME_ID...   # print the plan, no writes
+    python tools/demo_consent_mix.py apply [--granted N] [--window-days D] HOME_ID...  # SensorConsumer.configure
     python tools/demo_consent_mix.py control OWNER REF HOME_ID...   # control.json to stdout
 """
 
@@ -79,7 +79,10 @@ def select_reading_cohort(
 
 
 def plan(
-    home_ids: list[str], now: datetime, granted: int | None = None
+    home_ids: list[str],
+    now: datetime,
+    granted: int | None = None,
+    window_days: int = WINDOW_DAYS,
 ) -> tuple[ExercisePolicy, list[SensorControl], list[str]]:
     """Split the cohort between granted and declined, spread so any slice keeps the mix.
 
@@ -92,7 +95,7 @@ def plan(
         raise ValueError("COHORT_INVALID")
     slot = now.replace(minute=now.minute - now.minute % 5, second=0, microsecond=0)
     start = (slot - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    end = (slot + timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    end = (slot + timedelta(days=window_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     policy = ExercisePolicy(
         window_start=start,
         window_end=end,
@@ -145,11 +148,11 @@ def control_document(
     }
 
 
-def apply(home_ids: list[str], granted: int | None = None) -> None:
+def apply(home_ids: list[str], granted: int | None = None, window_days: int = WINDOW_DAYS) -> None:
     from zava_forward.core.sensor_consumer import SensorConsumer
     from zava_forward.core.sensor_sql import SensorMssqlConnector
 
-    policy, controls, _ = plan(home_ids, datetime.now(UTC), granted)
+    policy, controls, _ = plan(home_ids, datetime.now(UTC), granted, window_days)
     SensorConsumer(SensorMssqlConnector(os.environ)).configure(policy, controls)
 
 
@@ -176,18 +179,22 @@ def main(argv: list[str]) -> int:
         print(json.dumps(control_document(rest[0], rest[1], rest[2:], now)))
         return 0
     if mode in ("plan", "apply") and rest:
-        granted = None
-        if rest[0] == "--granted" and len(rest) > 2 and rest[1].isdigit():
-            granted, rest = int(rest[1]), rest[2:]
+        granted, window_days = None, WINDOW_DAYS
+        while len(rest) > 2 and rest[0] in ("--granted", "--window-days") and rest[1].isdigit():
+            if rest[0] == "--granted":
+                granted = int(rest[1])
+            else:
+                window_days = int(rest[1])
+            rest = rest[2:]
         try:
-            _, controls, _ = plan(rest, now, granted)
+            _, controls, _ = plan(rest, now, granted, window_days)
         except ValueError as error:
             print(error, file=sys.stderr)
             return 2
         for c in controls:
             print(c.home_id, c.sensor_id, c.consent)
         if mode == "apply":
-            apply(rest, granted)
+            apply(rest, granted, window_days)
             print("configured", len(controls))
         return 0
     print(__doc__)

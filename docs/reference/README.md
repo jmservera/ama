@@ -33,6 +33,10 @@ unperformed live smoke are explicit.
 The pilot covers Employee advisory lenses only;
 specialist-worker quality and broader acceptance remain unmeasured.
 
+The [demo baseline specification](../capstone/demo/demo-baseline.md) (issue 2781)
+lists every entity, field and value the demo must hold on 14 December, with
+its [evidence note](./research/issue-2781-live-2026-12-03.md).
+
 The 2 December AI grounding update to the capstone pitch and demo adds the
 [AI-forward runbook flow](../capstone/demo/runbook.md#ai-forward-flow-on-zf-2025-0031-2-december)
 (law store questions, opening the cited document, the Decision 1.1 gap check,
@@ -2018,6 +2022,7 @@ or infra acceptance claimed.
 | [Issue 2739 General chat trace identity (#2739)](./research/issue-2739-general-trace-2026-12-02.md) | Live App Insights query, span attribute eviction root cause, fix and tests; live post-fix trace unproven |
 | [Issue 2701 demo profile gates (#2701)](./research/issue-2701-demo-bypassed-gates.md) | Gates that blocked demo features, demo release admission with a named placeholder owner, bypass table with post-demo customer decisions |
 | [Issue 2600 post-deploy live re-check (#2600)](./research/issue-2600-live-postdeploy-2026-12-01.md) | Quarantine fix deployed on 0000271; funding draft and Read with AI show model text; briefing withheld by role; priority fails validation; spans; per-criterion table |
+| [Issue 2785 grant-blocked figure (#2785)](./research/issue-2785-grant-blocked-figure-2026-12-03.md) | Definition, local evidence and per-criterion table for the "GBP X of grant blocked by N homes" tile (synthetic) |
 | [Issue 2600 priority validation class and live re-check, round 2 (#2600)](./research/issue-2600-live-round2-2026-12-01.md) | Revision 0000284 re-check, priority rejection has no content-free cause, new `validation_failure` code, per-criterion table |
 | [Issue 2600 priority citation defect and live re-check, round 3 (#2600)](./research/issue-2600-live-round3-2026-12-01.md) | Live `no_cited_items` on revision 0000290, priority prompt lacked citable labels, local fix, per-criterion table |
 | [Issue 2310 anonymous API 401 on revision 0000072 (#2310)](./research/issue-2310-live-2026-11-25-r72.md) | Code and tests pass; live browser-style API calls get 302 from platform auth; per-criterion table |
@@ -2738,3 +2743,5 @@ The [issue 2741 live round 2 note](./research/issue-2741-live-r2-2026-12-03.md) 
 The [issue 2736 live verification note](./research/issue-2736-live-verify2-2026-12-03.md) records the live check of demo revision 0000314 (case chat withholds, App Insights spans, staff grounding 0 of 6), the local fallback and limitation fixes, and a per-criterion table.
 
 The [issue 2736 revision 0000315 note](./research/issue-2736-live-verify3-2026-12-03.md) records the live re-check (case chat withholds persist, Read saved document works, staff grounding 0 of 6), the isolation-withheld mechanism and a log-only gate diagnostic, with isolation unchanged.
+
+The [issue 2783 demo baseline reset note](./research/issue-2783-demo-baseline-reset-live-2026-12-03.md) records the reset script, its read-only live dry run on the demo deployment, the drift found and a per-criterion proven/unproven table.

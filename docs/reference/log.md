@@ -16234,3 +16234,21 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2737-live-verify-r324-2026-12-03.md](./research/issue-2737-live-verify-r324-2026-12-03.md) with its evidence folder: live check of the isolation-reason fix (#2774), a staff grounding rerun (1 of 6 against a 2 of 6 baseline), multi-agent and safety question withhold reasons, App Insights spans and a per-criterion table.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2781 demo baseline specification
+
+* Added [demo-baseline.md](../capstone/demo/demo-baseline.md) and the evidence note [issue-2781-live-2026-12-03.md](./research/issue-2781-live-2026-12-03.md) with a read-only probe and result summary.
+* Updated the index and linked the spec from the demo runbook.
+## [2026-12-03] add | Issue 2782 baseline fix for ZF-2025-0031
+
+* Added [baseline-fix-2026-12-03.md](../capstone/demo/baseline-fix-2026-12-03.md) with the before and after of the generator pin and document seed fix, plus the replay script under `research/issue-2782-baseline-fix-2026-12-03/`. The baseline spec (issue 2781) was absent; assumptions are in the RPI research note.
+## [2026-12-03] add | Issue 2783 demo baseline reset
+
+* Added [issue-2783-demo-baseline-reset-live-2026-12-03.md](./research/issue-2783-demo-baseline-reset-live-2026-12-03.md): read-only live dry run, drift found, per-criterion table.
+## [2026-12-03] add | Issue 2784 demo baseline checker
+
+* Added [issue-2784-live-2026-12-03.md](./research/issue-2784-live-2026-12-03.md) with its live output: read-only baseline check, assumptions and per-criterion table.
+## [2026-12-03] add | Issue 2785 grant-blocked figure
+
+* Added [issue-2785-grant-blocked-figure-2026-12-03.md](./research/issue-2785-grant-blocked-figure-2026-12-03.md): definition, local evidence and per-criterion table.
+* Updated the index.

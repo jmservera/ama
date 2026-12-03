@@ -1,0 +1,8 @@
+{"read_at":"2026-12-03T11:30Z","method":"GET only, staff session, counts and case ids",
+"stats":{"open":443,"long":71},"counts_mine":133,
+"ZF-2025-0031":{"stage":"Waiting for block programme","days_in_stage":212,"owner":"Aadi Kapoor","waiting_on":"Helen Marsden","checklist":{"EPC":true,"Survey":true,"Design":true,"Consent":true},"funding_status":"Draft ready","funding_route":"Not decided","handoff":{"state":"Offered","to":"Miguel Garcia","due_at":"2026-10-16T08:00+00:00","answered_at":null,"accountable_owner":"Aadi Kapoor"},"sensors":{"state":"consent-withheld","readings":0}},
+"ZF-2025-0029":{"stage":"Contact paused","sensors":{"state":"ok","freshness":"stale","age_seconds":1743,"readings":12}},
+"ZF-2025-0030":{"owner":"Aadi Kapoor","sensors":{"state":"ok","freshness":"stale","age_seconds":1742,"readings":12},"checklist_consent":false},
+"ZF-2025-0355":{"stage":"Quality check","sensors":{"state":"ok","freshness":"stale","age_seconds":2342,"readings":12}},
+"proposals_first_page":{"count":50,"ZF-2025-0031":[{"capability":"quality-evidence"}]},
+"endpoints_not_found":["/api/law","/api/assistants/releases"]}
