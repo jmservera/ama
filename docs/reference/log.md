@@ -16194,3 +16194,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2736-withhold-diag-2026-12-03.md](./research/issue-2736-withhold-diag-2026-12-03.md): live SG-005 probe on revision 0000321, the content-free withhold diagnostic, typed reference metadata on regulatory citations and the per-criterion table.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2736 isolation gate collision on an ordinary upload reason
+
+* Added [issue-2736-isolation-reason-2026-12-03.md](./research/issue-2736-isolation-reason-2026-12-03.md): cause of the live isolation-withheld regression, the one-word upload reason skip and the per-criterion table.
+* Updated the index.
