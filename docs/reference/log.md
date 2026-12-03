@@ -16184,3 +16184,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2736-alert503-2026-12-03.md](./research/issue-2736-alert503-2026-12-03.md): the SQL write-lock timeout behind the 15 s alert 503 triplets, the fix and the per-criterion table.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2736 live verification of revision 0000320
+
+* Added [issue-2736-live-verify8-2026-12-03.md](./research/issue-2736-live-verify8-2026-12-03.md) with screenshots: alert 503 no longer seen on case pages, chat, briefing, saved-document and span checks, the read-first fix for the assistant GET routes, and the per-criterion table.
+* Updated the index.
