@@ -16261,3 +16261,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue 2773 r2 note](./research/2026-12-03-issue-2773-live-r2.md) with its evidence folder: two further live evaluations, remaining isolation withholds, local provenance-label fix and a per-criterion table.
 * Updated the index, including the first-pass note.
+## [2026-12-03] add | Issue 2786 runbook Reset and check
+
+* Added the Reset and check section, the exact opening line and the resident draft Send beat to the capstone demo runbook; regenerated the speaker script through its builder and refreshed the validation hashes.
+* Added [issue-2786-live-2026-12-03.md](./research/issue-2786-live-2026-12-03.md) with the live check, reset dry run, owner decisions and per-criterion table, and a full-cycle section in the baseline report.
