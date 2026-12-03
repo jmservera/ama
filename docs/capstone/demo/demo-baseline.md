@@ -134,3 +134,15 @@ X = count(c in N if not {Design, Consent} <= {d.kind for d in c.documents})
 * Use compensating versioned changes and the repository tools (`demo_consent_mix`, `demo_handoff_due_seed`, `demo_document_seed`), each with its `inspect|apply|revert` pattern. Do not edit rows by hand.
 * Print counts and case ids only.
 * A reset that cannot restore a field states why; it does not weaken the requirement.
+
+## Expiry extension (owner decision, 2026-12-03)
+
+The owner approved extending every demo expiry to the end of December 2028 so the demo can run again after 14 December. Applied on the live demo SQL on 2026-12-03 and confirmed by read-back:
+
+| Item | Value now |
+| --- | --- |
+| Sensor consent controls (20 homes, 10 granted, 10 declined) | Window ends 2029-01-01T15:00Z |
+| `assistant_allowance` rows | 2028-12-31T23:59:59Z |
+| Active `assistant_releases` records, including `DEMO-PROFILE-RELEASE-2701` | 2028-12-31T23:59:59Z (call and token limits unchanged) |
+
+This supersedes the earlier rule not to re-issue the release. The reset dry run on 2026-12-03 reported no pending changes for ZF-2025-0029, 0030, 0031 and 0355.
