@@ -2,18 +2,18 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-03T14:12:56+00:00",
-  "commit": "298956f74b2ddea04790c9cbe6e02c23e57f8db0",
+  "scored_at": "2026-12-03T14:37:13+00:00",
+  "commit": "c1e72744c1ea194e195a6bf7f02128b95a032bac",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47122219377",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47126534548",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
     "solution-code": "1396dd812e61b9e3fcb18a5b390a3f32571ebf18b8a48ec6502183d9ef33d31a",
     "infrastructure": "c26b214b178d04740069a278a7c262ce37aa1d3ef87aa6ab7d9357cced9c52f9",
-    "capstone-deck": "b3b999273789d72f0876f4698f92a4f170b59985b2e0715e30d84a77f798d98f",
-    "pitch": "b8cee2c743e1ae227c3cefc1ec0ea734f0d8f95e4945934da973f292076e2dec",
+    "capstone-deck": "3e5f6acf803aac10e203f54a91434104bc0eba70071aee8444d676e2fc095195",
+    "pitch": "c4b42e2e7c050348d2a8b4a48f1bcc814e77235efb158ee4c9241074967f5789",
     "thought-leadership": "1726404cd38aece7d05e857ddbcfd1fb818eac16f8893141e0810496a924ed0a"
   },
   "total": 84,
@@ -121,8 +121,11 @@
     },
     "B6": {
       "score": 4,
-      "evidence": [],
-      "rationale": "Open criterion reassessed. Capstone deck and pitch files are absent from this diff (code-only PR narrowing an isolation withhold rule), so no new readiness evidence exists. Good (4) unchanged from baseline."
+      "evidence": [
+        "docs/capstone/pitch/README.md:49-81",
+        "docs/capstone/demo/runbook.md:34-90"
+      ],
+      "rationale": "This diff touches deck/pitch (64-page renumbering, custom-show route, tokenomics placement, retimed demo). Slides/notes stay navigable with consistent cross-references; no new overload or missing-navigation defect introduced. Good (4) unchanged."
     },
     "B7": {
       "score": 5,
