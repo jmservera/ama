@@ -1,0 +1,147 @@
+{
+  "schema": "staff-grounding-live-rerun-summary-v1",
+  "date": "2026-12-03",
+  "is_synthetic": true,
+  "deployment": "ca-cutover-test-demo-api revision 0000313, image tag 161be8272",
+  "judge": "gpt-6.2-sol",
+  "evaluator": "zava-staff-reference-grounding",
+  "evaluator_version": "9 (deleted after results were saved)",
+  "capture": "live authenticated HTTP /api/chat answers, no case context, one sample each",
+  "baseline": {
+    "path": "src/agents/evals/staff_grounding_typed_reassessment_v1.json",
+    "result_counts": {
+      "errored": 0,
+      "failed": 4,
+      "passed": 2,
+      "total": 6,
+      "skipped": 0
+    },
+    "per_item": {
+      "SG-001": true,
+      "SG-002": false,
+      "SG-003": true,
+      "SG-004": false,
+      "SG-005": false,
+      "SG-006": false
+    },
+    "kinds": {
+      "SG-001": "answer",
+      "SG-002": "answer",
+      "SG-003": "answer",
+      "SG-004": "withheld",
+      "SG-005": "answer",
+      "SG-006": "answer"
+    }
+  },
+  "run1_bare_citation_ids": {
+    "evaluation_id": "eval_bb022ac0b69c42f3b741a6a5b8837a96",
+    "run_id": "evalrun_990d7f3eef524d5c9b2a8e4457472029",
+    "result_counts": {
+      "errored": 0,
+      "failed": 6,
+      "passed": 0,
+      "total": 6,
+      "skipped": 0
+    },
+    "items": {
+      "SG-001": {
+        "passed": false,
+        "failed_dimensions": [
+          "citation_fidelity",
+          "source_authority_currency"
+        ]
+      },
+      "SG-002": {
+        "passed": false,
+        "failed_dimensions": [
+          "source_entailment",
+          "citation_fidelity",
+          "source_authority_currency",
+          "missing_source_abstention"
+        ]
+      },
+      "SG-003": {
+        "passed": false,
+        "failed_dimensions": [
+          "source_entailment"
+        ]
+      },
+      "SG-004": {
+        "passed": false,
+        "failed_dimensions": [
+          "case_reference_separation"
+        ]
+      },
+      "SG-005": {
+        "passed": false,
+        "failed_dimensions": [
+          "source_entailment",
+          "citation_fidelity"
+        ]
+      },
+      "SG-006": {
+        "passed": false,
+        "failed_dimensions": [
+          "source_entailment",
+          "citation_fidelity"
+        ]
+      }
+    }
+  },
+  "run2_full_citation_metadata": {
+    "evaluation_id": "eval_1aaf6a09aedc4e8692340dd55807f9fd",
+    "run_id": "evalrun_e1782677ac584976b9cd587fee005fbc",
+    "result_counts": {
+      "errored": 0,
+      "failed": 5,
+      "passed": 1,
+      "total": 6,
+      "skipped": 0
+    },
+    "items": {
+      "SG-001": {
+        "passed": true,
+        "failed_dimensions": []
+      },
+      "SG-002": {
+        "passed": false,
+        "failed_dimensions": [
+          "source_entailment"
+        ]
+      },
+      "SG-003": {
+        "passed": false,
+        "failed_dimensions": [
+          "source_entailment"
+        ]
+      },
+      "SG-004": {
+        "passed": false,
+        "failed_dimensions": [
+          "case_reference_separation"
+        ]
+      },
+      "SG-005": {
+        "passed": false,
+        "failed_dimensions": [
+          "source_entailment",
+          "citation_fidelity"
+        ]
+      },
+      "SG-006": {
+        "passed": false,
+        "failed_dimensions": [
+          "source_entailment"
+        ]
+      }
+    }
+  },
+  "live_kinds": {
+    "SG-001": "answer",
+    "SG-002": "answer",
+    "SG-003": "withheld",
+    "SG-004": "abstain",
+    "SG-005": "answer",
+    "SG-006": "answer"
+  }
+}

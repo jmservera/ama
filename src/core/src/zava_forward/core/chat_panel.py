@@ -416,7 +416,7 @@ ACTION_CLAIM = re.compile(
     re.I,
 )
 STATUS_CLAIM = re.compile(
-    r"\b(?:secur(?:ed|e)|funded|approved|complete[d]?|compliant|passed|cleared|verified"
+    r"\b(?:secur(?:ed|e)|funded|approved|complete[d]?(?!\s+details\b)|compliant|passed|cleared|verified"
     r"|certified|safe|signed|consented|resolved|accepted|confirmed|guaranteed)\b|(?<![\w.])(?P<lead>[-+\u2212])?(?:(?:gbp|usd|eur)\s?|[£$€])?(?P<num>[-+\u2212]?(?:\d+(?:[.,]\d+)*|\.\d+)(?:e[+-]\d+)?[^\W_]*)",
     re.I,
 )
@@ -768,13 +768,21 @@ PARTIAL_REFERENCE_LIMITATION = re.compile(
 )
 
 
+STANDARD_NAME = re.compile(r"\b[A-Z]{2,}[ -]?(\d{3,5})\b")
+
+
 def unsupported_claims(
-    answer: str, cited: list[str], *, partial_reference: bool = False
+    answer: str, cited: list[str], *, partial_reference: bool = False, question: str = ""
 ) -> list[str]:
-    """Unsupported lexical claims, with a cited-partial-source-only limitation exception."""
+    """Unsupported lexical claims, with a cited-partial-source-only limitation exception.
+
+    The digits of a standard the question itself names (for example PAS 2035) are a label the
+    answer echoes, not a stated figure.
+    """
     support: set[str] = set()
     for source in cited:
         support |= claim_tokens(source)
+    support |= set(STANDARD_NAME.findall(question))
     if partial_reference:
         answer = PARTIAL_REFERENCE_LIMITATION.sub(r"\1\2", normalise_policy_text(answer))
     return sorted(claim_tokens(answer) - support)
@@ -1580,6 +1588,7 @@ class ChatPanel:
                 if self.references is not None
                 else None
             )
+            reference_query = masked
             if (
                 self.references is not None
                 and reference_bundle is not None
@@ -1587,6 +1596,7 @@ class ChatPanel:
                 and (not isinstance(skill, str) or skill == GENERAL)
             ):
                 # A question with no matching terms still offers the topic's own documents.
+                reference_query = ""
                 reference_bundle = self.references(skill if isinstance(skill, str) else GENERAL, "")
             if reference_bundle is not None:
                 sources = {**sources, **citation_sources(reference_bundle)}
@@ -1739,7 +1749,7 @@ class ChatPanel:
             if reference_bundle is not None:
                 assert self.references is not None
                 current_bundle = self.references(
-                    skill if isinstance(skill, str) else GENERAL, masked
+                    skill if isinstance(skill, str) else GENERAL, reference_query
                 )
                 current_sources = {**current_sources, **citation_sources(current_bundle)}
                 if current_bundle != reference_bundle:
@@ -1828,6 +1838,7 @@ class ChatPanel:
                                             for source in reference_bundle["sources"]
                                         )
                                     ),
+                                    question=masked,
                                 )
                             }
                         )
