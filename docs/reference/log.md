@@ -16301,3 +16301,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2770-live-r2-2026-12-03.md](./research/issue-2770-live-r2-2026-12-03.md) with probe scripts, outputs and a screenshot: gates unchanged on revision 329, per-criterion table.
 * Updated the index.
+
+## [2026-12-03] update | Capstone panel feedback (version 3c)
+
+* Updated the 65-page capstone deck, the 17-slide route (12:30 plus a 0:30 buffer), the runbook and the [3 December review](../capstone/source/review-2026-12-03.md): honest AI wording for the sponsor and contractor, a delivery-history page with refreshed counts, icons on the autonomy page, a cost-by-service page with pilot and production forecasts, a concrete pilot proposal for the panel to confirm, and layout fixes on three pages.
+* Added the decisions still open before 14 December, with options, to the review.
+

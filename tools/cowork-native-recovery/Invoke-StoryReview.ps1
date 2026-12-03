@@ -184,6 +184,14 @@ function Add-NativeShape {
             $Adjustment.SetAttribute('fmla', 'val 10000')
             [void]$Shape.SelectSingleNode('p:spPr/a:prstGeom/a:avLst', $Namespaces).AppendChild($Adjustment)
         }
+        if ($Element.geometry -eq 'roundRect' -and $null -ne $Element.radius) {
+            $Radius = [double]$Element.radius
+            if ([double]::IsNaN($Radius) -or [double]::IsInfinity($Radius) -or $Radius -lt 0 -or $Radius -gt 0.5) { throw "Invalid corner radius: $($Element.key)" }
+            $Adjustment = $Document.CreateElement('a', 'gd', $Namespaces.LookupNamespace('a'))
+            $Adjustment.SetAttribute('name', 'adj')
+            $Adjustment.SetAttribute('fmla', "val $([int][Math]::Round([Math]::Min(50000, $Radius / [Math]::Min($Box[2], $Box[3]) * 100000)))")
+            [void]$Shape.SelectSingleNode('p:spPr/a:prstGeom/a:avLst', $Namespaces).AppendChild($Adjustment)
+        }
         if ($Element.geometry -eq 'pie') {
             $Angles = @($Element.angles)
             if ($Angles.Count -ne 2 -or $Angles[0] -eq $Angles[1] -or

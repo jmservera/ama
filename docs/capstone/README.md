@@ -8,20 +8,21 @@ ms.topic: how-to
 ## Start Here
 
 Use the current Cowork v2 presentation and select its "Demo-first pitch"
-custom show. Its 16 selected slides establish the stakes, show who the product
+custom show. Its 17 selected slides establish the stakes, show who the product
 serves and compare the options before the employee-site demo at 03:10-05:00,
-then trace one demo question end to end and show how the answers are measured.
-Planned content finishes at 12:40, followed by a 0:20 buffer and at least 2:00
+then trace one demo question end to end, show how the answers are measured
+and state what it costs with a concrete pilot proposal for the panel to confirm.
+Planned content finishes at 12:30, followed by a 0:30 buffer and at least 2:00
 for questions within the working
 15-minute allocation. Confirm that allocation within the 60-minute calendar
 block; it is not a confirmed speaking slot.
-The full 64-page deck and PDF remain the source-backed reference package. Eight
-pages were added, so later pages moved and the Q&A index on page 33 carries the
+The full 65-page deck and PDF remain the source-backed reference package. Nine
+pages were added, so later pages moved and the Q&A index on page 34 carries the
 new numbers: who we built for, with Aadi Kapoor's portrait and icons (page 5), a
-chip-free options copy (page 6), a chip-free value copy (page 24), one question
-end to end (page 30), how the answers are measured (page 31), and at the end a
-resilience table (page 62), a how-it-was-built page (page 63) and the evaluation
-runs (page 64). Pages 7 and 8 now call the EPC C aim an objective and keep
+chip-free options copy (page 6), what it costs, by service, for the pilot and for production (page 24), a chip-free
+value copy (page 25), one question end to end (page 31), how the answers are
+measured (page 32), and at the end a resilience table (page 63), a
+how-it-was-built page (page 64) and the evaluation runs (page 65). Pages 7 and 8 now call the EPC C aim an objective and keep
 "forecast" for the 15,600-home workload. Model names follow the deployed
 models. To give the panel a PDF in speaking order, export the custom show.
 B28 is now part of the [manifest](./source/slides.json) and builder, so a
@@ -43,7 +44,7 @@ two-minute question reserve on the full secondary show.
 | Work | Current material |
 | --- | --- |
 | Present or review | [PowerPoint](./deck/zava-forward-cowork-v2-draft.pptx) and [matching PDF](./deck/zava-forward-cowork-v2-draft.pdf) |
-| Edit and rebuild | [Source guide](./source/README.md), [64-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
+| Edit and rebuild | [Source guide](./source/README.md), [65-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
 | Find image inputs and provenance | [Asset catalog](./source/assets/catalog.json), [retained media](./source/assets/media/) and [official Fabric/Power BI sources](./source/assets/official/README.md) |
 | Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) |
 | Prepare the demo | [Employee-led demo script](./demo/runbook.md): portfolio-to-home wow prerequisite, count-free fallback, brief AI/rules receipt and return to the owned action. Use the 1:50 panel cut or separately confirmed twelve-minute extended route; injection and resident role-play remain conditional |
@@ -76,7 +77,7 @@ No faster retrofit, grant award or resident saving is claimed.
 ## What To Keep
 
 Keep the complete source package and its builder dependencies. The JSON covers
-all 64 slide records and notes; the pinned 54-slide native baseline owns unchanged
+all 65 slide records and notes; the pinned 54-slide native baseline owns unchanged
 layouts, relationships, themes and embedded graphics. JSON alone does not
 reconstruct those native designs. Keep the 36 captured media inputs and the
 two official future-roadmap icons, each with original SVG and PNG derivative,

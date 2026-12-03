@@ -155,7 +155,7 @@ try {
     $NS.AddNamespace('p14', 'http://schemas.microsoft.com/office/powerpoint/2010/main')
     $Ids = @($After.SelectNodes('/p:presentation/p:sldIdLst/p:sldId', $NS))
     $OfficeRelationships = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
-    $SectionExpected = @{ S11A = '3 · The product'; S24 = '1 · The challenge'; S26 = '1 · The challenge'; S27 = '4 · Built to be trusted'; S25 = '5 · The plan'; S28 = '5 · The plan'
+    $SectionExpected = @{ S11A = '3 · The product'; S24 = '1 · The challenge'; S26 = '1 · The challenge'; S27 = '4 · Built to be trusted'; S29 = '4 · Built to be trusted'; S25 = '5 · The plan'; S28 = '5 · The plan'
         B28 = 'Appendix · questions and answers'; B29 = 'Appendix · questions and answers'; B30 = 'Appendix · questions and answers'; B31 = 'Appendix · questions and answers' }
     $Added = @()
     foreach ($Position in 0..($Ids.Count - 1)) {
@@ -222,7 +222,7 @@ try {
         if (($Jumps -join ',') -cne $ExpectedJumps -or @($IndexPage.SelectNodes('//a:hlinkClick[@*[local-name()=''id'' and contains(., ''rIdJump'')]]', (Get-Namespaces $IndexPage))).Count -ne $IndexLinks.Count) {
             throw 'Index rows must link to the pages their manifest index_links name'
         }
-        $Chipless = @($Definition.slides | Where-Object { $_.code -cin @('S24', 'S25', 'S26', 'S27', 'S28') } | ForEach-Object { [int]$_.part_number })
+        $Chipless = @($Definition.slides | Where-Object { $_.code -cin @('S24', 'S25', 'S26', 'S27', 'S28', 'S29') } | ForEach-Object { [int]$_.part_number })
         foreach ($Number in 57..$Definition.slide_count) {
             $Page = Get-PartDocument $Candidate "ppt/slides/slide$Number.xml"
             $Namespace = Get-Namespaces $Page

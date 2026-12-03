@@ -31,15 +31,15 @@ after the controls page but is not a new clickable entry on the dense legacy QX 
 Use its direct page number or the custom show. Do not edit the generated PPTX
 to add it again.
 
-Eight pages were added in version 3 as parts 57-64, each with its own slide and
+Nine pages were added in versions 3 and 3c as parts 57-65, each with its own slide and
 notes parts. Their position is the position of their record in `slides.json`:
 part 57 (who we built for) follows part 4, part 59 (options copy) follows it,
 part 60 (value copy) follows part 20, part 58 (one question) follows part 25,
-part 63 (how the answers are measured) follows part 58, and parts 61, 62 and 64
+part 63 (how the answers are measured) follows part 58, part 65 (what it costs) follows part 23 (UK GDPR), and parts 61, 62 and 64
 (resilience, how it was built, evaluation runs) close the deck. A record gives `baseline_number` 54 (native
 frame) or 28 (a text copy of the options page) and may list `drop_ids` to remove
 template shapes and `index_links` to link text rows to pages. The spoken pages
-(5, 6, 24, 30 and 31) carry no navigation chips; the appendix pages 62, 63 and 64 keep
+(5, 6, 24, 25, 31 and 32) carry no navigation chips; the appendix pages 63, 64 and 65 keep
 only the return and index chips. To move or add a page, reorder or add a record
 and rebuild: baseline parts must stay in their baseline order, and the guards
 check each added page's position and section.
@@ -133,7 +133,7 @@ template. Existing parts 1-54 keep their names, IDs, actions and destinations;
 new part 55 uses template 12. Schema 3 additionally supports only the declared native B28 appendix and the
 validated demo-first route, not arbitrary templates or a new baseline pin.
 
-The full reference story is pages 1-32, QX is page 33, and B01-B28 are pages 34-61.
+The full reference story is pages 1-33, QX is page 34, B01-B27 are pages 35-61 and B28 is page 62.
 Original pages 15-59 keep their codes; later insertions move their physical positions, which the builder maps.
 The native product section includes the new slide. Original `TIMING` lines
 remain source provenance; `CURRENT ROUTE TIMING` adds the operative 45-second
@@ -239,9 +239,9 @@ receipt together. The receipt records current checks, not inherited metrics
 or acceptance from earlier reviews. Native PowerPoint and direct keyboard/
 assistive-technology acceptance remain unperformed unless separately evidenced.
 That 16 November revision preserved 55 slides and 108 jumps. The current
-schema adds B28 and pages 5-64 without moving those destinations: 64 slides
+schema adds B28 and pages 5-65 without moving those destinations: 65 slides
 and 120 actions, including the three copied B28 actions, the two return and
-index actions on each of pages 62, 63 and 64 and the three index links on page 33. Preserve the immutable baseline
+index actions on each of pages 63, 64 and 65 and the three index links on page 34. Preserve the immutable baseline
 and all six protected financial records.
 
 The 16 November rebuild also repairs six stale architecture SVG/native catalog

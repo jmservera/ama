@@ -1,20 +1,25 @@
 {
   "source_as_of": "2026-12-03",
   "status": "local-package-and-native-render-verified",
-  "revision": "Product argument before demo; 16-slide route with personas, one traced question and how the answers are measured; objective, forecast and target path labelled; deployed models named; earned autonomy; about GBP 1 per home a year; bounded pilot and reversal test; 64 pages.",
+  "revision": "Product argument before demo; 17-slide route with personas, one traced question, how the answers are measured and a cost page that names the services behind pilot and production forecasts; a concrete pilot proposal for the panel to confirm; objective, forecast and target path labelled; deployed models named; earned autonomy; 65 pages.",
   "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements.",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
-    "slides": 64,
-    "nonempty_notes": 64,
+    "slides": 65,
+    "nonempty_notes": 65,
     "navigation_actions": 120,
-    "package_members": 344,
+    "package_members": 353,
     "baseline_members": 293,
     "added_media_parts": [
+      "ppt/media/icon-assessment.png",
       "ppt/media/icon-building-bank.png",
+      "ppt/media/icon-coordination.png",
+      "ppt/media/icon-funding.png",
       "ppt/media/icon-home.png",
+      "ppt/media/icon-quality.png",
       "ppt/media/icon-shield-checkmark.png",
+      "ppt/media/icon-stock.png",
       "ppt/media/icon-wrench.png",
       "ppt/media/journey-resident.png",
       "ppt/media/persona-aadi-kapoor.png",
@@ -35,6 +40,7 @@
       "ppt/notesSlides/_rels/notesSlide62.xml.rels",
       "ppt/notesSlides/_rels/notesSlide63.xml.rels",
       "ppt/notesSlides/_rels/notesSlide64.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide65.xml.rels",
       "ppt/notesSlides/notesSlide55.xml",
       "ppt/notesSlides/notesSlide56.xml",
       "ppt/notesSlides/notesSlide57.xml",
@@ -45,6 +51,7 @@
       "ppt/notesSlides/notesSlide62.xml",
       "ppt/notesSlides/notesSlide63.xml",
       "ppt/notesSlides/notesSlide64.xml",
+      "ppt/notesSlides/notesSlide65.xml",
       "ppt/slides/_rels/slide55.xml.rels",
       "ppt/slides/_rels/slide56.xml.rels",
       "ppt/slides/_rels/slide57.xml.rels",
@@ -55,6 +62,7 @@
       "ppt/slides/_rels/slide62.xml.rels",
       "ppt/slides/_rels/slide63.xml.rels",
       "ppt/slides/_rels/slide64.xml.rels",
+      "ppt/slides/_rels/slide65.xml.rels",
       "ppt/slides/slide55.xml",
       "ppt/slides/slide56.xml",
       "ppt/slides/slide57.xml",
@@ -64,15 +72,21 @@
       "ppt/slides/slide61.xml",
       "ppt/slides/slide62.xml",
       "ppt/slides/slide63.xml",
-      "ppt/slides/slide64.xml"
+      "ppt/slides/slide64.xml",
+      "ppt/slides/slide65.xml"
     ],
     "changed_members": [
       "[Content_Types].xml",
       "docProps/app.xml",
       "ppt/_rels/presentation.xml.rels",
+      "ppt/media/icon-assessment.png",
       "ppt/media/icon-building-bank.png",
+      "ppt/media/icon-coordination.png",
+      "ppt/media/icon-funding.png",
       "ppt/media/icon-home.png",
+      "ppt/media/icon-quality.png",
       "ppt/media/icon-shield-checkmark.png",
+      "ppt/media/icon-stock.png",
       "ppt/media/icon-wrench.png",
       "ppt/media/journey-resident.png",
       "ppt/media/persona-aadi-kapoor.png",
@@ -91,6 +105,7 @@
       "ppt/notesSlides/_rels/notesSlide62.xml.rels",
       "ppt/notesSlides/_rels/notesSlide63.xml.rels",
       "ppt/notesSlides/_rels/notesSlide64.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide65.xml.rels",
       "ppt/notesSlides/notesSlide1.xml",
       "ppt/notesSlides/notesSlide10.xml",
       "ppt/notesSlides/notesSlide11.xml",
@@ -152,6 +167,7 @@
       "ppt/notesSlides/notesSlide62.xml",
       "ppt/notesSlides/notesSlide63.xml",
       "ppt/notesSlides/notesSlide64.xml",
+      "ppt/notesSlides/notesSlide65.xml",
       "ppt/notesSlides/notesSlide7.xml",
       "ppt/notesSlides/notesSlide8.xml",
       "ppt/notesSlides/notesSlide9.xml",
@@ -159,6 +175,7 @@
       "ppt/presProps.xml",
       "ppt/slides/_rels/slide12.xml.rels",
       "ppt/slides/_rels/slide13.xml.rels",
+      "ppt/slides/_rels/slide16.xml.rels",
       "ppt/slides/_rels/slide23.xml.rels",
       "ppt/slides/_rels/slide27.xml.rels",
       "ppt/slides/_rels/slide37.xml.rels",
@@ -172,6 +189,7 @@
       "ppt/slides/_rels/slide62.xml.rels",
       "ppt/slides/_rels/slide63.xml.rels",
       "ppt/slides/_rels/slide64.xml.rels",
+      "ppt/slides/_rels/slide65.xml.rels",
       "ppt/slides/slide1.xml",
       "ppt/slides/slide10.xml",
       "ppt/slides/slide11.xml",
@@ -233,6 +251,7 @@
       "ppt/slides/slide62.xml",
       "ppt/slides/slide63.xml",
       "ppt/slides/slide64.xml",
+      "ppt/slides/slide65.xml",
       "ppt/slides/slide7.xml",
       "ppt/slides/slide8.xml",
       "ppt/slides/slide9.xml"
@@ -307,24 +326,29 @@
           "say": "People keep the decision. Identity and role checks set what each person can see or change. Models get only permitted evidence under finite limits, and documents are evidence, never instructions. A competent reviewer can check the source and correct or reject before anything reaches a resident. UK GDPR applies; Legal and the Data Protection Officer approve real-data use. Works consent is separate. UK processing is a proposed boundary, not yet attested."
         },
         {
+          "code": "S29",
+          "seconds": 40,
+          "say": "What does it cost? The platform runs for about 357 pounds a month: the database and evidence store, secure networking, three small applications, monitoring and sensor intake. The pilot, 16 weeks over 348 homes, is about 1,400 pounds of technology, up to 4,000 if usage runs high. For all 15,600 homes it is about 9,600 pounds a year, up to 17,900: roughly a pound a home. People, integration and assurance come on top; the pilot sizes them and Finance sets the all-in figure."
+        },
+        {
           "code": "S27",
-          "seconds": 60,
-          "say": "Here is the value test in pounds. About one pound per home a year: the technology scenario is 9,600 to 17,900 pounds a year across 15,600 homes, at twenty tasks per home a year. That is illustrative and excludes integration, people and assurance. At the conditional 3,041-pound grant benchmark, four to six extra successful claims would cover technology cost alone. We have not shown the software creates those claims; the pilot tests it. A UK-only model needs repricing. The rate is the Bank of England table for 1 December: one pound is 1.3028 dollars."
+          "seconds": 30,
+          "say": "Is that worth it? At about a pound a home a year, four to six extra successful claims at the conditional 3,041-pound grant benchmark would cover the technology cost. We have not shown the software creates those claims; the pilot tests it. A UK-only model needs repricing."
         },
         {
           "code": "S14",
-          "seconds": 30,
-          "say": "Now: keep the shared workflow, start from the declared spreadsheet mapping and reconcile one scheme. Next: integrate the housing and repairs systems, then raise autonomy one task at a time on evidence. Later: compare SQL views with Fabric and Power BI. Each step has to earn its operating cost."
+          "seconds": 20,
+          "say": "Now: keep the shared workflow and reconcile one scheme. Next: integrate housing and repairs systems, then raise autonomy one task at a time on evidence. Later: compare SQL views with Fabric and Power BI. Each step earns its operating cost."
         },
         {
           "code": "S08",
-          "seconds": 60,
-          "say": "This slide holds the evidence boundary. We know that the synthetic workflow and dated task and trace results exist. The grounding evaluation reached 21 of 30 after seven tuning runs on one corpus; that is rubric fit, not independent legal accuracy. We assume the retained 15,600-home scenario, the works and conditional grant benchmarks, and the annual task frequency used for cost. None is a measured company outcome. The pilot must prove incremental accepted homes, total effort, grant evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data, professional and operational acceptance are separate decisions. The public preprint, Everything but the Software, found that passing engineering checks did not guarantee a usable product; its coding study does not establish housing benefits."
+          "seconds": 50,
+          "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached 21 of 30 after seven tuning runs on one corpus: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
         },
         {
           "code": "S21",
           "seconds": 80,
-          "say": "I am asking you to sponsor a bounded same-home pilot. Agree the number of homes in one scheme or area, the duration, an all-in pound cost including review effort, and a decision date. Those fields remain placeholders until you choose them. Programme, Finance, Quality, Resident Engagement and Digital each need an accountable owner. Before starting, agree the improvement threshold for accepted homes per week and the four input measures against the same workflow without AI. Protect quality, statutory response and resident choice as stop conditions. If rules match accepted outcomes after the full review effort is counted, retain the simpler route and publish the negative AI finding. The 88-home weekly target is the programme destination; the pilot is a test of contribution, not a promise to reach it in one scheme."
+          "say": "This is a concrete proposal built from our synthetic data, for you to confirm or change. Pilot in Locality B, the former coalfield towns: 348 homes with the most damp reports and the hardest stock. Split them into two arms of 174: the same workflow with and without AI, for 16 weeks from 1 February. At the synthetic baseline each arm completes about 20 accepted homes, so the read is directional. The bar is 30 percent more accepted homes a week with no rise in rework. Technology costs about 1,400 pounds, up to 4,000 if usage runs high; Finance adds people and review time. Decide by 29 January. If rules match AI after review effort, we keep the simpler route."
         },
         {
           "code": "S23",
@@ -332,72 +356,72 @@
           "say": "Sponsor the pilot, resolve the release and control decisions before activation, and return on the agreed date for go, change or stop. Which condition would you change before sponsoring it?"
         }
       ],
-      "buffer_seconds": 20,
+      "buffer_seconds": 30,
       "qa_prep": [
         {
           "question": "Why not hire more people?",
           "answer": "Your challenge is whether staffing would remove the bottleneck more directly. It may: physical delivery and review capacity remain constraints. Test process improvement first and price extra capacity alongside the workflow. Keep AI only if it improves accepted outcomes after review effort.",
-          "reference": "Page 34: three options."
+          "reference": "Page 35: three options."
         },
         {
           "question": "Why not Copilot Studio, Dynamics or a housing product?",
           "answer": "You are asking why custom software is justified. This demonstrator tests case authority, evidence and resident-choice contracts; it is not a procurement result. Compare configuration in the existing housing system, Dynamics or Copilot Studio on those same contracts, integration, recovery, licensing and whole-service cost. Buy or configure if that meets them more cheaply. Digital and Procurement own that fit-gap appraisal.",
-          "reference": "Pages 34-35: options and integration. No vendor bake-off performed."
+          "reference": "Pages 35-36: options and integration. No vendor bake-off performed."
         },
         {
           "question": "Does it replace the housing system?",
           "answer": "You want to avoid another system of record. Integrate first: agree authoritative fields, identities and reconciliation with housing and repairs. A connector or replacement needs discovery and approval; this demo proves neither.",
-          "reference": "Page 35."
+          "reference": "Page 36."
         },
         {
           "question": "Will it double delivery and capture GBP 40m?",
           "answer": "You are asking whether the brief's ambition is proven. It is not. Accepted handovers depend on surveys, contractors, consent, quality and cash as well as administration. Finance must verify eligible claims and measure incremental grant capture; 47.4 million pounds is a conditional scenario, not an award.",
-          "reference": "Pages 41-42."
+          "reference": "Pages 42-43."
         },
         {
           "question": "Can it scale beyond 60,000 homes?",
           "answer": "You are asking about concurrency and throughput, not stored-home count. Sixty thousand is the case scale. I do not have a production capacity result. Digital must load-test peak users, evidence volumes, SQL contention and worker queues, then split workers or resize the bottleneck against measured latency and recovery targets.",
-          "reference": "Page 43: architecture; performance remains unmeasured."
+          "reference": "Page 44: architecture; performance remains unmeasured."
         },
         {
           "question": "What fails and how does it recover?",
           "answer": "Your concern is service continuity when AI or Azure fails. A failed or withheld answer cannot approve a case; the owned manual and independent safety routes remain. Use correlated traces to diagnose task failure and a controlled rollback for a bad image. Restart evidence is narrower than a tested restore: a full recovery drill remains a release requirement.",
-          "reference": "Page 49."
+          "reference": "Page 50."
         },
         {
           "question": "Why Container Apps rather than AKS?",
           "answer": "You are asking what cluster control would buy us. Container Apps fits the current HTTP service and bounded workers without operating Kubernetes. Choose AKS if a measured networking, scheduling or runtime requirement needs that control and justifies its operating cost. Home count alone does not establish that need.",
-          "reference": "Pages 14 and 43."
+          "reference": "Pages 14 and 44."
         },
         {
           "question": "Can data leave the UK?",
           "answer": "You want the actual processing boundary, not the endpoint address. The demo retains Global and Sweden options. The proposed real-data target is UK application, storage and Standard-model inference, with identity, provider access, monitoring and backups checked separately. Legal and the DPO must approve the data map and terms.",
-          "reference": "Page 55."
+          "reference": "Page 56."
         },
         {
           "question": "What happens to a prompt-injection document?",
           "answer": "Your concern is that an evidence file could instruct the model to approve funding. Documents are untrusted data; model output has no grant-approval authority and still faces source and human checks. I would only show the planted-instruction example after a passing scoped dry run. That dry run has not been performed for this revision.",
-          "reference": "Page 54; runbook conditional backup."
+          "reference": "Page 55; runbook conditional backup."
         },
         {
           "question": "Is it really agentic?",
           "answer": "You are challenging the gap between automatic preparation and autonomous action. That distinction is fair. Specialists prepare bounded proposals; deterministic workflow owns state and people own consequential decisions. Some requested level three task breadth is incomplete; Quality has a source-coded proactive flag contract, not demonstrated autonomous acceptance. The ladder names the evidence needed to expand authority.",
-          "reference": "Pages 36 and 47."
+          "reference": "Pages 37 and 48."
         },
         {
           "question": "What do you not know yet?",
           "answer": "I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.",
-          "reference": "Page 11: know / assume / prove; page 28: pilot parameters."
+          "reference": "Page 11: know / assume / prove; page 29: pilot parameters."
         },
         {
           "question": "What happens when a service fails?",
           "answer": "Each service has a failure mode, an effect on the case and a recovery the repository supports. Models and stale readings fall back to rules and the manual route; SQL, storage and Key Vault have backup and soft-delete settings, some of them options that are off by default. We have not run a full restore drill, and we claim no recovery objective.",
-          "reference": "Page 62 and page 49"
+          "reference": "Page 63 and page 50"
         },
         {
           "question": "How was this built, and can you trust it?",
           "answer": "The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.",
-          "reference": "Page 63, page 9 and page 12"
+          "reference": "Page 64, page 9 and page 12"
         }
       ]
     },
@@ -408,29 +432,29 @@
     ],
     "cost_financial_evidence_preserved": true,
     "approved_cost_status_updates": [
-      25,
-      58
+      26,
+      59
     ],
     "cost_navigation_label_updates": [
-      38,
-      42,
-      58
+      39,
+      43,
+      59
     ],
     "cost_note_calculations_preserved": true,
     "cost_note_navigation_and_route_updates": [
       8,
       13,
-      38,
-      42
+      39,
+      43
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "671bd5f0373813cab46db4f8cb81f137e6160595100bf5d9e5d50d7decfbd238",
+    "candidate_sha256": "b44c34520c8eec9e3535abc2d547393146678dbead1b04cdaadf05ed44d59608",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "9d5fa4978b2d6a684b69f7e483cfa279c8595b6cca546ea542dc8df15f57f5a3",
-    "asset_catalog_sha256": "6afd927f48b1ac2c405f074066787b25327564963dee31882a6429a008aa2553",
-    "builder_sha256": "20bc792a472a064421934c358bae2ef7bf5e716b63527abdf34ce20a6fd5fb79",
-    "native_helper_sha256": "f7826bd488cd705173df7d697a519364d37c6c05104b1dfe253a7d52182a88c6"
+    "manifest_sha256": "b83767992847bf5fcfd3807322a56e50880490085b70e79c1d1ab46254dd5774",
+    "asset_catalog_sha256": "553577214b9343aeb887e0f61f6c258bde0cb897846c31c6a4c9bae3587b3b24",
+    "builder_sha256": "fa5696b3427c097ed27d8c499a2b6334de2b9bf19efe5ad757055d92d811ef91",
+    "native_helper_sha256": "1aa8b71426b6bee0641f1f053e5ea8673c519ae862749e09afa18c2f4702881f"
   },
   "source_verification": {
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
@@ -439,21 +463,21 @@
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "671bd5f0373813cab46db4f8cb81f137e6160595100bf5d9e5d50d7decfbd238",
-    "pdf_sha256": "b092e1432ec3ce8c53e2a0d08b41912b796bc40f5bb42217c2a9d769b38e91c2",
-    "pages": 64,
+    "candidate_sha256": "b44c34520c8eec9e3535abc2d547393146678dbead1b04cdaadf05ed44d59608",
+    "pdf_sha256": "8c2b6287f3b59d26da9b9dad308d1c272cadc5cd927ba1f274ac484e529ef90c",
+    "pages": 65,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
-    "retained_text_bounds_warnings_elsewhere": 51,
-    "visual_review": "Pages 5, 7, 8, 20 to 22, 30, 31 and 64 and the changed pages were inspected individually as native renders after the final build, and the native audit found no new text-fit flag. Earlier pages were inspected in the previous revision. Not projector, keyboard, screen-reader or accessibility acceptance.",
+    "retained_text_bounds_warnings_elsewhere": 50,
+    "visual_review": "Pages 5, 9, 19, 24, 26, 29, 31, 50 and 65 and the changed pages were inspected individually as native renders after the final build, and the native audit found no new text-fit flag. Earlier pages were inspected in the previous revision. Not projector, keyboard, screen-reader or accessibility acceptance.",
     "internal_pdf_jumps": 120,
     "all_pdf_jump_destinations_match_pptx": true,
     "human_acceptance": false
   },
   "pitch": {
-    "runbook_sha256": "2e98292315d64534cd812d8a4674147abb6405f9b8e36908627010fd1c1aa696",
-    "script_sha256": "7149bc9a443687ee91653c1d26b60121dc6c006fcf750e8813234eafc91b3f96",
-    "question_bank_sha256": "aee3c46908167b3775645dfccd5c69190b20d82e9c34a1575fad2c2682d4dd17",
+    "runbook_sha256": "8e2d0dc44368137477efe8fef1b1d99b54a5828c639a2522fbe3eec3413175b7",
+    "script_sha256": "91dde7a04c3b4a7fb9e70a0f9c9cf17842f3af36e8dc1bdbb04fb87f2c1b348b",
+    "question_bank_sha256": "1ac4b836422d29b8ec805201f0dd05b79c5789afea40c3fff35936c9a850e079",
     "route_name": "Demo-first pitch",
     "physical_pages": [
       1,
@@ -461,20 +485,21 @@
       4,
       5,
       6,
-      29,
       30,
       31,
+      32,
       17,
       19,
       23,
       24,
+      25,
       18,
       11,
-      28,
-      32
+      29,
+      33
     ],
-    "planned_content_seconds": 760,
-    "delivery_buffer_seconds": 20,
+    "planned_content_seconds": 750,
+    "delivery_buffer_seconds": 30,
     "question_reserve_seconds": 120,
     "demo_seconds": 110,
     "demo_pitch_clock": "03:10-05:00",
@@ -484,8 +509,8 @@
   },
   "checks": {
     "python_presentation_regressions": {
-      "passed": 32,
-      "subtests_passed": 154,
+      "passed": 33,
+      "subtests_passed": 157,
       "failures": 0,
       "skipped": 0
     },

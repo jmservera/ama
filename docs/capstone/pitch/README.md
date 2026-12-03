@@ -49,19 +49,19 @@ describe the conditional future. Keep one factual core across those registers.
 ## Current Route
 
 The current route is the native "Demo-first pitch" custom show, not physical
-pages 1-32 in sequence. Its 16 selected slides follow the
+pages 1-33 in sequence. Its 17 selected slides follow the
 [3 December product-argument change map](../source/review-2026-12-03.md).
 Who the product serves (page 5, with Aadi Kapoor's portrait and icons) and the options comparison (page 6, a
-chip-free copy of page 34) precede the demo; one demo question is traced end to
-end on page 30 straight after it, and page 31 shows how the answers are measured (a separate judge model scores them against a rubric; zero to three of six baseline questions pass today); the agent graph remains on page 17. Build counts and study detail are Q&A material. The
+chip-free copy of page 35) precede the demo; one demo question is traced end to
+end on page 31 straight after it, and page 32 shows how the answers are measured (a separate judge model scores them against a rubric; zero to three of six baseline questions pass today); the agent graph remains on page 17. Build counts and study detail are Q&A material. The
 [speaker script](./speaker-script.md) gives the
 spoken text, deliberate jumps and complete embedded runbook. Demo at 03:10,
-slides again at 05:00, planned close at 12:40, buffer until 13:00, then at
+slides again at 05:00, planned close at 12:30, buffer until 13:00, then at
 least two minutes for questions. Confirm the speaking allocation within the
-60-minute calendar block. Page 24 (a chip-free copy of page 61) leads with about GBP 1 per home a year,
+60-minute calendar block. Page 24 states what the platform costs by service, with the pilot and production forecasts. Page 25 (a chip-free copy of page 62) leads with about GBP 1 per home a year,
 illustrative, and compares annual GBP technology assumptions
 with conditional grant claim equivalents; all-in pilot cost remains open.
-Pages 25 and 60 retain the earlier inference scenario and model-policy detail
+Pages 26 and 61 retain the earlier inference scenario and model-policy detail
 for questions. The short and extended demos inspect a matched Foundry
 receipt briefly, then return to the home's owner, evidence and deadline.
 The [public arXiv paper](https://arxiv.org/abs/2611.38898v1) now carries the
@@ -78,8 +78,8 @@ plan. They retain useful appendix and audience pointers, but their late demo,
 24:30 timing, running-study status and blanket L2 Quality description are
 superseded for the current pitch.
 
-Physical pages 1-32 are the main story, page 33 is the question index and
-pages 34-60 are 27 optional appendix answers. Progressive builds share their
+Physical pages 1-33 are the main story, page 34 is the question index and
+pages 35-61 are 27 optional appendix answers. Progressive builds share their
 stated slot; they are not extra narration minutes. The new full deployment
 slide on page 15 has a 45-second slot. The revised route finishes
 at 24:30, leaving 5:30 inside the 30-minute presentation slot for questions
@@ -130,7 +130,7 @@ proposed only near the end of the main presentation, before optional Q&A.
 * On page 17, trace responsibility, channel, specialist and engine once.
   Explain that research/coding agents are outside the deployed hierarchy;
   more logical agents do not create more decision authority.
-* On page 26, lead with the public result and its product lesson. Credit
+* On page 27, lead with the public result and its product lesson. Credit
   Isabel's data collection and distinguish the registered base from
   unregistered amendments without claiming institutional independence.
 * End the demo on the matched Foundry turn. Read fields that exist; missing

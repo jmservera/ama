@@ -46,7 +46,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(5, len(pictures))
         self.assertTrue(any("persona-aadi-kapoor" in n for n in pictures))
         words = sum(len(s.text_frame.text.split()) for s in page.shapes if s.has_text_frame)
-        self.assertLessEqual(words, 130)
+        self.assertLessEqual(words, 140)
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text(encoding="utf-8"))
         route = {step["code"]: step for step in manifest["presentation_route"]["steps"]}
         self.assertLessEqual(len(route["S24"]["say"].split()), 100)
@@ -92,10 +92,10 @@ class CapstonePitchDocsTest(unittest.TestCase):
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text(encoding="utf-8"))
         slides = {s["code"]: s for s in manifest["slides"]}
         route = manifest["presentation_route"]
-        self.assertEqual(760, route["demo_seconds"] + sum(s["seconds"] for s in route["steps"]))
-        self.assertEqual(20, route["buffer_seconds"])
+        self.assertEqual(750, route["demo_seconds"] + sum(s["seconds"] for s in route["steps"]))
+        self.assertEqual(30, route["buffer_seconds"])
         self.assertGreaterEqual(route["reserve_seconds"], 120)
-        self.assertEqual(900, 760 + route["buffer_seconds"] + route["reserve_seconds"])
+        self.assertEqual(900, 750 + route["buffer_seconds"] + route["reserve_seconds"])
         index = slides["QX"]
         self.assertIn({"key": "index-64", "part": 64}, index["index_links"])
         row = next(e for e in index["elements"] if e["key"] == "index-64")
@@ -109,12 +109,13 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(order.index("S04") + 1, order.index("S24"))
         self.assertEqual(order.index("S24") + 1, order.index("S26"))
         self.assertEqual(order.index("S22") + 1, order.index("S25"))
-        self.assertEqual(order.index("S17") + 1, order.index("S27"))
+        self.assertEqual(order.index("S17") + 1, order.index("S29"))
+        self.assertEqual(order.index("S29") + 1, order.index("S27"))
         self.assertEqual(["B30", "B31"], order[-2:])
         self.assertEqual(order.index("S25") + 1, order.index("S28"))
         route = [step["code"] for step in manifest["presentation_route"]["steps"]]
         self.assertEqual(
-            ["S01", "S02", "S04", "S24", "S26", "S22", "S25", "S28", "S13", "S15", "S17", "S27", "S14", "S08", "S21", "S23"],
+            ["S01", "S02", "S04", "S24", "S26", "S22", "S25", "S28", "S13", "S15", "S17", "S29", "S27", "S14", "S08", "S21", "S23"],
             route,
         )
         parts = [slide["part_number"] for slide in manifest["slides"] if slide["part_number"] <= 56]
@@ -297,8 +298,8 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertLessEqual(len(" ".join(cover).split()), 30, "cover is a text wall")
         ask = copy(page_of('S21')) + copy(page_of('S23'))
         for phrase in (
-            "[N homes]", "[one scheme/area]", "[weeks]", "[GBP total]",
-            "[threshold]", "[date]", "Finance", "Quality", "Resident Engagement",
+            "348 homes", "Locality B", "16 weeks", "GBP 1.4k", "29 JAN 2027",
+            "Finance", "Quality", "Resident Engagement",
             "Digital", "KILL / PIVOT", "simpler route", "target: 88",
         ):
             self.assertIn(phrase, ask)
@@ -628,7 +629,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
                 properties.find("p:showPr/p:custShow", namespace).attrib["id"],
             )
             self.assertEqual(
-                64, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
+                65, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
             )
             notes = archive.read("ppt/notesSlides/notesSlide56.xml").decode()
             self.assertIn("COST DERIVATION:", notes)
@@ -753,16 +754,16 @@ class CapstonePitchDocsTest(unittest.TestCase):
             snapshot["commits"]["non_merge"] + snapshot["commits"]["merge"],
         )
         expected = {
-            str(value)
+            f"{value:,}"
             for value in (
-                snapshot["commits"]["non_merge"],
+                snapshot["commits"]["reachable"],
                 pulls["merged"],
                 issues["total"],
                 issues["completed"],
+                snapshot["fix_commits"],
+                snapshot["static_test_functions"],
+                snapshot["review_records"],
                 issues["open"],
-                issues["not_planned"],
-                pulls["closed_unmerged"],
-                pulls["open"],
             )
         }
         counts = [s for s in page.shapes if getattr(s, "text", "") in expected]
@@ -771,7 +772,30 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(1, len({s.width for s in counts}))
         self.assertEqual(2, len({s.top for s in counts}))
         for shape in counts:
-            self.assertEqual(40, shape.text_frame.paragraphs[0].runs[0].font.size.pt)
+            self.assertEqual(36, shape.text_frame.paragraphs[0].runs[0].font.size.pt)
+        visible = " ".join(s.text for s in page.shapes if getattr(s, "text", ""))
+        for gone in ("Activity, not customer benefit", "non-merge", "unmerged", "open PRs"):
+            self.assertNotIn(gone, visible)
+
+    def test_cost_page_names_services_and_forecasts_without_unknown(self) -> None:
+        from pptx import Presentation
+
+        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+
+        def visible(code: str) -> str:
+            return "\n".join(
+                shape.text_frame.text
+                for shape in deck.slides[page_of(code) - 1].shapes
+                if shape.has_text_frame
+            )
+
+        cost = visible("S29")
+        for phrase in ("GBP 1.4k", "GBP 9.6k", "up to GBP 4.0k", "up to GBP 17.9k", "357 a month"):
+            self.assertIn(phrase, cost)
+        inference = visible("S18")
+        for gone in ("Unknown", "expiry", "depth limits", "ceiling"):
+            self.assertNotIn(gone, inference)
+        self.assertIn("Yours to set", inference)
 
     def test_agent_architecture_and_published_result_are_on_main_route(self) -> None:
         from pptx import Presentation

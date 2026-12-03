@@ -98,7 +98,7 @@ function Assert-DeckDefinition {
     $Insertion = $Definition.insertion
     $Count = 55
     if ($Definition.schema_version -eq 3) { $Count = $Definition.slides.Count }
-    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62, 64)) { throw 'Only the declared 56, 62 or 64 slide manifests are supported' }
+    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62, 64, 65)) { throw 'Only the declared 56, 62, 64 or 65 slide manifests are supported' }
     if ($Definition.schema_version -notin @(2, 3) -or $Definition.slide_count -ne $Count -or
         $Definition.slides.Count -ne $Count -or (@($Definition.slides.number) -join ',') -cne ((1..$Count) -join ',') -or
         $Insertion.after_baseline_slide -ne 12 -or $Insertion.template_slide -ne 12 -or
@@ -331,7 +331,7 @@ function Get-InsertionParts {
     $Parts['docProps/app.xml'] = Get-XmlBytes $App
     if ($Definition.schema_version -eq 3) {
         $Titles.SetAttribute('size', '58')
-        foreach ($Appended in 56..$Definition.slide_count) {
+        foreach ($Appended in @($Definition.slides | ForEach-Object { [int](Get-DeckPartNumber $_) } | Where-Object { $_ -ge 56 })) {
             $AppendedSpec = @($Definition.slides | Where-Object { (Get-DeckPartNumber $_) -eq $Appended })[0]
             $Predecessor = $Definition.slides[$AppendedSpec.number - 2]
             $PredecessorNode = $NodeByPart[[int](Get-DeckPartNumber $Predecessor)]
@@ -371,13 +371,13 @@ function Get-InsertionParts {
                 $Override.SetAttribute('ContentType', $Pair[1])
                 [void]$Types.DocumentElement.AppendChild($Override)
             }
-            foreach ($Name in @('Slides', 'Notes')) { $App.SelectSingleNode("/ep:Properties/ep:$Name", $AppNamespaces).InnerText = [string]$Appended }
-            $Count.InnerText = [string]$Appended
             $Title = $App.CreateElement('vt', 'lpstr', $AppNamespaces.LookupNamespace('vt'))
             $Title.InnerText = $AppendedSpec.title
             [void]$Titles.AppendChild($Title)
-            $Titles.SetAttribute('size', [string](58 + $Appended - 55))
         }
+        foreach ($Name in @('Slides', 'Notes')) { $App.SelectSingleNode("/ep:Properties/ep:$Name", $AppNamespaces).InnerText = [string]$Definition.slide_count }
+        $Count.InnerText = [string]$Definition.slide_count
+        $Titles.SetAttribute('size', [string]($Definition.slide_count + 3))
         $Shows = $Presentation.CreateElement('p', 'custShowLst', $Namespaces.LookupNamespace('p'))
         $Routes = @($Definition.presentation_route)
         if ($Definition.appendix_route) { $Routes += $Definition.appendix_route }
@@ -597,7 +597,15 @@ function Get-CostStatusReplacements {
             [pscustomobject]@{ id = 63877; from = 'controls proposed'; to = 'controls coded' }
             [pscustomobject]@{ id = 64007; from = 'IN PLACE'; to = 'CODED' }
             [pscustomobject]@{ id = 64042; from = 'NEXT'; to = 'HELD' }
-            [pscustomobject]@{ id = 64061; from = 'proposed money budgets per task and period'; to = 'coded money budgets per task and period' }
+            [pscustomobject]@{ id = 64061; from = 'proposed money budgets per task and period'; to = 'spending limit: Finance decides' }
+            [pscustomobject]@{ id = 64061; from = 'per-request call and depth limits'; to = 'people and integration: sized in the pilot' }
+            [pscustomobject]@{ id = 64024; from = 'finite calls, tokens and expiry per authority'; to = 'every assistant call metered' }
+            [pscustomobject]@{ id = 64024; from = 'usage captured on the assistant path'; to = 'usage recorded for each task' }
+            [pscustomobject]@{ id = 64061; from = 'accepted-outcome cost: not yet measured'; to = 'accepted-outcome cost: measured in the pilot' }
+            [pscustomobject]@{ id = 65964; from = 'Unknown'; to = 'Yours to set' }
+            [pscustomobject]@{ id = 65964; from = 'No accepted-outcome'; to = 'The pilot measures what' }
+            [pscustomobject]@{ id = 65964; from = 'unit cost established'; to = 'one accepted home costs' }
+            [pscustomobject]@{ id = 63962; from = 'Full project TCO and accepted-outcome cost remain unknown.'; to = 'The pilot measures what one accepted home costs.' }
         )
     }
     if ($Number -eq 52) {

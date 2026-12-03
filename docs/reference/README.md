@@ -36,13 +36,13 @@ specialist-worker quality and broader acceptance remain unmeasured.
 The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
 leads with the commenced Phase 2 hazard scope and conditional programme
 stakes, shows who the product serves, compares three options, traces one demo
-question end to end, shows how the answers are measured, and asks for a bounded pilot with a reversal test. The
-16-slide route plans 12:40 of content, a 0:20 buffer and at least
+question end to end, shows how the answers are measured, states what the platform costs by service for a pilot and for production, and asks for a bounded pilot with a reversal test. The
+17-slide route plans 12:30 of content, a 0:30 buffer and at least
 2:00 for questions. It uses GBP throughout the audience figures, leads the value
 page with about GBP 1 per home a year (illustrative) and returns
 from the brief Foundry receipt to the home's owned next action. The blocked-grant
 headline requires a verified read model; the count-free fallback invents no
-amount. Slot, pilot parameters, casting and live preflight remain open.
+amount. The pilot page proposes 348 homes in Locality B for 16 weeks from 1 February 2027 as an example for the panel to confirm; slot, casting and live preflight remain open.
 
 The [demo baseline specification](../capstone/demo/demo-baseline.md) (issue 2781)
 lists every entity, field and value the demo must hold on 14 December, with
