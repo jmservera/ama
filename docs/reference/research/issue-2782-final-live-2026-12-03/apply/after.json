@@ -1,0 +1,143 @@
+{
+ "cases": {
+  "ZF-2025-0029": {
+   "checklist": {
+    "Consent": true,
+    "Design": true,
+    "EPC": true,
+    "Survey": true
+   },
+   "handoff": {
+    "confirmed_receiver": null,
+    "due_at": "2026-10-16T08:00+00:00",
+    "state": "Offered",
+    "to": "Miguel Garcia"
+   },
+   "owner": "Daisy Phillips",
+   "ready_proposals": [],
+   "sensor_freshness": "unknown",
+   "sensor_state": "consent-withheld",
+   "stage": "Contact paused",
+   "waiting_on": "Sandra Graham"
+  },
+  "ZF-2025-0030": {
+   "checklist": {
+    "Consent": false,
+    "Design": true,
+    "EPC": true,
+    "Survey": true
+   },
+   "handoff": {
+    "confirmed_receiver": null,
+    "due_at": "2026-10-16T08:00+00:00",
+    "state": "Offered",
+    "to": "Miguel Garcia"
+   },
+   "owner": "Aadi Kapoor",
+   "ready_proposals": [
+    {
+     "id": "1df2bcb79851f52e133047985fcae8f542e51dbda62a26209c3f56a1aca1c560",
+     "revision": 4
+    },
+    {
+     "id": "2110f47cc7f2f1d33369beb846602bc0e4c26ecee12086ef319e9be7d4dc08f6",
+     "revision": 6
+    },
+    {
+     "id": "2489c9b4c1691308a595e7e31d96b273482295ef2d06a3ba52ea8c750a88a6da",
+     "revision": 3
+    },
+    {
+     "id": "272b15db417f028175be89dec4c6f5f691edc83c3e8a5a32bdafdcaa3f7e4fbc",
+     "revision": 3
+    },
+    {
+     "id": "53340236bcc5d3a8482732d058781a28bc7ee71435b7069b25ae56736446a63a",
+     "revision": 3
+    },
+    {
+     "id": "77fe474b5c537ec036ea22ef6375551c91413700281d55c712cc05449e76e2d7",
+     "revision": 3
+    },
+    {
+     "id": "8f3b068b49b4d6efcf6709051a050d391c81b1208ed8fd2b30641fc67c9a081b",
+     "revision": 3
+    },
+    {
+     "id": "e1b044a62d5fc18143a5373be7585dfc385ab380a3dd53d0a0e24b3bdff5eba5",
+     "revision": 3
+    },
+    {
+     "id": "f90f5a5ec72ef52066f0acde001f329ec5f0d2cd9241e08cffe4d6daeacf1093",
+     "revision": 3
+    }
+   ],
+   "sensor_freshness": "stale",
+   "sensor_state": "ok",
+   "stage": "Waiting for block programme",
+   "waiting_on": "Helen Marsden"
+  },
+  "ZF-2025-0031": {
+   "checklist": {
+    "Consent": false,
+    "Design": false,
+    "EPC": true,
+    "Survey": true
+   },
+   "handoff": {
+    "confirmed_receiver": null,
+    "due_at": "2026-10-16T08:00+00:00",
+    "state": "Offered",
+    "to": "Miguel Garcia"
+   },
+   "owner": "Aadi Kapoor",
+   "ready_proposals": [],
+   "sensor_freshness": "unknown",
+   "sensor_state": "consent-withheld",
+   "stage": "Waiting for block programme",
+   "waiting_on": "Aadi Kapoor"
+  },
+  "ZF-2025-0355": {
+   "checklist": {
+    "Consent": true,
+    "Design": true,
+    "EPC": true,
+    "Survey": true
+   },
+   "handoff": {
+    "confirmed_receiver": null,
+    "due_at": null,
+    "state": null,
+    "to": null
+   },
+   "owner": "Karin Blair",
+   "ready_proposals": [],
+   "sensor_freshness": "stale",
+   "sensor_state": "ok",
+   "stage": "Quality check",
+   "waiting_on": "Alan Dixon"
+  }
+ },
+ "cohort": {
+  "ZF-2025-0029": "consent-withheld",
+  "ZF-2025-0030": "ok",
+  "ZF-2025-0031": "consent-withheld",
+  "ZF-2025-0032": "ok",
+  "ZF-2025-0041": "ok",
+  "ZF-2025-0054": "consent-withheld",
+  "ZF-2025-0090": "ok",
+  "ZF-2025-0098": "ok",
+  "ZF-2025-0101": "consent-withheld",
+  "ZF-2025-0111": "ok",
+  "ZF-2025-0113": "consent-withheld",
+  "ZF-2025-0119": "consent-withheld",
+  "ZF-2025-0122": "consent-withheld",
+  "ZF-2025-0123": "ok",
+  "ZF-2025-0141": "no-readings",
+  "ZF-2025-0148": "ok",
+  "ZF-2025-0150": "ok",
+  "ZF-2025-0151": "consent-withheld",
+  "ZF-2025-0152": "consent-withheld",
+  "ZF-2025-0153": "consent-withheld"
+ }
+}

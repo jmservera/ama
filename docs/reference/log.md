@@ -16301,3 +16301,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2770-live-r2-2026-12-03.md](./research/issue-2770-live-r2-2026-12-03.md) with probe scripts, outputs and a screenshot: gates unchanged on revision 329, per-criterion table.
 * Updated the index.
+
+## [2026-12-03] update | Issue 2782 final live baseline cycle
+
+* Added [issue-2782-final-live-2026-12-03.md](./research/issue-2782-final-live-2026-12-03.md) and the report [baseline-cycle-2026-12-03.md](../capstone/demo/baseline-cycle-2026-12-03.md): live check, reset dry run, apply and re-check; receiver failures diagnosed as transient lock-busy and Event Hub connect faults.
+* Updated `scripts/demo/README.md` and `src/api/README.md` (ZF_BUILD_COMMIT) and the index.

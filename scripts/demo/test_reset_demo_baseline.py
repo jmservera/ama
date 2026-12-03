@@ -197,7 +197,8 @@ class Planner(unittest.TestCase):
         snapshot = reset.collect(api, homes)
         self.assertEqual(20, len(snapshot["cohort"]))
         snapshot["cohort"] = {
-            h: ("ok" if i < 10 else "consent-withheld") for i, h in enumerate(homes)
+            h: ("stale" if i < 9 else "no-readings" if i == 9 else "consent-withheld")
+            for i, h in enumerate(homes)
         }
         found = {
             f.field: f.status
@@ -205,6 +206,15 @@ class Planner(unittest.TestCase):
             if f.case == "sensor cohort"
         }
         self.assertEqual("ok", found["consent mix"])
+
+    def test_cohort_defaults_to_the_spec_list(self) -> None:
+        homes = reset.spec_cohort()
+        self.assertEqual(20, len(homes))
+        self.assertEqual(
+            {"ZF-2025-0029", "ZF-2025-0153", "ZF-2025-0031"}, {homes[0], homes[-1], homes[2]}
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual([], reset.spec_cohort(Path(tmp) / "missing.md"))
 
 
 class Hygiene(unittest.TestCase):
