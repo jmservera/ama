@@ -16174,3 +16174,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2736-live-verify5-2026-12-03.md](./research/issue-2736-live-verify5-2026-12-03.md) with its evidence folder: live gate tokens on revision 0000317 name the colliding field (`raised_by`), the role-label fix, and the staff grounding routing cause.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2736 SG-003 local reproduction and fix
+
+* Added [issue-2736-sg003-local-2026-12-03.md](./research/issue-2736-sg003-local-2026-12-03.md) with its evidence folder: real-model replay of the `unsupported-status` withhold on the BSI overview question, the answer-shaping fix, and the finding that typed citation metadata is already in the live reply.
+* Updated the index.

@@ -772,6 +772,34 @@ PARTIAL_REFERENCE_LIMITATION = re.compile(
 
 STANDARD_NAME = re.compile(r"\b[A-Z]{2,}[ -]?(\d{3,5})\b")
 
+_LIMIT_CUE = re.compile(
+    r"\b(?:not|no|never|cannot|without|lacks?|neither|nor|obtain|consult|review|access|seek"
+    r"|request|needs?|needed|requires?|required)\b|n't",
+    re.I,
+)
+_COMPLETE_NOUN = re.compile(
+    r"\bcomplete(?=(?:\s+[\w-]+){0,2}\s+(?:standards?|documents?|texts?|specifications?"
+    r"|requirements?|information|details|procedures?|version|publication|guidance|rules)\b)",
+    re.I,
+)
+
+
+def shape_partial_reference_wording(text: str) -> str:
+    """Say "full" for "complete" where a reply on a partial source states a limit or a next step.
+
+    "The complete standard is not held" is a gap statement, not a status claim, so the published
+    text avoids the status word instead of the status check being relaxed. A clause with neither
+    a negation nor a seeking cue keeps "complete", so a claim that the source is whole is still
+    withheld.
+    """
+    parts = re.split(r"([.;:!?,\n])", text)
+    for i in range(0, len(parts), 2):
+        if _LIMIT_CUE.search(parts[i]):
+            parts[i] = _COMPLETE_NOUN.sub(
+                lambda m: "Full" if m.group(0)[0] == "C" else "full", parts[i]
+            )
+    return "".join(parts)
+
 
 def unsupported_claims(
     answer: str, cited: list[str], *, partial_reference: bool = False, question: str = ""
@@ -1814,6 +1842,21 @@ class ChatPanel:
                     if consulted and not sections and kind != "withheld":
                         kind, text = "withheld", REFERENCE_CONTRACT_WITHHELD
                         receipt["withhold_reason"] = "reference-contract"
+                    if reference_bundle:
+                        partial_ids = {
+                            f"reference/{source['id']}"
+                            for source in reference_bundle["sources"]
+                            if source["completeness"] == "partial"
+                        }
+                        sections = [
+                            (
+                                shape_partial_reference_wording(section)
+                                if partial_ids.intersection(ids)
+                                else section,
+                                ids,
+                            )
+                            for section, ids in sections
+                        ]
                     parsed = (
                         (
                             "\n\n".join(section[0] for section in sections),

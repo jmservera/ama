@@ -20,6 +20,7 @@ from zava_forward.core.chat_panel import (
     REFERENCE_LIMIT_NOTE,
     WITHHELD,
     ChatPanel,
+    shape_partial_reference_wording,
     unsupported_claims,
 )
 from zava_forward.core.chatthreads import MAX_CONTENT
@@ -482,8 +483,58 @@ class ReferenceGroundingTests(unittest.TestCase):
                 ).ask(self.f.user, tid, "Explain synthetic safety context.", skill="general")
                 self.assertEqual(reply["kind"], expected, reply)
                 if expected == "answer":
-                    self.assertIn(answer, reply["reply"])
+                    self.assertIn(shape_partial_reference_wording(answer), reply["reply"])
                     self.assertEqual(reply["citations"][0]["id"], f"reference/{PID}")
+
+    def test_live_gap_wordings_on_a_partial_source_answer_without_the_status_word(self) -> None:
+        wordings = (
+            "No, the BSI overview is not the full PAS 2035 standard. The complete licensed "
+            "standard is not held and requires a license for full access.",
+            "It does not encompass the complete detailed requirements of PAS 2035.",
+            "The complete PAS 2035 standard is a licensed document that is not included here.",
+            "Review the full standard to obtain complete and licensed details.",
+            "Open a case if detailed or complete information is required.",
+            "Consult the licensed PAS 2035 standard for the complete requirements.",
+        )
+        original = self.f.references("general", "synthetic safety")
+        for completeness, answer, expected in (
+            *(("partial", w, "answer") for w in wordings),
+            *(("full", w, "withheld") for w in wordings[:2]),
+            ("partial", "The complete standard text is available.", "withheld"),
+            ("partial", "The complete standard is held in this source.", "withheld"),
+            ("partial", "The case is complete.", "withheld"),
+        ):
+            with self.subTest(completeness=completeness, answer=answer):
+                bundle = copy.deepcopy(original)
+                bundle["sources"][0]["completeness"] = completeness
+                draft = typed_reply(answer, [PID])
+                tid = self.f.store.chat_create_thread(self.f.user)["id"]
+                reply = ChatPanel(
+                    self.f.iso,
+                    lambda *_, response=draft: response,
+                    references=lambda *_, value=bundle: value,
+                ).ask(
+                    self.f.user,
+                    tid,
+                    "Is the BSI overview the full PAS 2035 standard?",
+                    skill="general",
+                )
+                self.assertEqual(reply["kind"], expected, reply)
+                if expected == "answer":
+                    self.assertNotIn("omplete", reply["reply"])
+
+    def test_shaping_leaves_the_unsupported_claims_check_unchanged(self) -> None:
+        self.assertEqual(
+            shape_partial_reference_wording("The complete standard is not held."),
+            "The full standard is not held.",
+        )
+        self.assertEqual(
+            shape_partial_reference_wording("The work is complete, not late."),
+            "The work is complete, not late.",
+        )
+        self.assertEqual(
+            unsupported_claims("The complete standard is not held.", ["x"]), ["complete"]
+        )
 
     def test_reference_overflow_preserves_exact_case_prompt_limit(self) -> None:
         captured: list[tuple[str, str]] = []

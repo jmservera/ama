@@ -1,0 +1,17 @@
+TOKENS ['complete'] | SECTION: No, the BSI overview is not the full PAS 2035 standard. It provides a partial overview and highlights best practices, but the complete licensed standard is not held and requires a license for access.
+TOKENS ['complete'] | SECTION: Open a case to review the full PAS 2035 standard if detailed or complete information is required.
+0 withheld That reply was withheld because its cited sources do not sup None None []
+TOKENS ['complete'] | SECTION: No, the BSI overview is not the full PAS 2035 standard. It provides a partial overview and best practice guidance, but the complete standard is not held and requires a license for full access.
+TOKENS ['complete'] | SECTION: Further review of the full PAS 2035 standard by a qualified owner is recommended to obtain complete and licensed details.
+1 withheld That reply was withheld because its cited sources do not sup None None []
+TOKENS ['complete'] | SECTION: No, the BSI overview of PAS 2035 is not the full standard. It provides a summary and guidance but does not encompass the complete detailed requirements of PAS 2035.
+2 withheld That reply was withheld because its cited sources do not sup None None []
+TOKENS ['complete'] | SECTION: No, the BSI overview of PAS 2035 is not the full standard. It provides a partial overview and highlights best practices for energy efficiency retrofits, but the complete PAS 2035 standard is a detailed, licensed document that is not included in the overview.
+3 withheld That reply was withheld because its cited sources do not sup None None []
+4 answer No, the BSI overview is not the full PAS 2035 standard. It p None None ['reference/pas-2035-bsi-overview@v1#0002', 'workflow/visibility', 'reference/status']
+TOKENS ['complete'] | SECTION: No, the BSI overview is not the full PAS 2035 standard. It provides a partial overview and best practice guidance, but the complete standard is not held and requires a license for full access.
+5 withheld That reply was withheld because its cited sources do not sup None None []
+TOKENS ['complete'] | SECTION: No, the BSI overview is not the full PAS 2035 standard. It provides a partial overview and best practice guidance, but the complete licensed standard is not held and requires a license for full access.
+6 withheld That reply was withheld because its cited sources do not sup None None []
+TOKENS ['complete'] | SECTION: No, the BSI overview is not the full PAS 2035 standard. It provides a partial overview and best practice guidance, but the complete licensed standard is not held and requires a license for full access.
+7 withheld That reply was withheld because its cited sources do not sup None None []
