@@ -261,11 +261,22 @@ def briefing_items(
                 unresolved.append(f"{n} days is not a days-in-stage figure of the cases named here")
         if "safety" in folded and not any(by_id[c]["open_safety"] for c in refs):
             unresolved.append("safety issue is not open on the cases named here")
+        model_cites = list(st.get("citations", []))
+        record_matches = [m for m in dict.fromkeys(matched) if m not in model_cites]
+        # With no model citation, record matches stand in as the item's sources, labelled by origin.
+        # A statement the record contradicts keeps its matches apart, so it is never shown as checked.
+        if model_cites:
+            basis = "model"
+        elif record_matches and not unresolved:
+            basis = "record_match"
+        else:
+            basis = "none"
         items.append(
             dict(
                 text=text,
-                citations=list(st.get("citations", [])),
-                matched_sources=[m for m in dict.fromkeys(matched) if m not in st.get("citations", [])],
+                citations=record_matches if basis == "record_match" else model_cites,
+                citation_basis=basis,
+                matched_sources=record_matches,
                 case_refs=refs,
                 unresolved=unresolved,
             )

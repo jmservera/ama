@@ -2717,3 +2717,5 @@ The [issue 2684 note](./research/issue-2684-live-2026-12-01.md) records why the 
 The [issue 2684 recheck note](./research/issue-2684-recheck-2026-12-01.md) records why the funding-blocker answer stayed withheld after PR 2685 (the model cited the wrong source and the rules fallback misread the full case id as another case), the `OTHER_CASE` fix with its regression tests (not deployed), the repeated stray-container revisions and a per-criterion proven/unproven table.
 
 The [issue 2741 briefing note](./research/issue-2741-briefing-live-2026-12-02.md) records the live AI briefing defects (greeting as item 1, merged cases, no source references), the item-shaping fix with per-item case links and matched sources (not deployed), and a per-criterion proven/unproven table.
+
+The [issue 2741 citations note](./research/issue-2741-briefing-citations-2026-12-03.md) records record-matched citations on AI briefing items (labelled by origin, never counted as verified) and its per-criterion proven/unproven table.

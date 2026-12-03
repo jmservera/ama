@@ -16145,3 +16145,10 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
   live defects, the fix and a per-criterion table; the live after-state is unproven until deploy and
   release re-authorisation.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2741 briefing record-matched citations (Refs #2741)
+
+* Added [issue-2741-briefing-citations-2026-12-03.md](./research/issue-2741-briefing-citations-2026-12-03.md):
+  briefing items surface record matches as labelled citations when the model cites none; live
+  after-state unproven until deploy and release re-authorisation.
+* Updated the index.

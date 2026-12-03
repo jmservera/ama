@@ -97,6 +97,10 @@ class TasksMixin:
         self.assertIn(f"{second['id']}: Stage: {second['stage']}", by_case[second["id"]]["citations"])
         self.assertNotIn(f"{second['id']}: Stage: {second['stage']}", by_case[second["id"]]["matched_sources"])
         self.assertFalse(result["verified"])
+        self.assertEqual(result["citations"], [f"{second['id']}: Stage: {second['stage']}"])
+        self.assertEqual(by_case[first["id"]]["citation_basis"], "record_match")
+        self.assertEqual(by_case[first["id"]]["citations"], by_case[first["id"]]["matched_sources"])
+        self.assertEqual(by_case[second["id"]]["citation_basis"], "model")
 
     def test_ai_briefing_flags_figures_the_case_record_does_not_hold(self):
         case = self.store._case(self.store.list_cases(self.sam)[0]["id"])
@@ -127,6 +131,25 @@ class TasksMixin:
         self.assertEqual(item["case_refs"], ["ZF-1"])
         self.assertEqual(item["matched_sources"], ["ZF-1: Days in stage: 5", "ZF-1: Address: 1 High Street"])
         self.assertEqual(item["unresolved"], ["safety issue is not open on the cases named here"])
+        self.assertEqual((item["citations"], item["citation_basis"]), ([], "none"))
+
+    def test_briefing_items_surface_record_matches_as_labelled_citations(self):
+        facts = [dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=0)]
+        items, _ = ai_tasks.briefing_items(
+            [
+                dict(text="1 High Street has waited 5 days.", citations=[], unresolved=[]),
+                dict(text="1 High Street is at Survey.", citations=["ZF-1: Stage: Survey"], unresolved=[]),
+                dict(text="1 High Street has waited 9 days.", citations=[], unresolved=[]),
+            ],
+            facts,
+        )
+        recorded, cited, contradicted = items
+        self.assertEqual(recorded["citation_basis"], "record_match")
+        self.assertEqual(recorded["citations"], ["ZF-1: Days in stage: 5", "ZF-1: Address: 1 High Street"])
+        self.assertEqual(recorded["citations"], recorded["matched_sources"])
+        self.assertEqual((cited["citation_basis"], cited["citations"]), ("model", ["ZF-1: Stage: Survey"]))
+        self.assertTrue(contradicted["unresolved"])
+        self.assertEqual((contradicted["citations"], contradicted["citation_basis"]), ([], "none"))
 
     def test_statement_references_preserve_valid_unresolved_and_dropped_output(self):
         sources = {"ZF-1": ["Stage: Survey booked"]}
@@ -1152,7 +1175,7 @@ class BriefingUiGuard(unittest.TestCase):
     def test_briefing_items_render_case_links_matched_sources_and_empty_state(self):
         app = Path(ai_tasks.__file__).parents[4].joinpath("api/src/zava_forward/api/web/app.js")
         text = app.read_text(encoding="utf-8")
-        for marker in ("data-statement-cases", "data-matched-sources", "data-briefing-empty", "statement.case_refs"):
+        for marker in ("data-statement-cases", "data-matched-sources", "data-record-matched", "data-briefing-empty", "statement.case_refs"):
             self.assertIn(marker, text)
 
 
