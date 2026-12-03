@@ -696,6 +696,38 @@ class PanelTests(roles.Matrix):
         self.assertNotEqual(answer["kind"], "answer")
         self.assertLessEqual(len(self.prompts), chat_panel.CALLS_PER_REQUEST)
 
+    def test_empty_answers_from_every_sub_agent_are_named_in_the_withheld_text(self) -> None:
+        self.model = lambda _p: envelope(typed("", ["workflow/boundaries"]))
+        answer = self.ask_general(self.thread(), MULTI)
+        self.assertEqual(answer["kind"], "withheld", answer)
+        self.assertTrue(answer["reply"].startswith(chat_panel.REFERENCE_CONTRACT_WITHHELD))
+        agents = answer["routing"]["agents"]
+        self.assertGreater(len(agents), 1)
+        self.assertIn(chat_panel.SUB_AGENT_MISSING_NOTE, answer["reply"])
+        for agent in agents:
+            self.assertIn(chat_panel.AGENT_NAMES[agent], answer["reply"])
+
+    def test_slow_question_stops_starting_model_calls_and_names_the_skipped_agents(self) -> None:
+        good = self.cite_first_typed
+        now = [0.0]
+
+        def model(prompt: str) -> dict[str, Any]:
+            now[0] += chat_panel.MODEL_START_BUDGET_SECONDS + 1
+            return good(prompt)
+
+        self.model = model
+        with patch.object(chat_panel, "_clock", lambda: now[0]):
+            answer = self.ask_general(self.thread(), MULTI)
+        agents = answer["routing"]["agents"]
+        self.assertEqual(answer["kind"], "answer", answer)
+        self.assertEqual(len(self.prompts), 1)
+        self.assertEqual(answer["consumption"]["model_calls"], 1)
+        self.assertIn(chat_panel.SUB_AGENT_MISSING_NOTE, answer["reply"])
+        for agent in agents[1:]:
+            self.assertIn(
+                chat_panel.AGENT_NAMES[agent], answer["reply"].split("No usable reply")[1]
+            )
+
     def test_long_conversation_is_allowed_past_thirty_questions(self) -> None:
         self.assertGreater(chat_panel.MAX_THREAD_TURNS, 30)
         tid = self.thread()

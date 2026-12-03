@@ -16209,3 +16209,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2772-specialist-screens-split-2026-12-03.md](./research/issue-2772-specialist-screens-split-2026-12-03.md): home selection and case view split, specialist links, local screenshots and per-criterion table.
 * Updated the index and the design system component inventory.
+
+## [2026-12-03] add | Issue 2737 live latency baseline and fix
+
+* Added [issue 2737 live latency note](./research/issue-2737-live-latency-2026-12-03.md) with the revision 0000325 baseline, the start budget fix and the per-criterion table.
+* Updated the index.

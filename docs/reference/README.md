@@ -122,6 +122,8 @@ The [issue 2738 note](./research/issue-2738-alerts-ai-notice-2026-12-02.md) reco
 Regulatory alerts panel change: no plain-language checkbox or role notes, an AI-generated notice.
 The [issue 2737 note](./research/issue-2737-chat-limits-2026-12-02.md) records why live
 model calls were rejected and the raised chat limits for several sub-agents.
+The [issue 2737 live latency note](./research/issue-2737-live-latency-2026-12-03.md) records the
+live reply-time baseline, the 20 s start budget and the per-criterion proof table.
 The [issue 2713 note](./research/issue-2713-live-2026-12-02.md) records why conversation
 CT-2c0189a6fa5a4fb4 had no `db.transaction` and why reference reads were silent, and the
 `reference.read` spans added.
