@@ -1790,7 +1790,8 @@ class Assistants:
         return denied
 
     def authorize_user(self, user, capability):
-        with self.transaction() as db:
+        # Authorization only reads the roster; it needs no write lock (issue #2736).
+        with self._read_connection() as db:
             self.authorize(db, user, capability)
 
     def dispatch_hold(self, capability):
@@ -2052,7 +2053,11 @@ class Assistants:
                 manual="Use the ordinary case controls.",
                 **readiness,
             )
-        with self.transaction() as db:
+        # A GET must not queue on the application-wide write lock (issue #2736). The first pass reads on its own
+        # connection; a release revocation it skipped, or a demo admission it would have recorded, repeats under the lock.
+        wanted_write: list[str] = []
+
+        def build(db):
             from . import ai_registry
 
             result = []
@@ -2060,6 +2065,8 @@ class Assistants:
                 if user.get("role") in v["roles"]:
                     self.authorize(db, user, k)
                     denied = self.admission(db, k)
+                    if denied and self._demo_profile():
+                        wanted_write.append(k)
                     result.append(
                         dict(
                             id=k,
@@ -2140,6 +2147,13 @@ class Assistants:
                 else {k: getattr(self.limits, k) for k in Limits.DEFAULTS},
                 manual="Use the ordinary case controls; proposals never approve or change the case.",
             )
+            return payload
+
+        with self._read_connection() as db, rel.read_only() as skipped:
+            payload = build(db)
+        if skipped or wanted_write:
+            with self.transaction() as db:
+                payload = build(db)
         # The report verifies the audit ledger under the store lock, which a writer holds while it waits for the
         # SQLite write lock this transaction held; reading on its own connection after commit avoids that deadlock.
         payload.update(
@@ -2729,6 +2743,10 @@ class Assistants:
             raise ValueError(self.disabled())
         if type(history_offset) is not int or not 0 <= history_offset <= 1000000:
             raise ValueError("Invalid bounded history offset.")
+        with self._read_connection() as db, rel.read_only() as skipped:
+            result = self._view(db, user, tid, history_offset)
+        if not skipped:
+            return result
         with self.transaction() as db:
             return self._view(db, user, tid, history_offset)
 
