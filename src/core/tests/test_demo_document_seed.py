@@ -8,7 +8,6 @@ from typing import Any
 
 import dataset as _dataset
 from zava_forward.core import demo_document_seed as seed
-from zava_forward.core.documents import DocumentStoreError
 from zava_forward.core.store import Store as _Store
 
 Store: Any = _Store
@@ -104,7 +103,7 @@ class DemoDocumentSeed(unittest.TestCase):
         self.assertEqual(result["files_removed"], len(ids))
         self.assertEqual(self.store.cases, before)
         for cid, did in ids:
-            with self.assertRaises(DocumentStoreError):
+            with self.assertRaises(KeyError):
                 self.store.docstore.get(cid, did)
 
 
