@@ -13,7 +13,7 @@ The calendar block is 60 minutes. Confirm the speaking allocation; give any addi
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.
 Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.
-Candidate SHA-256: `828866bcf313eb368d282ceefe1f5d2201c78e89d22f04352b38075660cb4de4`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `7d1c5c2e6dc624025f497b05d973cfdccea6c39d6480d9511a9f8bb50ce33e41`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 

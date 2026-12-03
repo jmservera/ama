@@ -954,7 +954,7 @@
             12.1,
             0.3
           ],
-          "text": "Synthetic personas. Quality flags: live proof open.",
+          "text": "Quality flags: live proof open.",
           "size": 12,
           "color": "50655E",
           "bold": false
@@ -972,9 +972,9 @@
       ],
       "revised_notes": [
         "S24 | Who we built for",
-        "VISUAL READING: five people across the top, each with the question they ask. Each person has an icon. Rows show what the product gives them, what AI does for them and what stays with them. The amber row is the decision each person keeps.",
+        "VISUAL READING: five people across the top, each with the question they ask. Aadi Kapoor has a portrait; the others have an icon. Rows show what the product gives them, what AI does for them and what stays with them. The amber row is the decision each person keeps.",
         "BOUNDARY: sponsor and contractor get no AI output. For the sponsor this is deliberate: the portfolio figures come from rules and measures, and the AI portfolio briefing stayed rules-based because all four AI priority attempts failed output validation on 1 December, so no AI benefit is claimed there; the indirect effect of cleaner evidence behind the figures is unmeasured. For the contractor, the only AI path is indirect and planned: the case owner's AI-drafted message tells the resident what to have ready for the contractor (issue 2771, not yet deployed), a possible effect on visit readiness that is not measured. The case owner gets document checks, cited law answers and draft requests; the resident gets an optional own-case summary only with permission, and phone, letters and officer visits stay available. The resident's three choices (AI use, sensor sharing, works consent) are separate. Reviewers see AI-raised flags, but the Quality flag leg has source-coded level four with live proof still open, and a flag never accepts anything. The resident view is the adjacent home to the employee demo case, so the resident is labelled a Tebay Drive household, not the demo case's resident.",
-        "ICONS: all five are Fluent UI System Icons (MIT). The deck shows no photograph of a real person; the case owner is a synthetic persona.",
+        "PORTRAIT: the picture is the Entra profile photo of the demo account named Aadi Kapoor, part of the synthetic demo data. Icons are Fluent UI System Icons (MIT).",
         "SOURCES: docs/capstone/demo/runbook.md (Aadi Kapoor's 133 open cases, Northern Facade Systems job pack, resident permissions). Person names are synthetic fixtures."
       ],
       "notes": "S24 | Who we built for\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md.",
@@ -990,14 +990,15 @@
           "alt": "Icon: bank building, for the sponsor"
         },
         {
-          "asset": "icon-person",
+          "asset": "persona-aadi-kapoor",
           "box": [
-            4.21,
-            1.77,
-            0.46,
-            0.46
+            4.1,
+            1.66,
+            0.68,
+            0.68
           ],
-          "alt": "Icon: person, for the case owner"
+          "alt": "Portrait of Aadi Kapoor, the synthetic case-owner persona",
+          "geometry": "ellipse"
         },
         {
           "asset": "icon-home",

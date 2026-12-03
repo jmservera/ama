@@ -44,7 +44,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertFalse([n for n in names if n.startswith("Story-5-disc")])
         pictures = [n for n in names if n.startswith("Story-5-pic-")]
         self.assertEqual(5, len(pictures))
-        self.assertTrue(any("icon-person" in n for n in pictures))
+        self.assertTrue(any("persona-aadi-kapoor" in n for n in pictures))
         words = sum(len(s.text_frame.text.split()) for s in page.shapes if s.has_text_frame)
         self.assertLessEqual(words, 140)
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text(encoding="utf-8"))
