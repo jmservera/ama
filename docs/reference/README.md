@@ -46,7 +46,9 @@ amount. Slot, pilot parameters, casting and live preflight remain open.
 
 The [demo baseline specification](../capstone/demo/demo-baseline.md) (issue 2781)
 lists every entity, field and value the demo must hold on 14 December, with
-its [evidence note](./research/issue-2781-live-2026-12-03.md).
+its [evidence note](./research/issue-2781-live-2026-12-03.md). The
+[live cohort read note](./research/2026-12-03-issue-2781-cohort-live.md)
+records the sensor cohort misread and fix.
 
 The runbook Reset and check section (issue 2786) has its own
 [evidence note](./research/issue-2786-live-2026-12-03.md): the live check, the
