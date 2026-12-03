@@ -972,9 +972,9 @@
       ],
       "revised_notes": [
         "S24 | Who we built for",
-        "VISUAL READING: five people across the top, each with the question they ask. Aadi Kapoor has a portrait; the others have an icon. Rows show what the product gives them, what AI does for them and what stays with them. The amber row is the decision each person keeps.",
+        "VISUAL READING: five people across the top, each with the question they ask. Each person has an icon. Rows show what the product gives them, what AI does for them and what stays with them. The amber row is the decision each person keeps.",
         "BOUNDARY: sponsor and contractor get no AI output. For the sponsor this is deliberate: the portfolio figures come from rules and measures, and the AI portfolio briefing stayed rules-based because all four AI priority attempts failed output validation on 1 December, so no AI benefit is claimed there; the indirect effect of cleaner evidence behind the figures is unmeasured. For the contractor, the only AI path is indirect and planned: the case owner's AI-drafted message tells the resident what to have ready for the contractor (issue 2771, not yet deployed), a possible effect on visit readiness that is not measured. The case owner gets document checks, cited law answers and draft requests; the resident gets an optional own-case summary only with permission, and phone, letters and officer visits stay available. The resident's three choices (AI use, sensor sharing, works consent) are separate. Reviewers see AI-raised flags, but the Quality flag leg has source-coded level four with live proof still open, and a flag never accepts anything. The resident view is the adjacent home to the employee demo case, so the resident is labelled a Tebay Drive household, not the demo case's resident.",
-        "PORTRAIT: the picture is the profile photo of the tenant demo account named Aadi Kapoor, a synthetic persona. Its origin is not independently verified; its use was directed by the owner on 3 December. Icons are Fluent UI System Icons (MIT).",
+        "ICONS: all five are Fluent UI System Icons (MIT). The deck shows no photograph of a real person; the case owner is a synthetic persona.",
         "SOURCES: docs/capstone/demo/runbook.md (Aadi Kapoor's 133 open cases, Northern Facade Systems job pack, resident permissions). Person names are synthetic fixtures."
       ],
       "notes": "S24 | Who we built for\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md.",
@@ -990,15 +990,14 @@
           "alt": "Icon: bank building, for the sponsor"
         },
         {
-          "asset": "persona-aadi-kapoor",
+          "asset": "icon-person",
           "box": [
-            4.1,
-            1.66,
-            0.68,
-            0.68
+            4.21,
+            1.77,
+            0.46,
+            0.46
           ],
-          "alt": "Portrait of Aadi Kapoor, the synthetic case-owner persona",
-          "geometry": "ellipse"
+          "alt": "Icon: person, for the case owner"
         },
         {
           "asset": "icon-home",
@@ -1087,11 +1086,11 @@
       "notes": "S05 | Forecast: every Zava home at EPC C by April 2030.  [build 1 of 2 - click through to the next build]\r\nTIMING: 90 s for this slide (all builds together) · 03:50-05:20 on the 23:45 narration clock.\r\n\r\nSAY\r\nHere is our forecast, and we want you to hold us to it.\r\n\r\nZava needs to lift about 15,600 homes to EPC C in the 41 months to April 2030. That is 88 homes every week from November. That pace is impossible to run on spreadsheets and email. It is exactly what Zava Forward is built to run.\r\n\r\n[Click] The money works. At the national average cost for housing association homes, 6,082 pounds, the programme is about £95 million of works. Warm Homes: Social Housing Fund wave 3 pays up to 7,500 pounds a home with at least 50 per cent co-funding: up to about £47 million of grant potential, ahead of the 40 million pound ambition in the original brief. Zava's proportional share of the national wave 3 pot is only about £22.5 million, so capturing the full potential means winning bids with better evidence than our peers. Evidence-ready bids are a product feature.\r\n\r\nAI usage is one input to the evidence-preparation value test. No inference price, whole-programme AI cost, saving or payback is established. We still need complete cost accounting and accepted outcomes above an agreed quality floor.\r\n\r\nForecast assumptions: national EPC and retrofit cost averages applied to the 60,000-home stock; straight-line delivery from 1 November 2026; grant at 50 per cent of the average cost, capped at 7,500 pounds. These retrofit scenarios do not establish AI pricing or measured benefit.\r\n\r\nSOURCES AND CALCULATIONS\r\nEHS 2024-25 Ch.2 (avg cost to C, HA £6,082); SRS MEES final IA (26% below C; ~1.1m homes; Wave 3 £1.585bn); WH:SHF Wave 3 guidance (cap £7,500, 50% co-funding); case brief GBP 40m ambition (E01); historical operator usage (E19). Issue #435 requires no Tokenomics price, saving or payback claim. The imported handoff retains the earlier unvalidated inference scenario as history only.\r\n\r\nRELATED ANSWERS: B08 = slide 35. Question index = slide 27.\r\n",
       "revised_notes": [
         "S05 | Objective: every Zava home at EPC C by April 2030.  [build 1 of 2 - click through to the next build]\r",
-        "SAY: The objective is Zava's own: every home at EPC C by April 2030, against a 2030 standard that is still only proposed. It is not a prediction. The forecast is the workload: applying the assumed 26 percent below-C share to the fictional 60,000-home stock gives about 15,600 homes. The line on the chart is the pace that objective requires, a straight-line target path over 41 months, which is 88 accepted homes a week. It does not show achievable throughput, confirmed stock condition or supplier capacity. Test those constraints before treating the path as a plan.",
+        "SAY: The objective is Zava's own: every home at EPC C by 2030, against a standard that is still only proposed. It is not a prediction. The forecast is the workload: applying the assumed 26 percent below-C share to the fictional 60,000-home stock gives about 15,600 homes. The line on the chart is the pace that objective requires, a straight-line target path over 41 months, which is 88 accepted homes a week. It does not show achievable throughput, confirmed stock condition or supplier capacity. Test those constraints before treating the path as a plan.",
         "Click to the cost build. The dated GBP 6,082 benchmark gives about GBP 95 million of works for that modelled cohort. A hypothetical 50 percent share gives about GBP 47.4 million of conditional grant potential. This is arithmetic under assumptions, not an entitlement, a confirmed allocation, a current scheme offer or evidence that funding is available. Finance/funder review must verify eligibility, scheme rules, allocation, award and claim. A proportional share of a national pot is not a provider award.",
         "The exact recovered scenario and separate fictional package remain on the next build and in the protected cost appendices. Keep GBP works/funding and USD technology distinct. No cash, improved grant capture, AI saving, full TCO or accepted-outcome unit cost is established.",
         "SOURCES: docs/capstone/history/cowork-main-presentation/evidence/ai-cost-evidence.md, Recovered Council Comparison; docs/case_study_48_addendum.md, Numerical Targets and Attribution; docs/reference/research/sector/uk-social-housing-retrofit-damp-stats-report.md. These are dated benchmarks and modelled assumptions, not a quotation or measured company outcome.",
-        "DATE SOURCE: the case study says by 2030. April 2030 is the planning-window end, set on the first qualifying metric of the final SRS MEES policy (published 1 April 2026), which is not yet an in-force landlord duty (docs/case_study_48_addendum.md, Why Now).",
+        "DATE SOURCE (spoken as 'by 2030'; the slide and chart show the planning-window end): the case study says by 2030. April 2030 is the planning-window end, set on the first qualifying metric of the final SRS MEES policy (published 1 April 2026), which is not yet an in-force landlord duty (docs/case_study_48_addendum.md, Why Now).",
         "EVIDENCE: the objective is the case study's stated aim (docs/case_study_48_original.md). The 15,600-home workload is a derived planning benchmark (docs/case_study_48_addendum.md, Provisional Sector Baseline). The chart is a qualified planning scenario, not a forecast of delivery. Current official scheme and legal applicability checks remain required before a consequential use. Related answer B08/page 35 and B09/page 36. Both build pages share the existing 90-second slot."
       ]
     },
@@ -1781,7 +1780,7 @@
       "notes": "S08 | We challenged the brief to make it shippable.\r\nTIMING: 70 s for this slide (all builds together) · 07:20-08:30 on the 23:45 narration clock.\r\n\r\nSAY\r\nThe original brief asked for five autonomous AI agents, from stock prioritisation to quality verification, with autonomy up to level four. We took the brief seriously, and that is exactly why we challenged it.\r\n\r\nWe ran it past nine role instruments. Their verdict was clear: none of the five should run end to end. So we kept all five responsibilities as five bounded assistants on one proposal service.\r\n\r\nWe also refused the easy story that the spreadsheets are the problem. As our requirements put it, Zava does not have a spreadsheet problem, it has a delivery control problem that spreadsheets make harder to see. The first investment is data ownership and workflow, then AI.\r\n\r\nWe kept AI, and changed its job: AI prepares, people decide, because consent, safety and money need a named human.\r\n\r\nThe portal is optional, not rejected. Issue #441 assesses resident self-service to reduce avoidable status calls and protect staff working time. Phone, email, letter and visits stay available. Portal/workflow comes first; any resident-answer assistant is separately gated, human-reviewed and off for routine automation. No benefit has been measured.\r\n\r\nSOURCES AND CALCULATIONS\r\nIssue #441, read 23 October 2026: owner-confirmed Option B reuses case/API authority; portal/workflow first, resident-answer task separately gated. Its latest public comment reports a Research-stage integration blocker and no published PR. The owner reports local work in progress, not inspected implementation or approval. Per-message human review remains normative; routine automation stays off pending requirements-owner disposition and separate release approval.\r\nOriginal case brief: five agents with autonomy L2-L4 (E01); agent-request challenge and agent what-if study: \"none of the five requested agents should be end-to-end\" (E03, WIS); BRD L161-166 spreadsheet quote; discovery brief: first investment is data ownership and workflow instrumentation; PRD: one proposal service, not five applications; architecture README: no resident portal required, separate workers deferred, Foundry Agent Service not used.\r\n\r\nRELATED ANSWERS: B03 = slide 30; B14 = slide 41. Question index = slide 27.\r\n",
       "revised_notes": [
         "S08 | Prove accepted outcomes beyond the demonstration",
-        "SAY: This slide holds the evidence boundary. We know that the synthetic workflow and dated task and trace results exist. The grounding evaluation reached 21 of 30 after seven tuning runs on one corpus; that is rubric fit, not independent legal accuracy. We assume the retained 15,600-home scenario, the works and conditional grant benchmarks, and the annual task frequency used for cost. None is a measured company outcome. The pilot must prove incremental accepted homes, total effort, grant evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data, professional and operational acceptance are separate decisions. The public preprint, Everything but the Software, found that passing engineering checks did not guarantee a usable product; its coding study does not establish housing benefits.",
+        "SAY: This slide holds the evidence boundary. We know that the synthetic workflow and dated task and trace results exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus after seven tuning runs, one of them unverified; that is rubric fit, not independent legal accuracy. We assume the retained 15,600-home scenario, the works and conditional grant benchmarks, and the annual task frequency used for cost. None is a measured company outcome. The pilot must prove incremental accepted homes, total effort, grant evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data, professional and operational acceptance are separate decisions. The public preprint, Everything but the Software, found that passing engineering checks did not guarantee a usable product; its coding study does not establish housing benefits.",
         "SOURCES: docs/capstone/source/review-2026-12-03.md",
         "PRESENTATION STATUS: prepared, not rehearsed. Original notes and timing remain baseline evidence; the custom show owns current speech.",
         "TIMING: 70 s for this slide (all builds together) · 07:20-08:30 on the 23:45 narration clock.\r",
@@ -1821,7 +1820,7 @@
         {
           "id": 34544,
           "from": "Five bounded assistants on one proposal service",
-          "to": "Grounding 21/30 on one tuned corpus"
+          "to": "Grounding up to 21/30, tuned corpus"
         },
         {
           "id": 34557,
@@ -3791,7 +3790,7 @@
             3.51,
             0.58
           ],
-          "text": "Cited provisions + Foundry\neval 21/30, one tuned corpus",
+          "text": "Cited provisions + Foundry\neval up to 21/30, tuned corpus",
           "size": 16
         },
         {
@@ -6688,7 +6687,7 @@
             2.55,
             1.2
           ],
-          "text": "after seven tuning runs. Tuning, not quality",
+          "text": "after seven tuning runs, one unverified. Tuning, not quality",
           "size": 14,
           "color": "173F35",
           "bold": false,
@@ -12390,7 +12389,7 @@
         "B31 | Evaluation runs: what was judged and what passed",
         "SAY IF ASKED: every committed run used GPT-6.2 as the judge. The six-question runs cover the baseline and pass zero to three, depending on the run; calibration uses constructed controls and tuning uses the 30-case corpus. None is expert or legal acceptance. The tuning row shows seven hosted tuning runs on one corpus, which is why 21 of 30 is not a quality figure.",
         "EVIDENCE: counts, judge and failed dimensions are read from the staff_grounding result files in src/agents/evals (answer_quality, contract_reassessment, typed_evidence, typed_reassessment, model_pilot, calibration_v3) and from the 3 December live-verification note. The tuning history is in the guide's rubric iteration section; its receipts are outside the repository.",
-        "BOUNDARY: the guide records runs 1 and 7 of the tuning history as incomplete submissions, yet its table and the runbook give run 7 as 21 of 30; the owner should confirm which statement stands. Failed-check counts are per run and one item can fail several checks."
+        "BOUNDARY: the guide records runs 1 and 7 of the tuning history as incomplete submissions, yet its table and the runbook give run 7 as 21 of 30; the owner decided on 3 December to say 'up to 21 of 30 on a tuned corpus, one run unverified' until the receipts are produced. Failed-check counts are per run and one item can fail several checks."
       ],
       "notes": "B31 | Evaluation runs: what was judged and what passed\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
     }
@@ -12478,7 +12477,7 @@
       {
         "code": "S08",
         "seconds": 50,
-        "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached 21 of 30 after seven tuning runs on one corpus: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
+        "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus, one run unverified: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
       },
       {
         "code": "S21",

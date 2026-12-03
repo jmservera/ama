@@ -13,7 +13,7 @@ The calendar block is 60 minutes. Confirm the speaking allocation; give any addi
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.
 Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.
-Candidate SHA-256: `b44c34520c8eec9e3535abc2d547393146678dbead1b04cdaadf05ed44d59608`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `828866bcf313eb368d282ceefe1f5d2201c78e89d22f04352b38075660cb4de4`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 
@@ -269,7 +269,7 @@ SAY: Now: keep the shared workflow and reconcile one scheme. Next: integrate hou
 
 Prove accepted outcomes beyond the demonstration
 
-SAY: This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached 21 of 30 after seven tuning runs on one corpus: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits.
+SAY: This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus, one run unverified: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits.
 
 ### 10:40-12:00 | page 29 / S21
 
@@ -331,11 +331,15 @@ The [assessment guide](../../reference/method/ama-capstone-assessment-guide.md)
 does not allocate a ten-minute demo slot. B3 requires the outcome to land in
 under two minutes; its preparation advice also says to rehearse the demo to
 under two minutes. B5 requires finishing inside the slot with room for questions.
-The [current capstone plan](../README.md) includes the demo inside the
-working 15-minute allocation: 13:00 prepared narration/demo and 2:00 questions/recovery.
-That is 12:30 of planned content, including the demo, plus a 0:30 delivery
-buffer, not 13 minutes of speech. The 60-minute calendar block does not establish the speaking slot.
-Confirm the allocation; use any additional time for questions.
+Mervyn's panel guidance (received 3 December) says the interview is 45 minutes,
+the 45 minutes include questions, and the core narrative should be comfortably
+shorter than that, because panellists interrupt during the slides and the demo.
+The [current capstone plan](../README.md) therefore plans 12:30 of content,
+including the demo, plus a 0:30 delivery buffer, inside a conservative
+15-minute budget: 13:00 prepared narration/demo and 2:00 questions/recovery. That leaves roughly 30 minutes of
+conversation in the 45. The route is an opening, not a mandatory script: every
+page after the opening can be skipped or deferred without breaking the argument.
+The 60-minute calendar block still does not establish the speaking slot.
 The native custom show "Demo-first pitch" starts on page 1, establishes the
 stakes, shows who the product serves (page 5) and compares the options
 (page 6), then moves to page 30 for the demo, traces one question end to end
@@ -365,6 +369,20 @@ The 30 November checks below are a dated baseline, with later results
 identified explicitly. They are not a fresh rehearsal.
 The [21 November status](#live-demo-status-2026-11-21) and five-home cohort
 remain historical evidence, not today's guaranteed sensor state.
+
+## Panel conversation (guidance of 3 December)
+
+Treat the panel as a customer meeting at the end of a long engagement, not an
+exam. The points below come from Mervyn's guidance and shape how to use the
+route.
+
+* Within the first minutes the panel should know the problem, why it matters, the proposal and the impact. Pages 1 to 4 and the hook do that; do not add context before it.
+* Expect questions during the slides and the demo. Answer in one concise sentence, then bridge back: "I will cover that when we reach the architecture; let me get there and we can go deeper."
+* Clarify before answering when the question is open, and ask the panel back: "When you ask about scale, do you mean homes, localities or transaction volume?"
+* Say "I have not implemented or tested that; what I have validated is..." rather than improvising. The chips (implemented, configured, designed) and the appendix boundary notes exist for this.
+* Keep the business and the technical thread together: page 24 (cost) and page 29 (pilot) carry the business case, pages 17 to 19 and 31 carry the architecture and its limits, and the appendix holds alternatives, trade-offs, failure modes, security and governance.
+* The submitted materials lock once sent. Treat the deck, PDF and repository as fixed from that point and keep corrections for the conversation.
+* Be authentic: connect architecture, engineering decisions, business impact and practical implementation in your own words.
 
 ## Current presentation route (1 December)
 

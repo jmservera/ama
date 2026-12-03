@@ -57,8 +57,7 @@ end on page 31 straight after it, and page 32 shows how the answers are measured
 [speaker script](./speaker-script.md) gives the
 spoken text, deliberate jumps and complete embedded runbook. Demo at 03:10,
 slides again at 05:00, planned close at 12:30, buffer until 13:00, then at
-least two minutes for questions. Confirm the speaking allocation within the
-60-minute calendar block. Page 24 states what the platform costs by service, with the pilot and production forecasts. Page 25 (a chip-free copy of page 62) leads with about GBP 1 per home a year,
+least two minutes for questions. The panel interview is 45 minutes including questions (Mervyn's guidance, 3 December), so this route is the opening and the rest is conversation. Page 24 states what the platform costs by service, with the pilot and production forecasts. Page 25 (a chip-free copy of page 62) leads with about GBP 1 per home a year,
 illustrative, and compares annual GBP technology assumptions
 with conditional grant claim equivalents; all-in pilot cost remains open.
 Pages 26 and 61 retain the earlier inference scenario and model-policy detail

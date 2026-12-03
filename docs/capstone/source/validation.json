@@ -17,12 +17,12 @@
       "ppt/media/icon-coordination.png",
       "ppt/media/icon-funding.png",
       "ppt/media/icon-home.png",
+      "ppt/media/icon-person.png",
       "ppt/media/icon-quality.png",
       "ppt/media/icon-shield-checkmark.png",
       "ppt/media/icon-stock.png",
       "ppt/media/icon-wrench.png",
       "ppt/media/journey-resident.png",
-      "ppt/media/persona-aadi-kapoor.png",
       "ppt/media/roadmap-azure-architecture.png",
       "ppt/media/roadmap-azure-deployment.png",
       "ppt/media/roadmap-cxo-architecture.png",
@@ -84,12 +84,12 @@
       "ppt/media/icon-coordination.png",
       "ppt/media/icon-funding.png",
       "ppt/media/icon-home.png",
+      "ppt/media/icon-person.png",
       "ppt/media/icon-quality.png",
       "ppt/media/icon-shield-checkmark.png",
       "ppt/media/icon-stock.png",
       "ppt/media/icon-wrench.png",
       "ppt/media/journey-resident.png",
-      "ppt/media/persona-aadi-kapoor.png",
       "ppt/media/roadmap-azure-architecture.png",
       "ppt/media/roadmap-azure-deployment.png",
       "ppt/media/roadmap-cxo-architecture.png",
@@ -343,7 +343,7 @@
         {
           "code": "S08",
           "seconds": 50,
-          "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached 21 of 30 after seven tuning runs on one corpus: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
+          "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus, one run unverified: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
         },
         {
           "code": "S21",
@@ -448,11 +448,11 @@
       43
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "b44c34520c8eec9e3535abc2d547393146678dbead1b04cdaadf05ed44d59608",
+    "candidate_sha256": "828866bcf313eb368d282ceefe1f5d2201c78e89d22f04352b38075660cb4de4",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "b83767992847bf5fcfd3807322a56e50880490085b70e79c1d1ab46254dd5774",
-    "asset_catalog_sha256": "553577214b9343aeb887e0f61f6c258bde0cb897846c31c6a4c9bae3587b3b24",
+    "manifest_sha256": "c481b7ca990ff173eb7347b48237dc39dd37db43fd6ed0810f4e214e9b2c2e9d",
+    "asset_catalog_sha256": "ca31544f4356df13f584c84e0d2d19571ca59a55b19594e6aacda172f5154a8c",
     "builder_sha256": "fa5696b3427c097ed27d8c499a2b6334de2b9bf19efe5ad757055d92d811ef91",
     "native_helper_sha256": "1aa8b71426b6bee0641f1f053e5ea8673c519ae862749e09afa18c2f4702881f"
   },
@@ -463,8 +463,8 @@
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "b44c34520c8eec9e3535abc2d547393146678dbead1b04cdaadf05ed44d59608",
-    "pdf_sha256": "8c2b6287f3b59d26da9b9dad308d1c272cadc5cd927ba1f274ac484e529ef90c",
+    "candidate_sha256": "828866bcf313eb368d282ceefe1f5d2201c78e89d22f04352b38075660cb4de4",
+    "pdf_sha256": "ad17d28261245642fabc47257bb10670689b990dbabf5cc33c2d70abdc7a6168",
     "pages": 65,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
@@ -475,9 +475,9 @@
     "human_acceptance": false
   },
   "pitch": {
-    "runbook_sha256": "8e2d0dc44368137477efe8fef1b1d99b54a5828c639a2522fbe3eec3413175b7",
-    "script_sha256": "91dde7a04c3b4a7fb9e70a0f9c9cf17842f3af36e8dc1bdbb04fb87f2c1b348b",
-    "question_bank_sha256": "1ac4b836422d29b8ec805201f0dd05b79c5789afea40c3fff35936c9a850e079",
+    "runbook_sha256": "875f4aff46926cd5f2e49deb53cc9373b51ae61bd4a002d5bd0d31810b890862",
+    "script_sha256": "08b0e4b0d753a020eb5bb8899cd1ea286e9f7ab2f4f57fd1b756b4eec1f3af25",
+    "question_bank_sha256": "f7004567b42bf24445a7bbba14ef6a7b674c1eba3749e8de702fdc3ba1b39f55",
     "route_name": "Demo-first pitch",
     "physical_pages": [
       1,

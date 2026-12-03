@@ -13,9 +13,11 @@ serves and compare the options before the employee-site demo at 03:10-05:00,
 then trace one demo question end to end, show how the answers are measured
 and state what it costs with a concrete pilot proposal for the panel to confirm.
 Planned content finishes at 12:30, followed by a 0:30 buffer and at least 2:00
-for questions within the working
-15-minute allocation. Confirm that allocation within the 60-minute calendar
-block; it is not a confirmed speaking slot.
+for questions, which is a deliberately short core. Mervyn's panel guidance
+(received 3 December) says the interview is 45 minutes and that the 45 minutes
+include questions, so the core is the opening of a conversation, not a script
+that fills the slot. It sits inside the 60-minute calendar block; the 15-minute
+budget stays as the conservative allocation until the panel confirms otherwise.
 The full 65-page deck and PDF remain the source-backed reference package. Nine
 pages were added, so later pages moved and the Q&A index on page 34 carries the
 new numbers: who we built for, with Aadi Kapoor's portrait and icons (page 5), a
@@ -24,7 +26,7 @@ value copy (page 25), one question end to end (page 31), how the answers are
 measured (page 32), and at the end a resilience table (page 63), a
 how-it-was-built page (page 64) and the evaluation runs (page 65). Pages 7 and 8 now call the EPC C aim an objective and keep
 "forecast" for the 15,600-home workload. Model names follow the deployed
-models. To give the panel a PDF in speaking order, export the custom show.
+models. The [speaking-order PDF](./deck/zava-forward-pitch-route.pdf) holds the 17 pitch pages in route order for the panel; regenerate it after any deck change.
 B28 is now part of the [manifest](./source/slides.json) and builder, so a
 clean rebuild preserves the measured Tokenomics evidence.
 

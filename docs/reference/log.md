@@ -16307,3 +16307,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Updated the 65-page capstone deck, the 17-slide route (12:30 plus a 0:30 buffer), the runbook and the [3 December review](../capstone/source/review-2026-12-03.md): honest AI wording for the sponsor and contractor, a delivery-history page with refreshed counts, icons on the autonomy page, a cost-by-service page with pilot and production forecasts, a concrete pilot proposal for the panel to confirm, and layout fixes on three pages.
 * Added the decisions still open before 14 December, with options, to the review.
 
+
+## [2026-12-03] update | Capstone version 3d: recommendations accepted and panel guidance checked
+
+* Updated the [3 December review](../capstone/source/review-2026-12-03.md), the runbook and the capstone READMEs: the 45-minute panel interview guidance, a panel-conversation section, "up to 21 of 30" wording, the spoken "by 2030" line, and the case-owner photo replaced by an icon.
+* Added a speaking-order PDF of the 17 pitch pages to `docs/capstone/deck/`.
