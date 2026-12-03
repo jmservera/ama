@@ -52,6 +52,32 @@ HANDOFF_RECEIVER = "Miguel Garcia"
 # ASSUMED values (spec 2781 absent): from the issue text and the runbook.
 EXPECT_MINE = 133
 EXPECT_COHORT, EXPECT_GRANTED = 20, 10
+# The 20-home sensor cohort of docs/capstone/demo/demo-baseline.md; the map lists up to 100 homes.
+COHORT_HOMES = tuple(
+    f"ZF-2025-{n}"
+    for n in [
+        "0029",
+        "0030",
+        "0031",
+        "0032",
+        "0041",
+        "0054",
+        "0090",
+        "0098",
+        "0101",
+        "0111",
+        "0113",
+        "0119",
+        "0122",
+        "0123",
+        "0141",
+        "0148",
+        "0150",
+        "0151",
+        "0152",
+        "0153",
+    ]
+)
 EXPECT_SOURCES, EXPECT_PROVISIONS = 16, 1313
 RELEASE_MAX_DAYS = 14
 DEMO_TIME = datetime(2026, 12, 14, 11, 30, tzinfo=ZoneInfo("Europe/Paris"))
@@ -123,7 +149,12 @@ def check_flagship(case: dict[str, Any], proposals: list[dict[str, Any]]) -> lis
     kinds = {c.get("kind"): bool(c.get("present")) for c in case.get("checklist") or []}
     wrong = [k for k, want in CHECKLIST_EXPECTED.items() if kinds.get(k) is not want]
     handoff = case.get("handoff") or {}
-    ai = [p for p in proposals if p.get("case_id") == FLAGSHIP]
+    # Disabled, failed and reviewed rows are append-only ledger history, not suggestions to the user.
+    ai = [
+        p
+        for p in proposals
+        if p.get("case_id") == FLAGSHIP and p.get("state") == "ready" and not p.get("review")
+    ]
     decision = (case.get("decision") or {}).get("status")
     survey = (case.get("stock_epc") or {}).get("survey_status")
     owners = {"owner": case.get("owner"), "handoff accountable": handoff.get("accountable_owner")}
@@ -161,7 +192,7 @@ def check_flagship(case: dict[str, Any], proposals: list[dict[str, Any]]) -> lis
             f"status {handoff.get('status')}, overdue {handoff.get('overdue')}, "
             f"confirmed {bool(handoff.get('confirmed_receiver'))}",
         ),
-        _c(a, "0 AI suggestions", not ai, f"{len(ai)} AI proposals for the case"),
+        _c(a, "0 AI suggestions", not ai, f"{len(ai)} unreviewed AI proposals for the case"),
     ]
 
 
@@ -192,7 +223,9 @@ def check_sensors(
     granted: int = EXPECT_GRANTED,
 ) -> list[Check]:
     states = Counter(
-        (i.get("sensor") or {}).get("state", "not-loaded") for i in items if i.get("sensor")
+        (i.get("sensor") or {}).get("state", "not-loaded")
+        for i in items
+        if i.get("sensor") and i.get("id") in COHORT_HOMES
     )
     in_cohort = {k: v for k, v in states.items() if k != "not-loaded"}
     size = sum(in_cohort.values())

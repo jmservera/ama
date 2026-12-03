@@ -1,0 +1,32 @@
+CASE0031 owner Aadi Kapoor E-431883ca6856 waiting_on Aadi Kapoor reason to take the next step
+CASE0031 docs Counter({('Other', 'other'): 3, ('EPC', 'other'): 2, ('Survey', 'other'): 1, ('EPC', 'seed'): 1, ('Survey', 'seed'): 1})
+CASE0031 handoff keys ['answer_note', 'answered_at', 'demo_due_seed', 'due_at', 'from_code', 'from_name', 'is_synthetic', 'note', 'offered_at', 'offered_by', 'state', 'to_code', 'to_name']
+CASE0031 other keys ['appointments', 'closed', 'contacts', 'contractor', 'days_in_stage', 'decision', 'demo_baseline_pin', 'document_history', 'finance', 'funding', 'funding_ok', 'grants', 'handoff', 'handoff_log', 'hazards', 'history', 'home', 'id', 'measures', 'owner', 'owner_code', 'owner_role', 'quality', 'reason', 'resident', 'service_requests', 'stage', 'stage_since', 'stock_epc', 'stock_fabric', 'stock_link', 'synthetic_stock_anchor_id', 'waiting_on', 'wave']
+POLICY {"window_start": "2026-11-22T04:20:00Z", "window_end": "2026-12-21T12:50:00Z", "max_past_seconds": 7200, "max_future_seconds": 600, "temperature_min": -10, "temperature_max": 45, "humidity_min": 0, "humidity_max": 100, "accountable_role": "exercise-data-quality-review", "manual_route": "manual-sensor-review", "reviewer": "Demo walkthrough owner"}
+CONTROLS total 294 Counter({('granted', '2026-12-05'): 248, ('declined', '2026-12-05'): 25, ('granted', '2026-12-21'): 11, ('declined', '2026-12-21'): 10})
+CTRL ZF-2025-0029 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0030 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0031 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0032 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0041 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0054 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0090 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0098 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0101 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0111 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0113 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0119 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0122 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0123 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0141 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0148 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0150 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0151 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0152 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0153 declined 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+CTRL ZF-2025-0355 granted 2026-12-21T12:50:00Z 2026-12-21T12:50:00Z
+cohort without control []
+0029 consent declined
+non-cohort controls 274
+LEDGER [('APPEND_ONLY_LEDGER_TABLE',)]
+EVENTS count 58860

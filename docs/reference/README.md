@@ -2028,6 +2028,7 @@ or infra acceptance claimed.
 | [Issue 2739 General chat trace identity (#2739)](./research/issue-2739-general-trace-2026-12-02.md) | Live App Insights query, span attribute eviction root cause, fix and tests; live post-fix trace unproven |
 | [Issue 2701 demo profile gates (#2701)](./research/issue-2701-demo-bypassed-gates.md) | Gates that blocked demo features, demo release admission with a named placeholder owner, bypass table with post-demo customer decisions |
 | [Issue 2600 post-deploy live re-check (#2600)](./research/issue-2600-live-postdeploy-2026-12-01.md) | Quarantine fix deployed on 0000271; funding draft and Read with AI show model text; briefing withheld by role; priority fails validation; spans; per-criterion table |
+| [Issue 2782 live baseline apply (#2782)](./research/issue-2782-live-apply-2026-12-03.md) | Live demo SQL fix of 0031, 0029 and the sensor cohort, before and after, per-criterion proof (synthetic) |
 | [Issue 2785 grant-blocked figure (#2785)](./research/issue-2785-grant-blocked-figure-2026-12-03.md) | Definition, local evidence and per-criterion table for the "GBP X of grant blocked by N homes" tile (synthetic) |
 | [Issue 2770 demo regulatory alerts (#2770)](./research/issue-2770-live-2026-12-03.md) | Live evidence that no alert shows, the four gates behind it, the plain panel proof and a per-criterion table (synthetic demo) |
 | [Issue 2600 priority validation class and live re-check, round 2 (#2600)](./research/issue-2600-live-round2-2026-12-01.md) | Revision 0000284 re-check, priority rejection has no content-free cause, new `validation_failure` code, per-criterion table |
@@ -2746,6 +2747,8 @@ The [issue 2741 citations note](./research/issue-2741-briefing-citations-2026-12
 The [issue 2741 live verification note](./research/issue-2741-live-verify-2026-12-03.md) records the live check of demo revision 0000313 (briefing, chat sources, alerts panel, App Insights spans and a staff grounding rerun) with a per-criterion table and follow-ups.
 
 The [issue 2741 live round 2 note](./research/issue-2741-live-r2-2026-12-03.md) records the live re-probe of revision 0000324, the multi-id marker defect that withheld briefing sources, its fix and a per-criterion table.
+
+The [issue 2741 live round 3 note](./research/issue-2741-live-r3-2026-12-03.md) records the live proof on revision 0000328 that the multi-id marker fix restores record-matched sources on briefing items, with telemetry, regression tests and a per-criterion table.
 
 The [issue 2736 live verification note](./research/issue-2736-live-verify2-2026-12-03.md) records the live check of demo revision 0000314 (case chat withholds, App Insights spans, staff grounding 0 of 6), the local fallback and limitation fixes, and a per-criterion table.
 
