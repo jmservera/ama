@@ -1,0 +1,2221 @@
+{
+  "role": "Retrofit Programme Manager",
+  "cases_total": 50,
+  "owner_keys": [
+    "address",
+    "area",
+    "closed",
+    "days",
+    "focus",
+    "funding",
+    "hazard",
+    "id",
+    "last_contact",
+    "next_visit",
+    "owner",
+    "owner_code",
+    "phone",
+    "postcode",
+    "rank",
+    "reasons",
+    "resident",
+    "safeguarding",
+    "stage",
+    "status",
+    "support",
+    "support_coverage",
+    "support_status",
+    "town",
+    "wave",
+    "work"
+  ],
+  "aadi_cases": 50,
+  "rows": [
+    {
+      "id": "ZF-2025-0148",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0331",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0150",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0151",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0031",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "Other",
+          false
+        ],
+        [
+          "EPC",
+          false
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0032",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0389",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0339",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0340",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          false
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0364",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0742",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0741",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0295",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0320",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0321",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0298",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0864",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0464",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0217",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0674",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0466",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0906",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0800",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0583",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0586",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0587",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0588",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0591",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0561",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0538",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0624",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0732",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0660",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0692",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0696",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0697",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0487",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0776",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0349",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0482",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0609",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0530",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2026-0630",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ],
+        [
+          "Funding evidence",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0141",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          false
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0152",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0156",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0157",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0158",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0030",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          true
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "ZF-2025-0041",
+      "owner": "Aadi Kapoor",
+      "owner_code": "E-431883ca6856",
+      "docs": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ]
+      ],
+      "checklist": [
+        [
+          "EPC",
+          true
+        ],
+        [
+          "Survey",
+          true
+        ],
+        [
+          "Design",
+          false
+        ],
+        [
+          "Consent",
+          false
+        ]
+      ]
+    }
+  ]
+}

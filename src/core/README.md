@@ -5068,6 +5068,14 @@ opt-in demo data fix. For a pending handoff whose `offered_at` has no timezone i
 OD-09 limit). Changed handoffs carry a `demo_due_seed` marker so `revert` restores them; history is never edited and the
 API still never guesses a time. Tests: `tests/test_demo_handoff_due_seed.py`.
 
+`python -m zava_forward.core.demo_document_seed inspect|apply|revert [OWNER]` (default owner Aadi Kapoor, Refs #2767)
+stores synthetic text files (EPC, Survey, Design, Consent) on every case the owner holds, marked `demo_document_seed` so
+`revert` removes them. Two cases in five carry a gap (no Consent file, or a blank Design template with an unsigned
+Consent). Output is counts only. `doc_analysis.DocAnalysis` runs the reading and gap check on a worker thread after an
+upload (states queued, running, done, failed; `ZF_AUTO_DOC_ANALYSIS=0` disables it) and backs the staff route
+`GET /api/cases/<id>/doc-analysis`, which the Documents panel polls into an `aria-live` region. Tests:
+`tests/test_demo_document_seed.py`, `src/api/tests/test_doc_analysis.py`.
+
 ## Frozen protocol, benefits register and release gates (issue #126)
 
 `src/core/src/zava_forward/core/governance.py` records, and never decides, the pilot governance in the existing store (JSON or SQL, so it survives a restart). Managers use `GET /api/governance` and `POST /api/governance/{protocol-freeze,protocol-approve,benefits-record,benefits-approve,release,breach,restart}`. No AI assistant, ranking or tool has any part in it.

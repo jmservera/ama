@@ -158,9 +158,9 @@ class ChatIsolation:
             found = projection.first_withheld_value(text, wider)
             scope = "other-case"
         if found is None:
-            return ("tool-like" if TOOLISH.search(text) else "none", None, "-")
+            return ("tool-like" if TOOLISH.search(text) else "none", None, "none")
         fields = projection.withheld_value_fields(self.store, found, [cid] if scope == "own-case" else None)
-        return (scope, len(found), "/".join(fields)[:120] or "-")
+        return (scope, len(found), "/".join(fields)[:120] or "none")
 
     def scrub_thread(self, user, thread):
         """Re-apply live case access and field-level visibility to a resumed chat thread."""

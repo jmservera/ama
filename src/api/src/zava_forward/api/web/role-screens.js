@@ -100,6 +100,17 @@ const ROLE_HASH_SCREENS = {
   "#/role/programme_manager": "programme-queue",
   "#/role/retrofit_coordinator": "programme-queue"
 };
+// Link target for the specialist view of one home: the role's own screen when installed, else the first installed screen, else none.
+function specialistViewHref(caseId) {
+  const installed = [...roleScreens.values()].filter((screen) => screen.roles.includes(me.user.role));
+  const alias = ROLE_HASH_SCREENS[`#/role/${me.user.role}`];
+  const screen = installed.find((item) => item.id === alias) || installed[0];
+  return screen ? screenHref(screen.id, caseId, 0, false) : null;
+}
+const specialistViewLink = (caseId, cls = "btn alt") => {
+  const href = specialistViewHref(caseId);
+  return href ? h("a", { class: cls, href, "data-specialist-view": caseId }, "Go to specialist view") : null;
+};
 const residentJumpNav = (sections, label = "Sections of this view") => h("nav", { role: "navigation", "aria-label": label, class: "screen-links" },
   sections.map(([id, title]) => h("a", { href: `#${id}-heading`, "data-jump": `${id}-heading`, "data-jump-target": `${id}-heading` }, `Go to ${title}`)));
 async function roleScreensView() {
@@ -153,11 +164,12 @@ async function roleScreensView() {
   signal.throwIfAborted();
   const isResidentRoleScreen = screen.id === "resident-choice" || screen.id === "resident-service-issues";
   const label = (row) => `${row.id}: ${row.address || "Address unknown"}. ${row.status || row.stage || "State unknown"}`;
-  const queue = h("section", { ...(isResidentRoleScreen ? { id: "screen-queue" } : {}), "aria-labelledby": "screen-queue-heading" },
+  const queue = h("section", { ...(isResidentRoleScreen ? { id: "screen-queue" } : {}), class: "screen-home-select", "aria-labelledby": "screen-queue-heading" },
     h("h2", { id: "screen-queue-heading", ...(isResidentRoleScreen ? { tabindex: -1 } : {}) }, "Choose a home"),
     h("p", {}, "All cases permitted to your signed-in role, including safety concerns. This is a bounded page, not a portfolio total."),
     h("p", { role: "status", "aria-live": "polite" }, `${data.items.length} records on page ${page + 1}; ${data.total} permitted cases.`),
-    data.items.length ? h("ul", { class: "list" }, data.items.map((row) => h("li", {},
+    !c && h("p", { class: "empty" }, "No home selected. Choose a home from this queue."),
+    data.items.length ? h("ul", { class: "list screen-home-grid" }, data.items.map((row) => h("li", {},
       h("a", { class: "item", href: screenHref(id, row.id, page),
         "aria-current": row.id === caseId ? "true" : null },
         h("div", {}, label(row),
@@ -184,9 +196,9 @@ async function roleScreensView() {
     await screen.render(c, extra),
     !screen.ownsStageMap && journeyStageMap(c, screen.id),
     h("p", {}, h("a", { href: `#/case/${encodeURIComponent(c.id)}` }, "Open existing case workspace")))
-    : h("div", {}, h("p", { class: "empty" }, "No home selected. Choose a home from this queue."));
+    : null;
   const workspaceJump = isResidentRoleScreen ? residentJumpNav([
-    ["screen-queue", "Choose a home"],
+    ...(c ? [] : [["screen-queue", "Choose a home"]]),
     ...(overview ? (screen.id === "resident-choice"
       ? [["choice-portfolio", "Portfolio choice and update commitments"], ["choice-portfolio-withheld", "Portfolio items not shown for this role"]]
       : [["service-portfolio", "Open service issues across this page"]]) : []),
@@ -195,8 +207,11 @@ async function roleScreensView() {
   signal.throwIfAborted();
   workspaceStatus.textContent = `${me.user.role}. ${screen.title}. ${c ? `Selected home ${c.id}.` : "No home selected."}`;
   show(h("h1", {}, screen.title), menu, workspaceJump,
-    h("div", { class: "layout" }, h("aside", { class: "side" }, queue),
-      h("div", { class: "main" }, overview, selected)),
+    c
+      ? h("div", { class: "screen-case-view" },
+        h("p", {}, h("a", { class: "btn alt", "data-choose-home": "true", href: screenHref(id, null, page) }, "Choose another home")),
+        overview, selected)
+      : h("div", { class: "screen-home-view" }, queue, overview),
     h("a", { href: "#/" }, "Back to my work"));
 }
 

@@ -31,6 +31,9 @@ const AsyncAction = {feedback: () => ({finish() {}})};
 const Fields = {checkRow: ({control, label}) => ({
   block: h("label", {}, control, label)
 })};
+const specialistViewHref = id => "#/screens?screen=hazard-triage&case=" + id;
+const specialistViewLink = (id, cls) => h("a", {class: cls, href: specialistViewHref(id)},
+  "Go to specialist view");
 const svg = (tag, attrs, ...kids) => h(tag, attrs, ...kids);
 const MAP_AUTO_RETRY_DELAYS = [];
 const calls = [], pending = [], visibleMarkers = [];
@@ -85,6 +88,7 @@ async function setup() {
 SOURCE = (
     shipped("h")
     + shipped("ownedNotice")
+    + shipped("withSpecialistView")
     + 'const SUPPORT_OWNER = "Owner: application support.";\n'
     + shipped_line("qs")
     + SUPPORT
@@ -141,6 +145,21 @@ class LazyMapSensors(unittest.TestCase):
         self.assertIn("19.2", result["text"])
         self.assertIn("52%", result["text"])
         self.assertIsNone(result["busy"])
+
+    def test_selected_home_links_to_specialist_view_without_sensor_reads(self) -> None:
+        result = execute("""
+          await setup();
+          const card = findClass("map-home-card");
+          const find = () => [...card.querySelectorAll(".alt")]
+            .find(node => node.textContent === "Go to specialist view");
+          const before = find().hidden;
+          visibleMarkers[0].fire("click");
+          const link = find();
+          return {before, hidden: link.hidden, href: link.href};
+        """)
+        self.assertTrue(result["before"])
+        self.assertFalse(result["hidden"])
+        self.assertEqual(result["href"], "#/screens?screen=hazard-triage&case=ZF-A")
 
     def test_keyboard_selection_ignores_late_results_for_previous_home(self) -> None:
         result = execute("""

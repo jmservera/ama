@@ -16190,3 +16190,27 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added the [product-argument change map and owner decisions](../capstone/source/review-2026-12-03.md). Reworked the 13-slide custom show around stakes, users, options, earned autonomy, GBP value/cost and a bounded pilot; preserved 56 physical pages and fixed navigation.
 * Updated the source guide, working-set and pitch indexes, timed script, Q&A and demo runbook. The demo ends at the home's owned next action; a missing blocked-grant aggregate uses a count-free fallback. No new aggregate, rehearsal or housing benefit is claimed.
 * Added a [reviewed regulatory update](./regulatory/README.md#reviewed-update-phase-2-commencement-2026-12-03): MHCLG confirms Phase 2 commencement on 30 November. The supplied parliamentary statement returned HTTP 403. Immutable snapshots and live rules are unchanged; Legal approval remains required.
+## [2026-12-03] add | Issue 2736 live verification of revision 0000320
+
+* Added [issue-2736-live-verify8-2026-12-03.md](./research/issue-2736-live-verify8-2026-12-03.md) with screenshots: alert 503 no longer seen on case pages, chat, briefing, saved-document and span checks, the read-first fix for the assistant GET routes, and the per-criterion table.
+* Updated the index.
+
+## [2026-12-03] add | Issue 2736 withhold diagnostic and typed citation metadata
+
+* Added [issue-2736-withhold-diag-2026-12-03.md](./research/issue-2736-withhold-diag-2026-12-03.md): live SG-005 probe on revision 0000321, the content-free withhold diagnostic, typed reference metadata on regulatory citations and the per-criterion table.
+* Updated the index.
+
+## [2026-12-03] add | Issue 2736 isolation gate collision on an ordinary upload reason
+
+* Added [issue-2736-isolation-reason-2026-12-03.md](./research/issue-2736-isolation-reason-2026-12-03.md): cause of the live isolation-withheld regression, the one-word upload reason skip and the per-criterion table.
+## [2026-12-03] add | Issue 2767 Aadi Kapoor case documents and automatic analysis
+
+* Added [issue-2767-live-2026-12-03.md](./research/issue-2767-live-2026-12-03.md): live read-only probe of the demo cases, the synthetic document seed, asynchronous summary and gap analysis after upload, the local Playwright proof and the per-criterion table.
+## [2026-12-03] add | Issue 2773 evaluation regression and live re-run
+
+* Added [issue 2773 evaluation regression note](./research/2026-12-03-issue-2773-eval-regression.md) with evidence: the three 2026-12-03 evaluations against the 21/30 run, seven further live evaluations, and the live isolation-withhold finding.
+* Updated the index.
+## [2026-12-03] add | Issue 2772 specialist screens split
+
+* Added [issue-2772-specialist-screens-split-2026-12-03.md](./research/issue-2772-specialist-screens-split-2026-12-03.md): home selection and case view split, specialist links, local screenshots and per-criterion table.
+* Updated the index and the design system component inventory.

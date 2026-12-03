@@ -2142,12 +2142,7 @@ class Store(
                     ],
                     mode=mode,
                     items=True,
-                )
-                self.audit(
-                    user["email"],
-                    "ai_run",
-                    "-",
-                    f"briefing source={r['source']} model={r['model']} verified={r['verified']}",
+                    run_audit=True,
                 )
         except Exception as exc:
             from .mssqlstore import is_write_lock_busy

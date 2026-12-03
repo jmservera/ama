@@ -426,8 +426,13 @@ def _record_view(store, user, rec):
     return out
 
 
+def _run_audit_detail(task, result, verified, late):
+    source, model = ("template", None) if late else (result["source"], result.get("model"))
+    return f"{task} source={source} model={model} verified={verified}"
+
+
 def finish(store, user, task, case_ids, r, workflow_text, sources, template_cites=None, bullets=False, record_cites=None, epoch0=None,
-           item_facts=None):
+           item_facts=None, run_audit=False):
     """Turn an Ai result into the shown output, with citations checked, plus its comparison record."""
     raw_ai_output = r["text"] if r["source"] == "ai" else r.get("ai_text")
     dropped = 0
@@ -501,6 +506,8 @@ def finish(store, user, task, case_ids, r, workflow_text, sources, template_cite
         result = dict(eff_r, source="template", model=None, reason=why) if late else dict(eff_r)
         result.pop("ai_text", None)
         shown_mode = eff_mode
+        if run_audit:  # queued under the lock so the record's save commits it, not a second write transaction
+            store.audit(user["email"], "ai_run", "-", _run_audit_detail(task, result, checked, late))
         rec = add_record(store, user, task=task, case_ids=list(case_ids), mode=eff_mode, source=eff_r["source"], model=eff_r.get("model"),
                          latency_ms=eff_r.get("latency_ms"), ai_output=safe_ai_output, workflow_output=workflow_text, shown_output=shown,
                          fallback_reason=why, envelope=env, release=eff_r.get("release"), verified=checked, instruction_status="Not an instruction",
@@ -523,6 +530,8 @@ def finish(store, user, task, case_ids, r, workflow_text, sources, template_cite
                            fallback_reason=why, verified=False, citations=[], financial_attribution=held)
                 rec["provenance"]["citation_resolved"] = False
                 rec["provenance"]["hold"] = held["reason"]
+                if run_audit:
+                    store.audit(user["email"], "ai_run", "-", _run_audit_detail(task, result, False, late))
                 store.save()
         raw_stmts = (shaped if item_facts is not None else statement_sources(eff_r["text"], sources, bullets)) if not late and result["source"] == "ai" else [
             dict(text=shown, citations=citations, unresolved=[] if late else eff_bad)]
@@ -551,7 +560,8 @@ def require_registered(task):
 
 
 def run_text_task(store, user, task, cases, sysmsg, prompt, template, template_cites, strong=False, check=None, mode=None,
-                  bullets=False, items=False):
+                  bullets=False, items=False,
+                  run_audit=False):
     require_registered(task)
     with store.lock:
         ok = projection.can_see_reason(user)
@@ -559,7 +569,7 @@ def run_text_task(store, user, task, cases, sysmsg, prompt, template, template_c
     epoch0 = store.continuity_epoch()
     r = store.ai.run(task, sysmsg, prompt + cite_instruction(sources), template, strong, check, off=workflow_only(mode))
     return finish(store, user, task, list(sources), r, template, sources, template_cites, bullets, epoch0=epoch0,
-                  item_facts=[briefing_facts(c) for c in cases] if items else None)
+                  item_facts=[briefing_facts(c) for c in cases] if items else None, run_audit=run_audit)
 
 
 def run_document(store, user, case_id, doc, data, mode=None, *, derivative=None, necessity_exception=None,

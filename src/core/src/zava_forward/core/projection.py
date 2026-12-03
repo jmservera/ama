@@ -439,6 +439,23 @@ def _is_role_label(norm_val: str, path: tuple[str, ...]) -> bool:
     return bool(path) and path[-1] == "raised_by" and norm_val in _ROLE_LABELS
 
 
+_UPLOAD_REASON_ROOTS = frozenset(("documents", "document_history"))
+
+
+def _is_one_word_upload_reason(norm_val: str, path: tuple[str, ...]) -> bool:
+    """A one-word upload reason of at most six letters, such as `review`, is ordinary vocabulary.
+
+    It names no person or case and reference text legitimately contains it, so it is not a withheld value.
+    Longer or multi-word reasons stay withheld."""
+    return (
+        len(path) >= 2
+        and path[0] in _UPLOAD_REASON_ROOTS
+        and path[-1] == "reason"
+        and len(norm_val) <= 6
+        and norm_val.isalpha()
+    )
+
+
 def _is_plain_iso_date(norm_val: str, path: tuple[str, ...]) -> bool:
     if path and path[-1] in ("unavailable", "dob", "date_of_birth"):
         return False
@@ -468,6 +485,7 @@ def withheld_case_values(
             or nv in _BENIGN_VISIBILITY_TOKENS
             or _is_plain_iso_date(nv, path)
             or _is_role_label(nv, path)
+            or _is_one_word_upload_reason(nv, path)
         ):
             continue
         high_sens = _is_high_sensitivity_path(path)
@@ -525,6 +543,7 @@ def out_of_scope_values(
                 or nv in _BENIGN_VISIBILITY_TOKENS
                 or _is_plain_iso_date(nv, path)
                 or _is_role_label(nv, path)
+            or _is_one_word_upload_reason(nv, path)
             ):
                 continue
             if not contractor and re.match(r"^zf-\d+$", nv):

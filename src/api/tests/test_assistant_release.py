@@ -1476,6 +1476,27 @@ class TaskReleaseRecord(Base):
         self.assertNotIn("recorded", self.store.briefing(user))
         self.assertEqual(self.store._briefing_busy, {})
 
+    def test_briefing_miss_commits_record_and_run_audit_in_one_write_transaction(self):
+        ai = self.legacy()
+        ai._chat = lambda *a, **k: "- Fact [[ZF-1: Stage: Contacting resident]]"
+        user = self.priority_user(self.store)
+        statements = []
+        self.store.db.set_trace_callback(
+            lambda sql: statements.append(sql.split("(")[0].strip())
+            if sql.startswith(("BEGIN IMMEDIATE", "INSERT INTO audit"))
+            else None
+        )
+        try:
+            out = self.store.briefing(user)
+        finally:
+            self.store.db.set_trace_callback(None)
+        self.assertEqual(out["source"], "ai")
+        self.assertEqual(statements.count("BEGIN IMMEDIATE"), 1, statements)
+        tail = list(self.store.audit_entries())[-2:]
+        self.assertEqual(sorted(e["action"] for e in tail), ["ai_record", "ai_run"])
+        entry = next(e for e in tail if e["action"] == "ai_run")
+        self.assertIn(f"source=ai model={out['model']} verified={out['verified']}", entry["detail"])
+
     def test_briefing_caps_its_write_lock_wait_and_a_cached_read_takes_no_lock(self):
         ai = self.legacy()
         ai._chat = lambda *a, **k: "- Fact [[ZF-1: Stage: Contacting resident]]"
