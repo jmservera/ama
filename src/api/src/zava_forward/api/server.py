@@ -91,6 +91,7 @@ from zava_forward.core.regulatory_output_guard import (
 from zava_forward.agents import regulatory_chat
 from zava_forward.core.source_monitor import dated_card, watch_summary
 from zava_forward.core.chatthreads import ChatNotFound
+from zava_forward.core.doc_analysis import DocAnalysis
 from zava_forward.core.documents import DocumentStoreError
 from zava_forward.core.ranking_publication import ArchiveStorageError
 from zava_forward.core.factory import open_store
@@ -220,6 +221,7 @@ class App:
             guard_telemetry=self.guard_telemetry,
             references=references,
         )
+        self.doc_analysis = DocAnalysis(store)
         self.chat = ChatIsolation(store)
         self.chat.sensors = self.assistants.sensors
         self.panel = ChatPanel(
@@ -2125,6 +2127,17 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                 return self._send(
                     200, raw, mime, {"Content-Disposition": f'attachment; filename="{safe}"'}
                 )
+            if url.path.startswith("/api/cases/") and url.path.endswith("/doc-analysis"):
+                parts = url.path.strip("/").split("/")
+                if len(parts) != 4 or url.query:
+                    return self._json(404, {"error": "Case not found."})
+                cid = unquote(parts[2])
+                if u.get("role") not in projection.STAFF_ROLES:
+                    return self._json(403, {"error": "Your role cannot read documents."})
+                rows = app.doc_analysis.view(u, cid)
+                if rows is None:
+                    return self._json(404, {"error": "Case not found."})
+                return self._json(200, {"documents": rows})
             if url.path.startswith("/api/cases/") and url.path.endswith("/sensor-summary"):
                 parts = url.path.strip("/").split("/")
                 if len(parts) != 4:
@@ -3480,9 +3493,10 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                             raw = base64.b64decode(body.get("data", ""), validate=True)
                         except (binascii.Error, ValueError):
                             raise ValueError("Could not read that file.")
-                        s.add_document(
+                        added = s.add_document(
                             u, cid, body.get("name"), body.get("kind"), raw, metadata=body
                         )
+                        app.doc_analysis.schedule(u, cid, added["id"])
                     elif act == "rescan-doc":
                         return self._json(200, s.rescan_document(u, cid, body.get("id")))
                     elif act == "legal-hold":
