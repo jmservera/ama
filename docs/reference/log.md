@@ -16312,3 +16312,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Updated the [3 December review](../capstone/source/review-2026-12-03.md), the runbook and the capstone READMEs: the 45-minute panel interview guidance, a panel-conversation section, "up to 21 of 30" wording, the spoken "by 2030" line, and the case-owner photo replaced by an icon.
 * Added a speaking-order PDF of the 17 pitch pages to `docs/capstone/deck/`.
+
+## [2026-12-03] update | Capstone version 3e: speaking order and the 40-minute plan
+
+* Reordered the 65-page deck into speaking order (pitch pages 1 to 30, additional content, question index, appendix), replaced the pitch custom show with named PowerPoint sections, and retimed the route to a 40-minute interview (21:30 of content, a 0:30 buffer, 18:00 for questions). Removed the speaking-order PDF added earlier the same day.
+* Updated the [3 December review](../capstone/source/review-2026-12-03.md), the runbook and the capstone READMEs for the new page numbers and blocks.
+

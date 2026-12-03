@@ -1,7 +1,7 @@
 {
   "source_as_of": "2026-12-03",
   "status": "local-package-and-native-render-verified",
-  "revision": "Product argument before demo; 17-slide route with personas, one traced question, how the answers are measured and a cost page that names the services behind pilot and production forecasts; a concrete pilot proposal for the panel to confirm; objective, forecast and target path labelled; deployed models named; earned autonomy; 65 pages.",
+  "revision": "Pages in speaking order: pages 1 to 30 are the pitch (context and stakes, options to recommendation, demo, risks, cost and close), pages 31 to 33 are additional content, then the question index and appendix; 40-minute interview plan with about 21:30 of content, a 0:30 buffer and 18:00 for questions; objective, forecast and target path labelled; deployed models named; earned autonomy; cost by service; a pilot proposal for the panel to confirm; 65 pages",
   "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements.",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
@@ -172,7 +172,6 @@
       "ppt/notesSlides/notesSlide8.xml",
       "ppt/notesSlides/notesSlide9.xml",
       "ppt/presentation.xml",
-      "ppt/presProps.xml",
       "ppt/slides/_rels/slide12.xml.rels",
       "ppt/slides/_rels/slide13.xml.rels",
       "ppt/slides/_rels/slide16.xml.rels",
@@ -261,11 +260,11 @@
     "baseline_mapping_preserved": true,
     "physical_slide_order_verified": true,
     "inserted_main_slide": 13,
-    "narration_seconds": 780,
+    "narration_seconds": 1320,
     "presentation_route": {
-      "name": "Demo-first pitch",
-      "slot_seconds": 900,
-      "reserve_seconds": 120,
+      "name": "Pitch",
+      "slot_seconds": 2400,
+      "reserve_seconds": 1080,
       "demo_after": "S22",
       "demo_seconds": 110,
       "demo_source": "docs/capstone/demo/runbook.md",
@@ -286,34 +285,64 @@
           "say": "Homes stall when evidence and responsibility move between teams. A survey, a funding check, a resident's answer and a contractor's handover each wait on someone else, and a dashboard still shows starts rising. So we count accepted homes per week: quality accepted and handed over to the resident. The programme target is 88. The pilot has to set the baseline and show what the software adds."
         },
         {
+          "code": "S05",
+          "seconds": 30,
+          "say": "The objective is Zava's own: every home at EPC C by 2030, against a standard that is still only proposed. It is not a prediction. The forecast is the workload: 26 percent of 60,000 homes, about 15,600. The chart shows the pace that objective needs, 88 accepted homes a week over 41 months. It is a target path, not proven capacity."
+        },
+        {
           "code": "S24",
           "seconds": 40,
           "say": "Five people use this. The sponsor asks which homes block 88 a week. Aadi Kapoor, the case owner, asks what is missing and whether it is his, and sees a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and can change its mind; phone and letters stay. The contractor asks what to bring before a visit. Reviewers ask whether the evidence is good enough. AI helps the case owner and, with permission, the resident. People keep every decision."
         },
         {
           "code": "S26",
-          "seconds": 35,
-          "say": "Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place."
+          "seconds": 60,
+          "say": "Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. Staffing alone may remove the bottleneck more directly, so we test that comparison first. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place."
         },
         {
-          "code": "S22",
-          "seconds": 10,
-          "say": "This is synthetic data. Watch the sponsor's question become one owned next action."
+          "code": "S07",
+          "seconds": 45,
+          "say": "We challenged the brief's mechanism, not its ambition. What if assessors supplied richer photos and invoices? That improves preparation, not professional authority. What if contractor APIs offered slots? An offer still needs real capacity and the resident's preference. What if a small decision model selected a sourced field instead of generating one? Test it against a parser. Role research and journey hypotheses turned those questions into owned cases, optional access and explicit confirmation. Resident comprehension and total effort are the next tests."
+        },
+        {
+          "code": "S09",
+          "seconds": 40,
+          "say": "Every prototype taught us something we kept. Iteration exposed missing ownership and consent boundaries. One rebuild passed its checks while losing usable sign-in: the issue count had hidden an integration failure. We kept that failure and tightened identity, case scope and real-journey checks. The milestone is a usable, inspectable next action, not the volume of code produced."
+        },
+        {
+          "code": "S10",
+          "seconds": 45,
+          "say": "Before building, we stress-tested the economics with twenty what-if scenarios. A historical housing-association benchmark of 6,082 pounds a home puts works for 15,600 homes at about 95 million pounds. The conditional grant, half the benchmark per home, is about 47 million. That assumes every home and cost is eligible and every claim succeeds. An award is not cash, and the fictional 20,000-pound package stays separate."
+        },
+        {
+          "code": "S06",
+          "seconds": 35,
+          "say": "I refreshed GitHub today. There are 2,363 commits and 2,331 merged pull requests; 292 of 422 issues are completed and 357 fixes are merged. Behind them sit 9,739 automated tests and 591 independent review records. These show how much was built, reviewed and corrected. They are not 292 proven features and not a housing benefit."
+        },
+        {
+          "code": "S12",
+          "seconds": 40,
+          "say": "Residents need a clear next step and a choice they can change. Optional digital access sits beside phone, letters and officer help. AI record use, sensor sharing and consent to particular works are separate choices. Desk research and role-agent exercises shaped this design; they were not resident interviews, so comprehension and effort are still to test with people using the service."
+        },
+        {
+          "code": "S11",
+          "seconds": 70,
+          "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. We chose Container Apps over AKS: it runs the HTTP service and bounded workers without operating Kubernetes, and AKS needs a measured networking or scheduling reason. SQL keeps case state transactional and auditable; Fabric and Power BI are a later comparison. Sixty thousand homes is the case scale, not a concurrency result, so load testing is still to do. If a home's sensor data is too thin, too old or declined, we ignore it and staff review by hand."
+        },
+        {
+          "code": "S11A",
+          "seconds": 35,
+          "say": "Sensors enter validated SQL history through the receiving chain. For real data our proposed boundary is UK application, storage and Standard-model inference. This drawing also includes Global and Sweden options, so it does not prove a UK-only deployment. Identity, provider access and backups need separate review, and Legal and the Data Protection Officer must approve real-data processing."
+        },
+        {
+          "code": "S13",
+          "seconds": 55,
+          "say": "Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works."
         },
         {
           "code": "S25",
           "seconds": 40,
-          "say": "Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. He chooses the Quality evidence agent; if he had chosen General, a router would pick the specialist by keyword. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed."
-        },
-        {
-          "code": "S28",
-          "seconds": 30,
-          "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means."
-        },
-        {
-          "code": "S13",
-          "seconds": 50,
-          "say": "Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works."
+          "say": "Here is the question Aadi asks in the demo, traced end to end. He signs in with Microsoft Entra, and the API checks his role and case scope. He chooses the Quality evidence agent. The law store supplies provisions, 1,313 from 16 sources, and a model drafts the answer. A schema, citation and freshness check runs; a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed."
         },
         {
           "code": "S15",
@@ -321,13 +350,48 @@
           "say": "Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work."
         },
         {
-          "code": "S17",
+          "code": "S14",
           "seconds": 30,
+          "say": "Now: keep the shared workflow and reconcile one scheme. Next: integrate housing and repairs systems, then raise autonomy one task at a time on evidence. Later: compare SQL views with Fabric and Power BI. Each step earns its operating cost."
+        },
+        {
+          "code": "S16",
+          "seconds": 70,
+          "say": "This is the source architecture, not proof that the complete route is accepted live. Every home record sits inside three boundaries. One Container Apps API owns workflow and scoped help; Entra authenticates and the API rechecks role, case and field. SQL holds cases and audit, Blob holds evidence, and model outputs remain proposals. Private endpoints, managed identities, edge and monitoring settings are authored controls, not acceptance by diagram. Sensors ask for human review; resident reports bypass telemetry. Current end-to-end staff, role, SQL and AI acceptance still needs its own evidence."
+        },
+        {
+          "code": "S17",
+          "seconds": 35,
           "say": "People keep the decision. Identity and role checks set what each person can see or change. Models get only permitted evidence under finite limits, and documents are evidence, never instructions. A competent reviewer can check the source and correct or reject before anything reaches a resident. UK GDPR applies; Legal and the Data Protection Officer approve real-data use. Works consent is separate. UK processing is a proposed boundary, not yet attested."
         },
         {
+          "code": "S28",
+          "seconds": 30,
+          "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means."
+        },
+        {
+          "code": "S19",
+          "seconds": 35,
+          "say": "The sign-in failure in our build history led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: not a universal productivity result. For this product, we test the journey people actually use."
+        },
+        {
+          "code": "S21",
+          "seconds": 100,
+          "say": "This is a concrete proposal built from our synthetic data, for you to confirm or change. Pilot in Locality B, the former coalfield towns: 348 homes with the most damp reports and the hardest stock. Split them into two arms of 174: the same workflow with and without AI, for 16 weeks from 1 February. At the synthetic baseline each arm completes about 20 accepted homes, so the read is directional. The bar is 30 percent more accepted homes a week with no rise in rework. Technology costs about 1,400 pounds, up to 4,000 if usage runs high; Finance adds people and review time. Decide by 29 January. If rules match AI after review effort, we keep the simpler route."
+        },
+        {
+          "code": "S22",
+          "seconds": 10,
+          "say": "This is synthetic data. Watch the sponsor's question become one owned next action."
+        },
+        {
+          "code": "S08",
+          "seconds": 60,
+          "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus, one run unverified: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
+        },
+        {
           "code": "S29",
-          "seconds": 40,
+          "seconds": 50,
           "say": "What does it cost? The platform runs for about 357 pounds a month: the database and evidence store, secure networking, three small applications, monitoring and sensor intake. The pilot, 16 weeks over 348 homes, is about 1,400 pounds of technology, up to 4,000 if usage runs high. For all 15,600 homes it is about 9,600 pounds a year, up to 17,900: roughly a pound a home. People, integration and assurance come on top; the pilot sizes them and Finance sets the all-in figure."
         },
         {
@@ -336,24 +400,9 @@
           "say": "Is that worth it? At about a pound a home a year, four to six extra successful claims at the conditional 3,041-pound grant benchmark would cover the technology cost. We have not shown the software creates those claims; the pilot tests it. A UK-only model needs repricing."
         },
         {
-          "code": "S14",
-          "seconds": 20,
-          "say": "Now: keep the shared workflow and reconcile one scheme. Next: integrate housing and repairs systems, then raise autonomy one task at a time on evidence. Later: compare SQL views with Fabric and Power BI. Each step earns its operating cost."
-        },
-        {
-          "code": "S08",
-          "seconds": 50,
-          "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus, one run unverified: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
-        },
-        {
-          "code": "S21",
-          "seconds": 80,
-          "say": "This is a concrete proposal built from our synthetic data, for you to confirm or change. Pilot in Locality B, the former coalfield towns: 348 homes with the most damp reports and the hardest stock. Split them into two arms of 174: the same workflow with and without AI, for 16 weeks from 1 February. At the synthetic baseline each arm completes about 20 accepted homes, so the read is directional. The bar is 30 percent more accepted homes a week with no rise in rework. Technology costs about 1,400 pounds, up to 4,000 if usage runs high; Finance adds people and review time. Decide by 29 January. If rules match AI after review effort, we keep the simpler route."
-        },
-        {
           "code": "S23",
-          "seconds": 30,
-          "say": "Sponsor the pilot, resolve the release and control decisions before activation, and return on the agreed date for go, change or stop. Which condition would you change before sponsoring it?"
+          "seconds": 40,
+          "say": "To close: sponsor the same-home pilot, resolve the release and control decisions before activation, and return on 29 January for go, change or stop. Which condition would you change before sponsoring it?"
         }
       ],
       "buffer_seconds": 30,
@@ -391,7 +440,7 @@
         {
           "question": "Why Container Apps rather than AKS?",
           "answer": "You are asking what cluster control would buy us. Container Apps fits the current HTTP service and bounded workers without operating Kubernetes. Choose AKS if a measured networking, scheduling or runtime requirement needs that control and justifies its operating cost. Home count alone does not establish that need.",
-          "reference": "Pages 14 and 44."
+          "reference": "Pages 13 and 44."
         },
         {
           "question": "Can data leave the UK?",
@@ -411,7 +460,7 @@
         {
           "question": "What do you not know yet?",
           "answer": "I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.",
-          "reference": "Page 11: know / assume / prove; page 29: pilot parameters."
+          "reference": "Page 27: know / assume / prove; page 25: pilot parameters."
         },
         {
           "question": "What happens when a service fails?",
@@ -421,18 +470,18 @@
         {
           "question": "How was this built, and can you trust it?",
           "answer": "The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.",
-          "reference": "Page 64, page 9 and page 12"
+          "reference": "Page 64, page 11 and page 9"
         }
       ]
     },
     "native_navigation_preserved": true,
     "six_cost_slide_bytes_preserved": false,
     "approved_additive_azure_summary_pages": [
-      8
+      5
     ],
     "cost_financial_evidence_preserved": true,
     "approved_cost_status_updates": [
-      26,
+      32,
       59
     ],
     "cost_navigation_label_updates": [
@@ -442,18 +491,18 @@
     ],
     "cost_note_calculations_preserved": true,
     "cost_note_navigation_and_route_updates": [
-      8,
-      13,
+      5,
+      10,
       39,
       43
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "7d1c5c2e6dc624025f497b05d973cfdccea6c39d6480d9511a9f8bb50ce33e41",
+    "candidate_sha256": "8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "3618291beb212c0b7ddb67bfbe51bc9545270ac4a0120006dae786efca105c8e",
-    "asset_catalog_sha256": "9b7053f236ccf8dfd5f8462086cc6f486cdb165b1e930a78f266710311ea42ba",
-    "builder_sha256": "fa5696b3427c097ed27d8c499a2b6334de2b9bf19efe5ad757055d92d811ef91",
+    "manifest_sha256": "0c6370a923ad26fd05274e5e408cc071b4066394ef68ce0d9b7e2778f641564b",
+    "asset_catalog_sha256": "5538cabb09b5b973551d1e28dada85d624bd4f2cf918da0ae9649b3f9f51d253",
+    "builder_sha256": "bec2c2275d0863ed6138c99e2bc574320c5a4f5997acd8bf9cc63ed9a3a3c5fd",
     "native_helper_sha256": "1aa8b71426b6bee0641f1f053e5ea8673c519ae862749e09afa18c2f4702881f"
   },
   "source_verification": {
@@ -463,47 +512,57 @@
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "7d1c5c2e6dc624025f497b05d973cfdccea6c39d6480d9511a9f8bb50ce33e41",
-    "pdf_sha256": "261d94de0d81786419c66906af3fc221a967f8415d22a314ba3bdcc72c2bfb5f",
+    "candidate_sha256": "8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40",
+    "pdf_sha256": "13813fe019bb1a9dc5ed51f1c3a9757838e907da0b36a380018362145956c418",
     "pages": 65,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
     "retained_text_bounds_warnings_elsewhere": 50,
-    "visual_review": "Pages 5, 9, 19, 24, 26, 29, 31, 50 and 65 and the changed pages were inspected individually as native renders after the final build, and the native audit found no new text-fit flag. Earlier pages were inspected in the previous revision. Not projector, keyboard, screen-reader or accessibility acceptance.",
+    "visual_review": "The reordered deck was rendered natively; pages 1 to 34 were listed in order and the changed and moved pages were inspected individually after the final build, and the native audit found no new text-fit flag. Not projector, keyboard, screen-reader or accessibility acceptance.",
     "internal_pdf_jumps": 120,
     "all_pdf_jump_destinations_match_pptx": true,
     "human_acceptance": false
   },
   "pitch": {
-    "runbook_sha256": "875f4aff46926cd5f2e49deb53cc9373b51ae61bd4a002d5bd0d31810b890862",
-    "script_sha256": "3530b60b8d15601fbd3ed3179708e2d853aee18693e33d92f3f8de50c79ee88f",
-    "question_bank_sha256": "d76b7e058f1db92df7b2efaff5b2b7d439cb9c618f3d2e0c9150f655f14faafe",
-    "route_name": "Demo-first pitch",
+    "runbook_sha256": "14a18b1c95b8958d6029f497b239c0e8a3c742708c52b50cab3db26321e27305",
+    "script_sha256": "dd12555fb553a7d8df08ee1805021b5a6c670f74e6eb420df74b787142faf5bd",
+    "question_bank_sha256": "6758aae082f5e58694715d3226de979202b88b64426814c5293f54089bcc84da",
+    "route_name": "Pitch",
     "physical_pages": [
       1,
       2,
-      4,
+      3,
       5,
       6,
-      30,
-      31,
-      32,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
       17,
-      19,
+      18,
+      21,
+      22,
       23,
       24,
       25,
-      18,
-      11,
+      26,
+      27,
+      28,
       29,
-      33
+      30
     ],
-    "planned_content_seconds": 750,
+    "planned_content_seconds": 1290,
     "delivery_buffer_seconds": 30,
-    "question_reserve_seconds": 120,
+    "question_reserve_seconds": 1080,
     "demo_seconds": 110,
-    "demo_pitch_clock": "03:10-05:00",
-    "slot_seconds": 900,
+    "demo_pitch_clock": "16:40-18:30",
+    "slot_seconds": 2400,
     "slot_confirmed": false,
     "rehearsed": false
   },

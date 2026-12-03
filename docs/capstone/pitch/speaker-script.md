@@ -1,5 +1,5 @@
 ---
-title: Demo-first capstone speaker script
+title: Capstone pitch speaker script
 description: Timed pitch with the complete demo runbook embedded; prepared, not rehearsed
 ms.date: 2026-12-03
 ms.topic: how-to
@@ -7,18 +7,18 @@ ms.topic: how-to
 
 ## Present this route
 
-Use the PowerPoint custom show "Demo-first pitch". The business argument precedes the 1:50 demo.
-Working allocation: 13:00 narration/demo, including a 30-second delivery buffer, and 2:00 questions/recovery within 15:00.
-The calendar block is 60 minutes. Confirm the speaking allocation; give any additional time to questions.
+Present pages 1-30 in order: the deck's first 30 pages are the pitch, then additional content, then the question index and appendix. The 1:50 demo follows the recommendation.
+Working allocation: 22:00 narration/demo, including a 30-second delivery buffer, and 18:00 questions/discussion within 40:00. The panel interview is 40 minutes and the questions can start at any point.
+Context and stakes take 2-3 minutes, options to recommendation 12-14, the demo at most 2, and risks, cost and the close 2-3. Skip or defer any page after the opening if the conversation goes elsewhere.
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
-Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.
+Physical page order is the speaking order; the PDF holds the same sequence.
 Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.
-Candidate SHA-256: `7d1c5c2e6dc624025f497b05d973cfdccea6c39d6480d9511a9f8bb50ce33e41`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 
-Lead with the legal trigger and money at stake, show who the product serves, compare options, then demonstrate the owned next action and trace one question end to end.
-Ask for the same-home pilot with explicit scope, duration, GBP cost, thresholds, owners and decision date. Unchosen parameters stay as placeholders.
+Lead with the legal trigger and money at stake, show who the product serves, compare options, then design, evidence and a recommendation, demonstrate the owned next action, and close on risks, cost and the decision.
+Ask for the same-home pilot. The proposed scope, duration, GBP cost, threshold and date are an example for the panel to confirm or change.
 
 ## Timed speaking script
 
@@ -34,31 +34,133 @@ Excess cold now joins the significant-hazard duty
 
 SAY: On 30 November, Awaab's Law expanded in England to significant excess cold and other hazards. Investigate within ten working days of awareness; if a significant hazard is confirmed, safety work is due within five working days of investigation end. Emergencies keep the twenty-four-hour rule. The retained scenario has 15,600 homes below EPC C and needs 88 accepted homes a week over 41 months. It puts a 95-million-pound works benchmark beside 47.4 million pounds of conditional grant potential. The brief says missed EPC deadlines risk borrowing capacity of hundreds of millions. Those are stakes, not benefits already delivered. Retrofit and hazard response share evidence, but an EPC rating never proves a hazard is safe.
 
-### 01:10-01:45 | page 4 / S04
+### 01:10-01:45 | page 3 / S04
 
 A shared next action reduces handoff delay
 
 SAY: Homes stall when evidence and responsibility move between teams. A survey, a funding check, a resident's answer and a contractor's handover each wait on someone else, and a dashboard still shows starts rising. So we count accepted homes per week: quality accepted and handed over to the resident. The programme target is 88. The pilot has to set the baseline and show what the software adds.
 
-### 01:45-02:25 | page 5 / S24
+### 01:45-02:15 | page 4 / S05
+
+Forecast: every Zava home at EPC C by April 2030.  [build 1 of 2 - click through to the next build]
+
+SAY: The objective is Zava's own: every home at EPC C by 2030, against a standard that is still only proposed. It is not a prediction. The forecast is the workload: 26 percent of 60,000 homes, about 15,600. The chart shows the pace that objective needs, 88 accepted homes a week over 41 months. It is a target path, not proven capacity.
+
+### 02:15-02:55 | page 6 / S24
 
 Who we built for
 
 SAY: Five people use this. The sponsor asks which homes block 88 a week. Aadi Kapoor, the case owner, asks what is missing and whether it is his, and sees a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and can change its mind; phone and letters stay. The contractor asks what to bring before a visit. Reviewers ask whether the evidence is good enough. AI helps the case owner and, with permission, the resident. People keep every decision.
 
-### 02:25-03:00 | page 6 / S26
+### 02:55-03:55 | page 7 / S26
 
 Choose bounded AI only while it beats workflow and rules
 
-SAY: Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place.
+SAY: Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. Staffing alone may remove the bottleneck more directly, so we test that comparison first. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place.
 
-### 03:00-03:10 | page 30 / S22
+### 03:55-04:40 | page 8 / S07
+
+From the brief to bounded design.
+
+SAY: We challenged the brief's mechanism, not its ambition. What if assessors supplied richer photos and invoices? That improves preparation, not professional authority. What if contractor APIs offered slots? An offer still needs real capacity and the resident's preference. What if a small decision model selected a sourced field instead of generating one? Test it against a parser. Role research and journey hypotheses turned those questions into owned cases, optional access and explicit confirmation. Resident comprehension and total effort are the next tests.
+
+### 04:40-05:20 | page 9 / S09
+
+Every prototype taught us something we kept.
+
+SAY: Every prototype taught us something we kept. Iteration exposed missing ownership and consent boundaries. One rebuild passed its checks while losing usable sign-in: the issue count had hidden an integration failure. We kept that failure and tightened identity, case scope and real-journey checks. The milestone is a usable, inspectable next action, not the volume of code produced.
+
+### 05:20-06:05 | page 10 / S10
+
+We stress-tested the economics before we wrote the product.
+
+SAY: Before building, we stress-tested the economics with twenty what-if scenarios. A historical housing-association benchmark of 6,082 pounds a home puts works for 15,600 homes at about 95 million pounds. The conditional grant, half the benchmark per home, is about 47 million. That assumes every home and cost is eligible and every claim succeeds. An award is not cash, and the fictional 20,000-pound package stays separate.
+
+### 06:05-06:40 | page 11 / S06
+
+Delivery history supports a bounded pilot.
+
+SAY: I refreshed GitHub today. There are 2,363 commits and 2,331 merged pull requests; 292 of 422 issues are completed and 357 fixes are merged. Behind them sit 9,739 automated tests and 591 independent review records. These show how much was built, reviewed and corrected. They are not 292 proven features and not a housing benefit.
+
+### 06:40-07:20 | page 12 / S12
+
+A resident's journey: less friction, more choice.
+
+SAY: Residents need a clear next step and a choice they can change. Optional digital access sits beside phone, letters and officer help. AI record use, sensor sharing and consent to particular works are separate choices. Desk research and role-agent exercises shaped this design; they were not resident interviews, so comprehension and effort are still to test with people using the service.
+
+### 07:20-08:30 | page 13 / S11
+
+One case service connects people, evidence and advice.
+
+SAY: One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. We chose Container Apps over AKS: it runs the HTTP service and bounded workers without operating Kubernetes, and AKS needs a measured networking or scheduling reason. SQL keeps case state transactional and auditable; Fabric and Power BI are a later comparison. Sixty thousand homes is the case scale, not a concurrency result, so load testing is still to do. If a home's sensor data is too thin, too old or declined, we ignore it and staff review by hand.
+
+### 08:30-09:05 | page 14 / S11A
+
+UK processing is the target. Proof comes before release.
+
+SAY: Sensors enter validated SQL history through the receiving chain. For real data our proposed boundary is UK application, storage and Standard-model inference. This drawing also includes Global and Sweden options, so it does not prove a UK-only deployment. Identity, provider access and backups need separate review, and Legal and the Data Protection Officer must approve real-data processing.
+
+### 09:05-10:00 | page 15 / S13
+
+Five bounded agents prepare the next action
+
+SAY: Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works.
+
+### 10:00-10:40 | page 16 / S25
+
+One question, end to end
+
+SAY: Here is the question Aadi asks in the demo, traced end to end. He signs in with Microsoft Entra, and the API checks his role and case scope. He chooses the Quality evidence agent. The law store supplies provisions, 1,313 from 16 sources, and a model drafts the answer. A schema, citation and freshness check runs; a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed.
+
+### 10:40-11:30 | page 17 / S15
+
+Autonomy is earned through task-specific evidence
+
+SAY: Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work.
+
+### 11:30-12:00 | page 18 / S14
+
+Integrate the workflow before expanding its authority
+
+SAY: Now: keep the shared workflow and reconcile one scheme. Next: integrate housing and repairs systems, then raise autonomy one task at a time on evidence. Later: compare SQL views with Fabric and Power BI. Each step earns its operating cost.
+
+### 12:00-13:10 | page 19 / S16
+
+Secure by design: every home record sits inside three boundaries.  [build 1 of 3 - click through to the next build]
+
+SAY: This is the source architecture, not proof that the complete route is accepted live. Every home record sits inside three boundaries. One Container Apps API owns workflow and scoped help; Entra authenticates and the API rechecks role, case and field. SQL holds cases and audit, Blob holds evidence, and model outputs remain proposals. Private endpoints, managed identities, edge and monitoring settings are authored controls, not acceptance by diagram. Sensors ask for human review; resident reports bypass telemetry. Current end-to-end staff, role, SQL and AI acceptance still needs its own evidence.
+
+### 13:10-13:45 | page 22 / S17
+
+People keep authority over each consequential decision
+
+SAY: People keep the decision. Identity and role checks set what each person can see or change. Models get only permitted evidence under finite limits, and documents are evidence, never instructions. A competent reviewer can check the source and correct or reject before anything reaches a resident. UK GDPR applies; Legal and the Data Protection Officer approve real-data use. Works consent is separate. UK processing is a proposed boundary, not yet attested.
+
+### 13:45-14:15 | page 23 / S28
+
+We measure whether the answers are right
+
+SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means.
+
+### 14:15-14:50 | page 24 / S19
+
+Published learning: test the product people can use.
+
+SAY: The sign-in failure in our build history led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: not a universal productivity result. For this product, we test the journey people actually use.
+
+### 14:50-16:30 | page 25 / S21
+
+Agree a bounded pilot with an explicit reversal test
+
+SAY: This is a concrete proposal built from our synthetic data, for you to confirm or change. Pilot in Locality B, the former coalfield towns: 348 homes with the most damp reports and the hardest stock. Split them into two arms of 174: the same workflow with and without AI, for 16 weeks from 1 February. At the synthetic baseline each arm completes about 20 accepted homes, so the read is directional. The bar is 30 percent more accepted homes a week with no rise in rework. Technology costs about 1,400 pounds, up to 4,000 if usage runs high; Finance adds people and review time. Decide by 29 January. If rules match AI after review effort, we keep the simpler route.
+
+### 16:30-16:40 | page 26 / S22
 
 One blocked home becomes an owned next action
 
 SAY: This is synthetic data. Watch the sponsor's question become one owned next action.
 
-### 03:10-05:00 | embedded 1:50 demo
+### 16:40-18:30 | embedded 1:50 demo
 
 Only SAY lines are spoken. Screen actions, readiness checks and recovery instructions are operator aids.
 
@@ -72,8 +174,8 @@ Do not wait for uploading, scanning, inference or trace ingestion on stage.
 | --- | --- | --- |
 | 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: The sponsor asks, "Which homes block 88 a week?" This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
 | 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: The case owner, Aadi Kapoor, asks, "What is missing, and is it mine?" Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
-| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 31. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
-| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. Foundry traces the assistance; grounding reached 21 of 30 on one tuned corpus. Missing usage is unknown, not zero. Neither proves legal accuracy. |
+| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 16. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
+| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. Foundry traces the assistance; grounding reached up to 21 of 30 on one tuned corpus, one run unverified. Missing usage is unknown, not zero. Neither proves legal accuracy. |
 | 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: A Tebay Drive household asks, "What happens next? Can I change my mind?" They can: phone, letters and officer visits stay. This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
@@ -93,13 +195,13 @@ fields. Label the resident persona "a Tebay Drive household", not the resident o
 ZF-2025-0031: the resident view is the adjacent Flat 1, ZF-2025-0029.
 
 Persona cues: each beat opens with its persona's question, spoken as the first
-sentence of the SAY line. The same five people appear on page 5, so the slide
+sentence of the SAY line. The same five people appear on page 6, so the slide
 and the demo share one cast.
 
-### Evals beat (page 32, pitch 05:40-06:10)
+### Evals beat (page 23, pitch 13:45-14:15)
 
-Page 32 answers "how do you know the agents are right?" in 30 seconds. It is
-spoken after the traced question and before the five-agents page.
+Page 23 answers "how do you know the agents are right?" in 30 seconds. It is
+spoken after the controls pages and before the published-learning page.
 
 SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic
 questions. A separate judge model, GPT-6.2, used only for evaluation, scores each
@@ -215,79 +317,37 @@ successful save/reload/readback and withdrawal. Sensor/AI permission is not
 works consent; do not change household or promise an operational works-consent
 toggle. No QR code or new sharing permission is created by this runbook.
 
-After the demo, return to page 31. Never enlarge a model allowance.
+After the demo, return to page 27. Never enlarge a model allowance.
 
-### 05:00-05:40 | page 31 / S25
-
-One question, end to end
-
-SAY: Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. He chooses the Quality evidence agent; if he had chosen General, a router would pick the specialist by keyword. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed.
-
-### 05:40-06:10 | page 32 / S28
-
-We measure whether the answers are right
-
-SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means.
-
-### 06:10-07:00 | page 17 / S13
-
-Five bounded agents prepare the next action
-
-SAY: Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works.
-
-### 07:00-07:50 | page 19 / S15
-
-Autonomy is earned through task-specific evidence
-
-SAY: Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work.
-
-### 07:50-08:20 | page 23 / S17
-
-People keep authority over each consequential decision
-
-SAY: People keep the decision. Identity and role checks set what each person can see or change. Models get only permitted evidence under finite limits, and documents are evidence, never instructions. A competent reviewer can check the source and correct or reject before anything reaches a resident. UK GDPR applies; Legal and the Data Protection Officer approve real-data use. Works consent is separate. UK processing is a proposed boundary, not yet attested.
-
-### 08:20-09:00 | page 24 / S29
-
-What it costs, and what sits behind it
-
-SAY: What does it cost? The platform runs for about 357 pounds a month: the database and evidence store, secure networking, three small applications, monitoring and sensor intake. The pilot, 16 weeks over 348 homes, is about 1,400 pounds of technology, up to 4,000 if usage runs high. For all 15,600 homes it is about 9,600 pounds a year, up to 17,900: roughly a pound a home. People, integration and assurance come on top; the pilot sizes them and Finance sets the all-in figure.
-
-### 09:00-09:30 | page 25 / S27
-
-Test grant evidence value against the full cost of assistance
-
-SAY: Is that worth it? At about a pound a home a year, four to six extra successful claims at the conditional 3,041-pound grant benchmark would cover the technology cost. We have not shown the software creates those claims; the pilot tests it. A UK-only model needs repricing.
-
-### 09:30-09:50 | page 18 / S14
-
-Integrate the workflow before expanding its authority
-
-SAY: Now: keep the shared workflow and reconcile one scheme. Next: integrate housing and repairs systems, then raise autonomy one task at a time on evidence. Later: compare SQL views with Fabric and Power BI. Each step earns its operating cost.
-
-### 09:50-10:40 | page 11 / S08
+### 18:30-19:30 | page 27 / S08
 
 Prove accepted outcomes beyond the demonstration
 
 SAY: This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus, one run unverified: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits.
 
-### 10:40-12:00 | page 29 / S21
+### 19:30-20:20 | page 28 / S29
 
-Agree a bounded pilot with an explicit reversal test
+What it costs, and what sits behind it
 
-SAY: This is a concrete proposal built from our synthetic data, for you to confirm or change. Pilot in Locality B, the former coalfield towns: 348 homes with the most damp reports and the hardest stock. Split them into two arms of 174: the same workflow with and without AI, for 16 weeks from 1 February. At the synthetic baseline each arm completes about 20 accepted homes, so the read is directional. The bar is 30 percent more accepted homes a week with no rise in rework. Technology costs about 1,400 pounds, up to 4,000 if usage runs high; Finance adds people and review time. Decide by 29 January. If rules match AI after review effort, we keep the simpler route.
+SAY: What does it cost? The platform runs for about 357 pounds a month: the database and evidence store, secure networking, three small applications, monitoring and sensor intake. The pilot, 16 weeks over 348 homes, is about 1,400 pounds of technology, up to 4,000 if usage runs high. For all 15,600 homes it is about 9,600 pounds a year, up to 17,900: roughly a pound a home. People, integration and assurance come on top; the pilot sizes them and Finance sets the all-in figure.
 
-### 12:00-12:30 | page 33 / S23
+### 20:20-20:50 | page 29 / S27
+
+Test grant evidence value against the full cost of assistance
+
+SAY: Is that worth it? At about a pound a home a year, four to six extra successful claims at the conditional 3,041-pound grant benchmark would cover the technology cost. We have not shown the software creates those claims; the pilot tests it. A UK-only model needs repricing.
+
+### 20:50-21:30 | page 30 / S23
 
 Sponsor the pilot; release it only after the control decisions
 
-SAY: Sponsor the pilot, resolve the release and control decisions before activation, and return on the agreed date for go, change or stop. Which condition would you change before sponsoring it?
+SAY: To close: sponsor the same-home pilot, resolve the release and control decisions before activation, and return on 29 January for go, change or stop. Which condition would you change before sponsoring it?
 
-### 12:30-13:00 | delivery buffer
+### 21:30-22:00 | delivery buffer
 
 No additional slides or prepared speech. Preserve the question reserve.
 
-### 13:00-15:00 | questions and recovery
+### 22:00-40:00 | questions and discussion
 
 Let the question finish. Restate the concern, answer directly, then open one appendix or identify the missing evidence and its owner. Do not repeat the pitch.
 
@@ -322,7 +382,7 @@ it is not a completed retrofit or an accepted handover.
 
 Use the [employee-led walkthrough](#complete-the-prepared-flow) for this full
 story: twelve planned minutes plus two minutes for questions or recovery.
-It is a standalone extended demo, not an addition to the fifteen-minute pitch.
+It is a standalone extended demo, not an addition to the pitch.
 The [checked case list](#checked-cases-and-readiness-2026-11-30) supplies the
 actual homes and links. The 1 December evidence below supersedes older
 failure states; a fresh rehearsal still needs the selected build and roles.
@@ -331,34 +391,37 @@ The [assessment guide](../../reference/method/ama-capstone-assessment-guide.md)
 does not allocate a ten-minute demo slot. B3 requires the outcome to land in
 under two minutes; its preparation advice also says to rehearse the demo to
 under two minutes. B5 requires finishing inside the slot with room for questions.
-Mervyn's panel guidance (received 3 December) says the interview is 45 minutes,
-the 45 minutes include questions, and the core narrative should be comfortably
-shorter than that, because panellists interrupt during the slides and the demo.
-The [current capstone plan](../README.md) therefore plans 12:30 of content,
-including the demo, plus a 0:30 delivery buffer, inside a conservative
-15-minute budget: 13:00 prepared narration/demo and 2:00 questions/recovery. That leaves roughly 30 minutes of
-conversation in the 45. The route is an opening, not a mandatory script: every
-page after the opening can be skipped or deferred without breaking the argument.
-The 60-minute calendar block still does not establish the speaking slot.
-The native custom show "Demo-first pitch" starts on page 1, establishes the
-stakes, shows who the product serves (page 5) and compares the options
-(page 6), then moves to page 30 for the demo, traces one question end to end
-(page 31), shows how the answers are measured (page 32) and returns to
-page 17, then states what it costs (page 24) and the pilot proposal (page 29).
-The physical deck remains a reference package; do not present all 65 pages in
-sequence.
+Mervyn's panel guidance (received 3 December) says the interview includes the
+questions and that the core narrative should be comfortably shorter than the
+slot, because panellists interrupt during the slides and the demo. The owner is
+planning for a 40-minute slot. The [current capstone plan](../README.md)
+therefore plans 21:30 of content, including the demo, plus a 0:30 delivery
+buffer: 22:00 prepared narration/demo and 18:00 questions/recovery. That fills
+the 40:00 slot. The route is an opening, not a mandatory script: any page after the
+first block can be skipped or deferred without breaking the argument. The
+60-minute calendar block still does not establish the speaking slot.
 
-For the panel pitch, begin at pitch 03:10 after the ten-second handoff on
-page 30. Use only the five rows in [Executive Hook](#executive-hook).
-This complete 1:50 cut hands over to page 31 (one question, end to end) at
-pitch 05:00, to page 32 (how the answers are measured) at 05:40 and reaches
-page 17 at 06:10. The extended
-walkthrough starts its own clock at 00:00 and replaces that cut when a longer
-slot is confirmed. Its timings are targets, not a performed rehearsal.
+The deck is in speaking order. Pages 1 to 30 are the pitch: press F5 on page 1
+and advance in order. Five blocks carry the argument: context, problem,
+stakeholders and stakes (pages 1 to 6, about 3 minutes); options, architecture,
+trade-offs, evidence and the recommendation (pages 7 to 25, about 13.5 minutes);
+the demo (page 26 and the live demo, 2 minutes); and risks, limitations, cost and
+the close (pages 27 to 30, 3 minutes). Pages 31 to 33 are additional content,
+page 34 is the question index and pages 35 to 65 are the appendix. Type a page
+number and press Enter to jump to an answer. PowerPoint sections mark the blocks;
+the second block is split into options and discovery, architecture and
+controls, and evidence and recommendation.
+
+For the panel pitch, hand over to the demo from page 26 at pitch 16:40 after the
+ten-second handoff. Use only the five rows in [Executive Hook](#executive-hook).
+This complete 1:50 cut returns to page 27 (what we know, assume and have to
+prove) at pitch 18:30, then page 28 states what it costs and page 29 the value.
+The extended walkthrough starts its own clock at 00:00 and replaces that cut when
+a longer slot is confirmed. Its timings are targets, not a performed rehearsal.
 
 The [speaker script](speaker-script.md) embeds this entire runbook,
 with relative links rebased by the builder. Edit this source, not its embedded
-copy. S23/page 33 closes the pitch after costs, design and the validation ask.
+copy. S23/page 30 closes the pitch after costs, design and the validation ask.
 
 This is preparation, not a performed rehearsal. The owner has approved AI use
 on synthetic demo data; that does not authorise deployment, new spending limits,
@@ -376,11 +439,11 @@ Treat the panel as a customer meeting at the end of a long engagement, not an
 exam. The points below come from Mervyn's guidance and shape how to use the
 route.
 
-* Within the first minutes the panel should know the problem, why it matters, the proposal and the impact. Pages 1 to 4 and the hook do that; do not add context before it.
+* Within the first minutes the panel should know the problem, why it matters, the proposal and the impact. Pages 1 to 6 do that; do not add context before them.
 * Expect questions during the slides and the demo. Answer in one concise sentence, then bridge back: "I will cover that when we reach the architecture; let me get there and we can go deeper."
 * Clarify before answering when the question is open, and ask the panel back: "When you ask about scale, do you mean homes, localities or transaction volume?"
 * Say "I have not implemented or tested that; what I have validated is..." rather than improvising. The chips (implemented, configured, designed) and the appendix boundary notes exist for this.
-* Keep the business and the technical thread together: page 24 (cost) and page 29 (pilot) carry the business case, pages 17 to 19 and 31 carry the architecture and its limits, and the appendix holds alternatives, trade-offs, failure modes, security and governance.
+* Keep the business and the technical thread together: page 28 (cost) and page 25 (pilot) carry the business case, pages 12 to 22 carry the architecture, the traced question and its controls, and the appendix holds alternatives, trade-offs, failure modes, security and governance.
 * The submitted materials lock once sent. Treat the deck, PDF and repository as fixed from that point and keep corrections for the conversation.
 * Be authentic: connect architecture, engineering decisions, business impact and practical implementation in your own words.
 
@@ -532,8 +595,8 @@ inference. UK GDPR permits safeguarded international transfers; UK residency is
 the proposed customer policy, not a blanket consequence of not-for-profit
 status or proof of compliance. The retained drawing includes Global and Sweden
 Central options, so do not describe the demo as wholly UK-resident. Explain
-lawful purpose, case-scoped access, retention and rights on S17/page 23; S11A/page
-15 covers the UK target and S15/page 19 covers Responsible AI. Fully local
+lawful purpose, case-scoped access, retention and rights on S17/page 22; S11A/page
+14 covers the UK target and S15/page 17 covers Responsible AI. Fully local
 sovereignty stays in the optional appendix.
 
 * Use ZF-2025-0031 for the missing Design and Consent checks. Switch explicitly
@@ -550,7 +613,7 @@ sovereignty stays in the optional appendix.
   sharing. The final Foundry segment is part of both demo cuts. Preload a
   dated, matched synthetic trace in case ingestion is delayed; label it as
   recorded evidence rather than the current turn.
-* Put a timer beside the speaker notes. At demo 01:50 hand over to page 31,
+* Put a timer beside the speaker notes. At demo 01:50 hand over to page 27,
   even if a question or failed step has consumed part of the window.
 
 ## Explain the Requested and Built Autonomy
@@ -831,8 +894,8 @@ Do not wait for uploading, scanning, inference or trace ingestion on stage.
 | --- | --- | --- |
 | 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: The sponsor asks, "Which homes block 88 a week?" This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
 | 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: The case owner, Aadi Kapoor, asks, "What is missing, and is it mine?" Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
-| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 31. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
-| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. Foundry traces the assistance; grounding reached 21 of 30 on one tuned corpus. Missing usage is unknown, not zero. Neither proves legal accuracy. |
+| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 16. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
+| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. Foundry traces the assistance; grounding reached up to 21 of 30 on one tuned corpus, one run unverified. Missing usage is unknown, not zero. Neither proves legal accuracy. |
 | 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: A Tebay Drive household asks, "What happens next? Can I change my mind?" They can: phone, letters and officer visits stay. This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
@@ -852,13 +915,13 @@ fields. Label the resident persona "a Tebay Drive household", not the resident o
 ZF-2025-0031: the resident view is the adjacent Flat 1, ZF-2025-0029.
 
 Persona cues: each beat opens with its persona's question, spoken as the first
-sentence of the SAY line. The same five people appear on page 5, so the slide
+sentence of the SAY line. The same five people appear on page 6, so the slide
 and the demo share one cast.
 
-### Evals beat (page 32, pitch 05:40-06:10)
+### Evals beat (page 23, pitch 13:45-14:15)
 
-Page 32 answers "how do you know the agents are right?" in 30 seconds. It is
-spoken after the traced question and before the five-agents page.
+Page 23 answers "how do you know the agents are right?" in 30 seconds. It is
+spoken after the controls pages and before the published-learning page.
 
 SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic
 questions. A separate judge model, GPT-6.2, used only for evaluation, scores each
@@ -1512,10 +1575,10 @@ officer routes stay available; login is not works consent.
 ## Technology Questions
 
 Keep the demo on one home and an accountable next action, not a platform tour.
-Main pages 17-18 explain the built Workbench and existing file/CLI adoption.
-The demo is that current-product story, not the future platform. Page 16's
+Main pages 15 and 18 explain the built Workbench and existing file/CLI adoption.
+The demo is that current-product story, not the future platform. Page 12's
 resident map explains the pains and design responses, labelled as hypotheses.
-Only reference pages 28-29 propose optional Fabric/Power BI history and richer
+Only additional-content page 33 proposes optional Fabric/Power BI history and richer
 semantic/preview ontology context; analytics and context tests are separate.
 Use page 38 for rules versus Decision 1 versus generation, page 44 for the
 shared API/SQL/Blob decision, page 53 for the source-grounded IoT route and page 54
@@ -1595,7 +1658,7 @@ REFERENCE: Page 50.
 
 SAY: You are asking what cluster control would buy us. Container Apps fits the current HTTP service and bounded workers without operating Kubernetes. Choose AKS if a measured networking, scheduling or runtime requirement needs that control and justifies its operating cost. Home count alone does not establish that need.
 
-REFERENCE: Pages 14 and 44.
+REFERENCE: Pages 13 and 44.
 
 ### Can data leave the UK?
 
@@ -1619,7 +1682,7 @@ REFERENCE: Pages 37 and 48.
 
 SAY: I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.
 
-REFERENCE: Page 11: know / assume / prove; page 29: pilot parameters.
+REFERENCE: Page 27: know / assume / prove; page 25: pilot parameters.
 
 ### What happens when a service fails?
 
@@ -1631,7 +1694,7 @@ REFERENCE: Page 63 and page 50
 
 SAY: The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.
 
-REFERENCE: Page 64, page 9 and page 12
+REFERENCE: Page 64, page 11 and page 9
 
 ## Slide evidence and appendix access
 
@@ -1639,7 +1702,7 @@ Use the [question bank](./questions-and-answers.md) for deeper evidence and the 
 
 ## Optional secondary story
 
-Use the separate PowerPoint custom show "Discovery and UK sovereignty" only when the panel confirms six additional minutes. It is not part of the 15-minute pitch or its two-minute question reserve. For one question, use only the relevant chapter and return deliberately to the interrupted page.
+Use the separate PowerPoint custom show "Discovery and UK sovereignty" only when the panel confirms six additional minutes. It is not part of the pitch or its question reserve. For one question, use only the relevant chapter and return deliberately to the interrupted page.
 
 ### Optional 00:00-01:00 | page 46 / B12
 

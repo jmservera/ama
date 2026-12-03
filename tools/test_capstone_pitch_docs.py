@@ -41,8 +41,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
         page = deck.slides[page_of("S24") - 1]
         names = [shape.name for shape in page.shapes]
-        self.assertFalse([n for n in names if n.startswith("Story-5-disc")])
-        pictures = [n for n in names if n.startswith("Story-5-pic-")]
+        number = page_of("S24")
+        self.assertFalse([n for n in names if n.startswith(f"Story-{number}-disc")])
+        pictures = [n for n in names if n.startswith(f"Story-{number}-pic-")]
         self.assertEqual(5, len(pictures))
         self.assertTrue(any("persona-aadi-kapoor" in n for n in pictures))
         words = sum(len(s.text_frame.text.split()) for s in page.shapes if s.has_text_frame)
@@ -76,7 +77,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         from pptx import Presentation
 
         deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
-        for number in (7, 8):
+        for number in (page_of("S05"), page_of("S05") + 1):
             slide = deck.slides[number - 1]
             text = "\n".join(s.text_frame.text for s in slide.shapes if s.has_text_frame)
             notes = slide.notes_slide.notes_text_frame.text
@@ -92,10 +93,13 @@ class CapstonePitchDocsTest(unittest.TestCase):
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text(encoding="utf-8"))
         slides = {s["code"]: s for s in manifest["slides"]}
         route = manifest["presentation_route"]
-        self.assertEqual(750, route["demo_seconds"] + sum(s["seconds"] for s in route["steps"]))
+        content = route["demo_seconds"] + sum(s["seconds"] for s in route["steps"])
+        self.assertEqual(1290, content)
         self.assertEqual(30, route["buffer_seconds"])
-        self.assertGreaterEqual(route["reserve_seconds"], 120)
-        self.assertEqual(900, 750 + route["buffer_seconds"] + route["reserve_seconds"])
+        self.assertEqual(2400, route["slot_seconds"])
+        self.assertGreaterEqual(route["reserve_seconds"], 900)
+        self.assertLessEqual(route["reserve_seconds"], 1080)
+        self.assertEqual(2400, content + route["buffer_seconds"] + route["reserve_seconds"])
         index = slides["QX"]
         self.assertIn({"key": "index-64", "part": 64}, index["index_links"])
         row = next(e for e in index["elements"] if e["key"] == "index-64")
@@ -103,25 +107,37 @@ class CapstonePitchDocsTest(unittest.TestCase):
         spoken = " ".join(slides["S28"]["revised_notes"])
         self.assertIn(f"page {slides['B31']['number']}", spoken)
 
-    def test_new_pages_sit_where_the_brief_places_them(self) -> None:
+    def test_deck_order_is_the_speaking_order_then_extras_then_the_appendix(self) -> None:
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
         order = [slide["code"] for slide in manifest["slides"]]
-        self.assertEqual(order.index("S04") + 1, order.index("S24"))
-        self.assertEqual(order.index("S24") + 1, order.index("S26"))
-        self.assertEqual(order.index("S22") + 1, order.index("S25"))
-        self.assertEqual(order.index("S17") + 1, order.index("S29"))
-        self.assertEqual(order.index("S29") + 1, order.index("S27"))
-        self.assertEqual(["B30", "B31"], order[-2:])
-        self.assertEqual(order.index("S25") + 1, order.index("S28"))
-        route = [step["code"] for step in manifest["presentation_route"]["steps"]]
-        self.assertEqual(
-            ["S01", "S02", "S04", "S24", "S26", "S22", "S25", "S28", "S13", "S15", "S17", "S29", "S27", "S14", "S08", "S21", "S23"],
-            route,
-        )
-        parts = [slide["part_number"] for slide in manifest["slides"] if slide["part_number"] <= 56]
-        self.assertEqual(list(range(1, 13)) + [55] + list(range(13, 55)) + [56], parts)
+        route = manifest["presentation_route"]
+        steps = [step["code"] for step in route["steps"]]
+        pitch = [code for i, code in enumerate(order) if i == 0 or code != order[i - 1]]
+        self.assertEqual(steps, pitch[: len(steps)])
+        last = max(i for i, code in enumerate(order) if code == steps[-1])
+        self.assertEqual("S23", order[last])
+        self.assertEqual(["S03", "S18", "S20"], order[last + 1 : last + 4])
         qx = order.index("QX")
+        self.assertEqual(last + 4, qx)
         self.assertEqual([f"B{n:02d}" for n in range(1, 29)], order[qx + 1 : qx + 29])
+        self.assertEqual(["B30", "B31"], order[-2:])
+        self.assertEqual(
+            ["S01", "S02", "S04", "S05", "S24", "S26", "S07", "S09", "S10", "S06", "S12", "S11", "S11A",
+             "S13", "S25", "S15", "S14", "S16", "S17", "S28", "S19", "S21", "S22", "S08", "S29", "S27", "S23"],
+            steps,
+        )
+        parts = sorted(slide["part_number"] for slide in manifest["slides"] if slide["part_number"] <= 56)
+        self.assertEqual(list(range(1, 57)), parts)
+        by_block = {"S24": "A", "S26": "B", "S21": "B", "S22": "C", "S08": "D", "S23": "D"}
+        seconds = {step["code"]: step["seconds"] for step in route["steps"]}
+        context = sum(seconds[c] for c in steps[: steps.index("S26")])
+        options = sum(seconds[c] for c in steps[steps.index("S26") : steps.index("S22")])
+        close = sum(seconds[c] for c in steps[steps.index("S08") :])
+        self.assertTrue(120 <= context <= 180, context)
+        self.assertTrue(720 <= options <= 840, options)
+        self.assertTrue(120 <= close <= 180, close)
+        self.assertLessEqual(seconds["S22"] + route["demo_seconds"], 120)
+        self.assertEqual(set(by_block) - set(steps), set())
 
     def test_personas_precede_the_demo_and_share_its_cast(self) -> None:
         from pptx import Presentation
@@ -160,7 +176,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             self.assertIn(chip, steps)
         self.assertIn("1,313 provisions", steps)
         route_text = json.dumps(route)
-        self.assertEqual(codes.index(route["demo_after"]) + 1, codes.index("S25"))
+        self.assertLess(codes.index("S25"), codes.index(route["demo_after"]))
         self.assertIn("Aadi", route_text)
 
     def test_visible_copy_and_notes_are_clean_and_use_one_clock_in_gbp(self) -> None:
@@ -310,7 +326,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         for number in range(1, len(deck.slides) + 1):
             self.assertIsNone(private_code.search(copy(number)), f"Page {number}")
 
-    def test_demo_first_script_embeds_runbook_and_uses_manifest_route(self) -> None:
+    def test_script_embeds_runbook_and_uses_manifest_route(self) -> None:
         manifest = json.loads(
             (CAPSTONE / "source" / "slides.json").read_text(encoding="utf-8")
         )
@@ -328,7 +344,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             hashlib.sha256(canonical).hexdigest(), receipt["pitch"]["runbook_sha256"]
         )
         self.assertEqual(
-            900,
+            2400,
             sum(step["seconds"] for step in route["steps"])
             + route["demo_seconds"]
             + route["buffer_seconds"]
@@ -341,13 +357,13 @@ class CapstonePitchDocsTest(unittest.TestCase):
             f"{reserve // 60}:{reserve % 60:02} questions/recovery."
         )
         self.assertIn(allocation, runbook)
-        self.assertGreaterEqual(route["reserve_seconds"], 120)
+        self.assertGreaterEqual(route["reserve_seconds"], 900)
         self.assertEqual(["S01", "S02"], [step["code"] for step in route["steps"][:2]])
         codes = [step["code"] for step in route["steps"]]
         self.assertLess(codes.index("S04"), codes.index(route["demo_after"]))
         self.assertLess(codes.index("S24"), codes.index("S26"))
         self.assertLess(codes.index("S26"), codes.index(route["demo_after"]))
-        self.assertEqual(codes.index(route["demo_after"]) + 1, codes.index("S25"))
+        self.assertLess(codes.index("S25"), codes.index(route["demo_after"]))
         self.assertEqual("S23", route["steps"][-1]["code"])
         for step in route["steps"]:
             self.assertIn("SAY: " + step["say"], script)
@@ -382,7 +398,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             f"### {buffer_start // 60:02}:{buffer_start % 60:02}-{prepared // 60:02}:{prepared % 60:02} | delivery buffer",
             script,
         )
-        self.assertIn(f"{prepared // 60:02}:{prepared % 60:02}-15:00", script)
+        self.assertIn(f"{prepared // 60:02}:{prepared % 60:02}-{route['slot_seconds'] // 60:02}:00", script)
 
     def test_privacy_and_responsible_ai_are_visible_on_the_main_route(self) -> None:
         import zipfile
@@ -580,7 +596,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             self.assertIn(text.casefold(), questions.casefold())
         self.assertIn("unknown liability, safety or aggregate holds", questions.casefold())
 
-    def test_pitch_custom_show_matches_delivered_slide_order(self) -> None:
+    def test_pitch_plays_in_physical_order_with_named_sections(self) -> None:
         import zipfile
         from xml.etree import ElementTree as ET
 
@@ -609,25 +625,18 @@ class CapstonePitchDocsTest(unittest.TestCase):
             slides = {
                 slide["code"]: slide["part_number"] for slide in manifest["slides"]
             }
-            show = presentation.find("p:custShowLst/p:custShow", namespace)
-            self.assertIsNotNone(show)
-            self.assertEqual(
-                manifest["presentation_route"]["name"], show.attrib["name"]
-            )
             actual = [
                 targets[node.attrib[f"{{{namespace['r']}}}id"]]
-                for node in show.findall("p:sldLst/p:sld", namespace)
+                for node in presentation.findall("p:sldIdLst/p:sldId", namespace)
             ]
-            expected = [
-                f"slides/slide{slides[step['code']]}.xml"
-                for step in manifest["presentation_route"]["steps"]
-            ]
-            self.assertEqual(expected, actual)
-            properties = ET.fromstring(archive.read("ppt/presProps.xml"))
             self.assertEqual(
-                show.attrib["id"],
-                properties.find("p:showPr/p:custShow", namespace).attrib["id"],
+                [f"slides/slide{slide['part_number']}.xml" for slide in manifest["slides"]], actual
             )
+            properties = ET.fromstring(archive.read("ppt/presProps.xml"))
+            self.assertIsNotNone(properties.find("p:showPr/p:sldAll", namespace))
+            self.assertIsNone(properties.find("p:showPr/p:custShow", namespace))
+            names = [s.attrib["name"] for s in presentation.iter() if s.tag.endswith("}section")]
+            self.assertEqual([s["name"] for s in manifest["sections"]], names)
             self.assertEqual(
                 65, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
             )
@@ -655,7 +664,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(360, sum(step["seconds"] for step in extra["steps"]))
         script = (CAPSTONE / "pitch/speaker-script.md").read_text()
         self.assertIn("six additional minutes", script)
-        self.assertIn("two-minute question reserve", script)
+        self.assertIn("question reserve", script)
         for step in extra["steps"]:
             self.assertIn("SAY: " + step["say"], script)
         questions = (CAPSTONE / "pitch/questions-and-answers.md").read_text()
@@ -673,11 +682,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
                 for node in ET.fromstring(z.read("ppt/_rels/presentation.xml.rels"))
             }
             shows = presentation.findall("p:custShowLst/p:custShow", ns)
-            self.assertEqual(2, len(shows))
+            self.assertEqual(1, len(shows))
             parts = {s["code"]: s["part_number"] for s in manifest["slides"]}
-            for show, route in zip(
-                shows, (manifest["presentation_route"], extra), strict=True
-            ):
+            for show, route in zip(shows, (extra,), strict=True):
                 self.assertEqual(route["name"], show.attrib["name"])
                 self.assertEqual(
                     [f"slides/slide{parts[s['code']]}.xml" for s in route["steps"]],
@@ -687,7 +694,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
                     ],
                 )
             props = ET.fromstring(z.read("ppt/presProps.xml"))
-            self.assertEqual("0", props.find("p:showPr/p:custShow", ns).attrib["id"])
+            self.assertIsNotNone(props.find("p:showPr/p:sldAll", ns))
 
     def test_page_six_only_adds_azure_summary_to_existing_financial_shapes(
         self,
@@ -809,7 +816,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
         self.assertIn("S13", spoken)
         for code in ("S06", "S19"):
-            self.assertNotIn(code, spoken)
+            self.assertIn(code, spoken)
         architecture = "\n".join(
             shape.text
             for shape in deck.slides[slides["S13"]["number"] - 1].shapes

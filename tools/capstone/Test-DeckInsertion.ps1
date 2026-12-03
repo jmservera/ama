@@ -57,13 +57,13 @@ try {
     }
     $Structural = Get-InsertionParts $Original $Definition
     $ExpectedParts = 6
-    if ($Definition.schema_version -eq 3) { $ExpectedParts = 7 + 2 * ($Definition.slide_count - 55) }
+    if ($Definition.schema_version -eq 3) { $ExpectedParts = 6 + 2 * ($Definition.slide_count - 55) }
     if ($Structural.Count -ne $ExpectedParts) { throw 'Insertion structural member allowlist changed' }
     if ($Definition.schema_version -eq 3) {
         $Legacy = $Definition | ConvertTo-Json -Depth 60 | ConvertFrom-Json
         $Legacy.schema_version = 2
         $Legacy.slide_count = 55
-        $Legacy.slides = @($Legacy.slides | Where-Object { [int]$_.part_number -le 55 })
+        $Legacy.slides = @($Legacy.slides | Where-Object { [int]$_.part_number -le 55 } | Sort-Object { $Part = [int]$_.part_number; if ($Part -eq 55) { 12.5 } else { $Part } })
         foreach ($LegacyNumber in 1..$Legacy.slides.Count) { $Legacy.slides[$LegacyNumber - 1].number = $LegacyNumber }
         $Legacy.PSObject.Properties.Remove('presentation_route')
         Assert-DeckDefinition $Legacy
@@ -77,7 +77,7 @@ foreach ($Mutation in @('template', 'count', 'mapping', 'asset', 'timing', 'note
     switch ($Mutation) {
         'template' { $Mutant.insertion.template_slide = 11 }
         'count' { $Mutant.slide_count++ }
-        'mapping' { $Mutant.slides[13].part_number = 14 }
+        'mapping' { @($Mutant.slides | Where-Object code -CEQ 'S12')[0].part_number = 14 }
         'asset' { @($Mutant.slides | Where-Object code -CEQ 'S11A')[0].images[0].asset = 'arbitrary' }
         'timing' { $Mutant.insertion.narration_seconds = 46 }
         'note-timing' { @($Mutant.slides | Where-Object code -CEQ 'S11A')[0].revised_notes[1] = 'TIMING: 99 s' }
@@ -142,7 +142,7 @@ if ($Definition.schema_version -eq 3) {
         try { Assert-DeckDefinition $Mutant } catch { $Refused = $true }
         if (-not $Refused) { throw "Pitch mutation was not refused: $Mutation" }
     }
-    Write-Output 'Demo-first route checks pass: eight denied mutations, B28 is rebuildable, demo and question reserve fit inside 15 minutes.'
+    Write-Output 'Pitch route checks pass: eight denied mutations, B28 is rebuildable, demo and question reserve fit inside the 40-minute slot.'
 }
 Write-Output 'Insertion source checks pass: original notes, seven denied mutations, baseline mapping, literal navigation-number table, 24:30 shared-build timing, question index and answers B01-B27.'
 if (-not $CandidatePath) { return }
@@ -155,8 +155,13 @@ try {
     $NS.AddNamespace('p14', 'http://schemas.microsoft.com/office/powerpoint/2010/main')
     $Ids = @($After.SelectNodes('/p:presentation/p:sldIdLst/p:sldId', $NS))
     $OfficeRelationships = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
-    $SectionExpected = @{ S11A = '3 · The product'; S24 = '1 · The challenge'; S26 = '1 · The challenge'; S27 = '4 · Built to be trusted'; S29 = '4 · Built to be trusted'; S25 = '5 · The plan'; S28 = '5 · The plan'
-        B28 = 'Appendix · questions and answers'; B29 = 'Appendix · questions and answers'; B30 = 'Appendix · questions and answers'; B31 = 'Appendix · questions and answers' }
+    $SectionExpected = @{}
+    $CurrentSection = $null
+    foreach ($Slide in $Definition.slides) {
+        $Start = @($Definition.sections | Where-Object { [int]$_.first_part -eq (Get-DeckPartNumber $Slide) })
+        if ($Start.Count) { $CurrentSection = $Start[0].name }
+        $SectionExpected[[int](Get-DeckPartNumber $Slide)] = $CurrentSection
+    }
     $Added = @()
     foreach ($Position in 0..($Ids.Count - 1)) {
         $RelationshipId = $Ids[$Position].GetAttribute('id', $OfficeRelationships)
@@ -165,18 +170,22 @@ try {
         $AddedSpec = @($Definition.slides | Where-Object { (Get-DeckPartNumber $_) -eq $AddedPart })[0]
         if ($Position + 1 -ne $AddedSpec.number) { throw "Added part $AddedPart is not at physical position $($AddedSpec.number)" }
         $AddedSection = $After.SelectSingleNode("//p14:section/p14:sldIdLst/p14:sldId[@id='$($Ids[$Position].GetAttribute('id'))']", $NS)
-        if (-not $AddedSection -or $AddedSection.ParentNode.ParentNode.name -cne $SectionExpected[$AddedSpec.code]) { throw "Added part $AddedPart is in the wrong section" }
+        if (-not $AddedSection -or $AddedSection.ParentNode.ParentNode.name -cne $SectionExpected[$AddedPart]) { throw "Added part $AddedPart is in the wrong section" }
         $Added += $Ids[$Position]
     }
     if ($Added.Count -ne $Definition.slide_count - 54) { throw 'Unexpected number of added pages' }
-    foreach ($AddedNode in $Added) {
-        $AddedSection = $After.SelectSingleNode("//p14:section/p14:sldIdLst/p14:sldId[@id='$($AddedNode.GetAttribute('id'))']", $NS)
-        [void]$AddedSection.ParentNode.RemoveChild($AddedSection)
-        [void]$AddedNode.ParentNode.RemoveChild($AddedNode)
+    foreach ($AddedNode in $Added) { [void]$AddedNode.ParentNode.RemoveChild($AddedNode) }
+    # Sections and order follow the manifest; every original slide ID must still be present once.
+    foreach ($Document in @($Before, $After)) {
+        $Sections = $Document.SelectSingleNode('//p14:sectionLst', $NS)
+        foreach ($SectionNode in @($Sections.SelectNodes('p14:section', $NS))) { [void]$Sections.RemoveChild($SectionNode) }
+        $Slides = $Document.SelectSingleNode('/p:presentation/p:sldIdLst', $NS)
+        $Sorted = @($Slides.SelectNodes('p:sldId', $NS) | Sort-Object { [long]$_.GetAttribute('id') })
+        foreach ($Node in $Sorted) { [void]$Slides.AppendChild($Node) }
     }
     if ($Definition.schema_version -eq 3) {
         $Custom = $After.SelectSingleNode('/p:presentation/p:custShowLst', $NS)
-        if (-not $Custom) { throw 'Demo-first custom show missing' }
+        if (-not $Custom) { throw 'Optional appendix custom show missing' }
         [void]$Custom.ParentNode.RemoveChild($Custom)
     }
     if ((Get-ByteHash (Get-XmlBytes $Before)) -cne (Get-ByteHash (Get-XmlBytes $After))) { throw 'Existing presentation IDs/sections/metadata changed' }
@@ -261,7 +270,7 @@ try {
     if ($Deployment.SelectNodes("//p:pic[p:nvPicPr/p:cNvPr[contains(@name, 'architecture-azure-deployment')]]", $DeploymentNS).Count -ne 1) {
         throw 'Expected exactly one declared full deployment projection'
     }
-    Write-Output 'Insertion package checks pass: deployment page in the product section, new pages at their physical positions, every existing slide ID/section and all108 original actions/destinations retained.'
+    Write-Output 'Insertion package checks pass: deployment page in the product section, new pages and sections at their manifest positions, every existing slide ID and all108 original actions/destinations retained.'
     Write-Output 'Actual deployment notes/alternative-text extraction contains the full sensor chain, SQL derived-average responsibility, resident/quality boundaries, supporting services and all gated options.'
 } finally {
     $Candidate.Dispose()
