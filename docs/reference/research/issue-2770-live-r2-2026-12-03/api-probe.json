@@ -1,0 +1,48 @@
+{
+ "alerts": {
+  "status": 200,
+  "keys": [
+   "coverage_status",
+   "homes",
+   "output_guard",
+   "precision"
+  ],
+  "coverage_status": "unknown",
+  "alert_count": 0,
+  "precision_total": 0
+ },
+ "cards": [
+  {
+   "id": "automated-decision-safeguard",
+   "version": 1,
+   "state": "draft",
+   "has_check": false
+  },
+  {
+   "id": "exercise-rules-alan-2204",
+   "version": 2,
+   "state": "retired",
+   "has_check": false
+  },
+  {
+   "id": "exercise-rules-live-2204",
+   "version": 1,
+   "state": "draft",
+   "has_check": false
+  },
+  {
+   "id": "hazard-awareness-clock",
+   "version": 1,
+   "state": "draft",
+   "has_check": false
+  }
+ ],
+ "source_review_status": {
+  "not_reviewed": 16
+ },
+ "me": {
+  "role": null,
+  "rule_roles": null,
+  "capabilities": null
+ }
+}

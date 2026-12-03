@@ -2031,6 +2031,7 @@ or infra acceptance claimed.
 | [Issue 2782 live baseline apply (#2782)](./research/issue-2782-live-apply-2026-12-03.md) | Live demo SQL fix of 0031, 0029 and the sensor cohort, before and after, per-criterion proof (synthetic) |
 | [Issue 2785 grant-blocked figure (#2785)](./research/issue-2785-grant-blocked-figure-2026-12-03.md) | Definition, local evidence and per-criterion table for the "GBP X of grant blocked by N homes" tile (synthetic) |
 | [Issue 2770 demo regulatory alerts (#2770)](./research/issue-2770-live-2026-12-03.md) | Live evidence that no alert shows, the four gates behind it, the plain panel proof and a per-criterion table (synthetic demo) |
+| [Issue 2770 alerts live recheck on revision 329 (#2770)](./research/issue-2770-live-r2-2026-12-03.md) | Read-only live recheck of the alert gates, plain panel proof and per-criterion table (synthetic demo) |
 | [Issue 2600 priority validation class and live re-check, round 2 (#2600)](./research/issue-2600-live-round2-2026-12-01.md) | Revision 0000284 re-check, priority rejection has no content-free cause, new `validation_failure` code, per-criterion table |
 | [Issue 2600 priority citation defect and live re-check, round 3 (#2600)](./research/issue-2600-live-round3-2026-12-01.md) | Live `no_cited_items` on revision 0000290, priority prompt lacked citable labels, local fix, per-criterion table |
 | [Issue 2310 anonymous API 401 on revision 0000072 (#2310)](./research/issue-2310-live-2026-11-25-r72.md) | Code and tests pass; live browser-style API calls get 302 from platform auth; per-criterion table |
@@ -2754,6 +2755,4 @@ The [issue 2736 live verification note](./research/issue-2736-live-verify2-2026-
 
 The [issue 2736 revision 0000315 note](./research/issue-2736-live-verify3-2026-12-03.md) records the live re-check (case chat withholds persist, Read saved document works, staff grounding 0 of 6), the isolation-withheld mechanism and a log-only gate diagnostic, with isolation unchanged.
 
-The [issue 2783 demo baseline reset note](./research/issue-2783-demo-baseline-reset-live-2026-12-03.md) records the reset script, its read-only live dry run on the demo deployment, the drift found and a per-criterion proven/unproven table.
-
-The [issue 2768 failed proposals note](./research/issue-2768-live-2026-12-03.md) records why the demo proposals queue is mostly failed (spend hold fixed by #2737, history never deleted, listing ordered by hash id), the state-ranked queue order fix and a per-criterion proven/unproven table.
+The [issue 2771 email draft note](./research/issue-2771-email-draft-2026-12-03.md) records the case-grounded Draft with AI on the Resident tab, the Send Email Outlook compose link (client-side, no auto-send), local Playwright proof, the live demo baseline and its per-criterion table.

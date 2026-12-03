@@ -1,0 +1,21 @@
+{
+ "label": "live",
+ "case": "ZF-2025-0031",
+ "alerts_panel_present": true,
+ "alerts_status": [
+  "0 visible alerts. Coverage: unknown"
+ ],
+ "alert_cards": 0,
+ "alert_statuses": [],
+ "ai_notice": true,
+ "alerts_in_plain_words": false,
+ "alerts_checkbox": 0,
+ "synthetic_label": false,
+ "lookup_visible_tab_url": "https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0031",
+ "lookup_present": true,
+ "lookup_checkbox": 1,
+ "lookup_plain_language_label": true,
+ "lookup_in_plain_words": false,
+ "lookup_dpo_notice": true,
+ "lookup_screenshot": "hidden in closed chat drawer"
+}
