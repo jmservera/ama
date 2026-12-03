@@ -16201,4 +16201,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-03] add | Issue 2767 Aadi Kapoor case documents and automatic analysis
 
 * Added [issue-2767-live-2026-12-03.md](./research/issue-2767-live-2026-12-03.md): live read-only probe of the demo cases, the synthetic document seed, asynchronous summary and gap analysis after upload, the local Playwright proof and the per-criterion table.
+## [2026-12-03] add | Issue 2773 evaluation regression and live re-run
+
+* Added [issue 2773 evaluation regression note](./research/2026-12-03-issue-2773-eval-regression.md) with evidence: the three 2026-12-03 evaluations against the 21/30 run, seven further live evaluations, and the live isolation-withhold finding.
 * Updated the index.
