@@ -15,7 +15,7 @@ grant illustration, not measured accepted-outcome economics or guaranteed
 funding. The [native revision map](./COWORK-BRIEF.md#owner-requested-cost-recovery-2026-10-24)
 identifies the six revised v2 pages. The current
 [PPTX](../../deck/zava-forward-cowork-v2-draft.pptx) and
-[native PowerPoint PDF](../../deck/zava-forward-cowork-v2-draft.pdf) now include
+[native PowerPoint PDF](../../deck/zava-forward.pdf) now include
 this recovery. The [build record](../../deck/cowork-generated/native-recovery-build-2026-10-24.md)
 records 54 slides/notes, 27 native caller returns, exact-part preservation,
 native previews and remaining independent review/approval gates.
@@ -40,7 +40,7 @@ Choose the authoring mode before handing over files:
 
 * Current-v2 revision: give Cowork this entire folder **and** the current
 	[54-slide PPTX](../../deck/zava-forward-cowork-v2-draft.pptx), its
-	[current PDF](../../deck/zava-forward-cowork-v2-draft.pdf), the
+	[current PDF](../../deck/zava-forward.pdf), the
 	[refinement folder](../../deck/cowork-generated/refinement-2026-10-23/README.md)
 	including its five previews, and the
 	[dated correction record](../../deck/cowork-generated/review-corrections-2026-10-24.md).

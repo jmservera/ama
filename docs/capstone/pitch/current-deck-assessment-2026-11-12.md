@@ -18,7 +18,7 @@ This is an offline preparation assessment by an AI-assisted author. It is not an
 | Artifact | Git blob | Agreement |
 | --- | --- | --- |
 | [Delivered PPTX](../deck/zava-forward-cowork-v2-draft.pptx) | `3da73fd2dd480fbbde48326174a834a27e8e87e2` (SHA-256 `949e2077...7fca`) | Equals `validation.json` `candidate_sha256` and the hash in the generated script |
-| [Delivered PDF](../deck/zava-forward-cowork-v2-draft.pdf) | `5bd67ab6b145fd50beca57060b0e3b9ee192c840` | Equals the recorded preview PDF hash; 55 pages |
+| [Delivered PDF](../deck/zava-forward.pdf) | `5bd67ab6b145fd50beca57060b0e3b9ee192c840` | Equals the recorded preview PDF hash; 55 pages |
 | [Source manifest](../source/slides.json) | `20ac61d5908ae6c74758141d28cebf7b3c4a947f` | Equals `manifest_sha256` |
 | Native baseline `baseline.pptx` | `a2a9c528fd77ee5b7d18d8bea169f37428ee1dd4` | Equals `baseline_sha256` |
 | [Generated script](./speaker-script.md) | `be548021c57900bbb3c7058ee4617f439c1022cb` | Equals recorded hash; matches delivered notes for 54 of 55 pages (page 28 index not generated) |

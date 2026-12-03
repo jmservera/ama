@@ -49,7 +49,7 @@ in the handoff history only; its binary is not retained in this checkout.
 
 The [IoT and optional-portal refinement](./refinement-2026-10-23/README.md)
 now updates five slides and their notes at that same PPTX path. Use its
-[new native PowerPoint PDF](../zava-forward-cowork-v2-draft.pdf) and five
+[new native PowerPoint PDF](../zava-forward.pdf) and five
 native previews for the current revision. The import checks and original
 hash below describe the supplied pre-refinement file, not today's revised bytes.
 

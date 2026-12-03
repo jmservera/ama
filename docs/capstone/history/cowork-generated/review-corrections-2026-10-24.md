@@ -9,7 +9,7 @@ ms.topic: reference
 
 These local corrections address [PR #438](https://github.com/jmservera/ama/pull/438).
 The [current PPTX](../zava-forward-cowork-v2-draft.pptx) and
-[native PowerPoint PDF](../zava-forward-cowork-v2-draft.pdf) retain 54 slides.
+[native PowerPoint PDF](../zava-forward.pdf) retain 54 slides.
 The imported [v1 handoff](./BUILD-HANDOFF.md) and
 [v2 handoff](./BUILD-HANDOFF-v2.md) remain unchanged as historical build reports.
 Their earlier claims are not current acceptance evidence.

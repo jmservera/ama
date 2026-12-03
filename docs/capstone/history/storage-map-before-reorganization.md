@@ -9,7 +9,7 @@ ms.topic: reference
 ## Start Here
 
 Use the [current 54-slide PowerPoint](./deck/zava-forward-cowork-v2-draft.pptx)
-and [matching PDF](./deck/zava-forward-cowork-v2-draft.pdf) for the capstone.
+and [matching PDF](./deck/zava-forward.pdf) for the capstone.
 They are review drafts, not proof of rehearsal, product acceptance or measured
 benefits. The historical routes below are evidence, not competing current decks.
 
@@ -69,7 +69,7 @@ The registry does not fall back to the old deck or treat PDF slides as notes.
 
 The [IoT and optional-resident-portal refinement](./deck/cowork-generated/refinement-2026-10-23/README.md)
 updates the same 54-slide v2 PPTX and provides a
-[new native PowerPoint PDF](./deck/zava-forward-cowork-v2-draft.pdf).
+[new native PowerPoint PDF](./deck/zava-forward.pdf).
 IoT is visible on the main architecture build; resident self-service is an
 optional benefit assessment in issue #441, not a delivered channel or saving.
 Assisted routes and human review remain explicit. Five changed slides were

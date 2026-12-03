@@ -15,7 +15,7 @@ purchase. Preserve resident choice, independent professional review and
 Finance authority throughout.
 
 Use the [current PPTX](../deck/zava-forward-cowork-v2-draft.pptx) and
-[PDF](../deck/zava-forward-cowork-v2-draft.pdf),
+[PDF](../deck/zava-forward.pdf),
 [generated main-route notes](./speaker-script.md),
 [generated appendix answers](./questions-and-answers.md) and
 [demo runbook](../demo/runbook.md). The

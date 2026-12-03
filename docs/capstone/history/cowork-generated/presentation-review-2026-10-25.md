@@ -8,7 +8,7 @@ ms.topic: reference
 ## Current Candidate
 
 The [current PPTX](../zava-forward-cowork-v2-draft.pptx) and
-[native PowerPoint PDF](../zava-forward-cowork-v2-draft.pdf) include the
+[native PowerPoint PDF](../zava-forward.pdf) include the
 25 October paper and customer-journey investigation. They retain 54 slides,
 54 nonempty notes, the section/order metadata and all 27 native Return to
 caller actions. They remain drafts for owner review, not an accepted product,

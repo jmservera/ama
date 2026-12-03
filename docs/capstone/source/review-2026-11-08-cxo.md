@@ -447,7 +447,7 @@ to the full-size editable technical detail and main page 13.
 
 The final delivery is
 [PPTX](../deck/zava-forward-cowork-v2-draft.pptx) plus
-[PDF](../deck/zava-forward-cowork-v2-draft.pdf), regenerated
+[PDF](../deck/zava-forward.pdf), regenerated
 [speaker notes](../pitch/speaker-script.md) and
 [27 answers](../pitch/questions-and-answers.md), with
 [compact source/delivery bindings](./validation.json).
