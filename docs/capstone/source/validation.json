@@ -289,7 +289,7 @@
         {
           "code": "S28",
           "seconds": 30,
-          "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, one to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means."
+          "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means."
         },
         {
           "code": "S13",
@@ -424,13 +424,13 @@
       42
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "afa02a55c7c0ca17301a59c6250a75323c6184704749b18701cdcb358ff5764c",
+    "candidate_sha256": "671bd5f0373813cab46db4f8cb81f137e6160595100bf5d9e5d50d7decfbd238",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "b85f1937e81d2f87ee8733d89451fa31ae0c3f3416ece4b9ebd2de2b9c669c84",
+    "manifest_sha256": "9d5fa4978b2d6a684b69f7e483cfa279c8595b6cca546ea542dc8df15f57f5a3",
     "asset_catalog_sha256": "6afd927f48b1ac2c405f074066787b25327564963dee31882a6429a008aa2553",
-    "builder_sha256": "b353e5f6b24fe2ba1786dffcd026f129e1853d1fe9d804a63529d6542001c461",
-    "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068"
+    "builder_sha256": "20bc792a472a064421934c358bae2ef7bf5e716b63527abdf34ce20a6fd5fb79",
+    "native_helper_sha256": "f7826bd488cd705173df7d697a519364d37c6c05104b1dfe253a7d52182a88c6"
   },
   "source_verification": {
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
@@ -439,8 +439,8 @@
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "afa02a55c7c0ca17301a59c6250a75323c6184704749b18701cdcb358ff5764c",
-    "pdf_sha256": "7dfef0c6b917a08e6f8af1884e567186d89cc1fca19857d4be73bd89f51ed15f",
+    "candidate_sha256": "671bd5f0373813cab46db4f8cb81f137e6160595100bf5d9e5d50d7decfbd238",
+    "pdf_sha256": "b7a54482faa1575b8d5e9a81c5fed6f6bdc6266ed19fbaaa7c6efb8881aaacb0",
     "pages": 64,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
@@ -451,9 +451,9 @@
     "human_acceptance": false
   },
   "pitch": {
-    "runbook_sha256": "21801bcd87e0e0096925e16904293fba8c8c337815d873a12473c099a95bf594",
-    "script_sha256": "ce249c4a43a73e3b818526128b56e49586a8cd1eea9ef0def2884bd08fd35c57",
-    "question_bank_sha256": "cb6a135624b4da6c364fdedb74eddad9e599bb3bc9a196ffd39c8a4152fb1b7d",
+    "runbook_sha256": "711bf68ab1f77f35d424c338cf6dab423408a3f731cbee68b80fdf24de595e30",
+    "script_sha256": "4bb09dab108d0c275e7a542c15b435fb820f241b2d85da77d49dddb9740f9692",
+    "question_bank_sha256": "aee3c46908167b3775645dfccd5c69190b20d82e9c34a1575fad2c2682d4dd17",
     "route_name": "Demo-first pitch",
     "physical_pages": [
       1,

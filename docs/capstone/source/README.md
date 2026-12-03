@@ -112,7 +112,11 @@ USD amounts at GBP 1 = USD 1.3028 (BoE table for 1 December, checked 3 December)
 and removes internal identifiers from audience copy. Source notes retain the
 original figures and units. Geometry, actions and original financial inputs
 remain protected; the verifier compares against this explicit display-only
-transformation rather than claiming unchanged visible currency.
+transformation rather than claiming unchanged visible currency. The same
+revision rewrites the objective wording on pages 7 and 8 (objective, target,
+workload forecast) and the model names on pages 20 to 22 at build time; the
+`title` and `notes` of baseline records keep the baseline wording as provenance,
+and a test checks the delivered deck and notes instead.
 
 `appendix_route` owns the separate six-minute "Discovery and UK sovereignty"
 custom show and its timed SAY text. The default remains "Demo-first pitch".

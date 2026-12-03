@@ -53,7 +53,7 @@ pages 1-32 in sequence. Its 16 selected slides follow the
 [3 December product-argument change map](../source/review-2026-12-03.md).
 Who the product serves (page 5, with Aadi Kapoor's portrait and icons) and the options comparison (page 6, a
 chip-free copy of page 34) precede the demo; one demo question is traced end to
-end on page 30 straight after it, and page 31 shows how the answers are measured (a separate judge model scores them against a rubric; one to three of six baseline questions pass today); the agent graph remains on page 17. Build counts and study detail are Q&A material. The
+end on page 30 straight after it, and page 31 shows how the answers are measured (a separate judge model scores them against a rubric; zero to three of six baseline questions pass today); the agent graph remains on page 17. Build counts and study detail are Q&A material. The
 [speaker script](./speaker-script.md) gives the
 spoken text, deliberate jumps and complete embedded runbook. Demo at 03:10,
 slides again at 05:00, planned close at 12:40, buffer until 13:00, then at

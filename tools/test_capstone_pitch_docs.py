@@ -57,13 +57,17 @@ class CapstonePitchDocsTest(unittest.TestCase):
 
         deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
         allowed = {page_of("S28"), page_of("B31")}
+        notes_allowed = allowed | {page_of("S25")}
         for number, slide in enumerate(deck.slides, 1):
             text = "\n".join(s.text_frame.text for s in slide.shapes if s.has_text_frame)
+            notes = slide.notes_slide.notes_text_frame.text
             with self.subTest(page=number):
                 self.assertNotIn("gpt-4.1-mini \u00b7 gpt-4.1", text)
-                self.assertNotRegex(text, r"(?i)gpt-?5\.4")
+                self.assertNotRegex(text + notes, r"(?i)gpt-?5\.4")
                 if number not in allowed:
                     self.assertNotIn("GPT-6.2", text)
+                if number not in notes_allowed:
+                    self.assertNotIn("GPT-6.2", notes)
         runbook = (CAPSTONE / "demo/runbook.md").read_text(encoding="utf-8")
         self.assertIn("| `gpt-6.2-sol` | GPT-6.2 2026-11-17 | Evaluation judge only", runbook)
         self.assertIn("do not name it", runbook)

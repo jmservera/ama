@@ -13,7 +13,7 @@ The calendar block is 60 minutes. Confirm the speaking allocation; give any addi
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.
 Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.
-Candidate SHA-256: `afa02a55c7c0ca17301a59c6250a75323c6184704749b18701cdcb358ff5764c`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `671bd5f0373813cab46db4f8cb81f137e6160595100bf5d9e5d50d7decfbd238`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 
@@ -104,16 +104,18 @@ spoken after the traced question and before the five-agents page.
 SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic
 questions. A separate judge model, GPT-6.2, used only for evaluation, scores each
 answer on seven yes-or-no checks, and all must pass. On the six baseline
-questions, one to three pass, depending on the run. So the measured results do
+questions, zero to three pass, depending on the run. So the measured results do
 not yet support raising autonomy. People decide what a score means.
 
 Fallback if asked to run an evaluation live: "Evaluations run offline against a
 reference set, and hosted judging is opt-in. I will not run one now; page 64
 lists every committed run."
 
-If asked why 21 of 30 and one to three of six differ: the 21 of 30 figure is
-seven edits to the scoring rubric on one corpus, so it shows rubric fit. The one
-to three of six counts passes by answers the nano model actually gave. Say that
+If asked why 21 of 30 and zero to three of six differ: the 21 of 30 figure is
+the seventh of seven hosted tuning runs on one corpus (rubric versions v3 to v5
+plus changes to the evidence given to the judge), so it shows rubric fit. The zero
+to three of six counts passes by answers the nano model gave; the first live
+rerun scored zero. Say that
 GPT-6.2 is the judge only: no application binds it. Do not name any other model.
 The staff-grounding guide records receipts for the tuning runs outside the
 repository and marks runs 1 and 7 as incomplete; confirm the figure with the
@@ -225,7 +227,7 @@ SAY: Here is the question Aadi just asked, traced end to end. He signs in with M
 
 We measure whether the answers are right
 
-SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, one to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means.
+SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means.
 
 ### 06:10-07:00 | page 17 / S13
 
@@ -832,16 +834,18 @@ spoken after the traced question and before the five-agents page.
 SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic
 questions. A separate judge model, GPT-6.2, used only for evaluation, scores each
 answer on seven yes-or-no checks, and all must pass. On the six baseline
-questions, one to three pass, depending on the run. So the measured results do
+questions, zero to three pass, depending on the run. So the measured results do
 not yet support raising autonomy. People decide what a score means.
 
 Fallback if asked to run an evaluation live: "Evaluations run offline against a
 reference set, and hosted judging is opt-in. I will not run one now; page 64
 lists every committed run."
 
-If asked why 21 of 30 and one to three of six differ: the 21 of 30 figure is
-seven edits to the scoring rubric on one corpus, so it shows rubric fit. The one
-to three of six counts passes by answers the nano model actually gave. Say that
+If asked why 21 of 30 and zero to three of six differ: the 21 of 30 figure is
+the seventh of seven hosted tuning runs on one corpus (rubric versions v3 to v5
+plus changes to the evidence given to the judge), so it shows rubric fit. The zero
+to three of six counts passes by answers the nano model gave; the first live
+rerun scored zero. Say that
 GPT-6.2 is the judge only: no application binds it. Do not name any other model.
 The staff-grounding guide records receipts for the tuning runs outside the
 repository and marks runs 1 and 7 as incomplete; confirm the figure with the

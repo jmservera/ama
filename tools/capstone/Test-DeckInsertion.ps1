@@ -81,25 +81,30 @@ foreach ($Mutation in @('template', 'count', 'mapping', 'asset', 'timing', 'note
         'asset' { @($Mutant.slides | Where-Object code -CEQ 'S11A')[0].images[0].asset = 'arbitrary' }
         'timing' { $Mutant.insertion.narration_seconds = 46 }
         'note-timing' { @($Mutant.slides | Where-Object code -CEQ 'S11A')[0].revised_notes[1] = 'TIMING: 99 s' }
-        'buffer' { $Mutant.presentation_route.buffer_seconds = 40 }
+        'buffer' { $Mutant.presentation_route.buffer_seconds = 40; $Mutant.presentation_route.slot_seconds = 920 }
     }
     $Refused = $false
     try { Assert-DeckDefinition $Mutant } catch { $Refused = $true }
     if (-not $Refused) { throw "Insertion mutation was not refused: $Mutation" }
 }
+function Get-PhysicalOf {
+    param([int]$Part)
+    return [string]@($Definition.slides | Where-Object { [int]$_.part_number -eq $Part })[0].number
+}
+$Qx = Get-PhysicalOf 27
 $NavigationCases = @(
-    @('B13/page40, index/page27 and fixed topic S19/page22 retain', 'B13/page46, index/page33 and fixed topic S19/page26 retain'),
-    @('NAVIGATION: B13/page 40; index 27; fixed Topic S19/page 22.', 'NAVIGATION: B13/page 46; index 33; fixed Topic S19/page 26.'),
-    @('index 27', 'index 33'),
-    @('index27', 'index33'),
-    @('Index slide 27', 'Index slide 33'),
-    @('question index page 27', 'question index page 33'),
-    @('pages 23-24', 'pages 27-28'),
-    @('Pages 1-22 and pages 25-26', 'Pages 1-26 and pages 29-32'),
-    @('pages 9/16', 'pages 11/19'),
-    @('page 12, slide 12, index 12 and pages 5-12', 'page 14, slide 14, index 14 and pages 7-14'),
-    @('page 13 and page 54', 'page 16 and page 60'),
-    @('page 56 and index 55', 'page 61 and index 55'),
+    @('B13/page40, index/page27 and fixed topic S19/page22 retain', "B13/page$(Get-PhysicalOf 40), index/page$Qx and fixed topic S19/page$(Get-PhysicalOf 22) retain"),
+    @('NAVIGATION: B13/page 40; index 27; fixed Topic S19/page 22.', "NAVIGATION: B13/page $(Get-PhysicalOf 40); index $Qx; fixed Topic S19/page $(Get-PhysicalOf 22)."),
+    @('index 27', "index $Qx"),
+    @('index27', "index$Qx"),
+    @('Index slide 27', "Index slide $Qx"),
+    @('question index page 27', "question index page $Qx"),
+    @('pages 23-24', "pages $(Get-PhysicalOf 23)-$(Get-PhysicalOf 24)"),
+    @('Pages 1-22 and pages 25-26', "Pages 1-$(Get-PhysicalOf 22) and pages $(Get-PhysicalOf 25)-$(Get-PhysicalOf 26)"),
+    @('pages 9/16', "pages $(Get-PhysicalOf 9)/$(Get-PhysicalOf 16)"),
+    @('page 12, slide 12, index 12 and pages 5-12', "page $(Get-PhysicalOf 12), slide $(Get-PhysicalOf 12), index $(Get-PhysicalOf 12) and pages $(Get-PhysicalOf 5)-$(Get-PhysicalOf 12)"),
+    @('page 13 and page 54', "page $(Get-PhysicalOf 13) and page $(Get-PhysicalOf 54)"),
+    @('page 56 and index 55', "page $(Get-PhysicalOf 56) and index 55"),
     @('slides.json and homepage 40', 'slides.json and homepage 40')
 )
 foreach ($Case in $NavigationCases) {
@@ -107,7 +112,7 @@ foreach ($Case in $NavigationCases) {
     if ($Actual -cne $Case[1]) { throw "Navigation mapping mismatch: '$($Case[0])' gave '$Actual', expected '$($Case[1])'" }
 }
 if ((Update-RouteNote 'page 40; index 27; pages 23-24' 55 $Definition) -cne 'page 40; index 27; pages 23-24') { throw 'Current part 55 note was shifted again' }
-if ((Update-RouteNote 'page 40; index 27; pages 23-24' 40 $Definition) -cne 'page 46; index 33; pages 27-28') { throw 'Update-RouteNote did not apply the mapping once' }
+if ((Update-RouteNote 'page 40; index 27; pages 23-24' 40 $Definition) -cne "page $(Get-PhysicalOf 40); index $Qx; pages $(Get-PhysicalOf 23)-$(Get-PhysicalOf 24)") { throw 'Update-RouteNote did not apply the mapping once' }
 $UniqueTimings = @{}
 foreach ($Slide in $Definition.slides | Where-Object { $_.part_number -le 26 -or $_.part_number -eq 55 }) {
     $Timing = [regex]::Match($Slide.notes, '(?m)^TIMING: (\d+) s')
@@ -212,10 +217,12 @@ try {
         $IndexPage = Get-PartDocument $Candidate 'ppt/slides/slide27.xml'
         $IndexRels = Get-PartDocument $Candidate 'ppt/slides/_rels/slide27.xml.rels'
         $Jumps = @($IndexRels.DocumentElement.ChildNodes | Where-Object { $_.Id -like 'rIdJump*' } | ForEach-Object Target | Sort-Object)
-        if (($Jumps -join ',') -cne 'slide61.xml,slide62.xml,slide64.xml' -or @($IndexPage.SelectNodes('//a:hlinkClick[@*[local-name()=''id'' and contains(., ''rIdJump'')]]', (Get-Namespaces $IndexPage))).Count -ne 3) {
-            throw 'Index rows for parts 61, 62 and 64 must link to those pages'
+        $IndexLinks = @(@($Definition.slides | Where-Object code -CEQ 'QX')[0].index_links)
+        $ExpectedJumps = (@($IndexLinks | ForEach-Object { "slide$($_.part).xml" } | Sort-Object) -join ',')
+        if (($Jumps -join ',') -cne $ExpectedJumps -or @($IndexPage.SelectNodes('//a:hlinkClick[@*[local-name()=''id'' and contains(., ''rIdJump'')]]', (Get-Namespaces $IndexPage))).Count -ne $IndexLinks.Count) {
+            throw 'Index rows must link to the pages their manifest index_links name'
         }
-        $Chipless = @(57, 58, 59, 60, 63)
+        $Chipless = @($Definition.slides | Where-Object { $_.code -cin @('S24', 'S25', 'S26', 'S27', 'S28') } | ForEach-Object { [int]$_.part_number })
         foreach ($Number in 57..$Definition.slide_count) {
             $Page = Get-PartDocument $Candidate "ppt/slides/slide$Number.xml"
             $Namespace = Get-Namespaces $Page

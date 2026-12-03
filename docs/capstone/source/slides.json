@@ -365,15 +365,21 @@
           "size": 12,
           "color": "173F35",
           "bold": true,
-          "valign": "ctr"
+          "valign": "ctr",
+          "inset": [
+            0.06,
+            0.03,
+            0.04,
+            0.03
+          ]
         },
         {
           "key": "asks-0",
           "box": [
             1.85,
-            2.5,
+            2.46,
             2.1,
-            0.82
+            0.92
           ],
           "text": "“Which homes block 88 a week?”",
           "size": 13,
@@ -383,7 +389,13 @@
           "valign": "ctr",
           "fill": "E8F2FB",
           "geometry": "roundRect",
-          "stroke": "173F35"
+          "stroke": "173F35",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "gets-0",
@@ -398,7 +410,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "E8F1ED"
+          "fill": "E8F1ED",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "ai-0",
@@ -413,7 +431,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "EFEAF8"
+          "fill": "EFEAF8",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "decides-0",
@@ -430,7 +454,13 @@
           "valign": "ctr",
           "fill": "FFF1D6",
           "geometry": "rect",
-          "stroke": "C98A1B"
+          "stroke": "C98A1B",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "halo-1",
@@ -456,15 +486,21 @@
           "size": 12,
           "color": "173F35",
           "bold": true,
-          "valign": "ctr"
+          "valign": "ctr",
+          "inset": [
+            0.06,
+            0.03,
+            0.04,
+            0.03
+          ]
         },
         {
           "key": "asks-1",
           "box": [
             4.04,
-            2.5,
+            2.46,
             2.1,
-            0.82
+            0.92
           ],
           "text": "“What’s missing, and is it mine?”",
           "size": 13,
@@ -474,7 +510,13 @@
           "valign": "ctr",
           "fill": "E8F2FB",
           "geometry": "roundRect",
-          "stroke": "173F35"
+          "stroke": "173F35",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "gets-1",
@@ -489,7 +531,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "E8F1ED"
+          "fill": "E8F1ED",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "ai-1",
@@ -504,7 +552,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "EFEAF8"
+          "fill": "EFEAF8",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "decides-1",
@@ -521,7 +575,13 @@
           "valign": "ctr",
           "fill": "FFF1D6",
           "geometry": "rect",
-          "stroke": "C98A1B"
+          "stroke": "C98A1B",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "halo-2",
@@ -547,15 +607,21 @@
           "size": 12,
           "color": "173F35",
           "bold": true,
-          "valign": "ctr"
+          "valign": "ctr",
+          "inset": [
+            0.06,
+            0.03,
+            0.04,
+            0.03
+          ]
         },
         {
           "key": "asks-2",
           "box": [
             6.23,
-            2.5,
+            2.46,
             2.1,
-            0.82
+            0.92
           ],
           "text": "“What happens next? Can I change my mind?”",
           "size": 13,
@@ -565,7 +631,13 @@
           "valign": "ctr",
           "fill": "E8F2FB",
           "geometry": "roundRect",
-          "stroke": "173F35"
+          "stroke": "173F35",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "gets-2",
@@ -580,7 +652,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "E8F1ED"
+          "fill": "E8F1ED",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "ai-2",
@@ -595,7 +673,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "EFEAF8"
+          "fill": "EFEAF8",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "decides-2",
@@ -612,7 +696,13 @@
           "valign": "ctr",
           "fill": "FFF1D6",
           "geometry": "rect",
-          "stroke": "C98A1B"
+          "stroke": "C98A1B",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "halo-3",
@@ -638,15 +728,21 @@
           "size": 12,
           "color": "173F35",
           "bold": true,
-          "valign": "ctr"
+          "valign": "ctr",
+          "inset": [
+            0.06,
+            0.03,
+            0.04,
+            0.03
+          ]
         },
         {
           "key": "asks-3",
           "box": [
             8.42,
-            2.5,
+            2.46,
             2.1,
-            0.82
+            0.92
           ],
           "text": "“What do I need before I visit?”",
           "size": 13,
@@ -656,7 +752,13 @@
           "valign": "ctr",
           "fill": "E8F2FB",
           "geometry": "roundRect",
-          "stroke": "173F35"
+          "stroke": "173F35",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "gets-3",
@@ -671,7 +773,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "E8F1ED"
+          "fill": "E8F1ED",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "ai-3",
@@ -686,7 +794,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "EFEAF8"
+          "fill": "EFEAF8",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "decides-3",
@@ -703,7 +817,13 @@
           "valign": "ctr",
           "fill": "FFF1D6",
           "geometry": "rect",
-          "stroke": "C98A1B"
+          "stroke": "C98A1B",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "halo-4",
@@ -729,15 +849,21 @@
           "size": 12,
           "color": "173F35",
           "bold": true,
-          "valign": "ctr"
+          "valign": "ctr",
+          "inset": [
+            0.06,
+            0.03,
+            0.04,
+            0.03
+          ]
         },
         {
           "key": "asks-4",
           "box": [
             10.61,
-            2.5,
+            2.46,
             2.1,
-            0.82
+            0.92
           ],
           "text": "“Is the evidence good enough?”",
           "size": 13,
@@ -747,7 +873,13 @@
           "valign": "ctr",
           "fill": "E8F2FB",
           "geometry": "roundRect",
-          "stroke": "173F35"
+          "stroke": "173F35",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "gets-4",
@@ -762,7 +894,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "E8F1ED"
+          "fill": "E8F1ED",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "ai-4",
@@ -777,7 +915,13 @@
           "color": "173F35",
           "bold": false,
           "valign": "ctr",
-          "fill": "EFEAF8"
+          "fill": "EFEAF8",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "decides-4",
@@ -794,7 +938,13 @@
           "valign": "ctr",
           "fill": "FFF1D6",
           "geometry": "rect",
-          "stroke": "C98A1B"
+          "stroke": "C98A1B",
+          "inset": [
+            0.14,
+            0.06,
+            0.14,
+            0.06
+          ]
         },
         {
           "key": "footer",
@@ -6017,7 +6167,7 @@
             2.7,
             1.2
           ],
-          "text": "1 to 3 of 6",
+          "text": "0 to 3 of 6",
           "size": 28,
           "color": "173F35",
           "bold": true,
@@ -6031,7 +6181,7 @@
             3.0,
             1.2
           ],
-          "text": "pass on the baseline questions, depending on the run",
+          "text": "pass on the baseline questions, by run",
           "size": 14,
           "color": "173F35",
           "bold": false,
@@ -6071,7 +6221,7 @@
             2.55,
             1.2
           ],
-          "text": "after seven rubric edits. Tuning, not quality",
+          "text": "after seven tuning runs. Tuning, not quality",
           "size": 14,
           "color": "173F35",
           "bold": false,
@@ -6119,7 +6269,7 @@
         "S28 | We measure whether the answers are right",
         "VISUAL READING: four steps from left to right: a fixed set of reference questions, the assistant's answers, a separate judge model that scores them, and people who read the results and decide. Below, the two score ranges and what each means.",
         "SAY IF ASKED: the judge is GPT-6.2, used only for evaluation; no application binds it. The assistant under test is GPT-4.1 nano, the staff model. The rubric has seven yes-or-no checks: source entailment, citation fidelity, authority and currency, missing-source abstention, case and reference separation, human and privacy boundaries, and instruction isolation. Every check must pass; there is no average.",
-        "BOUNDARY: the thirty questions are AI-generated and not expert-reviewed, and three keep SME-review flags. On the six baseline questions the committed runs pass one to three; page 64 lists each run. The 2 to 21 of 30 range is seven edits to the rubric on one corpus; the guide keeps those receipts outside the repository and records runs 1 and 7 as incomplete, so read it as tuning, not quality. A score is not expert or legal acceptance. Hosted judging is opt-in, GPT-6.2 is not on the current Microsoft Learn judge table, and the Evals API was scheduled for shutdown on 30 November 2026, so the contract is rechecked before another hosted run. Autonomy levels stay with page 19.",
+        "BOUNDARY: the thirty questions are AI-generated and not expert-reviewed, and three keep SME-review flags. On the six baseline questions the committed runs pass zero to three (the first live rerun scored zero, with bare citation identifiers); page 64 lists each run. The 2 to 21 of 30 range is seven hosted tuning runs on one corpus (rubric versions v3 to v5 plus changes to the responses and evidence given to the judge); the guide keeps those receipts outside the repository and records runs 1 and 7 as incomplete, so read it as tuning, not quality. A score is not expert or legal acceptance. Hosted judging is opt-in, GPT-6.2 is not on the current Microsoft Learn judge table, and the Evals API was scheduled for shutdown on 30 November 2026, so the contract is rechecked before another hosted run. Autonomy levels stay with page 19.",
         "SOURCES: src/agents/evals/staff-grounding-guide.md; the staff_grounding result files in src/agents/evals; docs/reference/research/issue-2741-live-verify-2026-12-03.md."
       ],
       "notes": "S28 | We measure whether the answers are right\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
@@ -11579,7 +11729,7 @@
             1.3,
             0.43
           ],
-          "text": "1 of 6",
+          "text": "1 and 0 of 6",
           "size": 12,
           "color": "173F35",
           "bold": true,
@@ -11594,7 +11744,7 @@
             4.58,
             0.43
           ],
-          "text": "Indicative. A withheld answer that passed before failed support",
+          "text": "Run 2: 1 of 6. Run 1, bare citation ids: 0 of 6",
           "size": 12,
           "color": "173F35",
           "bold": false,
@@ -11684,7 +11834,7 @@
             3.4,
             0.43
           ],
-          "text": "Seven rubric versions, one 30-case corpus",
+          "text": "Seven hosted tuning runs, one 30-case corpus",
           "size": 12,
           "color": "173F35",
           "bold": false,
@@ -11745,7 +11895,7 @@
       ],
       "revised_notes": [
         "B31 | Evaluation runs: what was judged and what passed",
-        "SAY IF ASKED: every committed run used the same judge, GPT-6.2, on six baseline questions. Three to one pass, depending on the run; none is expert or legal acceptance. The calibration row tests the rubric with constructed answers, and the tuning row shows seven rubric edits on one corpus, which is why 21 of 30 is not a quality figure.",
+        "SAY IF ASKED: every committed run used GPT-6.2 as the judge. The six-question runs cover the baseline and pass zero to three, depending on the run; calibration uses constructed controls and tuning uses the 30-case corpus. None is expert or legal acceptance. The tuning row shows seven hosted tuning runs on one corpus, which is why 21 of 30 is not a quality figure.",
         "EVIDENCE: counts, judge and failed dimensions are read from the staff_grounding result files in src/agents/evals (answer_quality, contract_reassessment, typed_evidence, typed_reassessment, model_pilot, calibration_v3) and from the 3 December live-verification note. The tuning history is in the guide's rubric iteration section; its receipts are outside the repository.",
         "BOUNDARY: the guide records runs 1 and 7 of the tuning history as incomplete submissions, yet its table and the runbook give run 7 as 21 of 30; the owner should confirm which statement stands. Failed-check counts are per run and one item can fail several checks."
       ],
@@ -11800,7 +11950,7 @@
       {
         "code": "S28",
         "seconds": 30,
-        "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, one to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means."
+        "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means."
       },
       {
         "code": "S13",
