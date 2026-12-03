@@ -16205,3 +16205,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue 2773 evaluation regression note](./research/2026-12-03-issue-2773-eval-regression.md) with evidence: the three 2026-12-03 evaluations against the 21/30 run, seven further live evaluations, and the live isolation-withhold finding.
 * Updated the index.
+## [2026-12-03] add | Issue 2772 specialist screens split
+
+* Added [issue-2772-specialist-screens-split-2026-12-03.md](./research/issue-2772-specialist-screens-split-2026-12-03.md): home selection and case view split, specialist links, local screenshots and per-criterion table.
+* Updated the index and the design system component inventory.

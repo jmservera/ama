@@ -354,6 +354,18 @@ console.log(JSON.stringify(homes.map(home => {
         self.assertIn('"aria-current"', source)
         self.assertIn("Reset screen view", source)
 
+    def test_specialist_view_links_in_case_map_and_list(self) -> None:
+        app = (WEB / "app.js").read_text()
+        self.assertIn('"Go to specialist view"', app)
+        # Case page links, map card button under Open home, map text list and case list rows.
+        self.assertIn('"data-specialist-view": c.id', app)
+        self.assertIn("navigate, specialist);", app)
+        self.assertEqual(app.count('withSpecialistView(h("li"'), 2)
+        roles = (WEB / "role-screens.js").read_text()
+        self.assertIn("function specialistViewHref(caseId)", roles)
+        self.assertIn('"Choose another home"', roles)
+        self.assertNotIn('class: "side"', roles)
+
     def test_screens_use_only_documented_design_system_classes_and_no_simulator(self) -> None:
         source = (WEB / "role-screens.js").read_text()
         used = {
