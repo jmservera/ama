@@ -31,7 +31,7 @@
       "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
       "source_frame": "core",
       "slides": [
-        42
+        43
       ],
       "derivation": "Local Excalidraw CLI 0.3.0 native core-frame PNG, existing Chromium, scale 1.5, no account/upload. Selected core with directions to main13 deployment and full-size editable detail.",
       "provenance": "Original reference-style drawing grounded in Bicep and a bounded architecture review. PaaS/private-endpoint boundaries, conditional paths, separate resident processing and unproved live/compliance acceptance remain distinct."
@@ -110,6 +110,109 @@
         16
       ],
       "provenance": "DT Coach bounded synthesis from retained public repository evidence; pain/gain hypotheses, not direct resident research. Editable Excalidraw, SVG, PNG, generator and text equivalent retained together."
+    },
+    {
+      "path": "assets/personas/persona-aadi-kapoor.png",
+      "sha256": "d7f90965e2ba58ea56925e8a14a98c4971f829c8f44031599008f6b39cb2ac3e",
+      "pixel_width": 240,
+      "pixel_height": 240,
+      "source_jpg": "assets/personas/aadi-kapoor-source.jpg",
+      "source_jpg_sha256": "1db5071eca152df358d3f99811ee8783bb4e096dcff89d64edc67b624cc4ad16",
+      "derivation": "Microsoft Graph users/{id}/photos/240x240/$value for the tenant demo account named Aadi Kapoor, retrieved 2026-12-03 with az rest; converted to PNG with Pillow, no edits. No sign-in address or object ID is stored.",
+      "id": "persona-aadi-kapoor",
+      "part": "ppt/media/persona-aadi-kapoor.png",
+      "slides": [
+        5
+      ],
+      "provenance": "Profile photo of the tenant demo account named Aadi Kapoor, the synthetic case-owner persona. Origin of the photo is not independently verified; its use on the persona page was directed by the owner on 2026-12-03."
+    },
+    {
+      "path": "assets/personas/icon-building-bank.png",
+      "sha256": "7996f06cb6774c3dfb8a451f37db500b2432a6ccac060ff66bd9ace7492b5182",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/personas/icon-building-bank.svg",
+      "source_sha256": "be8bb2c05da95acb0f6426458f956ef2746e28b622d73ae4c797c83bfa6cdccf",
+      "derivation": "Fluent UI System Icons 'Building Bank' 24 regular SVG, fill recoloured to 173F35, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-building-bank",
+      "part": "ppt/media/icon-building-bank.png",
+      "slides": [
+        5
+      ],
+      "provenance": "Persona icon for the sponsor. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/personas/icon-home.png",
+      "sha256": "14e9c9e4fd5cde12874f634f841d398304706827cbccb5989b44fb6c99f869c6",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/personas/icon-home.svg",
+      "source_sha256": "4b877e1cc1d902bc605d9b628fd1494554e2afedf984523ff7b2eb35af1097c0",
+      "derivation": "Fluent UI System Icons 'Home' 24 regular SVG, fill recoloured to 173F35, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-home",
+      "part": "ppt/media/icon-home.png",
+      "slides": [
+        5
+      ],
+      "provenance": "Persona icon for the resident. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/personas/icon-wrench.png",
+      "sha256": "d1a35d7d9e3277a72e5f8689ae48ecd7e393dc0c24ad49ae1defbae81efc5edf",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/personas/icon-wrench.svg",
+      "source_sha256": "6ffd950801330303932e48bc4c4a746c6653c59f06c32ca2a5878d9db26f527e",
+      "derivation": "Fluent UI System Icons 'Wrench' 24 regular SVG, fill recoloured to 173F35, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-wrench",
+      "part": "ppt/media/icon-wrench.png",
+      "slides": [
+        5
+      ],
+      "provenance": "Persona icon for the contractor. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/personas/icon-shield-checkmark.png",
+      "sha256": "edbd7321fe1684b35df744b35a995e269c05ae00986a6ac7af499225acee67f1",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/personas/icon-shield-checkmark.svg",
+      "source_sha256": "9189561f626fb3a865f0027533dcf7c3d655ecd95b61090d0f81a34abcf0a797",
+      "derivation": "Fluent UI System Icons 'Shield Checkmark' 24 regular SVG, fill recoloured to 173F35, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-shield-checkmark",
+      "part": "ppt/media/icon-shield-checkmark.png",
+      "slides": [
+        5
+      ],
+      "provenance": "Persona icon for the reviewers. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
     }
   ],
   "media": [

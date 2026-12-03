@@ -49,19 +49,19 @@ describe the conditional future. Keep one factual core across those registers.
 ## Current Route
 
 The current route is the native "Demo-first pitch" custom show, not physical
-pages 1-31 in sequence. Its 15 selected slides follow the
+pages 1-32 in sequence. Its 16 selected slides follow the
 [3 December product-argument change map](../source/review-2026-12-03.md).
-Who the product serves (page 5) and the options comparison (page 6, a
-chip-free copy of page 33) precede the demo; one demo question is traced end to
-end on page 30 straight after it; the agent graph remains on page 17. Build counts and study detail are Q&A material. The
+Who the product serves (page 5, with Aadi Kapoor's portrait and icons) and the options comparison (page 6, a
+chip-free copy of page 34) precede the demo; one demo question is traced end to
+end on page 30 straight after it, and page 31 shows how the answers are measured (a separate judge model scores them against a rubric; one to three of six baseline questions pass today); the agent graph remains on page 17. Build counts and study detail are Q&A material. The
 [speaker script](./speaker-script.md) gives the
 spoken text, deliberate jumps and complete embedded runbook. Demo at 03:10,
-slides again at 05:00, planned close at 12:10, buffer until 13:00, then at
+slides again at 05:00, planned close at 12:40, buffer until 13:00, then at
 least two minutes for questions. Confirm the speaking allocation within the
-60-minute calendar block. Page 24 (a chip-free copy of page 60) leads with about GBP 1 per home a year,
+60-minute calendar block. Page 24 (a chip-free copy of page 61) leads with about GBP 1 per home a year,
 illustrative, and compares annual GBP technology assumptions
 with conditional grant claim equivalents; all-in pilot cost remains open.
-Pages 25 and 59 retain the earlier inference scenario and model-policy detail
+Pages 25 and 60 retain the earlier inference scenario and model-policy detail
 for questions. The short and extended demos inspect a matched Foundry
 receipt briefly, then return to the home's owner, evidence and deadline.
 The [public arXiv paper](https://arxiv.org/abs/2611.38898v1) now carries the
@@ -78,8 +78,8 @@ plan. They retain useful appendix and audience pointers, but their late demo,
 24:30 timing, running-study status and blanket L2 Quality description are
 superseded for the current pitch.
 
-Physical pages 1-31 are the main story, page 32 is the question index and
-pages 33-59 are 27 optional appendix answers. Progressive builds share their
+Physical pages 1-32 are the main story, page 33 is the question index and
+pages 34-60 are 27 optional appendix answers. Progressive builds share their
 stated slot; they are not extra narration minutes. The new full deployment
 slide on page 15 has a 45-second slot. The revised route finishes
 at 24:30, leaving 5:30 inside the 30-minute presentation slot for questions
@@ -108,16 +108,16 @@ proposed only near the end of the main presentation, before optional Q&A.
 | Page 19: autonomy and AI placement | All five requested/current levels; coded state-flow, current generative proposals and historical Decision 1 do different jobs. Complete drafts and L3/L4 actions remain unfinished |
 | Pages 26-28: lesson, future, decision | Test usability, then propose future portfolio history and semantic/preview ontology context. Compare analytics and agent context independently; retain the simpler route when it wins |
 | Page 26: study now underway | Registered OSF base, unregistered exploratory amendments and coauthor execution separation; no experimental outcome claims |
-| Page 45 / B13 | Three models/five arms, selected 21/default 12, F1-F10 + CR1 and all three implementation epochs. Completed steps are not independent replicates or one frozen source |
-| Page 35 / B03 | Full autonomy matrix: Stock L2 boundary matches; Assessment/Funding preparation is partial; Coordination/Quality authority is reduced |
-| Page 36 / B04 | Historical scoring/current generation; Decision 1 must beat the parser/manual comparator, not claim unmeasured savings |
-| Page 38 / B06 | Why optional resident website/advice was added, record-use versus works consent, assisted routes, synthetic callbacks and default-off AI |
-| Page 42 / B10 | Readable core projection of the full Bicep-grounded Azure reference; private endpoints versus managed services, conditional AI and separate full-view options |
-| Page 51 / B19 | Source-only synthetic IoT flow, private Event Hub, SQL readings/derived averages and independent human safety route |
-| Page 52 / B20 | When Fabric adds value beyond SQL: compare conditional analytics against SQL/history plus Power BI |
-| Page 25 / S18 | Tokenomics on the main route of the 55-slide v2 deck. The USD 0.44 per home figure is a labelled scenario, not a measured result; owner decision of 2026-11-13 for #435 AC1 and AC4, see the [placement draft](./tokenomics-placement-draft.md). Pages 57 and 59 (B25, B27) are the question cards |
-| Page 59 / B27 | One chosen skill/one bounded call; source-coded financial admission and durable request bounds versus still-unproved whole-journey cost acceptance |
-| Pages 29-31 | State the demo evidence route before showing it; close on the next accountable decision |
+| Page 46 / B13 | Three models/five arms, selected 21/default 12, F1-F10 + CR1 and all three implementation epochs. Completed steps are not independent replicates or one frozen source |
+| Page 36 / B03 | Full autonomy matrix: Stock L2 boundary matches; Assessment/Funding preparation is partial; Coordination/Quality authority is reduced |
+| Page 37 / B04 | Historical scoring/current generation; Decision 1 must beat the parser/manual comparator, not claim unmeasured savings |
+| Page 39 / B06 | Why optional resident website/advice was added, record-use versus works consent, assisted routes, synthetic callbacks and default-off AI |
+| Page 43 / B10 | Readable core projection of the full Bicep-grounded Azure reference; private endpoints versus managed services, conditional AI and separate full-view options |
+| Page 52 / B19 | Source-only synthetic IoT flow, private Event Hub, SQL readings/derived averages and independent human safety route |
+| Page 53 / B20 | When Fabric adds value beyond SQL: compare conditional analytics against SQL/history plus Power BI |
+| Page 25 / S18 | Tokenomics on the main route of the 55-slide v2 deck. The USD 0.44 per home figure is a labelled scenario, not a measured result; owner decision of 2026-11-13 for #435 AC1 and AC4, see the [placement draft](./tokenomics-placement-draft.md). Pages 58 and 60 (B25, B27) are the question cards |
+| Page 60 / B27 | One chosen skill/one bounded call; source-coded financial admission and durable request bounds versus still-unproved whole-journey cost acceptance |
+| Pages 29-32 | State the demo evidence route before showing it; close on the next accountable decision |
 
 ## Delivery At The Important Moments
 

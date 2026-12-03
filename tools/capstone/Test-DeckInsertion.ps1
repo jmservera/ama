@@ -72,7 +72,7 @@ try {
         }
     }
 } finally { $Original.Dispose() }
-foreach ($Mutation in @('template', 'count', 'mapping', 'asset', 'timing', 'note-timing')) {
+foreach ($Mutation in @('template', 'count', 'mapping', 'asset', 'timing', 'note-timing', 'buffer')) {
     $Mutant = $Definition | ConvertTo-Json -Depth 60 | ConvertFrom-Json
     switch ($Mutation) {
         'template' { $Mutant.insertion.template_slide = 11 }
@@ -81,24 +81,25 @@ foreach ($Mutation in @('template', 'count', 'mapping', 'asset', 'timing', 'note
         'asset' { @($Mutant.slides | Where-Object code -CEQ 'S11A')[0].images[0].asset = 'arbitrary' }
         'timing' { $Mutant.insertion.narration_seconds = 46 }
         'note-timing' { @($Mutant.slides | Where-Object code -CEQ 'S11A')[0].revised_notes[1] = 'TIMING: 99 s' }
+        'buffer' { $Mutant.presentation_route.buffer_seconds = 40 }
     }
     $Refused = $false
     try { Assert-DeckDefinition $Mutant } catch { $Refused = $true }
     if (-not $Refused) { throw "Insertion mutation was not refused: $Mutation" }
 }
 $NavigationCases = @(
-    @('B13/page40, index/page27 and fixed topic S19/page22 retain', 'B13/page45, index/page32 and fixed topic S19/page26 retain'),
-    @('NAVIGATION: B13/page 40; index 27; fixed Topic S19/page 22.', 'NAVIGATION: B13/page 45; index 32; fixed Topic S19/page 26.'),
-    @('index 27', 'index 32'),
-    @('index27', 'index32'),
-    @('Index slide 27', 'Index slide 32'),
-    @('question index page 27', 'question index page 32'),
+    @('B13/page40, index/page27 and fixed topic S19/page22 retain', 'B13/page46, index/page33 and fixed topic S19/page26 retain'),
+    @('NAVIGATION: B13/page 40; index 27; fixed Topic S19/page 22.', 'NAVIGATION: B13/page 46; index 33; fixed Topic S19/page 26.'),
+    @('index 27', 'index 33'),
+    @('index27', 'index33'),
+    @('Index slide 27', 'Index slide 33'),
+    @('question index page 27', 'question index page 33'),
     @('pages 23-24', 'pages 27-28'),
-    @('Pages 1-22 and pages 25-26', 'Pages 1-26 and pages 29-31'),
+    @('Pages 1-22 and pages 25-26', 'Pages 1-26 and pages 29-32'),
     @('pages 9/16', 'pages 11/19'),
     @('page 12, slide 12, index 12 and pages 5-12', 'page 14, slide 14, index 14 and pages 7-14'),
-    @('page 13 and page 54', 'page 16 and page 59'),
-    @('page 56 and index 55', 'page 60 and index 55'),
+    @('page 13 and page 54', 'page 16 and page 60'),
+    @('page 56 and index 55', 'page 61 and index 55'),
     @('slides.json and homepage 40', 'slides.json and homepage 40')
 )
 foreach ($Case in $NavigationCases) {
@@ -106,7 +107,7 @@ foreach ($Case in $NavigationCases) {
     if ($Actual -cne $Case[1]) { throw "Navigation mapping mismatch: '$($Case[0])' gave '$Actual', expected '$($Case[1])'" }
 }
 if ((Update-RouteNote 'page 40; index 27; pages 23-24' 55 $Definition) -cne 'page 40; index 27; pages 23-24') { throw 'Current part 55 note was shifted again' }
-if ((Update-RouteNote 'page 40; index 27; pages 23-24' 40 $Definition) -cne 'page 45; index 32; pages 27-28') { throw 'Update-RouteNote did not apply the mapping once' }
+if ((Update-RouteNote 'page 40; index 27; pages 23-24' 40 $Definition) -cne 'page 46; index 33; pages 27-28') { throw 'Update-RouteNote did not apply the mapping once' }
 $UniqueTimings = @{}
 foreach ($Slide in $Definition.slides | Where-Object { $_.part_number -le 26 -or $_.part_number -eq 55 }) {
     $Timing = [regex]::Match($Slide.notes, '(?m)^TIMING: (\d+) s')
@@ -138,7 +139,7 @@ if ($Definition.schema_version -eq 3) {
     }
     Write-Output 'Demo-first route checks pass: eight denied mutations, B28 is rebuildable, demo and question reserve fit inside 15 minutes.'
 }
-Write-Output 'Insertion source checks pass: original notes, six denied mutations, baseline mapping, literal navigation-number table, 24:30 shared-build timing, question index and answers B01-B27.'
+Write-Output 'Insertion source checks pass: original notes, seven denied mutations, baseline mapping, literal navigation-number table, 24:30 shared-build timing, question index and answers B01-B27.'
 if (-not $CandidatePath) { return }
 $Baseline = [IO.Compression.ZipFile]::OpenRead((Join-Path $RepoRoot 'docs/capstone/source/baseline.pptx'))
 $Candidate = [IO.Compression.ZipFile]::OpenRead($CandidatePath)
@@ -149,8 +150,8 @@ try {
     $NS.AddNamespace('p14', 'http://schemas.microsoft.com/office/powerpoint/2010/main')
     $Ids = @($After.SelectNodes('/p:presentation/p:sldIdLst/p:sldId', $NS))
     $OfficeRelationships = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
-    $SectionExpected = @{ S11A = '3 · The product'; S24 = '1 · The challenge'; S26 = '1 · The challenge'; S27 = '4 · Built to be trusted'; S25 = '5 · The plan'
-        B28 = 'Appendix · questions and answers'; B29 = 'Appendix · questions and answers'; B30 = 'Appendix · questions and answers' }
+    $SectionExpected = @{ S11A = '3 · The product'; S24 = '1 · The challenge'; S26 = '1 · The challenge'; S27 = '4 · Built to be trusted'; S25 = '5 · The plan'; S28 = '5 · The plan'
+        B28 = 'Appendix · questions and answers'; B29 = 'Appendix · questions and answers'; B30 = 'Appendix · questions and answers'; B31 = 'Appendix · questions and answers' }
     $Added = @()
     foreach ($Position in 0..($Ids.Count - 1)) {
         $RelationshipId = $Ids[$Position].GetAttribute('id', $OfficeRelationships)
@@ -211,10 +212,10 @@ try {
         $IndexPage = Get-PartDocument $Candidate 'ppt/slides/slide27.xml'
         $IndexRels = Get-PartDocument $Candidate 'ppt/slides/_rels/slide27.xml.rels'
         $Jumps = @($IndexRels.DocumentElement.ChildNodes | Where-Object { $_.Id -like 'rIdJump*' } | ForEach-Object Target | Sort-Object)
-        if (($Jumps -join ',') -cne 'slide61.xml,slide62.xml' -or @($IndexPage.SelectNodes('//a:hlinkClick[@*[local-name()=''id'' and contains(., ''rIdJump'')]]', (Get-Namespaces $IndexPage))).Count -ne 2) {
-            throw 'Index rows 61 and 62 must link to pages 61 and 62'
+        if (($Jumps -join ',') -cne 'slide61.xml,slide62.xml,slide64.xml' -or @($IndexPage.SelectNodes('//a:hlinkClick[@*[local-name()=''id'' and contains(., ''rIdJump'')]]', (Get-Namespaces $IndexPage))).Count -ne 3) {
+            throw 'Index rows for parts 61, 62 and 64 must link to those pages'
         }
-        $Chipless = @(57, 58, 59, 60)
+        $Chipless = @(57, 58, 59, 60, 63)
         foreach ($Number in 57..$Definition.slide_count) {
             $Page = Get-PartDocument $Candidate "ppt/slides/slide$Number.xml"
             $Namespace = Get-Namespaces $Page
@@ -225,18 +226,19 @@ try {
             if ($Visible -match 'Topic: |Return to caller|Index: page' -and $Number -in $Chipless) { throw "Spoken page $Number shows a navigation label" }
             if ($Visible -match '\b(?:E\d{2}|S\d{2}[A-Z]?|B\d{2}|FR-?\d{3}|OQ-\d+)\b|#\d+|Detail: \.|PRs? ,|AMA Plan ,') { throw "Internal code or stripped fragment on page $Number" }
         }
-        foreach ($Mutation in @('part', 'template', 'images')) {
+        foreach ($Mutation in @('part', 'template', 'images', 'foreign-image')) {
             $Mutant = $Definition | ConvertTo-Json -Depth 60 | ConvertFrom-Json
             switch ($Mutation) {
                 'part' { @($Mutant.slides | Where-Object code -CEQ 'S24')[0].part_number = 58 }
                 'template' { @($Mutant.slides | Where-Object code -CEQ 'S24')[0].baseline_number = 4 }
-                'images' { @($Mutant.slides | Where-Object code -CEQ 'S24')[0] | Add-Member images @(@{ asset = 'x' }) }
+                'images' { @($Mutant.slides | Where-Object code -CEQ 'S25')[0] | Add-Member images @(@{ asset = 'icon-home' }) }
+                'foreign-image' { @($Mutant.slides | Where-Object code -CEQ 'S24')[0].images = @(@{ asset = 'cxo-architecture' }) }
             }
             $Refused = $false
             try { Assert-DeckDefinition $Mutant } catch { $Refused = $true }
             if (-not $Refused) { throw "Appended-page mutation was not refused: $Mutation" }
         }
-        Write-Output 'Added pages pass: spoken pages carry no chips, appendix pages keep only return and index, no internal codes or stripped fragments, three malformed appended-page definitions refused.'
+        Write-Output 'Added pages pass: spoken pages carry no chips, appendix pages keep only return and index, no internal codes or stripped fragments, four malformed appended-page definitions refused.'
     }
     $Deployment = Get-PartDocument $Candidate 'ppt/slides/slide55.xml'
     $DeploymentNS = Get-Namespaces $Deployment

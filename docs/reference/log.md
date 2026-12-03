@@ -16243,3 +16243,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2737-live-verify-r324-2026-12-03.md](./research/issue-2737-live-verify-r324-2026-12-03.md) with its evidence folder: live check of the isolation-reason fix (#2774), a staff grounding rerun (1 of 6 against a 2 of 6 baseline), multi-agent and safety question withhold reasons, App Insights spans and a per-criterion table.
 * Updated the index.
+
+## [2026-12-03] update | Capstone deck: deployed models, evals, persona visuals and objective wording
+
+* Updated the [capstone working set](../capstone/README.md) and its [3 December review](../capstone/source/review-2026-12-03.md) (version 3b): pages 20-22 and 30, the notes and the [runbook](../capstone/demo/runbook.md) name the deployed models read from Azure (GPT-4.1 nano for staff, GPT-4.1 mini for residents per the runbook, Decision 1.1 for the gap check); GPT-6.2 is the evaluation judge only.
+* Added a spoken evals page (31) and an evaluation-runs appendix page (64) built from the committed `staff_grounding_*` result files and the staff-grounding guide, with the guide's limits; page 5 now has a portrait of Aadi Kapoor and Fluent icons in under 130 words; pages 7 and 8 call the EPC C aim an objective, keep "forecast" for the 15,600-home workload and label the chart a target path.
+* Added the persona assets and their provenance to the asset catalog. The deck is 64 pages; the Q&A index is on page 33.

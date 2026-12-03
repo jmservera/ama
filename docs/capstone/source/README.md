@@ -25,20 +25,21 @@ notes use GBP; protected USD workings stay as dated source units.
 All original action destinations stay fixed, but physical page numbers now
 follow the order of the manifest: the builder maps every page reference in
 notes, the index numbers on the question index and the visible topic and index
-labels from that order. B28 is appended at page 60 using baseline part 54; it has its own slide/notes relationships,
+labels from that order. B28 is appended at page 61 using baseline part 54; it has its own slide/notes relationships,
 count/title metadata and copied fixed navigation. It is in the custom show
 after the controls page but is not a new clickable entry on the dense legacy QX index.
 Use its direct page number or the custom show. Do not edit the generated PPTX
 to add it again.
 
-Six pages were added in version 3 as parts 57-62, each with its own slide and
+Eight pages were added in version 3 as parts 57-64, each with its own slide and
 notes parts. Their position is the position of their record in `slides.json`:
 part 57 (who we built for) follows part 4, part 59 (options copy) follows it,
 part 60 (value copy) follows part 20, part 58 (one question) follows part 25,
-and parts 61 and 62 close the deck. A record gives `baseline_number` 54 (native
+part 63 (how the answers are measured) follows part 58, and parts 61, 62 and 64
+(resilience, how it was built, evaluation runs) close the deck. A record gives `baseline_number` 54 (native
 frame) or 28 (a text copy of the options page) and may list `drop_ids` to remove
 template shapes and `index_links` to link text rows to pages. The spoken pages
-(5, 6, 24 and 30) carry no navigation chips; the appendix pages 61 and 62 keep
+(5, 6, 24, 30 and 31) carry no navigation chips; the appendix pages 62, 63 and 64 keep
 only the return and index chips. To move or add a page, reorder or add a record
 and rebuild: baseline parts must stay in their baseline order, and the guards
 check each added page's position and section.
@@ -54,7 +55,7 @@ budget. S13/page 17 now draws the five runtime agents, their task helpers, the
 law store grounding and the other information sources as native shapes (no new
 media). In that revision, S15/page 19 carried the Foundry evaluation result
 (21 of 30, 70 percent, one corpus), and S21/page 28 listed the demo-bypassed
-gates. The current route moves those qualifications to pages 11 and 31 and
+gates. The current route moves those qualifications to pages 11 and 32 and
 repurposes pages 19 and 28 for the autonomy ladder and pilot contract.
 The editable Mermaid source and text equivalent are in
 [agent graph](./diagrams/agents/text-equivalent.md). Route seconds moved from
@@ -76,7 +77,7 @@ changes through this authoring update.
 | [Official product icons](./assets/official/README.md) | Fabric and Power BI source SVGs, native PNG derivatives, permitted-use guidance and archive provenance |
 | [DT resident journey](./diagrams/discovery-journey/text-equivalent.md) | Editable Excalidraw, same-geometry SVG/PNG, deterministic generator and provision-linked method/pain/gain/decision trace |
 | [Runtime agent graph](./diagrams/agents/text-equivalent.md) | Mermaid source and text equivalent for the five agents, task helpers, law store grounding and information sources drawn as native shapes on main page 17 |
-| [Application and Azure architecture views](./diagrams/architecture/text-equivalent.md) | Original CxO Excalidraw for main page 14; full deployment frame on new main page 15; complete Bicep-grounded Azure source plus core frame for B10/page 42; native renders, generator, icon rights and explicit trust/acceptance limits |
+| [Application and Azure architecture views](./diagrams/architecture/text-equivalent.md) | Original CxO Excalidraw for main page 14; full deployment frame on new main page 15; complete Bicep-grounded Azure source plus core frame for B10/page 43; native renders, generator, icon rights and explicit trust/acceptance limits |
 | [Invoke-Capstone.ps1](../../../tools/capstone/Invoke-Capstone.ps1) | Current ExportSource, Build, Verify and native Render entry point |
 | [Native shape helper](../../../tools/cowork-native-recovery/Invoke-StoryReview.ps1) | Existing XML/native-shape functions used by the current builder; its historical standalone workflow is not the current build command |
 | [validation.json](./validation.json) | Compact delivery/verification receipt, not another build input |
@@ -86,12 +87,12 @@ never an implicit fallback input. A complete rebuild needs the native baseline,
 JSON, catalog, all referenced media and both scripts above. The old 18-slide
 authoring inventory does not recreate the current deck.
 
-Pages 60 and 24 now lead with about GBP 1 per home a year (GBP 0.61-1.15) and compare an illustrative GBP 9.6k-17.9k annual technology
+Pages 61 and 24 now lead with about GBP 1 per home a year (GBP 0.61-1.15) and compare an illustrative GBP 9.6k-17.9k annual technology
 scenario with conditional grant claim equivalents. It assumes 20 tasks per
 home per year across 15,600 homes and excludes the platform's existing model
 allowance before adding inference. Full pilot cost is an explicit placeholder.
 Detailed platform and model-policy evidence remains in the source model and
-on pages 8 and 59. The cost-model hash is recorded in the delivery
+on pages 8 and 60. The cost-model hash is recorded in the delivery
 receipt and its arithmetic/pool allocation is checked against the slide source.
 `delivery_snapshot` freezes the repository-wide 1 December GitHub counts and
 their SHA/time scope; S06 displays those counts rather than mixing them with
@@ -128,8 +129,8 @@ template. Existing parts 1-54 keep their names, IDs, actions and destinations;
 new part 55 uses template 12. Schema 3 additionally supports only the declared native B28 appendix and the
 validated demo-first route, not arbitrary templates or a new baseline pin.
 
-The full reference story is pages 1-31, QX is page 32, and B01-B28 are pages 33-60.
-Original pages 15-58 move one physical position without changing their codes.
+The full reference story is pages 1-32, QX is page 33, and B01-B28 are pages 34-61.
+Original pages 15-59 keep their codes; later insertions move their physical positions, which the builder maps.
 The native product section includes the new slide. Original `TIMING` lines
 remain source provenance; `CURRENT ROUTE TIMING` adds the operative 45-second
 shift, giving the historical 24:30 reference route. The 15-minute custom show above
@@ -172,7 +173,7 @@ refresh recipe. Update changing figures and source/live evidence before final
 delivery; board Done includes not-planned work. Regenerate the deck and pitch
 from the manifest, never by hand-editing the generated notes.
 
-The later 8 November study update is on current pages 26/45 and their index
+The later 8 November study update is on current pages 26/46 and their index
 entry. It credits coauthor Isabel Cabezas Martin's execution/data collection
 and distinguishes the OSF-registered base from the active unregistered
 exploratory amendments. Selected 21/default 12, three models/five arms,
@@ -234,9 +235,9 @@ receipt together. The receipt records current checks, not inherited metrics
 or acceptance from earlier reviews. Native PowerPoint and direct keyboard/
 assistive-technology acceptance remain unperformed unless separately evidenced.
 That 16 November revision preserved 55 slides and 108 jumps. The current
-schema adds B28 and pages 5-62 without moving those destinations: 62 slides
-and 117 actions, including the three copied B28 actions, the two return and
-index actions on each of pages 61 and 62 and the two index links on page 32. Preserve the immutable baseline
+schema adds B28 and pages 5-64 without moving those destinations: 64 slides
+and 120 actions, including the three copied B28 actions, the two return and
+index actions on each of pages 62, 63 and 64 and the three index links on page 33. Preserve the immutable baseline
 and all six protected financial records.
 
 The 16 November rebuild also repairs six stale architecture SVG/native catalog
@@ -306,7 +307,7 @@ explicit external directory and checks:
   members declare the insertion without renumbering existing package parts
 * All 62 nonempty note blocks, one pitch clock per note and exact custom-show order
 * Native navigation actions and unique shape IDs
-* The six protected cost slides on pages 8, 13, 25, 33, 37 and 53; all financial
+* The six protected cost slides on pages 8, 13, 25, 34, 38 and 54; all financial
   evidence remains unchanged. Default protection permits only fixed
   navigation-note corrections. The owner-approved 8 November status-only
   revision permits a closed list of words/notes on baseline parts 21/52
@@ -336,7 +337,7 @@ they are not erased or described as accessibility acceptance.
 
 See the [dated review](./review-2026-10-29.md) for original findings and
 qualitative coverage of all 20 criteria. Cost-slide graphics and arithmetic
-remain unchanged; the historical note exceptions on baseline pages 36, 40 and 56 correct only
+remain unchanged; the historical note exceptions on baseline pages 37, 41 and 57 correct only
 false Last Slide Viewed instructions. The builder checks that exact exception.
 
 The [30 October review and owner correction](./review-2026-10-30.md) preserves
@@ -359,14 +360,14 @@ icons are placed only on future page 27. The DT journey is placed only on page
 PNG is a local native `@excalidraw/cli` export of the editable 1600 x 560 scene,
 not the earlier PowerPoint rasterization. No account or upload was used.
 The slide owns its title, status and safety boundary; projected cell text is
-20.2 pt and the proposed human-role labels are 15.4 pt. Page 44's complementary
+20.2 pt and the proposed human-role labels are 15.4 pt. Page 45's complementary
 value-proposition canvas uses editable native PowerPoint sectors and text.
 Direct resident/staff and
 projection/accessibility acceptance remain unperformed.
 
-The architecture images are placed on pages 14, 15 and 42. Page 15 uses the
+The architecture images are placed on pages 14, 15 and 43. Page 15 uses the
 wide native `deployment` frame, including supporting services and gated options.
-Page 42 uses the native `core` frame, not a scaled full poster.
+Page 43 uses the native `core` frame, not a scaled full poster.
 Keep the complete Excalidraw/SVG/PNG, core/deployment derivatives, generator and text
 equivalent together. Local Excalidraw CLI with existing Chromium generates
 the PNGs; no account/upload or remote image model was used. The catalog pins
@@ -461,15 +462,15 @@ ADR approvals, current provider-price checks or production acceptance.
 
 | Choice | Why / alternative not selected | Value And Revisit Test |
 | --- | --- | --- |
-| Shared Container Apps API | [ADR 0002](../../adrs/0002-pilot-readiness-architecture.md) favours fewer operating/state/retry boundaries; AKS and five independently deployed assistant workers add unproved operating need | Hypothesis: simpler controlled delivery. Split only for measured isolation, scale, long-running work or recovery requirements; page 42 |
-| Azure SQL + Blob | [ADR 0002 data-store appraisal](../../adrs/0002-pilot-readiness-architecture.md) keeps transactional state/audit separate from file bytes. Shared JSON has concurrency weaknesses; Cosmos is a less direct fit for the retained relational gates. PostgreSQL remains a portability alternative needing audit/control engineering | Test correct transitions, version binding, persistence and recovery; no measured platform superiority claimed; page 42 |
-| Entra plus API authorization | [Identity learning](../../adrs/0002-pilot-readiness-architecture.md) separates authentication from server-enforced role/case/field scope; shared passwords or browser hiding are not equivalent controls | Reduce duplicate identity handling without transferring professional or resident authority; page 42 |
+| Shared Container Apps API | [ADR 0002](../../adrs/0002-pilot-readiness-architecture.md) favours fewer operating/state/retry boundaries; AKS and five independently deployed assistant workers add unproved operating need | Hypothesis: simpler controlled delivery. Split only for measured isolation, scale, long-running work or recovery requirements; page 43 |
+| Azure SQL + Blob | [ADR 0002 data-store appraisal](../../adrs/0002-pilot-readiness-architecture.md) keeps transactional state/audit separate from file bytes. Shared JSON has concurrency weaknesses; Cosmos is a less direct fit for the retained relational gates. PostgreSQL remains a portability alternative needing audit/control engineering | Test correct transitions, version binding, persistence and recovery; no measured platform superiority claimed; page 43 |
+| Entra plus API authorization | [Identity learning](../../adrs/0002-pilot-readiness-architecture.md) separates authentication from server-enforced role/case/field scope; shared passwords or browser hiding are not equivalent controls | Reduce duplicate identity handling without transferring professional or resident authority; page 43 |
 | Rules before AI | [Deterministic ranking](../../adrs/0002-pilot-readiness-architecture.md) retains policy, arithmetic, freshness and release checks. Model-owned queue order or approvals were not selected | Reproducible decisions and explicit owners, not a claim of validated fairness or savings; page 19 |
-| Conditional Decision 1 and generative inference | [Model-fit research](../../ideas/typesafe-system-one-agent-fit.md) and [behaviour specification](../../reference/research/decision-1-behaviour-specification.md) separate supplied-candidate/binary support from narrative generation; an exact field may only need a parser | Compare held-out quality, all review/correction effort, latency and complete cost; abstain or retain simpler work when benefit is unproved; page 36 |
+| Conditional Decision 1 and generative inference | [Model-fit research](../../ideas/typesafe-system-one-agent-fit.md) and [behaviour specification](../../reference/research/decision-1-behaviour-specification.md) separate supplied-candidate/binary support from narrative generation; an exact field may only need a parser | Compare held-out quality, all review/correction effort, latency and complete cost; abstain or retain simpler work when benefit is unproved; page 37 |
 | Owned chat threads; memory separately gated | [ADR 0004](../../adrs/0004-per-user-agent-chat-and-memory.md) retains case/subject isolation rather than shared case memory or automatically adopting preview managed memory | Follow-up help is conditional on privacy, retention and evaluation. Thread continuity is not persistent memory approval |
 | Source-backed regulatory cards; conditional chat | [ADR 0005](../../adrs/0005-regulatory-compliance-assistant.md) does not make chat or fine-tuning the legal clock. Deterministic cards remain the comparator and manual path | Better source navigation must demonstrate comprehension value; currentness and named legal approval remain separate |
-| IoT Hub Basic plus private Event Hub adapter | [ADR 0003](../../adrs/0003-journey-derived-capabilities-runtime-fit.md) and [IoT synthesis](../../reference/research/iot-sensor-analytics-research-plan.md) separate device identity/one-way intake from private keyless consumption. Standard device-control features and a complete streaming estate are not automatically needed | Bounded synthetic engineering is not live device, calibration, consent or safety evidence; page 51 |
-| Selective Fabric analytics later | [Fabric assessment](../../reference/research/microsoft-fabric-fit-assessment.md) preserves reporting requirements, SQL ledger/workflow authority and a governed SQL/history + Power BI comparator. Dedicated always-on Fabric and operational SQL replacement are not recommended on current evidence | Potential reusable cross-source history, shared measures and repeated-report preparation. Require a named workload, approved data projection/capacity and a favourable quality/effort/freshness/full-cost comparison; page 52 |
+| IoT Hub Basic plus private Event Hub adapter | [ADR 0003](../../adrs/0003-journey-derived-capabilities-runtime-fit.md) and [IoT synthesis](../../reference/research/iot-sensor-analytics-research-plan.md) separate device identity/one-way intake from private keyless consumption. Standard device-control features and a complete streaming estate are not automatically needed | Bounded synthetic engineering is not live device, calibration, consent or safety evidence; page 52 |
+| Selective Fabric analytics later | [Fabric assessment](../../reference/research/microsoft-fabric-fit-assessment.md) preserves reporting requirements, SQL ledger/workflow authority and a governed SQL/history + Power BI comparator. Dedicated always-on Fabric and operational SQL replacement are not recommended on current evidence | Potential reusable cross-source history, shared measures and repeated-report preparation. Require a named workload, approved data projection/capacity and a favourable quality/effort/freshness/full-cost comparison; page 53 |
 | OTLP first; enterprise Agent 365 separately gated | [16 November assessment F4-F6](../../../.copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md) separates operational traces from SQL/domain audit and enterprise oversight. Owner deferred direct Azure export after exporter 1.0.0b59 metadata/secondary-traffic findings | Validate content-free traces without a live-backend claim. Agent 365 inventory, identity/lifecycle and Defender/Purview value needs supported redacted-payload/feature parity, privacy, tenant, license and landed-ingestion proof; pages 27-28 and B27 |
 
 Fabric mirroring does not inherit application permissions or automatically

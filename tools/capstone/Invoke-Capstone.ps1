@@ -98,7 +98,7 @@ function Assert-DeckDefinition {
     $Insertion = $Definition.insertion
     $Count = 55
     if ($Definition.schema_version -eq 3) { $Count = $Definition.slides.Count }
-    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62)) { throw 'Only the declared 56 or 62 slide manifests are supported' }
+    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62, 64)) { throw 'Only the declared 56, 62 or 64 slide manifests are supported' }
     if ($Definition.schema_version -notin @(2, 3) -or $Definition.slide_count -ne $Count -or
         $Definition.slides.Count -ne $Count -or (@($Definition.slides.number) -join ',') -cne ((1..$Count) -join ',') -or
         $Insertion.after_baseline_slide -ne 12 -or $Insertion.template_slide -ne 12 -or
@@ -122,8 +122,10 @@ function Assert-DeckDefinition {
         if ($Part -eq 56) { $Template = 54 }
         if ($Part -ge 57) {
             $Template = $Slide.baseline_number
-            if ($Template -notin @(28, 54) -or $Slide.layout -notin @('native', 'text') -or $Slide.images) {
-                throw 'Appended pages must be native or text pages on an approved frame without images'
+            $PersonaImages = @($Slide.images | Where-Object { $_ })
+            if ($Template -notin @(28, 54) -or $Slide.layout -notin @('native', 'text') -or
+                ($PersonaImages.Count -and ($Slide.code -cne 'S24' -or @($PersonaImages | Where-Object { $_.asset -cnotmatch '^(persona|icon)-[a-z0-9-]+$' }).Count))) {
+                throw 'Appended pages must be native or text pages on an approved frame; only the persona page may carry persona images or icons'
             }
         }
         if ($Slide.part_number -ne $Part -or $Slide.baseline_number -ne $Template) { throw 'Baseline slide mapping changed' }
@@ -192,7 +194,7 @@ function Assert-PresentationRoute {
     }
     $Buffer = 0
     if ($Route.buffer_seconds) {
-        if ($Route.buffer_seconds -notin @(30, 50)) { throw 'Expected a thirty- or fifty-second delivery buffer' }
+        if ($Route.buffer_seconds -notin @(20, 30, 50)) { throw 'Expected a twenty-, thirty- or fifty-second delivery buffer' }
         $Buffer = [int]$Route.buffer_seconds
     }
     if ($Route.reserve_seconds -lt 120 -or $Seconds + $Buffer + $Route.reserve_seconds -ne $Route.slot_seconds) {
@@ -238,7 +240,15 @@ function Update-AudienceCopy {
         $Value = $Value -replace '^Sources:\s*\.\s*', ''
         $Value = $Value -replace '^assumed workload;', 'Assumed workload;'
         $Value = $Value -replace '\. usage only\.', '. Usage only.'
+        $Value = $Value -replace '^gpt-4\.1-mini \u00b7 gpt-4\.1$', 'GPT-4.1 nano · mini'
+        $Value = $Value -replace '^Decision 1\s*$', 'Decision 1.1'
+        $Value = $Value -replace '^gated candidate path$', 'gap check, gated'
         $Value = $Value -replace '\. controls coded', '. Controls coded'
+        $Value = $Value -replace '^ACT 1 \u00b7 THE FORECAST', 'ACT 1 · THE OBJECTIVE'
+        $Value = $Value -replace '^Forecast: every Zava home at EPC C by April 2030\.?', 'Objective: every Zava home at EPC C by April 2030.'
+        $Value = $Value -replace '^FORECAST\s*$', 'TARGET'
+        $Value = $Value -replace '^Forecast \u00b7 EHS 2024-25 .*$', "Zava's objective (2030 standard proposed). Forecast: 15,600 homes. EHS 2024-25 · SRS MEES · Warm Homes SHF 3"
+        $Value = $Value -replace '^Forecast: 15,600 homes; assumed workload \+ secondary price', 'Workload forecast: 15,600 homes below EPC C; assumed price'
         if ($HadUsd -and $Value -match '^(?:Sources?\b|E\d+:|Forecast:)') {
             $Value = 'Historical scenario; GBP at USD 1.3028/GBP, 1 Dec 2026. Assumptions in notes.'
         }
@@ -776,7 +786,7 @@ function Update-PitchNotes {
     $Windows = Get-RouteWindows $Definition
     $Step = $null
     if ($Windows.ContainsKey($Slide.code) -and $Slide.code -cne 'demo') { $Step = $Windows[$Slide.code] }
-    $Lines = @($Text -split "`n" | ForEach-Object { $_.TrimEnd("`r") })
+    $Lines = @($Text -split "`n" | ForEach-Object { $_.TrimEnd("`r") -replace '\bForecast: every Zava home at EPC C by April 2030\.', 'Objective: every Zava home at EPC C by April 2030.' })
     $Kept = @()
     foreach ($Line in $Lines) {
         if ($Line -match '^(?:TIMING|CURRENT ROUTE TIMING|PITCH CLOCK|DEMO-FIRST PITCH):') { continue }
@@ -901,7 +911,7 @@ function Get-DeckRevision {
     if (@($Additional.id | Select-Object -Unique).Count -ne $Additional.Count -or
         @($Additional.part | Select-Object -Unique).Count -ne $Additional.Count) { throw 'Duplicate additional-media identity' }
     foreach ($Asset in $Additional) {
-        if ($Asset.id -cnotmatch '^[a-z][a-z0-9-]*$' -or $Asset.part -cnotmatch '^ppt/media/(roadmap|journey)-[a-z0-9-]+\.png$' -or
+        if ($Asset.id -cnotmatch '^[a-z][a-z0-9-]*$' -or $Asset.part -cnotmatch '^ppt/media/(roadmap|journey|persona|icon)-[a-z0-9-]+\.png$' -or
             $Archive.GetEntry($Asset.part)) { throw 'Invalid or colliding additional-media part' }
         $Bytes = [IO.File]::ReadAllBytes((Resolve-LocalInput $Root $Asset.path))
         if ((Get-ByteHash $Bytes) -cne $Asset.sha256) { throw "Additional media hash mismatch: $($Asset.id)" }
@@ -966,8 +976,12 @@ function Add-DeckImage {
         $Picture = $Document.ImportNode($Fragment.DocumentElement, $true)
         $Properties = $Picture.SelectSingleNode('p:nvPicPr/p:cNvPr', $Namespaces)
         $Properties.SetAttribute('id', [string]$Id)
-        $Properties.SetAttribute('name', "Roadmap-$SlideNumber-$($Asset.id)")
+        $Properties.SetAttribute('name', $(if ($Asset.part -match '^ppt/media/(persona|icon)-') { "Story-$SlideNumber-pic-$($Asset.id)" } else { "Roadmap-$SlideNumber-$($Asset.id)" }))
         $Properties.SetAttribute('descr', [string]$Image.alt)
+        if ($Image.geometry) {
+            if ($Image.geometry -cne 'ellipse') { throw 'Image geometry must be ellipse' }
+            $Picture.SelectSingleNode('p:spPr/a:prstGeom', $Namespaces).SetAttribute('prst', 'ellipse')
+        }
         [void]$Picture.SelectSingleNode('p:blipFill/a:blip', $Namespaces).SetAttribute('embed', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', $RelationshipId)
         $Offset = $Picture.SelectSingleNode('p:spPr/a:xfrm/a:off', $Namespaces)
         $Extent = $Picture.SelectSingleNode('p:spPr/a:xfrm/a:ext', $Namespaces)

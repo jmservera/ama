@@ -1,18 +1,23 @@
 {
   "source_as_of": "2026-12-03",
   "status": "local-package-and-native-render-verified",
-  "revision": "Product argument before demo; 15-slide route with personas and one traced question; earned autonomy; about GBP 1 per home a year; bounded pilot and reversal test; appended pages 57-62.",
+  "revision": "Product argument before demo; 16-slide route with personas, one traced question and how the answers are measured; objective, forecast and target path labelled; deployed models named; earned autonomy; about GBP 1 per home a year; bounded pilot and reversal test; 64 pages.",
   "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements.",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
-    "slides": 62,
-    "nonempty_notes": 62,
-    "navigation_actions": 117,
-    "package_members": 331,
+    "slides": 64,
+    "nonempty_notes": 64,
+    "navigation_actions": 120,
+    "package_members": 344,
     "baseline_members": 293,
     "added_media_parts": [
+      "ppt/media/icon-building-bank.png",
+      "ppt/media/icon-home.png",
+      "ppt/media/icon-shield-checkmark.png",
+      "ppt/media/icon-wrench.png",
       "ppt/media/journey-resident.png",
+      "ppt/media/persona-aadi-kapoor.png",
       "ppt/media/roadmap-azure-architecture.png",
       "ppt/media/roadmap-azure-deployment.png",
       "ppt/media/roadmap-cxo-architecture.png",
@@ -28,6 +33,8 @@
       "ppt/notesSlides/_rels/notesSlide60.xml.rels",
       "ppt/notesSlides/_rels/notesSlide61.xml.rels",
       "ppt/notesSlides/_rels/notesSlide62.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide63.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide64.xml.rels",
       "ppt/notesSlides/notesSlide55.xml",
       "ppt/notesSlides/notesSlide56.xml",
       "ppt/notesSlides/notesSlide57.xml",
@@ -36,6 +43,8 @@
       "ppt/notesSlides/notesSlide60.xml",
       "ppt/notesSlides/notesSlide61.xml",
       "ppt/notesSlides/notesSlide62.xml",
+      "ppt/notesSlides/notesSlide63.xml",
+      "ppt/notesSlides/notesSlide64.xml",
       "ppt/slides/_rels/slide55.xml.rels",
       "ppt/slides/_rels/slide56.xml.rels",
       "ppt/slides/_rels/slide57.xml.rels",
@@ -44,6 +53,8 @@
       "ppt/slides/_rels/slide60.xml.rels",
       "ppt/slides/_rels/slide61.xml.rels",
       "ppt/slides/_rels/slide62.xml.rels",
+      "ppt/slides/_rels/slide63.xml.rels",
+      "ppt/slides/_rels/slide64.xml.rels",
       "ppt/slides/slide55.xml",
       "ppt/slides/slide56.xml",
       "ppt/slides/slide57.xml",
@@ -51,13 +62,20 @@
       "ppt/slides/slide59.xml",
       "ppt/slides/slide60.xml",
       "ppt/slides/slide61.xml",
-      "ppt/slides/slide62.xml"
+      "ppt/slides/slide62.xml",
+      "ppt/slides/slide63.xml",
+      "ppt/slides/slide64.xml"
     ],
     "changed_members": [
       "[Content_Types].xml",
       "docProps/app.xml",
       "ppt/_rels/presentation.xml.rels",
+      "ppt/media/icon-building-bank.png",
+      "ppt/media/icon-home.png",
+      "ppt/media/icon-shield-checkmark.png",
+      "ppt/media/icon-wrench.png",
       "ppt/media/journey-resident.png",
+      "ppt/media/persona-aadi-kapoor.png",
       "ppt/media/roadmap-azure-architecture.png",
       "ppt/media/roadmap-azure-deployment.png",
       "ppt/media/roadmap-cxo-architecture.png",
@@ -71,6 +89,8 @@
       "ppt/notesSlides/_rels/notesSlide60.xml.rels",
       "ppt/notesSlides/_rels/notesSlide61.xml.rels",
       "ppt/notesSlides/_rels/notesSlide62.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide63.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide64.xml.rels",
       "ppt/notesSlides/notesSlide1.xml",
       "ppt/notesSlides/notesSlide10.xml",
       "ppt/notesSlides/notesSlide11.xml",
@@ -130,6 +150,8 @@
       "ppt/notesSlides/notesSlide60.xml",
       "ppt/notesSlides/notesSlide61.xml",
       "ppt/notesSlides/notesSlide62.xml",
+      "ppt/notesSlides/notesSlide63.xml",
+      "ppt/notesSlides/notesSlide64.xml",
       "ppt/notesSlides/notesSlide7.xml",
       "ppt/notesSlides/notesSlide8.xml",
       "ppt/notesSlides/notesSlide9.xml",
@@ -148,6 +170,8 @@
       "ppt/slides/_rels/slide60.xml.rels",
       "ppt/slides/_rels/slide61.xml.rels",
       "ppt/slides/_rels/slide62.xml.rels",
+      "ppt/slides/_rels/slide63.xml.rels",
+      "ppt/slides/_rels/slide64.xml.rels",
       "ppt/slides/slide1.xml",
       "ppt/slides/slide10.xml",
       "ppt/slides/slide11.xml",
@@ -207,6 +231,8 @@
       "ppt/slides/slide60.xml",
       "ppt/slides/slide61.xml",
       "ppt/slides/slide62.xml",
+      "ppt/slides/slide63.xml",
+      "ppt/slides/slide64.xml",
       "ppt/slides/slide7.xml",
       "ppt/slides/slide8.xml",
       "ppt/slides/slide9.xml"
@@ -243,7 +269,7 @@
         {
           "code": "S24",
           "seconds": 40,
-          "say": "Five people use this. The sponsor asks which homes are blocking 88 a week and sees the portfolio down to the home. Aadi Kapoor, the case owner, asks what is missing and whether it is his; he gets a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and whether they can change their mind; phone, letters and officer visits stay. The contractor asks what is needed before a visit. Quality and Finance ask whether the evidence is good enough. AI helps the case owner and, with permission, the resident, and raises flags for reviewers; it never accepts anything. Every decision stays with a person."
+          "say": "Five people use this. The sponsor asks which homes block 88 a week. Aadi Kapoor, the case owner, asks what is missing and whether it is his, and sees a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and can change its mind; phone and letters stay. The contractor asks what to bring before a visit. Reviewers ask whether the evidence is good enough. AI helps the case owner and, with permission, the resident. People keep every decision."
         },
         {
           "code": "S26",
@@ -259,6 +285,11 @@
           "code": "S25",
           "seconds": 40,
           "say": "Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. He chooses the Quality evidence agent; if he had chosen General, a router would pick the specialist by keyword. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed."
+        },
+        {
+          "code": "S28",
+          "seconds": 30,
+          "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, one to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means."
         },
         {
           "code": "S13",
@@ -301,57 +332,57 @@
           "say": "Sponsor the pilot, resolve the release and control decisions before activation, and return on the agreed date for go, change or stop. Which condition would you change before sponsoring it?"
         }
       ],
-      "buffer_seconds": 50,
+      "buffer_seconds": 20,
       "qa_prep": [
         {
           "question": "Why not hire more people?",
           "answer": "Your challenge is whether staffing would remove the bottleneck more directly. It may: physical delivery and review capacity remain constraints. Test process improvement first and price extra capacity alongside the workflow. Keep AI only if it improves accepted outcomes after review effort.",
-          "reference": "Page 33: three options."
+          "reference": "Page 34: three options."
         },
         {
           "question": "Why not Copilot Studio, Dynamics or a housing product?",
           "answer": "You are asking why custom software is justified. This demonstrator tests case authority, evidence and resident-choice contracts; it is not a procurement result. Compare configuration in the existing housing system, Dynamics or Copilot Studio on those same contracts, integration, recovery, licensing and whole-service cost. Buy or configure if that meets them more cheaply. Digital and Procurement own that fit-gap appraisal.",
-          "reference": "Pages 33-34: options and integration. No vendor bake-off performed."
+          "reference": "Pages 34-35: options and integration. No vendor bake-off performed."
         },
         {
           "question": "Does it replace the housing system?",
           "answer": "You want to avoid another system of record. Integrate first: agree authoritative fields, identities and reconciliation with housing and repairs. A connector or replacement needs discovery and approval; this demo proves neither.",
-          "reference": "Page 34."
+          "reference": "Page 35."
         },
         {
           "question": "Will it double delivery and capture GBP 40m?",
           "answer": "You are asking whether the brief's ambition is proven. It is not. Accepted handovers depend on surveys, contractors, consent, quality and cash as well as administration. Finance must verify eligible claims and measure incremental grant capture; 47.4 million pounds is a conditional scenario, not an award.",
-          "reference": "Pages 40-41."
+          "reference": "Pages 41-42."
         },
         {
           "question": "Can it scale beyond 60,000 homes?",
           "answer": "You are asking about concurrency and throughput, not stored-home count. Sixty thousand is the case scale. I do not have a production capacity result. Digital must load-test peak users, evidence volumes, SQL contention and worker queues, then split workers or resize the bottleneck against measured latency and recovery targets.",
-          "reference": "Page 42: architecture; performance remains unmeasured."
+          "reference": "Page 43: architecture; performance remains unmeasured."
         },
         {
           "question": "What fails and how does it recover?",
           "answer": "Your concern is service continuity when AI or Azure fails. A failed or withheld answer cannot approve a case; the owned manual and independent safety routes remain. Use correlated traces to diagnose task failure and a controlled rollback for a bad image. Restart evidence is narrower than a tested restore: a full recovery drill remains a release requirement.",
-          "reference": "Page 48."
+          "reference": "Page 49."
         },
         {
           "question": "Why Container Apps rather than AKS?",
           "answer": "You are asking what cluster control would buy us. Container Apps fits the current HTTP service and bounded workers without operating Kubernetes. Choose AKS if a measured networking, scheduling or runtime requirement needs that control and justifies its operating cost. Home count alone does not establish that need.",
-          "reference": "Pages 14 and 42."
+          "reference": "Pages 14 and 43."
         },
         {
           "question": "Can data leave the UK?",
           "answer": "You want the actual processing boundary, not the endpoint address. The demo retains Global and Sweden options. The proposed real-data target is UK application, storage and Standard-model inference, with identity, provider access, monitoring and backups checked separately. Legal and the DPO must approve the data map and terms.",
-          "reference": "Page 54."
+          "reference": "Page 55."
         },
         {
           "question": "What happens to a prompt-injection document?",
           "answer": "Your concern is that an evidence file could instruct the model to approve funding. Documents are untrusted data; model output has no grant-approval authority and still faces source and human checks. I would only show the planted-instruction example after a passing scoped dry run. That dry run has not been performed for this revision.",
-          "reference": "Page 53; runbook conditional backup."
+          "reference": "Page 54; runbook conditional backup."
         },
         {
           "question": "Is it really agentic?",
           "answer": "You are challenging the gap between automatic preparation and autonomous action. That distinction is fair. Specialists prepare bounded proposals; deterministic workflow owns state and people own consequential decisions. Some requested level three task breadth is incomplete; Quality has a source-coded proactive flag contract, not demonstrated autonomous acceptance. The ladder names the evidence needed to expand authority.",
-          "reference": "Pages 35 and 46."
+          "reference": "Pages 36 and 47."
         },
         {
           "question": "What do you not know yet?",
@@ -361,12 +392,12 @@
         {
           "question": "What happens when a service fails?",
           "answer": "Each service has a failure mode, an effect on the case and a recovery the repository supports. Models and stale readings fall back to rules and the manual route; SQL, storage and Key Vault have backup and soft-delete settings, some of them options that are off by default. We have not run a full restore drill, and we claim no recovery objective.",
-          "reference": "Page 61 and page 48"
+          "reference": "Page 62 and page 49"
         },
         {
           "question": "How was this built, and can you trust it?",
           "answer": "The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.",
-          "reference": "Page 62, page 9 and page 12"
+          "reference": "Page 63, page 9 and page 12"
         }
       ]
     },
@@ -378,27 +409,27 @@
     "cost_financial_evidence_preserved": true,
     "approved_cost_status_updates": [
       25,
-      57
+      58
     ],
     "cost_navigation_label_updates": [
-      37,
-      41,
-      57
+      38,
+      42,
+      58
     ],
     "cost_note_calculations_preserved": true,
     "cost_note_navigation_and_route_updates": [
       8,
       13,
-      37,
-      41
+      38,
+      42
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "c138831fd8cc5981d8bd97f71d905d0f61296eb6141b17118416d5c0450aa4b4",
+    "candidate_sha256": "afa02a55c7c0ca17301a59c6250a75323c6184704749b18701cdcb358ff5764c",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "0d6445e6f8555365af8bb65bd16a022ce06de1d52f7ffbc8ee7732cf9f23920c",
-    "asset_catalog_sha256": "b55a51646e385cf0b389fe9ca0e3b8006467bb43b3a4aad2efdc671e44bf1764",
-    "builder_sha256": "8a42e29584246ae1f6434e17cf39221d36dee5a7fa6edd70800b81155d58e3d0",
+    "manifest_sha256": "b85f1937e81d2f87ee8733d89451fa31ae0c3f3416ece4b9ebd2de2b9c669c84",
+    "asset_catalog_sha256": "6afd927f48b1ac2c405f074066787b25327564963dee31882a6429a008aa2553",
+    "builder_sha256": "b353e5f6b24fe2ba1786dffcd026f129e1853d1fe9d804a63529d6542001c461",
     "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068"
   },
   "source_verification": {
@@ -408,21 +439,21 @@
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "c138831fd8cc5981d8bd97f71d905d0f61296eb6141b17118416d5c0450aa4b4",
-    "pdf_sha256": "fcf920e3c7e542f2a5f14c0e68b1854fe17096e8c9f55ee0258fc9526cd76dbe",
-    "pages": 62,
+    "candidate_sha256": "afa02a55c7c0ca17301a59c6250a75323c6184704749b18701cdcb358ff5764c",
+    "pdf_sha256": "7dfef0c6b917a08e6f8af1884e567186d89cc1fca19857d4be73bd89f51ed15f",
+    "pages": 64,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
-    "retained_text_bounds_warnings_elsewhere": 50,
-    "visual_review": "All 56 pages inspected as native contact sheets; changed pages re-inspected after corrections. Pages 57-62 and the changed pages were inspected individually as native renders. No new overlap found. Not projector, keyboard, screen-reader or accessibility acceptance.",
-    "internal_pdf_jumps": 117,
+    "retained_text_bounds_warnings_elsewhere": 51,
+    "visual_review": "Pages 5, 7, 8, 20 to 22, 30, 31 and 64 and the changed pages were inspected individually as native renders after the final build, and the native audit found no new text-fit flag. Earlier pages were inspected in the previous revision. Not projector, keyboard, screen-reader or accessibility acceptance.",
+    "internal_pdf_jumps": 120,
     "all_pdf_jump_destinations_match_pptx": true,
     "human_acceptance": false
   },
   "pitch": {
-    "runbook_sha256": "3ca919904c3e76f9e02a866bdd77e9e93c921c0281275e34add36b16eb03ccb8",
-    "script_sha256": "d8d1e3510f0da63005081952887f5c1f0e6e08aa7a47e0c369d7795311bd8122",
-    "question_bank_sha256": "35531ba507b1c3b8d24a9f744d2f9a3368cebb6b0b4331980a3e3b245503912f",
+    "runbook_sha256": "21801bcd87e0e0096925e16904293fba8c8c337815d873a12473c099a95bf594",
+    "script_sha256": "ce249c4a43a73e3b818526128b56e49586a8cd1eea9ef0def2884bd08fd35c57",
+    "question_bank_sha256": "cb6a135624b4da6c364fdedb74eddad9e599bb3bc9a196ffd39c8a4152fb1b7d",
     "route_name": "Demo-first pitch",
     "physical_pages": [
       1,
@@ -432,6 +463,7 @@
       6,
       29,
       30,
+      31,
       17,
       19,
       23,
@@ -439,10 +471,10 @@
       18,
       11,
       28,
-      31
+      32
     ],
-    "planned_content_seconds": 730,
-    "delivery_buffer_seconds": 50,
+    "planned_content_seconds": 760,
+    "delivery_buffer_seconds": 20,
     "question_reserve_seconds": 120,
     "demo_seconds": 110,
     "demo_pitch_clock": "03:10-05:00",
@@ -452,8 +484,8 @@
   },
   "checks": {
     "python_presentation_regressions": {
-      "passed": 28,
-      "subtests_passed": 86,
+      "passed": 32,
+      "subtests_passed": 154,
       "failures": 0,
       "skipped": 0
     },
