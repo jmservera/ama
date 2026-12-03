@@ -24,6 +24,12 @@ class ConsentMixPlan(unittest.TestCase):
         self.assertEqual({policy.window_start}, {c.mapping_start for c in controls})
         self.assertLessEqual(len({c.sensor_id for c in controls}), 20)
 
+    def test_window_days_moves_the_expiry_past_a_demo_date(self) -> None:
+        policy, _, _ = mix.plan(HOMES, NOW, window_days=30)
+        self.assertEqual("2026-12-21T00:35:00Z", policy.window_end)
+        default, _, _ = mix.plan(HOMES, NOW)
+        self.assertEqual("2026-12-04T00:35:00Z", default.window_end)
+
     def test_select_cohort_covers_at_least_half_of_all_homes_with_a_consent_mix(self) -> None:
         everything = [f"ZF-2025-{n:04d}" for n in range(1, 342)]
         cohort = mix.select_cohort(everything)

@@ -16242,3 +16242,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-03] add | Issue 2782 baseline fix for ZF-2025-0031
 
 * Added [baseline-fix-2026-12-03.md](../capstone/demo/baseline-fix-2026-12-03.md) with the before and after of the generator pin and document seed fix, plus the replay script under `research/issue-2782-baseline-fix-2026-12-03/`. The baseline spec (issue 2781) was absent; assumptions are in the RPI research note.
+## [2026-12-03] add | Issue 2783 demo baseline reset
+
+* Added [issue-2783-demo-baseline-reset-live-2026-12-03.md](./research/issue-2783-demo-baseline-reset-live-2026-12-03.md): read-only live dry run, drift found, per-criterion table.
+* Updated the index.
