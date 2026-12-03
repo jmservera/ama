@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-02T20:15:52+00:00",
-  "commit": "4c2454eb989386a1b9ae701f0e730b7a565581b5",
+  "scored_at": "2026-12-03T00:29:43+00:00",
+  "commit": "161be82729d0e8bb6e6f2675519245cacff8346d",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/46959527701",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47002331474",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "4af04e29c46acbfcbc346862ca7c64dc917c110d1f2832fcc6ea75fe47731124",
+    "solution-code": "cb13decdbfc236ee3bb124885dfff4ad980715d12fc20481517fa87d00b7619e",
     "infrastructure": "c26b214b178d04740069a278a7c262ce37aa1d3ef87aa6ab7d9357cced9c52f9",
     "capstone-deck": "b3b999273789d72f0876f4698f92a4f170b59985b2e0715e30d84a77f798d98f",
     "pitch": "fae9c669a2d79b177276d8615ef3546f09dd39a0c4dfe9fbfd6fccf44d464e29",
@@ -29,10 +29,10 @@
     "A1": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/reference_grounding.py:1-100",
-        "src/core/src/zava_forward/core/chat_panel.py:1-50"
+        "src/core/src/zava_forward/core/chat_panel.py:1111-1175",
+        "src/core/src/zava_forward/core/chat_routing.py:79-136"
       ],
-      "rationale": "New reference_grounding.py is a bounded, cleanly isolated adapter reused by chat_panel and five specialists without granting new LawStore access to the worker; module boundaries remain decoupled. Ceiling (5) unchanged."
+      "rationale": "New _consult sub-agent fan-out and routing's agent list keep clean module boundaries (ChatPanel, chat_routing, assistants.REGISTRY) with no new coupling or shared mutable state; each sub-agent call is isolated with its own span. Ceiling (5) unchanged."
     },
     "A2": {
       "score": 5,
@@ -44,41 +44,42 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/task_contracts.py:55-70",
-        "src/agents/evals/run_staff_grounding.py:100-120"
+        "src/api/src/zava_forward/api/server.py:1607-1621",
+        "src/core/src/zava_forward/core/reference_grounding.py:79-82"
       ],
-      "rationale": "task_contracts.py updates contract rationale so reference excerpts cannot be read as case facts or approved rules; run_staff_grounding.py enforces synthetic-only candidates, privacy scanning and bounded item counts before any paid call. Reinforces security posture; ceiling (5) unchanged."
+      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but the route stays role-gated and hash-verified (409 on integrity mismatch); documented residual-risk disclosure in issue-2740 evidence names the source-owner confirmation gap rather than hiding it. Ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/README.md:20-60",
-        "src/core/tests/test_reference_grounding.py:1-50"
+        "src/core/src/zava_forward/core/ai_tasks.py:208-275",
+        "docs/reference/research/issue-2741-briefing-live-2026-12-02.md:9-21"
       ],
-      "rationale": "Staff reference grounding ships complete with adapter, chat_panel wiring, citation validation, 511-line test suite and README documentation of exclusions (historical, future-effective, malformed sources). Strengthens implementation completeness; ceiling (5) unchanged."
+      "rationale": "briefing_items/briefing_facts close a real gap (greeting as item, unresolved figures, merged cases) with server-side verification apart from model citations, backed by new tests and an evidence doc disclosing what is unproven live. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/README.md:322-350",
-        "src/core/src/zava_forward/core/sensor_consumer.py:700-753"
+        "src/core/src/zava_forward/core/telemetry.py:86-90",
+        "docs/reference/research/issue-2739-general-trace-2026-12-02.md:9-16"
       ],
-      "rationale": "README documents a measured production performance incident (trace timings, SQL CPU 81-92% to ~1.5%, live before/after latency 8.249s to ~0.02-0.04s) with a quantified index fix and rollback plan. Strengthens existing performance/observability evidence; ceiling (5) unchanged."
+      "rationale": "MAX_SPAN_ATTRIBUTES raised 16 to 64 fixes a measured production defect (chat spans losing gen_ai.agent.id/name under SDK oldest-attribute eviction), proven with live App Insights queries and a throwaway comparison container. Ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
-        "src/agents/evals/staff-grounding-guide.md:230-280",
-        "src/agents/evals/staff_grounding_rubric.json:1-20"
+        "src/core/tests/test_chat_demo_meter.py:93-104",
+        "docs/reference/research/issue-2737-chat-limits-2026-12-02.md:9-18"
       ],
-      "rationale": "staff-grounding-guide.md documents seven hosted rubric-iteration runs against the 30-case corpus with transparent pass-rate tracking (2/30 to 21/30) and explicit limits (judge noise, unchanged corpus). Extends the existing evaluation/grounding harness; ceiling (5) unchanged."
+      "rationale": "ensure_assistant seeds per-capability demo spend authority, fixing a measured live failure (1375 AI_LIMIT_BREACH authority-unknown rejections) documented with App Insights counts and a before/after per-criterion table. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assistants.py:2673-2680"
+        "src/core/src/zava_forward/core/chat_routing.py:107-136",
+        "src/core/src/zava_forward/core/chat_panel.py:1645-1660"
       ],
-      "rationale": "Changes batch how the existing listing authorizes/reads tasks and harden identity checks; no new autonomy, handoff or orchestration pattern introduced. Ceiling (5) unchanged."
+      "rationale": "route_question returns up to three agents and ChatPanel._consult dispatches each in its own invoke_agent span, merging named sections; a bounded, deliberate coordination pattern, not a new autonomous decision loop. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
@@ -120,10 +121,8 @@
     },
     "B6": {
       "score": 4,
-      "evidence": [
-        "docs/capstone/demo/runbook.md:409-465"
-      ],
-      "rationale": "Deck (capstone-deck artifact) itself unchanged by this diff (pptx binary content changed only in service of the same speaker-script edits); runbook documentation gains a new, navigable, well-organized section. Good (4) unchanged."
+      "evidence": [],
+      "rationale": "Open criterion reassessed: capstone deck and pitch files are absent from this diff (code-only PR), so no new readiness evidence exists. Good (4) unchanged from baseline."
     },
     "B7": {
       "score": 5,
