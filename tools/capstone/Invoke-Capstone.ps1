@@ -161,12 +161,13 @@ function Assert-PresentationRoute {
         $Route.demo_after -cne 'S22' -or $Route.demo_seconds -ne 110 -or
         $Route.demo_source -cne 'docs/capstone/demo/runbook.md' -or
         $Route.steps.Count -lt 2 -or $Route.steps[0].code -cne 'S01' -or
-        $Route.steps[1].code -cne 'S22' -or $Route.steps[-1].code -cne 'S23') {
-        throw 'Invalid demo-first presentation route'
+        $Route.steps[-1].code -cne 'S23') {
+        throw 'Invalid presentation route'
     }
     $Codes = @($Route.steps.code)
-    if (@($Codes | Select-Object -Unique).Count -ne $Codes.Count -or 'B28' -notin $Codes -or 'S18' -notin $Codes) {
-        throw 'Pitch needs unique slides and both Tokenomics evidence and scenario'
+    if (@($Codes | Select-Object -Unique).Count -ne $Codes.Count -or 'B28' -notin $Codes -or
+        @($Codes | Where-Object { $_ -ceq $Route.demo_after }).Count -ne 1) {
+        throw 'Pitch needs unique slides, value/cost evidence and one demo handoff'
     }
     $Seconds = [int]$Route.demo_seconds
     foreach ($Step in $Route.steps) {
@@ -175,9 +176,65 @@ function Assert-PresentationRoute {
             $Step.seconds -le 0 -or -not $Step.say.Trim()) { throw 'Invalid pitch step or missing spoken text' }
         $Seconds += $Step.seconds
     }
-    if ($Route.reserve_seconds -lt 120 -or $Seconds + $Route.reserve_seconds -ne $Route.slot_seconds) {
+    $Buffer = 0
+    if ($Route.buffer_seconds) {
+        if ($Route.buffer_seconds -ne 30) { throw 'Expected a thirty-second delivery buffer' }
+        $Buffer = [int]$Route.buffer_seconds
+    }
+    if ($Route.reserve_seconds -lt 120 -or $Seconds + $Buffer + $Route.reserve_seconds -ne $Route.slot_seconds) {
         throw 'Pitch timing must include the demo and a question reserve inside 15 minutes'
     }
+}
+
+function Update-AudienceCopy {
+    param([byte[]]$Bytes, $Definition)
+    if (-not $Definition.audience_copy_revision) { return ,$Bytes }
+    if ($Definition.audience_copy_revision -cne 'owner-requested-2026-12-03') {
+        throw 'Unrecognised audience-copy revision'
+    }
+    $Document = [xml]::new()
+    $Document.PreserveWhitespace = $true
+    $Document.LoadXml([Text.Encoding]::UTF8.GetString($Bytes))
+    $Namespaces = Get-Namespaces $Document
+    $Invariant = [Globalization.CultureInfo]::InvariantCulture
+    $HadUsd = $Document.InnerText -match '\bUSD\b'
+    foreach ($Text in $Document.SelectNodes('//a:t', $Namespaces)) {
+        $Value = $Text.InnerText
+        if ($Value -notmatch '\bGBP 1 = USD [\d.]+') {
+            $Value = [regex]::Replace($Value, '\bUSD\s+(\d[\d,]*(?:\.\d+)?)(?:-(\d[\d,]*(?:\.\d+)?))?', {
+                param($Match)
+                $Amounts = @($Match.Groups[1].Value)
+                if ($Match.Groups[2].Success) { $Amounts += $Match.Groups[2].Value }
+                $Converted = foreach ($Amount in $Amounts) {
+                    $Number = [decimal]::Parse($Amount, $Invariant) / [decimal]1.3028
+                    $Format = 'N2'
+                    if ($Amount -match '\.\d{3,}') { $Format = 'N6' }
+                    if ($Number -lt 0.01) { $Format = 'N8' }
+                    $Number.ToString($Format, $Invariant)
+                }
+                'GBP ' + ($Converted -join '-')
+            })
+            $Value = $Value -replace '\bUSD\b', 'GBP'
+        }
+        $Value = $Value -replace '\bDEMO-PROFILE-RELEASE-\d+\b', 'synthetic stand-in'
+        $Value = $Value -replace '\bOQ-\d+\b', 'owner appointment'
+        $Value = $Value -replace '#435 not accepted', 'acceptance pending'
+        $Value = $Value -replace 'What you see: this deck', 'Dated delivery activity'
+        $Value = $Value -replace '\bAnswers:\s*B\d+(?:\s*[·/]\s*B\d+)*', ''
+        $Value = $Value -replace '\bTopic:\s*S\d+[A-Z]?\s*/\s*slide\s*', 'Topic: page '
+        $Value = $Value -replace '\bQX\s*·\s*slide\s*', 'Index: page '
+        $Value = $Value -replace '\bB\d+\s*[·/]\s*Index:\s*slide\s*', 'Index: page '
+        $Value = $Value -replace '\bB\d+\s*·\s*(\d+)', '$1'
+        $Value = $Value -replace '\bS\d{2}[A-Z]?\s*·?\s*', ''
+        $Value = $Value -replace '\b(?:B\d{2}|E\d{2}|FR-\d{3})\b\s*[:·/]?\s*', ''
+        $Value = $Value -replace '#\d+\b', ''
+        if ($HadUsd -and $Value -match '^(?:Sources?\b|E\d+:|Forecast:)') {
+            $Value = 'Historical scenario; GBP at USD 1.3028/GBP, 1 Dec 2026. Assumptions in notes.'
+        }
+        if ($Value -match '^Sources?:[\s.,/()·]*$') { $Value = 'Source details in speaker notes.' }
+        $Text.InnerText = $Value.Trim(' ', [char]0x00B7)
+    }
+    return ,(Get-XmlBytes $Document)
 }
 
 function Get-InsertionParts {
@@ -364,7 +421,7 @@ function Update-RouteNote {
 
 function Update-VisibleNavigation {
     param([byte[]]$Bytes, [int]$PartNumber, $Definition)
-    if (-not $Definition.insertion -or $PartNumber -lt 27 -or $PartNumber -gt 54) { return ,$Bytes }
+    if (-not $Definition.insertion -or $PartNumber -lt 27 -or ($PartNumber -gt 54 -and $PartNumber -ne 56)) { return ,$Bytes }
     $Document = [xml]::new()
     $Document.PreserveWhitespace = $true
     $Document.LoadXml([Text.Encoding]::UTF8.GetString($Bytes))
@@ -547,6 +604,8 @@ function Assert-CostSlide {
     }
     $BeforeNavigation = $Expected
     $Expected = Update-VisibleNavigation $Expected $Number $Definition
+    $NavigationUpdated = (Get-ByteHash $BeforeNavigation) -cne (Get-ByteHash $Expected)
+    $Expected = Update-AudienceCopy $Expected $Definition
     $Actual = Get-PartBytes $CandidateArchive $Name
     if ((Get-ByteHash $Expected) -cne (Get-ByteHash $Actual)) {
         throw "Protected cost slide changed beyond the fixed approved status words: $Number"
@@ -561,7 +620,7 @@ function Assert-CostSlide {
     }
     return [pscustomobject]@{
         status_updated = $StatusUpdated
-        navigation_labels_updated = ((Get-ByteHash $BeforeNavigation) -cne (Get-ByteHash $Expected))
+        navigation_labels_updated = $NavigationUpdated
         notes_updated = ($AfterCost.notes -cne $BeforeCost.notes)
         azure_summary_added = ($Summary.Count -gt 0)
     }
@@ -618,9 +677,8 @@ function Assert-CostSlide {
             }
             $Parts[$Name] = Set-TargetedPart $Archive $Name @(Get-CostStatusReplacements $PartNumber) @() $Slide.number
         }
-        if ($Definition.insertion -and $PartNumber -ge 27 -and $PartNumber -le 54) {
-            $Bytes = Get-PartBytes $Archive $Name
-            if ($Parts.ContainsKey($Name)) { $Bytes = $Parts[$Name] }
+        if ($Definition.insertion -and $PartNumber -ge 27 -and ($PartNumber -le 54 -or $PartNumber -eq 56)) {
+            $Bytes = if ($Parts.ContainsKey($Name)) { $Parts[$Name] } else { Get-PartBytes $Archive $Name }
             $Parts[$Name] = Update-VisibleNavigation $Bytes $PartNumber $Definition
         }
         $Before = Get-SlideInventory $Archive $TemplateNumber
@@ -691,6 +749,12 @@ function Assert-CostSlide {
         Add-DeckImage $Document $Relationships $Slide.images $Additional $Slide.number
         $Parts[$Name] = Get-XmlBytes $Document
         $Parts[$RelationshipName] = Get-XmlBytes $Relationships
+    }
+    foreach ($Slide in $Definition.slides) {
+        $Name = "ppt/slides/slide$(Get-DeckPartNumber $Slide).xml"
+        $Bytes = Get-PartBytes $Archive "ppt/slides/slide$(Get-DeckTemplateNumber $Slide).xml"
+        if ($Parts.ContainsKey($Name)) { $Bytes = $Parts[$Name] }
+        $Parts[$Name] = Update-AudienceCopy $Bytes $Definition
     }
     return ,$Parts
 }
@@ -960,15 +1024,16 @@ function Export-PitchMaterials {
                     'description: Timed pitch with the complete demo runbook embedded; prepared, not rehearsed'
                     "ms.date: $ContentDate", 'ms.topic: how-to', '---', ''
                     '## Present this route', ''
-                    'Use the PowerPoint custom show "Demo-first pitch". Start the demo at 00:30; the complete demo lasts 1:50.'
-                    "The 15-minute slot includes $PreparedClock of planned narration/demo and $ReserveClock for questions or recovery."
+                    'Use the PowerPoint custom show "Demo-first pitch". The business argument precedes the 1:50 demo.'
+                    "Working allocation: $PreparedClock narration/demo, including a 0:30 delivery buffer, and $ReserveClock questions/recovery within 15:00."
+                    'The calendar block is 60 minutes. Confirm the speaking allocation; give any additional time to questions.'
                     'Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.'
                     'Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.'
                     'The shorter route replaces the former 24:30 narration plan. Original slide TIMING lines are historical reference only.'
                     "Candidate SHA-256: ``$($Report.candidate_sha256)``. No performed rehearsal or current live acceptance is claimed.", ''
                     '## Audience and decision', ''
-                    'Lead with the owned next action for the sponsor, demonstrate resident choice, then explain mechanisms and cost for technical and Finance questions.'
-                    'Ask for one bounded same-home validation, named Programme/Finance/Quality/Engagement/Digital review functions and a separately costed approval.', ''
+                    'Lead with the legal trigger and money at stake, introduce the employee and resident, compare options, then demonstrate the owned next action.'
+                    'Ask for the same-home pilot with explicit scope, duration, GBP cost, thresholds, owners and decision date. Unchosen parameters stay as placeholders.', ''
                     '## Timed speaking script', ''
                 )
                 $Runbook = [IO.File]::ReadAllText((Resolve-LocalInput $RepoRoot $Route.demo_source)).Replace("`r", '')
@@ -984,7 +1049,8 @@ function Export-PitchMaterials {
                 $Hook = [regex]::Match($Runbook, '(?ms)^## Executive Hook\n(.*?)(?=^## |\z)')
                 if (-not $Hook.Success) { throw 'The demo runbook must contain an Executive Hook section' }
                 $Elapsed = 0
-                foreach ($Step in $Route.steps) {
+                for ($StepIndex = 0; $StepIndex -lt $Route.steps.Count; $StepIndex++) {
+                    $Step = $Route.steps[$StepIndex]
                     $Spec = @($Definition.slides | Where-Object code -CEQ $Step.code)[0]
                     $End = $Elapsed + $Step.seconds
                     $Window = '{0:00}:{1:00}-{2:00}:{3:00}' -f [Math]::Floor($Elapsed / 60), ($Elapsed % 60), [Math]::Floor($End / 60), ($End % 60)
@@ -992,12 +1058,25 @@ function Export-PitchMaterials {
                     if ($Step.action) { $Lines += @("ACTION: $($Step.action)", '') }
                     $Elapsed = $End
                     if ($Step.code -ceq $Route.demo_after) {
+                        $Start = $Elapsed
                         $Elapsed += $Route.demo_seconds
-                        $Lines += @('### 00:30-02:20 | embedded 1:50 demo', '', 'The clock below starts at demo 00:00 (pitch 00:30). Speak the quotations; the screen/action column is an operator aid.', '', $Hook.Groups[1].Value.Trim(), '', 'After the demo, return to page 4 / S04. Use one recovery within the existing window; never enlarge a model allowance.', '')
+                        $DemoWindow = '{0:00}:{1:00}-{2:00}:{3:00}' -f [Math]::Floor($Start / 60), ($Start % 60), [Math]::Floor($Elapsed / 60), ($Elapsed % 60)
+                        $Next = @($Definition.slides | Where-Object code -CEQ $Route.steps[$StepIndex + 1].code)[0]
+                        $Lines += @("### $DemoWindow | embedded 1:50 demo", '', 'Only SAY lines are spoken. Screen actions, readiness checks and recovery instructions are operator aids.', '', $Hook.Groups[1].Value.Trim(), '', "After the demo, return to page $($Next.number). Never enlarge a model allowance.", '')
                     }
                 }
+                if ($Route.buffer_seconds) {
+                    $BufferStart = '{0:00}:{1:00}' -f [Math]::Floor($Elapsed / 60), ($Elapsed % 60)
+                    $Lines += @("### $BufferStart-$PreparedClock | delivery buffer", '', 'No additional slides or prepared speech. Preserve the question reserve.', '')
+                    $Elapsed += [int]$Route.buffer_seconds
+                }
+                if ($Elapsed -ne $Prepared) { throw 'Generated script timing differs from the route' }
                 $Lines += @("### $PreparedClock-15:00 | questions and recovery", '', 'Let the question finish. Restate the concern, answer directly, then open one appendix or identify the missing evidence and its owner. Do not repeat the pitch.', '', '## Delivery cues', '', '* Stand still for the opening and final decision; look at the room rather than the screen.', '* In the demo, point to the evidence and next owner. Stop moving the cursor while speaking.', '* Slow down for costs and denominators. An unknown accepted-outcome count is a result to disclose, not a number to fill in.', '* Use one gesture along the architecture path. Answer a deeper question from the mechanism and its failure route.', '* Keep the resident choice and independent safety service explicit; dress for the executive setting without distracting from the product.', '', '## Embedded demo runbook', '')
-                $Lines += @($Runbook.TrimEnd(), '', '## Slide evidence and appendix access', '', 'Use the [question bank](./questions-and-answers.md) for deeper answers and the [27 November review](../source/review-2026-11-27.md) for the claim register and assessment gaps. Original notes remain in the PowerPoint and source manifest.')
+                $Lines += @($Runbook.TrimEnd(), '', '## Q&A preparation', '', 'Let the challenge finish. Restate it before answering; distinguish known evidence from assumptions. If evidence is missing, name the check and accountable role.', '')
+                foreach ($Question in $Route.qa_prep) {
+                    $Lines += @("### $($Question.question)", '', "SAY: $($Question.answer)", '', "REFERENCE: $($Question.reference)", '')
+                }
+                $Lines += @('## Slide evidence and appendix access', '', 'Use the [question bank](./questions-and-answers.md) for deeper evidence and the [3 December change map and open decisions](../source/review-2026-12-03.md). Original notes remain in the PowerPoint and source manifest.')
                 if ($Definition.appendix_route) {
                     $Extra = $Definition.appendix_route
                     $Lines += @('', '## Optional secondary story', '',

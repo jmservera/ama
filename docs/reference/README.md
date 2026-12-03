@@ -33,6 +33,15 @@ unperformed live smoke are explicit.
 The pilot covers Employee advisory lenses only;
 specialist-worker quality and broader acceptance remain unmeasured.
 
+The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
+leads with the commenced Phase 2 hazard scope and conditional programme
+stakes, compares three options, and asks for a bounded pilot with a reversal
+test. The 13-slide route plans 12:30 of content, a 0:30 buffer and at least
+2:00 for questions. It uses GBP throughout the audience figures and returns
+from the brief Foundry receipt to the home's owned next action. The blocked-grant
+headline requires a verified read model; the count-free fallback invents no
+amount. Slot, pilot parameters, casting and live preflight remain open.
+
 The 2 December AI grounding update to the capstone pitch and demo adds the
 [AI-forward runbook flow](../capstone/demo/runbook.md#ai-forward-flow-on-zf-2025-0031-2-december)
 (law store questions, opening the cited document, the Decision 1.1 gap check,
@@ -52,8 +61,9 @@ specialists and task helpers. It separates rules, Decision 1.1 document
 checks and generative drafting, records current nano/mini bindings, refreshes
 the GitHub activity denominators and links the
 [public arXiv preprint](https://arxiv.org/abs/2611.38898v1).
-The main pitch includes the architecture; both demo cuts end with a matched
-Foundry conversation and available usage. Trace arrival is verified by
+The main pitch includes the architecture; the 1 December demo plan ended with a
+matched Foundry conversation and available usage, superseded by the 3 December
+owned-action ending. Trace arrival was verified by
 metadata queries, while fresh signed-in portal selection and rehearsal
 remain unperformed.
 
@@ -149,9 +159,9 @@ decisions and adverse outcomes. It distinguishes whole-corpus indexing from
 individual reads, current source from dated live observations and measured
 Tokenomics from unknown accepted-outcome cost. The
 [speaker script](../capstone/pitch/speaker-script.md) embeds the complete
-[demo runbook](../capstone/demo/runbook.md). Its native custom show begins
-the demo at 00:30 and fits the prepared route plus reserve inside fifteen
-minutes. The review corrects the completed-study and source-coded Quality
+[demo runbook](../capstone/demo/runbook.md). The 3 December route starts the
+demo at 02:55 and retains the fifteen-minute working allocation. The earlier
+review corrects the completed-study and source-coded Quality
 flag story without claiming live model acceptance or a performed rehearsal.
 
 The paper's [final editorial pass](../capstone/thought-leadership/everything-but-the-software/README.md#final-editorial-pass-26-november)

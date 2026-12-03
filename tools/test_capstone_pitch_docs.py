@@ -24,10 +24,41 @@ def pitch_documents() -> list[Path]:
         CAPSTONE / "source" / "README.md",
         CAPSTONE / "source" / "review-2026-11-27.md",
         CAPSTONE / "source" / "review-2026-12-01.md",
+        CAPSTONE / "source" / "review-2026-12-03.md",
     ]
 
 
 class CapstonePitchDocsTest(unittest.TestCase):
+    def test_product_argument_is_visible_in_the_delivered_hook_and_pilot_ask(self) -> None:
+        from pptx import Presentation
+
+        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+
+        def copy(number: int) -> str:
+            return "\n".join(
+                s.text for s in deck.slides[number - 1].shapes if s.has_text_frame
+            )
+
+        hook = copy(1) + copy(2)
+        for phrase in (
+            "30 November 2026", "15,600 homes", "88 accepted homes/week",
+            "GBP 47.4m", "GBP 95m", "hundreds of millions",
+        ):
+            self.assertIn(phrase, hook)
+        ask = copy(25) + copy(27)
+        for phrase in (
+            "[N homes]", "[one scheme/area]", "[weeks]", "[GBP total]",
+            "[threshold]", "[date]", "Finance", "Quality", "Resident Engagement",
+            "Digital", "KILL / PIVOT", "simpler route", "88 accepted homes/week",
+        ):
+            self.assertIn(phrase, ask)
+        private_code = re.compile(
+            r"\b(?:E\d{2}|S\d{2}[A-Z]?|B\d{2}|FR-?\d{3}|OQ-\d+)\b"
+            r"|#\d+|DEMO-PROFILE-RELEASE"
+        )
+        for number in range(1, 57):
+            self.assertIsNone(private_code.search(copy(number)), f"Page {number}")
+
     def test_demo_first_script_embeds_runbook_and_uses_manifest_route(self) -> None:
         manifest = json.loads(
             (CAPSTONE / "source" / "slides.json").read_text(encoding="utf-8")
@@ -49,6 +80,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             900,
             sum(step["seconds"] for step in route["steps"])
             + route["demo_seconds"]
+            + route["buffer_seconds"]
             + route["reserve_seconds"],
         )
         prepared = route["slot_seconds"] - route["reserve_seconds"]
@@ -59,7 +91,10 @@ class CapstonePitchDocsTest(unittest.TestCase):
         )
         self.assertIn(allocation, runbook)
         self.assertGreaterEqual(route["reserve_seconds"], 120)
-        self.assertEqual(["S01", "S22"], [step["code"] for step in route["steps"][:2]])
+        self.assertEqual(["S01", "S02"], [step["code"] for step in route["steps"][:2]])
+        codes = [step["code"] for step in route["steps"]]
+        self.assertLess(codes.index("S04"), codes.index(route["demo_after"]))
+        self.assertLess(codes.index("B01"), codes.index(route["demo_after"]))
         self.assertEqual("S23", route["steps"][-1]["code"])
         for step in route["steps"]:
             self.assertIn("SAY: " + step["say"], script)
@@ -79,9 +114,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertIn(body.strip(), script)
         hook = re.search(r"(?ms)^## Executive Hook\n(.*?)(?=^## |\Z)", body)
         self.assertIsNotNone(hook)
-        demo = script.split("### 00:30-02:20", 1)[1].split("### 02:20-", 1)[0]
+        demo = script.split("### 02:55-04:45", 1)[1].split("### 04:45-", 1)[0]
         self.assertIn(hook.group(1).strip(), demo)
-        self.assertIn("00:30-02:20", script)
+        self.assertIn("12:30-13:00", script)
         self.assertIn(f"{prepared // 60:02}:{prepared % 60:02}-15:00", script)
 
     def test_privacy_and_responsible_ai_are_visible_on_the_main_route(self) -> None:
@@ -95,10 +130,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
             for step in manifest["presentation_route"]["steps"]
         }
         expected = {
-            "S01": ("Resident benefit", "accountable spend"),
-            "S11A": ("UK processing is the target", "Proof comes before release"),
-            "S15": ("Responsible AI", "NAMED HUMAN REVIEW"),
-            "S17": ("UK GDPR", "retention", "rights", "Legal/DPO approval"),
+            "S01": ("people approve", "pilot"),
+            "S15": ("Autonomy is earned", "live proof open"),
+            "S17": ("UK GDPR", "retention", "rights", "Legal/DPO approval", "MEANINGFUL REVIEW"),
         }
         with zipfile.ZipFile(
             CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx"
@@ -116,10 +150,10 @@ class CapstonePitchDocsTest(unittest.TestCase):
                 )
                 for phrase in phrases:
                     self.assertIn(phrase, visible)
-        self.assertIn("before anything affects a resident", spoken["S15"])
+        self.assertIn("before anything affects a resident", spoken["S17"])
         self.assertIn("Works consent is separate", spoken["S17"])
-        self.assertIn("release criteria", spoken["S15"])
-        self.assertIn("synthetic demo", spoken["S15"])
+        self.assertIn("Documents are untrusted evidence", spoken["S17"])
+        self.assertIn("live activation still to prove", spoken["S15"])
 
     def test_uk_target_and_model_price_scope_do_not_claim_live_residency(self) -> None:
         from pptx import Presentation
@@ -129,11 +163,11 @@ class CapstonePitchDocsTest(unittest.TestCase):
             step["code"]: step["say"]
             for step in manifest["presentation_route"]["steps"]
         }
-        self.assertIn("proposed boundary", spoken["S11A"])
-        self.assertIn("Standard-model inference", spoken["S11A"])
-        self.assertIn("doesn't prove a UK-only deployment", spoken["S11A"])
-        self.assertIn("Identity, provider access and backups", spoken["S11A"])
-        self.assertIn("UK-only model choice needs repricing", spoken["B28"])
+        self.assertIn("proposed boundary", spoken["S17"])
+        self.assertIn("Standard-model inference", spoken["S17"])
+        self.assertIn("do not prove UK-only processing", spoken["S17"])
+        self.assertIn("identity, provider access and backups", spoken["S17"])
+        self.assertIn("UK-only model needs repricing", spoken["B28"])
         cost_page = next(
             slide["number"] - 1
             for slide in manifest["slides"]
@@ -148,7 +182,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             .shapes
             if shape.has_text_frame
         )
-        self.assertIn("Global nano is not a UK-resident rate", copy)
+        self.assertIn("UK-only inference needs repricing", copy)
         runbook = (CAPSTONE / "demo/runbook.md").read_text()
         self.assertIn("UK Standard-model inference", runbook)
         self.assertIn("UK GDPR permits safeguarded international transfers", runbook)
@@ -179,8 +213,23 @@ class CapstonePitchDocsTest(unittest.TestCase):
             if row["category"] == "persistent"
         )
         self.assertEqual(persistent, Decimal(model["totals_usd"]["persistent"]))
-        self.assertIn(model["display"]["persistent"], copy)
-        self.assertIn(model["display"]["monthly"], copy)
+        self.assertIn("GBP 9.6k-17.9k / year", copy)
+        fx = Decimal("1.3028")
+        inference = Decimal(275360) * Decimal("1.60") / 1_000_000 * 15600 / fx
+        annual = [
+            Decimal(model["totals_usd"]["low"]) * 12 / fx + inference,
+            (Decimal(model["totals_usd"]["high"]) - 50) * 12 / fx + inference,
+        ]
+        self.assertEqual(
+            [Decimal("9558.32"), Decimal("17905.19")],
+            [n.quantize(Decimal("0.01")) for n in annual],
+        )
+        self.assertEqual(
+            [4, 6],
+            [int((n / 3041).to_integral_value(rounding="ROUND_CEILING")) for n in annual],
+        )
+        for phrase in ("20 tasks/home/year", "15,600 homes", "[GBP total]", "No causal grant gain"):
+            self.assertIn(phrase, copy)
         self.assertEqual(
             Decimal(model["ai_policy"]["aggregate_monthly_usd"]),
             Decimal(
@@ -251,24 +300,17 @@ class CapstonePitchDocsTest(unittest.TestCase):
             (CAPSTONE / "source" / "slides.json").read_text(encoding="utf-8")
         )
         codes = [step["code"] for step in manifest["presentation_route"]["steps"]]
-        self.assertEqual(
-            ["B28", "B27", "S18"], codes[codes.index("B28") : codes.index("B28") + 3]
-        )
-        script = (CAPSTONE / "pitch" / "speaker-script.md").read_text(encoding="utf-8")
-        self.assertIn("Chat cannot borrow the protected business allocations.", script)
-        self.assertIn("unknown liability, safety or aggregate holds", script.casefold())
+        self.assertNotIn("B27", codes)
+        self.assertNotIn("S18", codes)
         questions = (CAPSTONE / "pitch" / "questions-and-answers.md").read_text(
             encoding="utf-8"
         )
         for text in (
-            model["display"]["monthly"],
-            "maximum Azure bill",
             "not spending authority",
             "cannot consume",
-            "scheduled jobs",
-            "S3",
         ):
             self.assertIn(text.casefold(), questions.casefold())
+        self.assertIn("unknown liability, safety or aggregate holds", questions.casefold())
 
     def test_pitch_custom_show_matches_delivered_slide_order(self) -> None:
         import zipfile
@@ -322,8 +364,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
                 56, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
             )
             notes = archive.read("ppt/notesSlides/notesSlide56.xml").decode()
-            self.assertIn("2,522", notes)
-            self.assertIn("not a billing record", notes)
+            self.assertIn("COST DERIVATION:", notes)
+            self.assertIn("not a measured frequency", notes)
+            self.assertIn("1.3028", notes)
 
     def test_relative_links_resolve(self) -> None:
         broken = []
@@ -400,13 +443,22 @@ class CapstonePitchDocsTest(unittest.TestCase):
             new_shapes = list(new.find("p:cSld/p:spTree", ns))
             self.assertEqual(len(old_shapes) + 2, len(new_shapes))
             for original, delivered in zip(old_shapes, new_shapes):
+                # The explicit audience revision changes text, never original geometry/style/actions.
+                for node in (*original.findall(".//a:t", ns), *delivered.findall(".//a:t", ns)):
+                    node.text = ""
                 self.assertEqual(ET.tostring(original), ET.tostring(delivered))
+            new = ET.fromstring(after.read("ppt/slides/slide6.xml"))
             visible = " ".join(t.text or "" for t in new.findall(".//a:t", ns))
             model = json.loads(
                 (CAPSTONE / "source/azure-cost-model-2026-11-27.json").read_text()
             )
-            self.assertIn(model["display"]["monthly"] + "/month, AI included", visible)
-            self.assertIn(model["display"]["persistent"] + "/month", visible)
+            endpoints = model["display"]["monthly"].removeprefix("USD ").split("-")
+            converted = "-".join(
+                f"{Decimal(v.replace(',', '')) / Decimal('1.3028'):,.2f}" for v in endpoints
+            )
+            persistent = Decimal(model["display"]["persistent"].removeprefix("USD ").replace(",", "")) / Decimal("1.3028")
+            self.assertIn("GBP " + converted + "/month, AI included", visible)
+            self.assertIn(f"GBP {persistent:,.2f}/month", visible)
             notes = ET.fromstring(after.read("ppt/notesSlides/notesSlide6.xml"))
             self.assertIn(
                 "AZURE PLANNING UPDATE",
@@ -464,8 +516,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         }
         slides = {slide["code"]: slide for slide in manifest["slides"]}
         deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
-        for code in ("S13", "S06", "S19"):
-            self.assertIn(code, spoken)
+        self.assertIn("S13", spoken)
+        for code in ("S06", "S19"):
+            self.assertNotIn(code, spoken)
         architecture = "\n".join(
             shape.text
             for shape in deck.slides[slides["S13"]["number"] - 1].shapes
@@ -480,8 +533,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
             "human decisions",
         ):
             self.assertIn(phrase, architecture)
-        self.assertIn("Coding and research agents", spoken["S13"])
-        self.assertIn("More agents does not mean more authority", spoken["S13"])
+        self.assertIn("One case service keeps state", spoken["S13"])
+        self.assertIn("do not give a model authority", spoken["S13"])
+        self.assertIn("does not establish housing benefits", spoken["S08"])
         self.assertIn(
             "https://arxiv.org/abs/2611.38898v1",
             "\n".join(slides["S19"]["revised_notes"]),
@@ -495,7 +549,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertIn("+1.19 pp", study)
         self.assertIn("arxiv.org/abs/2611.38898v1", study)
 
-    def test_both_demo_cuts_finish_with_matched_foundry_consumption(self) -> None:
+    def test_both_demo_cuts_return_from_the_receipt_to_the_owned_action(self) -> None:
         runbook = (CAPSTONE / "demo/runbook.md").read_text()
         hook = runbook.split("## Executive Hook\n", 1)[1].split("\n## ", 1)[0]
         beats = [
@@ -503,11 +557,11 @@ class CapstonePitchDocsTest(unittest.TestCase):
             if re.match(r"\| \d{2}:\d{2}-\d{2}:\d{2} \|", row)
         ]
         self.assertEqual(5, len(beats))
-        self.assertIn("01:20-01:50", beats[-1])
-        self.assertIn("Foundry", beats[-1])
-        self.assertIn("unknown, not zero", beats[-1])
+        self.assertIn("01:25-01:50", beats[-1])
+        for phrase in ("owner", "evidence", "deadline"):
+            self.assertIn(phrase, beats[-1])
         finale = runbook.split(
-            "### 10:20-12:00 | Finish with the conversation's execution and consumption",
+            "### 10:20-12:00 | Inspect the receipt, then return to the owned action",
             1,
         )[1].split("\n## ", 1)[0]
         for phrase in (
@@ -520,6 +574,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
             "do not equate",
         ):
             self.assertIn(phrase.casefold(), finale.casefold())
+        self.assertIn("By 11:25, leave Foundry", finale)
+        for phrase in ("count-free fallback", "deduplicated", "dry run", "Not run"):
+            self.assertIn(phrase.casefold(), hook.casefold())
 
     def test_revised_appendix_navigation_matches_physical_pages(self) -> None:
         import zipfile
@@ -594,12 +651,10 @@ class CapstonePitchDocsTest(unittest.TestCase):
 
         main, cfo, cto = text(22), text(53), text(55)
         self.assertIn("Measure accepted value", main)
-        self.assertIn("E21", main)
-        self.assertIn("E19", main)
-        self.assertIn("#435 not accepted", main)
-        self.assertIn("B25", cfo)
+        for private_code in ("E21", "E19", "#435", "B25", "B27"):
+            self.assertNotIn(private_code, "\n".join((main, cfo, cto)))
+        self.assertIn("acceptance pending", main)
         self.assertIn("Tokenomics", cfo)
-        self.assertIn("B27", cto)
         # Every figure is a labelled planning scenario, never a price, saving or payback claim.
         self.assertIn("INFERENCE PLANNING SCENARIO", main)
         self.assertIn("not current verified price", main)

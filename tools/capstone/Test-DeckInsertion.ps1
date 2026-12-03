@@ -20,6 +20,19 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $RepoRoot 'tools/capstone/Invoke-Capstone.ps1') -Action Verify -RepoRoot $RepoRoot -OutputDir ([IO.Path]::GetTempPath())
 $Definition = Get-Content (Join-Path $RepoRoot 'docs/capstone/source/slides.json') -Raw | ConvertFrom-Json
 Assert-DeckDefinition $Definition
+if ($Definition.audience_copy_revision) {
+    $Fixture = [Text.Encoding]::UTF8.GetBytes('<p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:t>USD 465-1,421/month</a:t><a:t>GBP 1 = USD 1.3028</a:t><a:t>Azure SQL S3</a:t><a:t>USD 0.000002/token</a:t><a:t>Sources: E21</a:t></p:sld>')
+    $Revised = [xml][Text.Encoding]::UTF8.GetString((Update-AudienceCopy $Fixture $Definition))
+    $Actual = @($Revised.SelectNodes('//a:t', (Get-Namespaces $Revised)) | ForEach-Object InnerText)
+    $Expected = @('GBP 356.92-1,090.73/month', 'GBP 1 = USD 1.3028', 'Azure SQL S3', 'GBP 0.00000154/token', 'Source details in speaker notes.')
+    if (($Actual -join '|') -cne ($Expected -join '|')) { throw 'Audience currency/citation revision changed its declared meaning' }
+    $Mutant = $Definition | ConvertTo-Json -Depth 60 | ConvertFrom-Json
+    $Mutant.audience_copy_revision = 'arbitrary'
+    $Refused = $false
+    try { Update-AudienceCopy $Fixture $Mutant | Out-Null } catch { $Refused = $true }
+    if (-not $Refused) { throw 'Unknown audience revision was accepted' }
+    Write-Output 'Audience-copy checks pass: GBP range/micro-price, unchanged exchange-rate units/SQL SKU, citation cleanup and unknown-revision refusal.'
+}
 if ($Definition.appendix_route) {
     foreach ($Mutation in @('name', 'duration', 'duplicate', 'code', 'missing-say', 'negative-seconds')) {
         $Mutant = $Definition | ConvertTo-Json -Depth 60 | ConvertFrom-Json
@@ -167,8 +180,17 @@ try {
     $Index = Get-PartDocument $Candidate 'ppt/slides/slide27.xml'
     $IndexText = @($Index.SelectNodes('//a:t', (Get-Namespaces $Index)) | ForEach-Object InnerText)
     foreach ($Answer in $Definition.slides | Where-Object { $_.code -match '^B\d\d$' -and $_.code -cne 'B28' }) {
-        if (@($IndexText | Where-Object { $_ -match ("^" + $Answer.code + " · " + $Answer.number + "\s") }).Count -ne 1) {
+        $Prefix = '^' + $Answer.code + ' · ' + $Answer.number + '\s'
+        if ($Definition.audience_copy_revision) { $Prefix = '^' + $Answer.number + '\s' }
+        if (@($IndexText | Where-Object { $_ -match $Prefix }).Count -ne 1) {
             throw "Visible index number differs from the physical destination: $($Answer.code)"
+        }
+    }
+    if ($Definition.schema_version -eq 3) {
+        $Appended = Get-PartDocument $Candidate 'ppt/slides/slide56.xml'
+        $Labels = @($Appended.SelectNodes('//a:t', (Get-Namespaces $Appended)) | ForEach-Object InnerText)
+        if ($Definition.audience_copy_revision -and ('Index: page 28' -cnotin $Labels -or 'Topic: page 22' -cnotin $Labels)) {
+            throw 'Appended-page labels must match their retained physical destinations'
         }
     }
     $Deployment = Get-PartDocument $Candidate 'ppt/slides/slide55.xml'

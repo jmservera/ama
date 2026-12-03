@@ -1,7 +1,7 @@
 ---
 title: Current Capstone Pitch Preparation
 description: Audience strategy, current narration route, delivery cues and honest preparation boundaries
-ms.date: 2026-12-01
+ms.date: 2026-12-03
 ms.topic: how-to
 ---
 
@@ -49,18 +49,19 @@ describe the conditional future. Keep one factual core across those registers.
 ## Current Route
 
 The current route is the native "Demo-first pitch" custom show, not physical
-pages 1-27 in sequence. Its 19 selected slides include S13/page 15's agent
-architecture and S06/page 7's fresh repository counts. The
+pages 1-27 in sequence. Its 13 selected slides follow the
+[3 December product-argument change map](../source/review-2026-12-03.md).
+The options comparison on page 29 precedes the demo; the agent graph remains
+on page 15. Build counts and study detail are Q&A material. The
 [speaker script](./speaker-script.md) gives the
-spoken text, deliberate jumps and complete embedded runbook. Demo at 00:30,
-slides again at 02:20, prepared close at 13:00, questions through 15:00.
-B28/page 56 presents measured synthetic usage before S18/page 22's older
-planning scenario. B27/page 55 also speaks "the right model for the right
-task": rules first, a small typed Decision 1.1 `gap_check` model for yes/no
-document questions, the chat model for narrative; see the
-[model-tier comparison](./tokenomics-model-tier-comparison.md#decision-11-gap_check-on-the-main-route-30-november-2623). All non-inference and acceptance-denominator gaps stay
-explicit. The short and extended demos both end with a matched Employee
-assistant conversation in Foundry, showing execution and available usage.
+spoken text, deliberate jumps and complete embedded runbook. Demo at 02:55,
+slides again at 04:45, planned close at 12:30, buffer until 13:00, then at
+least two minutes for questions. Confirm the speaking allocation within the
+60-minute calendar block. Page 56 compares annual GBP technology assumptions
+with conditional grant claim equivalents; all-in pilot cost remains open.
+Pages 22 and 55 retain the earlier inference scenario and model-policy detail
+for questions. The short and extended demos inspect a matched Foundry
+receipt briefly, then return to the home's owner, evidence and deadline.
 The [public arXiv paper](https://arxiv.org/abs/2611.38898v1) now carries the
 published exploratory finding; it is not peer-review acceptance.
 See the [1 December review](../source/review-2026-12-01.md) for current claims,

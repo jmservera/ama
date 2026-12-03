@@ -16184,3 +16184,9 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2736-alert503-2026-12-03.md](./research/issue-2736-alert503-2026-12-03.md): the SQL write-lock timeout behind the 15 s alert 503 triplets, the fix and the per-criterion table.
 * Updated the index.
+
+## [2026-12-03] update | Capstone product argument and Phase 2 source check
+
+* Added the [product-argument change map and owner decisions](../capstone/source/review-2026-12-03.md). Reworked the 13-slide custom show around stakes, users, options, earned autonomy, GBP value/cost and a bounded pilot; preserved 56 physical pages and fixed navigation.
+* Updated the source guide, working-set and pitch indexes, timed script, Q&A and demo runbook. The demo ends at the home's owned next action; a missing blocked-grant aggregate uses a count-free fallback. No new aggregate, rehearsal or housing benefit is claimed.
+* Added a [reviewed regulatory update](./regulatory/README.md#reviewed-update-phase-2-commencement-2026-12-03): MHCLG confirms Phase 2 commencement on 30 November. The supplied parliamentary statement returned HTTP 403. Immutable snapshots and live rules are unchanged; Legal approval remains required.

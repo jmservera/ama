@@ -1,16 +1,17 @@
 ---
 title: Capstone Authoring Source
 description: Complete native-template and JSON editing contract, retained media and technology-decision evidence
-ms.date: 2026-12-02
+ms.date: 2026-12-03
 ---
 
 ## Source Authority
 
 The current source is schema 3 with 56 slide records. It restores B28 to the
 reproducible builder and defines the native "Demo-first pitch" custom show.
-The delivered pitch starts the employee-site demo at 00:30, returns to slides
-at 02:20 and finishes the prepared story at 13:00, leaving 2:00 inside a
-15-minute slot. The demo is included, not a separate allowance.
+The legacy show name is retained, but the business argument now comes first.
+Its 13 slides start the employee-site demo at 02:55, return to slides at 04:45
+and finish planned content at 12:30. A 0:30 buffer and at least 2:00 for
+questions complete the working 15-minute allocation, pending confirmation.
 
 The [speaker script](../pitch/speaker-script.md) is generated from
 `presentation_route.steps` and embeds the entire
@@ -22,22 +23,28 @@ historical full-deck reference, not the operative short pitch.
 Physical pages and all original action destinations stay fixed. B28 is appended
 at page 56 using baseline part 54; it has its own slide/notes relationships,
 count/title metadata and copied fixed navigation. It is in the custom show
-before S18 but is not a new clickable entry on the dense legacy QX index.
+after the controls page but is not a new clickable entry on the dense legacy QX index.
 Use its direct page number or the custom show. Do not edit the generated PPTX
 to add it again.
 
-The [1 December review](./review-2026-12-01.md) records the current CxO story,
+The [3 December review](./review-2026-12-03.md) owns the current change map,
+GBP arithmetic, evidence checks, pilot placeholders and validation limits.
+The [1 December review](./review-2026-12-01.md) records the earlier CxO story,
 fresh GitHub denominators, actual model bindings, public arXiv status and
 Foundry conversation finale. S13/page 15 is now the main-route agent
 architecture: it reuses a native page without moving any physical target.
-The 2 December AI grounding update keeps the 56 pages and the 15-minute
+The 2 December AI grounding update kept the 56 pages and the 15-minute
 budget. S13/page 15 now draws the five runtime agents, their task helpers, the
 law store grounding and the other information sources as native shapes (no new
-media); S15/page 17 adds the Foundry evaluation result (21 of 30, 70 percent,
-one corpus) and S21/page 25 lists the gates the demo profile bypasses as
-customer decisions. The editable Mermaid source and text equivalent are in
+media). In that revision, S15/page 17 carried the Foundry evaluation result
+(21 of 30, 70 percent, one corpus), and S21/page 25 listed the demo-bypassed
+gates. The current route moves those qualifications to pages 9 and 27 and
+repurposes pages 17 and 25 for the autonomy ladder and pilot contract.
+The editable Mermaid source and text equivalent are in
 [agent graph](./diagrams/agents/text-equivalent.md). Route seconds moved from
-S06, S08, S09, S11, S14, S19 and B28 to S13, S15 and S21 and still total 670.
+S06, S08, S09, S11, S14, S19 and B28 to S13, S15 and S21 in that earlier plan.
+Its 670 narration seconds are superseded by 640 narration + 110 demo seconds,
+then the buffer and questions above.
 The [27 November review](./review-2026-11-27.md) retains history coverage,
 current-source versus dated-live evidence, the full assessment challenge and
 validation limits. No architecture, deployment, model or financial authority
@@ -63,18 +70,18 @@ never an implicit fallback input. A complete rebuild needs the native baseline,
 JSON, catalog, all referenced media and both scripts above. The old 18-slide
 authoring inventory does not recreate the current deck.
 
-The custom show has nineteen slides. B28 covers the full illustrative Azure
-envelope, including model use, for a 12 hour, 5 day uptime window with one
-replica per app (2 December 2026 recost: USD 465 low, 1,421 high, 335
-persistent), per-home cost at 15,600 and 31,200 homes, and a service table with
-cost-lowering levers and trade-offs; B27 follows with a separate proposed budget
-policy before the preserved S18 inference scenario. Neither alters the six
-protected financial calculations. The cost-model hash is recorded in the delivery
+Page 56 now compares an illustrative GBP 9.6k-17.9k annual technology
+scenario with conditional grant claim equivalents. It assumes 20 tasks per
+home per year across 15,600 homes and excludes the platform's existing model
+allowance before adding inference. Full pilot cost is an explicit placeholder.
+Detailed platform and model-policy evidence remains in the source model and
+on pages 6 and 55. The cost-model hash is recorded in the delivery
 receipt and its arithmetic/pool allocation is checked against the slide source.
 `delivery_snapshot` freezes the repository-wide 1 December GitHub counts and
 their SHA/time scope; S06 displays those counts rather than mixing them with
-a stale Project 7 board. The two demo cuts end with a matched Foundry
-conversation; signed-in portal selection and rehearsal remain separate checks.
+a stale Project 7 board. Those activity counts are now appendix depth.
+The two demo cuts return from a brief Foundry receipt to the owned action;
+signed-in portal selection and rehearsal remain separate checks.
 
 The owner-requested `azure_cost_summary` marker on S05 permits only two fixed,
 source-derived text additions and an appended planning note on physical page 6.
@@ -82,6 +89,13 @@ The original financial shapes, arithmetic and notes stay intact. The builder
 rejects arbitrary elements, replacements, images or revised financial notes on
 that page; the receipt reports the approved additive page separately rather
 than claiming all six financial pages are byte-identical.
+
+The fixed `audience_copy_revision` additionally translates visible historical
+USD amounts at GBP 1 = USD 1.3028 (BoE table for 1 December, checked 3 December)
+and removes internal identifiers from audience copy. Source notes retain the
+original figures and units. Geometry, actions and original financial inputs
+remain protected; the verifier compares against this explicit display-only
+transformation rather than claiming unchanged visible currency.
 
 `appendix_route` owns the separate six-minute "Discovery and UK sovereignty"
 custom show and its timed SAY text. The default remains "Demo-first pitch".

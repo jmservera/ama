@@ -1,8 +1,9 @@
 {
-  "source_as_of": "2026-12-02",
-  "status": "partial",
-  "revision": "2 December AI grounding update: S13 agent, helper, law store and information-source graph (native shapes), S15 Foundry evaluation result, S21 demo-bypassed gate decisions and AI-forward runbook, route still 670 s. Prior: CxO product refresh: 19-slide main custom show, agent/task/model architecture at S13, fresh repository delivery snapshot, public arXiv result and Foundry conversation finale. All 56 physical pages and fixed destinations retained.",
-  "status_limit": "2 December (cost update): Linux pwsh Build and LibreOffice render_preview only; the delivered PDF is a LibreOffice render (56 pages, fixed jumps verified), not a native PowerPoint export, and the native PowerPoint COM Render, Verify and the native/pdf fields below were not repeated, so they describe the earlier native run. Earlier text follows. Fresh native Build/Verify/Render and local guards; prepared, not rehearsed or human-accepted. Changed native pages have no revised-frame warnings except S09's inherited footer-style measurement (15.6 pt vs 14.4 available; all visible text inspected). 26 other source-revised and 178 inherited warnings remain. Retained diagram provenance failures are not repaired. Fresh signed-in Foundry selection, projector/keyboard/real AT, independent exact-head review and hosted CI were not performed. No push or operational change.",
+  "source_as_of": "2026-12-03",
+  "status": "local-package-and-native-render-verified",
+  "revision": "Product argument before demo; 13-slide route; earned autonomy; GBP value/cost; bounded pilot and reversal test.",
+  "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements.",
+  "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
     "slides": 56,
@@ -106,11 +107,16 @@
       "ppt/slides/_rels/slide56.xml.rels",
       "ppt/slides/slide1.xml",
       "ppt/slides/slide10.xml",
+      "ppt/slides/slide11.xml",
       "ppt/slides/slide12.xml",
       "ppt/slides/slide13.xml",
       "ppt/slides/slide14.xml",
       "ppt/slides/slide15.xml",
       "ppt/slides/slide16.xml",
+      "ppt/slides/slide17.xml",
+      "ppt/slides/slide18.xml",
+      "ppt/slides/slide19.xml",
+      "ppt/slides/slide2.xml",
       "ppt/slides/slide20.xml",
       "ppt/slides/slide21.xml",
       "ppt/slides/slide22.xml",
@@ -132,6 +138,7 @@
       "ppt/slides/slide37.xml",
       "ppt/slides/slide38.xml",
       "ppt/slides/slide39.xml",
+      "ppt/slides/slide4.xml",
       "ppt/slides/slide40.xml",
       "ppt/slides/slide41.xml",
       "ppt/slides/slide42.xml",
@@ -142,6 +149,7 @@
       "ppt/slides/slide47.xml",
       "ppt/slides/slide48.xml",
       "ppt/slides/slide49.xml",
+      "ppt/slides/slide5.xml",
       "ppt/slides/slide50.xml",
       "ppt/slides/slide51.xml",
       "ppt/slides/slide52.xml",
@@ -169,98 +177,126 @@
       "steps": [
         {
           "code": "S01",
-          "seconds": 20,
-          "say": "For Zava North Homes, the next home cannot wait for another spreadsheet handoff. Our fictional not-for-profit has 60,000 homes. I recommend a shared workflow with accountable people and task-specific AI. Here is the product."
+          "seconds": 15,
+          "say": "Zava North Homes has 60,000 homes and a retrofit programme that is behind plan. I recommend a shared workflow with bounded AI, tested against the same workflow without AI."
+        },
+        {
+          "code": "S02",
+          "seconds": 45,
+          "say": "On 30 November, Awaab's Law expanded in England to significant excess cold and other hazards. Investigate within ten working days of awareness; if a significant hazard is confirmed, safety work is due within five working days of investigation end. Emergencies keep the twenty-four-hour rule. The retained scenario has 15,600 homes below EPC C and needs 88 accepted homes a week over 41 months. It puts a 95-million-pound works benchmark beside 47.4 million pounds of conditional grant potential. The brief says missed EPC deadlines risk borrowing capacity of hundreds of millions. Those are stakes, not benefits already delivered. Retrofit and hazard response share evidence, but an EPC rating never proves a hazard is safe."
+        },
+        {
+          "code": "S04",
+          "seconds": 60,
+          "say": "Homes stall when evidence and responsibility move between teams. The employee needs to know what is missing, who owns the next action and when it is due. The resident needs a clear update and a choice they can change, with phone, letters and officer help still available. A missing consent document is not a refusal, and silence is never agreement. Our North Star is accepted homes per week: independent quality acceptance and resident handover, not starts or draft approvals. To understand why that number moves, track time from a flag to an owned action, rework, statutory hazard timeliness and grant evidence completeness. The programme target is 88; the pilot must establish the baseline and the contribution of the software."
+        },
+        {
+          "code": "B01",
+          "seconds": 45,
+          "say": "There are three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that same workflow. I recommend the third for a pilot because language-heavy evidence reading and drafting are plausible bottlenecks. Predictable checks remain rules. Extra surveyor, contractor or review capacity may still be necessary. We compare the same accepted outcomes and count checking and correction effort. If rules and workflow match AI on those outcomes, we keep the simpler route and report the negative AI finding. The software has to earn its place."
         },
         {
           "code": "S22",
           "seconds": 10,
-          "say": "This is synthetic data. Follow the missing evidence, the next owner and, at the end, the conversation's AI usage."
-        },
-        {
-          "code": "S04",
-          "seconds": 35,
-          "say": "The product turns a fragmented handoff into visible work: what is missing, who owns it and what can happen next. That serves a not-for-profit mission: safer homes and responsible use of funds. Design evidence, funding, capacity and the resident's choice still have to agree. Our value test is less total handling and rework per accepted next action, not more generated text."
-        },
-        {
-          "code": "S12",
-          "seconds": 35,
-          "say": "Residents need a clear next step and a choice they can change. Optional digital access sits beside phone, letters and officer help. AI record use, sensor sharing and consent to particular works are different choices. Desk research and role-agent exercises shaped this design; they were not resident interviews. We now need to test comprehension and effort with people using the service."
-        },
-        {
-          "code": "S08",
-          "seconds": 45,
-          "say": "We considered rules-only process improvement, a shared workflow with bounded AI, and wider automation. I chose the middle path. Rules own predictable checks; models help interpret and prepare evidence. It gives us an inspectable alternative to handing the programme to one general-purpose chatbot. The original brief already reserved professional approval and resident choice. Fuller assessment and funding drafts, and automated coordination actions, remain scope to prove. Quality can flag a concern, never accept its own work."
-        },
-        {
-          "code": "S11",
-          "seconds": 35,
-          "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. Container Apps avoids the cluster operations that AKS would add here. Split workers when measured load or recovery needs justify it. Sixty thousand homes is the case scale, not a concurrency result. If a home's sensor data is too thin, too old or declined by the resident, we ignore it and staff review by hand."
+          "say": "This is synthetic data. Follow the portfolio bottleneck to one home, the cited evidence and its owned next action."
         },
         {
           "code": "S13",
-          "seconds": 50,
-          "say": "The brief's five agents are business responsibilities. We split the software underneath them: employee and resident assistants provide different entry points, selected specialists get limited case context, and task helpers read a document or prepare a draft. That makes each contract easier to test and limits what a failure can affect. Rules handle ranking and known checks with no model call. Decision 1.1 handles bounded semantic yes-or-no document checks and returns a probability. A standard language model reads, explains and drafts. Coding and research agents built the product; they are not extra runtime decision-makers. More agents does not mean more authority or a model call for every step."
-        },
-        {
-          "code": "S11A",
-          "seconds": 35,
-          "say": "Sensors enter validated SQL history through the receiving chain. For real data, our proposed boundary is UK application, storage and Standard-model inference. This retained drawing also includes Global and Sweden options; it doesn't prove a UK-only deployment. Identity, provider access and backups need separate review. Legal and the Data Protection Officer must approve real-data processing. A UK-only model choice needs its own quota, quality and lifecycle evidence."
+          "seconds": 45,
+          "say": "Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works."
         },
         {
           "code": "S15",
-          "seconds": 40,
-          "say": "Responsible AI needs a named reviewer with evidence, competence and time to correct or reject before anything affects a resident. Models cannot consent, diagnose hazards, commit funding or accept works. An unsupported answer can be withheld, and ordinary case work remains available. Fairness, critical errors and reviewer effectiveness are release criteria. The synthetic demo proves neither production readiness nor operational RAI acceptance."
+          "seconds": 45,
+          "say": "Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work."
         },
         {
           "code": "S17",
-          "seconds": 35,
-          "say": "UK GDPR needs more than UK hosting: lawful purpose, minimal case-scoped data, approved retention and rights handling. A data-protection impact assessment addresses likely high-risk processing; health data needs an additional legal condition. Works consent is separate. Legal and the DPO must approve real-data processing. A human owns each consequential decision and the resident keeps a route to challenge it."
+          "seconds": 75,
+          "say": "The shared service keeps consequential decisions with people. Entra establishes identity, and API role and case checks decide what each person may see or change. Models receive only permitted evidence under finite task limits. Documents are untrusted evidence, never instructions. A competent reviewer needs the source, enough time to check it, and the ability to correct or reject before anything affects a resident. We test reviewer effectiveness rather than count approval clicks. UK GDPR also needs lawful purpose, minimal data, retention and rights handling. Health data needs an additional legal condition, and a DPIA addresses high-risk processing. Legal and the Data Protection Officer must approve real-data use. Works consent is separate. Our proposed boundary is UK application, storage and Standard-model inference. Global and Sweden demo options do not prove UK-only processing; identity, provider access and backups need separate checks. If assistance fails, owned manual work continues. Hazard reports go straight to the human safety service."
         },
         {
           "code": "B28",
-          "seconds": 45,
-          "say": "Tokens are only part of the bill. Identified persistent services cost about USD 335 monthly. With compute, storage, logs, security and AI, the dated illustrative Azure envelope is USD 435-1,260. A UK-only model choice needs repricing. Provisioned SQL and scheduled jobs remain when apps sleep; temporary QA databases and human work are extra. The measured synthetic AI batch used 2,522 tokens, but we lack the accepted-outcome denominator. This is planning, not an invoice or maximum bill."
-        },
-        {
-          "code": "B27",
-          "seconds": 40,
-          "say": "Protect business work from chat demand. This illustrative USD 50 monthly policy reserves twenty for recommendations, ten for document judging and twenty for chat, with daily limits. Chat cannot borrow the protected business allocations. Task-fit routing comes before price: rules use no model; document decisions and narrative drafting have different contracts. Unknown liability, safety or aggregate holds can stop all model work. Configure and test these allocations; they are not live spending authority."
-        },
-        {
-          "code": "S18",
-          "seconds": 20,
-          "say": "The older forty-four-cent-per-home figure is an inference-only scenario, not today's full cost or a saving. Works and conditional grants are in pounds; technology is in dollars. We need an accepted-outcome denominator and approved exchange rate before claiming a return."
+          "seconds": 75,
+          "say": "Here is the value test in pounds. The public-rate platform scenario, excluding its small existing AI allowance to avoid double counting, is about 4,300 to 12,600 pounds a year. If each of 15,600 homes needs twenty tasks a year, the retained inference scenario adds about 5,300 pounds. That gives roughly 9,600 to 17,900 pounds in annual technology cost, before integration, people and assurance. The exchange rate is the Bank of England table for 1 December: one pound equals 1.3028 dollars. These are translated planning figures, and a UK-only model needs repricing. At the conditional 3,041-pound grant benchmark, four to six additional successful claims would cover technology alone. We have not shown that the software creates those claims. The 47.4-million-pound grant potential and 95-million-pound works benchmark are programme context, not annual return. Finance must price the whole pilot and measure incremental claims against the comparator; borrowing capacity is not cash to add to that calculation."
         },
         {
           "code": "S14",
-          "seconds": 35,
-          "say": "Adoption must reduce work rather than create another system to maintain. Existing file tooling previews declared spreadsheets, preserves row lineage and quarantines conflicts; familiar exports support comparison. That is not a completed web import or housing-system integration. Start with one agreed mapping and reconciliation. Include the effort displaced onto colleagues, residents and contractors when measuring value."
+          "seconds": 90,
+          "say": "Now, keep the shared workflow and start with a declared spreadsheet mapping. Existing file tooling preserves row lineage and quarantines conflicts; the web import journey still needs acceptance. Agree who owns each field and reconcile the first scheme before expanding. Measure the employee effort as well as the cases moved. Next, integrate the housing and repairs systems so the workflow stops creating duplicate administration. Define the authoritative record, event contracts, failure handling and manual recovery before adding connectors. Then step up autonomy one task at a time, using the evidence on the ladder. A booking needs more than a good draft: capacity, preferences, confirmation and a way to undo it. Later, compare SQL views and ordinary reporting with Fabric and Power BI where cross-home history and shared measures justify them. Agent 365 is a separate oversight option after supported identity, privacy and licensing checks. None is a reason to postpone the current workflow or buy a larger platform now. Each stage must improve accepted homes per week or its input measures at a cost the service can support. Programme and Digital own that sequence; Finance decides whether the next increment is worth funding."
         },
         {
-          "code": "S09",
-          "seconds": 45,
-          "say": "We began with the housing problem, requirements and journey hypotheses. Iteration exposed missing ownership and consent boundaries. A painful rebuild then passed checks while losing usable sign-in: the issue count had hidden an integration failure. We retained that failure and tightened identity, case scope and real-journey checks. Later work added resident choice, sensor evidence, typed document checks and conversation traces. Research, Plan and Implement records explain those choices. The milestone is a usable, inspectable next action, not the volume of code produced."
-        },
-        {
-          "code": "S06",
-          "seconds": 35,
-          "say": "I refreshed GitHub this morning: 387 repository issues, 285 completed, 93 open and nine not planned. There are 2,239 merged pull requests. The counters include research, correction, dependency and documentation work. They show the breadth of delivery, not 285 proven features or a housing benefit. The product evidence remains the journey, its controls and the outcomes we can reproduce."
-        },
-        {
-          "code": "S19",
-          "seconds": 30,
-          "say": "That failure led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: it is not a universal productivity result. For this product, test the journey people actually use."
+          "code": "S08",
+          "seconds": 60,
+          "say": "This slide holds the evidence boundary. We know that the synthetic workflow and dated task and trace results exist. The grounding evaluation reached 21 of 30 after seven tuning runs on one corpus; that is rubric fit, not independent legal accuracy. We assume the retained 15,600-home scenario, the works and conditional grant benchmarks, and the annual task frequency used for cost. None is a measured company outcome. The pilot must prove incremental accepted homes, total effort, grant evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data, professional and operational acceptance are separate decisions. The public preprint, Everything but the Software, found that passing engineering checks did not guarantee a usable product; its coding study does not establish housing benefits."
         },
         {
           "code": "S21",
-          "seconds": 50,
-          "say": "My recommendation is one bounded validation of the same-home journey before expanding authority. Programme owns scope; Finance, Quality, Engagement and Digital supply their review evidence. Compare the workflow with and without AI on accepted outcomes, total handling effort, critical misses, recovery and full cost. Keep the simpler route if AI loses. Finish the requested task breadth first. Fabric, richer context and enterprise agent oversight remain options for an evidenced need. Agree owners and the review point now; return with a costed plan for separate approval."
+          "seconds": 60,
+          "say": "I am asking you to sponsor a bounded same-home pilot. Agree the number of homes in one scheme or area, the duration, an all-in pound cost including review effort, and a decision date. Those fields remain placeholders until you choose them. Programme, Finance, Quality, Resident Engagement and Digital each need an accountable owner. Before starting, agree the improvement threshold for accepted homes per week and the four input measures against the same workflow without AI. Protect quality, statutory response and resident choice as stop conditions. If rules match accepted outcomes after the full review effort is counted, retain the simpler route and publish the negative AI finding. The 88-home weekly target is the programme destination; the pilot is a test of contribution, not a promise to reach it in one scheme."
         },
         {
           "code": "S23",
-          "seconds": 30,
-          "say": "Zava Forward gives each home a visible next action, with evidence, an accountable person and inspectable AI use. I am asking you to back the next validation decision, not an unmeasured savings claim. If the service reduces total effort without weakening quality or resident choice, we have a basis to expand. If it does not, we change the product."
+          "seconds": 15,
+          "say": "Sponsor that pilot, resolve the release and control decisions before activation, and return on the agreed date for go, change or stop. Is there a condition you would change before sponsoring it?"
+        }
+      ],
+      "buffer_seconds": 30,
+      "qa_prep": [
+        {
+          "question": "Why not hire more people?",
+          "answer": "Your challenge is whether staffing would remove the bottleneck more directly. It may: physical delivery and review capacity remain constraints. Test process improvement first and price extra capacity alongside the workflow. Keep AI only if it improves accepted outcomes after review effort.",
+          "reference": "Page 29: three options."
+        },
+        {
+          "question": "Why not Copilot Studio, Dynamics or a housing product?",
+          "answer": "You are asking why custom software is justified. This demonstrator tests case authority, evidence and resident-choice contracts; it is not a procurement result. Compare configuration in the existing housing system, Dynamics or Copilot Studio on those same contracts, integration, recovery, licensing and whole-service cost. Buy or configure if that meets them more cheaply. Digital and Procurement own that fit-gap appraisal.",
+          "reference": "Pages 29-30: options and integration. No vendor bake-off performed."
+        },
+        {
+          "question": "Does it replace the housing system?",
+          "answer": "You want to avoid another system of record. Integrate first: agree authoritative fields, identities and reconciliation with housing and repairs. A connector or replacement needs discovery and approval; this demo proves neither.",
+          "reference": "Page 30."
+        },
+        {
+          "question": "Will it double delivery and capture GBP 40m?",
+          "answer": "You are asking whether the brief's ambition is proven. It is not. Accepted handovers depend on surveys, contractors, consent, quality and cash as well as administration. Finance must verify eligible claims and measure incremental grant capture; 47.4 million pounds is a conditional scenario, not an award.",
+          "reference": "Pages 36-37."
+        },
+        {
+          "question": "Can it scale beyond 60,000 homes?",
+          "answer": "You are asking about concurrency and throughput, not stored-home count. Sixty thousand is the case scale. I do not have a production capacity result. Digital must load-test peak users, evidence volumes, SQL contention and worker queues, then split workers or resize the bottleneck against measured latency and recovery targets.",
+          "reference": "Page 38: architecture; performance remains unmeasured."
+        },
+        {
+          "question": "What fails and how does it recover?",
+          "answer": "Your concern is service continuity when AI or Azure fails. A failed or withheld answer cannot approve a case; the owned manual and independent safety routes remain. Use correlated traces to diagnose task failure and a controlled rollback for a bad image. Restart evidence is narrower than a tested restore: a full recovery drill remains a release requirement.",
+          "reference": "Page 44."
+        },
+        {
+          "question": "Why Container Apps rather than AKS?",
+          "answer": "You are asking what cluster control would buy us. Container Apps fits the current HTTP service and bounded workers without operating Kubernetes. Choose AKS if a measured networking, scheduling or runtime requirement needs that control and justifies its operating cost. Home count alone does not establish that need.",
+          "reference": "Pages 12 and 38."
+        },
+        {
+          "question": "Can data leave the UK?",
+          "answer": "You want the actual processing boundary, not the endpoint address. The demo retains Global and Sweden options. The proposed real-data target is UK application, storage and Standard-model inference, with identity, provider access, monitoring and backups checked separately. Legal and the DPO must approve the data map and terms.",
+          "reference": "Page 50."
+        },
+        {
+          "question": "What happens to a prompt-injection document?",
+          "answer": "Your concern is that an evidence file could instruct the model to approve funding. Documents are untrusted data; model output has no grant-approval authority and still faces source and human checks. I would only show the planted-instruction example after a passing scoped dry run. That dry run has not been performed for this revision.",
+          "reference": "Page 49; runbook conditional backup."
+        },
+        {
+          "question": "Is it really agentic?",
+          "answer": "You are challenging the gap between automatic preparation and autonomous action. That distinction is fair. Specialists prepare bounded proposals; deterministic workflow owns state and people own consequential decisions. Some requested level three task breadth is incomplete; Quality has a source-coded proactive flag contract, not demonstrated autonomous acceptance. The ladder names the evidence needed to expand authority.",
+          "reference": "Pages 31 and 42."
+        },
+        {
+          "question": "What do you not know yet?",
+          "answer": "I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.",
+          "reference": "Page 9: know / assume / prove; page 25: pilot parameters."
         }
       ]
     },
@@ -287,343 +323,67 @@
       37
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "9e614a044ae3cd92b2a19ba8bec6024a1d6a9e1190900aec6e5592f23bed05ca",
+    "candidate_sha256": "b7b0496379f987ef29264aa2b3ba55056f2f71d3eeab243d544eea5f9f73ea8c",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "3aa2cbc3f1e34714b0cf720d2f60ecf30dbb18b27e84325096cec1bcc6854b22",
+    "manifest_sha256": "4e527c7fbb56b1d1919a2b3f09dcc5b11c8885ee371137e1ba60c7b7796c3c03",
     "asset_catalog_sha256": "99b7987c8ee85df04298e99f1da3d172436e81b105db100609d2ff1d5255088c",
-    "builder_sha256": "462582ea74a5951708d69ce7d697fb7b9f0f53defe4525bb2533eb27172efe37",
+    "builder_sha256": "887f6710f24ca3cf173d48d8f269eec203c2ebbba74fbfbcb42e3ca2d2a13a24",
     "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068"
   },
   "source_verification": {
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "native_shape_checks": 32,
-    "insertion_refusal_mutations": 6,
-    "pitch_refusal_mutations": 8,
-    "optional_appendix_refusal_mutations": 6,
-    "legacy_schema_2_insertion_compatibility": "pass",
-    "original_notes_preserved": true,
-    "all_existing_slide_ids_sections_and_fixed_targets_preserved": true,
-    "protected_cost_number_geometry_note_and_unapproved_status_mutations_refused": true,
-    "cost_financial_evidence_preserved": true,
-    "preview_regressions_passed": 10,
-    "azure_cost_model_sha256": "19ebc53e0aa093f72d6b15b740de0c03c865058e9e81ab7fd0bafcf0912e6b05",
-    "public_rate_readback": "not rerun; 27 November cost scenario and original evidence retained without a current-price claim",
-    "pitch_document_tests_status": "pass",
-    "pitch_document_tests_passed": 21,
-    "complete_embedded_runbook_parity": "pass",
-    "full_cost_arithmetic_and_priority_allocation": "pass",
-    "canonical_source_and_exact_delivery_hash_checks": "pass",
-    "added_local_links_and_fragments_checked": 45,
-    "slide_say_allocations_at_most_130_words_per_minute": true,
-    "all_six_protected_slide_and_note_pairs_byte_identical_to_research_base": true,
-    "research_base_sha": "32bbdcc56de4af354f780367d0f59839e2de73aa",
-    "ruff_check": "pass",
-    "diagram_source_checks": {
-      "status": "not_rerun",
-      "historical_status": "fail",
-      "reference": "docs/capstone/source/README.md, 16 November exact-HEAD controls",
-      "limit": "Retained drawing metadata/generator failures are neither repaired nor promoted to passing evidence."
-    },
-    "windows_execution": "Unchanged RemoteSigned policy. Builder/helper copied byte-for-byte to task-local Windows storage. Guard copies changed only helper/builder import locations; test assertions and repository inputs unchanged. First guard attempt refused the UNC helper; corrected local imports then passed."
+    "azure_cost_model_sha256": "19ebc53e0aa093f72d6b15b740de0c03c865058e9e81ab7fd0bafcf0912e6b05"
   },
-  "pdf_navigation": {
-    "slides": 56,
-    "fixed_slide_jumps": 111,
-    "all_destinations_and_hit_regions_verified": true,
-    "unambiguous_hit_regions": true,
-    "text_extraction_checked_pages": [
-      7,
-      15,
-      23,
-      25,
-      26,
-      32
-    ],
-    "all_checked_text_present": true,
-    "renderer": "Microsoft PowerPoint 16.0 COM; existing PyMuPDF link reconstruction/readback",
-    "raw_native_pdf_sha256": "8499975e48d99bd235a3c5b991b9b8ba15dce5e7d88a91e39ef0d41c008359ea",
-    "delivered_pdf_sha256": "4d1a0cadf960a7ef571aa605cdfcbfd9d218af49d21df81c92fb089e81795e8e"
-  },
-  "native": {
-    "status": "render_pass_with_disclosed_bound_warnings",
-    "renderer": "Microsoft PowerPoint 16.0 COM",
-    "slides": 56,
-    "candidate_sha256": "9e614a044ae3cd92b2a19ba8bec6024a1d6a9e1190900aec6e5592f23bed05ca",
-    "render_size": [
-      1600,
-      900
-    ],
-    "focused_pages": [
-      7,
-      10,
-      15,
-      23,
-      25,
-      26,
-      32
-    ],
-    "focused_revised_frames": 96,
-    "focused_revised_bound_warnings": 1,
-    "focused_warnings": [
-      {
-        "slide": 10,
-        "name": "Footer sources",
-        "text": "Sources: retained log/RPI records; PRs #2, #65, #68, #2622, #2672. Exact scope in notes.\r ",
-        "bound_height": 15.6,
-        "available_height": 14.40000057220459,
-        "bound_width": 482.62503,
-        "available_width": 812.3999881744385,
-        "overflow": true,
-        "revised": true
-      }
-    ],
-    "other_source_revised_bound_warnings": 26,
-    "inherited_bound_warnings": 178,
-    "progress_counter_bounds": [
-      {
-        "slide": 7,
-        "name": "Story-7-count-0",
-        "text": "2223",
-        "bound_height": 46.90504,
-        "available_height": 50.40000009536743,
-        "bound_width": 100.12504,
-        "available_width": 103.67999744415283,
-        "overflow": false,
-        "revised": true
-      },
-      {
-        "slide": 7,
-        "name": "Story-7-count-1",
-        "text": "2239",
-        "bound_height": 46.90504,
-        "available_height": 50.40000009536743,
-        "bound_width": 100.12504,
-        "available_width": 103.67999744415283,
-        "overflow": false,
-        "revised": true
-      },
-      {
-        "slide": 7,
-        "name": "Story-7-count-2",
-        "text": "387",
-        "bound_height": 46.90504,
-        "available_height": 50.40000009536743,
-        "bound_width": 77.87504,
-        "available_width": 103.67999744415283,
-        "overflow": false,
-        "revised": true
-      },
-      {
-        "slide": 7,
-        "name": "Story-7-count-3",
-        "text": "285",
-        "bound_height": 46.90504,
-        "available_height": 50.40000009536743,
-        "bound_width": 77.87504,
-        "available_width": 103.67999744415283,
-        "overflow": false,
-        "revised": true
-      },
-      {
-        "slide": 7,
-        "name": "Story-7-count-4",
-        "text": "93",
-        "bound_height": 46.90504,
-        "available_height": 50.40000009536743,
-        "bound_width": 55.62504,
-        "available_width": 103.67999744415283,
-        "overflow": false,
-        "revised": true
-      },
-      {
-        "slide": 7,
-        "name": "Story-7-count-5",
-        "text": "9",
-        "bound_height": 46.90504,
-        "available_height": 50.40000009536743,
-        "bound_width": 33.37504,
-        "available_width": 103.67999744415283,
-        "overflow": false,
-        "revised": true
-      },
-      {
-        "slide": 7,
-        "name": "Story-7-count-6",
-        "text": "45",
-        "bound_height": 46.90504,
-        "available_height": 50.40000009536743,
-        "bound_width": 55.62504,
-        "available_width": 103.67999744415283,
-        "overflow": false,
-        "revised": true
-      },
-      {
-        "slide": 7,
-        "name": "Story-7-count-7",
-        "text": "1",
-        "bound_height": 46.90504,
-        "available_height": 50.40000009536743,
-        "bound_width": 33.37504,
-        "available_width": 103.67999744415283,
-        "overflow": false,
-        "revised": true
-      }
-    ],
-    "visual_inspection": "Changed visible pages 7,10,15,23,25,26,32 inspected at 1600x900; final refined 10/15/23 checked again. First render's new frame overflows corrected; S09 footer retains an inherited style-bound warning with all visible text present.",
-    "human_acceptance": false,
-    "keyboard_projector_and_real_AT": "not_run"
+  "native_render": {
+    "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
+    "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
+    "candidate_sha256": "b7b0496379f987ef29264aa2b3ba55056f2f71d3eeab243d544eea5f9f73ea8c",
+    "pdf_sha256": "efa56d52cef1d16af4a26fd70d080b53d9c9210ce418e0ead24bf8add0565b6c",
+    "pages": 56,
+    "new_or_revised_text_fit_flags_on_changed_pages": 0,
+    "retained_text_bounds_warnings_elsewhere": 147,
+    "visual_review": "All 56 pages inspected as native contact sheets; changed pages re-inspected after corrections. No new overlap found. Not projector, keyboard, screen-reader or accessibility acceptance.",
+    "internal_pdf_jumps": 111,
+    "all_pdf_jump_destinations_match_pptx": true,
+    "human_acceptance": false
   },
   "pitch": {
-    "custom_show": "Demo-first pitch",
-    "codes": [
-      "S01",
-      "S22",
-      "S04",
-      "S12",
-      "S08",
-      "S11",
-      "S13",
-      "S11A",
-      "S15",
-      "S17",
-      "B28",
-      "B27",
-      "S18",
-      "S14",
-      "S09",
-      "S06",
-      "S19",
-      "S21",
-      "S23"
+    "runbook_sha256": "1adde977eb47b904b9a0142e8d948b7e5826f93a09675e0585184facce5042b2",
+    "script_sha256": "e2e44fdda41ad18d20c0145da0e59b0dc9cb6bedb7c568069f72099060ac139b",
+    "question_bank_sha256": "caeb75991d1a7d4a6db7701c64e6e62173935d0a2eda0e04cd5c15e279d6c9e0",
+    "route_name": "Demo-first pitch",
+    "physical_pages": [
+      1,
+      2,
+      4,
+      29,
+      26,
+      15,
+      17,
+      21,
+      56,
+      16,
+      9,
+      25,
+      27
     ],
-    "slot_seconds": 900,
-    "prepared_seconds": 780,
+    "planned_content_seconds": 750,
+    "delivery_buffer_seconds": 30,
+    "question_reserve_seconds": 120,
     "demo_seconds": 110,
-    "reserve_seconds": 120,
-    "demo_window": "00:30-02:20",
-    "question_reserve": "13:00-15:00",
-    "speaker_script_sha256": "6e27ed6548fd69f99fe28e18d1cd5230d5b9182e171f8924fb9a5e4acda116cd",
-    "questions_and_answers_sha256": "b0c9bb0c2ce78a2af5b4e78dc509c958b02c3d80ad952d77cdfef1626dec6e15",
-    "runbook_sha256": "c8180fd3ce36a00f5af91079e57e51e6b2841b9d6530c658bed5068fe0e9ddee",
-    "rehearsal_performed": false,
-    "current_review": "docs/capstone/source/review-2026-12-01.md",
-    "runbook_refresh": {
-      "date": "2026-12-01",
-      "scope": "Focused presentation/documentation and targeted authoring regressions; no app/infra/SQL/security/dependency/gate changes.",
-      "extended_demo_seconds": 720,
-      "extended_reserve_seconds": 120,
-      "extended_route_requires_separate_confirmed_slot": true,
-      "panel_final_foundry_window": "01:20-01:50",
-      "extended_final_foundry_window": "10:20-12:00",
-      "live_readiness": "Dated model-origin drafts, role restrictions, resident saved/withdrawn sharing, deployed model bindings, Foundry metadata spans and counter recovery recorded in current review; no new inference/full-route run.",
-      "remaining_limits": [
-        "Fresh authenticated Foundry portal selection and exact same-turn visual correlation unperformed; authoring browser reached sign-in.",
-        "Decision 1.1 deployed/direct-client proof is not application/browser proof.",
-        "Source and serving-model trace attributes incomplete; missing usage is Unknown.",
-        "Priority output validation failed in the retained four-attempt pass.",
-        "Rolling counters can block again above 10000 events.",
-        "Full-route rehearsal, human/legal/accessibility acceptance and accepted-outcome full cost remain unproved."
-      ],
-      "independent_review": "not performed",
-      "hosted_ci": "not run; local branch not pushed"
-    },
-    "optional_story": {
-      "name": "Discovery and UK sovereignty",
-      "codes": [
-        "B12",
-        "B06",
-        "B01",
-        "B04",
-        "B10",
-        "B22",
-        "B15"
-      ],
-      "seconds": 360,
-      "requires_additional_confirmed_slot": true,
-      "consumes_primary_reserve": false
-    }
+    "demo_pitch_clock": "02:55-04:45",
+    "slot_seconds": 900,
+    "slot_confirmed": false,
+    "rehearsed": false
   },
-  "merge_main_rebuild": {
-    "main_sha": "c402cafcdc7f4dd78f336330a13c557891947432",
-    "previous_branch_sha": "41246f40f0cc9e06c02d01996913b3d14f1f3509",
-    "conflicts_resolved": [
-      "docs/capstone/source/slides.json",
-      "docs/capstone/pitch/speaker-script.md",
-      "docs/capstone/pitch/questions-and-answers.md",
-      "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx",
-      "docs/capstone/deck/zava-forward-cowork-v2-draft.pdf"
-    ],
-    "source_resolution": "Retained native S06 progress grid instead of main's older text-replacement layout and count-box adjustment. Incorporated main's 1 November 2026 reviewed-update date in S03 notes.",
-    "generated_resolution": "Regenerated both pitch documents and both binary deliveries from the merged source instead of selecting either conflicting output.",
-    "changed_package_members_vs_previous_branch_delivery": [
-      "ppt/notesSlides/notesSlide3.xml"
-    ],
-    "all_56_visible_slide_parts_unchanged": true,
-    "six_protected_slide_and_note_pairs_unchanged": true,
-    "build_runtime": "Task-local Linux PowerShell 7.7.0; official Debian archive SHA-256 verified against Microsoft package metadata.",
-    "native_render": "Direct PowerPoint 16.0 COM commands under unchanged Windows RemoteSigned policy; no unsigned WSL script execution or policy change.",
-    "visual_inspection_pages": [
-      7,
-      13,
-      17
-    ],
-    "focused_tests": "16 pitch-document tests plus 3 subtests; 10 PDF-preview tests; native shape, insertion, protected-cost and exact source-hash guards passed.",
-    "diff_check": "Resolved presentation files passed. The full staged merge retains two pre-existing trailing-whitespace warnings from main in docs/reference/research/issue-1837-live-2026-11-27-c/live-static-probe.txt; unchanged by this task.",
-    "limit": "This rebuild refreshes package, rendering, navigation and pitch evidence only. Historical pricing/source reviews are not new retrievals; no rehearsal, direct assistive-technology test, independent exact-head review or hosted CI was performed."
-  },
-  "publication": {
-    "classification": "focused: presentation and documentation plus related authoring regression assertions; no runtime, infrastructure, SQL, dependency, gate or security-control change",
-    "branch": "docs/cxo-product-pitch",
-    "base": "main",
-    "research_base_sha": "32bbdcc56de4af354f780367d0f59839e2de73aa",
-    "independent_and_hosted_checks": "Not performed. No push authorised or performed."
-  },
-  "historical_runbook_refresh_2026_11_30": {
-    "date": "2026-11-30",
-    "scope": "Focused documentation tier: employee-led walkthrough and generated presenter copy; no application, infrastructure, SQL, gate, dependency-manifest or security-control changes.",
-    "extended_demo_seconds": 720,
-    "extended_reserve_seconds": 120,
-    "extended_route_requires_separate_confirmed_slot": true,
-    "deck_and_manifest_unchanged": true,
-    "existing_builder_verify": "pass; 56 slides and notes verified against the current manifest; presenter copy regenerated with native Linux PowerShell",
-    "focused_local_checks": "pass; 19 capstone pitch-document tests and two historical runbook-cohort regressions; added local Markdown links/fragments and git diff --check",
-    "new_rendering_performed": false,
-    "live_readiness": "partial on revision 0000233; #wf-mode AI/rules switch, queue, progress, map-to-case, Employee assistant decision_rule (0 calls) + azure-openai generation (1 call, 767 tokens) + groundedness withhold (1,504 tokens), HTTP 200 Read with AI derivative guard and Funding template draft, #/ai-observability page + Log Analytics logs, telemetry, resident AI summary/permission and contractor read-only scope/denials checked",
-    "employee_identity_followup": "Existing enabled Aadi Kapoor Programme Manager account confirmed through Azure CLI and interactive sign-in; 133 assigned open cases. Main case ZF-2025-0031 is fifth in his fixed queue, rank 26. Priority comparison, funding draft and Employee assistant checked on 0000233 without saving reviews or mutating access/release controls.",
-    "live_blockers": [
-      "Legacy AI tasks (priority, funding_draft, read_document) report Release admission denied because no active assistant_releases row matches revision 0000233",
-      "read_document also requires synthetic_safe/reviewed_redacted derivative metadata and Coordinator/Grants/Quality Inspector role unless PM is added",
-      "SQL sql-write-lock-busy worker retries slow /api/assistants/proposals (45-58s vs 10s UI timeout) and pushed 24h assistant_events to 18,444 > MAX_CHECKPOINT (10,000), blocking the #/ai-observability counter table",
-      "Resident sensor-sharing save (/demo/sensor-consent) returned HTTP 503 on 2026-11-30; resolved on resident revision 0000039 on 2026-12-01 (opt-in and revert HTTP 200, see issue-2601-live-2026-12-01), one transient busy 503 during a concurrent API deploy",
-      "Historical Decision 1 candidate scoring remains separate from live coded decision_rule and azure-openai paths"
-    ],
-    "independent_review": "not performed",
-    "hosted_ci": "not run for this uncommitted documentation change"
-  },
-  "delivery_snapshot": {
-    "captured_utc": [
-      "2026-12-01T10:28:05Z",
-      "2026-12-01T10:29:07Z"
-    ],
-    "main_sha": "32bbdcc56de4af354f780367d0f59839e2de73aa",
-    "issues": {
-      "total": 387,
-      "completed": 285,
-      "open": 93,
-      "not_planned": 9
+  "checks": {
+    "python_presentation_regressions": {
+      "passed": 25,
+      "failures": 0,
+      "skipped": 0
     },
-    "pull_requests": {
-      "total": 2285,
-      "merged": 2239,
-      "closed_unmerged": 45,
-      "open": 1
-    },
-    "commits": {
-      "reachable": 2273,
-      "non_merge": 2223,
-      "merge": 50
-    },
-    "scope": "Repository-wide sequential REST/search reads and complete local history at pinned main; not a Project 7 board refresh, issue acceptance audit or measured customer benefit."
+    "powershell_guards": "Build/Verify; Test-DeckInsertion (route/GBP/navigation/mutation); Test-CostStatus; Test-NativeShapes (32); Test-SourceHashes",
+    "documentation": "Relative-link and diff review; no repository-wide documentation build exists."
   }
 }
