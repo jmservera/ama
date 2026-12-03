@@ -16234,3 +16234,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2737-live-verify-r324-2026-12-03.md](./research/issue-2737-live-verify-r324-2026-12-03.md) with its evidence folder: live check of the isolation-reason fix (#2774), a staff grounding rerun (1 of 6 against a 2 of 6 baseline), multi-agent and safety question withhold reasons, App Insights spans and a per-criterion table.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2781 demo baseline specification
+
+* Added [demo-baseline.md](../capstone/demo/demo-baseline.md) and the evidence note [issue-2781-live-2026-12-03.md](./research/issue-2781-live-2026-12-03.md) with a read-only probe and result summary.
+* Updated the index and linked the spec from the demo runbook.

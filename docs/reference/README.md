@@ -33,6 +33,10 @@ unperformed live smoke are explicit.
 The pilot covers Employee advisory lenses only;
 specialist-worker quality and broader acceptance remain unmeasured.
 
+The [demo baseline specification](../capstone/demo/demo-baseline.md) (issue 2781)
+lists every entity, field and value the demo must hold on 14 December, with
+its [evidence note](./research/issue-2781-live-2026-12-03.md).
+
 The 2 December AI grounding update to the capstone pitch and demo adds the
 [AI-forward runbook flow](../capstone/demo/runbook.md#ai-forward-flow-on-zf-2025-0031-2-december)
 (law store questions, opening the cited document, the Decision 1.1 gap check,

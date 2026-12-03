@@ -7,6 +7,9 @@ ms.topic: how-to
 
 ## Outcome And Timing
 
+The required starting values for every checked case, the sensor cohort and the
+AI release are in the [demo baseline](./demo-baseline.md).
+
 Follow an employee deciding which home needs attention, finding its missing
 evidence and preparing the next action. Then show how the resident controls
 data use and how the contractor receives a narrower view of the work.
