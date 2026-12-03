@@ -1,0 +1,24 @@
+{
+  "app": "https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io",
+  "synthetic_demo": true,
+  "outcome": "authenticated_callback",
+  "role": "Retrofit Programme Manager",
+  "list_keys": [
+    "as_of",
+    "items",
+    "limit",
+    "next_cursor",
+    "offset",
+    "policy_hash",
+    "policy_version",
+    "ranked_total",
+    "sort",
+    "total"
+  ],
+  "case_count": 8,
+  "case": "ZF-2025-0122",
+  "draft_has_three_parts": false,
+  "send_email_button_count": 0,
+  "draft_first_200_chars": "Dear Mrs Dunn,\n\nWe would like to arrange a visit to 35 Glencoe Avenue to talk through improvements to your home. Please let us know a day and time that suits you.\n\nKind regards,\nCassandra Dunn\nZava No",
+  "draft_length": 209
+}

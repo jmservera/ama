@@ -1931,6 +1931,48 @@ class Store(
             )
         )
 
+    NEEDS_LIMIT = 5
+
+    def _draft_needs(self, c, reason_ok=False):
+        """Case-grounded content for a resident email: our next steps, what the resident may supply, what to ready."""
+        measures = c.get("measures")
+        works = ", ".join(measures) if isinstance(measures, list) else str(measures or "")
+        do = [f"Next step for case {c['id']}: {c['stage']}; waiting on {c['waiting_on']}"]
+        if works:
+            do.append(f"Proposed work: {works}")
+        resident = ["Days and times that suit a visit"]
+        if resident_status(c) == "Not recorded":
+            resident.append("Whether you accept the proposed work" + (f" ({works})" if works else ""))
+        if stock.support_status(c["resident"]) == "Unknown":
+            resident.append("Any support or adjustments you need for visits")
+        missing = [x["kind"] for x in self.checklist(c) if not x["present"]]
+        if "Consent" in missing:
+            resident.append("A signed consent form")
+        prepare = [f"Document needed: {kind}" for kind in missing if kind != "Consent"]
+        prepare += [
+            m["item"]
+            for m in missing_items(c, usable_only=True)
+            if "sign-off" in m["item"] and m["item"] not in prepare
+        ]
+        open_hazards = [h for h in c.get("hazards", []) if not h["released"]]
+        if open_hazards:
+            kinds = sorted({taskqueues.safe_category(h["category"], reason_ok) for h in open_hazards})
+            prepare.append("Open safety issues to resolve first: " + ", ".join(kinds))
+        prepare.append("Access arrangements agreed with the resident")
+        n = self.NEEDS_LIMIT
+        return dict(do=do[:n], resident=resident[:n], prepare=prepare[:n])
+
+    @staticmethod
+    def _needs_text(needs):
+        return "".join(
+            f"{title}:\n" + "".join(f"- {x}\n" for x in needs[key]) + "\n"
+            for title, key in (
+                ("What we need to do", "do"),
+                ("What you may need to give us", "resident"),
+                ("What the contractor or reviewer will need ready", "prepare"),
+            )
+        )
+
     def ai_run(self, user, case_id, task, mode=None):
         with self.lock:
             c = self._case(case_id)
@@ -1953,6 +1995,19 @@ class Store(
                 ]
             )
             summary = safe_status
+            needs = self._draft_needs(c, reason_ok) if task == "message" else None
+            if needs and not c["resident"]["representative"]:
+                fallback = (
+                    f"Dear {c['resident']['formal']},\n\nHere is where your home improvement works at "
+                    f"{c['home']['address']} are up to, and what happens next.\n\n"
+                    + self._needs_text(needs)
+                    + f"Kind regards,\n{c['owner']}\nZava North Homes"
+                )
+            if needs:
+                facts += (
+                    "\nWrite the email around the three lists below, in that order, and mention only "
+                    "items that appear in them.\n" + self._needs_text(needs)
+                )
             owner, who = c["owner"], c["resident"]["name"]
             case = c
             tcites = (

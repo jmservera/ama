@@ -16279,4 +16279,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-03] add | Issue 2741 live round 3 proof
 
 * Added [issue-2741-live-r3-2026-12-03.md](./research/issue-2741-live-r3-2026-12-03.md) with screenshots and redacted probe output: live proof of the briefing source fix on revision 0000328 and a per-criterion table.
+## [2026-12-03] add | Issue 2771 resident email draft and Send Email
+
+* Added [issue-2771-email-draft-2026-12-03.md](./research/issue-2771-email-draft-2026-12-03.md) with screenshots and scripts: the case-grounded message draft, the Send Email compose link, local proof, the live baseline and the per-criterion table.
 * Updated the index.

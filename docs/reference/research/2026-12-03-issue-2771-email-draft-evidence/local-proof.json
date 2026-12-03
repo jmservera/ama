@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "case": "ZF-1",
+  "draft_text": "Dear Ms Test,\n\nHere is where your home improvement works at 1 Test Road are up to, and what happens next.\n\nWhat we need to do:\n- Next step for case ZF-1: Contacting resident; waiting on Sam Example\n- Proposed work: Loft insulation\n\nWhat you may need to give us:\n- Days and times that suit a visit\n- Whether you accept the proposed work (Loft insulation)\n- A signed consent form\n\nWhat the contractor or reviewer will need ready:\n- Document needed: EPC\n- Document needed: Survey\n- Document needed: Design\n- Access arrangements agreed with the resident\n\nKind regards,\nSam Example\nZava North Homes",
+  "window_open_calls": 1,
+  "origin_and_path": "https://outlook.cloud.microsoft.com/mail/deeplink/compose",
+  "target": "_blank",
+  "features": "noopener,noreferrer",
+  "query_keys": [
+    "to",
+    "subject",
+    "body"
+  ],
+  "to": "pat+demo@example.test",
+  "subject": "Zava North Homes: next steps for your home improvement works (ZF-1)",
+  "body_roundtrip_has_edit": true,
+  "raw_url_has_no_raw_space": true,
+  "to_plus_is_percent_encoded": true,
+  "status": "Outlook opened in a new window with this draft. Nothing is sent until you press Send there. If no window appeared, allow pop-ups and try again.",
+  "network_requests_to_send_or_outlook": [],
+  "case_resident_email_visible": "pat+demo@example.test",
+  "button_keyboard_reachable": "Send Email"
+}

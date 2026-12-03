@@ -1208,7 +1208,9 @@ async function caseView(id) {
       const d = await api(`/api/cases/${encodeURIComponent(id)}/draft`, { kind: k });
       if (!confirmCaseDraftReplacement(draftBox)) return;
       draftBox.replaceChildren(h("p", { class: "muted" }, d.note), h("textarea", { "aria-label": "Draft message", name: "resident-template", autocomplete: "off" }, d.text));
-      draftBox.querySelector("textarea").value = d.text;
+      const tpl = draftBox.querySelector("textarea");
+      tpl.value = d.text;
+      draftBox.append(emailDraftControls(c, () => tpl.value));
     } catch (error) {
       draftBox.append(h("p", { class: "err", role: "alert" }, error.message));
     }
@@ -1221,7 +1223,8 @@ async function caseView(id) {
       const ta = h("textarea", { "aria-label": "Draft", name: "resident-ai-draft", autocomplete: "off", rows: 9 });
       ta.value = d.text;
       if (!confirmCaseDraftReplacement(draftBox)) return;
-      draftBox.replaceChildren(h("p", { class: "muted" }, `${d.label}. Nothing is sent. Change it as you like.`), ta, aiNotes(d, null, () => ta.value));
+      draftBox.replaceChildren(h("p", { class: "muted" }, `${d.label}. Nothing is sent. Change it as you like.`), ta, aiNotes(d, null, () => ta.value),
+        task === "message" && emailDraftControls(c, () => ta.value));
       app.dispatchEvent(new Event("ai-review-change"));
     } catch (e) {
       const error = h("p", { class: "err", role: "alert" }, e.message);
@@ -1427,6 +1430,29 @@ function rememberCaseFields(session) {
   const saved = captureCaseFields();
   saved.forEach(item => session.pendingFields.set(item.key, item));
   return [...session.pendingFields.values()];
+}
+const OUTLOOK_COMPOSE = "https://outlook.cloud.microsoft.com/mail/deeplink/compose";
+const OUTLOOK_URL_LIMIT = 7500;
+function outlookComposeUrl(to, subject, body) {
+  const parts = [["to", to], ["subject", subject], ["body", body]].filter(([, v]) => v)
+    .map(([k, v]) => `${k}=${encodeURIComponent(v)}`);
+  return `${OUTLOOK_COMPOSE}?${parts.join("&")}`;
+}
+function emailDraftControls(c, getText) {
+  const status = h("p", { class: "muted", role: "status", "aria-live": "polite" });
+  const send = h("button", { type: "button", class: "alt", onclick: () => {
+    const text = getText().trim();
+    if (!text) { status.textContent = "Write or generate a draft first, then choose Send Email."; return; }
+    const url = outlookComposeUrl((c.resident.email || "").trim(),
+      `Zava North Homes: next steps for your home improvement works (${c.id})`, text);
+    if (url.length > OUTLOOK_URL_LIMIT) {
+      status.textContent = "This draft is too long for an Outlook link. Shorten it or copy it into a new email.";
+      return;
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
+    status.textContent = "Outlook opened in a new window with this draft. Nothing is sent until you press Send there. If no window appeared, allow pop-ups and try again.";
+  } }, "Send Email");
+  return h("div", { class: "row", "data-email-draft": "" }, send, status);
 }
 function confirmCaseDraftReplacement(root) {
   if (root.querySelector('[data-case-dirty="true"]')
