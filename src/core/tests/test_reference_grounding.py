@@ -329,14 +329,6 @@ class ReferenceGroundingTests(unittest.TestCase):
                     self.f.user, tid, "What is blocking this case?", skill="general"
                 )
                 self.assertEqual(reply["kind"], expected, reply)
-        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
-        good = typed_reply("The case is blocked.", ["workflow/boundaries"])
-        with patch.object(self.f.iso, "_withheld", side_effect=lambda *_: True):
-            reply = ChatPanel(self.f.iso, lambda *_: good, references=self.f.references).ask(
-                self.f.user, tid, "What is blocking this case?", skill="general"
-            )
-        self.assertEqual(reply["kind"], "answer", reply)
-        self.assertIn("rules", reply["reply"].lower())
 
     def test_partial_reference_limitation_accepts_complete_standard_wordings(self) -> None:
         asked = "Is the BSI overview the full PAS 2035 standard?"

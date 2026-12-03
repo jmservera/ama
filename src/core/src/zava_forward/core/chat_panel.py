@@ -1892,7 +1892,7 @@ class ChatPanel:
         )
         ungrounded = kind == "withheld" and (
             text == UNGROUNDED
-            or receipt.get("withhold_reason") in {"regulatory-output-guard", "isolation-withheld"}
+            or receipt.get("withhold_reason") in {"regulatory-output-guard"}
             or (receipt.get("withhold_reason") == "reference-contract" and output_capped)
         )
         if case_id and receipt["model_calls"] and (kind == "abstain" or ungrounded):
