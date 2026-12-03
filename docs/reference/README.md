@@ -2748,6 +2748,8 @@ The [issue 2741 live verification note](./research/issue-2741-live-verify-2026-1
 
 The [issue 2741 live round 2 note](./research/issue-2741-live-r2-2026-12-03.md) records the live re-probe of revision 0000324, the multi-id marker defect that withheld briefing sources, its fix and a per-criterion table.
 
+The [issue 2741 live round 3 note](./research/issue-2741-live-r3-2026-12-03.md) records the live proof on revision 0000328 that the multi-id marker fix restores record-matched sources on briefing items, with telemetry, regression tests and a per-criterion table.
+
 The [issue 2736 live verification note](./research/issue-2736-live-verify2-2026-12-03.md) records the live check of demo revision 0000314 (case chat withholds, App Insights spans, staff grounding 0 of 6), the local fallback and limitation fixes, and a per-criterion table.
 
 The [issue 2736 revision 0000315 note](./research/issue-2736-live-verify3-2026-12-03.md) records the live re-check (case chat withholds persist, Read saved document works, staff grounding 0 of 6), the isolation-withheld mechanism and a log-only gate diagnostic, with isolation unchanged.

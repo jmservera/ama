@@ -16276,3 +16276,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2782-live-apply-2026-12-03.md](./research/issue-2782-live-apply-2026-12-03.md) with job scripts, before and after output and a per-criterion table; the prune is unproven (ledger table).
 * Updated the index and `capstone/demo/baseline-fix-2026-12-03.md`.
+## [2026-12-03] add | Issue 2741 live round 3 proof
+
+* Added [issue-2741-live-r3-2026-12-03.md](./research/issue-2741-live-r3-2026-12-03.md) with screenshots and redacted probe output: live proof of the briefing source fix on revision 0000328 and a per-criterion table.
+* Updated the index.
