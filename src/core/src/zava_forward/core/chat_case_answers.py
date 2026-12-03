@@ -234,6 +234,18 @@ def sensor_facts(view: Mapping[str, Any]) -> dict[str, str]:
     return facts
 
 
+REFERENCE_STANDARD = re.compile(r"\b(?:standard|overview|annex|licensed|clauses?)\b", re.I)
+CASE_SIGNOFF = re.compile(
+    r"\b(?:sign\s*-?\s*offs?|signed\s+off|coordinator\w*|design\s+version|retrofit\s+(?:assess|design)\w*)\b",
+    re.I,
+)
+
+
+def reference_standard_question(question: str) -> bool:
+    """A question about a reference document that only names PAS 2035, not a case sign-off."""
+    return bool(REFERENCE_STANDARD.search(question)) and not CASE_SIGNOFF.search(question)
+
+
 def intent(question: str) -> str | None:
     for name, pattern in INTENTS:
         if pattern.search(question):

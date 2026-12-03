@@ -16169,3 +16169,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2736-live-verify4-2026-12-03.md](./research/issue-2736-live-verify4-2026-12-03.md) with its evidence folder: live check of revision 0000316, why the gate diagnostic was redacted, and the staff grounding rerun.
 * Updated the index.
+
+## [2026-12-03] add | Issue 2736 live verification 5
+
+* Added [issue-2736-live-verify5-2026-12-03.md](./research/issue-2736-live-verify5-2026-12-03.md) with its evidence folder: live gate tokens on revision 0000317 name the colliding field (`raised_by`), the role-label fix, and the staff grounding routing cause.
+* Updated the index.

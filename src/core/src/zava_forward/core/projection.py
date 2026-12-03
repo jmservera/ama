@@ -29,6 +29,7 @@ from . import taskqueues
 from .doc_controls import is_available_case_document
 from .controls import RESIDENT_ROLES, RESIDENT_VIEW_ROLES
 from .resident_decisions import (
+    CORRECTION_RAISERS,
     INTAKE_FIELDS,
     RESIDENT_FIELDS,
     case_measures,
@@ -430,6 +431,14 @@ def _is_high_sensitivity_path(path: tuple[str, ...]) -> bool:
     return any(seg in _HIGH_SENSITIVITY_SEGMENTS for seg in path)
 
 
+# Closed-vocabulary role labels stored at a `raised_by` leaf name no one; the label is not a withheld value.
+_ROLE_LABELS = frozenset(normalize_visibility_text(label) for label in CORRECTION_RAISERS)
+
+
+def _is_role_label(norm_val: str, path: tuple[str, ...]) -> bool:
+    return bool(path) and path[-1] == "raised_by" and norm_val in _ROLE_LABELS
+
+
 def _is_plain_iso_date(norm_val: str, path: tuple[str, ...]) -> bool:
     if path and path[-1] in ("unavailable", "dob", "date_of_birth"):
         return False
@@ -454,7 +463,12 @@ def withheld_case_values(
     found: set[str] = set()
     for path, val in raw_items:
         nv = normalize_visibility_text(val)
-        if not nv or nv in _BENIGN_VISIBILITY_TOKENS or _is_plain_iso_date(nv, path):
+        if (
+            not nv
+            or nv in _BENIGN_VISIBILITY_TOKENS
+            or _is_plain_iso_date(nv, path)
+            or _is_role_label(nv, path)
+        ):
             continue
         high_sens = _is_high_sensitivity_path(path)
         min_len = 3 if high_sens else 5
@@ -506,7 +520,12 @@ def out_of_scope_values(
             if not (_is_high_sensitivity_path(path) or (contractor and path == ("resident", "name"))):
                 continue
             nv = normalize_visibility_text(val)
-            if not nv or nv in _BENIGN_VISIBILITY_TOKENS or _is_plain_iso_date(nv, path):
+            if (
+                not nv
+                or nv in _BENIGN_VISIBILITY_TOKENS
+                or _is_plain_iso_date(nv, path)
+                or _is_role_label(nv, path)
+            ):
                 continue
             if not contractor and re.match(r"^zf-\d+$", nv):
                 continue

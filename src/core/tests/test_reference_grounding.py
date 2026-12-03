@@ -10,11 +10,12 @@ import unittest
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 from unittest.mock import patch
 
 from regulatory_fixture import Fixture
-from zava_forward.core import assistants, chat_panel, diagnostic_logging, task_contracts
+from zava_forward.core import assistants, chat_panel, diagnostic_logging, projection, task_contracts
 from zava_forward.core.chat_panel import (
     REFERENCE_LIMIT_NOTE,
     WITHHELD,
@@ -343,6 +344,36 @@ class ReferenceGroundingTests(unittest.TestCase):
             "\n".join(logs.output),
         )
         self.assertNotIn("syn-loft", "\n".join(logs.output))
+
+    def test_a_closed_role_label_at_raised_by_is_not_a_withheld_value(self) -> None:
+        store = SimpleNamespace(
+            cases={
+                "ZF-9": {
+                    "nomination_records": [
+                        {"corrections": [{"raised_by": "Officer"}, {"raised_by": "Jordan Ellis"}]}
+                    ]
+                }
+            }
+        )
+        values = projection.out_of_scope_values(store, self.f.user)["ZF-9"]
+        self.assertNotIn("officer", values)
+        self.assertIn("jordan ellis", values)
+
+    def test_a_reference_standard_question_in_a_case_chat_reaches_the_grounded_answer(self) -> None:
+        draft = typed_reply(
+            "The BSI overview is not the full PAS 2035 standard; the licensed text is not held.",
+            ["reference/status"],
+            handoff=dict(
+                text="Use the licensed PAS 2035 text for complete details.",
+                citations=["reference/status"],
+            ),
+        )
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        reply = ChatPanel(self.f.iso, lambda *_: draft, references=self.f.references).ask(
+            self.f.user, tid, "Is the BSI overview the full PAS 2035 standard?", skill="general"
+        )
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertNotIn("decision_rule", reply["reply"])
 
     def test_the_gate_diagnostic_survives_the_log_redaction(self) -> None:
         draft = typed_reply("The syn-loft work is blocked.", ["workflow/boundaries"])
