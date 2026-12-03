@@ -8,51 +8,57 @@ ms.topic: how-to
 ## Present this route
 
 Use the PowerPoint custom show "Demo-first pitch". The business argument precedes the 1:50 demo.
-Working allocation: 13:00 narration/demo, including a 0:30 delivery buffer, and 2:00 questions/recovery within 15:00.
+Working allocation: 13:00 narration/demo, including a 50-second delivery buffer, and 2:00 questions/recovery within 15:00.
 The calendar block is 60 minutes. Confirm the speaking allocation; give any additional time to questions.
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.
-The shorter route replaces the former 24:30 narration plan. Original slide TIMING lines are historical reference only.
-Candidate SHA-256: `1d7f7d79f71b479576df2f1963346dc860b0d5c31b6bfc9e057cf44a2c4f20b1`. No performed rehearsal or current live acceptance is claimed.
+Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.
+Candidate SHA-256: `030dd1944871c6c3eca8a6aff93a722a3c93e35f61478fcd99601396e598f0b7`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 
-Lead with the legal trigger and money at stake, introduce the employee and resident, compare options, then demonstrate the owned next action.
+Lead with the legal trigger and money at stake, show who the product serves, compare options, then demonstrate the owned next action and trace one question end to end.
 Ask for the same-home pilot with explicit scope, duration, GBP cost, thresholds, owners and decision date. Unchosen parameters stay as placeholders.
 
 ## Timed speaking script
 
-### 00:00-00:15 | page 1 / S01
+### 00:00-00:20 | page 1 / S01
 
 Move more homes to accepted handover
 
-SAY: Zava North Homes has 60,000 homes and a retrofit programme that is behind plan. I recommend a shared workflow with bounded AI, tested against the same workflow without AI.
+SAY: Zava North Homes has 60,000 homes and a retrofit programme that is behind plan. I am asking you to sponsor a same-home pilot of one shared workflow with bounded AI, tested against the same workflow without AI.
 
-### 00:15-01:00 | page 2 / S02
+### 00:20-01:10 | page 2 / S02
 
 Excess cold now joins the significant-hazard duty
 
 SAY: On 30 November, Awaab's Law expanded in England to significant excess cold and other hazards. Investigate within ten working days of awareness; if a significant hazard is confirmed, safety work is due within five working days of investigation end. Emergencies keep the twenty-four-hour rule. The retained scenario has 15,600 homes below EPC C and needs 88 accepted homes a week over 41 months. It puts a 95-million-pound works benchmark beside 47.4 million pounds of conditional grant potential. The brief says missed EPC deadlines risk borrowing capacity of hundreds of millions. Those are stakes, not benefits already delivered. Retrofit and hazard response share evidence, but an EPC rating never proves a hazard is safe.
 
-### 01:00-02:00 | page 4 / S04
+### 01:10-01:45 | page 4 / S04
 
 A shared next action reduces handoff delay
 
-SAY: Homes stall when evidence and responsibility move between teams. The employee needs to know what is missing, who owns the next action and when it is due. The resident needs a clear update and a choice they can change, with phone, letters and officer help still available. A missing consent document is not a refusal, and silence is never agreement. Our North Star is accepted homes per week: independent quality acceptance and resident handover, not starts or draft approvals. To understand why that number moves, track time from a flag to an owned action, rework, statutory hazard timeliness and grant evidence completeness. The programme target is 88; the pilot must establish the baseline and the contribution of the software.
+SAY: Homes stall when evidence and responsibility move between teams. A survey, a funding check, a resident's answer and a contractor's handover each wait on someone else, and a dashboard still shows starts rising. So we count accepted homes per week: quality accepted and handed over to the resident. The programme target is 88. The pilot has to set the baseline and show what the software adds.
 
-### 02:00-02:45 | page 29 / B01
+### 01:45-02:25 | page 57 / S24
+
+Who we built for, and what each person gets
+
+SAY: Five people use this. The sponsor asks which homes are blocking 88 a week and sees the portfolio down to the home. Aadi Kapoor, the case owner, asks what is missing and whether it is his; he gets a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and whether they can change their mind; phone, letters and officer visits stay. The contractor asks what is needed before a visit. Quality and Finance ask whether the evidence is good enough. AI helps only the case owner and, with permission, the resident. Every decision stays with a person.
+
+### 02:25-03:00 | page 59 / S26
 
 Choose bounded AI only while it beats workflow and rules
 
-SAY: There are three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that same workflow. I recommend the third for a pilot because language-heavy evidence reading and drafting are plausible bottlenecks. Predictable checks remain rules. Extra surveyor, contractor or review capacity may still be necessary. We compare the same accepted outcomes and count checking and correction effort. If rules and workflow match AI on those outcomes, we keep the simpler route and report the negative AI finding. The software has to earn its place.
+SAY: Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place.
 
-### 02:45-02:55 | page 26 / S22
+### 03:00-03:10 | page 26 / S22
 
 One blocked home becomes an owned next action
 
-SAY: This is synthetic data. Follow the portfolio bottleneck to one home, the cited evidence and its owned next action.
+SAY: This is synthetic data. Watch the sponsor's question become one owned next action.
 
-### 02:55-04:45 | embedded 1:50 demo
+### 03:10-05:00 | embedded 1:50 demo
 
 Only SAY lines are spoken. Screen actions, readiness checks and recovery instructions are operator aids.
 
@@ -64,11 +70,11 @@ Do not wait for uploading, scanning, inference or trace ingestion on stage.
 
 | Clock | Show | Spoken line |
 | --- | --- | --- |
-| 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
-| 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
-| 00:45-01:10 | Open the cited official provision and checked Phase 2 source. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: We can inspect the official source. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
-| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Foundry traces the assistance; grounding reached 21 of 30 on one tuned corpus. Missing usage is unknown, not zero. Neither proves legal accuracy. |
-| 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
+| 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: The sponsor asks, "Which homes are blocking 88 a week?" This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
+| 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: The case owner, Aadi Kapoor, asks, "What is missing, and is it mine?" Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
+| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 58. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
+| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough to accept or claim?" A person decides. Foundry traces the assistance; grounding reached 21 of 30 on one tuned corpus. Missing usage is unknown, not zero. Neither proves legal accuracy. |
+| 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: A Tebay Drive household asks, "What happens next, and can I change my mind?" They can: phone, letters and officer visits stay. This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
 a prepared model output as recorded evidence, with its actual date and source.
@@ -80,9 +86,15 @@ For route E:
 
 SAY: This is the source contract; this step has not been demonstrated live.
 
-An animation or invented answer is never inference. Personal names are not
-spoken. Use the role and case reference; avoid screens that expose unnecessary
-identity fields.
+An animation or invented answer is never inference. Aadi Kapoor is a synthetic
+fixture and may be named. Never name residents or real people; use the role and
+case reference for others, and avoid screens that expose unnecessary identity
+fields. Label the resident persona "a Tebay Drive household", not the resident of
+ZF-2025-0031: the resident view is the adjacent Flat 1, ZF-2025-0029.
+
+Persona cues: each beat opens with its persona's question, spoken as the first
+sentence of the SAY line. The same five people appear on page 57, so the slide
+and the demo share one cast.
 
 ### Wow-figure prerequisite and honest fallback
 
@@ -123,6 +135,37 @@ that step.
 
 SAY: This step is unavailable on the selected build. The evidence gap remains; the employee uses the manual route. I am not showing a successful model result.
 
+### Optional second wow: a panellist uses the product
+
+Include this beat only if it passes preflight on the day; otherwise skip it
+without comment. It replaces the 01:10-01:25 Foundry receipt and may use up to
+20 seconds of the 50-second delivery buffer. Drop it if the pitch is behind.
+
+Preflight, same build and signed-in resident view, with no new accounts, role
+changes or panellist devices: use ZF-2025-0029, the agreed synthetic test home,
+which is adjacent to the employee case and is not ZF-2025-0031. Sharing starts
+withheld. The save returns success, the reload shows the choice, Aadi's Home
+sensors view for the same home shows readings, and the revert returns success.
+The 1 December pass returned 200 on both the save and the revert; the preflight
+on the day is Not run until someone performs it. Revert afterwards and leave
+the fixture withheld.
+
+On stage: hand the presenter laptop, with only that resident view open, to one
+panellist. They check Share my home sensor readings with Zava North Homes staff
+and wait for the confirmation. Show the readings in Aadi's view for the same
+home, then uncheck the box and confirm the readings are withheld again.
+
+SAY: Resident choice is a control, not a caveat. Please switch sharing on for this synthetic home.
+
+SAY: Sharing is on and the readings now appear for the case owner. I will switch it off again.
+
+If the save is busy or slow, do not retry on stage:
+
+SAY: Readings stay withheld until the save succeeds; that is the control working.
+
+Sensor or AI permission is not works consent. Do not promise an operational
+works-consent toggle.
+
 ### Conditional technical backup and resident role-play
 
 Do not include the injection backup in the panel cut unless a separately
@@ -147,57 +190,63 @@ successful save/reload/readback and withdrawal. Sensor/AI permission is not
 works consent; do not change household or promise an operational works-consent
 toggle. No QR code or new sharing permission is created by this runbook.
 
-After the demo, return to page 15. Never enlarge a model allowance.
+After the demo, return to page 58. Never enlarge a model allowance.
 
-### 04:45-05:30 | page 15 / S13
+### 05:00-05:40 | page 58 / S25
+
+One question, end to end
+
+SAY: Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. A router picks the specialist, with a General fallback. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed.
+
+### 05:40-06:30 | page 15 / S13
 
 Five bounded agents prepare the next action
 
 SAY: Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works.
 
-### 05:30-06:15 | page 17 / S15
+### 06:30-07:20 | page 17 / S15
 
 Autonomy is earned through task-specific evidence
 
 SAY: Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work.
 
-### 06:15-07:30 | page 21 / S17
+### 07:20-07:50 | page 21 / S17
 
 People keep authority over each consequential decision
 
-SAY: The shared service keeps consequential decisions with people. Entra establishes identity, and API role and case checks decide what each person may see or change. Models receive only permitted evidence under finite task limits. Documents are untrusted evidence, never instructions. A competent reviewer needs the source, enough time to check it, and the ability to correct or reject before anything affects a resident. We test reviewer effectiveness rather than count approval clicks. UK GDPR also needs lawful purpose, minimal data, retention and rights handling. Health data needs an additional legal condition, and a DPIA addresses high-risk processing. Legal and the Data Protection Officer must approve real-data use. Works consent is separate. Our proposed boundary is UK application, storage and Standard-model inference. Global and Sweden demo options do not prove UK-only processing; identity, provider access and backups need separate checks. If assistance fails, owned manual work continues. Hazard reports go straight to the human safety service.
+SAY: People keep the decision. Identity and role checks set what each person can see or change. Models get only permitted evidence under finite limits, and documents are evidence, never instructions. A competent reviewer can check the source and correct or reject before anything reaches a resident. UK GDPR applies; Legal and the Data Protection Officer approve real-data use. Works consent is separate. UK processing is a proposed boundary, not yet attested.
 
-### 07:30-08:45 | page 56 / B28
+### 07:50-08:50 | page 60 / S27
 
 Test grant evidence value against the full cost of assistance
 
-SAY: Here is the value test in pounds. The public-rate platform scenario, excluding its small existing AI allowance to avoid double counting, is about 4,300 to 12,600 pounds a year. If each of 15,600 homes needs twenty tasks a year, the retained inference scenario adds about 5,300 pounds. That gives roughly 9,600 to 17,900 pounds in annual technology cost, before integration, people and assurance. The exchange rate is the Bank of England table for 1 December: one pound equals 1.3028 dollars. These are translated planning figures, and a UK-only model needs repricing. At the conditional 3,041-pound grant benchmark, four to six additional successful claims would cover technology alone. We have not shown that the software creates those claims. The 47.4-million-pound grant potential and 95-million-pound works benchmark are programme context, not annual return. Finance must price the whole pilot and measure incremental claims against the comparator; borrowing capacity is not cash to add to that calculation.
+SAY: Here is the value test in pounds. About one pound per home a year: the technology scenario is 9,600 to 17,900 pounds a year across 15,600 homes, at twenty tasks per home a year. That is illustrative and excludes integration, people and assurance. At the conditional 3,041-pound grant benchmark, four to six extra successful claims would cover technology cost alone. We have not shown the software creates those claims; the pilot tests it. A UK-only model needs repricing. The rate is the Bank of England table for 1 December: one pound is 1.3028 dollars.
 
-### 08:45-10:15 | page 16 / S14
+### 08:50-09:20 | page 16 / S14
 
 Integrate the workflow before expanding its authority
 
-SAY: Now, keep the shared workflow and start with a declared spreadsheet mapping. Existing file tooling preserves row lineage and quarantines conflicts; the web import journey still needs acceptance. Agree who owns each field and reconcile the first scheme before expanding. Measure the employee effort as well as the cases moved. Next, integrate the housing and repairs systems so the workflow stops creating duplicate administration. Define the authoritative record, event contracts, failure handling and manual recovery before adding connectors. Then step up autonomy one task at a time, using the evidence on the ladder. A booking needs more than a good draft: capacity, preferences, confirmation and a way to undo it. Later, compare SQL views and ordinary reporting with Fabric and Power BI where cross-home history and shared measures justify them. Agent 365 is a separate oversight option after supported identity, privacy and licensing checks. None is a reason to postpone the current workflow or buy a larger platform now. Each stage must improve accepted homes per week or its input measures at a cost the service can support. Programme and Digital own that sequence; Finance decides whether the next increment is worth funding.
+SAY: Now: keep the shared workflow, start from the declared spreadsheet mapping and reconcile one scheme. Next: integrate the housing and repairs systems, then raise autonomy one task at a time on evidence. Later: compare SQL views with Fabric and Power BI. Each step has to earn its operating cost.
 
-### 10:15-11:15 | page 9 / S08
+### 09:20-10:20 | page 9 / S08
 
 Prove accepted outcomes beyond the demonstration
 
 SAY: This slide holds the evidence boundary. We know that the synthetic workflow and dated task and trace results exist. The grounding evaluation reached 21 of 30 after seven tuning runs on one corpus; that is rubric fit, not independent legal accuracy. We assume the retained 15,600-home scenario, the works and conditional grant benchmarks, and the annual task frequency used for cost. None is a measured company outcome. The pilot must prove incremental accepted homes, total effort, grant evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data, professional and operational acceptance are separate decisions. The public preprint, Everything but the Software, found that passing engineering checks did not guarantee a usable product; its coding study does not establish housing benefits.
 
-### 11:15-12:15 | page 25 / S21
+### 10:20-11:40 | page 25 / S21
 
 Agree a bounded pilot with an explicit reversal test
 
 SAY: I am asking you to sponsor a bounded same-home pilot. Agree the number of homes in one scheme or area, the duration, an all-in pound cost including review effort, and a decision date. Those fields remain placeholders until you choose them. Programme, Finance, Quality, Resident Engagement and Digital each need an accountable owner. Before starting, agree the improvement threshold for accepted homes per week and the four input measures against the same workflow without AI. Protect quality, statutory response and resident choice as stop conditions. If rules match accepted outcomes after the full review effort is counted, retain the simpler route and publish the negative AI finding. The 88-home weekly target is the programme destination; the pilot is a test of contribution, not a promise to reach it in one scheme.
 
-### 12:15-12:30 | page 27 / S23
+### 11:40-12:10 | page 27 / S23
 
 Sponsor the pilot; release it only after the control decisions
 
-SAY: Sponsor that pilot, resolve the release and control decisions before activation, and return on the agreed date for go, change or stop. Is there a condition you would change before sponsoring it?
+SAY: Sponsor the pilot, resolve the release and control decisions before activation, and return on the agreed date for go, change or stop. Which condition would you change before sponsoring it?
 
-### 12:30-13:00 | delivery buffer
+### 12:10-13:00 | delivery buffer
 
 No additional slides or prepared speech. Preserve the question reserve.
 
@@ -244,13 +293,14 @@ under two minutes; its preparation advice also says to rehearse the demo to
 under two minutes. B5 requires finishing inside the slot with room for questions.
 The [current capstone plan](../README.md) includes the demo inside the
 working 15-minute allocation: 13:00 prepared narration/demo and 2:00 questions/recovery.
-That is 12:30 of planned content plus a 0:30 delivery buffer, not 13 minutes of
-speech. The 60-minute calendar block does not establish the speaking slot.
+That is 12:10 of planned content, including the demo, plus a 0:50 delivery
+buffer, not 13 minutes of speech. The 60-minute calendar block does not establish the speaking slot.
 Confirm the allocation; use any additional time for questions.
 The native custom show "Demo-first pitch" starts on page 1, establishes the
-stakes, users and options, then moves to page 26 and returns to page 15.
-The physical deck remains a reference
-package; do not present all 56 pages in sequence.
+stakes, shows who the product serves (page 57) and compares the options
+(page 59), then moves to page 26 for the demo, traces one question end to end
+(page 58) and returns to page 15. The physical deck remains a reference
+package; do not present all 62 pages in sequence.
 
 For the panel pitch, begin at pitch 02:55 after the ten-second handoff on
 page 26. Use only the five rows in [Executive Hook](#executive-hook).
@@ -704,11 +754,11 @@ Do not wait for uploading, scanning, inference or trace ingestion on stage.
 
 | Clock | Show | Spoken line |
 | --- | --- | --- |
-| 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
-| 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
-| 00:45-01:10 | Open the cited official provision and checked Phase 2 source. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: We can inspect the official source. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
-| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Foundry traces the assistance; grounding reached 21 of 30 on one tuned corpus. Missing usage is unknown, not zero. Neither proves legal accuracy. |
-| 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
+| 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: The sponsor asks, "Which homes are blocking 88 a week?" This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
+| 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: The case owner, Aadi Kapoor, asks, "What is missing, and is it mine?" Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
+| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 58. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
+| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough to accept or claim?" A person decides. Foundry traces the assistance; grounding reached 21 of 30 on one tuned corpus. Missing usage is unknown, not zero. Neither proves legal accuracy. |
+| 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: A Tebay Drive household asks, "What happens next, and can I change my mind?" They can: phone, letters and officer visits stay. This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
 a prepared model output as recorded evidence, with its actual date and source.
@@ -720,9 +770,15 @@ For route E:
 
 SAY: This is the source contract; this step has not been demonstrated live.
 
-An animation or invented answer is never inference. Personal names are not
-spoken. Use the role and case reference; avoid screens that expose unnecessary
-identity fields.
+An animation or invented answer is never inference. Aadi Kapoor is a synthetic
+fixture and may be named. Never name residents or real people; use the role and
+case reference for others, and avoid screens that expose unnecessary identity
+fields. Label the resident persona "a Tebay Drive household", not the resident of
+ZF-2025-0031: the resident view is the adjacent Flat 1, ZF-2025-0029.
+
+Persona cues: each beat opens with its persona's question, spoken as the first
+sentence of the SAY line. The same five people appear on page 57, so the slide
+and the demo share one cast.
 
 ### Wow-figure prerequisite and honest fallback
 
@@ -762,6 +818,37 @@ within the same 1:50 window. If none exists, explain the missing proof and stop
 that step.
 
 SAY: This step is unavailable on the selected build. The evidence gap remains; the employee uses the manual route. I am not showing a successful model result.
+
+### Optional second wow: a panellist uses the product
+
+Include this beat only if it passes preflight on the day; otherwise skip it
+without comment. It replaces the 01:10-01:25 Foundry receipt and may use up to
+20 seconds of the 50-second delivery buffer. Drop it if the pitch is behind.
+
+Preflight, same build and signed-in resident view, with no new accounts, role
+changes or panellist devices: use ZF-2025-0029, the agreed synthetic test home,
+which is adjacent to the employee case and is not ZF-2025-0031. Sharing starts
+withheld. The save returns success, the reload shows the choice, Aadi's Home
+sensors view for the same home shows readings, and the revert returns success.
+The 1 December pass returned 200 on both the save and the revert; the preflight
+on the day is Not run until someone performs it. Revert afterwards and leave
+the fixture withheld.
+
+On stage: hand the presenter laptop, with only that resident view open, to one
+panellist. They check Share my home sensor readings with Zava North Homes staff
+and wait for the confirmation. Show the readings in Aadi's view for the same
+home, then uncheck the box and confirm the readings are withheld again.
+
+SAY: Resident choice is a control, not a caveat. Please switch sharing on for this synthetic home.
+
+SAY: Sharing is on and the readings now appear for the case owner. I will switch it off again.
+
+If the save is busy or slow, do not retry on stage:
+
+SAY: Readings stay withheld until the save succeeds; that is the control working.
+
+Sensor or AI permission is not works consent. Do not promise an operational
+works-consent toggle.
 
 ### Conditional technical backup and resident role-play
 
@@ -1395,6 +1482,18 @@ REFERENCE: Pages 31 and 42.
 SAY: I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.
 
 REFERENCE: Page 9: know / assume / prove; page 25: pilot parameters.
+
+### What happens when a service fails?
+
+SAY: Each service has a failure mode, an effect on the case and a recovery the repository supports. Models and stale readings fall back to rules and the manual route; SQL, storage and Key Vault have backup and soft-delete settings, some of them options that are off by default. We have not run a full restore drill, and we claim no recovery objective.
+
+REFERENCE: Page 61 and page 44
+
+### How was this built, and can you trust it?
+
+SAY: The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.
+
+REFERENCE: Page 62, page 7 and page 10
 
 ## Slide evidence and appendix access
 

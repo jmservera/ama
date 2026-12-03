@@ -3,7 +3,7 @@
   "baseline": "baseline.pptx",
   "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
   "assets": "assets/catalog.json",
-  "slide_count": 56,
+  "slide_count": 62,
   "insertion": {
     "after_baseline_slide": 12,
     "template_slide": 12,
@@ -1334,7 +1334,7 @@
         "BOTTOM CAPTION MEANS: if a home's sensor data is too little, too old or the resident declined sharing, it has no effect on priority and staff review by hand. Averages are context only, never a diagnosis, consent, task, quality acceptance or safety release.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: src/api/src/zava_forward/api/auth.py; src/api/README.md; src/importer/README.md; src/agents/README.md; docs/capstone/source/diagrams/architecture/text-equivalent.md; docs/capstone/source/review-2026-11-27.md",
-        "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
+        "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit.",
         "TIMING: 70 s for this slide (all builds together) · 10:30-11:40 on the 23:45 narration clock.\r"
       ]
     },
@@ -1416,7 +1416,7 @@
         "SAY: Sensors enter validated SQL history through the receiving chain. For real data, our proposed boundary is UK application, storage and Standard-model inference. This retained drawing also includes Global and Sweden options; it doesn't prove a UK-only deployment. Identity, provider access and backups need separate review. Legal and the Data Protection Officer must approve real-data processing. A UK-only model choice needs its own quota, quality and lifecycle evidence.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: infra/modules/iothub.bicep; src/api/src/zava_forward/api/iot_stream.py; src/api/src/zava_forward/api/sensor_ingestion.py; src/core/src/zava_forward/core/store.py; src/core/src/zava_forward/core/sensor_analysis_store.py; src/core/src/zava_forward/core/assistants.py; docs/capstone/source/diagrams/architecture/text-equivalent.md; docs/capstone/source/review-2026-11-27.md",
-        "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
+        "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit.",
         "TIMING: 45 s for this added main-route slide · 11:40-12:25 on the 24:30 narration clock.",
         "DRAWING TEXT EQUIVALENT / DATED DESIGN: home sensors -> IoT Hub -> Event Hubs -> validated, idempotent intake -> SQL accepted observations and retained history. Aggregates are derived on read. Workbench consumes the case API; five current helpers include Quality Verification evidence. The separate resident site needs identity and explicit own-case scope; assisted service remains. SQL/Blob, Foundry, private endpoints, DNS, registry, Vault and Monitor support the design. Optional edge, token, background queue, model and simulator paths are separately gated. This retained 8 November drawing is not a fresh deployed inventory or proof that every depicted service link is released. See the 27 November review for current source versus dated execution evidence.",
         "UK BOUNDARY UPDATE, 27 NOVEMBER: UK South is the primary application/data target, not proof that all data stays in the UK. SQL and AI locations are independently selectable. The retained resident-model option is Sweden Central and GlobalStandard can process outside the UK. The picture's outer application box is not a country or provider boundary. Entra identity, abuse monitoring, support, telemetry and control-plane access require separate approved data maps. Synthetic demo permission does not approve real resident data. The dated sovereign service matrix is in docs/architecture/environment-region-quota-strategy.md.",
@@ -1522,7 +1522,7 @@
         "SAY: Residents need a clear next step and a choice they can change. Optional digital access sits beside phone, letters and officer help. AI record use, sensor sharing and consent to particular works are different choices. Desk research and role-agent exercises shaped this design; they were not resident interviews. We now need to test comprehension and effort with people using the service.",
         "SOURCE DATE: 27 November 2026. Current source, dated execution receipts, hypotheses and operational acceptance are distinct. See docs/capstone/source/review-2026-11-27.md for exact evidence and known gaps.",
         "SOURCES: docs/capstone/source/diagrams/discovery-journey/resident-journey.excalidraw; docs/capstone/source/diagrams/discovery-journey/text-equivalent.md; docs/reference/research/ux/customer-journeys/residents.md; docs/capstone/source/review-2026-11-27.md",
-        "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit. Original TIMING is preserved reference-route provenance; Demo-first pitch is operative.",
+        "BOUNDARY: no new deployment, paid inference, real resident-data use, legal-currentness finding, professional approval or measured customer benefit.",
         "TIMING: 60 s for this slide (all builds together) · 11:40-12:40 on the 23:45 narration clock."
       ],
       "images": [
@@ -3879,6 +3879,11 @@
       ],
       "replacements": [
         {
+          "id": 31925,
+          "from": "ACT 5 · THE PLAN",
+          "to": "THE PRODUCT · ONE HOME"
+        },
+        {
           "id": 31927,
           "from": "See it work: one home, one exception,",
           "to": "One blocked home"
@@ -4022,6 +4027,369 @@
         {
           "from": "Who runs the study, under which protocol?",
           "to": "Study 41; build history 7 and 10; paper 23"
+        },
+        {
+          "id": 20971,
+          "from": "STRATEGY AND VALUE",
+          "to": "STRATEGY AND VALUE",
+          "box": [
+            0.6,
+            1.6,
+            5.87,
+            0.31
+          ]
+        },
+        {
+          "id": 20975,
+          "from": "B01 · 28   Why not fix the process and hire more people?",
+          "to": "B01 · 28   Why not fix the process and hire more people?",
+          "box": [
+            0.6,
+            1.91,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 20980,
+          "from": "B08 · 35   Will this double delivery and capture GBP 40m?",
+          "to": "B08 · 35   Will this double delivery and capture GBP 40m?",
+          "box": [
+            0.6,
+            2.153,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 20986,
+          "from": "B09 · 36   What is the per-home case and cash exposure?",
+          "to": "B09 · 36   What is the per-home case and cash exposure?",
+          "box": [
+            0.6,
+            2.396,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 20993,
+          "from": "B17 · 44   When can we go live, and who owns next?",
+          "to": "B17 · 44   When can we go live, and who owns next?",
+          "box": [
+            0.6,
+            2.639,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 25767,
+          "from": "B20 · 47   When would Fabric add value beyond SQL?",
+          "to": "B20 · 47   When would Fabric add value beyond SQL?",
+          "box": [
+            0.6,
+            2.882,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21010,
+          "from": "METHOD AND READINESS",
+          "to": "METHOD AND READINESS",
+          "box": [
+            0.6,
+            3.205,
+            5.87,
+            0.31
+          ]
+        },
+        {
+          "id": 21020,
+          "from": "B12 · 39   Validated with real residents and staff?",
+          "to": "B12 · 39   Validated with real residents and staff?",
+          "box": [
+            0.6,
+            3.515,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21031,
+          "from": "B13 · 40   Study 41; build history 7 and 10; paper 23",
+          "to": "B13 · 40   Study 41; build history 7 and 10; paper 23",
+          "box": [
+            0.6,
+            3.758,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 25824,
+          "from": "B15 · 42   What must happen before a pilot decision?",
+          "to": "B15 · 42   What must happen before a pilot decision?",
+          "box": [
+            0.6,
+            4.001,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21056,
+          "from": "COST AND TOKENOMICS",
+          "to": "COST AND TOKENOMICS",
+          "box": [
+            0.6,
+            4.567,
+            5.87,
+            0.31
+          ]
+        },
+        {
+          "id": 21070,
+          "from": "B04 · 31   Where do rules, models and generation fit?",
+          "to": "B04 · 31   Where do rules, models and generation fit?",
+          "box": [
+            0.6,
+            4.877,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21085,
+          "from": "B05 · 32   Technology 56; inference 22; ledger 33",
+          "to": "B05 · 32   Technology 56; inference 22; ledger 33",
+          "box": [
+            0.6,
+            5.12,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21101,
+          "from": "B25 · 52   Tokenomics unit: can the AI bill run away?",
+          "to": "B25 · 52   Tokenomics unit: can the AI bill run away?",
+          "box": [
+            0.6,
+            5.363,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21118,
+          "from": "B26 · 53   Why not cache everything, use the cheapest model?",
+          "to": "B26 · 53   Why not cache everything, use the cheapest model?",
+          "box": [
+            0.6,
+            5.606,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 25885,
+          "from": "B27 · 54   How do we protect business AI from chat?",
+          "to": "B27 · 54   How do we protect business AI from chat?",
+          "box": [
+            0.6,
+            5.849,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21155,
+          "from": "ARCHITECTURE AND AI",
+          "to": "ARCHITECTURE AND AI",
+          "box": [
+            6.87,
+            1.6,
+            5.87,
+            0.31
+          ]
+        },
+        {
+          "id": 21175,
+          "from": "B02 · 29   Replacing or integrating our housing system?",
+          "to": "B02 · 29   Replacing or integrating our housing system?",
+          "box": [
+            6.87,
+            1.91,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21196,
+          "from": "B03 · 30   Which autonomy levels did we meet or change?",
+          "to": "B03 · 30   Which autonomy levels did we meet or change?",
+          "box": [
+            6.87,
+            2.153,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21218,
+          "from": "B10 · 37   How is the application architecture organised?",
+          "to": "B10 · 37   How is the application architecture organised?",
+          "box": [
+            6.87,
+            2.396,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21241,
+          "from": "B11 · 38   What proves the AI is real and useful?",
+          "to": "B11 · 38   What proves the AI is real and useful?",
+          "box": [
+            6.87,
+            2.639,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 25950,
+          "from": "B14 · 41   Is it agentic if so much is deterministic?",
+          "to": "B14 · 41   Is it agentic if so much is deterministic?",
+          "box": [
+            6.87,
+            2.882,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21290,
+          "from": "TRUST, RISK AND PEOPLE",
+          "to": "TRUST, RISK AND PEOPLE",
+          "box": [
+            6.87,
+            3.205,
+            5.87,
+            0.31
+          ]
+        },
+        {
+          "id": 21316,
+          "from": "B06 · 33   How do residents keep choice, incl. offline?",
+          "to": "B06 · 33   How do residents keep choice, incl. offline?",
+          "box": [
+            6.87,
+            3.515,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21343,
+          "from": "B07 · 34   What stops humans rubber-stamping AI?",
+          "to": "B07 · 34   What stops humans rubber-stamping AI?",
+          "box": [
+            6.87,
+            3.758,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21371,
+          "from": "B21 · 48   How do you prevent hallucination and injection?",
+          "to": "B21 · 48   How do you prevent hallucination and injection?",
+          "box": [
+            6.87,
+            4.001,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21400,
+          "from": "B22 · 49   Can data leave the UK or train a model?",
+          "to": "B22 · 49   Can data leave the UK or train a model?",
+          "box": [
+            6.87,
+            4.244,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21430,
+          "from": "B23 · 50   How will you know it is fair and accessible?",
+          "to": "B23 · 50   How will you know it is fair and accessible?",
+          "box": [
+            6.87,
+            4.487,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 26019,
+          "from": "B24 · 51   How do policy, law and funding stay current?",
+          "to": "B24 · 51   How do policy, law and funding stay current?",
+          "box": [
+            6.87,
+            4.73,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21493,
+          "from": "OPERATIONS AND DEMO",
+          "to": "OPERATIONS AND DEMO",
+          "box": [
+            6.87,
+            5.053,
+            5.87,
+            0.31
+          ]
+        },
+        {
+          "id": 21526,
+          "from": "B16 · 43   What if the model, cloud or deployment fails?",
+          "to": "B16 · 43   What if the model, cloud or deployment fails?",
+          "box": [
+            6.87,
+            5.363,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 21560,
+          "from": "B18 · 45   Can you demo a new live action now?",
+          "to": "B18 · 45   Can you demo a new live action now?",
+          "box": [
+            6.87,
+            5.606,
+            5.87,
+            0.26
+          ]
+        },
+        {
+          "id": 26092,
+          "from": "B19 · 46   How do device readings support safe decisions?",
+          "to": "B19 · 46   How do device readings support safe decisions?",
+          "box": [
+            6.87,
+            5.849,
+            5.87,
+            0.26
+          ]
         }
       ],
       "revised_notes": [
@@ -4031,6 +4399,40 @@
         "The question, answer headline and index entries for B04, B10, B19 and B20 are reconciled. B06/page 33 explains resident choice; B13/page 40 the study and implementation epochs; B20/page 47 conditional Fabric value beyond SQL. Its fixed Topic button still goes to page 15, the adoption boundary. B04 is task-fit reasoning, not measured savings. All native destinations remain unchanged.",
         "Restate the question, answer it directly, then add evidence and its limit. Return to the actual interrupted page deliberately. Optional depth consumes the discussion reserve; silence is not consent or approval. Native/keyboard and human acceptance are separate checks.",
         "27 NOVEMBER COST FOLLOW-UP: B27 explains proposed protected priority budgets; appended B28 explains the full Azure planning envelope. Both are in the custom show. Planning allowances are not actual bills or spending authority."
+      ],
+      "elements": [
+        {
+          "key": "index-62",
+          "box": [
+            0.68,
+            4.244,
+            5.87,
+            0.26
+          ],
+          "text": "62   How was this built and reviewed?",
+          "size": 13,
+          "color": "173F35"
+        },
+        {
+          "key": "index-61",
+          "box": [
+            6.95,
+            6.092,
+            5.87,
+            0.26
+          ],
+          "text": "61   Which service fails, and what recovers?",
+          "size": 13,
+          "color": "173F35"
+        }
+      ],
+      "drop_ids": [
+        25740,
+        25795,
+        25854,
+        25917,
+        25984,
+        26055
       ]
     },
     {
@@ -7190,12 +7592,12 @@
           "key": "annual",
           "box": [
             0.82,
-            2.12,
-            3.7,
-            0.55
+            2.08,
+            3.5,
+            0.62
           ],
-          "text": "GBP 9.6k-17.9k / year",
-          "size": 22,
+          "text": "About GBP 1",
+          "size": 32,
           "color": "173F35",
           "bold": true
         },
@@ -7207,7 +7609,7 @@
             3.5,
             0.32
           ],
-          "text": "technology scenario, illustrative",
+          "text": "per home a year, illustrative",
           "size": 15,
           "color": "173F35",
           "bold": true
@@ -7218,9 +7620,9 @@
             0.82,
             3.15,
             3.5,
-            0.7
+            0.75
           ],
-          "text": "Platform GBP 4.3k-12.6k + inference GBP 5.3k. 20 tasks/home/year, 15,600 homes.",
+          "text": "GBP 0.61-1.15 a home; GBP 9.6k-17.9k for 15,600 homes. 20 tasks/home/year.",
           "size": 13,
           "color": "173F35",
           "bold": false
@@ -7445,6 +7847,2841 @@
         "FX: BoE daily spot table returned 1 December 2026: GBP 1 = USD 1.3028, checked 3 December. Original USD source model and protected historical calculations remain unchanged in notes; historical visible amounts are translated for presentation."
       ],
       "notes": "B27 | What stops chat and agent sprawl multiplying hidden calls?\r\nQuestion-led appendix answer | Audience: CTO / CIO / panel | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nThe assistant design does not run an open-ended autonomous agent conversation. However, chat, memory, retries and additional model paths can multiply calls, so a finite authority allowance alone is not enough to describe cost per user request. The merged Tokenomics requirements call for complete per-call metering, request attribution, task/period monetary budgets and tested call/depth bounds with a workflow-only stop. AC-109 is the acceptance test that proves it in the pilot. No API gateway, semantic cache or hard currency stop should be drawn as implemented to satisfy this answer.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Deterministic state graph, not an open-ended agent loop\r\n- Existing bounded authority expires and exhausts\r\n- Per-request call/depth limits are proposed, Not run\r\n\r\nVISUAL\r\nOne user request branching into a bounded call tree, all proposed request bounds marked dashed. Avoid presenting draft Big-T notation as an industry standard.\r\n\r\nRETURN\r\nReturn to S18 (slide 21), AI economics. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE19 | docs/reference/resources/ai-tokenomics.md; docs/capstone/pitch/tokenomics-pitch-brief.md | What Zava Forward Can Already Show; Gaps; Executive Questions; Numbers to Bring\r\n   Classification: PR #433 merged 2026-10-23 baseline: public draft framing, repository observations and proposed requirements\r\n   Supports: 6,884 tokens/five runs; partial metering; finite authority not money cap; accepted-proposal quality-floor unit; TCA and keep/revert comparison\r\n   Limit: No dated price or human-accepted denominator, no cheaper/faster/payback claim. Public Tokenomics framing is draft, not an industry standard. No internal Microsoft material is included.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- Finite call/token allowances and expiry are not a currency cap. Complete metering, monetary/task/period budgets and request/depth limits are proposed requirements, not observed controls.\r\n- Public Tokenomics community framing is draft - not an industry or Microsoft standard. No internal Microsoft material is used.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
+    },
+    {
+      "number": 57,
+      "code": "S24",
+      "part_number": 57,
+      "baseline_number": 54,
+      "title": "Who we built for, and what each person gets",
+      "layout": "native",
+      "keep_ids": [],
+      "headers": [],
+      "elements": [
+        {
+          "key": "eyebrow",
+          "box": [
+            0.6,
+            0.5,
+            6.3,
+            0.32
+          ],
+          "text": "ZAVA FORWARD / THE PEOPLE",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "title",
+          "box": [
+            0.6,
+            0.85,
+            12.13,
+            0.65
+          ],
+          "text": "Who we built for, and what each person gets",
+          "size": 28,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "label-asks",
+          "box": [
+            0.6,
+            2.5,
+            1.15,
+            0.82
+          ],
+          "text": "ASKS",
+          "size": 12,
+          "color": "50655E",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "label-gets",
+          "box": [
+            0.6,
+            3.42,
+            1.15,
+            1.2
+          ],
+          "text": "GETS",
+          "size": 12,
+          "color": "50655E",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "label-ai",
+          "box": [
+            0.6,
+            4.74,
+            1.15,
+            0.9
+          ],
+          "text": "AI DOES",
+          "size": 12,
+          "color": "50655E",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "label-decides",
+          "box": [
+            0.6,
+            5.76,
+            1.15,
+            0.85
+          ],
+          "text": "DECIDES",
+          "size": 12,
+          "color": "885500",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "disc-0",
+          "box": [
+            1.87,
+            1.68,
+            0.56,
+            0.56
+          ],
+          "text": "S",
+          "size": 14,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F1ED",
+          "geometry": "ellipse",
+          "stroke": "173F35"
+        },
+        {
+          "key": "who-0",
+          "box": [
+            2.49,
+            1.55,
+            1.46,
+            0.9
+          ],
+          "text": "Sponsor\nExecutive Director of Assets",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "asks-0",
+          "box": [
+            1.85,
+            2.5,
+            2.1,
+            0.82
+          ],
+          "text": "“Which homes are blocking 88 a week?”",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "gets-0",
+          "box": [
+            1.85,
+            3.42,
+            2.1,
+            1.2
+          ],
+          "text": "Portfolio view, from bottleneck down to the home",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "ai-0",
+          "box": [
+            1.85,
+            4.74,
+            2.1,
+            0.9
+          ],
+          "text": "Nothing. Rules and measures.",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "decides-0",
+          "box": [
+            1.85,
+            5.76,
+            2.1,
+            0.85
+          ],
+          "text": "Funding and the pilot go / no-go",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "FFF1D6",
+          "geometry": "rect",
+          "stroke": "C98A1B"
+        },
+        {
+          "key": "disc-1",
+          "box": [
+            4.06,
+            1.68,
+            0.56,
+            0.56
+          ],
+          "text": "AK",
+          "size": 14,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F1ED",
+          "geometry": "ellipse",
+          "stroke": "173F35"
+        },
+        {
+          "key": "who-1",
+          "box": [
+            4.68,
+            1.55,
+            1.46,
+            0.9
+          ],
+          "text": "Aadi Kapoor\nCase owner",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "asks-1",
+          "box": [
+            4.04,
+            2.5,
+            2.1,
+            0.82
+          ],
+          "text": "“What’s missing, and is it mine?”",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "gets-1",
+          "box": [
+            4.04,
+            3.42,
+            2.1,
+            1.2
+          ],
+          "text": "Ranked queue of 133 open cases; filters for blockers, stale evidence and unowned handoffs",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "ai-1",
+          "box": [
+            4.04,
+            4.74,
+            2.1,
+            0.9
+          ],
+          "text": "Document gap check, law answers with cited sources, draft requests",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "decides-1",
+          "box": [
+            4.04,
+            5.76,
+            2.1,
+            0.85
+          ],
+          "text": "Every next action",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "FFF1D6",
+          "geometry": "rect",
+          "stroke": "C98A1B"
+        },
+        {
+          "key": "disc-2",
+          "box": [
+            6.25,
+            1.68,
+            0.56,
+            0.56
+          ],
+          "text": "TD",
+          "size": 14,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F1ED",
+          "geometry": "ellipse",
+          "stroke": "173F35"
+        },
+        {
+          "key": "who-2",
+          "box": [
+            6.87,
+            1.55,
+            1.46,
+            0.9
+          ],
+          "text": "A Tebay Drive household\nResident",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "asks-2",
+          "box": [
+            6.23,
+            2.5,
+            2.1,
+            0.82
+          ],
+          "text": "“What happens next, and can I change my mind?”",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "gets-2",
+          "box": [
+            6.23,
+            3.42,
+            2.1,
+            1.2
+          ],
+          "text": "Status and next steps. Phone, letter and officer visits stay",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "ai-2",
+          "box": [
+            6.23,
+            4.74,
+            2.1,
+            0.9
+          ],
+          "text": "Optional own-case summary, only with permission",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "decides-2",
+          "box": [
+            6.23,
+            5.76,
+            2.1,
+            0.85
+          ],
+          "text": "AI use, sensor sharing and works consent: three separate choices",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "FFF1D6",
+          "geometry": "rect",
+          "stroke": "C98A1B"
+        },
+        {
+          "key": "disc-3",
+          "box": [
+            8.44,
+            1.68,
+            0.56,
+            0.56
+          ],
+          "text": "NF",
+          "size": 14,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F1ED",
+          "geometry": "ellipse",
+          "stroke": "173F35"
+        },
+        {
+          "key": "who-3",
+          "box": [
+            9.06,
+            1.55,
+            1.46,
+            0.9
+          ],
+          "text": "Northern Facade Systems\nContractor",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "asks-3",
+          "box": [
+            8.42,
+            2.5,
+            2.1,
+            0.82
+          ],
+          "text": "“What do I need before I visit?”",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "gets-3",
+          "box": [
+            8.42,
+            3.42,
+            2.1,
+            1.2
+          ],
+          "text": "Read-only job pack, named contact (Aadi Kapoor) and scope of works",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "ai-3",
+          "box": [
+            8.42,
+            4.74,
+            2.1,
+            0.9
+          ],
+          "text": "Nothing",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "decides-3",
+          "box": [
+            8.42,
+            5.76,
+            2.1,
+            0.85
+          ],
+          "text": "Nothing in the system",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "FFF1D6",
+          "geometry": "rect",
+          "stroke": "C98A1B"
+        },
+        {
+          "key": "disc-4",
+          "box": [
+            10.63,
+            1.68,
+            0.56,
+            0.56
+          ],
+          "text": "Q+F",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F1ED",
+          "geometry": "ellipse",
+          "stroke": "173F35"
+        },
+        {
+          "key": "who-4",
+          "box": [
+            11.25,
+            1.55,
+            1.46,
+            0.9
+          ],
+          "text": "Quality and Finance\nReviewers",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "asks-4",
+          "box": [
+            10.61,
+            2.5,
+            2.1,
+            0.82
+          ],
+          "text": "“Is the evidence good enough to accept or claim?”",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "gets-4",
+          "box": [
+            10.61,
+            3.42,
+            2.1,
+            1.2
+          ],
+          "text": "Evidence linked to its sources, and quality flags",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "ai-4",
+          "box": [
+            10.61,
+            4.74,
+            2.1,
+            0.9
+          ],
+          "text": "Raises flags; never accepts",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "decides-4",
+          "box": [
+            10.61,
+            5.76,
+            2.1,
+            0.85
+          ],
+          "text": "Acceptance and grant submission",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "FFF1D6",
+          "geometry": "rect",
+          "stroke": "C98A1B"
+        },
+        {
+          "key": "footer",
+          "box": [
+            0.6,
+            6.68,
+            12.1,
+            0.3
+          ],
+          "text": "Synthetic fixtures. The resident shown is a household in Tebay Drive, not a named customer.",
+          "size": 12,
+          "color": "50655E",
+          "bold": false
+        }
+      ],
+      "drop_ids": [
+        11568,
+        11702,
+        11837,
+        2
+      ],
+      "sources": [
+        "docs/capstone/source/review-2026-12-03.md",
+        "docs/capstone/demo/runbook.md"
+      ],
+      "revised_notes": [
+        "S24 | Who we built for, and what each person gets",
+        "VISUAL READING: five people across the top, each with the question they ask. Rows show what the product gives them, what AI does for them and what stays with them. The amber row is the decision each person keeps.",
+        "BOUNDARY: AI helps only the case owner and, with permission, the resident. Sponsor, contractor and reviewers get no AI output. The resident view is the adjacent home to the employee demo case, so the resident is labelled a Tebay Drive household, not the demo case's resident.",
+        "SOURCES: docs/capstone/demo/runbook.md (Aadi Kapoor's 133 open cases, Northern Facade Systems job pack, resident permissions). Person names are synthetic fixtures."
+      ],
+      "notes": "S24 | Who we built for, and what each person gets\nAppended in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
+    },
+    {
+      "number": 58,
+      "code": "S25",
+      "part_number": 58,
+      "baseline_number": 54,
+      "title": "One question, end to end",
+      "layout": "native",
+      "keep_ids": [],
+      "headers": [],
+      "elements": [
+        {
+          "key": "eyebrow",
+          "box": [
+            0.6,
+            0.5,
+            6.3,
+            0.32
+          ],
+          "text": "ZAVA FORWARD / THE PRODUCT, TRACED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "title",
+          "box": [
+            0.6,
+            0.9,
+            12.13,
+            0.8
+          ],
+          "text": "One question, end to end",
+          "size": 30,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "question",
+          "box": [
+            0.6,
+            1.5,
+            12.13,
+            0.4
+          ],
+          "text": "“What does Awaab’s Law require for damp and mould?” asked by Aadi Kapoor, case owner",
+          "size": 16,
+          "color": "885500",
+          "bold": true
+        },
+        {
+          "key": "band-A",
+          "box": [
+            0.6,
+            2.0,
+            2.95,
+            4.2
+          ],
+          "geometry": "roundRect",
+          "fill": "FFF1D6",
+          "stroke": "C98A1B"
+        },
+        {
+          "key": "band-A-label",
+          "box": [
+            0.9,
+            2.05,
+            2.5,
+            0.3
+          ],
+          "text": "PUBLIC EDGE AND IDENTITY",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "band-B",
+          "box": [
+            3.7,
+            2.0,
+            5.4,
+            4.2
+          ],
+          "geometry": "roundRect",
+          "fill": "E8F1ED",
+          "stroke": "173F35"
+        },
+        {
+          "key": "band-B-label",
+          "box": [
+            4.0,
+            2.05,
+            4.95,
+            0.3
+          ],
+          "text": "PRIVATE APPLICATION NETWORK",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "band-C",
+          "box": [
+            9.25,
+            2.0,
+            3.48,
+            4.2
+          ],
+          "geometry": "roundRect",
+          "fill": "EFEAF8",
+          "stroke": "6B4FA3"
+        },
+        {
+          "key": "band-C-label",
+          "box": [
+            9.55,
+            2.05,
+            3.03,
+            0.3
+          ],
+          "text": "MODEL AND OBSERVABILITY",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "card-1",
+          "box": [
+            0.75,
+            2.45,
+            2.65,
+            1.65
+          ],
+          "geometry": "rect",
+          "fill": "FFFFFF",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-1",
+          "box": [
+            0.85,
+            2.55,
+            0.42,
+            0.42
+          ],
+          "text": "1",
+          "size": 15,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "title-1",
+          "box": [
+            1.35,
+            2.52,
+            1.95,
+            0.58
+          ],
+          "text": "Aadi signs in",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "detail-1",
+          "box": [
+            0.87,
+            3.13,
+            2.41,
+            0.62
+          ],
+          "text": "Microsoft Entra identity",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "chip-1",
+          "box": [
+            0.87,
+            3.7,
+            1.5,
+            0.3
+          ],
+          "text": "IMPLEMENTED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "FFFFFF",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "card-2",
+          "box": [
+            3.85,
+            2.45,
+            2.5,
+            1.65
+          ],
+          "geometry": "rect",
+          "fill": "FFFFFF",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-2",
+          "box": [
+            3.95,
+            2.55,
+            0.42,
+            0.42
+          ],
+          "text": "2",
+          "size": 15,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "title-2",
+          "box": [
+            4.45,
+            2.52,
+            1.8,
+            0.58
+          ],
+          "text": "API checks role and case scope",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "detail-2",
+          "box": [
+            3.97,
+            3.13,
+            2.26,
+            0.62
+          ],
+          "text": "Container Apps API",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "chip-2",
+          "box": [
+            3.97,
+            3.7,
+            1.5,
+            0.3
+          ],
+          "text": "IMPLEMENTED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "FFFFFF",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "card-3",
+          "box": [
+            6.45,
+            2.45,
+            2.5,
+            1.65
+          ],
+          "geometry": "rect",
+          "fill": "FFFFFF",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-3",
+          "box": [
+            6.55,
+            2.55,
+            0.42,
+            0.42
+          ],
+          "text": "3",
+          "size": 15,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "title-3",
+          "box": [
+            7.05,
+            2.52,
+            1.8,
+            0.58
+          ],
+          "text": "Router picks a specialist",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "detail-3",
+          "box": [
+            6.57,
+            3.13,
+            2.26,
+            0.62
+          ],
+          "text": "A General agent is the fallback",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "chip-3",
+          "box": [
+            6.57,
+            3.7,
+            1.5,
+            0.3
+          ],
+          "text": "IMPLEMENTED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "FFFFFF",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "card-4",
+          "box": [
+            3.85,
+            4.3,
+            2.5,
+            1.75
+          ],
+          "geometry": "rect",
+          "fill": "FFFFFF",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-4",
+          "box": [
+            3.95,
+            4.4,
+            0.42,
+            0.42
+          ],
+          "text": "4",
+          "size": 15,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "title-4",
+          "box": [
+            4.45,
+            4.37,
+            1.8,
+            0.58
+          ],
+          "text": "Law store supplies provisions",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "detail-4",
+          "box": [
+            3.97,
+            4.98,
+            2.26,
+            0.62
+          ],
+          "text": "16 sources, 1,313 provisions",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "chip-4",
+          "box": [
+            3.97,
+            5.65,
+            1.5,
+            0.3
+          ],
+          "text": "CONFIGURED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "card-5",
+          "box": [
+            9.4,
+            2.45,
+            3.18,
+            1.65
+          ],
+          "geometry": "rect",
+          "fill": "FFFFFF",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-5",
+          "box": [
+            9.5,
+            2.55,
+            0.42,
+            0.42
+          ],
+          "text": "5",
+          "size": 15,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "title-5",
+          "box": [
+            10.0,
+            2.52,
+            2.48,
+            0.58
+          ],
+          "text": "Model drafts the answer",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "detail-5",
+          "box": [
+            9.52,
+            3.13,
+            2.94,
+            0.62
+          ],
+          "text": "Azure OpenAI; finite limits; the answer shows its model label",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "chip-5",
+          "box": [
+            9.52,
+            3.7,
+            1.5,
+            0.3
+          ],
+          "text": "CONFIGURED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "card-6",
+          "box": [
+            6.45,
+            4.3,
+            2.5,
+            1.75
+          ],
+          "geometry": "rect",
+          "fill": "FFFFFF",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-6",
+          "box": [
+            6.55,
+            4.4,
+            0.42,
+            0.42
+          ],
+          "text": "6",
+          "size": 15,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "title-6",
+          "box": [
+            7.05,
+            4.37,
+            1.8,
+            0.58
+          ],
+          "text": "Check before display",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "detail-6",
+          "box": [
+            6.57,
+            4.98,
+            2.26,
+            0.62
+          ],
+          "text": "Schema, citation, freshness. Stale or failed stops the answer",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "chip-6",
+          "box": [
+            6.57,
+            5.65,
+            1.5,
+            0.3
+          ],
+          "text": "IMPLEMENTED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "FFFFFF",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "card-7",
+          "box": [
+            0.75,
+            4.3,
+            2.65,
+            1.75
+          ],
+          "geometry": "rect",
+          "fill": "FFFFFF",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-7",
+          "box": [
+            0.85,
+            4.4,
+            0.42,
+            0.42
+          ],
+          "text": "7",
+          "size": 15,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "title-7",
+          "box": [
+            1.35,
+            4.37,
+            1.95,
+            0.58
+          ],
+          "text": "Answer with up to 3 cited provisions",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "detail-7",
+          "box": [
+            0.87,
+            4.98,
+            2.41,
+            0.62
+          ],
+          "text": "Aadi opens the saved document",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "chip-7",
+          "box": [
+            0.87,
+            5.65,
+            1.5,
+            0.3
+          ],
+          "text": "CONFIGURED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "card-8",
+          "box": [
+            9.4,
+            4.3,
+            3.18,
+            1.75
+          ],
+          "geometry": "rect",
+          "fill": "FFFFFF",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-8",
+          "box": [
+            9.5,
+            4.4,
+            0.42,
+            0.42
+          ],
+          "text": "8",
+          "size": 15,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "title-8",
+          "box": [
+            10.0,
+            4.37,
+            2.48,
+            0.58
+          ],
+          "text": "Foundry records the spans",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "detail-8",
+          "box": [
+            9.52,
+            4.98,
+            2.94,
+            0.62
+          ],
+          "text": "Specialist, timing and usage; missing usage is unknown, not zero",
+          "size": 12,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "chip-8",
+          "box": [
+            9.52,
+            5.65,
+            1.5,
+            0.3
+          ],
+          "text": "CONFIGURED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "legend",
+          "box": [
+            0.6,
+            6.4,
+            7.0,
+            0.3
+          ],
+          "text": "Numbers follow the request. Tinted = security boundary. Chip = delivery status.",
+          "size": 12,
+          "color": "50655E",
+          "bold": false
+        },
+        {
+          "key": "legend-implemented",
+          "box": [
+            7.75,
+            6.4,
+            1.5,
+            0.3
+          ],
+          "text": "IMPLEMENTED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "FFFFFF",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "legend-configured",
+          "box": [
+            9.35,
+            6.4,
+            1.5,
+            0.3
+          ],
+          "text": "CONFIGURED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "legend-designed",
+          "box": [
+            10.95,
+            6.4,
+            1.5,
+            0.3
+          ],
+          "text": "DESIGNED",
+          "size": 12,
+          "color": "885500",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "FFF1D6",
+          "geometry": "roundRect",
+          "stroke": "C98A1B"
+        }
+      ],
+      "drop_ids": [
+        11568,
+        11702,
+        11837,
+        2
+      ],
+      "sources": [
+        "docs/capstone/source/review-2026-12-03.md",
+        "docs/capstone/demo/runbook.md"
+      ],
+      "revised_notes": [
+        "S25 | One question, end to end",
+        "VISUAL READING: eight numbered steps trace the damp-and-mould question from sign-in to the Foundry trace. Amber is the public edge and identity, green is the private application network, violet is the model service.",
+        "STATUS: implemented means working code exercised in checks; configured means present in the infrastructure or deployment but not proven end to end; designed means described only. No step on this path is only designed; slides 18 to 20 keep the full architecture, including the designed Front Door edge. Law-store counts were computed from the source register and the live count was not queried. The saved-document dialog was proven locally; confirm the deployed demo build includes it.",
+        "MODEL: the employee deployment binds a GPT-4.1 family model; deployment configuration is not proof of the model used in a given turn, so the answer's own model label is the authority.",
+        "SOURCES: docs/capstone/demo/runbook.md (AI-forward flow, prompt row 4); infra/main.bicep; the architecture slides."
+      ],
+      "notes": "S25 | One question, end to end\nAppended in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
+    },
+    {
+      "number": 59,
+      "code": "S26",
+      "part_number": 59,
+      "baseline_number": 28,
+      "title": "Choose bounded AI only while it beats workflow and rules",
+      "layout": "text",
+      "replacements": [
+        {
+          "id": 2658,
+          "from": "APPENDIX · B01 · CEO / COO",
+          "to": "THE OPTIONS"
+        },
+        {
+          "id": 2660,
+          "from": "Why not fix the process and hire more people instead?",
+          "to": "Three options. AI must earn its place."
+        },
+        {
+          "id": 17177,
+          "from": "COMPARISON 1 · READY TO RUN",
+          "to": "PILOT COMPARISON 1"
+        },
+        {
+          "id": 17303,
+          "from": "COMPARISON 2 · READY TO RUN",
+          "to": "PILOT COMPARISON 2"
+        }
+      ],
+      "drop_ids": [
+        2672,
+        2,
+        2667
+      ],
+      "sources": [
+        "docs/capstone/source/review-2026-12-03.md",
+        "docs/capstone/demo/runbook.md"
+      ],
+      "revised_notes": [
+        "S26 | Choose bounded AI only while it beats workflow and rules",
+        "VISUAL READING: three option cards with their trade-offs. The spoken copy of the options page has no navigation chips; the appendix original keeps them.",
+        "BOUNDARY: staffing, the workflow and bounded AI are compared on the same accepted-outcome measures, with review effort counted."
+      ],
+      "notes": "S26 | Choose bounded AI only while it beats workflow and rules\nSpoken copy of the options page."
+    },
+    {
+      "number": 60,
+      "code": "S27",
+      "part_number": 60,
+      "baseline_number": 54,
+      "title": "Test grant evidence value against the full cost of assistance",
+      "layout": "native",
+      "keep_ids": [],
+      "headers": [],
+      "elements": [
+        {
+          "key": "eyebrow",
+          "box": [
+            0.6,
+            0.5,
+            6.3,
+            0.32
+          ],
+          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "title",
+          "box": [
+            0.6,
+            0.9,
+            12.13,
+            0.8
+          ],
+          "text": "Test grant evidence value against the full cost of assistance",
+          "size": 30,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "card-tech",
+          "box": [
+            0.6,
+            1.95,
+            3.9,
+            2.0
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "annual",
+          "box": [
+            0.82,
+            2.08,
+            3.5,
+            0.62
+          ],
+          "text": "About GBP 1",
+          "size": 32,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "annual-label",
+          "box": [
+            0.82,
+            2.78,
+            3.5,
+            0.32
+          ],
+          "text": "per home a year, illustrative",
+          "size": 15,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "annual-scope",
+          "box": [
+            0.82,
+            3.15,
+            3.5,
+            0.75
+          ],
+          "text": "GBP 0.61-1.15 a home; GBP 9.6k-17.9k for 15,600 homes. 20 tasks/home/year.",
+          "size": 13,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "card-grant",
+          "box": [
+            4.72,
+            1.95,
+            3.9,
+            2.0
+          ],
+          "geometry": "rect",
+          "fill": "E8F2FB"
+        },
+        {
+          "key": "grant",
+          "box": [
+            4.94,
+            2.1,
+            3.5,
+            0.6
+          ],
+          "text": "GBP 47.4m",
+          "size": 26,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "grant-label",
+          "box": [
+            4.94,
+            2.78,
+            3.5,
+            0.32
+          ],
+          "text": "conditional grant; GBP 95m works",
+          "size": 15,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "grant-scope",
+          "box": [
+            4.94,
+            3.15,
+            3.5,
+            0.7
+          ],
+          "text": "Programme context, not annual return. Borrowing protection: unmeasured.",
+          "size": 13,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "card-claims",
+          "box": [
+            8.84,
+            1.95,
+            3.9,
+            2.0
+          ],
+          "geometry": "rect",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "claims",
+          "box": [
+            9.06,
+            2.1,
+            3.5,
+            0.6
+          ],
+          "text": "4-6 claims",
+          "size": 26,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "claims-label",
+          "box": [
+            9.06,
+            2.78,
+            3.5,
+            0.32
+          ],
+          "text": "additional successful claims",
+          "size": 15,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "claims-scope",
+          "box": [
+            9.06,
+            3.12,
+            3.6,
+            0.78
+          ],
+          "text": "At GBP 3,041/home, this covers the technology scenario only. No causal grant gain shown.",
+          "size": 13,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "strip-tech",
+          "box": [
+            0.6,
+            4.3,
+            4.4,
+            0.75
+          ],
+          "geometry": "roundRect",
+          "fill": "173F35"
+        },
+        {
+          "key": "strip-tech-text",
+          "box": [
+            0.75,
+            4.4,
+            4.1,
+            0.55
+          ],
+          "text": "Technology GBP 9.6k-17.9k a year",
+          "size": 17,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "strip-arrow",
+          "box": [
+            5.15,
+            4.5,
+            0.55,
+            0.35
+          ],
+          "geometry": "rightArrow",
+          "fill": "C98A1B"
+        },
+        {
+          "key": "strip-claims",
+          "box": [
+            5.85,
+            4.3,
+            4.4,
+            0.75
+          ],
+          "geometry": "roundRect",
+          "fill": "FFF1D6"
+        },
+        {
+          "key": "strip-claims-text",
+          "box": [
+            6.0,
+            4.4,
+            4.1,
+            0.55
+          ],
+          "text": "4-6 extra claims x GBP 3,041",
+          "size": 17,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "strip-note",
+          "box": [
+            10.4,
+            4.3,
+            2.35,
+            0.75
+          ],
+          "text": "A scale test, not payback.",
+          "size": 14,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "band",
+          "box": [
+            0.6,
+            5.5,
+            12.13,
+            0.95
+          ],
+          "geometry": "rect",
+          "fill": "173F35"
+        },
+        {
+          "key": "total",
+          "box": [
+            0.85,
+            5.58,
+            11.65,
+            0.8
+          ],
+          "text": "Pilot all-in cost: [GBP total], including people, integration and assurance.\nMeasure claim value and accepted homes/week against workflow without AI.",
+          "size": 17,
+          "color": "FFFFFF",
+          "bold": true
+        },
+        {
+          "key": "footer",
+          "box": [
+            0.6,
+            6.65,
+            12.1,
+            0.3
+          ],
+          "text": "BoE 1 Dec: GBP 1 = USD 1.3028; checked 3 Dec 2026. Task frequency assumed; UK-only inference needs repricing.",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        }
+      ],
+      "drop_ids": [
+        11568,
+        11702,
+        11837,
+        2
+      ],
+      "sources": [
+        "docs/capstone/source/review-2026-12-03.md",
+        "docs/capstone/demo/runbook.md"
+      ],
+      "revised_notes": [
+        "S27 | Test grant evidence value against the full cost of assistance",
+        "VISUAL READING: about GBP 1 per home a year is the headline; the range and the 15,600-home total sit under it. The strip shows that four to six extra successful claims at the conditional GBP 3,041 benchmark would cover the technology scenario.",
+        "COST DERIVATION: platform ex-model GBP 4,282.77 to 12,629.64 a year plus cohort inference GBP 5,275.55, so GBP 9,558.32 to 17,905.19 a year; divided by 15,600 homes that is GBP 0.61 to 1.15 a home. It excludes integration, people, production resilience and assurance.",
+        "FX: Bank of England daily spot table, 1 December 2026: GBP 1 = USD 1.3028, checked 3 December. Planning translation, not a transaction quote.",
+        "BOUNDARY: illustrative and assumes 20 tasks per home per year. The GBP 47.4m and GBP 95m figures are programme context, not annual return. No causal grant gain or payback is established."
+      ],
+      "notes": "S27 | Test grant evidence value against the full cost of assistance\nAppended in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
+    },
+    {
+      "number": 61,
+      "code": "B29",
+      "part_number": 61,
+      "baseline_number": 54,
+      "title": "What happens when each service fails?",
+      "layout": "native",
+      "keep_ids": [],
+      "headers": [
+        {
+          "id": 11702,
+          "text": "Index: page 28",
+          "size": 12,
+          "box": [
+            8.7,
+            6.7,
+            4.03,
+            0.3
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "key": "eyebrow",
+          "box": [
+            0.6,
+            0.5,
+            6.3,
+            0.32
+          ],
+          "text": "APPENDIX / CTO AND CIO",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "title",
+          "box": [
+            0.6,
+            0.9,
+            12.13,
+            0.8
+          ],
+          "text": "What happens when each service fails?",
+          "size": 30,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "th-0",
+          "box": [
+            0.6,
+            1.65,
+            1.7,
+            0.36
+          ],
+          "text": "Service",
+          "size": 13,
+          "color": "FFFFFF",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "173F35"
+        },
+        {
+          "key": "th-1",
+          "box": [
+            2.4,
+            1.65,
+            2.3,
+            0.36
+          ],
+          "text": "Failure mode",
+          "size": 13,
+          "color": "FFFFFF",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "173F35"
+        },
+        {
+          "key": "th-2",
+          "box": [
+            4.8,
+            1.65,
+            2.95,
+            0.36
+          ],
+          "text": "What happens to the case",
+          "size": 13,
+          "color": "FFFFFF",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "173F35"
+        },
+        {
+          "key": "th-3",
+          "box": [
+            7.85,
+            1.65,
+            3.5,
+            0.36
+          ],
+          "text": "Recovery",
+          "size": 13,
+          "color": "FFFFFF",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "173F35"
+        },
+        {
+          "key": "th-4",
+          "box": [
+            11.45,
+            1.65,
+            1.23,
+            0.36
+          ],
+          "text": "Status",
+          "size": 13,
+          "color": "FFFFFF",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "173F35"
+        },
+        {
+          "key": "r0-0",
+          "box": [
+            0.6,
+            2.05,
+            1.7,
+            0.56
+          ],
+          "text": "Container Apps",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r0-1",
+          "box": [
+            2.4,
+            2.05,
+            2.3,
+            0.56
+          ],
+          "text": "Replica or revision fails",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r0-2",
+          "box": [
+            4.8,
+            2.05,
+            2.95,
+            0.56
+          ],
+          "text": "API unavailable; failure never approves work",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r0-3",
+          "box": [
+            7.85,
+            2.05,
+            3.5,
+            0.56
+          ],
+          "text": "Min and max replicas; a failed start keeps the prior revision",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r0-status",
+          "box": [
+            11.45,
+            2.19,
+            1.23,
+            0.3
+          ],
+          "text": "CONFIGURED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "r1-0",
+          "box": [
+            0.6,
+            2.65,
+            1.7,
+            0.56
+          ],
+          "text": "Azure SQL",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r1-1",
+          "box": [
+            2.4,
+            2.65,
+            2.3,
+            0.56
+          ],
+          "text": "Database or zone unavailable",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r1-2",
+          "box": [
+            4.8,
+            2.65,
+            2.95,
+            0.56
+          ],
+          "text": "Cases and audit unreadable; staff use the manual route",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r1-3",
+          "box": [
+            7.85,
+            2.65,
+            3.5,
+            0.56
+          ],
+          "text": "Backup retention; zone redundancy optional, off by default",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r1-status",
+          "box": [
+            11.45,
+            2.79,
+            1.23,
+            0.3
+          ],
+          "text": "CONFIGURED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "r2-0",
+          "box": [
+            0.6,
+            3.25,
+            1.7,
+            0.56
+          ],
+          "text": "Blob Storage",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r2-1",
+          "box": [
+            2.4,
+            3.25,
+            2.3,
+            0.56
+          ],
+          "text": "Evidence file lost or storage down",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r2-2",
+          "box": [
+            4.8,
+            3.25,
+            2.95,
+            0.56
+          ],
+          "text": "Uploads unavailable; cases continue manually",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r2-3",
+          "box": [
+            7.85,
+            3.25,
+            3.5,
+            0.56
+          ],
+          "text": "Versioning and 30-day soft delete; local redundancy by default",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r2-status",
+          "box": [
+            11.45,
+            3.39,
+            1.23,
+            0.3
+          ],
+          "text": "CONFIGURED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "r3-0",
+          "box": [
+            0.6,
+            3.85,
+            1.7,
+            0.56
+          ],
+          "text": "Key Vault",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r3-1",
+          "box": [
+            2.4,
+            3.85,
+            2.3,
+            0.56
+          ],
+          "text": "Secret deleted or vault unavailable",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r3-2",
+          "box": [
+            4.8,
+            3.85,
+            2.95,
+            0.56
+          ],
+          "text": "Secret-backed calls fail; manual route continues",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r3-3",
+          "box": [
+            7.85,
+            3.85,
+            3.5,
+            0.56
+          ],
+          "text": "Soft delete on; purge protection when enabled",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r3-status",
+          "box": [
+            11.45,
+            3.99,
+            1.23,
+            0.3
+          ],
+          "text": "CONFIGURED",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "E8F2FB",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "r4-0",
+          "box": [
+            0.6,
+            4.45,
+            1.7,
+            0.56
+          ],
+          "text": "Front Door",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r4-1",
+          "box": [
+            2.4,
+            4.45,
+            2.3,
+            0.56
+          ],
+          "text": "Edge outage",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r4-2",
+          "box": [
+            4.8,
+            4.45,
+            2.95,
+            0.56
+          ],
+          "text": "Edge-routed access fails; manual route continues",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r4-3",
+          "box": [
+            7.85,
+            4.45,
+            3.5,
+            0.56
+          ],
+          "text": "Health-probed origin; no alternate edge",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r4-status",
+          "box": [
+            11.45,
+            4.59,
+            1.23,
+            0.3
+          ],
+          "text": "DESIGNED",
+          "size": 12,
+          "color": "885500",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "FFF1D6",
+          "geometry": "roundRect",
+          "stroke": "C98A1B"
+        },
+        {
+          "key": "r5-0",
+          "box": [
+            0.6,
+            5.05,
+            1.7,
+            0.56
+          ],
+          "text": "Azure OpenAI",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r5-1",
+          "box": [
+            2.4,
+            5.05,
+            2.3,
+            0.56
+          ],
+          "text": "Throttled, over allowance or down",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r5-2",
+          "box": [
+            4.8,
+            5.05,
+            2.95,
+            0.56
+          ],
+          "text": "Answer withheld; the case owner still decides",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r5-3",
+          "box": [
+            7.85,
+            5.05,
+            3.5,
+            0.56
+          ],
+          "text": "Falls back to rules and the manual route",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "FFFFFF"
+        },
+        {
+          "key": "r5-status",
+          "box": [
+            11.45,
+            5.19,
+            1.23,
+            0.3
+          ],
+          "text": "TESTED",
+          "size": 12,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "r6-0",
+          "box": [
+            0.6,
+            5.65,
+            1.7,
+            0.56
+          ],
+          "text": "IoT Hub",
+          "size": 12,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r6-1",
+          "box": [
+            2.4,
+            5.65,
+            2.3,
+            0.56
+          ],
+          "text": "Telemetry gap or stale reading",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r6-2",
+          "box": [
+            4.8,
+            5.65,
+            2.95,
+            0.56
+          ],
+          "text": "Stale readings flagged and withheld, never assumed normal",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r6-3",
+          "box": [
+            7.85,
+            5.65,
+            3.5,
+            0.56
+          ],
+          "text": "Stale-age rule and manual quality route; one B1 unit",
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr",
+          "fill": "E8F1ED"
+        },
+        {
+          "key": "r6-status",
+          "box": [
+            11.45,
+            5.79,
+            1.23,
+            0.3
+          ],
+          "text": "TESTED",
+          "size": 12,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "roundRect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "footer",
+          "box": [
+            0.6,
+            6.33,
+            8.0,
+            0.62
+          ],
+          "text": "No full restore drill has been run. Tested: exercised in code or a recorded check. Configured: present in the infrastructure, not drilled. Designed: described only.",
+          "size": 12,
+          "color": "50655E",
+          "bold": false
+        }
+      ],
+      "drop_ids": [
+        11568,
+        2
+      ],
+      "sources": [
+        "docs/capstone/source/review-2026-12-03.md",
+        "docs/capstone/demo/runbook.md"
+      ],
+      "revised_notes": [
+        "B29 | What happens when each service fails?",
+        "SAY IF ASKED: each service has a failure mode, a defined effect on the case and a recovery that the repository supports. The honest limit is that a full restore drill has not been run, and several resilience settings are options that are off by default.",
+        "EVIDENCE: infra modules for Container Apps, SQL, storage, Key Vault and edge; the Azure OpenAI fallback to rules in the chat panel and its tests; the stale-reading handling recorded in the demo runbook. The status column states the strongest evidence found, not a service-level objective.",
+        "BOUNDARY: no availability target, recovery time or recovery point objective is claimed. Resilience is configured in the architecture; whole-system recovery drills are the next milestone (page 44)."
+      ],
+      "notes": "B29 | What happens when each service fails?\nAppended in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
+    },
+    {
+      "number": 62,
+      "code": "B30",
+      "part_number": 62,
+      "baseline_number": 54,
+      "title": "Brief, research, agents, review: how this was built",
+      "layout": "native",
+      "keep_ids": [],
+      "headers": [
+        {
+          "id": 11702,
+          "text": "Index: page 28",
+          "size": 12,
+          "box": [
+            8.7,
+            6.7,
+            4.03,
+            0.3
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "key": "eyebrow",
+          "box": [
+            0.6,
+            0.5,
+            6.3,
+            0.32
+          ],
+          "text": "APPENDIX / HOW IT WAS BUILT",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "title",
+          "box": [
+            0.6,
+            0.9,
+            12.13,
+            0.8
+          ],
+          "text": "Brief, research, agents, review: how this was built",
+          "size": 30,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "stage-1",
+          "box": [
+            0.6,
+            2.0,
+            2.9,
+            3.2
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-1",
+          "box": [
+            0.75,
+            2.15,
+            0.5,
+            0.5
+          ],
+          "text": "1",
+          "size": 16,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "name-1",
+          "box": [
+            1.35,
+            2.15,
+            2.0,
+            0.5
+          ],
+          "text": "Brief",
+          "size": 18,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "body-1",
+          "box": [
+            0.75,
+            2.85,
+            2.6,
+            2.2
+          ],
+          "text": "Case study 48: a 60,000-home housing association with 15,600 homes below EPC C and a target of 88 accepted homes a week.",
+          "size": 14,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "arrow-1",
+          "box": [
+            3.5300000000000002,
+            3.45,
+            0.2,
+            0.3
+          ],
+          "geometry": "rightArrow",
+          "fill": "173F35"
+        },
+        {
+          "key": "stage-2",
+          "box": [
+            3.68,
+            2.0,
+            2.9,
+            3.2
+          ],
+          "geometry": "rect",
+          "fill": "E8F2FB",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-2",
+          "box": [
+            3.83,
+            2.15,
+            0.5,
+            0.5
+          ],
+          "text": "2",
+          "size": 16,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "name-2",
+          "box": [
+            4.43,
+            2.15,
+            2.0,
+            0.5
+          ],
+          "text": "Research",
+          "size": 18,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "body-2",
+          "box": [
+            3.83,
+            2.85,
+            2.6,
+            2.2
+          ],
+          "text": "Sector evidence, regulatory register, company role challenge and a journey atlas with 28 hypotheses.",
+          "size": 14,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "arrow-2",
+          "box": [
+            6.61,
+            3.45,
+            0.2,
+            0.3
+          ],
+          "geometry": "rightArrow",
+          "fill": "173F35"
+        },
+        {
+          "key": "stage-3",
+          "box": [
+            6.76,
+            2.0,
+            2.9,
+            3.2
+          ],
+          "geometry": "rect",
+          "fill": "EFEAF8",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-3",
+          "box": [
+            6.91,
+            2.15,
+            0.5,
+            0.5
+          ],
+          "text": "3",
+          "size": 16,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "name-3",
+          "box": [
+            7.51,
+            2.15,
+            2.0,
+            0.5
+          ],
+          "text": "Agents built it",
+          "size": 18,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "body-3",
+          "box": [
+            6.91,
+            2.85,
+            2.6,
+            2.2
+          ],
+          "text": "Requirements worked through with the agents, then a coordinator delivered the backlog as pull requests: 2,239 merged and 285 completed issues at 1 Dec.",
+          "size": 14,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "arrow-3",
+          "box": [
+            9.69,
+            3.45,
+            0.2,
+            0.3
+          ],
+          "geometry": "rightArrow",
+          "fill": "173F35"
+        },
+        {
+          "key": "stage-4",
+          "box": [
+            9.84,
+            2.0,
+            2.9,
+            3.2
+          ],
+          "geometry": "rect",
+          "fill": "FFF1D6",
+          "stroke": "173F35"
+        },
+        {
+          "key": "num-4",
+          "box": [
+            9.99,
+            2.15,
+            0.5,
+            0.5
+          ],
+          "text": "4",
+          "size": 16,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35",
+          "geometry": "ellipse"
+        },
+        {
+          "key": "name-4",
+          "box": [
+            10.59,
+            2.15,
+            2.0,
+            0.5
+          ],
+          "text": "Review",
+          "size": 18,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "body-4",
+          "box": [
+            9.99,
+            2.85,
+            2.6,
+            2.2
+          ],
+          "text": "Tests, hosted checks and independent review before each merge; the owner decides. Five real proposals and 6,884 tokens showed integration works.",
+          "size": 14,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "band",
+          "box": [
+            0.6,
+            5.5,
+            12.13,
+            0.8
+          ],
+          "geometry": "rect",
+          "fill": "173F35"
+        },
+        {
+          "key": "band-text",
+          "box": [
+            0.85,
+            5.55,
+            11.65,
+            0.7
+          ],
+          "text": "Activity is not housing value. Next: prove accepted outcomes in the pilot.",
+          "size": 18,
+          "color": "FFFFFF",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "footer",
+          "box": [
+            0.6,
+            6.45,
+            8.0,
+            0.5
+          ],
+          "text": "Dated delivery snapshot, 1 December 2026. Counts are activity, not customer benefit.",
+          "size": 12,
+          "color": "50655E",
+          "bold": false
+        }
+      ],
+      "drop_ids": [
+        11568,
+        2
+      ],
+      "sources": [
+        "docs/capstone/source/review-2026-12-03.md",
+        "docs/capstone/demo/runbook.md"
+      ],
+      "revised_notes": [
+        "B30 | Brief, research, agents, review: how this was built",
+        "SAY IF ASKED: the brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The counts are delivery activity, not housing benefit.",
+        "EVIDENCE: the dated delivery snapshot (page 7) and the prototype timeline (page 10) keep the exact scope and queries.",
+        "BOUNDARY: delivery volume says nothing about quality or customer value; the pilot measures accepted homes per week."
+      ],
+      "notes": "B30 | Brief, research, agents, review: how this was built\nAppended in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
     }
   ],
   "content_date": "2026-12-03",
@@ -7459,53 +10696,63 @@
     "steps": [
       {
         "code": "S01",
-        "seconds": 15,
-        "say": "Zava North Homes has 60,000 homes and a retrofit programme that is behind plan. I recommend a shared workflow with bounded AI, tested against the same workflow without AI."
+        "seconds": 20,
+        "say": "Zava North Homes has 60,000 homes and a retrofit programme that is behind plan. I am asking you to sponsor a same-home pilot of one shared workflow with bounded AI, tested against the same workflow without AI."
       },
       {
         "code": "S02",
-        "seconds": 45,
+        "seconds": 50,
         "say": "On 30 November, Awaab's Law expanded in England to significant excess cold and other hazards. Investigate within ten working days of awareness; if a significant hazard is confirmed, safety work is due within five working days of investigation end. Emergencies keep the twenty-four-hour rule. The retained scenario has 15,600 homes below EPC C and needs 88 accepted homes a week over 41 months. It puts a 95-million-pound works benchmark beside 47.4 million pounds of conditional grant potential. The brief says missed EPC deadlines risk borrowing capacity of hundreds of millions. Those are stakes, not benefits already delivered. Retrofit and hazard response share evidence, but an EPC rating never proves a hazard is safe."
       },
       {
         "code": "S04",
-        "seconds": 60,
-        "say": "Homes stall when evidence and responsibility move between teams. The employee needs to know what is missing, who owns the next action and when it is due. The resident needs a clear update and a choice they can change, with phone, letters and officer help still available. A missing consent document is not a refusal, and silence is never agreement. Our North Star is accepted homes per week: independent quality acceptance and resident handover, not starts or draft approvals. To understand why that number moves, track time from a flag to an owned action, rework, statutory hazard timeliness and grant evidence completeness. The programme target is 88; the pilot must establish the baseline and the contribution of the software."
+        "seconds": 35,
+        "say": "Homes stall when evidence and responsibility move between teams. A survey, a funding check, a resident's answer and a contractor's handover each wait on someone else, and a dashboard still shows starts rising. So we count accepted homes per week: quality accepted and handed over to the resident. The programme target is 88. The pilot has to set the baseline and show what the software adds."
       },
       {
-        "code": "B01",
-        "seconds": 45,
-        "say": "There are three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that same workflow. I recommend the third for a pilot because language-heavy evidence reading and drafting are plausible bottlenecks. Predictable checks remain rules. Extra surveyor, contractor or review capacity may still be necessary. We compare the same accepted outcomes and count checking and correction effort. If rules and workflow match AI on those outcomes, we keep the simpler route and report the negative AI finding. The software has to earn its place."
+        "code": "S24",
+        "seconds": 40,
+        "say": "Five people use this. The sponsor asks which homes are blocking 88 a week and sees the portfolio down to the home. Aadi Kapoor, the case owner, asks what is missing and whether it is his; he gets a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and whether they can change their mind; phone, letters and officer visits stay. The contractor asks what is needed before a visit. Quality and Finance ask whether the evidence is good enough. AI helps only the case owner and, with permission, the resident. Every decision stays with a person."
+      },
+      {
+        "code": "S26",
+        "seconds": 35,
+        "say": "Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place."
       },
       {
         "code": "S22",
         "seconds": 10,
-        "say": "This is synthetic data. Follow the portfolio bottleneck to one home, the cited evidence and its owned next action."
+        "say": "This is synthetic data. Watch the sponsor's question become one owned next action."
+      },
+      {
+        "code": "S25",
+        "seconds": 40,
+        "say": "Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. A router picks the specialist, with a General fallback. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed."
       },
       {
         "code": "S13",
-        "seconds": 45,
+        "seconds": 50,
         "say": "Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works."
       },
       {
         "code": "S15",
-        "seconds": 45,
+        "seconds": 50,
         "say": "Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work."
       },
       {
         "code": "S17",
-        "seconds": 75,
-        "say": "The shared service keeps consequential decisions with people. Entra establishes identity, and API role and case checks decide what each person may see or change. Models receive only permitted evidence under finite task limits. Documents are untrusted evidence, never instructions. A competent reviewer needs the source, enough time to check it, and the ability to correct or reject before anything affects a resident. We test reviewer effectiveness rather than count approval clicks. UK GDPR also needs lawful purpose, minimal data, retention and rights handling. Health data needs an additional legal condition, and a DPIA addresses high-risk processing. Legal and the Data Protection Officer must approve real-data use. Works consent is separate. Our proposed boundary is UK application, storage and Standard-model inference. Global and Sweden demo options do not prove UK-only processing; identity, provider access and backups need separate checks. If assistance fails, owned manual work continues. Hazard reports go straight to the human safety service."
+        "seconds": 30,
+        "say": "People keep the decision. Identity and role checks set what each person can see or change. Models get only permitted evidence under finite limits, and documents are evidence, never instructions. A competent reviewer can check the source and correct or reject before anything reaches a resident. UK GDPR applies; Legal and the Data Protection Officer approve real-data use. Works consent is separate. UK processing is a proposed boundary, not yet attested."
       },
       {
-        "code": "B28",
-        "seconds": 75,
-        "say": "Here is the value test in pounds. The public-rate platform scenario, excluding its small existing AI allowance to avoid double counting, is about 4,300 to 12,600 pounds a year. If each of 15,600 homes needs twenty tasks a year, the retained inference scenario adds about 5,300 pounds. That gives roughly 9,600 to 17,900 pounds in annual technology cost, before integration, people and assurance. The exchange rate is the Bank of England table for 1 December: one pound equals 1.3028 dollars. These are translated planning figures, and a UK-only model needs repricing. At the conditional 3,041-pound grant benchmark, four to six additional successful claims would cover technology alone. We have not shown that the software creates those claims. The 47.4-million-pound grant potential and 95-million-pound works benchmark are programme context, not annual return. Finance must price the whole pilot and measure incremental claims against the comparator; borrowing capacity is not cash to add to that calculation."
+        "code": "S27",
+        "seconds": 60,
+        "say": "Here is the value test in pounds. About one pound per home a year: the technology scenario is 9,600 to 17,900 pounds a year across 15,600 homes, at twenty tasks per home a year. That is illustrative and excludes integration, people and assurance. At the conditional 3,041-pound grant benchmark, four to six extra successful claims would cover technology cost alone. We have not shown the software creates those claims; the pilot tests it. A UK-only model needs repricing. The rate is the Bank of England table for 1 December: one pound is 1.3028 dollars."
       },
       {
         "code": "S14",
-        "seconds": 90,
-        "say": "Now, keep the shared workflow and start with a declared spreadsheet mapping. Existing file tooling preserves row lineage and quarantines conflicts; the web import journey still needs acceptance. Agree who owns each field and reconcile the first scheme before expanding. Measure the employee effort as well as the cases moved. Next, integrate the housing and repairs systems so the workflow stops creating duplicate administration. Define the authoritative record, event contracts, failure handling and manual recovery before adding connectors. Then step up autonomy one task at a time, using the evidence on the ladder. A booking needs more than a good draft: capacity, preferences, confirmation and a way to undo it. Later, compare SQL views and ordinary reporting with Fabric and Power BI where cross-home history and shared measures justify them. Agent 365 is a separate oversight option after supported identity, privacy and licensing checks. None is a reason to postpone the current workflow or buy a larger platform now. Each stage must improve accepted homes per week or its input measures at a cost the service can support. Programme and Digital own that sequence; Finance decides whether the next increment is worth funding."
+        "seconds": 30,
+        "say": "Now: keep the shared workflow, start from the declared spreadsheet mapping and reconcile one scheme. Next: integrate the housing and repairs systems, then raise autonomy one task at a time on evidence. Later: compare SQL views with Fabric and Power BI. Each step has to earn its operating cost."
       },
       {
         "code": "S08",
@@ -7514,16 +10761,16 @@
       },
       {
         "code": "S21",
-        "seconds": 60,
+        "seconds": 80,
         "say": "I am asking you to sponsor a bounded same-home pilot. Agree the number of homes in one scheme or area, the duration, an all-in pound cost including review effort, and a decision date. Those fields remain placeholders until you choose them. Programme, Finance, Quality, Resident Engagement and Digital each need an accountable owner. Before starting, agree the improvement threshold for accepted homes per week and the four input measures against the same workflow without AI. Protect quality, statutory response and resident choice as stop conditions. If rules match accepted outcomes after the full review effort is counted, retain the simpler route and publish the negative AI finding. The 88-home weekly target is the programme destination; the pilot is a test of contribution, not a promise to reach it in one scheme."
       },
       {
         "code": "S23",
-        "seconds": 15,
-        "say": "Sponsor that pilot, resolve the release and control decisions before activation, and return on the agreed date for go, change or stop. Is there a condition you would change before sponsoring it?"
+        "seconds": 30,
+        "say": "Sponsor the pilot, resolve the release and control decisions before activation, and return on the agreed date for go, change or stop. Which condition would you change before sponsoring it?"
       }
     ],
-    "buffer_seconds": 30,
+    "buffer_seconds": 50,
     "qa_prep": [
       {
         "question": "Why not hire more people?",
@@ -7579,6 +10826,16 @@
         "question": "What do you not know yet?",
         "answer": "I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.",
         "reference": "Page 9: know / assume / prove; page 25: pilot parameters."
+      },
+      {
+        "question": "What happens when a service fails?",
+        "answer": "Each service has a failure mode, an effect on the case and a recovery the repository supports. Models and stale readings fall back to rules and the manual route; SQL, storage and Key Vault have backup and soft-delete settings, some of them options that are off by default. We have not run a full restore drill, and we claim no recovery objective.",
+        "reference": "Page 61 and page 44"
+      },
+      {
+        "question": "How was this built, and can you trust it?",
+        "answer": "The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.",
+        "reference": "Page 62, page 7 and page 10"
       }
     ]
   },
@@ -7648,5 +10905,6 @@
     },
     "scope": "Repository-wide sequential REST/search reads and complete local history at pinned main; not a Project 7 board refresh, issue acceptance audit or measured customer benefit."
   },
-  "audience_copy_revision": "owner-requested-2026-12-03"
+  "audience_copy_revision": "owner-requested-2026-12-03",
+  "notes_clock_revision": "owner-requested-2026-12-03"
 }

@@ -29,6 +29,71 @@ def pitch_documents() -> list[Path]:
 
 
 class CapstonePitchDocsTest(unittest.TestCase):
+    def test_personas_precede_the_demo_and_share_its_cast(self) -> None:
+        from pptx import Presentation
+
+        manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
+        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        route = manifest["presentation_route"]
+        codes = [step["code"] for step in route["steps"]]
+        pages = {slide["code"]: slide["number"] for slide in manifest["slides"]}
+
+        def visible(number: int) -> str:
+            return "\n".join(s.text for s in deck.slides[number - 1].shapes if s.has_text_frame)
+
+        people = visible(pages["S24"])
+        self.assertLess(codes.index("S24"), codes.index(route["demo_after"]))
+        asks = (
+            "Which homes are blocking 88 a week?",
+            "What\u2019s missing, and is it mine?",
+            "What happens next, and can I change my mind?",
+            "What do I need before I visit?",
+            "Is the evidence good enough to accept or claim?",
+        )
+        for line in asks:
+            self.assertIn(line, people)
+        self.assertIn("A Tebay Drive household", people)
+        self.assertNotIn("Kevin", people)
+        runbook = (CAPSTONE / "demo/runbook.md").read_text(encoding="utf-8")
+        hook = re.search(r"(?ms)^## Executive Hook\n(.*?)(?=^## |\Z)", runbook).group(1)
+        for line in (asks[0], asks[1], asks[2], asks[4]):
+            self.assertIn(line.replace("\u2019", "'").replace("What's", "What is"), hook.replace("\u2019", "'"))
+        self.assertIn("What does Awaab's Law require for damp and mould?", hook)
+        self.assertIn("Readings stay withheld until the save succeeds; that is the control working.", runbook)
+        self.assertIn("ZF-2025-0029", runbook.split("### Optional second wow", 1)[1].split("###", 1)[0])
+        steps = visible(pages["S25"])
+        for chip in ("IMPLEMENTED", "CONFIGURED", "DESIGNED", "Foundry records the spans"):
+            self.assertIn(chip, steps)
+        self.assertIn("1,313 provisions", steps)
+        route_text = json.dumps(route)
+        self.assertEqual(codes.index(route["demo_after"]) + 1, codes.index("S25"))
+        self.assertIn("Aadi", route_text)
+
+    def test_visible_copy_and_notes_are_clean_and_use_one_clock_in_gbp(self) -> None:
+        from pptx import Presentation
+
+        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        fragment = re.compile(
+            r"(?:,\s*,)|\bPRs?\s*[,.]|\bPR\s{2,}|Detail:\s*\.|Plan\s*[,.]\s*$|\bPortal:\s*assess\s*\.|\(assessment\)"
+            r"|\b(?:E\d{2}|S\d{2}[A-Z]?|B\d{2}|FR-?\d{3}|OQ-\d+|NFR-\d+)\b|#\d+"
+        )
+        chips = re.compile(r"Topic: page|Return to caller")
+        foreign = re.compile(r"CareNova|HIPAA|patient", re.I)
+        for number, slide in enumerate(deck.slides, 1):
+            text = "\n".join(s.text for s in slide.shapes if s.has_text_frame)
+            notes = slide.notes_slide.notes_text_frame.text.replace("\r", "")
+            with self.subTest(page=number):
+                self.assertIsNone(fragment.search(text.replace("\xa0", " ")))
+                self.assertIsNone(foreign.search(text + notes))
+                if number in (57, 58, 59, 60):
+                    self.assertIsNone(chips.search(text))
+                    self.assertNotIn("Index: page", text)
+                self.assertEqual(1, len(re.findall(r"(?m)^PITCH CLOCK:", notes)))
+                self.assertIsNone(re.search(r"narration clock|CURRENT ROUTE TIMING|^TIMING:", notes, re.M))
+                for line in notes.split("\n"):
+                    if re.match(r"(?:SAY\b|PITCH CLOCK:|SHORT ANSWER\b)", line):
+                        self.assertNotRegex(line, r"\bUSD\b|US cents")
+
     def test_designed_pages_keep_their_baseline_graphics(self) -> None:
         from pptx import Presentation
         from pptx.enum.dml import MSO_FILL
@@ -42,7 +107,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         ]
         self.assertGreaterEqual(len(restored), 9)
         for slide in restored:
-            before = {s.shape_id for s in baseline.slides[slide["baseline_number"] - 1].shapes}
+            before = {
+                s.shape_id for s in baseline.slides[slide["baseline_number"] - 1].shapes
+            } - set(slide.get("drop_ids", []))
             after = {s.shape_id for s in deck.slides[slide["number"] - 1].shapes}
             with self.subTest(page=slide["number"]):
                 self.assertTrue(before <= after, "baseline graphics were dropped")
@@ -155,7 +222,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(["S01", "S02"], [step["code"] for step in route["steps"][:2]])
         codes = [step["code"] for step in route["steps"]]
         self.assertLess(codes.index("S04"), codes.index(route["demo_after"]))
-        self.assertLess(codes.index("B01"), codes.index(route["demo_after"]))
+        self.assertLess(codes.index("S24"), codes.index("S26"))
+        self.assertLess(codes.index("S26"), codes.index(route["demo_after"]))
+        self.assertEqual(codes.index(route["demo_after"]) + 1, codes.index("S25"))
         self.assertEqual("S23", route["steps"][-1]["code"])
         for step in route["steps"]:
             self.assertIn("SAY: " + step["say"], script)
@@ -175,9 +244,21 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertIn(body.strip(), script)
         hook = re.search(r"(?ms)^## Executive Hook\n(.*?)(?=^## |\Z)", body)
         self.assertIsNotNone(hook)
-        demo = script.split("### 02:55-04:45", 1)[1].split("### 04:45-", 1)[0]
+        start = 0
+        for step in route["steps"]:
+            start += step["seconds"]
+            if step["code"] == route["demo_after"]:
+                break
+        end = start + route["demo_seconds"]
+        begin = f"### {start // 60:02}:{start % 60:02}-"
+        finish = f"### {end // 60:02}:{end % 60:02}-"
+        demo = script.split(begin, 1)[1].split(finish, 1)[0]
         self.assertIn(hook.group(1).strip(), demo)
-        self.assertIn("12:30-13:00", script)
+        buffer_start = prepared - route["buffer_seconds"]
+        self.assertIn(
+            f"### {buffer_start // 60:02}:{buffer_start % 60:02}-{prepared // 60:02}:{prepared % 60:02} | delivery buffer",
+            script,
+        )
         self.assertIn(f"{prepared // 60:02}:{prepared % 60:02}-15:00", script)
 
     def test_privacy_and_responsible_ai_are_visible_on_the_main_route(self) -> None:
@@ -211,9 +292,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
                 )
                 for phrase in phrases:
                     self.assertIn(phrase, visible)
-        self.assertIn("before anything affects a resident", spoken["S17"])
+        self.assertIn("before anything reaches a resident", spoken["S17"])
         self.assertIn("Works consent is separate", spoken["S17"])
-        self.assertIn("Documents are untrusted evidence", spoken["S17"])
+        self.assertIn("documents are evidence, never instructions", spoken["S17"])
         self.assertIn("live activation still to prove", spoken["S15"])
 
     def test_uk_target_and_model_price_scope_do_not_claim_live_residency(self) -> None:
@@ -224,15 +305,12 @@ class CapstonePitchDocsTest(unittest.TestCase):
             step["code"]: step["say"]
             for step in manifest["presentation_route"]["steps"]
         }
-        self.assertIn("proposed boundary", spoken["S17"])
-        self.assertIn("Standard-model inference", spoken["S17"])
-        self.assertIn("do not prove UK-only processing", spoken["S17"])
-        self.assertIn("identity, provider access and backups", spoken["S17"])
-        self.assertIn("UK-only model needs repricing", spoken["B28"])
+        self.assertIn("proposed boundary, not yet attested", spoken["S17"])
+        self.assertIn("UK-only model needs repricing", spoken["S27"])
         cost_page = next(
             slide["number"] - 1
             for slide in manifest["slides"]
-            if slide["code"] == "B28"
+            if slide["code"] == "S27"
         )
         copy = "\n".join(
             shape.text
@@ -274,7 +352,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
             if row["category"] == "persistent"
         )
         self.assertEqual(persistent, Decimal(model["totals_usd"]["persistent"]))
-        self.assertIn("GBP 9.6k-17.9k / year", copy)
+        self.assertIn("About GBP 1", copy)
+        self.assertIn("GBP 0.61-1.15 a home", copy)
+        self.assertIn("GBP 9.6k-17.9k", copy)
         fx = Decimal("1.3028")
         inference = Decimal(275360) * Decimal("1.60") / 1_000_000 * 15600 / fx
         annual = [
@@ -288,6 +368,10 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(
             [4, 6],
             [int((n / 3041).to_integral_value(rounding="ROUND_CEILING")) for n in annual],
+        )
+        self.assertEqual(
+            [Decimal("0.61"), Decimal("1.15")],
+            [(n / 15600).quantize(Decimal("0.01")) for n in annual],
         )
         for phrase in ("20 tasks/home/year", "15,600 homes", "[GBP total]", "No causal grant gain"):
             self.assertIn(phrase, copy)
@@ -422,7 +506,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
                 properties.find("p:showPr/p:custShow", namespace).attrib["id"],
             )
             self.assertEqual(
-                56, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
+                62, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
             )
             notes = archive.read("ppt/notesSlides/notesSlide56.xml").decode()
             self.assertIn("COST DERIVATION:", notes)

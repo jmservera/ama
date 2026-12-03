@@ -35,9 +35,11 @@ specialist-worker quality and broader acceptance remain unmeasured.
 
 The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
 leads with the commenced Phase 2 hazard scope and conditional programme
-stakes, compares three options, and asks for a bounded pilot with a reversal
-test. The 13-slide route plans 12:30 of content, a 0:30 buffer and at least
-2:00 for questions. It uses GBP throughout the audience figures and returns
+stakes, shows who the product serves, compares three options, traces one demo
+question end to end, and asks for a bounded pilot with a reversal test. The
+15-slide route plans 12:10 of content, a 0:50 buffer and at least
+2:00 for questions. It uses GBP throughout the audience figures, leads the value
+page with about GBP 1 per home a year (illustrative) and returns
 from the brief Foundry receipt to the home's owned next action. The blocked-grant
 headline requires a verified read model; the count-free fallback invents no
 amount. Slot, pilot parameters, casting and live preflight remain open.
@@ -160,7 +162,7 @@ individual reads, current source from dated live observations and measured
 Tokenomics from unknown accepted-outcome cost. The
 [speaker script](../capstone/pitch/speaker-script.md) embeds the complete
 [demo runbook](../capstone/demo/runbook.md). The 3 December route starts the
-demo at 02:55 and retains the fifteen-minute working allocation. The earlier
+demo at 03:10 and retains the fifteen-minute working allocation. The earlier
 review corrects the completed-study and source-coded Quality
 flag story without claiming live model acceptance or a performed rehearsal.
 
@@ -1857,7 +1859,7 @@ or infra acceptance claimed.
 | [Applicability review pack for UK automated-decision rules and the EU AI Act](./regulatory/reviewed-updates/2026-11-01-adm-ai-act-applicability-review.md) | Dated official-source check (legislation.gov.uk retrieved 2026-11-01; EUR-Lex AI Act and Regulation (EU) 2026/1744 read 2026-11-17), pending Legal/DPO decision record, review items and non-inference rules for OQ-019 | 2026-11-17 |
 | [Legal briefing on UK automated-decision rules and EU AI Act applicability](./research/rai/legal-briefing-adm-ai-act.md) | Briefing for the Legal contact: main points, 10 recommendations and gaps; adds S.I. 2026/82 reg. 5 read on 2026-11-04; EU text still unverified; no decision made. Capstone slide: [legal-briefing-224.pptx](../presentations/legal-briefing-224.pptx) | 2026-11-04 |
 | [Historical native agent process map](../capstone/history/README.md#archive-and-restore) | The superseded 24-slide deck and process/architecture exports are in the exact verified archive selection, not the current authoring route. [Original text equivalent and value tests](../capstone/history/storage-map-before-reorganization.md#agents-in-the-retrofit-process-2026-10-13) remain preserved. Current page 16 retains five bounded capabilities and human authority | 2026-10-29 |
-| [Current Cowork v2 capstone working set](../capstone/README.md) | Demo-first 13:00 pitch with 2:00 reserve; 56 reference pages and 111 actions. Full Azure planning costs, protected AI allocations and a separate six-minute discovery/UK-sovereignty story; source/live, human acceptance and financial authority remain distinct. Prior reviews preserved | 2026-11-27 |
+| [Current Cowork v2 capstone working set](../capstone/README.md) | Demo-first 13:00 pitch with 2:00 reserve; 62 reference pages (pages 57-62 appended) and 115 actions. Full Azure planning costs, protected AI allocations and a separate six-minute discovery/UK-sovereignty story; source/live, human acceptance and financial authority remain distinct. Prior reviews preserved | 2026-11-27 |
 | [UK data boundary and sovereign migration options](../architecture/environment-region-quota-strategy.md#uk-data-boundary-and-sovereign-migration-options-2026-11-27) | Dated public controls versus connected/disconnected Azure Local service matrix; identity/inference/provider exceptions, GA/preview distinctions, model retirement and staged proof/approval gates. Analysis only, not deployment or contractual UK assurance | 2026-11-27 |
 | [Historical Zava Forward executive capstone deck](../capstone/history/README.md#archive-and-restore) | Superseded by Cowork v2 on 2026-10-23; restored and hash-checked before the owner-approved archive-backed removal of its redundant checkout exports. Restore map and original findings remain; no fallback scoring or acceptance claim | 2026-10-29 |
 | [85-day roadmap](../case-study-85-day-roadmap.svg) | C-suite solution roadmap diagram, with its [Excalidraw source](../case-study-85-day-roadmap.excalidraw) | Binary file |

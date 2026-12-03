@@ -6,19 +6,21 @@ ms.date: 2026-12-03
 
 ## Source Authority
 
-The current source is schema 3 with 56 slide records. It restores B28 to the
+The current source is schema 3 with 62 slide records. It restores B28 to the
 reproducible builder and defines the native "Demo-first pitch" custom show.
 The legacy show name is retained, but the business argument now comes first.
-Its 13 slides start the employee-site demo at 02:55, return to slides at 04:45
-and finish planned content at 12:30. A 0:30 buffer and at least 2:00 for
+Its 15 slides start the employee-site demo at 03:10, return to slides at 05:00
+and finish planned content at 12:10. A 0:50 buffer and at least 2:00 for
 questions complete the working 15-minute allocation, pending confirmation.
 
 The [speaker script](../pitch/speaker-script.md) is generated from
 `presentation_route.steps` and embeds the entire
 [demo runbook](../demo/runbook.md), rebasing its links for the pitch folder.
 The route owns the spoken text and time budget. Slide `revised_notes` retain
-technical evidence and original `TIMING` lines; those 24:30 windows are the
-historical full-deck reference, not the operative short pitch.
+technical evidence. The manifest keeps the original `TIMING` lines as
+provenance, but the builder strips them (`notes_clock_revision`) and writes one
+`PITCH CLOCK` line per note, so the deck carries a single clock. Spoken lines in
+notes use GBP; protected USD workings stay as dated source units.
 
 Physical pages and all original action destinations stay fixed. B28 is appended
 at page 56 using baseline part 54; it has its own slide/notes relationships,
@@ -27,13 +29,20 @@ after the controls page but is not a new clickable entry on the dense legacy QX 
 Use its direct page number or the custom show. Do not edit the generated PPTX
 to add it again.
 
+Pages 57-62 are appended after page 56, each with its own slide/notes
+relationships, so no earlier page number moves. Their records give
+`baseline_number` 54 (native frame) or 28 (a text copy of the options page) and
+may list `drop_ids` to remove template shapes. The spoken pages 57-60 carry no
+navigation chips; the appendix pages 61 and 62 keep only the return and index
+chips. Add a page by appending a record, never by inserting one.
+
 The [3 December review](./review-2026-12-03.md) owns the current change map,
 GBP arithmetic, evidence checks, pilot placeholders and validation limits.
 The [1 December review](./review-2026-12-01.md) records the earlier CxO story,
 fresh GitHub denominators, actual model bindings, public arXiv status and
 Foundry conversation finale. S13/page 15 is now the main-route agent
 architecture: it reuses a native page without moving any physical target.
-The 2 December AI grounding update kept the 56 pages and the 15-minute
+The 2 December AI grounding update kept the 56 pages (since extended to 62) and the 15-minute
 budget. S13/page 15 now draws the five runtime agents, their task helpers, the
 law store grounding and the other information sources as native shapes (no new
 media). In that revision, S15/page 17 carried the Foundry evaluation result
@@ -70,7 +79,7 @@ never an implicit fallback input. A complete rebuild needs the native baseline,
 JSON, catalog, all referenced media and both scripts above. The old 18-slide
 authoring inventory does not recreate the current deck.
 
-Page 56 now compares an illustrative GBP 9.6k-17.9k annual technology
+Pages 56 and 60 now lead with about GBP 1 per home a year (GBP 0.61-1.15) and compare an illustrative GBP 9.6k-17.9k annual technology
 scenario with conditional grant claim equivalents. It assumes 20 tasks per
 home per year across 15,600 homes and excludes the platform's existing model
 allowance before adding inference. Full pilot cost is an explicit placeholder.
@@ -218,8 +227,9 @@ receipt together. The receipt records current checks, not inherited metrics
 or acceptance from earlier reviews. Native PowerPoint and direct keyboard/
 assistive-technology acceptance remain unperformed unless separately evidenced.
 That 16 November revision preserved 55 slides and 108 jumps. The current
-schema adds B28 without moving those destinations: 56 slides and 111 actions,
-including the three copied appendix actions. Preserve the immutable baseline
+schema adds B28 and pages 57-62 without moving those destinations: 62 slides
+and 115 actions, including the three copied B28 actions and the two return and
+index actions on each of pages 61 and 62. Preserve the immutable baseline
 and all six protected financial records.
 
 The 16 November rebuild also repairs six stale architecture SVG/native catalog
@@ -287,7 +297,7 @@ explicit external directory and checks:
 * Exact expected package bytes: 293 captured baseline members plus six declared
   PNGs and four new slide/notes relationship members; four fixed metadata
   members declare the insertion without renumbering existing package parts
-* All 56 nonempty note blocks, retained source timing lines and exact custom-show order
+* All 62 nonempty note blocks, one pitch clock per note and exact custom-show order
 * Native navigation actions and unique shape IDs
 * The six protected cost slides on pages 6, 11, 22, 33, 37 and 53; all financial
   evidence remains unchanged. Default protection permits only fixed
@@ -301,7 +311,7 @@ actual targets; neither their labels nor an older review establishes dynamic
 Last Slide Viewed behaviour. Native viewer/keyboard interaction still needs
 direct acceptance testing.
 
-Native Windows Render produces a PDF and 56 PNGs plus measured text bounds.
+Native Windows Render produces a PDF and 62 PNGs plus measured text bounds.
 The historical [Linux visual refresh](./review-2026-10-30.md#illustrated-visual-refresh-on-linux)
 used the explicitly separate preview route below: all 54 pages rendered,
 108 PDF jumps verified, all text present in 215 revised frames and the 40
@@ -388,7 +398,7 @@ pwsh -NoLogo -NoProfile -File tools/capstone/Invoke-Capstone.ps1 -Action Build -
 "$Run/venv/bin/python" -m tools.capstone.render_preview --input "$Run/build/zava-forward-cowork-v2-draft.pptx" --output-dir "$Run/preview"
 ```
 
-The preview writes the matching PDF, 56 slide PNGs and a compact report with
+The preview writes the matching PDF, 62 slide PNGs and a compact report with
 source/PDF hashes. LibreOffice drops these slide-jump actions on import, so the
 tool reads actual shape bounds, slide order and destinations from the candidate
 PPTX, reconstructs the fixed PDF links, then verifies every destination and hit

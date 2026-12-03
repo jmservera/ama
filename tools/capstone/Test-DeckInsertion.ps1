@@ -52,12 +52,12 @@ if ($Definition.appendix_route) {
 }
 $Original = [IO.Compression.ZipFile]::OpenRead((Join-Path $RepoRoot 'docs/capstone/source/baseline.pptx'))
 try {
-    foreach ($Slide in $Definition.slides | Where-Object part_number -ne 55) {
+    foreach ($Slide in $Definition.slides | Where-Object { $_.part_number -ne 55 -and $_.part_number -le 56 }) {
         if ($Slide.notes -cne (Get-SlideInventory $Original $Slide.baseline_number).notes) { throw 'Captured original notes changed' }
     }
     $Structural = Get-InsertionParts $Original $Definition
     $ExpectedParts = 6
-    if ($Definition.schema_version -eq 3) { $ExpectedParts = 9 }
+    if ($Definition.schema_version -eq 3) { $ExpectedParts = 7 + 2 * ($Definition.slide_count - 55) }
     if ($Structural.Count -ne $ExpectedParts) { throw 'Insertion structural member allowlist changed' }
     if ($Definition.schema_version -eq 3) {
         $Legacy = $Definition | ConvertTo-Json -Depth 60 | ConvertFrom-Json
@@ -152,11 +152,12 @@ try {
     if (-not $SectionNew -or $SectionNew.ParentNode.ParentNode.name -cne '3 · The product') { throw 'New slide is not in the product section' }
     [void]$SectionNew.ParentNode.RemoveChild($SectionNew)
     if ($Definition.schema_version -eq 3) {
-        $AppendixId = $Ids[55]
-        [void]$AppendixId.ParentNode.RemoveChild($AppendixId)
-        $SectionAppendix = $After.SelectSingleNode("//p14:section/p14:sldIdLst/p14:sldId[@id='$($AppendixId.GetAttribute('id'))']", $NS)
-        if (-not $SectionAppendix) { throw 'B28 appendix section missing' }
-        [void]$SectionAppendix.ParentNode.RemoveChild($SectionAppendix)
+        foreach ($AppendixId in @($Ids | Select-Object -Skip 55)) {
+            [void]$AppendixId.ParentNode.RemoveChild($AppendixId)
+            $SectionAppendix = $After.SelectSingleNode("//p14:section/p14:sldIdLst/p14:sldId[@id='$($AppendixId.GetAttribute('id'))']", $NS)
+            if (-not $SectionAppendix) { throw 'Appended page section missing' }
+            [void]$SectionAppendix.ParentNode.RemoveChild($SectionAppendix)
+        }
         $Custom = $After.SelectSingleNode('/p:presentation/p:custShowLst', $NS)
         if (-not $Custom) { throw 'Demo-first custom show missing' }
         [void]$Custom.ParentNode.RemoveChild($Custom)
@@ -192,6 +193,31 @@ try {
         if ($Definition.audience_copy_revision -and ('Index: page 28' -cnotin $Labels -or 'Topic: page 22' -cnotin $Labels)) {
             throw 'Appended-page labels must match their retained physical destinations'
         }
+    }
+    if ($Definition.notes_clock_revision) {
+        $Chipless = @(57, 58, 59, 60)
+        foreach ($Number in 57..$Definition.slide_count) {
+            $Page = Get-PartDocument $Candidate "ppt/slides/slide$Number.xml"
+            $Namespace = Get-Namespaces $Page
+            $Links = @($Page.SelectNodes('//a:hlinkClick | //a:hlinkMouseOver', $Namespace))
+            $Visible = (@($Page.SelectNodes('//a:t', $Namespace) | ForEach-Object InnerText) -join "`n")
+            if ($Number -in $Chipless -and $Links.Count) { throw "Spoken page $Number must not carry navigation chips" }
+            if ($Number -notin $Chipless -and $Links.Count -ne 2) { throw "Appendix page $Number must keep only the return and index chips" }
+            if ($Visible -match 'Topic: |Return to caller|Index: page 28' -and $Number -in $Chipless) { throw "Spoken page $Number shows a navigation label" }
+            if ($Visible -match '\b(?:E\d{2}|S\d{2}[A-Z]?|B\d{2}|FR-?\d{3}|OQ-\d+)\b|#\d+|Detail: \.|PRs? ,|AMA Plan ,') { throw "Internal code or stripped fragment on page $Number" }
+        }
+        foreach ($Mutation in @('part', 'template', 'images')) {
+            $Mutant = $Definition | ConvertTo-Json -Depth 60 | ConvertFrom-Json
+            switch ($Mutation) {
+                'part' { $Mutant.slides[56].part_number = 58 }
+                'template' { $Mutant.slides[56].baseline_number = 4 }
+                'images' { $Mutant.slides[56] | Add-Member images @(@{ asset = 'x' }) }
+            }
+            $Refused = $false
+            try { Assert-DeckDefinition $Mutant } catch { $Refused = $true }
+            if (-not $Refused) { throw "Appended-page mutation was not refused: $Mutation" }
+        }
+        Write-Output 'Appended pages 57-62 pass: spoken pages carry no chips, appendix pages keep only return and index, no internal codes or stripped fragments, three malformed appended-page definitions refused.'
     }
     $Deployment = Get-PartDocument $Candidate 'ppt/slides/slide55.xml'
     $DeploymentNS = Get-Namespaces $Deployment

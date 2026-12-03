@@ -16214,3 +16214,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2772-specialist-screens-split-2026-12-03.md](./research/issue-2772-specialist-screens-split-2026-12-03.md): home selection and case view split, specialist links, local screenshots and per-criterion table.
 * Updated the index and the design system component inventory.
+## [2026-12-03] update | Capstone v3: personas, one traced question and appendix additions
+
+* Updated the [3 December product-argument review](../capstone/source/review-2026-12-03.md): new route with persona and end-to-end pages, the open-items list, the old-page map and the resilience evidence.
+* Updated the [demo runbook](../capstone/demo/runbook.md) with persona cues, the law-question beat and the optional panellist beat, and the index entry for the capstone working set.

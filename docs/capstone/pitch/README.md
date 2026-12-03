@@ -49,15 +49,17 @@ describe the conditional future. Keep one factual core across those registers.
 ## Current Route
 
 The current route is the native "Demo-first pitch" custom show, not physical
-pages 1-27 in sequence. Its 13 selected slides follow the
+pages 1-27 in sequence. Its 15 selected slides follow the
 [3 December product-argument change map](../source/review-2026-12-03.md).
-The options comparison on page 29 precedes the demo; the agent graph remains
-on page 15. Build counts and study detail are Q&A material. The
+Who the product serves (page 57) and the options comparison (page 59, a
+chip-free copy of page 29) precede the demo; one demo question is traced end to
+end on page 58 straight after it; the agent graph remains on page 15. Build counts and study detail are Q&A material. The
 [speaker script](./speaker-script.md) gives the
-spoken text, deliberate jumps and complete embedded runbook. Demo at 02:55,
-slides again at 04:45, planned close at 12:30, buffer until 13:00, then at
+spoken text, deliberate jumps and complete embedded runbook. Demo at 03:10,
+slides again at 05:00, planned close at 12:10, buffer until 13:00, then at
 least two minutes for questions. Confirm the speaking allocation within the
-60-minute calendar block. Page 56 compares annual GBP technology assumptions
+60-minute calendar block. Page 60 (a chip-free copy of page 56) leads with about GBP 1 per home a year,
+illustrative, and compares annual GBP technology assumptions
 with conditional grant claim equivalents; all-in pilot cost remains open.
 Pages 22 and 55 retain the earlier inference scenario and model-policy detail
 for questions. The short and extended demos inspect a matched Foundry

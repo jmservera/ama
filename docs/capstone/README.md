@@ -8,12 +8,17 @@ ms.topic: how-to
 ## Start Here
 
 Use the current Cowork v2 presentation and select its "Demo-first pitch"
-custom show. Its 13 selected slides establish the stakes, users and options
-before the employee-site demo at 02:55-04:45. Planned content finishes at
-12:30, followed by a 0:30 buffer and at least 2:00 for questions within the
-working 15-minute allocation. Confirm that allocation within the 60-minute
-calendar block; it is not a confirmed speaking slot.
-The full 56-page deck and PDF remain the source-backed reference package.
+custom show. Its 15 selected slides establish the stakes, show who the product
+serves and compare the options before the employee-site demo at 03:10-05:00,
+then trace one demo question end to end. Planned content finishes at 12:10,
+followed by a 0:50 buffer and at least 2:00 for questions within the working
+15-minute allocation. Confirm that allocation within the 60-minute calendar
+block; it is not a confirmed speaking slot.
+The full 62-page deck and PDF remain the source-backed reference package. Pages
+57-62 are appended so that pages 1-56 and the Q&A index keep their numbers:
+the personas, the one-question architecture trace, chip-free spoken copies of
+the options and value pages, a resilience table and a how-it-was-built page.
+To give the panel a PDF in speaking order, export the custom show.
 B28 is now part of the [manifest](./source/slides.json) and builder, so a
 clean rebuild preserves the measured Tokenomics evidence.
 
@@ -33,7 +38,7 @@ two-minute question reserve on the full secondary show.
 | Work | Current material |
 | --- | --- |
 | Present or review | [PowerPoint](./deck/zava-forward-cowork-v2-draft.pptx) and [matching PDF](./deck/zava-forward-cowork-v2-draft.pdf) |
-| Edit and rebuild | [Source guide](./source/README.md), [56-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
+| Edit and rebuild | [Source guide](./source/README.md), [62-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
 | Find image inputs and provenance | [Asset catalog](./source/assets/catalog.json), [retained media](./source/assets/media/) and [official Fabric/Power BI sources](./source/assets/official/README.md) |
 | Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) |
 | Prepare the demo | [Employee-led demo script](./demo/runbook.md): portfolio-to-home wow prerequisite, count-free fallback, brief AI/rules receipt and return to the owned action. Use the 1:50 panel cut or separately confirmed twelve-minute extended route; injection and resident role-play remain conditional |
@@ -66,7 +71,7 @@ No faster retrofit, grant award or resident saving is claimed.
 ## What To Keep
 
 Keep the complete source package and its builder dependencies. The JSON covers
-all 56 slide records and notes; the pinned 54-slide native baseline owns unchanged
+all 62 slide records and notes; the pinned 54-slide native baseline owns unchanged
 layouts, relationships, themes and embedded graphics. JSON alone does not
 reconstruct those native designs. Keep the 36 captured media inputs and the
 two official future-roadmap icons, each with original SVG and PNG derivative,

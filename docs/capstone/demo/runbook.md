@@ -33,13 +33,14 @@ under two minutes; its preparation advice also says to rehearse the demo to
 under two minutes. B5 requires finishing inside the slot with room for questions.
 The [current capstone plan](../README.md) includes the demo inside the
 working 15-minute allocation: 13:00 prepared narration/demo and 2:00 questions/recovery.
-That is 12:30 of planned content plus a 0:30 delivery buffer, not 13 minutes of
-speech. The 60-minute calendar block does not establish the speaking slot.
+That is 12:10 of planned content, including the demo, plus a 0:50 delivery
+buffer, not 13 minutes of speech. The 60-minute calendar block does not establish the speaking slot.
 Confirm the allocation; use any additional time for questions.
 The native custom show "Demo-first pitch" starts on page 1, establishes the
-stakes, users and options, then moves to page 26 and returns to page 15.
-The physical deck remains a reference
-package; do not present all 56 pages in sequence.
+stakes, shows who the product serves (page 57) and compares the options
+(page 59), then moves to page 26 for the demo, traces one question end to end
+(page 58) and returns to page 15. The physical deck remains a reference
+package; do not present all 62 pages in sequence.
 
 For the panel pitch, begin at pitch 02:55 after the ten-second handoff on
 page 26. Use only the five rows in [Executive Hook](#executive-hook).
@@ -493,11 +494,11 @@ Do not wait for uploading, scanning, inference or trace ingestion on stage.
 
 | Clock | Show | Spoken line |
 | --- | --- | --- |
-| 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
-| 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
-| 00:45-01:10 | Open the cited official provision and checked Phase 2 source. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: We can inspect the official source. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
-| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Foundry traces the assistance; grounding reached 21 of 30 on one tuned corpus. Missing usage is unknown, not zero. Neither proves legal accuracy. |
-| 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
+| 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: The sponsor asks, "Which homes are blocking 88 a week?" This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
+| 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: The case owner, Aadi Kapoor, asks, "What is missing, and is it mine?" Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
+| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 58. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
+| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough to accept or claim?" A person decides. Foundry traces the assistance; grounding reached 21 of 30 on one tuned corpus. Missing usage is unknown, not zero. Neither proves legal accuracy. |
+| 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: A Tebay Drive household asks, "What happens next, and can I change my mind?" They can: phone, letters and officer visits stay. This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
 a prepared model output as recorded evidence, with its actual date and source.
@@ -509,9 +510,15 @@ For route E:
 
 SAY: This is the source contract; this step has not been demonstrated live.
 
-An animation or invented answer is never inference. Personal names are not
-spoken. Use the role and case reference; avoid screens that expose unnecessary
-identity fields.
+An animation or invented answer is never inference. Aadi Kapoor is a synthetic
+fixture and may be named. Never name residents or real people; use the role and
+case reference for others, and avoid screens that expose unnecessary identity
+fields. Label the resident persona "a Tebay Drive household", not the resident of
+ZF-2025-0031: the resident view is the adjacent Flat 1, ZF-2025-0029.
+
+Persona cues: each beat opens with its persona's question, spoken as the first
+sentence of the SAY line. The same five people appear on page 57, so the slide
+and the demo share one cast.
 
 ### Wow-figure prerequisite and honest fallback
 
@@ -551,6 +558,37 @@ within the same 1:50 window. If none exists, explain the missing proof and stop
 that step.
 
 SAY: This step is unavailable on the selected build. The evidence gap remains; the employee uses the manual route. I am not showing a successful model result.
+
+### Optional second wow: a panellist uses the product
+
+Include this beat only if it passes preflight on the day; otherwise skip it
+without comment. It replaces the 01:10-01:25 Foundry receipt and may use up to
+20 seconds of the 50-second delivery buffer. Drop it if the pitch is behind.
+
+Preflight, same build and signed-in resident view, with no new accounts, role
+changes or panellist devices: use ZF-2025-0029, the agreed synthetic test home,
+which is adjacent to the employee case and is not ZF-2025-0031. Sharing starts
+withheld. The save returns success, the reload shows the choice, Aadi's Home
+sensors view for the same home shows readings, and the revert returns success.
+The 1 December pass returned 200 on both the save and the revert; the preflight
+on the day is Not run until someone performs it. Revert afterwards and leave
+the fixture withheld.
+
+On stage: hand the presenter laptop, with only that resident view open, to one
+panellist. They check Share my home sensor readings with Zava North Homes staff
+and wait for the confirmation. Show the readings in Aadi's view for the same
+home, then uncheck the box and confirm the readings are withheld again.
+
+SAY: Resident choice is a control, not a caveat. Please switch sharing on for this synthetic home.
+
+SAY: Sharing is on and the readings now appear for the case owner. I will switch it off again.
+
+If the save is busy or slow, do not retry on stage:
+
+SAY: Readings stay withheld until the save succeeds; that is the control working.
+
+Sensor or AI permission is not works consent. Do not promise an operational
+works-consent toggle.
 
 ### Conditional technical backup and resident role-play
 

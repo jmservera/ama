@@ -55,7 +55,7 @@ function Resolve-LocalInput {
 function Get-MediaUsage {
     param($Archive, [string]$Part, $Definition = $null)
     $Used = @()
-    foreach ($Number in 1..56) {
+    foreach ($Number in 1..80) {
         $Entry = $Archive.GetEntry("ppt/slides/_rels/slide$Number.xml.rels")
         if (-not $Entry) { continue }
         $Relationships = Get-PartDocument $Archive $Entry.FullName
@@ -97,7 +97,8 @@ function Assert-DeckDefinition {
     }
     $Insertion = $Definition.insertion
     $Count = 55
-    if ($Definition.schema_version -eq 3) { $Count = 56 }
+    if ($Definition.schema_version -eq 3) { $Count = $Definition.slides.Count }
+    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62)) { throw 'Only the declared 56 or 62 slide manifests are supported' }
     if ($Definition.schema_version -notin @(2, 3) -or $Definition.slide_count -ne $Count -or
         $Definition.slides.Count -ne $Count -or (@($Definition.slides.number) -join ',') -cne ((1..$Count) -join ',') -or
         $Insertion.after_baseline_slide -ne 12 -or $Insertion.template_slide -ne 12 -or
@@ -107,11 +108,17 @@ function Assert-DeckDefinition {
     foreach ($Slide in $Definition.slides) {
         $Part = $Slide.number
         if ($Slide.number -eq 13) { $Part = 55 }
-        elseif ($Slide.number -eq 56) { $Part = 56 }
+        elseif ($Slide.number -ge 56) { $Part = $Slide.number }
         elseif ($Slide.number -gt 13) { $Part-- }
         $Template = $Part
         if ($Part -eq 55) { $Template = 12 }
         if ($Part -eq 56) { $Template = 54 }
+        if ($Part -ge 57) {
+            $Template = $Slide.baseline_number
+            if ($Template -notin @(28, 54) -or $Slide.layout -notin @('native', 'text') -or $Slide.images) {
+                throw 'Appended pages must be native or text pages on an approved frame without images'
+            }
+        }
         if ($Slide.part_number -ne $Part -or $Slide.baseline_number -ne $Template) { throw 'Baseline slide mapping changed' }
         if ($Part -eq 55 -and ($Slide.code -cne 'S11A' -or $Slide.layout -cne 'native' -or
             $Slide.images.Count -ne 1 -or $Slide.images[0].asset -cne 'architecture-azure-deployment' -or
@@ -165,7 +172,7 @@ function Assert-PresentationRoute {
         throw 'Invalid presentation route'
     }
     $Codes = @($Route.steps.code)
-    if (@($Codes | Select-Object -Unique).Count -ne $Codes.Count -or 'B28' -notin $Codes -or
+    if (@($Codes | Select-Object -Unique).Count -ne $Codes.Count -or ('B28' -notin $Codes -and 'S27' -notin $Codes) -or
         @($Codes | Where-Object { $_ -ceq $Route.demo_after }).Count -ne 1) {
         throw 'Pitch needs unique slides, value/cost evidence and one demo handoff'
     }
@@ -178,7 +185,7 @@ function Assert-PresentationRoute {
     }
     $Buffer = 0
     if ($Route.buffer_seconds) {
-        if ($Route.buffer_seconds -ne 30) { throw 'Expected a thirty-second delivery buffer' }
+        if ($Route.buffer_seconds -notin @(30, 50)) { throw 'Expected a thirty- or fifty-second delivery buffer' }
         $Buffer = [int]$Route.buffer_seconds
     }
     if ($Route.reserve_seconds -lt 120 -or $Seconds + $Buffer + $Route.reserve_seconds -ne $Route.slot_seconds) {
@@ -216,6 +223,7 @@ function Update-AudienceCopy {
             })
             $Value = $Value -replace '\bUSD\b', 'GBP'
         }
+        $Value = $Value -replace 'Detail: B28\b', 'Detail: page 56'
         $Value = $Value -replace '\bDEMO-PROFILE-RELEASE-\d+\b', 'synthetic stand-in'
         $Value = $Value -replace '\bOQ-\d+\b', 'owner appointment'
         $Value = $Value -replace '#435 not accepted', 'acceptance pending'
@@ -228,6 +236,16 @@ function Update-AudienceCopy {
         $Value = $Value -replace '\bS\d{2}[A-Z]?\s*·?\s*', ''
         $Value = $Value -replace '\b(?:B\d{2}|E\d{2}|FR-\d{3})\b\s*[:·/]?\s*', ''
         $Value = $Value -replace '#\d+\b', ''
+        $Value = $Value -replace ';\s*PRs?[\s,]*\.', '.'
+        $Value = $Value -replace '^PR\s+requirements review$', 'Requirements review'
+        $Value = $Value -replace '\s*\u00b7\s*AMA Plan[\s,]*\.?$', ''
+        $Value = $Value -replace '\s*\u00b7\s*\(assessment\)', ''
+        $Value = $Value -replace '\bPortal:\s*assess\s*\.', 'Resident portal: under assessment.'
+        $Value = $Value -replace '\bPRD NFR-\d+', 'product requirements'
+        $Value = $Value -replace '^Sources:\s*\.\s*', ''
+        $Value = $Value -replace '^assumed workload;', 'Assumed workload;'
+        $Value = $Value -replace '\. usage only\.', '. Usage only.'
+        $Value = $Value -replace '\. controls coded', '. Controls coded'
         if ($HadUsd -and $Value -match '^(?:Sources?\b|E\d+:|Forecast:)') {
             $Value = 'Historical scenario; GBP at USD 1.3028/GBP, 1 Dec 2026. Assumptions in notes.'
         }
@@ -306,45 +324,51 @@ function Get-InsertionParts {
     $Titles.SetAttribute('size', '58')
     $Parts['docProps/app.xml'] = Get-XmlBytes $App
     if ($Definition.schema_version -eq 3) {
-        $NewId = $Presentation.CreateElement('p', 'sldId', $Namespaces.LookupNamespace('p'))
-        $NewId.SetAttribute('id', [string]($Id + 1))
-        [void]$NewId.SetAttribute('id', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'rIdTokenomics56')
-        [void]$List.AppendChild($NewId)
         $Section = $Presentation.SelectSingleNode('//p14:section[last()]/p14:sldIdLst', $Namespaces)
-        if (-not $Section) { throw 'Tokenomics appendix section missing' }
-        $SectionId = $Presentation.CreateElement('p14', 'sldId', $Namespaces.LookupNamespace('p14'))
-        $SectionId.SetAttribute('id', [string]($Id + 1))
-        [void]$Section.AppendChild($SectionId)
-        $Relationship = $Relationships.CreateElement('Relationship', $RelationshipNamespace)
-        $Relationship.SetAttribute('Id', 'rIdTokenomics56')
-        $Relationship.SetAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide')
-        $Relationship.SetAttribute('Target', 'slides/slide56.xml')
-        [void]$Relationships.DocumentElement.AppendChild($Relationship)
-        foreach ($Pair in @(
-            @('ppt/slides/_rels/slide54.xml.rels', 'ppt/slides/_rels/slide56.xml.rels', '/notesSlide', '../notesSlides/notesSlide56.xml'),
-            @('ppt/notesSlides/_rels/notesSlide54.xml.rels', 'ppt/notesSlides/_rels/notesSlide56.xml.rels', '/slide', '../slides/slide56.xml')
-        )) {
-            $Document = Get-PartDocument $Archive $Pair[0]
-            $Matches = @($Document.DocumentElement.ChildNodes | Where-Object { $_.Type.EndsWith($Pair[2]) })
-            if ($Matches.Count -ne 1) { throw 'Tokenomics template relationship ambiguous' }
-            $Matches[0].SetAttribute('Target', $Pair[3])
-            $Parts[$Pair[1]] = Get-XmlBytes $Document
+        if (-not $Section) { throw 'Appendix section missing' }
+        $Titles.SetAttribute('size', '58')
+        foreach ($Appended in 56..$Definition.slide_count) {
+            $AppendedSpec = $Definition.slides[$Appended - 1]
+            $AppendedTemplate = Get-DeckTemplateNumber $AppendedSpec
+            $AppendedRelationship = "rIdAppended$Appended"
+            $NewId = $Presentation.CreateElement('p', 'sldId', $Namespaces.LookupNamespace('p'))
+            $NewId.SetAttribute('id', [string]($Id + $Appended - 55))
+            [void]$NewId.SetAttribute('id', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', $AppendedRelationship)
+            [void]$List.AppendChild($NewId)
+            $SectionId = $Presentation.CreateElement('p14', 'sldId', $Namespaces.LookupNamespace('p14'))
+            $SectionId.SetAttribute('id', [string]($Id + $Appended - 55))
+            [void]$Section.AppendChild($SectionId)
+            $Relationship = $Relationships.CreateElement('Relationship', $RelationshipNamespace)
+            $Relationship.SetAttribute('Id', $AppendedRelationship)
+            $Relationship.SetAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide')
+            $Relationship.SetAttribute('Target', "slides/slide$Appended.xml")
+            [void]$Relationships.DocumentElement.AppendChild($Relationship)
+            foreach ($Pair in @(
+                @("ppt/slides/_rels/slide$AppendedTemplate.xml.rels", "ppt/slides/_rels/slide$Appended.xml.rels", '/notesSlide', "../notesSlides/notesSlide$Appended.xml"),
+                @("ppt/notesSlides/_rels/notesSlide$AppendedTemplate.xml.rels", "ppt/notesSlides/_rels/notesSlide$Appended.xml.rels", '/slide', "../slides/slide$Appended.xml")
+            )) {
+                $Document = Get-PartDocument $Archive $Pair[0]
+                $Matches = @($Document.DocumentElement.ChildNodes | Where-Object { $_.Type.EndsWith($Pair[2]) })
+                if ($Matches.Count -ne 1) { throw 'Appended template relationship ambiguous' }
+                $Matches[0].SetAttribute('Target', $Pair[3])
+                $Parts[$Pair[1]] = Get-XmlBytes $Document
+            }
+            foreach ($Pair in @(
+                @("/ppt/slides/slide$Appended.xml", 'application/vnd.openxmlformats-officedocument.presentationml.slide+xml'),
+                @("/ppt/notesSlides/notesSlide$Appended.xml", 'application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml')
+            )) {
+                $Override = $Types.CreateElement('Override', $Types.DocumentElement.NamespaceURI)
+                $Override.SetAttribute('PartName', $Pair[0])
+                $Override.SetAttribute('ContentType', $Pair[1])
+                [void]$Types.DocumentElement.AppendChild($Override)
+            }
+            foreach ($Name in @('Slides', 'Notes')) { $App.SelectSingleNode("/ep:Properties/ep:$Name", $AppNamespaces).InnerText = [string]$Appended }
+            $Count.InnerText = [string]$Appended
+            $Title = $App.CreateElement('vt', 'lpstr', $AppNamespaces.LookupNamespace('vt'))
+            $Title.InnerText = $AppendedSpec.title
+            [void]$Titles.AppendChild($Title)
+            $Titles.SetAttribute('size', [string](58 + $Appended - 55))
         }
-        foreach ($Pair in @(
-            @('/ppt/slides/slide56.xml', 'application/vnd.openxmlformats-officedocument.presentationml.slide+xml'),
-            @('/ppt/notesSlides/notesSlide56.xml', 'application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml')
-        )) {
-            $Override = $Types.CreateElement('Override', $Types.DocumentElement.NamespaceURI)
-            $Override.SetAttribute('PartName', $Pair[0])
-            $Override.SetAttribute('ContentType', $Pair[1])
-            [void]$Types.DocumentElement.AppendChild($Override)
-        }
-        foreach ($Name in @('Slides', 'Notes')) { $App.SelectSingleNode("/ep:Properties/ep:$Name", $AppNamespaces).InnerText = '56' }
-        $Count.InnerText = '56'
-        $Title = $App.CreateElement('vt', 'lpstr', $AppNamespaces.LookupNamespace('vt'))
-        $Title.InnerText = $Definition.slides[55].title
-        [void]$Titles.AppendChild($Title)
-        $Titles.SetAttribute('size', '59')
         $Shows = $Presentation.CreateElement('p', 'custShowLst', $Namespaces.LookupNamespace('p'))
         $Routes = @($Definition.presentation_route)
         if ($Definition.appendix_route) { $Routes += $Definition.appendix_route }
@@ -406,7 +430,7 @@ function Update-BaselineNavigationNumbers {
 function Update-RouteNote {
     param([string]$Text, [int]$PartNumber, $Definition)
     if (-not $Definition.insertion) { return $Text }
-    if ($PartNumber -notin @(55, 56)) { $Text = Update-BaselineNavigationNumbers $Text }
+    if ($PartNumber -lt 55) { $Text = Update-BaselineNavigationNumbers $Text }
     if ($PartNumber -le 26) {
         $Timing = [regex]::Match($Text, '(?m)^TIMING: (\d+) s.*?(\d\d):(\d\d)-(\d\d):(\d\d)')
         if (-not $Timing.Success) { throw 'Main-route timing source is missing' }
@@ -615,6 +639,7 @@ function Assert-CostSlide {
     $ExpectedNotes = Update-CostStatusNote (Update-NavigationNote $BeforeCost.notes) $Number $StatusRevision
     $ExpectedNotes = Update-RouteNote $ExpectedNotes $Number $Definition
     $ExpectedNotes = Update-AzureCostSummaryNote $ExpectedNotes $Number $Definition
+    $ExpectedNotes = Update-PitchNotes $ExpectedNotes $Number $Definition
     if ($AfterCost.notes -cne $ExpectedNotes) {
         throw "Protected cost note changed beyond fixed navigation/status corrections: $Number"
     }
@@ -626,7 +651,99 @@ function Assert-CostSlide {
     }
 }
 
-    function Get-DeckRevision {
+function Remove-TemplateShapes {
+    param([byte[]]$Bytes, $Slide)
+    $Document = [xml]::new()
+    $Document.PreserveWhitespace = $true
+    $Document.LoadXml([Text.Encoding]::UTF8.GetString($Bytes))
+    $Namespaces = Get-Namespaces $Document
+    $Tree = $Document.SelectSingleNode('/p:sld/p:cSld/p:spTree', $Namespaces)
+    foreach ($Id in @($Slide.drop_ids)) {
+        $Target = @($Tree.SelectNodes("p:sp[p:nvSpPr/p:cNvPr[@id='$Id']] | p:pic[p:nvPicPr/p:cNvPr[@id='$Id']]", $Namespaces))
+        if ($Target.Count -ne 1) { throw "Template shape to drop is missing or ambiguous: $Id" }
+        [void]$Tree.RemoveChild($Target[0])
+    }
+    if ($Slide.drop_navigation) {
+        foreach ($Shape in @($Tree.ChildNodes)) {
+            if ($Shape.LocalName -in @('nvGrpSpPr', 'grpSpPr', 'extLst')) { continue }
+            if ($Shape.SelectNodes('.//a:hlinkClick | .//a:hlinkMouseOver', $Namespaces).Count) { [void]$Tree.RemoveChild($Shape) }
+        }
+    }
+    return ,(Get-XmlBytes $Document)
+}
+
+function Get-RouteWindows {
+    param($Definition)
+    $Windows = @{}
+    $Route = $Definition.presentation_route
+    $Elapsed = 0
+    foreach ($Step in $Route.steps) {
+        $Windows[$Step.code] = [pscustomobject]@{ start = $Elapsed; end = $Elapsed + $Step.seconds; seconds = $Step.seconds; step = $Step }
+        $Elapsed += $Step.seconds
+        if ($Step.code -ceq $Route.demo_after) {
+            $Windows['demo'] = [pscustomobject]@{ start = $Elapsed; end = $Elapsed + $Route.demo_seconds; seconds = $Route.demo_seconds; step = $null }
+            $Elapsed += $Route.demo_seconds
+        }
+    }
+    return $Windows
+}
+
+function Format-Clock {
+    param([int]$Seconds)
+    return ('{0:00}:{1:00}' -f [Math]::Floor($Seconds / 60), ($Seconds % 60))
+}
+
+function ConvertTo-AudienceCurrency {
+    param([string]$Value)
+    $Invariant = [Globalization.CultureInfo]::InvariantCulture
+    if ($Value -match '\bGBP 1 = USD [\d.]+') { return $Value }
+    $Value = [regex]::Replace($Value, '\b(\d+(?:\.\d+)?) US cents\b', {
+        param($Match)
+        $Pence = [decimal]::Parse($Match.Groups[1].Value, $Invariant) / [decimal]1.3028
+        'about ' + [Math]::Round($Pence, 0).ToString('N0', $Invariant) + ' pence'
+    })
+    $Value = [regex]::Replace($Value, '\bUSD\s+(\d[\d,]*(?:\.\d+)?)(?:-(\d[\d,]*(?:\.\d+)?))?', {
+        param($Match)
+        $Amounts = @($Match.Groups[1].Value)
+        if ($Match.Groups[2].Success) { $Amounts += $Match.Groups[2].Value }
+        $Converted = foreach ($Amount in $Amounts) {
+            $Number = [decimal]::Parse($Amount, $Invariant) / [decimal]1.3028
+            $Format = 'N2'
+            if ($Amount -match '\.\d{3,}') { $Format = 'N6' }
+            if ($Number -lt 0.01) { $Format = 'N8' }
+            $Number.ToString($Format, $Invariant)
+        }
+        'GBP ' + ($Converted -join '-')
+    })
+    return ($Value -replace '\bUSD\b', 'GBP')
+}
+
+function Update-PitchNotes {
+    param([string]$Text, [int]$PartNumber, $Definition)
+    if (-not $Definition.notes_clock_revision) { return $Text }
+    if ($Definition.notes_clock_revision -cne 'owner-requested-2026-12-03') { throw 'Unrecognised notes-clock revision' }
+    $Slide = @($Definition.slides | Where-Object { (Get-DeckPartNumber $_) -eq $PartNumber })[0]
+    $Windows = Get-RouteWindows $Definition
+    $Step = $null
+    if ($Windows.ContainsKey($Slide.code) -and $Slide.code -cne 'demo') { $Step = $Windows[$Slide.code] }
+    $Lines = @($Text -split "`n" | ForEach-Object { $_.TrimEnd("`r") })
+    $Kept = @()
+    foreach ($Line in $Lines) {
+        if ($Line -match '^(?:TIMING|CURRENT ROUTE TIMING|PITCH CLOCK|DEMO-FIRST PITCH):') { continue }
+        if ($Step -and $Line -match '^SAY: ') { continue }
+        if ($Line -match '^(?:SAY\b|SHORT ANSWER\b)') { $Line = ConvertTo-AudienceCurrency $Line }
+        $Kept += $Line
+    }
+    if ($Step) {
+        $Clock = "PITCH CLOCK: $(Format-Clock $Step.start)-$(Format-Clock $Step.end) ($($Step.seconds) s) on the 15-minute pitch clock. SAY: $($Step.step.say)"
+    } else {
+        $Clock = 'PITCH CLOCK: not on the spoken route; use this page only to answer a question.'
+    }
+    $Result = @($Kept[0], $Clock) + @($Kept | Select-Object -Skip 1)
+    return ($Result -join "`n")
+}
+
+function Get-DeckRevision {
     param($Archive, $Definition, [string]$Root)
     $Parts = Get-InsertionParts $Archive $Definition
     $CostStatusRevision = Test-CostStatusRevision $Definition
@@ -643,7 +760,7 @@ function Assert-CostSlide {
         $Name = "ppt/slides/slide$PartNumber.xml"
         if ($Slide.layout -eq 'native') { $Parts[$Name] = Set-StorySlide $Archive $Slide $TemplateNumber }
         elseif ($Slide.layout -eq 'text') {
-            $Parts[$Name] = Set-TargetedPart $Archive $Name $Slide.replacements @() $Slide.number
+            $Parts[$Name] = Set-TargetedPart $Archive "ppt/slides/slide$TemplateNumber.xml" $Slide.replacements @($Slide.elements | Where-Object { $null -ne $_ }) $Slide.number
             foreach ($Replacement in $Slide.replacements | Where-Object { $_.box }) {
                 $Box = @($Replacement.box)
                 if (-not $Replacement.id -or $Box.Count -ne 4 -or $Box[0] -lt 0.5 -or $Box[1] -lt 0.5 -or
@@ -667,6 +784,10 @@ function Assert-CostSlide {
             }
         }
         elseif ($Slide.layout -ne 'baseline') { throw "Unsupported slide layout: $($Slide.layout)" }
+        if ($Slide.drop_ids -or $Slide.drop_navigation) {
+            if ($Slide.layout -notin @('native', 'text')) { throw 'Only native or text pages may drop template shapes' }
+            $Parts[$Name] = Remove-TemplateShapes $Parts[$Name] $Slide
+        }
         if ($PartNumber -eq 6) {
             $Summary = @(Get-AzureCostSummaryElements $Definition)
             if ($Summary.Count) { $Parts[$Name] = Set-TargetedPart $Archive $Name @() $Summary $Slide.number }
@@ -689,16 +810,17 @@ function Assert-CostSlide {
         if ($Before.notes -ceq $Text -and -not $Definition.insertion) { continue }
         $Timing = @([regex]::Matches($Before.notes, '(?m)^TIMING:.*$') | ForEach-Object Value)
         $NewTiming = @([regex]::Matches($Text, '(?m)^TIMING:.*$') | ForEach-Object Value)
-        if ($PartNumber -notin @(55, 56)) {
+        if ($PartNumber -lt 55) {
             if (-not $NewTiming.Count -and $Timing.Count) { $Text += "`n" + ($Timing -join "`n") }
             elseif (($Timing -join "`n") -cne ($NewTiming -join "`n")) { throw "Timing changed on slide $($Slide.number)" }
         }
         $Text = Update-RouteNote $Text $PartNumber $Definition
         $Text = Update-AzureCostSummaryNote $Text $PartNumber $Definition
-        if ($Definition.presentation_route -and $PartNumber -notin @(6, 11, 21, 32, 36, 52)) {
+        if ($Definition.presentation_route -and -not $Definition.notes_clock_revision -and $PartNumber -notin @(6, 11, 21, 32, 36, 52)) {
             $Step = @($Definition.presentation_route.steps | Where-Object code -CEQ $Slide.code)
             if ($Step.Count) { $Text += "`nDEMO-FIRST PITCH: $($Step[0].seconds) seconds. SAY: $($Step[0].say)" }
         }
+        $Text = Update-PitchNotes $Text $PartNumber $Definition
         $NoteName = "ppt/notesSlides/notesSlide$PartNumber.xml"
         $Document = Get-PartDocument $Archive "ppt/notesSlides/notesSlide$TemplateNumber.xml"
         $Namespaces = Get-Namespaces $Document
@@ -819,8 +941,10 @@ function Test-DeckCandidate {
                 'ppt/notesSlides/notesSlide55.xml', 'ppt/notesSlides/_rels/notesSlide55.xml.rels')
         }
         if ($Definition.schema_version -eq 3) {
-            $AllowedAdded += @('ppt/slides/slide56.xml', 'ppt/slides/_rels/slide56.xml.rels',
-                'ppt/notesSlides/notesSlide56.xml', 'ppt/notesSlides/_rels/notesSlide56.xml.rels')
+            foreach ($Appended in 56..$Definition.slide_count) {
+                $AllowedAdded += @("ppt/slides/slide$Appended.xml", "ppt/slides/_rels/slide$Appended.xml.rels",
+                    "ppt/notesSlides/notesSlide$Appended.xml", "ppt/notesSlides/_rels/notesSlide$Appended.xml.rels")
+            }
         }
         if (($Added -join "`n") -cne (@($AllowedAdded | Sort-Object) -join "`n")) { throw 'Undeclared added package member' }
         $Changed = @()
@@ -843,14 +967,26 @@ function Test-DeckCandidate {
             if (-not $After.notes.Trim()) { throw "Empty notes on slide $($Slide.number)" }
             $BeforeTiming = @([regex]::Matches($Before.notes, '(?m)^TIMING:.*$') | ForEach-Object Value)
             $AfterTiming = @([regex]::Matches($After.notes, '(?m)^TIMING:.*$') | ForEach-Object Value)
-            if ($PartNumber -notin @(55, 56) -and ($BeforeTiming -join "`n") -cne ($AfterTiming -join "`n")) { throw 'Timing preservation failed' }
-            if (($Before.shapes.actions -join "`n") -cne ($After.shapes.actions -join "`n")) { throw 'Native navigation changed' }
+            if ($Definition.notes_clock_revision) {
+                $Clocks = @([regex]::Matches($After.notes, '(?m)^PITCH CLOCK:.*$'))
+                $SpokenUsd = @($After.notes -split "`n" | Where-Object { $_ -match '^(?:SAY\b|PITCH CLOCK:|SHORT ANSWER\b)' -and $_ -match '\bUSD\b|\bUS cents\b' }).Count
+                if ($Clocks.Count -ne 1 -or $After.notes -match 'narration clock|CURRENT ROUTE TIMING|(?m)^TIMING:|DEMO-FIRST PITCH' -or $SpokenUsd) {
+                    throw "Notes must carry one pitch clock and GBP in spoken lines on slide $($Slide.number)"
+                }
+            } elseif ($PartNumber -lt 55 -and ($BeforeTiming -join "`n") -cne ($AfterTiming -join "`n")) { throw 'Timing preservation failed' }
+            if ($Slide.drop_ids -or $Slide.drop_navigation) {
+                $BeforeActions = @($Before.shapes | ForEach-Object { foreach ($Action in $_.actions) { $Action } })
+                $AfterActions = @($After.shapes | ForEach-Object { foreach ($Action in $_.actions) { $Action } })
+                if (@($AfterActions | Where-Object { $_ -notin $BeforeActions }).Count) { throw "Dropped-chip page gained navigation: slide $($Slide.number)" }
+            } elseif (($Before.shapes.actions -join "`n") -cne ($After.shapes.actions -join "`n")) { throw 'Native navigation changed' }
             $Document = Get-PartDocument $Candidate "ppt/slides/slide$PartNumber.xml"
             $Ids = @($Document.SelectNodes('//p:cNvPr', (Get-Namespaces $Document)) | ForEach-Object id)
             if (@($Ids | Select-Object -Unique).Count -ne $Ids.Count) { throw 'Duplicate native shape IDs' }
-            $Actions += @($Document.SelectNodes('//*[@action]')).Count
+            $SlideActions = @($Document.SelectNodes('//*[@action]')).Count
+            $Actions += $SlideActions
             $BaselineDocument = Get-PartDocument $BaselineArchive "ppt/slides/slide$TemplateNumber.xml"
-            $BaselineActions += @($BaselineDocument.SelectNodes('//*[@action]')).Count
+            if ($Slide.drop_ids -or $Slide.drop_navigation) { $BaselineActions += $SlideActions }
+            else { $BaselineActions += @($BaselineDocument.SelectNodes('//*[@action]')).Count }
         }
         if ($Actions -ne $BaselineActions) { throw 'Native action count differs from the pinned current template' }
         $Presentation = Get-PartDocument $Candidate 'ppt/presentation.xml'
@@ -1025,14 +1161,14 @@ function Export-PitchMaterials {
                     "ms.date: $ContentDate", 'ms.topic: how-to', '---', ''
                     '## Present this route', ''
                     'Use the PowerPoint custom show "Demo-first pitch". The business argument precedes the 1:50 demo.'
-                    "Working allocation: $PreparedClock narration/demo, including a 0:30 delivery buffer, and $ReserveClock questions/recovery within 15:00."
+                    "Working allocation: $PreparedClock narration/demo, including a $($Route.buffer_seconds)-second delivery buffer, and $ReserveClock questions/recovery within 15:00."
                     'The calendar block is 60 minutes. Confirm the speaking allocation; give any additional time to questions.'
                     'Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.'
                     'Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.'
-                    'The shorter route replaces the former 24:30 narration plan. Original slide TIMING lines are historical reference only.'
+                    $(if ($Definition.notes_clock_revision) { 'Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.' } else { 'The shorter route replaces the former 24:30 narration plan. Original slide TIMING lines are historical reference only.' })
                     "Candidate SHA-256: ``$($Report.candidate_sha256)``. No performed rehearsal or current live acceptance is claimed.", ''
                     '## Audience and decision', ''
-                    'Lead with the legal trigger and money at stake, introduce the employee and resident, compare options, then demonstrate the owned next action.'
+                    'Lead with the legal trigger and money at stake, show who the product serves, compare options, then demonstrate the owned next action and trace one question end to end.'
                     'Ask for the same-home pilot with explicit scope, duration, GBP cost, thresholds, owners and decision date. Unchosen parameters stay as placeholders.', ''
                     '## Timed speaking script', ''
                 )
