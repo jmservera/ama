@@ -323,10 +323,10 @@
       37
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "b7b0496379f987ef29264aa2b3ba55056f2f71d3eeab243d544eea5f9f73ea8c",
+    "candidate_sha256": "7d6fee38665bcb33ab74f47c1dfb7c6daebe5d5caf9646ad1fc5e0b077c1e20f",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "4e527c7fbb56b1d1919a2b3f09dcc5b11c8885ee371137e1ba60c7b7796c3c03",
+    "manifest_sha256": "212e21c73fcfd046b25bc47d58439c7ff8abf6be665d29a0dea843cbd4b7c5cd",
     "asset_catalog_sha256": "99b7987c8ee85df04298e99f1da3d172436e81b105db100609d2ff1d5255088c",
     "builder_sha256": "887f6710f24ca3cf173d48d8f269eec203c2ebbba74fbfbcb42e3ca2d2a13a24",
     "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068"
@@ -338,20 +338,20 @@
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "b7b0496379f987ef29264aa2b3ba55056f2f71d3eeab243d544eea5f9f73ea8c",
-    "pdf_sha256": "efa56d52cef1d16af4a26fd70d080b53d9c9210ce418e0ead24bf8add0565b6c",
+    "candidate_sha256": "7d6fee38665bcb33ab74f47c1dfb7c6daebe5d5caf9646ad1fc5e0b077c1e20f",
+    "pdf_sha256": "9663c0b48f1436e0761d15d58192f2ea164fa1b6c11356aeecedd481f9ee5cf9",
     "pages": 56,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "retained_text_bounds_warnings_elsewhere": 147,
-    "visual_review": "All 56 pages inspected as native contact sheets; changed pages re-inspected after corrections. No new overlap found. Not projector, keyboard, screen-reader or accessibility acceptance.",
+    "visual_review": "All 56 pages inspected as native contact sheets; changed pages re-inspected after corrections. After the legal-notes correction, all 56 newly rendered PNGs are byte-identical to that inspected delivery. No new overlap found. Not projector, keyboard, screen-reader or accessibility acceptance.",
     "internal_pdf_jumps": 111,
     "all_pdf_jump_destinations_match_pptx": true,
     "human_acceptance": false
   },
   "pitch": {
     "runbook_sha256": "1adde977eb47b904b9a0142e8d948b7e5826f93a09675e0585184facce5042b2",
-    "script_sha256": "e2e44fdda41ad18d20c0145da0e59b0dc9cb6bedb7c568069f72099060ac139b",
-    "question_bank_sha256": "caeb75991d1a7d4a6db7701c64e6e62173935d0a2eda0e04cd5c15e279d6c9e0",
+    "script_sha256": "453e5ac7f466ee44708ca9959ebc8e6d05d35e4e202065e8cab99699ce4d50cc",
+    "question_bank_sha256": "38e2ee737e5f1a247eab2ae00fb37f31808137c871da184ad89418dd6cba1c0d",
     "route_name": "Demo-first pitch",
     "physical_pages": [
       1,
@@ -379,7 +379,7 @@
   },
   "checks": {
     "python_presentation_regressions": {
-      "passed": 25,
+      "passed": 28,
       "failures": 0,
       "skipped": 0
     },

@@ -29,6 +29,25 @@ def pitch_documents() -> list[Path]:
 
 
 class CapstonePitchDocsTest(unittest.TestCase):
+    def test_legal_backup_notes_match_the_checked_commencement_claim(self) -> None:
+        from pptx import Presentation
+
+        manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
+        legal = next(slide for slide in manifest["slides"] if slide["code"] == "S03")
+        commenced = next(
+            item["text"] for item in legal["elements"] if item["key"] == "effective"
+        )
+        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        for notes in (
+            "\n".join(legal["revised_notes"]),
+            deck.slides[legal["number"] - 1].notes_slide.notes_text_frame.text,
+        ):
+            with self.subTest(delivered=notes.startswith("S03") is False):
+                self.assertIn(commenced, notes)
+                self.assertIn("3 December 2026", notes)
+                self.assertNotIn("guidance for a planned expansion", notes)
+                self.assertNotIn("did not make a fresh official", notes)
+
     def test_product_argument_is_visible_in_the_delivered_hook_and_pilot_ask(self) -> None:
         from pptx import Presentation
 
