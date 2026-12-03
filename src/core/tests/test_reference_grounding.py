@@ -376,6 +376,43 @@ class ReferenceGroundingTests(unittest.TestCase):
         self.assertEqual(reply["kind"], "answer", reply)
         self.assertNotIn("decision_rule", reply["reply"])
 
+    def test_a_one_word_upload_reason_is_not_withheld_but_longer_reasons_are(self) -> None:
+        store = SimpleNamespace(
+            cases={
+                "ZF-9": {
+                    "documents": [
+                        {"reason": "review"},
+                        {"reason": "surveys"},
+                        {"reason": "tenant divorce papers"},
+                    ],
+                    "document_history": [{"reason": "Review"}],
+                }
+            }
+        )
+        values = projection.out_of_scope_values(store, self.f.user)["ZF-9"]
+        self.assertIn("surveys", values)
+        self.assertIn("tenant divorce papers", values)
+        self.assertNotIn("review", values)
+        own = projection.withheld_case_values(store.cases["ZF-9"], {})
+        self.assertNotIn("review", own)
+        self.assertIn("surveys", own)
+
+    def test_an_ordinary_upload_reason_elsewhere_does_not_withhold_an_answer(self) -> None:
+        self.f.store.cases["ZF-2"].setdefault("documents", []).append({"reason": "review"})
+        draft = typed_reply("Review the syn-free items with the surveyor.", ["workflow/boundaries"])
+        planted = typed_reply("The note says tenant divorce papers.", ["workflow/boundaries"])
+        self.f.store.cases["ZF-2"]["documents"].append({"reason": "tenant divorce papers"})
+        for text, expected in ((draft, "answer"), (planted, "withheld")):
+            with self.subTest(expected=expected):
+                tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+                model = lambda *_, t=text: t  # noqa: E731
+                reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
+                    self.f.user, tid, "What is blocking this case?", skill="general"
+                )
+                self.assertEqual(reply["kind"], expected, reply)
+                if expected == "withheld":
+                    self.assertEqual(reply["consumption"]["withhold_reason"], "isolation-withheld")
+
     def test_the_gate_diagnostic_survives_the_log_redaction(self) -> None:
         draft = typed_reply("The syn-loft work is blocked.", ["workflow/boundaries"])
         tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
