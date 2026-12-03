@@ -19,7 +19,7 @@
  },
  "confirmed_decisions": [
   {
-   "decision": "Research executed; Planning Readiness Ready",
+   "decision": "Research executed",
    "status": "confirmed",
    "evidence": ".copilot-tracking/research/2026-12-03-issue-2736-live-verify8-research.md"
   },
