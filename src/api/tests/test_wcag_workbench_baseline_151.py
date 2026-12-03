@@ -251,6 +251,8 @@ let disposeMapPanel = null;
 const routeController = new AbortController();
 const listState = {};
 const me = { map: null };
+const specialistViewHref = () => null;
+const withSpecialistView = (li) => li;
 const qs = (o) => new URLSearchParams(o).toString();
 const document = {
   body: makeNode("body"),

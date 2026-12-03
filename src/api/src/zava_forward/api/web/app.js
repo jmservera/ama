@@ -1035,7 +1035,7 @@ async function listView(view) {
     workspaceStatus.textContent = `Perspective: ${me.user.role}. ${view === "mine" ? "My assigned cases" : "All permitted open cases"}. ${total} ${total === 1 ? "case" : "cases"}. Workflow stage: ${listState.stage || "any"}. Search: ${listState.q || "none"}. All-cases scope: ${view === "all" ? "on (permitted cases only)" : "off (my assigned cases)"}. Workflow stage narrows this perspective's own/all scope; it never changes your role or access. Area: ${listState.area || "any"}. Wave: ${listState.wave || "any"}. Owner: ${listState.owner || "any"}. Show only: ${listState.flag || "any"}. Work queue: ${listState.queue || "any"}. Order: ${fx.sorts[listState.sort]}. Default: ${me.work_queues.version}; selection: none.`;
     results.replaceChildren(...[
       h("p", { class: "muted" }, `${total} ${total === 1 ? "case" : "cases"}${listState.sort === "urgent" ? `. Ranked by policy version ${policy}, a fixed rule order (safety first). The order is the same every time.` : ""}`),
-      h("ul", { class: "list" }, rows.length ? rows.map((r) => h("li", {},
+      h("ul", { class: "list" }, rows.length ? rows.map((r) => withSpecialistView(h("li", {},
         h("a", { class: "item", href: `#/case/${encodeURIComponent(r.id)}` },
           h("div", {}, h("span", { class: "name" }, r.resident),
             r.hazard && h("span", { class: "flag danger" }, "Safety issue open"),
@@ -1048,7 +1048,7 @@ async function listView(view) {
             view === "all" && h("div", { class: "muted" }, `Owner: ${r.owner}`),
             r.focus && h("dl", { class: "focus" }, r.focus.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, /^\d{4}-\d\d-\d\d$/.test(v) ? fmtDate(v) : v)]))),
           h("div", { class: "meta" }, h("div", {}, r.stage), h("div", {}, `${r.days} days in this stage`), h("div", {}, `Last contact: ${ago(r.last_contact)}`),
-            r.next_visit && h("div", {}, `Visit: ${fmtDate(r.next_visit)}`))))) : h("li", { class: "empty" }, queueEmptyExplanation({ view, filtered: Object.entries(listState).some(([key, value]) => key !== "sort" && value), rowsLength: rows.length }).text)),
+            r.next_visit && h("div", {}, `Visit: ${fmtDate(r.next_visit)}`)))), r.id)) : h("li", { class: "empty" }, queueEmptyExplanation({ view, filtered: Object.entries(listState).some(([key, value]) => key !== "sort" && value), rowsLength: rows.length }).text)),
       rows.length < total ? h("p", {}, h("button", { class: "alt", onclick: () => load(true) }, `Show more (${rows.length} of ${total} shown)`)) : null].filter(Boolean));
   };
   const load = async (more) => {
@@ -1124,6 +1124,12 @@ async function listView(view) {
     results)));
   await load();
 }
+
+const withSpecialistView = (li, caseId) => {
+  const link = specialistViewLink(caseId, "btn alt screen-case-action");
+  if (link) li.append(link);
+  return li;
+};
 
 async function caseView(id) {
   if (!caseSession || caseSession.id !== id) caseSession = {
@@ -1325,6 +1331,7 @@ async function caseView(id) {
   } else top.push(h("p", { role: "status" }, "Tab navigation unavailable. Case sections are listed below; ordinary work continues."));
   show(h("ul", { class: "case-links" },
     h("li", {}, h("a", { href: queueHref() }, "Back to the list")),
+    specialistViewHref(c.id) ? h("li", {}, h("a", { href: specialistViewHref(c.id), "data-specialist-view": c.id }, "Go to specialist view")) : null,
     h("li", {}, h("a", { href: `#/case-home/${encodeURIComponent(c.id)}` }, "Versioned home case")),
     c.building_id ? h("li", {}, h("a", { href: `#/building/${encodeURIComponent(c.building_id)}` }, `Shared building context: ${c.building_id}`)) : null),
     c.building_id ? null : h("p", { class: "muted" }, "Building link not recorded; shared context is unknown."),
@@ -3240,6 +3247,7 @@ function mapPanel(coordinator = null, filters = null) {
     }
   };
   const navigate = h("a", { class: "btn" }, "Open home");
+  const specialist = h("a", { class: "btn alt", "data-specialist-view": "", hidden: true }, "Go to specialist view");
   const restoreMarker = (id) => {
     const target = markers.get(id)?.getElement();
     (target?.isConnected ? target : el).focus({ preventScroll: true });
@@ -3259,7 +3267,7 @@ function mapPanel(coordinator = null, filters = null) {
         onclick: () => closeHome() }, h("span", { "aria-hidden": "true" }, "\u00d7"))),
     address, h("dl", {}, h("dt", {}, "Case"), caseId, h("dt", {}, "Current stage"), stage,
       h("dt", {}, "Map status"), status),
-    sensorBox, navigate);
+    sensorBox, navigate, specialist);
   const showHome = (point, focus = true) => {
     const changed = selectedId !== point.id;
     selectedId = point.id;
@@ -3276,6 +3284,12 @@ function mapPanel(coordinator = null, filters = null) {
       } else loadSensor(point);
     }
     navigate.href = `#/case/${encodeURIComponent(point.id)}`;
+    const specialistHref = specialistViewHref(point.id);
+    specialist.hidden = !specialistHref;
+    if (specialistHref) {
+      specialist.href = specialistHref;
+      specialist.dataset.specialistView = point.id;
+    }
     homeCard.hidden = false;
     if (focus) title.focus();
   };
@@ -3364,7 +3378,7 @@ function mapPanel(coordinator = null, filters = null) {
         return h("li", {}, h("button", { type: "button", class: "linkbtn", "aria-label": `${label}. Zoom in to this area`,
           onclick: () => { map.setView([p.lat, p.lon], Math.min(map.getZoom() + 2, 18), { animate: false }); listHead.focus(); } }, label));
       }
-      return h("li", {}, h("a", { href: `#/case/${encodeURIComponent(p.id)}` }, withSensor(`${p.name}, ${MAP_SIGNALS[p.kind].label}`, p)));
+      return withSpecialistView(h("li", {}, h("a", { href: `#/case/${encodeURIComponent(p.id)}` }, withSensor(`${p.name}, ${MAP_SIGNALS[p.kind].label}`, p))), p.id);
     }));
   };
   const markerIcon = (p) => {

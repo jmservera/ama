@@ -646,13 +646,51 @@ class ProcurementContractorScreenWcagTests(unittest.TestCase):
                     for el in all_sections
                     if "screen-record" not in el["attrs"].get("class", "").split()
                 ]
-                self.assertEqual(len(shell_sections), 2)
-                self.assertEqual(
-                    shell_sections[0]["attrs"].get("aria-labelledby"), "screen-queue-heading"
-                )
-                self.assertEqual(shell_sections[1]["attrs"].get("aria-label"), "Evidence for C-1")
+                # Issue 2772: the case view has no queue panel, only the selected home and a way back.
+                self.assertEqual(len(shell_sections), 1)
+                self.assertEqual(shell_sections[0]["attrs"].get("aria-label"), "Evidence for C-1")
                 if is_resident:
-                    self.assertEqual(shell_sections[1]["attrs"].get("id"), "screen-evidence")
+                    self.assertEqual(shell_sections[0]["attrs"].get("id"), "screen-evidence")
+                self.assertFalse([el for el in elements if el["tag"] == "aside"])
+                back = [
+                    el
+                    for el in elements
+                    if el["tag"] == "a" and el["attrs"].get("data-choose-home") == "true"
+                ]
+                self.assertEqual([node_text(el) for el in back], ["Choose another home"])
+                self.assertNotIn("case=", back[0]["attrs"]["href"])
+
+                selection = run_dom(
+                    {
+                        "mode": "route",
+                        "scripts": ["app.js", "role-screens.js"],
+                        "hash": route_hash.split("?")[0],
+                        "me": session,
+                        "cases": [{"id": "C-1", "address": "10 North Street", "status": "Open"}],
+                        "packages": [SAMPLE_PACKAGE],
+                        "orders": [SAMPLE_ORDER],
+                    }
+                )
+                sel_elements = walk_elements(selection["app"])
+                sel_sections = [
+                    el
+                    for el in sel_elements
+                    if el["tag"] == "section"
+                    and "screen-record" not in el["attrs"].get("class", "").split()
+                ]
+                self.assertEqual(len(sel_sections), 1)
+                self.assertEqual(
+                    sel_sections[0]["attrs"].get("aria-labelledby"), "screen-queue-heading"
+                )
+                self.assertFalse([el for el in sel_elements if el["tag"] == "aside"])
+                grid = [
+                    el
+                    for el in sel_elements
+                    if el["tag"] == "ul" and "screen-home-grid" in el["attrs"].get("class", "")
+                ]
+                self.assertEqual(len(grid), 1)
+                hrefs = [el["attrs"].get("href", "") for el in sel_elements if el["tag"] == "a"]
+                self.assertTrue(any("case=C-1" in href for href in hrefs))
 
     def test_procurement_and_contractor_tables_use_col_and_row_header_scopes(self) -> None:
         scenarios: tuple[tuple[str, dict[str, Any], tuple[str, ...]], ...] = (
