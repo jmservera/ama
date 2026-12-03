@@ -16265,3 +16265,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added the Reset and check section, the exact opening line and the resident draft Send beat to the capstone demo runbook; regenerated the speaker script through its builder and refreshed the validation hashes.
 * Added [issue-2786-live-2026-12-03.md](./research/issue-2786-live-2026-12-03.md) with the live check, reset dry run, owner decisions and per-criterion table, and a full-cycle section in the baseline report.
+## [2026-12-03] add | Issue 2770 demo regulatory alerts
+
+* Added [issue-2770-live-2026-12-03.md](./research/issue-2770-live-2026-12-03.md) with a screenshot: live probes, gate analysis and per-criterion table.
+* Updated the index.
