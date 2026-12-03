@@ -16245,4 +16245,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-03] add | Issue 2783 demo baseline reset
 
 * Added [issue-2783-demo-baseline-reset-live-2026-12-03.md](./research/issue-2783-demo-baseline-reset-live-2026-12-03.md): read-only live dry run, drift found, per-criterion table.
+## [2026-12-03] add | Issue 2784 demo baseline checker
+
+* Added [issue-2784-live-2026-12-03.md](./research/issue-2784-live-2026-12-03.md) with its live output: read-only baseline check, assumptions and per-criterion table.
 * Updated the index.
