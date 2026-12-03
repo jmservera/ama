@@ -219,6 +219,7 @@ def test_given_deck_size_override_when_computed_then_only_deck_limit_changes(
     ("path", "expected"),
     [
         ("docs/capstone/deck/zava-forward-cowork-v2-draft.pptx", True),
+        ("docs/capstone/deck/zava-forward.pptx", True),
         ("docs/capstone/deck/zava-forward-executive-draft.pptx", False),
         ("docs/capstone/deck/cowork-generated/Zava Forward - More homes ready with control intact.pptx", False),
     ],
