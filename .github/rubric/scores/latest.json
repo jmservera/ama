@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-03T07:37:37+00:00",
-  "commit": "35a1ec0806de3cc475ac22362d2fd068d6d279e2",
+  "scored_at": "2026-12-03T08:16:19+00:00",
+  "commit": "9f3102789efca8173b73c30a524b7ffb16042b2c",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47058340861",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47063908354",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "c99d52f20a44463de3c9cb124602bd6f8647b8ec8b0edc8c358cf8f719f36079",
+    "solution-code": "dbe3f6d38b6276f77ea5e40323c715276761688f3c7197509b50636715593210",
     "infrastructure": "c26b214b178d04740069a278a7c262ce37aa1d3ef87aa6ab7d9357cced9c52f9",
     "capstone-deck": "b3b999273789d72f0876f4698f92a4f170b59985b2e0715e30d84a77f798d98f",
     "pitch": "fae9c669a2d79b177276d8615ef3546f09dd39a0c4dfe9fbfd6fccf44d464e29",
@@ -63,7 +63,7 @@
         "src/core/src/zava_forward/core/telemetry.py:86-90",
         "docs/reference/research/issue-2739-general-trace-2026-12-02.md:9-16"
       ],
-      "rationale": "MAX_SPAN_ATTRIBUTES raised 16 to 64 fixes a measured production defect (chat spans losing gen_ai.agent.id/name under SDK oldest-attribute eviction), proven with live App Insights queries and a throwaway comparison container. Ceiling (5) unchanged."
+      "rationale": "MAX_SPAN_ATTRIBUTES raised 16 to 64 fixes a measured production defect, proven with live App Insights queries and a throwaway comparison container. Ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
@@ -71,7 +71,7 @@
         "src/core/tests/test_chat_demo_meter.py:93-104",
         "docs/reference/research/issue-2737-chat-limits-2026-12-02.md:9-18"
       ],
-      "rationale": "ensure_assistant seeds per-capability demo spend authority, fixing a measured live failure (1375 AI_LIMIT_BREACH authority-unknown rejections) documented with App Insights counts and a before/after per-criterion table. Ceiling (5) unchanged."
+      "rationale": "ensure_assistant seeds per-capability demo spend authority, fixing a measured live failure documented with App Insights counts and a before/after per-criterion table. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -79,7 +79,7 @@
         "src/core/src/zava_forward/core/chat_routing.py:107-136",
         "src/core/src/zava_forward/core/chat_panel.py:1645-1660"
       ],
-      "rationale": "route_question returns up to three agents and ChatPanel._consult dispatches each in its own invoke_agent span, merging named sections; a bounded, deliberate coordination pattern, not a new autonomous decision loop. Ceiling (5) unchanged."
+      "rationale": "route_question returns up to three agents and ChatPanel._consult dispatches each in its own invoke_agent span; a bounded, deliberate coordination pattern, not a new autonomous decision loop. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
