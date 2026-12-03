@@ -42,9 +42,10 @@ stakes, shows who the product serves (page 57) and compares the options
 (page 58) and returns to page 15. The physical deck remains a reference
 package; do not present all 62 pages in sequence.
 
-For the panel pitch, begin at pitch 02:55 after the ten-second handoff on
+For the panel pitch, begin at pitch 03:10 after the ten-second handoff on
 page 26. Use only the five rows in [Executive Hook](#executive-hook).
-This complete 1:50 cut returns to page 15 at pitch 04:45. The extended
+This complete 1:50 cut hands over to page 58 (one question, end to end) at
+pitch 05:00 and reaches page 15 at 05:40. The extended
 walkthrough starts its own clock at 00:00 and replaces that cut when a longer
 slot is confirmed. Its timings are targets, not a performed rehearsal.
 
@@ -216,7 +217,7 @@ sovereignty stays in the optional appendix.
   sharing. The final Foundry segment is part of both demo cuts. Preload a
   dated, matched synthetic trace in case ingestion is delayed; label it as
   recorded evidence rather than the current turn.
-* Put a timer beside the speaker notes. At demo 01:50 return to page 15,
+* Put a timer beside the speaker notes. At demo 01:50 hand over to page 58,
   even if a question or failed step has consumed part of the window.
 
 ## Explain the Requested and Built Autonomy

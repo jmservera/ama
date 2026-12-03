@@ -94,6 +94,34 @@ class CapstonePitchDocsTest(unittest.TestCase):
                     if re.match(r"(?:SAY\b|PITCH CLOCK:|SHORT ANSWER\b)", line):
                         self.assertNotRegex(line, r"\bUSD\b|US cents")
 
+    def test_spoken_gbp_in_notes_matches_the_slides_and_index_links_resolve(self) -> None:
+        from pptx import Presentation
+
+        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+
+        def notes(number: int) -> str:
+            return deck.slides[number - 1].notes_slide.notes_text_frame.text.replace("\r", "")
+
+        def visible(number: int) -> str:
+            return "\n".join(s.text for s in deck.slides[number - 1].shapes if s.has_text_frame)
+
+        self.assertIn("GBP 15.35/7.68/15.35", notes(55))
+        self.assertIn("GBP 0.77/0.38/0.77", notes(55))
+        for figure in ("15.35", "7.68", "0.77", "0.38"):
+            self.assertIn(figure, visible(55))
+        self.assertIn("about 34 pence per home", notes(22))
+        self.assertIn("GBP 0.34/home", visible(22))
+        for number in range(1, len(deck.slides) + 1):
+            self.assertNotIn("about about", notes(number))
+        import zipfile
+
+        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx") as archive:
+            rels = archive.read("ppt/slides/_rels/slide27.xml.rels").decode()
+            page = archive.read("ppt/slides/slide27.xml").decode()
+        for part in (61, 62):
+            self.assertRegex(rels, rf'rIdJump[^"]*"[^>]*Target="slide{part}\.xml"')
+        self.assertEqual(2, len(re.findall(r'rIdJump[^"]*"\s+action="ppaction://hlinksldjump"', page)))
+
     def test_designed_pages_keep_their_baseline_graphics(self) -> None:
         from pptx import Presentation
         from pptx.enum.dml import MSO_FILL

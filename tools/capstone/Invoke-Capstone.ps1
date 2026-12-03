@@ -207,22 +207,7 @@ function Update-AudienceCopy {
     $HadUsd = $Document.InnerText -match '\bUSD\b'
     foreach ($Text in $Document.SelectNodes('//a:t', $Namespaces)) {
         $Value = $Text.InnerText
-        if ($Value -notmatch '\bGBP 1 = USD [\d.]+') {
-            $Value = [regex]::Replace($Value, '\bUSD\s+(\d[\d,]*(?:\.\d+)?)(?:-(\d[\d,]*(?:\.\d+)?))?', {
-                param($Match)
-                $Amounts = @($Match.Groups[1].Value)
-                if ($Match.Groups[2].Success) { $Amounts += $Match.Groups[2].Value }
-                $Converted = foreach ($Amount in $Amounts) {
-                    $Number = [decimal]::Parse($Amount, $Invariant) / [decimal]1.3028
-                    $Format = 'N2'
-                    if ($Amount -match '\.\d{3,}') { $Format = 'N6' }
-                    if ($Number -lt 0.01) { $Format = 'N8' }
-                    $Number.ToString($Format, $Invariant)
-                }
-                'GBP ' + ($Converted -join '-')
-            })
-            $Value = $Value -replace '\bUSD\b', 'GBP'
-        }
+        $Value = ConvertTo-AudienceCurrency $Value
         $Value = $Value -replace 'Detail: B28\b', 'Detail: page 56'
         $Value = $Value -replace '\bDEMO-PROFILE-RELEASE-\d+\b', 'synthetic stand-in'
         $Value = $Value -replace '\bOQ-\d+\b', 'owner appointment'
@@ -651,6 +636,38 @@ function Assert-CostSlide {
     }
 }
 
+function Add-IndexLinks {
+    param($Archive, $Parts, $Slide, [int]$PartNumber)
+    $Name = "ppt/slides/slide$PartNumber.xml"
+    $RelationshipName = "ppt/slides/_rels/slide$PartNumber.xml.rels"
+    $Document = [xml]::new()
+    $Document.PreserveWhitespace = $true
+    $Document.LoadXml([Text.Encoding]::UTF8.GetString($Parts[$Name]))
+    $Namespaces = Get-Namespaces $Document
+    $Relationships = [xml]::new()
+    $Relationships.PreserveWhitespace = $true
+    if ($Parts.ContainsKey($RelationshipName)) { $Relationships.LoadXml([Text.Encoding]::UTF8.GetString($Parts[$RelationshipName])) }
+    else { $Relationships.LoadXml([Text.Encoding]::UTF8.GetString((Get-PartBytes $Archive $RelationshipName))) }
+    $RelationshipNamespace = $Relationships.DocumentElement.NamespaceURI
+    $OfficeRelationships = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+    foreach ($Link in @($Slide.index_links)) {
+        $Shape = @($Document.SelectNodes("//p:sp[p:nvSpPr/p:cNvPr[@name='Story-$($Slide.number)-$($Link.key)']]", $Namespaces))
+        if ($Shape.Count -ne 1) { throw "Index link target is missing: $($Link.key)" }
+        $Target = $Link.part
+        $Id = "rIdJump$($Link.key)"
+        $Click = $Document.CreateElement('a', 'hlinkClick', $Namespaces.LookupNamespace('a'))
+        [void]$Click.SetAttribute('id', $OfficeRelationships, $Id)
+        $Click.SetAttribute('action', 'ppaction://hlinksldjump')
+        [void]$Shape[0].SelectSingleNode('p:nvSpPr/p:cNvPr', $Namespaces).AppendChild($Click)
+        $Relationship = $Relationships.CreateElement('Relationship', $RelationshipNamespace)
+        $Relationship.SetAttribute('Id', $Id)
+        $Relationship.SetAttribute('Type', "$OfficeRelationships/slide")
+        $Relationship.SetAttribute('Target', "slide$Target.xml")
+        [void]$Relationships.DocumentElement.AppendChild($Relationship)
+    }
+    return [pscustomobject]@{ slide = (Get-XmlBytes $Document); rels = (Get-XmlBytes $Relationships) }
+}
+
 function Remove-TemplateShapes {
     param([byte[]]$Bytes, $Slide)
     $Document = [xml]::new()
@@ -697,23 +714,23 @@ function ConvertTo-AudienceCurrency {
     param([string]$Value)
     $Invariant = [Globalization.CultureInfo]::InvariantCulture
     if ($Value -match '\bGBP 1 = USD [\d.]+') { return $Value }
-    $Value = [regex]::Replace($Value, '\b(\d+(?:\.\d+)?) US cents\b', {
+    $Value = [regex]::Replace($Value, '\b(about )?(\d+(?:\.\d+)?) US cents\b', {
         param($Match)
-        $Pence = [decimal]::Parse($Match.Groups[1].Value, $Invariant) / [decimal]1.3028
+        $Pence = [decimal]::Parse($Match.Groups[2].Value, $Invariant) / [decimal]1.3028
         'about ' + [Math]::Round($Pence, 0).ToString('N0', $Invariant) + ' pence'
     })
-    $Value = [regex]::Replace($Value, '\bUSD\s+(\d[\d,]*(?:\.\d+)?)(?:-(\d[\d,]*(?:\.\d+)?))?', {
+    $Value = [regex]::Replace($Value, '\bUSD\s+(\d[\d,]*(?:\.\d+)?(?:[-/]\d[\d,]*(?:\.\d+)?)*)', {
         param($Match)
-        $Amounts = @($Match.Groups[1].Value)
-        if ($Match.Groups[2].Success) { $Amounts += $Match.Groups[2].Value }
-        $Converted = foreach ($Amount in $Amounts) {
-            $Number = [decimal]::Parse($Amount, $Invariant) / [decimal]1.3028
+        $Converted = [regex]::Replace($Match.Groups[1].Value, '\d[\d,]*(?:\.\d+)?', {
+            param($Number)
+            $Amount = $Number.Value
+            $Result = [decimal]::Parse($Amount, $Invariant) / [decimal]1.3028
             $Format = 'N2'
             if ($Amount -match '\.\d{3,}') { $Format = 'N6' }
-            if ($Number -lt 0.01) { $Format = 'N8' }
-            $Number.ToString($Format, $Invariant)
-        }
-        'GBP ' + ($Converted -join '-')
+            if ($Result -lt 0.01) { $Format = 'N8' }
+            $Result.ToString($Format, $Invariant)
+        })
+        'GBP ' + $Converted
     })
     return ($Value -replace '\bUSD\b', 'GBP')
 }
@@ -784,6 +801,11 @@ function Get-DeckRevision {
             }
         }
         elseif ($Slide.layout -ne 'baseline') { throw "Unsupported slide layout: $($Slide.layout)" }
+        if ($Slide.index_links) {
+            $Linked = Add-IndexLinks $Archive $Parts $Slide $PartNumber
+            $Parts[$Name] = $Linked.slide
+            $Parts["ppt/slides/_rels/slide$PartNumber.xml.rels"] = $Linked.rels
+        }
         if ($Slide.drop_ids -or $Slide.drop_navigation) {
             if ($Slide.layout -notin @('native', 'text')) { throw 'Only native or text pages may drop template shapes' }
             $Parts[$Name] = Remove-TemplateShapes $Parts[$Name] $Slide
@@ -976,7 +998,7 @@ function Test-DeckCandidate {
             } elseif ($PartNumber -lt 55 -and ($BeforeTiming -join "`n") -cne ($AfterTiming -join "`n")) { throw 'Timing preservation failed' }
             if ($Slide.drop_ids -or $Slide.drop_navigation) {
                 $BeforeActions = @($Before.shapes | ForEach-Object { foreach ($Action in $_.actions) { $Action } })
-                $AfterActions = @($After.shapes | ForEach-Object { foreach ($Action in $_.actions) { $Action } })
+                $AfterActions = @($After.shapes | ForEach-Object { foreach ($Action in $_.actions) { $Action } } | Where-Object { $_ -notmatch 'rIdJump' })
                 if (@($AfterActions | Where-Object { $_ -notin $BeforeActions }).Count) { throw "Dropped-chip page gained navigation: slide $($Slide.number)" }
             } elseif (($Before.shapes.actions -join "`n") -cne ($After.shapes.actions -join "`n")) { throw 'Native navigation changed' }
             $Document = Get-PartDocument $Candidate "ppt/slides/slide$PartNumber.xml"
@@ -1046,7 +1068,7 @@ function Test-DeckCandidate {
             package_members = $ExpectedNames.Count; baseline_members = $Names.Count
             added_media_parts = @($Added | Where-Object { $_ -like 'ppt/media/*' })
             added_slide_parts = @($Added | Where-Object { $_ -notlike 'ppt/media/*' })
-            changed_members = $Changed; timing_preserved = $true
+            changed_members = $Changed; timing_preserved = (-not $Definition.notes_clock_revision); single_pitch_clock = [bool]$Definition.notes_clock_revision
             baseline_mapping_preserved = $true; physical_slide_order_verified = $true
             inserted_main_slide = $(if ($Definition.insertion) { 13 } else { $null })
             narration_seconds = $(if ($Definition.presentation_route) { 900 - $Definition.presentation_route.reserve_seconds } elseif ($Definition.insertion) { 1470 } else { 1425 })

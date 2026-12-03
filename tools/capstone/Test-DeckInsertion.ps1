@@ -168,13 +168,13 @@ try {
         $Source = Get-PartDocument $Baseline "ppt/slides/slide$Number.xml"
         $Actual = Get-PartDocument $Candidate "ppt/slides/slide$Number.xml"
         $SourceActions = @($Source.SelectNodes('//a:hlinkClick | //a:hlinkMouseOver', (Get-Namespaces $Source)) | ForEach-Object OuterXml)
-        $ActualActions = @($Actual.SelectNodes('//a:hlinkClick | //a:hlinkMouseOver', (Get-Namespaces $Actual)) | ForEach-Object OuterXml)
+        $ActualActions = @($Actual.SelectNodes('//a:hlinkClick | //a:hlinkMouseOver', (Get-Namespaces $Actual)) | ForEach-Object OuterXml | Where-Object { $_ -notmatch 'rIdJump' })
         if (($SourceActions -join "`n") -cne ($ActualActions -join "`n")) { throw "Original action changed on part$Number" }
         $ActionCount += $ActualActions.Count
         $SourceRels = Get-PartDocument $Baseline "ppt/slides/_rels/slide$Number.xml.rels"
         $ActualRels = Get-PartDocument $Candidate "ppt/slides/_rels/slide$Number.xml.rels"
         $SourceTargets = @($SourceRels.DocumentElement.ChildNodes | Where-Object { $_.Type.EndsWith('/slide') } | ForEach-Object OuterXml)
-        $ActualTargets = @($ActualRels.DocumentElement.ChildNodes | Where-Object { $_.Type.EndsWith('/slide') } | ForEach-Object OuterXml)
+        $ActualTargets = @($ActualRels.DocumentElement.ChildNodes | Where-Object { $_.Type.EndsWith('/slide') -and $_.Id -notlike 'rIdJump*' } | ForEach-Object OuterXml)
         if (($SourceTargets -join "`n") -cne ($ActualTargets -join "`n")) { throw "Fixed destination changed on part$Number" }
     }
     if ($ActionCount -ne 108) { throw 'Expected all 108 original fixed actions' }
@@ -195,6 +195,12 @@ try {
         }
     }
     if ($Definition.notes_clock_revision) {
+        $IndexPage = Get-PartDocument $Candidate 'ppt/slides/slide27.xml'
+        $IndexRels = Get-PartDocument $Candidate 'ppt/slides/_rels/slide27.xml.rels'
+        $Jumps = @($IndexRels.DocumentElement.ChildNodes | Where-Object { $_.Id -like 'rIdJump*' } | ForEach-Object Target | Sort-Object)
+        if (($Jumps -join ',') -cne 'slide61.xml,slide62.xml' -or @($IndexPage.SelectNodes('//a:hlinkClick[@*[local-name()=''id'' and contains(., ''rIdJump'')]]', (Get-Namespaces $IndexPage))).Count -ne 2) {
+            throw 'Index rows 61 and 62 must link to pages 61 and 62'
+        }
         $Chipless = @(57, 58, 59, 60)
         foreach ($Number in 57..$Definition.slide_count) {
             $Page = Get-PartDocument $Candidate "ppt/slides/slide$Number.xml"

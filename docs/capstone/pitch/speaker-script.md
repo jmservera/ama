@@ -13,7 +13,7 @@ The calendar block is 60 minutes. Confirm the speaking allocation; give any addi
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.
 Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.
-Candidate SHA-256: `030dd1944871c6c3eca8a6aff93a722a3c93e35f61478fcd99601396e598f0b7`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `f06a4f796a3a441546ff8f3293c073ffe45787299aee402a23c6ad770c8d8559`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 
@@ -44,7 +44,7 @@ SAY: Homes stall when evidence and responsibility move between teams. A survey, 
 
 Who we built for, and what each person gets
 
-SAY: Five people use this. The sponsor asks which homes are blocking 88 a week and sees the portfolio down to the home. Aadi Kapoor, the case owner, asks what is missing and whether it is his; he gets a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and whether they can change their mind; phone, letters and officer visits stay. The contractor asks what is needed before a visit. Quality and Finance ask whether the evidence is good enough. AI helps only the case owner and, with permission, the resident. Every decision stays with a person.
+SAY: Five people use this. The sponsor asks which homes are blocking 88 a week and sees the portfolio down to the home. Aadi Kapoor, the case owner, asks what is missing and whether it is his; he gets a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and whether they can change their mind; phone, letters and officer visits stay. The contractor asks what is needed before a visit. Quality and Finance ask whether the evidence is good enough. AI helps the case owner and, with permission, the resident, and raises flags for reviewers; it never accepts anything. Every decision stays with a person.
 
 ### 02:25-03:00 | page 59 / S26
 
@@ -196,7 +196,7 @@ After the demo, return to page 58. Never enlarge a model allowance.
 
 One question, end to end
 
-SAY: Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. A router picks the specialist, with a General fallback. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed.
+SAY: Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. He chooses the Quality evidence agent; if he had chosen General, a router would pick the specialist by keyword. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed.
 
 ### 05:40-06:30 | page 15 / S13
 
@@ -302,9 +302,10 @@ stakes, shows who the product serves (page 57) and compares the options
 (page 58) and returns to page 15. The physical deck remains a reference
 package; do not present all 62 pages in sequence.
 
-For the panel pitch, begin at pitch 02:55 after the ten-second handoff on
+For the panel pitch, begin at pitch 03:10 after the ten-second handoff on
 page 26. Use only the five rows in [Executive Hook](#executive-hook).
-This complete 1:50 cut returns to page 15 at pitch 04:45. The extended
+This complete 1:50 cut hands over to page 58 (one question, end to end) at
+pitch 05:00 and reaches page 15 at 05:40. The extended
 walkthrough starts its own clock at 00:00 and replaces that cut when a longer
 slot is confirmed. Its timings are targets, not a performed rehearsal.
 
@@ -476,7 +477,7 @@ sovereignty stays in the optional appendix.
   sharing. The final Foundry segment is part of both demo cuts. Preload a
   dated, matched synthetic trace in case ingestion is delayed; label it as
   recorded evidence rather than the current turn.
-* Put a timer beside the speaker notes. At demo 01:50 return to page 15,
+* Put a timer beside the speaker notes. At demo 01:50 hand over to page 58,
   even if a question or failed step has consumed part of the window.
 
 ## Explain the Requested and Built Autonomy

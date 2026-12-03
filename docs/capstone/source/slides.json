@@ -4433,6 +4433,16 @@
         25917,
         25984,
         26055
+      ],
+      "index_links": [
+        {
+          "key": "index-62",
+          "part": 62
+        },
+        {
+          "key": "index-61",
+          "part": 61
+        }
       ]
     },
     {
@@ -7509,10 +7519,10 @@
       ],
       "revised_notes": [
         "B27 | Protect business AI when chat reaches its limit",
-        "SAY: Protect business work from chat demand. This illustrative USD 50 monthly policy reserves twenty for recommendations, ten for document judging and twenty for chat, with daily limits. Chat cannot borrow the protected business allocations. Task-fit routing comes before price: rules use no model; document decisions and narrative drafting have different contracts. Unknown liability, safety or aggregate holds can stop all model work. Configure and test these allocations; they are not live spending authority.",
-        "SHORT ANSWER: allocate separate recommendation, document-judging and chat budgets, with no borrowing. The illustrated monthly allowances are USD 20/10/20 and daily allowances USD 1/0.50/1, inside absolute USD 50/month and USD 2.50/day ceilings. Known chat exhaustion cannot consume the USD 30/month and USD 1.50/day priority allocations. This is a proposed allocation, not spending authority or a live configuration.",
-        "MINIMUM / MAXIMUM: zero model calls means USD 0 model charge, though hosting remains. With the proposed policy enforced, each class uses the lower of its daily remaining and monthly remaining allowance, and the shared aggregate remains an absolute ceiling. For a 30-day month the lane maxima sum to min(30*1,20)+min(30*0.50,10)+min(30*1,20)=USD 50. No request can reserve more than its class and aggregate remaining budgets. Outside/bypassing model traffic is not capped by this policy.",
-        "BOUND EACH ATTEMPT: at most 4,000 total provider-input and 1,000 output tokens in this example, with one attempt and no assumed cache discount. At 27 November public rates, nano GlobalStandard is at most USD 0.0008; mini regional Standard is at most USD 0.003872. Retries, multi-document passes and other model legs require separately reserved liability or a hold. A larger context or new SKU needs a new priced envelope; never hide extra calls.",
+        "SAY: Protect business work from chat demand. This illustrative GBP 38.38 monthly policy reserves GBP 15.35 for recommendations, GBP 7.68 for document judging and GBP 15.35 for chat, with daily limits. Chat cannot borrow the protected business allocations. Task-fit routing comes before price: rules use no model; document decisions and narrative drafting have different contracts. Unknown liability, safety or aggregate holds can stop all model work. Configure and test these allocations; they are not live spending authority.",
+        "SHORT ANSWER: allocate separate recommendation, document-judging and chat budgets, with no borrowing. The illustrated monthly allowances are GBP 15.35/7.68/15.35 and daily allowances GBP 0.77/0.38/0.77, inside absolute GBP 38.38/month and GBP 1.92/day ceilings. Known chat exhaustion cannot consume the GBP 23.03/month and GBP 1.15/day priority allocations. Source figures were in dollars and are translated at the Bank of England rate for 1 December 2026, one pound to 1.3028 dollars. This is a proposed allocation, not spending authority or a live configuration.",
+        "MINIMUM / MAXIMUM: zero model calls means a GBP 0 model charge, though hosting remains. With the proposed policy enforced, each class uses the lower of its daily remaining and monthly remaining allowance, and the shared aggregate remains an absolute ceiling. For a 30-day month the daily limits never bind below the monthly allowances, so the lane maxima sum to the GBP 38.38 aggregate. No request can reserve more than its class and aggregate remaining budgets. Outside/bypassing model traffic is not capped by this policy.",
+        "BOUND EACH ATTEMPT: at most 4,000 total provider-input and 1,000 output tokens in this example, with one attempt and no assumed cache discount. At 27 November public rates, nano GlobalStandard is at most GBP 0.00061406; mini regional Standard is at most GBP 0.00297206 (source USD 0.0008 and 0.003872). Retries, multi-document passes and other model legs require separately reserved liability or a hold. A larger context or new SKU needs a new priced envelope; never hide extra calls.",
         "DOCUMENT CHECKS: deterministic missing-field, state and evidence predicates consume no model tokens. They still use the hosted application. Semantic interpretation can require a bounded model judge; for yes/no document questions that is the small typed Decision 1.1 gap_check model (a probability, no prose, four requests per document, one measured call of 44 tokens; price and accuracy unmeasured, Cost Unknown), while the chat model writes narrative answers. Neither a rule result nor a model finding accepts funding or quality evidence. Professional and human approval remain separate. No measured saving or universal Decision Model runtime is claimed.",
         "CONFIGURE BEFORE ACTIVATION: each capability uses stable class day/month budget IDs and shared aggregate day/month IDs (four identities, within the source limit of eight). Use UTC calendar periods in this illustration; renewal cannot reset spent history or unresolved liability. Atomically reserve worst-case priced liability before dispatch, settle valid provider usage and reconcile billing. Test concurrent exhaustion, expiry, cross-period outstanding reservations and global holds with named authority. Azure Cost Management budget alerts are delayed notifications, not this enforcing mechanism.",
         "EXHAUSTION / FAILURE: known exhausted chat stops chat only; its allowance cannot borrow the priority pools. Unknown price, authority, unresolved liability, safety or absolute aggregate holds can stop all model dispatch. Manual workflow and independent hazard routes remain. The allocation must never override those controls.",
@@ -7525,7 +7535,7 @@
         "KNOWN / ASSUMED / NEXT: known source contracts are one selected-skill call and serialized monetary admission. Public prices and illustrative allocations are in docs/capstone/source/azure-cost-model-2026-11-27.json. Live budget isolation, named owners/approval, complete path attribution and billing/accepted-value reconciliation are still required; do not infer saving or permission from bounded arithmetic.",
         "SOURCES: src/api/README.md:707-734, Employee chat with bounded skills; src/core/README.md:94-144, AI consumption ledger; src/core/src/zava_forward/core/ai_consumption.py. All are source evidence, not a current production control attestation.",
         "NAVIGATION: B27/page 54; index 27; fixed Topic S18/page 21. Native destinations remain unchanged. Return to the actual interrupted page deliberately.",
-        "UK PRICE SCOPE, 28 NOVEMBER: the retained USD 0.0008 Global nano attempt is not a UK-resident rate. Regional mini is the separately priced example; actual UK eligibility, quota and lifecycle need checks. Allocation isolation never overrides privacy, safety, authority or aggregate liability holds. Known documentary gap rules use no model tokens; interpretive judging still needs an eligible bounded model and professional review."
+        "UK PRICE SCOPE, 28 NOVEMBER: the retained GBP 0.00061406 Global nano attempt is not a UK-resident rate. Regional mini is the separately priced example; actual UK eligibility, quota and lifecycle need checks. Allocation isolation never overrides privacy, safety, authority or aggregate liability holds. Known documentary gap rules use no model tokens; interpretive judging still needs an eligible bounded model and professional review."
       ],
       "notes": "B27 | What stops chat and agent sprawl multiplying hidden calls?\r\nQuestion-led appendix answer | Audience: CTO / CIO / panel | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nThe assistant design does not run an open-ended autonomous agent conversation. However, chat, memory, retries and additional model paths can multiply calls, so a finite authority allowance alone is not enough to describe cost per user request. The merged Tokenomics requirements call for complete per-call metering, request attribution, task/period monetary budgets and tested call/depth bounds with a workflow-only stop. AC-109 is the acceptance test that proves it in the pilot. No API gateway, semantic cache or hard currency stop should be drawn as implemented to satisfy this answer.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Deterministic state graph, not an open-ended agent loop\r\n- Existing bounded authority expires and exhausts\r\n- Per-request call/depth limits are proposed, Not run\r\n\r\nVISUAL\r\nOne user request branching into a bounded call tree, all proposed request bounds marked dashed. Avoid presenting draft Big-T notation as an industry standard.\r\n\r\nRETURN\r\nReturn to S18 (slide 21), AI economics. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE19 | docs/reference/resources/ai-tokenomics.md; docs/capstone/pitch/tokenomics-pitch-brief.md | What Zava Forward Can Already Show; Gaps; Executive Questions; Numbers to Bring\r\n   Classification: PR #433 merged 2026-10-23 baseline: public draft framing, repository observations and proposed requirements\r\n   Supports: 6,884 tokens/five runs; partial metering; finite authority not money cap; accepted-proposal quality-floor unit; TCA and keep/revert comparison\r\n   Limit: No dated price or human-accepted denominator, no cheaper/faster/payback claim. Public Tokenomics framing is draft, not an industry standard. No internal Microsoft material is included.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- Finite call/token allowances and expiry are not a currency cap. Complete metering, monetary/task/period budgets and request/depth limits are proposed requirements, not observed controls.\r\n- Public Tokenomics community framing is draft - not an industry or Microsoft standard. No internal Microsoft material is used.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
@@ -8401,7 +8411,7 @@
             2.1,
             0.9
           ],
-          "text": "Raises flags; never accepts",
+          "text": "Raises flags (live proof open); never accepts",
           "size": 13,
           "color": "173F35",
           "bold": false,
@@ -8452,7 +8462,7 @@
       "revised_notes": [
         "S24 | Who we built for, and what each person gets",
         "VISUAL READING: five people across the top, each with the question they ask. Rows show what the product gives them, what AI does for them and what stays with them. The amber row is the decision each person keeps.",
-        "BOUNDARY: AI helps only the case owner and, with permission, the resident. Sponsor, contractor and reviewers get no AI output. The resident view is the adjacent home to the employee demo case, so the resident is labelled a Tebay Drive household, not the demo case's resident.",
+        "BOUNDARY: sponsor and contractor get no AI output. The case owner gets document checks, cited law answers and draft requests; the resident gets an optional own-case summary only with permission. Reviewers see AI-raised flags, but the Quality flag leg has source-coded level four with live proof still open, and a flag never accepts anything. The resident view is the adjacent home to the employee demo case, so the resident is labelled a Tebay Drive household, not the demo case's resident.",
         "SOURCES: docs/capstone/demo/runbook.md (Aadi Kapoor's 133 open cases, Northern Facade Systems job pack, resident permissions). Person names are synthetic fixtures."
       ],
       "notes": "S24 | Who we built for, and what each person gets\nAppended in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
@@ -8766,7 +8776,7 @@
             1.8,
             0.58
           ],
-          "text": "Router picks a specialist",
+          "text": "Specialist agent is chosen",
           "size": 13,
           "color": "173F35",
           "bold": true,
@@ -8780,7 +8790,7 @@
             2.26,
             0.62
           ],
-          "text": "A General agent is the fallback",
+          "text": "Aadi picks Quality evidence; General routes by keyword",
           "size": 12,
           "color": "173F35",
           "bold": false
@@ -9254,7 +9264,7 @@
       "revised_notes": [
         "S25 | One question, end to end",
         "VISUAL READING: eight numbered steps trace the damp-and-mould question from sign-in to the Foundry trace. Amber is the public edge and identity, green is the private application network, violet is the model service.",
-        "STATUS: implemented means working code exercised in checks; configured means present in the infrastructure or deployment but not proven end to end; designed means described only. No step on this path is only designed; slides 18 to 20 keep the full architecture, including the designed Front Door edge. Law-store counts were computed from the source register and the live count was not queried. The saved-document dialog was proven locally; confirm the deployed demo build includes it.",
+        "STATUS: implemented means working code exercised in checks; configured means present in the infrastructure or deployment but not proven end to end; designed means described only. No step on this path is only designed; slides 18 to 20 keep the full architecture, including the designed Front Door edge. Law-store counts were computed from the source register and the live count was not queried. The saved-document dialog was proven locally; confirm the deployed demo build includes it. Step 3 describes the demo: the case owner selects the Quality evidence skill; routing by keyword applies only when General is selected.",
         "MODEL: the employee deployment binds a GPT-4.1 family model; deployment configuration is not proof of the model used in a given turn, so the answer's own model label is the authority.",
         "SOURCES: docs/capstone/demo/runbook.md (AI-forward flow, prompt row 4); infra/main.bicep; the architecture slides."
       ],
@@ -10712,7 +10722,7 @@
       {
         "code": "S24",
         "seconds": 40,
-        "say": "Five people use this. The sponsor asks which homes are blocking 88 a week and sees the portfolio down to the home. Aadi Kapoor, the case owner, asks what is missing and whether it is his; he gets a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and whether they can change their mind; phone, letters and officer visits stay. The contractor asks what is needed before a visit. Quality and Finance ask whether the evidence is good enough. AI helps only the case owner and, with permission, the resident. Every decision stays with a person."
+        "say": "Five people use this. The sponsor asks which homes are blocking 88 a week and sees the portfolio down to the home. Aadi Kapoor, the case owner, asks what is missing and whether it is his; he gets a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and whether they can change their mind; phone, letters and officer visits stay. The contractor asks what is needed before a visit. Quality and Finance ask whether the evidence is good enough. AI helps the case owner and, with permission, the resident, and raises flags for reviewers; it never accepts anything. Every decision stays with a person."
       },
       {
         "code": "S26",
@@ -10727,7 +10737,7 @@
       {
         "code": "S25",
         "seconds": 40,
-        "say": "Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. A router picks the specialist, with a General fallback. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed."
+        "say": "Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. He chooses the Quality evidence agent; if he had chosen General, a router would pick the specialist by keyword. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed."
       },
       {
         "code": "S13",

@@ -228,8 +228,8 @@ or acceptance from earlier reviews. Native PowerPoint and direct keyboard/
 assistive-technology acceptance remain unperformed unless separately evidenced.
 That 16 November revision preserved 55 slides and 108 jumps. The current
 schema adds B28 and pages 57-62 without moving those destinations: 62 slides
-and 115 actions, including the three copied B28 actions and the two return and
-index actions on each of pages 61 and 62. Preserve the immutable baseline
+and 117 actions, including the three copied B28 actions, the two return and
+index actions on each of pages 61 and 62 and the two index links on page 28. Preserve the immutable baseline
 and all six protected financial records.
 
 The 16 November rebuild also repairs six stale architecture SVG/native catalog

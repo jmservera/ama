@@ -8,7 +8,7 @@
     "status": "pass",
     "slides": 62,
     "nonempty_notes": 62,
-    "navigation_actions": 115,
+    "navigation_actions": 117,
     "package_members": 331,
     "baseline_members": 293,
     "added_media_parts": [
@@ -138,6 +138,7 @@
       "ppt/slides/_rels/slide12.xml.rels",
       "ppt/slides/_rels/slide13.xml.rels",
       "ppt/slides/_rels/slide23.xml.rels",
+      "ppt/slides/_rels/slide27.xml.rels",
       "ppt/slides/_rels/slide37.xml.rels",
       "ppt/slides/_rels/slide55.xml.rels",
       "ppt/slides/_rels/slide56.xml.rels",
@@ -210,7 +211,8 @@
       "ppt/slides/slide8.xml",
       "ppt/slides/slide9.xml"
     ],
-    "timing_preserved": true,
+    "timing_preserved": false,
+    "single_pitch_clock": true,
     "baseline_mapping_preserved": true,
     "physical_slide_order_verified": true,
     "inserted_main_slide": 13,
@@ -241,7 +243,7 @@
         {
           "code": "S24",
           "seconds": 40,
-          "say": "Five people use this. The sponsor asks which homes are blocking 88 a week and sees the portfolio down to the home. Aadi Kapoor, the case owner, asks what is missing and whether it is his; he gets a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and whether they can change their mind; phone, letters and officer visits stay. The contractor asks what is needed before a visit. Quality and Finance ask whether the evidence is good enough. AI helps only the case owner and, with permission, the resident. Every decision stays with a person."
+          "say": "Five people use this. The sponsor asks which homes are blocking 88 a week and sees the portfolio down to the home. Aadi Kapoor, the case owner, asks what is missing and whether it is his; he gets a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and whether they can change their mind; phone, letters and officer visits stay. The contractor asks what is needed before a visit. Quality and Finance ask whether the evidence is good enough. AI helps the case owner and, with permission, the resident, and raises flags for reviewers; it never accepts anything. Every decision stays with a person."
         },
         {
           "code": "S26",
@@ -256,7 +258,7 @@
         {
           "code": "S25",
           "seconds": 40,
-          "say": "Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. A router picks the specialist, with a General fallback. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed."
+          "say": "Here is the question Aadi just asked, traced end to end. He signs in with Microsoft Entra. The API checks his role and case scope. He chooses the Quality evidence agent; if he had chosen General, a router would pick the specialist by keyword. The law store supplies provisions, 1,313 from 16 sources. A model drafts the answer. A schema, citation and freshness check runs, and a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed."
         },
         {
           "code": "S13",
@@ -391,12 +393,12 @@
       37
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "030dd1944871c6c3eca8a6aff93a722a3c93e35f61478fcd99601396e598f0b7",
+    "candidate_sha256": "f06a4f796a3a441546ff8f3293c073ffe45787299aee402a23c6ad770c8d8559",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "a9505bffdeab923eeae373bb68d64421fde7d247cebdf58bc1536fd7c0d218cd",
+    "manifest_sha256": "d77c6a676b49a85dd3ef93584b8f0dd1a6f0832c07bfe104800ebd4ea569f7d7",
     "asset_catalog_sha256": "99b7987c8ee85df04298e99f1da3d172436e81b105db100609d2ff1d5255088c",
-    "builder_sha256": "3a07644b431b2e7fd2c2528f07a792746ec845629e63da1d46dbd80c4fe6d660",
+    "builder_sha256": "2c29333f53fdd26b1a76212d906a34e1d42263206fcacea91355183eef2f9549",
     "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068"
   },
   "source_verification": {
@@ -406,21 +408,21 @@
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "030dd1944871c6c3eca8a6aff93a722a3c93e35f61478fcd99601396e598f0b7",
-    "pdf_sha256": "7f09f848523d55f2acad330e1b25314d877b14785c3954af3e92227828743a39",
+    "candidate_sha256": "f06a4f796a3a441546ff8f3293c073ffe45787299aee402a23c6ad770c8d8559",
+    "pdf_sha256": "8fe48c2a27d9b44f9c240d60334c0bb8258c6d51bd05e675bf5a5e276b51ef7d",
     "pages": 62,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
     "retained_text_bounds_warnings_elsewhere": 50,
     "visual_review": "All 56 pages inspected as native contact sheets; changed pages re-inspected after corrections. Pages 57-62 and the changed pages were inspected individually as native renders. No new overlap found. Not projector, keyboard, screen-reader or accessibility acceptance.",
-    "internal_pdf_jumps": 115,
+    "internal_pdf_jumps": 117,
     "all_pdf_jump_destinations_match_pptx": true,
     "human_acceptance": false
   },
   "pitch": {
-    "runbook_sha256": "835e8413ef3d32919b930506455054863321d7ebd1073c96bf78379a6f8a23dc",
-    "script_sha256": "beccb25171c30a831d56daf45ae3450ac390976f15251404d286cee3c3fd490f",
-    "question_bank_sha256": "d22de97c6e3a10ad8d91e0bdbd912a50de5114d79525267cdecb8abe0e140e85",
+    "runbook_sha256": "d20ea52746d63303b0c91b33fef7586e147c0854031412f8bfb871d0c4442a57",
+    "script_sha256": "88f82f54a34dc829420e8c37d1950e1b4c4f8d023d9e7508cf65e28654f59730",
+    "question_bank_sha256": "cb5bb22d99b3a1a7931c7befb98711d6bdba5bf46be963da89047ebcef1096fe",
     "route_name": "Demo-first pitch",
     "physical_pages": [
       1,
@@ -450,7 +452,7 @@
   },
   "checks": {
     "python_presentation_regressions": {
-      "passed": 26,
+      "passed": 27,
       "subtests_passed": 86,
       "failures": 0,
       "skipped": 0
