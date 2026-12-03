@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.error
@@ -42,6 +43,7 @@ MAIN_CASE = "ZF-2025-0031"
 RESIDENT_CASE = "ZF-2025-0029"
 FRESH_CASES = ("ZF-2025-0030", "ZF-2025-0355")
 ALLOWLIST_CASES = frozenset({MAIN_CASE, RESIDENT_CASE, *FRESH_CASES})
+SPEC_FILE = Path(__file__).resolve().parents[2] / "docs" / "capstone" / "demo" / "demo-baseline.md"
 COHORT_GRANTED = 10
 COHORT_DECLINED = 10
 READ_ONLY_VERBS = {"list", "show"}
@@ -194,6 +196,20 @@ class Plan:
         return any(f.status != "ok" for f in self.findings)
 
 
+def spec_cohort(path: Path = SPEC_FILE) -> list[str]:
+    """The 20 cohort homes named in the baseline spec; empty when the spec cannot be read."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    found = re.search(r"The cohort is these \d+ homes: (ZF-\d{4}-\d{4}[^.]*)\.", text)
+    if not found:
+        return []
+    first, _, rest = found.group(1).partition(",")
+    year = first[3:7]
+    return [first, *(f"ZF-{year}-{n}" for n in re.findall(r"\b\d{4}\b", rest))]
+
+
 def collect(api: Api, cohort: Sequence[str] = ()) -> dict[str, Any]:
     snapshot: dict[str, Any] = {"cases": {}, "cohort": {}}
     for case_id in sorted(ALLOWLIST_CASES):
@@ -337,7 +353,8 @@ def plan(snapshot: dict[str, Any], demo_date: date, cohort_expiry: date | None =
         )
     if snapshot["cohort"]:
         states = list(snapshot["cohort"].values())
-        got = sum(s == "ok" for s in states), len(states) - sum(s == "ok" for s in states)
+        withheld = sum(s == "consent-withheld" for s in states)
+        got = len(states) - withheld, withheld
         mix_ok = got == (COHORT_GRANTED, COHORT_DECLINED)
         add(
             Finding(
@@ -357,9 +374,9 @@ def plan(snapshot: dict[str, Any], demo_date: date, cohort_expiry: date | None =
                 "sensor cohort",
                 "consent mix",
                 f"{COHORT_GRANTED} granted, {COHORT_DECLINED} declined",
-                "not read (no --cohort-file)",
+                "not read (no --cohort-file and no cohort in demo-baseline.md)",
                 "manual",
-                "pass --cohort-file with the 20 home ids to read the mix through the staff API",
+                "pass --cohort-file with the 20 home ids (the default is the list in demo-baseline.md)",
             )
         )
     expiry_ok = cohort_expiry is not None and cohort_expiry > demo_date
@@ -502,7 +519,10 @@ def parse(argv: Sequence[str] | None) -> argparse.Namespace:
         help="control expiry read from SQL, if known",
     )
     parser.add_argument(
-        "--cohort-file", type=Path, default=None, help="one home id per line (20 homes)"
+        "--cohort-file",
+        type=Path,
+        default=None,
+        help="one home id per line; default is the cohort in demo-baseline.md",
     )
     parser.add_argument("--prune-retry-events", action="store_true")
     parser.add_argument("--out", type=Path, default=None)
@@ -539,7 +559,7 @@ def main(
     cohort = (
         [l.strip() for l in args.cohort_file.read_text().splitlines() if l.strip()]
         if args.cohort_file
-        else []
+        else spec_cohort()
     )
     started = now().strftime("%Y%m%dT%H%M%SZ")
     out = args.out or Path(f"demo-reset-{started}")

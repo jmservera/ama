@@ -12,7 +12,7 @@ Refs #2783 (spec: #2781, wow tile: #2785). Synthetic data only; the demo profile
 python3 scripts/demo/demo_session.py                 # saves a 0600 session cookie; reads the test account at runtime
 export ZF_DEPLOYMENT_PROFILE=demo ZF_AZURE_RESOURCE_GROUP=ama
 make demo-reset                                      # dry run, prints the report
-make demo-reset ARGS="--check --cohort-file homes.txt --consent-expiry 2026-12-21"
+make demo-reset ARGS="--check --consent-expiry 2026-12-21"   # cohort defaults to the 20 homes of demo-baseline.md; --cohort-file overrides
 make demo-reset APPLY=1 ARGS="--out ~/demo-reset-run"   # writes before.json, after.json, report.md
 ```
 
@@ -29,3 +29,7 @@ make demo-reset APPLY=1 ARGS="--out ~/demo-reset-run"   # writes before.json, af
 The deployed staff API has no route for these, so they are reported as manual findings with the command to run, never claimed as reset: removing the seeded Design and Consent files on ZF-2025-0031 (`demo_document_seed repair-baseline`, SQL principal; it also pins `waiting_on` to the owner), restoring owner and handoff state, the resident sensor choice on ZF-2025-0029, and the 10/10 consent mix and its expiry (`tools/demo_consent_mix.py merge-apply --window-days N --declined ... --granted ...` on a live store, which keeps other controls; `apply` replaces all of them). `--prune-retry-events` is accepted and reports that nothing is deleted.
 
 Exit codes: 0 baseline met, 1 drift (dry run or check), 2 refused, 3 applied with manual items left.
+
+## Build commit on the demo images
+
+The check row `build commit` fails with `commit=unknown` when the API image was built without the commit. Build the images with `python3 tools/build_demo_images.py --image api --image resident-demo --image live-simulator` from a clean tree (it passes `--build-arg ZF_BUILD_COMMIT=<40 hex>` and tags `demo-<sha12>`), or add `--build-arg "ZF_BUILD_COMMIT=$(git rev-parse HEAD)"` to a manual `docker build -f src/api/Dockerfile src`. Then push in the trapped registry window and roll the revision as for any demo deploy. The commit shows in the container log as `build: commit=<sha>`. A tag such as `298956f74` alone does not set it.
