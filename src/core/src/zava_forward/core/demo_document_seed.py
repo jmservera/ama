@@ -16,7 +16,8 @@ Cases are taken in id order. Every case whose position modulo 5 is 1 or 3 (40 pe
   file is an unsigned form.
 
 The capstone baseline case ZF-2025-0031 (Refs #2782) stores EPC and Survey only, so Design and
-Consent stay Need. `repair-baseline` removes only seeded Design and Consent records from it.
+Consent stay Need. `repair-baseline` removes only seeded Design and Consent records from it and pins
+`waiting_on` to the case owner.
 
 Every other case receives four complete files. All text is invented: it names only the case
 reference and the fictional address already on the case, and holds no resident name, phone
@@ -46,6 +47,7 @@ GAP_POSITIONS = {1: "no-consent-file", 3: "blank-design-unsigned-consent"}
 BASELINE_CASE = "ZF-2025-0031"
 BASELINE_STYLE = "baseline-no-design-no-consent"
 BASELINE_MISSING = ("Design", "Consent")
+PIN_MARK = "demo_baseline_pin"
 
 
 def gap_style(position: int) -> str | None:
@@ -209,8 +211,14 @@ def revert(store: Any) -> dict[str, Any]:
 
 
 def repair_baseline(store: Any) -> dict[str, Any]:
-    """Remove seeded Design and Consent records from the baseline case; other documents stay."""
+    """Remove seeded Design and Consent records from the baseline case and pin the next action.
+
+    Other documents stay. `waiting_on` is set to the case owner (the demo overlay owner) when it
+    names someone else; the earlier value is kept under `demo_baseline_pin` and the change is
+    audited with the reason `demo baseline reset`.
+    """
     removed = 0
+    pinned = False
     with store.lock:
         case = store.cases.get(BASELINE_CASE)
         if case is not None:
@@ -224,15 +232,26 @@ def repair_baseline(store: Any) -> dict[str, Any]:
                 docs.remove(doc)
                 store.docstore.delete(BASELINE_CASE, doc["id"])
                 removed += 1
-            if removed:
+            owner = case.get("owner")
+            if owner and case.get("waiting_on") != owner:
+                live = store._case(BASELINE_CASE)
+                live[PIN_MARK] = {"synthetic": True, "waiting_on_was": live.get("waiting_on")}
+                live["waiting_on"] = owner
+                pinned = True
+            if removed or pinned:
                 store.audit(
                     "demo-document-seed",
                     ACTION + "_baseline_repaired",
                     BASELINE_CASE,
-                    f"files_removed={removed}; synthetic demo data only",
+                    f"files_removed={removed}; waiting_on_pinned={pinned}; "
+                    "reason=demo baseline reset; synthetic demo data only",
                 )
                 store.save()
-    return {"files_removed": removed, "applied": bool(removed)}
+    return {
+        "files_removed": removed,
+        "waiting_on_pinned": pinned,
+        "applied": bool(removed or pinned),
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
