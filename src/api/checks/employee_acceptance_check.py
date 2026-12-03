@@ -277,12 +277,16 @@ MAP_RENDERED = """expected => {
       || panel.querySelector('[role=alert]')) return false;
   const list = [...panel.querySelectorAll('.maplist li')];
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // The specialist-view button added to each home row is not part of the label or the case link.
+  const own = e => [...e.childNodes].filter(n => !n.matches?.('a[data-specialist-view]'))
+    .map(n => n.textContent).join('');
+  const caseLinks = e => [...e.querySelectorAll('a:not([data-specialist-view])')];
   // Home labels may be followed by ". <sensor status>"; clusters never are.
   const base = (text, known) => known.filter(k => text === k || text.startsWith(k + '. '))
     .sort((a, b) => b.length - a.length)[0] ?? text;
   return panel.querySelector('.map-info > [role=status]')?.textContent === expected.status
-    && same(list.map(e => base(e.textContent, expected.labels)), expected.labels)
-    && same(list.flatMap(e => [...e.querySelectorAll('a')].map(a => a.getAttribute('href'))),
+    && same(list.map(e => base(own(e), expected.labels)), expected.labels)
+    && same(list.flatMap(e => caseLinks(e).map(a => a.getAttribute('href'))),
             expected.links)
     && same([...map.querySelectorAll('.leaflet-marker-icon')]
               .map(e => base(e.title, expected.markers)).sort(),

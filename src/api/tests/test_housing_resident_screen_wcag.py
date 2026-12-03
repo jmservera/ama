@@ -654,7 +654,8 @@ class HousingResidentScreenWcagTests(unittest.TestCase):
             )
             self.assertEqual(ws_nav["attrs"].get("role"), "navigation")
             ws_links = [n for n in walk(ws_nav) if n["tag"] == "a"]
-            self.assertGreaterEqual(len(ws_links), 2)
+            # The selected-home view drops the queue link, so it can hold a single section link.
+            self.assertGreaterEqual(len(ws_links), 1 if key.endswith("Selected") else 2, key)
             for link in ws_links:
                 self.assertTrue(text_of(link).startswith("Go to "))
 
@@ -685,9 +686,12 @@ class HousingResidentScreenWcagTests(unittest.TestCase):
         choice_empty_text = json.dumps(self.data["engagementSelected"]["choiceEmpty"])
 
         # Queue safety and selected-home scope badges pair visual pills with State: cues.
-        for rendered in (engagement_text, housing_text):
+        # The queue now lives only on the home selection screen; the case view keeps the scope cue.
+        engagement_unselected_text = json.dumps(self.data["engagementUnselected"]["shown"])
+        for rendered in (engagement_unselected_text, housing_unselected_text):
             self.assertIn("Safety issue open", rendered)
             self.assertIn("State: Action needed - open safety issue.", rendered)
+        for rendered in (engagement_text, housing_text):
             self.assertIn("Same home: case C-1", rendered)
             self.assertIn("State: Confirmed - single-home record scope.", rendered)
 
