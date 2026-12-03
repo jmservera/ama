@@ -88,12 +88,12 @@ try {
         Assert-CostRefusal { Assert-CostSlide $Baseline $Candidate $Number $false $Definition } 'fixed approved status words'
     }
     $Unapproved = $Definition | ConvertTo-Json -Depth 60 | ConvertFrom-Json
-    $Unapproved.slides[5].PSObject.Properties.Remove('azure_cost_summary')
+    @($Unapproved.slides | Where-Object { $_.part_number -eq 6 })[0].PSObject.Properties.Remove('azure_cost_summary')
     Assert-CostRefusal { Assert-CostSlide $Baseline $Candidate 6 $true $Unapproved } 'Protected cost'
     foreach ($Property in @('azure_cost_summary', 'layout', 'replacements', 'revised_notes')) {
         $MutantDefinition = $Definition | ConvertTo-Json -Depth 60 | ConvertFrom-Json
         $Value = if ($Property -eq 'layout') { 'native' } else { 'arbitrary' }
-        $MutantDefinition.slides[5] | Add-Member -NotePropertyName $Property -NotePropertyValue $Value -Force
+        @($MutantDefinition.slides | Where-Object { $_.part_number -eq 6 })[0] | Add-Member -NotePropertyName $Property -NotePropertyValue $Value -Force
         Assert-CostRefusal { Get-AzureCostSummaryElements $MutantDefinition } 'Only the fixed additive'
     }
     foreach ($Number in @(6, 21)) {

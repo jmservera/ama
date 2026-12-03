@@ -105,10 +105,17 @@ function Assert-DeckDefinition {
         $Insertion.new_part_number -ne 55 -or $Insertion.code -cne 'S11A' -or $Insertion.narration_seconds -ne 45) {
         throw 'Only the declared single deployment-slide insertion is supported'
     }
+    if ($Definition.schema_version -eq 3) {
+        $Parts = @($Definition.slides | ForEach-Object { [int]$_.part_number })
+        if (@($Parts | Select-Object -Unique).Count -ne $Parts.Count) { throw 'Baseline slide mapping changed' }
+        $Order = @($Parts | Where-Object { $_ -le 56 })
+        if (($Order -join ',') -cne ((@(1..12) + 55 + @(13..54) + 56) -join ',')) { throw 'Baseline slide mapping changed' }
+        if ((@($Parts | Where-Object { $_ -ge 57 } | Sort-Object) -join ',') -cne ((57..$Count) -join ',')) { throw 'Baseline slide mapping changed' }
+    }
     foreach ($Slide in $Definition.slides) {
         $Part = $Slide.number
-        if ($Slide.number -eq 13) { $Part = 55 }
-        elseif ($Slide.number -ge 56) { $Part = $Slide.number }
+        if ($Definition.schema_version -eq 3) { $Part = [int]$Slide.part_number }
+        elseif ($Slide.number -eq 13) { $Part = 55 }
         elseif ($Slide.number -gt 13) { $Part-- }
         $Template = $Part
         if ($Part -eq 55) { $Template = 12 }
@@ -208,7 +215,8 @@ function Update-AudienceCopy {
     foreach ($Text in $Document.SelectNodes('//a:t', $Namespaces)) {
         $Value = $Text.InnerText
         $Value = ConvertTo-AudienceCurrency $Value
-        $Value = $Value -replace 'Detail: B28\b', 'Detail: page 56'
+        $Tokenomics = @($Definition.slides | Where-Object code -CEQ 'B28')[0].number
+        $Value = $Value -replace 'Detail: B28\b', "Detail: page $Tokenomics"
         $Value = $Value -replace '\bDEMO-PROFILE-RELEASE-\d+\b', 'synthetic stand-in'
         $Value = $Value -replace '\bOQ-\d+\b', 'owner appointment'
         $Value = $Value -replace '#435 not accepted', 'acceptance pending'
@@ -252,12 +260,15 @@ function Get-InsertionParts {
     $RelationshipNamespace = 'http://schemas.openxmlformats.org/package/2006/relationships'
     $List = $Presentation.SelectSingleNode('/p:presentation/p:sldIdLst', $Namespaces)
     if ($List.ChildNodes.Count -ne 54) { throw 'Insertion requires the immutable 54-slide baseline' }
+    $NodeByPart = @{}
+    foreach ($Number in 1..54) { $NodeByPart[$Number] = $List.ChildNodes[$Number - 1] }
     $Anchor = $List.ChildNodes[11]
     $Id = ([long]($List.ChildNodes | ForEach-Object { [long]$_.GetAttribute('id') } | Measure-Object -Maximum).Maximum) + 1
     $New = $Presentation.CreateElement('p', 'sldId', $Namespaces.LookupNamespace('p'))
     $New.SetAttribute('id', [string]$Id)
     [void]$New.SetAttribute('id', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'rIdDeployment55')
     [void]$List.InsertAfter($New, $Anchor)
+    $NodeByPart[55] = $New
     $SectionAnchor = $Presentation.SelectSingleNode("//p14:section/p14:sldIdLst/p14:sldId[@id='$($Anchor.GetAttribute('id'))']", $Namespaces)
     if (-not $SectionAnchor) { throw 'Deployment template is missing its native section' }
     $SectionId = $Presentation.CreateElement('p14', 'sldId', $Namespaces.LookupNamespace('p14'))
@@ -309,20 +320,23 @@ function Get-InsertionParts {
     $Titles.SetAttribute('size', '58')
     $Parts['docProps/app.xml'] = Get-XmlBytes $App
     if ($Definition.schema_version -eq 3) {
-        $Section = $Presentation.SelectSingleNode('//p14:section[last()]/p14:sldIdLst', $Namespaces)
-        if (-not $Section) { throw 'Appendix section missing' }
         $Titles.SetAttribute('size', '58')
         foreach ($Appended in 56..$Definition.slide_count) {
-            $AppendedSpec = $Definition.slides[$Appended - 1]
+            $AppendedSpec = @($Definition.slides | Where-Object { (Get-DeckPartNumber $_) -eq $Appended })[0]
+            $Predecessor = $Definition.slides[$AppendedSpec.number - 2]
+            $PredecessorNode = $NodeByPart[[int](Get-DeckPartNumber $Predecessor)]
+            $PredecessorSection = $Presentation.SelectSingleNode("//p14:section/p14:sldIdLst/p14:sldId[@id='$($PredecessorNode.GetAttribute('id'))']", $Namespaces)
+            if (-not $PredecessorNode -or -not $PredecessorSection) { throw "No native section for the page before part $Appended" }
             $AppendedTemplate = Get-DeckTemplateNumber $AppendedSpec
             $AppendedRelationship = "rIdAppended$Appended"
             $NewId = $Presentation.CreateElement('p', 'sldId', $Namespaces.LookupNamespace('p'))
             $NewId.SetAttribute('id', [string]($Id + $Appended - 55))
             [void]$NewId.SetAttribute('id', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', $AppendedRelationship)
-            [void]$List.AppendChild($NewId)
+            [void]$List.InsertAfter($NewId, $PredecessorNode)
+            $NodeByPart[$Appended] = $NewId
             $SectionId = $Presentation.CreateElement('p14', 'sldId', $Namespaces.LookupNamespace('p14'))
             $SectionId.SetAttribute('id', [string]($Id + $Appended - 55))
-            [void]$Section.AppendChild($SectionId)
+            [void]$PredecessorSection.ParentNode.InsertAfter($SectionId, $PredecessorSection)
             $Relationship = $Relationships.CreateElement('Relationship', $RelationshipNamespace)
             $Relationship.SetAttribute('Id', $AppendedRelationship)
             $Relationship.SetAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide')
@@ -393,21 +407,42 @@ function Get-InsertionParts {
     return ,$Parts
 }
 
+function Get-BaselinePhysicalMap {
+    param($Definition)
+    $Map = @{}
+    foreach ($Slide in $Definition.slides) {
+        $Part = [int](Get-DeckPartNumber $Slide)
+        if ($Part -le 54) { $Map[$Part] = [int]$Slide.number }
+    }
+    # A reference to page 56 in revised notes means the Tokenomics appendix.
+    $Tokenomics = @($Definition.slides | Where-Object { (Get-DeckPartNumber $_) -eq 56 })
+    if ($Tokenomics.Count) { $Map[56] = [int]$Tokenomics[0].number }
+    return $Map
+}
+
 function Convert-BaselineSlideNumber {
-    param([string]$Value)
+    param([string]$Value, $Definition)
     $Number = [int]$Value
-    if ($Number -ge 13 -and $Number -le 54) { $Number++ }
+    $Map = Get-BaselinePhysicalMap $Definition
+    if ($Map.ContainsKey($Number)) { $Number = $Map[$Number] }
     return [string]$Number
 }
 
 function Update-BaselineNavigationNumbers {
-    param([string]$Text)
+    param([string]$Text, $Definition)
     # One baseline-to-physical mapping for page/slide/index references, with or
     # without a space and with range endpoints; delimiters are preserved.
+    $Map = Get-BaselinePhysicalMap $Definition
     return [regex]::Replace($Text, '(?i)\b(pages?|slides?|index)( ?)(\d+)(?:([-\u2013/])(\d+))?\b', {
         param($Match)
-        $Result = $Match.Groups[1].Value + $Match.Groups[2].Value + (Convert-BaselineSlideNumber $Match.Groups[3].Value)
-        if ($Match.Groups[4].Success) { $Result += $Match.Groups[4].Value + (Convert-BaselineSlideNumber $Match.Groups[5].Value) }
+        $First = [int]$Match.Groups[3].Value
+        if ($Map.ContainsKey($First)) { $First = $Map[$First] }
+        $Result = $Match.Groups[1].Value + $Match.Groups[2].Value + [string]$First
+        if ($Match.Groups[4].Success) {
+            $Second = [int]$Match.Groups[5].Value
+            if ($Map.ContainsKey($Second)) { $Second = $Map[$Second] }
+            $Result += $Match.Groups[4].Value + [string]$Second
+        }
         return $Result
     })
 }
@@ -415,7 +450,7 @@ function Update-BaselineNavigationNumbers {
 function Update-RouteNote {
     param([string]$Text, [int]$PartNumber, $Definition)
     if (-not $Definition.insertion) { return $Text }
-    if ($PartNumber -lt 55) { $Text = Update-BaselineNavigationNumbers $Text }
+    if ($PartNumber -lt 55) { $Text = Update-BaselineNavigationNumbers $Text $Definition }
     if ($PartNumber -le 26) {
         $Timing = [regex]::Match($Text, '(?m)^TIMING: (\d+) s.*?(\d\d):(\d\d)-(\d\d):(\d\d)')
         if (-not $Timing.Success) { throw 'Main-route timing source is missing' }
@@ -441,14 +476,12 @@ function Update-VisibleNavigation {
         if ($Text.InnerText -match '^(?:QX · slide |B\d\d · Index: slide |Topic: S\d\d / slide )\d+$') {
             $Text.InnerText = [regex]::Replace($Text.InnerText, '\d+$', {
                 param($Match)
-                $Number = [int]$Match.Value
-                if ($Number -ge 13) { $Number++ }
-                return [string]$Number
+                return Convert-BaselineSlideNumber $Match.Value $Definition
             })
         } elseif ($PartNumber -eq 27 -and $Text.InnerText -match '^B\d\d · \d+\s') {
             $Text.InnerText = [regex]::Replace($Text.InnerText, '^(B\d\d · )(\d+)', {
                 param($Match)
-                return $Match.Groups[1].Value + [string]([int]$Match.Groups[2].Value + 1)
+                return $Match.Groups[1].Value + (Convert-BaselineSlideNumber $Match.Groups[2].Value $Definition)
             })
         }
     }
@@ -812,7 +845,7 @@ function Get-DeckRevision {
         }
         if ($PartNumber -eq 6) {
             $Summary = @(Get-AzureCostSummaryElements $Definition)
-            if ($Summary.Count) { $Parts[$Name] = Set-TargetedPart $Archive $Name @() $Summary $Slide.number }
+            if ($Summary.Count) { $Parts[$Name] = Set-TargetedPart $Archive $Name @() $Summary $PartNumber }
         }
         if ($CostStatusRevision -and $PartNumber -in @(21, 52)) {
             if ($Slide.layout -cne 'baseline' -or $Slide.images) {
@@ -1052,7 +1085,7 @@ function Test-DeckCandidate {
         foreach ($Number in @(6, 11, 21, 32, 36, 52)) {
             $CostResult = Assert-CostSlide $BaselineArchive $Candidate $Number $CostStatusRevision $Definition
             $Physical = $Number
-            if ($Definition.insertion -and $Number -ge 13) { $Physical++ }
+            if ($Definition.insertion) { $Physical = @($Definition.slides | Where-Object { (Get-DeckPartNumber $_) -eq $Number })[0].number }
             if ($CostResult.status_updated) { $CostStatusUpdates += $Physical }
             if ($CostResult.azure_summary_added) { $CostSummaryUpdates += $Physical }
             if ($CostResult.navigation_labels_updated) { $CostLabelUpdates += $Physical }

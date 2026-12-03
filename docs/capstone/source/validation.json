@@ -306,99 +306,99 @@
         {
           "question": "Why not hire more people?",
           "answer": "Your challenge is whether staffing would remove the bottleneck more directly. It may: physical delivery and review capacity remain constraints. Test process improvement first and price extra capacity alongside the workflow. Keep AI only if it improves accepted outcomes after review effort.",
-          "reference": "Page 29: three options."
+          "reference": "Page 33: three options."
         },
         {
           "question": "Why not Copilot Studio, Dynamics or a housing product?",
           "answer": "You are asking why custom software is justified. This demonstrator tests case authority, evidence and resident-choice contracts; it is not a procurement result. Compare configuration in the existing housing system, Dynamics or Copilot Studio on those same contracts, integration, recovery, licensing and whole-service cost. Buy or configure if that meets them more cheaply. Digital and Procurement own that fit-gap appraisal.",
-          "reference": "Pages 29-30: options and integration. No vendor bake-off performed."
+          "reference": "Pages 33-34: options and integration. No vendor bake-off performed."
         },
         {
           "question": "Does it replace the housing system?",
           "answer": "You want to avoid another system of record. Integrate first: agree authoritative fields, identities and reconciliation with housing and repairs. A connector or replacement needs discovery and approval; this demo proves neither.",
-          "reference": "Page 30."
+          "reference": "Page 34."
         },
         {
           "question": "Will it double delivery and capture GBP 40m?",
           "answer": "You are asking whether the brief's ambition is proven. It is not. Accepted handovers depend on surveys, contractors, consent, quality and cash as well as administration. Finance must verify eligible claims and measure incremental grant capture; 47.4 million pounds is a conditional scenario, not an award.",
-          "reference": "Pages 36-37."
+          "reference": "Pages 40-41."
         },
         {
           "question": "Can it scale beyond 60,000 homes?",
           "answer": "You are asking about concurrency and throughput, not stored-home count. Sixty thousand is the case scale. I do not have a production capacity result. Digital must load-test peak users, evidence volumes, SQL contention and worker queues, then split workers or resize the bottleneck against measured latency and recovery targets.",
-          "reference": "Page 38: architecture; performance remains unmeasured."
+          "reference": "Page 42: architecture; performance remains unmeasured."
         },
         {
           "question": "What fails and how does it recover?",
           "answer": "Your concern is service continuity when AI or Azure fails. A failed or withheld answer cannot approve a case; the owned manual and independent safety routes remain. Use correlated traces to diagnose task failure and a controlled rollback for a bad image. Restart evidence is narrower than a tested restore: a full recovery drill remains a release requirement.",
-          "reference": "Page 44."
+          "reference": "Page 48."
         },
         {
           "question": "Why Container Apps rather than AKS?",
           "answer": "You are asking what cluster control would buy us. Container Apps fits the current HTTP service and bounded workers without operating Kubernetes. Choose AKS if a measured networking, scheduling or runtime requirement needs that control and justifies its operating cost. Home count alone does not establish that need.",
-          "reference": "Pages 12 and 38."
+          "reference": "Pages 14 and 42."
         },
         {
           "question": "Can data leave the UK?",
           "answer": "You want the actual processing boundary, not the endpoint address. The demo retains Global and Sweden options. The proposed real-data target is UK application, storage and Standard-model inference, with identity, provider access, monitoring and backups checked separately. Legal and the DPO must approve the data map and terms.",
-          "reference": "Page 50."
+          "reference": "Page 54."
         },
         {
           "question": "What happens to a prompt-injection document?",
           "answer": "Your concern is that an evidence file could instruct the model to approve funding. Documents are untrusted data; model output has no grant-approval authority and still faces source and human checks. I would only show the planted-instruction example after a passing scoped dry run. That dry run has not been performed for this revision.",
-          "reference": "Page 49; runbook conditional backup."
+          "reference": "Page 53; runbook conditional backup."
         },
         {
           "question": "Is it really agentic?",
           "answer": "You are challenging the gap between automatic preparation and autonomous action. That distinction is fair. Specialists prepare bounded proposals; deterministic workflow owns state and people own consequential decisions. Some requested level three task breadth is incomplete; Quality has a source-coded proactive flag contract, not demonstrated autonomous acceptance. The ladder names the evidence needed to expand authority.",
-          "reference": "Pages 31 and 42."
+          "reference": "Pages 35 and 46."
         },
         {
           "question": "What do you not know yet?",
           "answer": "I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.",
-          "reference": "Page 9: know / assume / prove; page 25: pilot parameters."
+          "reference": "Page 11: know / assume / prove; page 28: pilot parameters."
         },
         {
           "question": "What happens when a service fails?",
           "answer": "Each service has a failure mode, an effect on the case and a recovery the repository supports. Models and stale readings fall back to rules and the manual route; SQL, storage and Key Vault have backup and soft-delete settings, some of them options that are off by default. We have not run a full restore drill, and we claim no recovery objective.",
-          "reference": "Page 61 and page 44"
+          "reference": "Page 61 and page 48"
         },
         {
           "question": "How was this built, and can you trust it?",
           "answer": "The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.",
-          "reference": "Page 62, page 7 and page 10"
+          "reference": "Page 62, page 9 and page 12"
         }
       ]
     },
     "native_navigation_preserved": true,
     "six_cost_slide_bytes_preserved": false,
     "approved_additive_azure_summary_pages": [
-      6
+      8
     ],
     "cost_financial_evidence_preserved": true,
     "approved_cost_status_updates": [
-      22,
-      53
+      25,
+      57
     ],
     "cost_navigation_label_updates": [
-      33,
       37,
-      53
+      41,
+      57
     ],
     "cost_note_calculations_preserved": true,
     "cost_note_navigation_and_route_updates": [
-      6,
-      11,
-      33,
-      37
+      8,
+      13,
+      37,
+      41
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "f06a4f796a3a441546ff8f3293c073ffe45787299aee402a23c6ad770c8d8559",
+    "candidate_sha256": "c138831fd8cc5981d8bd97f71d905d0f61296eb6141b17118416d5c0450aa4b4",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "d77c6a676b49a85dd3ef93584b8f0dd1a6f0832c07bfe104800ebd4ea569f7d7",
-    "asset_catalog_sha256": "99b7987c8ee85df04298e99f1da3d172436e81b105db100609d2ff1d5255088c",
-    "builder_sha256": "2c29333f53fdd26b1a76212d906a34e1d42263206fcacea91355183eef2f9549",
+    "manifest_sha256": "0d6445e6f8555365af8bb65bd16a022ce06de1d52f7ffbc8ee7732cf9f23920c",
+    "asset_catalog_sha256": "b55a51646e385cf0b389fe9ca0e3b8006467bb43b3a4aad2efdc671e44bf1764",
+    "builder_sha256": "8a42e29584246ae1f6434e17cf39221d36dee5a7fa6edd70800b81155d58e3d0",
     "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068"
   },
   "source_verification": {
@@ -408,8 +408,8 @@
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "f06a4f796a3a441546ff8f3293c073ffe45787299aee402a23c6ad770c8d8559",
-    "pdf_sha256": "8fe48c2a27d9b44f9c240d60334c0bb8258c6d51bd05e675bf5a5e276b51ef7d",
+    "candidate_sha256": "c138831fd8cc5981d8bd97f71d905d0f61296eb6141b17118416d5c0450aa4b4",
+    "pdf_sha256": "fcf920e3c7e542f2a5f14c0e68b1854fe17096e8c9f55ee0258fc9526cd76dbe",
     "pages": 62,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
@@ -420,26 +420,26 @@
     "human_acceptance": false
   },
   "pitch": {
-    "runbook_sha256": "d20ea52746d63303b0c91b33fef7586e147c0854031412f8bfb871d0c4442a57",
-    "script_sha256": "88f82f54a34dc829420e8c37d1950e1b4c4f8d023d9e7508cf65e28654f59730",
-    "question_bank_sha256": "cb5bb22d99b3a1a7931c7befb98711d6bdba5bf46be963da89047ebcef1096fe",
+    "runbook_sha256": "3ca919904c3e76f9e02a866bdd77e9e93c921c0281275e34add36b16eb03ccb8",
+    "script_sha256": "d8d1e3510f0da63005081952887f5c1f0e6e08aa7a47e0c369d7795311bd8122",
+    "question_bank_sha256": "35531ba507b1c3b8d24a9f744d2f9a3368cebb6b0b4331980a3e3b245503912f",
     "route_name": "Demo-first pitch",
     "physical_pages": [
       1,
       2,
       4,
-      57,
-      59,
-      26,
-      58,
-      15,
+      5,
+      6,
+      29,
+      30,
       17,
-      21,
-      60,
-      16,
-      9,
-      25,
-      27
+      19,
+      23,
+      24,
+      18,
+      11,
+      28,
+      31
     ],
     "planned_content_seconds": 730,
     "delivery_buffer_seconds": 50,
@@ -452,7 +452,7 @@
   },
   "checks": {
     "python_presentation_regressions": {
-      "passed": 27,
+      "passed": 28,
       "subtests_passed": 86,
       "failures": 0,
       "skipped": 0

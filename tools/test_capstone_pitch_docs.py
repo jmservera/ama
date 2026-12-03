@@ -16,6 +16,12 @@ CAPSTONE = ROOT / "docs" / "capstone"
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 
 
+def page_of(code: str) -> int:
+    """Physical page of a slide code; pages move when slides are inserted."""
+    manifest = json.loads((CAPSTONE / "source" / "slides.json").read_text(encoding="utf-8"))
+    return next(s["number"] for s in manifest["slides"] if s["code"] == code)
+
+
 def pitch_documents() -> list[Path]:
     return sorted(CAPSTONE.joinpath("pitch").glob("*.md")) + [
         CAPSTONE / "tokenomics-qa-brief.md",
@@ -29,6 +35,24 @@ def pitch_documents() -> list[Path]:
 
 
 class CapstonePitchDocsTest(unittest.TestCase):
+    def test_new_pages_sit_where_the_brief_places_them(self) -> None:
+        manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
+        order = [slide["code"] for slide in manifest["slides"]]
+        self.assertEqual(order.index("S04") + 1, order.index("S24"))
+        self.assertEqual(order.index("S24") + 1, order.index("S26"))
+        self.assertEqual(order.index("S22") + 1, order.index("S25"))
+        self.assertEqual(order.index("S17") + 1, order.index("S27"))
+        self.assertEqual(["B29", "B30"], order[-2:])
+        route = [step["code"] for step in manifest["presentation_route"]["steps"]]
+        self.assertEqual(
+            ["S01", "S02", "S04", "S24", "S26", "S22", "S25", "S13", "S15", "S17", "S27", "S14", "S08", "S21", "S23"],
+            route,
+        )
+        parts = [slide["part_number"] for slide in manifest["slides"] if slide["part_number"] <= 56]
+        self.assertEqual(list(range(1, 13)) + [55] + list(range(13, 55)) + [56], parts)
+        qx = order.index("QX")
+        self.assertEqual([f"B{n:02d}" for n in range(1, 29)], order[qx + 1 : qx + 29])
+
     def test_personas_precede_the_demo_and_share_its_cast(self) -> None:
         from pptx import Presentation
 
@@ -85,7 +109,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             with self.subTest(page=number):
                 self.assertIsNone(fragment.search(text.replace("\xa0", " ")))
                 self.assertIsNone(foreign.search(text + notes))
-                if number in (57, 58, 59, 60):
+                if number in map(page_of, ("S24", "S25", "S26", "S27")):
                     self.assertIsNone(chips.search(text))
                     self.assertNotIn("Index: page", text)
                 self.assertEqual(1, len(re.findall(r"(?m)^PITCH CLOCK:", notes)))
@@ -105,12 +129,13 @@ class CapstonePitchDocsTest(unittest.TestCase):
         def visible(number: int) -> str:
             return "\n".join(s.text for s in deck.slides[number - 1].shapes if s.has_text_frame)
 
-        self.assertIn("GBP 15.35/7.68/15.35", notes(55))
-        self.assertIn("GBP 0.77/0.38/0.77", notes(55))
+        policy, inference = page_of("B27"), page_of("S18")
+        self.assertIn("GBP 15.35/7.68/15.35", notes(policy))
+        self.assertIn("GBP 0.77/0.38/0.77", notes(policy))
         for figure in ("15.35", "7.68", "0.77", "0.38"):
-            self.assertIn(figure, visible(55))
-        self.assertIn("about 34 pence per home", notes(22))
-        self.assertIn("GBP 0.34/home", visible(22))
+            self.assertIn(figure, visible(policy))
+        self.assertIn("about 34 pence per home", notes(inference))
+        self.assertIn("GBP 0.34/home", visible(inference))
         for number in range(1, len(deck.slides) + 1):
             self.assertNotIn("about about", notes(number))
         import zipfile
@@ -146,10 +171,10 @@ class CapstonePitchDocsTest(unittest.TestCase):
                 1 for s in deck.slides[number - 1].shapes
                 if s.shape_type == MSO_SHAPE_TYPE.PICTURE
             )
-            for number in (1, 2, 3, 4, 21, 27)
+            for number in map(page_of, ('S01', 'S02', 'S03', 'S04', 'S17', 'S23'))
         }
         self.assertTrue(all(count >= 1 for count in pictures.values()), pictures)
-        for number in (16, 17, 56):
+        for number in map(page_of, ('S14', 'S15', 'B28')):
             graphic = [
                 s for s in deck.slides[number - 1].shapes
                 if s.shape_type == MSO_SHAPE_TYPE.PICTURE
@@ -201,7 +226,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             if s.has_text_frame and not s.text.startswith("Case Study")
         ]
         self.assertLessEqual(len(" ".join(cover).split()), 30, "cover is a text wall")
-        ask = copy(25) + copy(27)
+        ask = copy(page_of('S21')) + copy(page_of('S23'))
         for phrase in (
             "[N homes]", "[one scheme/area]", "[weeks]", "[GBP total]",
             "[threshold]", "[date]", "Finance", "Quality", "Resident Engagement",
@@ -212,7 +237,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             r"\b(?:E\d{2}|S\d{2}[A-Z]?|B\d{2}|FR-?\d{3}|OQ-\d+)\b"
             r"|#\d+|DEMO-PROFILE-RELEASE"
         )
-        for number in range(1, 57):
+        for number in range(1, len(deck.slides) + 1):
             self.assertIsNone(private_code.search(copy(number)), f"Page {number}")
 
     def test_demo_first_script_embeds_runbook_and_uses_manifest_route(self) -> None:
@@ -565,7 +590,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             self.assertIn("SAY: " + step["say"], script)
         questions = (CAPSTONE / "pitch/questions-and-answers.md").read_text()
         self.assertEqual(
-            "See B22/page 50", re.search(r"See B22/page \d+", questions).group()
+            f"See B22/page {page_of('B22')}", re.search(r"See B22/page \d+", questions).group()
         )
         ns = {
             "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -642,7 +667,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         from pptx import Presentation
 
         page = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx").slides[
-            6
+            page_of("S06") - 1
         ]
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
         snapshot = manifest["delivery_snapshot"]
@@ -822,7 +847,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             shapes = deck.slides[number - 1].shapes
             return "\n".join(s.text_frame.text for s in shapes if s.has_text_frame)
 
-        main, cfo, cto = text(22), text(53), text(55)
+        main, cfo, cto = text(page_of('S18')), text(page_of('B25')), text(page_of('B27'))
         self.assertIn("Measure accepted value", main)
         for private_code in ("E21", "E19", "#435", "B25", "B27"):
             self.assertNotIn(private_code, "\n".join((main, cfo, cto)))

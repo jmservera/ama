@@ -14,17 +14,18 @@ then trace one demo question end to end. Planned content finishes at 12:10,
 followed by a 0:50 buffer and at least 2:00 for questions within the working
 15-minute allocation. Confirm that allocation within the 60-minute calendar
 block; it is not a confirmed speaking slot.
-The full 62-page deck and PDF remain the source-backed reference package. Pages
-57-62 are appended so that pages 1-56 and the Q&A index keep their numbers:
-the personas, the one-question architecture trace, chip-free spoken copies of
-the options and value pages, a resilience table and a how-it-was-built page.
-To give the panel a PDF in speaking order, export the custom show.
+The full 62-page deck and PDF remain the source-backed reference package. Six
+pages were added, so later pages moved and the Q&A index on page 32 carries the
+new numbers: who we built for (page 5), a chip-free options copy (page 6), a
+chip-free value copy (page 24), one question end to end (page 30), and at the end
+a resilience table (page 61) and a how-it-was-built page (page 62). To give the
+panel a PDF in speaking order, export the custom show.
 B28 is now part of the [manifest](./source/slides.json) and builder, so a
 clean rebuild preserves the measured Tokenomics evidence.
 
-Physical slide 6 also shows the full Azure planning range, including AI;
-slide 7 shows the refreshed 1 December repository snapshot. Main-route
-page 15 explains the five business responsibilities, channels and task
+Physical slide 8 also shows the full Azure planning range, including AI;
+slide 9 shows the refreshed 1 December repository snapshot. Main-route
+page 17 explains the five business responsibilities, channels and task
 specialists, with rules, Decision 1.1 and generative models separated.
 Both demo cuts use Foundry briefly as a receipt, then finish back on the
 home's owner, evidence and next-action deadline. The blocked-grant headline
@@ -42,9 +43,9 @@ two-minute question reserve on the full secondary show.
 | Find image inputs and provenance | [Asset catalog](./source/assets/catalog.json), [retained media](./source/assets/media/) and [official Fabric/Power BI sources](./source/assets/official/README.md) |
 | Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) |
 | Prepare the demo | [Employee-led demo script](./demo/runbook.md): portfolio-to-home wow prerequisite, count-free fallback, brief AI/rules receipt and return to the owned action. Use the 1:50 panel cut or separately confirmed twelve-minute extended route; injection and resident role-play remain conditional |
-| Understand the discovery and journey | [DT Coach method, pain/gain and decision trace](./source/diagrams/discovery-journey/text-equivalent.md), [editable Excalidraw](./source/diagrams/discovery-journey/resident-journey.excalidraw) and [PNG](./source/diagrams/discovery-journey/resident-journey.png); main pages 8 and 14 |
-| Understand what comes next | [Future roadmap and proposal crosswalk](./source/roadmap-recommendations.md); future Fabric/Power BI and agent-context proposal only near the close on pages 24-25 |
-| Understand technology choices | [Decision register](./source/README.md#technology-decisions); main page 17 and deeper appendix comparisons |
+| Understand the discovery and journey | [DT Coach method, pain/gain and decision trace](./source/diagrams/discovery-journey/text-equivalent.md), [editable Excalidraw](./source/diagrams/discovery-journey/resident-journey.excalidraw) and [PNG](./source/diagrams/discovery-journey/resident-journey.png); main pages 10 and 16 |
+| Understand what comes next | [Future roadmap and proposal crosswalk](./source/roadmap-recommendations.md); future Fabric/Power BI and agent-context proposal only near the close on pages 27-28 |
+| Understand technology choices | [Decision register](./source/README.md#technology-decisions); main page 19 and deeper appendix comparisons |
 | Understand the application and full Azure topology | [CxO concept](./source/diagrams/architecture/cxo-architecture.svg), [new main-route deployment projection](./source/diagrams/architecture/azure-deployment.svg), [full reference](./source/diagrams/architecture/azure-architecture.svg) and [editable sources/text equivalent](./source/diagrams/architecture/text-equivalent.md); main 12/13 and B10/core frame 38 |
 | Improve the story and challenged criteria | [CxO/story review](./source/review-2026-11-08-cxo.md); main-route recommendation/state-flow/autonomy, appendix alignment and real rehearsal evidence still needed |
 | Review the demo-first refresh | [27 November evidence, narrative and full assessment review](./source/review-2026-11-27.md); retained history, current-source/detailed-live distinctions, costs, study findings and validation gaps |
@@ -77,7 +78,7 @@ reconstruct those native designs. Keep the 36 captured media inputs and the
 two official future-roadmap icons, each with original SVG and PNG derivative,
 and the DT journey's editable Excalidraw, SVG, PNG, generator and text equivalent.
 The catalog pins every input and approved new-image placement. Neither Fabric
-nor Power BI is a current product component; pages 15-16 explain the
+nor Power BI is a current product component; pages 17-18 explain the
 agent/task architecture and existing bounded adoption tools without those logos.
 
 Keep the new application/Azure architecture sources together: two editable
@@ -122,7 +123,7 @@ after Build. It renders all slides with LibreOffice and restores the 111 PDF
 slide jumps from the actual PPTX. This is not native Windows PowerPoint
 validation. The earlier illustrated refresh and its sources remain in history.
 The current revision replaces page 3 with the dated legal explanation and
-keeps the resident map on page 14 and pain/gain canvas on page 40. Fixed
+keeps the resident map on page 16 and pain/gain canvas on page 44. Fixed
 question-index destinations are unchanged.
 
 ## Rubric Inputs
