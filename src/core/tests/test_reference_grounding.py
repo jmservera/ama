@@ -330,6 +330,19 @@ class ReferenceGroundingTests(unittest.TestCase):
                 )
                 self.assertEqual(reply["kind"], expected, reply)
 
+    def test_hidden_value_in_a_draft_stays_withheld_and_the_log_names_only_the_gate(self) -> None:
+        draft = typed_reply("The syn-loft work is blocked.", ["workflow/boundaries"])
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        with self.assertLogs(chat_panel.__name__, level="WARNING") as logs:
+            reply = ChatPanel(self.f.iso, lambda *_: draft, references=self.f.references).ask(
+                self.f.user, tid, "What is blocking this case?", skill="general"
+            )
+        self.assertEqual(reply["kind"], "withheld", reply)
+        self.assertIn(
+            "reason=isolation-withheld gate=reply other-case match_len=8", "\n".join(logs.output)
+        )
+        self.assertNotIn("syn-loft", "\n".join(logs.output))
+
     def test_partial_reference_limitation_accepts_complete_standard_wordings(self) -> None:
         asked = "Is the BSI overview the full PAS 2035 standard?"
         for wording in (

@@ -16159,3 +16159,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2736-live-verify2-2026-12-03.md](./research/issue-2736-live-verify2-2026-12-03.md) with its evidence folder: live check of revision 0000314, general-plus-case chat withholds, App Insights spans and a staff grounding rerun (0 of 6 against a 2 of 6 baseline).
 * Updated the index.
+
+## [2026-12-03] add | Issue 2736 live verification 3
+
+* Added [issue-2736-live-verify3-2026-12-03.md](./research/issue-2736-live-verify3-2026-12-03.md) with its evidence folder: live check of revision 0000315, isolation-withheld cause analysis and a staff grounding rerun with case context (0 of 6 against a 2 of 6 baseline).
+* Updated the index.

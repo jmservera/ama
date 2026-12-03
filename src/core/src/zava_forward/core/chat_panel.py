@@ -1570,6 +1570,7 @@ class ChatPanel:
                 return finish("answer", text, cites, model, GAP_SOURCE)
         kind, text, cites = "abstain", ABSTAIN, []
         references_omitted = False
+        isolation_gate = "-"
         unanswered: list[str] = []
         rules_first = bool(
             case_id
@@ -1847,6 +1848,13 @@ class ChatPanel:
                         if cite_withheld or iso._withheld(user, thread, parsed[0]):
                             kind, text = "withheld", WITHHELD
                             receipt["withhold_reason"] = "isolation-withheld"
+                            probe = parsed[0]
+                            if cite_withheld:
+                                probe = " ".join(f"{c} {sources.get(c, '')}" for c in parsed[1])
+                            isolation_gate = (
+                                f"{'citation' if cite_withheld else 'reply'}"
+                                f" {iso.withheld_match(user, thread, probe)}"
+                            )
                         elif ACTION_CLAIM.search(normalise_policy_text(parsed[0])):
                             kind, text = "withheld", WITHHELD
                             receipt["withhold_reason"] = "action-claim"
@@ -1878,7 +1886,10 @@ class ChatPanel:
             kind, text = "fallback", FALLBACK
         if kind == "withheld":
             logging.getLogger(__name__).warning(
-                "chat-withheld skill=%s reason=%s", skill, receipt.get("withhold_reason", "unknown")
+                "chat-withheld skill=%s reason=%s gate=%s",
+                skill,
+                receipt.get("withhold_reason", "unknown"),
+                isolation_gate,
             )
         source = None
         if rules_first:
