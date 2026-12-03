@@ -16224,4 +16224,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-03] add | Issue 2741 live round 2 briefing multi-id markers
 
 * Added [issue-2741-live-r2-2026-12-03.md](./research/issue-2741-live-r2-2026-12-03.md): live briefing re-probe, the multi-id marker defect and fix, per-criterion table.
+
+## [2026-12-03] update | Issue 2767 live seed and multi-replica fix
+
+* Added [issue 2767 live proof note](./research/issue-2767-live-2026-12-03-r2.md): live seed of Aadi Kapoor's cases, live checks of automatic analysis and the multi-replica interrupted defect fixed locally.
 * Updated the index.

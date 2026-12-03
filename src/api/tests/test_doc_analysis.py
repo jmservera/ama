@@ -80,9 +80,16 @@ class DocAnalysisTests(GapCheckBase):
         self.assertEqual((row["state"], row["message"]), ("failed", FAILED_TEXT))
         self.assertNotIn("secret", json.dumps(row))
 
-    def test_abandoned_job_is_reported_interrupted(self):
+    def test_pending_job_on_another_replica_stays_pending(self):
         self.service.schedule(self.sam, "ZF-1", self.doc["id"])
         self.service.active.clear()
+        row = self.service.view(self.sam, "ZF-1")[0]
+        self.assertEqual(row["state"], "queued")
+
+    def test_old_abandoned_job_is_reported_interrupted(self):
+        self.service.schedule(self.sam, "ZF-1", self.doc["id"])
+        self.service.active.clear()
+        self.analysis()["queued_at"] = "2026-01-01T00:00:00+00:00"
         row = self.service.view(self.sam, "ZF-1")[0]
         self.assertEqual(row["state"], "interrupted")
 

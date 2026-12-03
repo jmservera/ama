@@ -1,0 +1,13 @@
+{
+  "upload_status": 200,
+  "upload_seconds": 25.95,
+  "summary_source": null,
+  "gap_outcome": null,
+  "gap_reason": null,
+  "state_timeline": [
+    [
+      27.4,
+      "interrupted"
+    ]
+  ]
+}
