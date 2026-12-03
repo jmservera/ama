@@ -29,15 +29,52 @@ def pitch_documents() -> list[Path]:
 
 
 class CapstonePitchDocsTest(unittest.TestCase):
+    def test_designed_pages_keep_their_baseline_graphics(self) -> None:
+        from pptx import Presentation
+        from pptx.enum.dml import MSO_FILL
+        from pptx.enum.shapes import MSO_SHAPE_TYPE
+
+        manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
+        baseline = Presentation(CAPSTONE / "source/baseline.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        restored = [
+            slide for slide in manifest["slides"] if slide["layout"] == "text"
+        ]
+        self.assertGreaterEqual(len(restored), 9)
+        for slide in restored:
+            before = {s.shape_id for s in baseline.slides[slide["baseline_number"] - 1].shapes}
+            after = {s.shape_id for s in deck.slides[slide["number"] - 1].shapes}
+            with self.subTest(page=slide["number"]):
+                self.assertTrue(before <= after, "baseline graphics were dropped")
+        pictures = {
+            number: sum(
+                1 for s in deck.slides[number - 1].shapes
+                if s.shape_type == MSO_SHAPE_TYPE.PICTURE
+            )
+            for number in (1, 2, 3, 4, 21, 27)
+        }
+        self.assertTrue(all(count >= 1 for count in pictures.values()), pictures)
+        for number in (16, 17, 56):
+            graphic = [
+                s for s in deck.slides[number - 1].shapes
+                if s.shape_type == MSO_SHAPE_TYPE.PICTURE
+                or (s.shape_type != MSO_SHAPE_TYPE.GROUP and s.fill.type == MSO_FILL.SOLID)
+            ]
+            with self.subTest(page=number):
+                self.assertGreaterEqual(len(graphic), 6, "native page lacks graphics")
+
     def test_legal_backup_notes_match_the_checked_commencement_claim(self) -> None:
         from pptx import Presentation
 
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
         legal = next(slide for slide in manifest["slides"] if slide["code"] == "S03")
-        commenced = next(
-            item["text"] for item in legal["elements"] if item["key"] == "effective"
-        )
+        commenced = "Phase 2 commenced on 30 November 2026"
         deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        visible = " ".join(
+            s.text for s in deck.slides[legal["number"] - 1].shapes if s.has_text_frame
+        )
+        self.assertIn("IN FORCE NOW", visible)
+        self.assertNotIn("5 WEEKS AWAY", visible)
         for notes in (
             "\n".join(legal["revised_notes"]),
             deck.slides[legal["number"] - 1].notes_slide.notes_text_frame.text,
@@ -60,15 +97,20 @@ class CapstonePitchDocsTest(unittest.TestCase):
 
         hook = copy(1) + copy(2)
         for phrase in (
-            "30 November 2026", "15,600 homes", "88 accepted homes/week",
-            "GBP 47.4m", "GBP 95m", "hundreds of millions",
+            "30 Nov", "Phase 2 in force", "15,600", "accepted homes/week",
+            "47.4m", "GBP 95m works benchmark", "hundreds of millions",
         ):
             self.assertIn(phrase, hook)
+        cover = [
+            s.text for s in deck.slides[0].shapes
+            if s.has_text_frame and not s.text.startswith("Case Study")
+        ]
+        self.assertLessEqual(len(" ".join(cover).split()), 30, "cover is a text wall")
         ask = copy(25) + copy(27)
         for phrase in (
             "[N homes]", "[one scheme/area]", "[weeks]", "[GBP total]",
             "[threshold]", "[date]", "Finance", "Quality", "Resident Engagement",
-            "Digital", "KILL / PIVOT", "simpler route", "88 accepted homes/week",
+            "Digital", "KILL / PIVOT", "simpler route", "target: 88",
         ):
             self.assertIn(phrase, ask)
         private_code = re.compile(
@@ -151,7 +193,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         expected = {
             "S01": ("people approve", "pilot"),
             "S15": ("Autonomy is earned", "live proof open"),
-            "S17": ("UK GDPR", "retention", "rights", "Legal/DPO approval", "MEANINGFUL REVIEW"),
+            "S17": ("UK GDPR", "retention", "rights", "Legal/DPO approval", "Named human checks evidence"),
         }
         with zipfile.ZipFile(
             CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx"

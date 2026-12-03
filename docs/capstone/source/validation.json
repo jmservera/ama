@@ -323,10 +323,10 @@
       37
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "7d6fee38665bcb33ab74f47c1dfb7c6daebe5d5caf9646ad1fc5e0b077c1e20f",
+    "candidate_sha256": "1d7f7d79f71b479576df2f1963346dc860b0d5c31b6bfc9e057cf44a2c4f20b1",
     "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "212e21c73fcfd046b25bc47d58439c7ff8abf6be665d29a0dea843cbd4b7c5cd",
+    "manifest_sha256": "403ab4e4b7a9632581ed2d4045b4f500be655a549cb11105e31f8153d6c1bc01",
     "asset_catalog_sha256": "99b7987c8ee85df04298e99f1da3d172436e81b105db100609d2ff1d5255088c",
     "builder_sha256": "887f6710f24ca3cf173d48d8f269eec203c2ebbba74fbfbcb42e3ca2d2a13a24",
     "native_helper_sha256": "69269277dc7bafa9786414fd013648bb4c4ee9c756b52545c3af2e24a0004068"
@@ -338,20 +338,21 @@
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "7d6fee38665bcb33ab74f47c1dfb7c6daebe5d5caf9646ad1fc5e0b077c1e20f",
-    "pdf_sha256": "9663c0b48f1436e0761d15d58192f2ea164fa1b6c11356aeecedd481f9ee5cf9",
+    "candidate_sha256": "1d7f7d79f71b479576df2f1963346dc860b0d5c31b6bfc9e057cf44a2c4f20b1",
+    "pdf_sha256": "edf26a013e9881dd6a307ef13b05e33a129ecc621313eddc75db31902cd01fea",
     "pages": 56,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
-    "retained_text_bounds_warnings_elsewhere": 147,
-    "visual_review": "All 56 pages inspected as native contact sheets; changed pages re-inspected after corrections. After the legal-notes correction, all 56 newly rendered PNGs are byte-identical to that inspected delivery. No new overlap found. Not projector, keyboard, screen-reader or accessibility acceptance.",
+    "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; margins of at most 1.2 pt caused by the baseline trailing paragraph are not new.",
+    "retained_text_bounds_warnings_elsewhere": 189,
+    "visual_review": "All 56 pages inspected as native contact sheets; changed pages re-inspected after corrections. After the owner's visual feedback, pages 1-4, 9, 16, 17, 21, 25-27, 29 and 56 were re-rendered and inspected individually; the other 43 PNGs are byte-identical to the earlier inspected render. No new overlap found. Not projector, keyboard, screen-reader or accessibility acceptance.",
     "internal_pdf_jumps": 111,
     "all_pdf_jump_destinations_match_pptx": true,
     "human_acceptance": false
   },
   "pitch": {
     "runbook_sha256": "1adde977eb47b904b9a0142e8d948b7e5826f93a09675e0585184facce5042b2",
-    "script_sha256": "453e5ac7f466ee44708ca9959ebc8e6d05d35e4e202065e8cab99699ce4d50cc",
-    "question_bank_sha256": "38e2ee737e5f1a247eab2ae00fb37f31808137c871da184ad89418dd6cba1c0d",
+    "script_sha256": "1047bdf420d7e9cb72f37024b8318f305eab95e1f109ee9f23ff3bcc9d014858",
+    "question_bank_sha256": "c0bdb45f75c9f05c939d75123ca21ee5fe06d3efc4a1d2127e2aa1f26b8da942",
     "route_name": "Demo-first pitch",
     "physical_pages": [
       1,
@@ -379,7 +380,8 @@
   },
   "checks": {
     "python_presentation_regressions": {
-      "passed": 28,
+      "passed": 24,
+      "subtests_passed": 23,
       "failures": 0,
       "skipped": 0
     },

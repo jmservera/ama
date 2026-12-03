@@ -19,7 +19,7 @@
       "baseline_number": 1,
       "code": "S01",
       "title": "Move more homes to accepted handover",
-      "layout": "native",
+      "layout": "text",
       "notes": "S01 | More homes ready. Faster. With control intact.\r\nTIMING: 40 s for this slide (all builds together) · 00:00-00:40 on the 23:45 narration clock.\r\n\r\nSAY\r\nGood morning. Zava North Homes has 60,000 homes and three legal clocks running. In the next 25 minutes I will show you the size of that challenge in hard numbers, how we analysed it, the product we designed for it and a forecast you can hold us to.\r\n\r\nZava Forward is one accountable workbench for the retrofit programme, with damp, mould and hazard referral built into every decision: every home has an owner, every decision has evidence, and AI does the preparation so your people can make the calls that matter.\r\n\r\nMy ask is simple and specific: fund the validation gate, then scale. Let me show you why it is worth it.\r\n\r\nSOURCES AND CALCULATIONS\r\nCase brief (E01); exercise addendum (E02).\r\n",
       "revised_notes": [
         "S01 | Move more homes to accepted handover",
@@ -35,71 +35,21 @@
         "docs/capstone/source/review-2026-12-01.md",
         "docs/capstone/source/review-2026-12-03.md"
       ],
-      "keep_ids": [],
-      "headers": [],
-      "elements": [
+      "replacements": [
         {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "FFFFFF",
-          "bold": true
+          "id": 59608,
+          "from": "One workbench for the retrofit programme,",
+          "to": "One shared retrofit workflow."
         },
         {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "Move more homes to accepted handover",
-          "size": 30,
-          "color": "FFFFFF",
-          "bold": true
+          "id": 59608,
+          "from": "with damp, mould and hazard referral built in",
+          "to": "AI prepares; people approve."
         },
         {
-          "key": "intro",
-          "box": [
-            0.6,
-            2.15,
-            11.8,
-            1.15
-          ],
-          "text": "One shared retrofit workflow.\nFive bounded agents prepare work; people approve it.",
-          "size": 30,
-          "color": "FFFFFF"
-        },
-        {
-          "key": "decision",
-          "box": [
-            0.6,
-            4.0,
-            11.88,
-            1.0
-          ],
-          "text": "Decision: sponsor a same-home pilot against workflow without AI.",
-          "size": 28,
-          "color": "FFFFFF",
-          "bold": true
-        },
-        {
-          "key": "metric",
-          "box": [
-            0.6,
-            5.4,
-            11.8,
-            0.6
-          ],
-          "text": "North Star: 88 accepted homes/week in the retained programme scenario.",
-          "size": 22,
-          "color": "FFFFFF"
+          "id": 59781,
+          "from": "Decision today: fund the validation gate, then scale",
+          "to": "Decision today: sponsor a same-home pilot"
         }
       ]
     },
@@ -116,139 +66,93 @@
         "TIMING: 70 s for this slide (all builds together) · 00:40-01:50 on the 23:45 narration clock.\r"
       ],
       "title": "Excess cold now joins the significant-hazard duty",
-      "layout": "native",
+      "layout": "text",
       "notes": "S02 | 15,600 homes to lift by 2030. Thousands more to keep safe.\r\nTIMING: 70 s for this slide (all builds together) · 00:40-01:50 on the 23:45 narration clock.\r\n\r\nSAY\r\nLet me put numbers on the challenge. These are national statistics for social housing in England, applied to Zava's 60,000 homes.\r\n\r\nTwenty-six per cent of social homes are still below EPC band C. For Zava that is about 15,600 homes that must be lifted by April 2030.\r\n\r\nSix per cent of housing association homes have damp. That is about 3,600 homes. And 38 per cent of housing association households say they live with condensation, damp or mould: about 22,800 households who may pick up the phone.\r\n\r\nThe median landlord logs 53.5 stage-one complaints per 1,000 homes a year. For Zava, about 3,210 complaints, each one a test of whether the organisation knows what is happening in that home.\r\n\r\nThis is not a backlog you clear with more spreadsheets. It is a flow you have to run.\r\n\r\nSOURCES AND CALCULATIONS\r\nEHS 2024-25 Chapter 1 and Chapter 2 (MHCLG, 29 Jan 2026); SRS MEES final-stage impact assessment (DESNZ/MHCLG, 1 Apr 2026); Tenant Satisfaction Measures 2024/25 headline report (RSH, 4 Nov 2025). Calculation: rate × 60,000, rounded.\r\n",
-      "keep_ids": [],
-      "headers": [
-        {
-          "id": 29556,
-          "text": "MHCLG collection and announcement, 30 Nov; checked 3 Dec 2026. Scenario sources: pages 5-6, 37.",
-          "size": 11,
-          "box": [
-            0.6,
-            6.65,
-            8.9,
-            0.4
-          ]
-        }
-      ],
-      "elements": [
-        {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "Excess cold now joins the significant-hazard duty",
-          "size": 30,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "law",
-          "box": [
-            0.6,
-            1.85,
-            12,
-            0.65
-          ],
-          "text": "Awaab's Law Phase 2 took effect in England on 30 November 2026.",
-          "size": 23,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "homes",
-          "box": [
-            0.6,
-            2.8,
-            5.7,
-            0.65
-          ],
-          "text": "15,600 homes below EPC C",
-          "size": 29,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "pace",
-          "box": [
-            0.6,
-            3.52,
-            5.7,
-            0.9
-          ],
-          "text": "88 accepted homes/week\nRetained 41-month scenario",
-          "size": 23,
-          "color": "173F35"
-        },
-        {
-          "key": "grant",
-          "box": [
-            6.9,
-            2.8,
-            5.8,
-            0.65
-          ],
-          "text": "GBP 47.4m conditional grant",
-          "size": 27,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "works",
-          "box": [
-            6.9,
-            3.52,
-            5.8,
-            0.9
-          ],
-          "text": "GBP 95m works benchmark\nProgramme context, not a quote",
-          "size": 23,
-          "color": "173F35"
-        },
-        {
-          "key": "clock",
-          "box": [
-            0.6,
-            4.6,
-            12,
-            0.8
-          ],
-          "text": "Investigate: 10 working days from awareness.\nConfirmed significant hazard: safety work within 5 working days of investigation end.",
-          "size": 22,
-          "color": "173F35"
-        },
-        {
-          "key": "risk",
-          "box": [
-            0.6,
-            5.65,
-            12,
-            0.7
-          ],
-          "text": "The brief puts borrowing capacity of \"hundreds of millions\" at risk.\nOne shared service; distinct EPC and hazard duties. Emergencies: 24 hours.",
-          "size": 19,
-          "color": "173F35"
-        }
-      ],
       "sources": [
         "docs/capstone/source/review-2026-12-03.md"
+      ],
+      "replacements": [
+        {
+          "id": 29553,
+          "from": "15,600 homes to lift by 2030.",
+          "to": "Cold is now a legal hazard."
+        },
+        {
+          "id": 29553,
+          "from": "Thousands more to keep safe.",
+          "to": "Delivery is the constraint."
+        },
+        {
+          "id": 29556,
+          "from": "Sources: English Housing Survey 2024-25 · RSH Tenant Satisfaction Measures 2024/25 · national rates applied to 60,000 homes",
+          "to": "The brief puts \"hundreds of millions\" of borrowing capacity at risk (a case-study assertion, not a measured covenant)."
+        },
+        {
+          "id": 29571,
+          "from": "15,600",
+          "to": "15,600"
+        },
+        {
+          "id": 29578,
+          "from": "homes below EPC C",
+          "to": "modelled homes below EPC C"
+        },
+        {
+          "id": 29578,
+          "from": "26% of social homes",
+          "to": "26% of social homes"
+        },
+        {
+          "id": 29595,
+          "from": "3,600",
+          "to": "30 Nov",
+          "box": [
+            1.3,
+            3.2,
+            2.95,
+            1.0
+          ]
+        },
+        {
+          "id": 29605,
+          "from": "homes with damp",
+          "to": "Awaab's Law Phase 2 in force"
+        },
+        {
+          "id": 29605,
+          "from": "6% of housing association homes",
+          "to": "Adds excess cold; checked 3 Dec"
+        },
+        {
+          "id": 29628,
+          "from": "22,800",
+          "to": "88"
+        },
+        {
+          "id": 29641,
+          "from": "households likely to report condensation, damp or mould",
+          "to": "accepted homes/week"
+        },
+        {
+          "id": 29641,
+          "from": "38%",
+          "to": "programme target, not a result"
+        },
+        {
+          "id": 29670,
+          "from": "3,210",
+          "to": "47.4m"
+        },
+        {
+          "id": 29686,
+          "from": "stage-one complaints a year",
+          "to": "GBP conditional grant"
+        },
+        {
+          "id": 29686,
+          "from": "53.5 per 1,000 homes",
+          "to": "vs GBP 95m works benchmark"
+        }
       ]
     },
     {
@@ -258,99 +162,7 @@
       "code": "S03",
       "notes": "S03 | Three clocks are already running.\r\nTIMING: 70 s for this slide (all builds together) · 01:50-03:00 on the 23:45 narration clock.\r\n\r\nSAY\r\nThree regulatory clocks are already running, and they converge on the same homes.\r\n\r\nFirst, Awaab's Law. Since 27 October 2025, social landlords must make emergency hazards safe within 24 hours and investigate significant damp and mould within 10 working days, with a written summary to the tenant within three working days.\r\n\r\nSecond, on 30 November 2026, five weeks from now, phase two adds excess cold and heat, falls, fire and electrical hazards. From that day a cold, inefficient home is a legal hazard, not just a carbon statistic. Retrofit and repairs become one programme.\r\n\r\nThird, the government decided on 28 January 2026 that every social rented home must reach EPC band C by 1 April 2030, with a 10,000 pound spend cap per home. And from 2035 a new Decent Homes Standard applies, which on the government's own modelling 42 per cent of housing association homes would fail today.\r\n\r\nEvery one of these clocks needs the same thing: knowing the state of each home, who owns the next action and what evidence supports it.\r\n\r\nSOURCES AND CALCULATIONS\r\nAwaab's Law guidance for social landlords (MHCLG, updated 16 Jul 2026); Awaab's Law collection (MHCLG, 13 Jul 2026); Improving the energy efficiency of socially rented homes: government response (MHCLG/DESNZ, 1 Apr 2026) and summary of responses (28 Jan 2026); New Decent Homes Standard policy statement and EHS modelling briefing (MHCLG, 28 Jan 2026).\r\n\r\nRELATED ANSWERS: B24 = slide 51. Question index = slide 27.\r\n",
       "title": "The safety clock cannot wait for the retrofit programme",
-      "layout": "native",
-      "keep_ids": [],
-      "headers": [
-        {
-          "id": 30444,
-          "text": "MHCLG collection + news, 30 Nov, checked 3 Dec. Supplied parliamentary link: retrieval blocked (403).",
-          "size": 11,
-          "box": [
-            0.6,
-            6.65,
-            8.9,
-            0.4
-          ]
-        }
-      ],
-      "elements": [
-        {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "The safety clock cannot wait for the retrofit programme",
-          "size": 30,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "effective",
-          "box": [
-            0.6,
-            1.85,
-            12,
-            0.65
-          ],
-          "text": "Phase 2 commenced on 30 November 2026 in England.",
-          "size": 27,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "hazards",
-          "box": [
-            0.6,
-            2.65,
-            12,
-            1.1
-          ],
-          "text": "Significant hazards now include excess cold, excess heat, falls,\nstructural collapse, fire/explosions, electrical hazards and domestic hygiene.",
-          "size": 23,
-          "color": "173F35"
-        },
-        {
-          "key": "times",
-          "box": [
-            0.6,
-            4.0,
-            12,
-            1.45
-          ],
-          "text": "10 working days: investigate from awareness of a potential significant hazard.\n5 working days: relevant safety work after investigation confirms one.\n24 hours: investigate and make safe an emergency hazard.",
-          "size": 23,
-          "color": "173F35"
-        },
-        {
-          "key": "boundary",
-          "box": [
-            0.6,
-            5.75,
-            12,
-            0.8
-          ],
-          "text": "An EPC rating is not a hazard assessment. Safety work cannot wait for retrofit.",
-          "size": 22,
-          "color": "173F35",
-          "bold": true
-        }
-      ],
+      "layout": "text",
       "sources": [
         "docs/reference/regulatory/README.md",
         "docs/case_study_48_addendum.md",
@@ -358,13 +170,55 @@
       ],
       "revised_notes": [
         "S03 | The safety clock cannot wait for the retrofit programme",
-        "VISUAL READING: Phase 2 commenced on 30 November 2026 in England. This page separates the significant-hazard and emergency clocks from retrofit planning; an EPC rating is not a hazard assessment.",
+        "VISUAL READING: five dated milestones. The 30 Nov 2026 milestone is marked in force now (Phase 2 commenced in England); Phase 3 is a plan, and EPC C and Decent Homes are policy direction. The banner states that excess cold is now a significant hazard duty and safety work cannot wait for retrofit; an EPC rating is not a hazard assessment.",
         "SAY: MHCLG confirms that Phase 2 commenced on 30 November 2026 in England. Significant hazards now include excess cold, excess heat, falls, structural collapse, fire and explosions, electrical hazards and domestic hygiene. Investigate a potential significant hazard within 10 working days of awareness; if confirmed, carry out relevant safety work within 5 working days of the investigation's conclusion. Emergency hazards retain the 24-hour investigation and safety-work requirement. A cold or inefficient home is not automatically a legally classified hazard. Competent assessment determines applicability and severity. Energy-efficiency policy is not proof of a universal commenced EPC duty.",
         "The operating implication is still clear: know the state of the home, who owns the next action and which evidence supports it. A resident hazard report goes straight to the independent human safety service, never waits for retrofit analytics or an AI verdict.",
         "EVIDENCE: the MHCLG Awaab's Law collection and its 30 November announcement were checked on 3 December 2026 and confirm commencement and the clocks above. They are official guidance and an announcement, not a new professional applicability assessment. The supplied parliamentary statement returned HTTP 403 and was not independently retrieved. The dated checks and source links are recorded in docs/capstone/source/review-2026-12-03.md and the reviewed update in docs/reference/regulatory/README.md.",
         "BOUNDARY: no new statutory timetable, provider duty, legal interpretation, compliance finding or rule is activated here. Named legal/compliance/funding or competent professional review and current official-source checks remain required before consequential use. Keep the original case ambition separate from adopted operational duties.",
         "SOURCES: docs/capstone/source/review-2026-12-03.md, Checked evidence; docs/reference/regulatory/README.md, Authority and Use and Change Assessment and Monitoring Register; docs/case_study_48_addendum.md. Original source snapshots and earlier claims remain in the pinned baseline and history, not silently rewritten as current law.",
         "NAVIGATION: source-currentness answer B24/page 51. Existing fixed slide-jump links remain; use the actual page number when returning."
+      ],
+      "replacements": [
+        {
+          "id": 30441,
+          "from": "Three clocks are already running.",
+          "to": "The safety clock cannot wait for retrofit."
+        },
+        {
+          "id": 30444,
+          "from": "Sources: MHCLG Awaab's Law guidance (Jul 2026) · energy efficiency response (Apr 2026) · Decent Homes policy (Jan 2026)",
+          "to": "Sources: MHCLG Awaab's Law collection (checked 3 Dec 2026) · EPC C response (Apr 2026) · Decent Homes (Jan 2026)"
+        },
+        {
+          "id": 30516,
+          "from": "Excess cold and heat join the law",
+          "to": "Phase 2 in force: cold, heat and more"
+        },
+        {
+          "id": 30529,
+          "from": "5 WEEKS AWAY",
+          "to": "IN FORCE NOW"
+        },
+        {
+          "id": 30574,
+          "from": "Phase 3: all remaining hazards",
+          "to": "Phase 3 plan: remaining hazards"
+        },
+        {
+          "id": 30628,
+          "from": "Every social home at EPC C",
+          "to": "EPC C policy for social homes"
+        },
+        {
+          "id": 30763,
+          "from": "From 30 Nov 2026, cold homes are a legal hazard:",
+          "to": "Excess cold is now a significant hazard duty:"
+        },
+        {
+          "id": 30763,
+          "from": "retrofit and repairs become one programme.",
+          "to": "safety work cannot wait for retrofit."
+        }
       ]
     },
     {
@@ -373,7 +227,7 @@
       "baseline_number": 4,
       "code": "S04",
       "title": "A shared next action reduces handoff delay",
-      "layout": "native",
+      "layout": "text",
       "notes": "S04 | Homes don't stall on ambition. They stall between teams.\r\nTIMING: 50 s for this slide (all builds together) · 03:00-03:50 on the 23:45 narration clock.\r\n\r\nSAY\r\nHere is what we found when we walked the journey of a single home. The ambition is there. The money is there. Homes stall in the gaps between teams.\r\n\r\nA survey says one thing and the stock record says another. Funding needs evidence the assessor has not signed. The resident has not agreed a date. The contractor finishes, but quality acceptance and handover are separate events. Every gap moves the delay to the next team, and on a dashboard it looks like progress because starts go up.\r\n\r\nSo we changed the management question. Not how many recommendations did we generate, but how many homes reached an accepted handover, how much effort it took and what is blocked, by whom, right now.\r\n\r\nSOURCES AND CALCULATIONS\r\nExercise addendum and journey atlas (E02, E08); agent-request challenge (E03).\r\n\r\nRELATED ANSWERS: B01 = slide 28. Question index = slide 27.\r\n",
       "revised_notes": [
         "S04 | A shared next action reduces handoff delay",
@@ -387,107 +241,11 @@
         "docs/capstone/source/review-2026-12-01.md",
         "docs/capstone/source/review-2026-12-03.md"
       ],
-      "keep_ids": [],
-      "headers": [
+      "replacements": [
         {
-          "id": 29696,
-          "text": "Evidence and detailed assumptions in speaker notes.",
-          "size": 11,
-          "box": [
-            0.6,
-            6.65,
-            8.9,
-            0.4
-          ]
-        }
-      ],
-      "elements": [
-        {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "A shared next action reduces handoff delay",
-          "size": 30,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "employee",
-          "box": [
-            0.6,
-            1.95,
-            5.7,
-            1.5
-          ],
-          "text": "THE EMPLOYEE\nEvidence, next owner and deadline.\nAn offered handoff is not accepted.",
-          "size": 22,
-          "color": "173F35"
-        },
-        {
-          "key": "resident",
-          "box": [
-            6.9,
-            1.95,
-            5.7,
-            1.5
-          ],
-          "text": "THE RESIDENT\nClear updates and a changeable choice.\nPhone, letters and officer help remain.",
-          "size": 22,
-          "color": "173F35"
-        },
-        {
-          "key": "north",
-          "box": [
-            0.6,
-            3.85,
-            12,
-            0.7
-          ],
-          "text": "88 accepted homes/week is a scenario target, not a result.",
-          "size": 24,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "definition",
-          "box": [
-            0.6,
-            4.65,
-            12,
-            0.75
-          ],
-          "text": "Count independent quality acceptance and resident handover.\nStarts, draft approvals and financial closure are different measures.",
-          "size": 21,
-          "color": "173F35"
-        },
-        {
-          "key": "inputs",
-          "box": [
-            0.6,
-            5.55,
-            12,
-            0.85
-          ],
-          "text": "Track flag-to-owned-action time, rework, statutory hazard timeliness\nand grant evidence completeness. A document gap is not a resident refusal.",
-          "size": 21,
-          "color": "173F35"
+          "id": 30356,
+          "from": "More starts are not the same as more accepted homes",
+          "to": "Count accepted homes, not starts: target 88 a week"
         }
       ]
     },
@@ -1189,7 +947,7 @@
       "baseline_number": 9,
       "code": "S08",
       "title": "Prove accepted outcomes beyond the demonstration",
-      "layout": "native",
+      "layout": "text",
       "notes": "S08 | We challenged the brief to make it shippable.\r\nTIMING: 70 s for this slide (all builds together) · 07:20-08:30 on the 23:45 narration clock.\r\n\r\nSAY\r\nThe original brief asked for five autonomous AI agents, from stock prioritisation to quality verification, with autonomy up to level four. We took the brief seriously, and that is exactly why we challenged it.\r\n\r\nWe ran it past nine role instruments. Their verdict was clear: none of the five should run end to end. So we kept all five responsibilities as five bounded assistants on one proposal service.\r\n\r\nWe also refused the easy story that the spreadsheets are the problem. As our requirements put it, Zava does not have a spreadsheet problem, it has a delivery control problem that spreadsheets make harder to see. The first investment is data ownership and workflow, then AI.\r\n\r\nWe kept AI, and changed its job: AI prepares, people decide, because consent, safety and money need a named human.\r\n\r\nThe portal is optional, not rejected. Issue #441 assesses resident self-service to reduce avoidable status calls and protect staff working time. Phone, email, letter and visits stay available. Portal/workflow comes first; any resident-answer assistant is separately gated, human-reviewed and off for routine automation. No benefit has been measured.\r\n\r\nSOURCES AND CALCULATIONS\r\nIssue #441, read 23 October 2026: owner-confirmed Option B reuses case/API authority; portal/workflow first, resident-answer task separately gated. Its latest public comment reports a Research-stage integration blocker and no published PR. The owner reports local work in progress, not inspected implementation or approval. Per-message human review remains normative; routine automation stays off pending requirements-owner disposition and separate release approval.\r\nOriginal case brief: five agents with autonomy L2-L4 (E01); agent-request challenge and agent what-if study: \"none of the five requested agents should be end-to-end\" (E03, WIS); BRD L161-166 spreadsheet quote; discovery brief: first investment is data ownership and workflow instrumentation; PRD: one proposal service, not five applications; architecture README: no resident portal required, separate workers deferred, Foundry Agent Service not used.\r\n\r\nRELATED ANSWERS: B03 = slide 30; B14 = slide 41. Question index = slide 27.\r\n",
       "revised_notes": [
         "S08 | Prove accepted outcomes beyond the demonstration",
@@ -1204,94 +962,122 @@
         "docs/capstone/source/review-2026-12-01.md",
         "docs/capstone/source/review-2026-12-03.md"
       ],
-      "keep_ids": [],
-      "headers": [
+      "replacements": [
+        {
+          "id": 34469,
+          "from": "We challenged the brief to make it shippable.",
+          "to": "What we know, what we assume, what to prove."
+        },
         {
           "id": 34472,
-          "text": "Synthetic, illustrative, conditional and not production. Full assumptions and public preprint link in notes.",
-          "size": 11,
+          "from": "Sources: agent-request challenge (E03) · ADR 0002 and ADR 0003 (E06, E08, E09)",
+          "to": "Synthetic, illustrative and conditional, not production. Assumptions and sources are in the speaker notes."
+        },
+        {
+          "id": 34494,
+          "from": "BRIEF SAID",
+          "to": "WE KNOW"
+        },
+        {
+          "id": 34521,
+          "from": "WE BUILT",
+          "to": "EVIDENCE"
+        },
+        {
+          "id": 34532,
+          "from": "Five autonomous agents, autonomy L2-L4",
+          "to": "Synthetic workflow, dated task evidence"
+        },
+        {
+          "id": 34544,
+          "from": "Five bounded assistants on one proposal service",
+          "to": "Grounding 21/30 on one tuned corpus"
+        },
+        {
+          "id": 34557,
+          "from": "Why: our 9 role instruments concluded none of the five should run end to end.",
+          "to": "Rubric fit, not independent legal accuracy."
+        },
+        {
+          "id": 34602,
+          "from": "BRIEF SAID",
+          "to": "WE ASSUME"
+        },
+        {
+          "id": 34656,
+          "from": "WE BUILT",
+          "to": "SCENARIO"
+        },
+        {
+          "id": 34676,
+          "from": "Fix the spreadsheets",
+          "to": "Programme scale"
+        },
+        {
+          "id": 34697,
+          "from": "Data ownership and workflow instrumentation first, then AI",
+          "to": "15,600 homes, 41 months, 88 accepted homes/week"
+        },
+        {
+          "id": 34719,
+          "from": "Why: slow delivery is a coordination problem that spreadsheets hide.",
+          "to": "Plus benchmarks and 20 tasks/home/year. UK target not attested."
+        },
+        {
+          "id": 34791,
+          "from": "BRIEF SAID",
+          "to": "TO PROVE"
+        },
+        {
+          "id": 34872,
+          "from": "WE BUILT",
+          "to": "PILOT"
+        },
+        {
+          "id": 34901,
+          "from": "AI makes decisions",
+          "to": "Outcomes, not demos"
+        },
+        {
+          "id": 34931,
+          "from": "AI prepares, people decide",
+          "to": "Accepted homes, hazard timeliness, review effort",
           "box": [
-            0.6,
-            6.65,
-            8.9,
-            0.4
+            2.73,
+            5.02,
+            3.77,
+            0.85
           ]
-        }
-      ],
-      "elements": [
-        {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
         },
         {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "Prove accepted outcomes beyond the demonstration",
-          "size": 30,
-          "color": "173F35",
-          "bold": true
+          "id": 34962,
+          "from": "Why: consent, safety and money need a named human.",
+          "to": "Legal and production approval stay separate."
         },
         {
-          "key": "know",
-          "box": [
-            0.6,
-            1.95,
-            3.8,
-            3.2
-          ],
-          "text": "WHAT WE KNOW\nSynthetic workflow and dated task evidence.\nGrounding: 21/30 on one tuned corpus.\nLive acceptance is separate.",
-          "size": 22,
-          "color": "173F35"
+          "id": 35061,
+          "from": "BRIEF SAID",
+          "to": "UNPROVEN"
         },
         {
-          "key": "assume",
-          "box": [
-            4.75,
-            1.95,
-            3.8,
-            3.2
-          ],
-          "text": "WHAT WE ASSUME\n15,600 homes; 41 months;\n88 accepted homes/week.\nWorks/grant benchmarks.\n20 tasks/home/year.\nUK target, not attested.",
-          "size": 22,
-          "color": "173F35"
+          "id": 35169,
+          "from": "UNDER ASSESSMENT",
+          "to": "BOUNDARY"
         },
         {
-          "key": "prove",
-          "box": [
-            8.9,
-            1.95,
-            3.8,
-            3.2
-          ],
-          "text": "PILOT MUST PROVE\nAccepted outcomes\nand all-in cost.\nHazard timeliness,\ninclusion and review.\nLegal and production\napproval remain separate.",
-          "size": 22,
-          "color": "173F35"
+          "id": 35207,
+          "from": "Resident portal",
+          "to": "Housing benefit"
         },
         {
-          "key": "paper",
-          "box": [
-            0.6,
-            5.6,
-            12,
-            0.8
-          ],
-          "text": "The public preprint, Everything but the Software, found that passing checks\ndid not guarantee a usable product; its coding study does not prove housing benefits.",
-          "size": 22,
-          "color": "173F35"
+          "id": 35246,
+          "from": "Optional portal; assisted routes stay",
+          "to": "Not proven by a coding study"
+        },
+        {
+          "id": 35286,
+          "from": "Test fewer calls and staff interruptions (#441).",
+          "to": "Preprint: passing checks did not guarantee a usable product."
         }
       ]
     },
@@ -2563,95 +2349,275 @@
       "notes": "S14 | Start Monday with the spreadsheets you already run.\n\r\nTIMING: 70 s for this slide (all builds together) · 13:30-14:40 on the 23:45 narration clock.\n\r\n\n\r\nSAY\n\r\nAdoption is where good products die, so we designed the first day, not just the hundredth.\n\r\n\n\r\nZava runs the programme on spreadsheets today. On day one the importer takes those workbooks, previews them, validates every row, quarantines anything that fails and never modifies the source file. Then we run side by side with named Excel editors, compare read-only, and only when the team trusts the numbers do the workbooks become read-only. It is a strangler plan, not a big bang.\n\r\n\n\r\nGoing the other way, anything in the workbench exports to Excel or CSV, without write-back, so Finance's models and the board pack keep working. Stakeholder progress packs are already delivered, and evidence export is being built.\n\r\n\n\r\nIn the historical MVP of 12-14 October, Entra ID sign-in and Microsoft Graph profile integration were demonstrated. Current staff sign-in/Graph acceptance remains outstanding. For the wider Microsoft 365 integration, operations alerts can flow to a Teams channel, a SharePoint evidence library is designed in, and Teams review nudges are on the roadmap. Microsoft 365 is where people work and documents live; the workbench stays the system of record, and a hazard is never routed through a Teams nudge.\n\r\n\n\r\nSOURCES AND CALCULATIONS\n\r\nPRD FR-029/AC-031 (import declared Excel structures; quarantine; source unchanged), FR-030 (export to Excel or CSV, no write-back), NFR-010, transition plan L235-243, performance targets L1283; infra/main.bicep (entraClientId, teamsWebhookUrl, evidenceStore=sharepoint option); architecture README (EasyAuth sign-in; Graph User.Read profile photo; SharePoint adapter not yet implemented; Teams never an approval or safety path); AMA Plan #80 (Todo), #100 (In Progress), #102 (Done).\n\r\n\n\r\nRELATED ANSWERS: B20 = slide 47. Question index = slide 27.\n\r\n",
       "title": "Integrate the workflow before expanding its authority",
       "layout": "native",
-      "keep_ids": [],
+      "keep_ids": [
+        55251,
+        55253,
+        55256
+      ],
       "headers": [
         {
-          "id": 55256,
-          "text": "No big-bang housing-system replacement. Dates follow evidence and approval; no product purchase is implied.",
-          "size": 11,
+          "id": 55253,
+          "text": "Integrate the workflow before expanding its authority",
+          "size": 30,
           "box": [
             0.6,
-            6.65,
-            8.9,
-            0.4
+            0.78,
+            12.13,
+            0.72
+          ]
+        },
+        {
+          "id": 55256,
+          "text": "Dates follow evidence and approval. No product purchase is implied.",
+          "size": 12,
+          "box": [
+            0.6,
+            6.7,
+            9.7,
+            0.3
           ]
         }
       ],
       "elements": [
         {
-          "key": "eyebrow",
+          "key": "input-label",
           "box": [
             0.6,
-            0.5,
-            6.3,
+            1.95,
+            3.55,
             0.32
           ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
+          "text": "NOW",
+          "size": 16,
+          "bold": true,
+          "color": "173F35"
         },
         {
-          "key": "title",
+          "key": "review-label",
+          "box": [
+            4.73,
+            1.95,
+            3.87,
+            0.32
+          ],
+          "text": "NEXT",
+          "size": 16,
+          "bold": true,
+          "color": "885500"
+        },
+        {
+          "key": "output-label",
+          "box": [
+            8.86,
+            1.95,
+            3.87,
+            0.32
+          ],
+          "text": "LATER",
+          "size": 16,
+          "bold": true,
+          "color": "173F35"
+        },
+        {
+          "key": "input-sheet",
+          "box": [
+            0.8,
+            2.55,
+            2.92,
+            1.5
+          ],
+          "fill": "E8F1ED",
+          "geometry": "rect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "input-file",
+          "box": [
+            1,
+            2.78,
+            2.52,
+            0.44
+          ],
+          "text": "FILE IMPORT",
+          "size": 25,
+          "bold": true,
+          "align": "ctr"
+        },
+        {
+          "key": "input-row-1",
+          "box": [
+            1.16,
+            3.42,
+            2.19,
+            0.015
+          ],
+          "fill": "173F35",
+          "geometry": "rect"
+        },
+        {
+          "key": "input-row-2",
+          "box": [
+            1.16,
+            3.68,
+            1.56,
+            0.015
+          ],
+          "fill": "C7D8CF",
+          "geometry": "rect"
+        },
+        {
+          "key": "intake-arrow",
+          "box": [
+            3.98,
+            3.12,
+            0.43,
+            0.22
+          ],
+          "fill": "173F35",
+          "geometry": "rightArrow"
+        },
+        {
+          "key": "human-review-gate",
+          "box": [
+            4.73,
+            2.55,
+            3.87,
+            1.5
+          ],
+          "text": "INTEGRATE\nHOUSING + REPAIRS",
+          "size": 23,
+          "fill": "173F35",
+          "color": "FAF9F6",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "export-arrow",
+          "box": [
+            8.67,
+            3.12,
+            0.32,
+            0.22
+          ],
+          "fill": "173F35",
+          "geometry": "rightArrow"
+        },
+        {
+          "key": "output-sheet",
+          "box": [
+            9.07,
+            2.55,
+            2.92,
+            1.5
+          ],
+          "fill": "E8F1ED",
+          "geometry": "rect",
+          "stroke": "173F35"
+        },
+        {
+          "key": "output-file",
+          "box": [
+            9.27,
+            2.78,
+            2.52,
+            0.44
+          ],
+          "text": "BI + AGENTS",
+          "size": 25,
+          "bold": true,
+          "align": "ctr"
+        },
+        {
+          "key": "output-row-1",
+          "box": [
+            9.42,
+            3.42,
+            2.19,
+            0.015
+          ],
+          "fill": "173F35",
+          "geometry": "rect"
+        },
+        {
+          "key": "output-row-2",
+          "box": [
+            9.42,
+            3.68,
+            1.56,
+            0.015
+          ],
+          "fill": "C7D8CF",
+          "geometry": "rect"
+        },
+        {
+          "key": "preview-detail",
           "box": [
             0.6,
-            0.9,
+            4.46,
+            3.87,
+            0.95
+          ],
+          "text": "Shared case workflow\nRow lineage and quarantine\nFirst scheme reconciled",
+          "size": 17
+        },
+        {
+          "key": "review-detail",
+          "box": [
+            4.73,
+            4.46,
+            3.87,
+            0.95
+          ],
+          "text": "Housing and repairs links\nAgreed field ownership\nAutonomy only on evidence",
+          "size": 17
+        },
+        {
+          "key": "output-detail",
+          "box": [
+            8.86,
+            4.46,
+            3.87,
+            0.95
+          ],
+          "text": "Fabric / Power BI if needed\nAgent 365 after assurance\nEach step earns its cost",
+          "size": 17
+        },
+        {
+          "key": "adoption-boundary-fill",
+          "box": [
+            0.6,
+            5.8,
             12.13,
-            0.8
+            0.62
           ],
-          "text": "Integrate the workflow before expanding its authority",
-          "size": 30,
-          "color": "173F35",
+          "fill": "FFF1D6",
+          "geometry": "rect"
+        },
+        {
+          "key": "adoption-boundary",
+          "box": [
+            0.82,
+            5.93,
+            11.69,
+            0.36
+          ],
+          "text": "Integrate before expanding authority. No big-bang replacement.",
+          "size": 17,
+          "color": "885500",
           "bold": true
         },
         {
-          "key": "now",
+          "key": "rollout-review",
           "box": [
             0.6,
-            1.95,
-            3.88,
-            3.5
+            6.45,
+            12.13,
+            0.24
           ],
-          "text": "NOW\nShared case workflow.\nFile import: row lineage\nand quarantine.\nValidate the first mapping\nand reconciliation.\nWeb import: not accepted.",
-          "size": 22,
-          "color": "173F35"
-        },
-        {
-          "key": "next",
-          "box": [
-            4.75,
-            1.95,
-            3.8,
-            3.5
-          ],
-          "text": "NEXT\nHousing and repairs integration.\nAgree authoritative fields and recovery.\nStep up autonomy after task quality, consent and owner approval.",
-          "size": 22,
-          "color": "173F35"
-        },
-        {
-          "key": "later",
-          "box": [
-            8.9,
-            1.95,
-            3.88,
-            3.5
-          ],
-          "text": "LATER\nFabric and Power BI if SQL views are insufficient.\nAgent 365 after identity, privacy, licensing and oversight evidence.",
-          "size": 22,
-          "color": "173F35"
-        },
-        {
-          "key": "test",
-          "box": [
-            0.6,
-            5.75,
-            12,
-            0.65
-          ],
-          "text": "Reduce handoff delay and rework. Each step must earn its operating cost.",
-          "size": 22,
-          "color": "173F35",
-          "bold": true
+          "text": "Owners accept mapping, reconciliation and rollout. A live enterprise connector is a separate decision.",
+          "size": 12,
+          "color": "50655E"
         }
       ],
       "sources": [
@@ -2678,119 +2644,379 @@
       "notes": "S15 | AI where it earns its place: five assistants, one workbench, people decide.\r\nTIMING: 70 s for this slide (all builds together) · 14:40-15:50 on the 23:45 narration clock.\r\n\r\nSAY\r\nWe put AI exactly where it earns its keep, and nowhere else.\r\n\r\nKnown policy and arithmetic stay in rules: eligibility, freshness, consent and release gates are deterministic, fast and repeatable. Where the task is choosing between supplied candidates, a learned decision model scores them and can abstain. Where the job is explaining evidence or drafting a letter, generative AI writes a cited draft.\r\n\r\nThe original brief asked for five agents. We kept all five responsibilities as five assistants on one proposal service: prioritisation, assessment, funding evidence, coordination and quality evidence. The task registry and the accept-or-reject flow are delivered; the five assistants are being built on top.\r\n\r\nEvery suggestion is accepted or rejected with a reason, which means we learn from every decision, and if the AI is switched off the workflow keeps running.\r\n\r\nSOURCES AND CALCULATIONS\r\nAI placement diagram and Decision 1 research (E04); five-assistant runtime and proposal lifecycle (E09); AMA Plan #105 AI task registry and proposal envelope (Done), #106 suggestions, accept or reject with reason, workflow-only fallback (Done), #107 five reactive and proactive assistants on one proposal service (In Progress), #214 home-specific cited chat (In Progress).\r\n\r\nRELATED ANSWERS: B04 = slide 31; B11 = slide 38. Question index = slide 27.\r\n",
       "title": "Autonomy is earned through task-specific evidence",
       "layout": "native",
-      "keep_ids": [],
+      "keep_ids": [
+        52590,
+        52592,
+        52595
+      ],
       "headers": [
+        {
+          "id": 52592,
+          "text": "Autonomy is earned through task-specific evidence",
+          "size": 30,
+          "box": [
+            0.6,
+            0.78,
+            12.13,
+            0.72
+          ]
+        },
         {
           "id": 52595,
           "text": "Task scope and live proof remain distinct. Measure rework and reviewer effort.",
-          "size": 11,
+          "size": 12,
           "box": [
             0.6,
-            6.65,
-            10.1,
-            0.4
+            6.7,
+            9.7,
+            0.3
           ]
         }
       ],
       "elements": [
         {
-          "key": "eyebrow",
+          "key": "assist-0-icon",
           "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
+            1.49,
+            1.95,
+            0.64,
+            0.64
           ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "Autonomy is earned through task-specific evidence",
-          "size": 30,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "head",
-          "box": [
-            0.6,
-            1.85,
-            12,
-            0.5
-          ],
-          "text": "BRIEF                       BUILT NOW                         EVIDENCE TO STEP UP",
+          "text": "S",
           "size": 19,
-          "color": "173F35",
+          "geometry": "ellipse",
+          "fill": "EFEAF8",
+          "color": "59428C",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "assist-0-title",
+          "box": [
+            0.6,
+            2.85,
+            2.426,
+            0.35
+          ],
+          "text": "Stock",
+          "size": 18,
+          "bold": true,
+          "align": "ctr"
+        },
+        {
+          "key": "assist-0-detail",
+          "box": [
+            0.6,
+            3.39,
+            2.426,
+            0.64
+          ],
+          "text": "Brief L2 -> now L2\nNext: validate policy",
+          "size": 15,
+          "align": "ctr",
+          "color": "50655E"
+        },
+        {
+          "key": "assist-1-icon",
+          "box": [
+            3.9160000000000004,
+            1.95,
+            0.64,
+            0.64
+          ],
+          "text": "A",
+          "size": 19,
+          "geometry": "ellipse",
+          "fill": "EFEAF8",
+          "color": "59428C",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "assist-1-title",
+          "box": [
+            3.0260000000000002,
+            2.85,
+            2.426,
+            0.35
+          ],
+          "text": "Assessment",
+          "size": 18,
+          "bold": true,
+          "align": "ctr"
+        },
+        {
+          "key": "assist-1-detail",
+          "box": [
+            3.0260000000000002,
+            3.39,
+            2.426,
+            0.64
+          ],
+          "text": "Brief L3 -> now L2\nNext: reviewer sign-off",
+          "size": 15,
+          "align": "ctr",
+          "color": "50655E"
+        },
+        {
+          "key": "assist-2-icon",
+          "box": [
+            6.342,
+            1.95,
+            0.64,
+            0.64
+          ],
+          "text": "F",
+          "size": 19,
+          "geometry": "ellipse",
+          "fill": "EFEAF8",
+          "color": "59428C",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "assist-2-title",
+          "box": [
+            5.452,
+            2.85,
+            2.426,
+            0.35
+          ],
+          "text": "Funding",
+          "size": 18,
+          "bold": true,
+          "align": "ctr"
+        },
+        {
+          "key": "assist-2-detail",
+          "box": [
+            5.452,
+            3.39,
+            2.426,
+            0.64
+          ],
+          "text": "Brief L3 -> now L2\nNext: Finance controls",
+          "size": 15,
+          "align": "ctr",
+          "color": "50655E"
+        },
+        {
+          "key": "assist-3-icon",
+          "box": [
+            8.768,
+            1.95,
+            0.64,
+            0.64
+          ],
+          "text": "C",
+          "size": 19,
+          "geometry": "ellipse",
+          "fill": "EFEAF8",
+          "color": "59428C",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "assist-3-title",
+          "box": [
+            7.878,
+            2.85,
+            2.426,
+            0.35
+          ],
+          "text": "Coordination",
+          "size": 18,
+          "bold": true,
+          "align": "ctr"
+        },
+        {
+          "key": "assist-3-detail",
+          "box": [
+            7.878,
+            3.39,
+            2.426,
+            0.64
+          ],
+          "text": "Brief L3 -> now L2\nNext: resident choice",
+          "size": 15,
+          "align": "ctr",
+          "color": "50655E"
+        },
+        {
+          "key": "assist-4-icon",
+          "box": [
+            11.194,
+            1.95,
+            0.64,
+            0.64
+          ],
+          "text": "Q",
+          "size": 19,
+          "geometry": "ellipse",
+          "fill": "EFEAF8",
+          "color": "59428C",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "assist-4-title",
+          "box": [
+            10.304,
+            2.85,
+            2.426,
+            0.35
+          ],
+          "text": "Quality",
+          "size": 18,
+          "bold": true,
+          "align": "ctr"
+        },
+        {
+          "key": "assist-4-detail",
+          "box": [
+            10.304,
+            3.39,
+            2.426,
+            0.64
+          ],
+          "text": "Brief L4 flags (source)\nlive proof open",
+          "size": 15,
+          "align": "ctr",
+          "color": "50655E"
+        },
+        {
+          "key": "authority-0-fill",
+          "box": [
+            0.6,
+            4.38,
+            3.87,
+            1.18
+          ],
+          "fill": "E8F1ED",
+          "geometry": "rect"
+        },
+        {
+          "key": "authority-0-title",
+          "box": [
+            0.78,
+            4.55,
+            3.51,
+            0.26
+          ],
+          "text": "RULES ENFORCE",
+          "size": 14,
+          "bold": true,
+          "color": "173F35"
+        },
+        {
+          "key": "authority-0-body",
+          "box": [
+            0.78,
+            4.95,
+            3.51,
+            0.58
+          ],
+          "text": "Ranking, arithmetic,\nexplicit state-flow gates",
+          "size": 16
+        },
+        {
+          "key": "authority-1-fill",
+          "box": [
+            4.7299999999999995,
+            4.38,
+            3.87,
+            1.18
+          ],
+          "fill": "E8F2FB",
+          "geometry": "rect"
+        },
+        {
+          "key": "authority-1-title",
+          "box": [
+            4.909999999999999,
+            4.55,
+            3.51,
+            0.26
+          ],
+          "text": "NAMED HUMAN REVIEW",
+          "size": 14,
+          "bold": true,
+          "color": "173F35"
+        },
+        {
+          "key": "authority-1-body",
+          "box": [
+            4.909999999999999,
+            4.95,
+            3.51,
+            0.58
+          ],
+          "text": "Evidence review + correction\nDecision owner + reason",
+          "size": 16
+        },
+        {
+          "key": "authority-2-fill",
+          "box": [
+            8.86,
+            4.38,
+            3.87,
+            1.18
+          ],
+          "fill": "EFEAF8",
+          "geometry": "rect"
+        },
+        {
+          "key": "authority-2-title",
+          "box": [
+            9.04,
+            4.55,
+            3.51,
+            0.26
+          ],
+          "text": "GENERATIVE AI DRAFTS",
+          "size": 14,
+          "bold": true,
+          "color": "59428C"
+        },
+        {
+          "key": "authority-2-body",
+          "box": [
+            9.04,
+            4.95,
+            3.51,
+            0.58
+          ],
+          "text": "Cited provisions + Foundry\neval 21/30, one tuned corpus",
+          "size": 16
+        },
+        {
+          "key": "people-decide-fill",
+          "box": [
+            0.6,
+            5.91,
+            12.13,
+            0.62
+          ],
+          "fill": "173F35",
+          "geometry": "rect"
+        },
+        {
+          "key": "people-decide",
+          "box": [
+            0.82,
+            6.04,
+            11.69,
+            0.36
+          ],
+          "text": "PEOPLE DECIDE  |  Consent. Technical sign-off. Finance approval. Independent quality acceptance.",
+          "size": 15,
+          "color": "FAF9F6",
           "bold": true
-        },
-        {
-          "key": "stock",
-          "box": [
-            0.6,
-            2.55,
-            12,
-            0.55
-          ],
-          "text": "Stock: L2                 L2 recommendations               Validate cohort policy and explanations",
-          "size": 20,
-          "color": "173F35"
-        },
-        {
-          "key": "assess",
-          "box": [
-            0.6,
-            3.3,
-            12,
-            0.65
-          ],
-          "text": "Assessment: L3       L2 evidence preparation          Complete drafts + coordinator sign-off",
-          "size": 20,
-          "color": "173F35"
-        },
-        {
-          "key": "fund",
-          "box": [
-            0.6,
-            4.05,
-            12,
-            0.65
-          ],
-          "text": "Funding: L3             L2 gaps and draft help              Bid quality + Finance submission controls",
-          "size": 20,
-          "color": "173F35"
-        },
-        {
-          "key": "coord",
-          "box": [
-            0.6,
-            4.8,
-            12,
-            0.65
-          ],
-          "text": "Coordination: L3      L2 options, no auto-book          Capacity + preferences + confirmation",
-          "size": 20,
-          "color": "173F35"
-        },
-        {
-          "key": "quality",
-          "box": [
-            0.6,
-            5.55,
-            12,
-            0.65
-          ],
-          "text": "Quality: L4 flags      Source-coded; live proof open    Prove cited flags; never self-accept works",
-          "size": 20,
-          "color": "173F35"
         }
       ],
       "sources": [
@@ -2867,7 +3093,7 @@
       "part_number": 20,
       "baseline_number": 20,
       "title": "People keep authority over each consequential decision",
-      "layout": "native",
+      "layout": "text",
       "notes": "S17 | Seven checkpoints between an AI draft and a real-world decision.\r\nTIMING: 60 s for this slide (all builds together) · 17:40-18:40 on the 23:45 narration clock.\r\n\r\nSAY\r\nHere is how we keep AI useful and safe at the same time. Seven checkpoints sit between an AI draft and anything that happens in the real world.\r\n\r\nThe user is signed in. Their role and case scope are checked. The model only sees permitted evidence, with source and version IDs. The call is bounded, with a finite allowance and an expiry. The output is checked for schema, citations and freshness, and anything stale or broken stops. A person with current permissions accepts it or rejects it with a reason. And the real decision, consent, quality acceptance or a Finance approval, is a separate step with its own audit trail.\r\n\r\nIf anything fails, the work falls back to its owner, never to an approval. And safety hazards bypass the AI path entirely: they go straight to the people who own them.\r\n\r\nSOURCES AND CALCULATIONS\r\nControlled AI flow text alternative (diagram 04); five-assistant runtime, scoped evidence, finite allowances, unreviewed output (E09); AMA Plan #105 task registry and proposal envelope, #106 accept or reject with reason and workflow-only fallback (Done).\r\n\r\nRELATED ANSWERS: B07 = slide 34; B16 = slide 43; B21 = slide 48. Question index = slide 27.",
       "revised_notes": [
         "S17 | People keep authority over each consequential decision",
@@ -2884,107 +3110,46 @@
         "docs/capstone/source/review-2026-12-01.md",
         "docs/capstone/source/review-2026-12-03.md"
       ],
-      "keep_ids": [],
-      "headers": [
+      "replacements": [
+        {
+          "id": 63201,
+          "from": "Seven checkpoints between an AI",
+          "to": "UK GDPR and Responsible AI:"
+        },
+        {
+          "id": 63201,
+          "from": "draft and a real-world decision.",
+          "to": "People remain accountable."
+        },
+        {
+          "id": 63213,
+          "from": "The model prepares. The system checks. A person decides.",
+          "to": "Protect residents' data; a named person decides."
+        },
+        {
+          "id": 63726,
+          "from": "Human review with current permissions: accept or reject with a reason",
+          "to": "Named human checks evidence; corrects or rejects with a reason"
+        },
+        {
+          "id": 63864,
+          "from": "Failure never becomes approval: the work falls back to its owner",
+          "to": "UK GDPR: lawful purpose, minimal data, retention and rights"
+        },
+        {
+          "id": 63864,
+          "from": "Hazards bypass the AI path entirely",
+          "to": "Real personal data needs Legal/DPO approval"
+        },
+        {
+          "id": 63864,
+          "from": "Unknown, stale, disabled or over-allowance → owned manual work · hazards go straight to people",
+          "to": "UK processing is a proposed target, not attested. Hazards go straight to people."
+        },
         {
           "id": 63204,
-          "text": "Moves: statutory timeliness and safe rework. Verify identity, provider access and backups separately.",
-          "size": 11,
-          "box": [
-            0.6,
-            6.65,
-            8.9,
-            0.4
-          ]
-        }
-      ],
-      "elements": [
-        {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "People keep authority over each consequential decision",
-          "size": 30,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "access",
-          "box": [
-            0.6,
-            1.95,
-            5.7,
-            1.6
-          ],
-          "text": "SECURITY BOUNDARIES\nEntra identity and API role/case checks.\nScoped evidence, finite calls,\nprivate-service controls.",
-          "size": 21,
-          "color": "173F35"
-        },
-        {
-          "key": "review",
-          "box": [
-            6.9,
-            1.95,
-            5.7,
-            1.6
-          ],
-          "text": "MEANINGFUL REVIEW\nA competent person checks, corrects\nor rejects and owns the decision.\nDocuments cannot issue instructions.",
-          "size": 21,
-          "color": "173F35"
-        },
-        {
-          "key": "privacy",
-          "box": [
-            0.6,
-            3.95,
-            5.78,
-            1.8
-          ],
-          "text": "UK GDPR\nPurpose, minimal data, retention and rights.\nLegal/DPO approval and DPIA before use.\nHealth data needs a separate condition.",
-          "size": 21,
-          "color": "173F35"
-        },
-        {
-          "key": "uk",
-          "box": [
-            6.9,
-            3.95,
-            5.7,
-            1.8
-          ],
-          "text": "UK PROCESSING TARGET\nUK application, storage and\nStandard-model inference.\nGlobal/Sweden demo is not UK-only proof.",
-          "size": 21,
-          "color": "173F35"
-        },
-        {
-          "key": "rights",
-          "box": [
-            0.6,
-            6.0,
-            12,
-            0.45
-          ],
-          "text": "Works consent is separate. Manual service and safety referrals do not depend on AI.",
-          "size": 19,
-          "color": "173F35",
-          "bold": true
+          "from": "Sources: controlled AI flow (diagram 04, E09) · ADR 0002 · AMA Plan #105, #106",
+          "to": "Sources: controlled AI flow and ADR 0002; details in speaker notes."
         }
       ]
     },
@@ -3626,99 +3791,7 @@
       "baseline_number": 24,
       "notes": "S21 | Decision today: fund the validation gate.\r\nTIMING: 60 s for this slide (all builds together) · 21:30-22:30 on the 23:45 narration clock.\r\n\r\nSAY\r\nSo here is the decision I am asking for today: fund Phase 0, six to eight weeks to validate one connected journey.\r\n\r\nThe scope is one connected journey and a paired comparator. The owners are named roles: the programme defines accepted progress, Finance sets the cost boundary and approves the spend, the technical owner proves the deployment, and control reviewers own acceptance.\r\n\r\nWe measure accepted handovers per week, preparation and review time, rework and the cost per accepted outcome. When quality, control and net value clear the bar, we scale. That is a small, finite commitment that buys a decision-quality answer, on the way to 88 homes a week.\r\n\r\nSOURCES AND CALCULATIONS\r\nDecision card from the authoring package S16 (E02, E10, E11, E13).\r\n\r\nRELATED ANSWERS: B15 = slide 42. Question index = slide 27.\r\n",
       "title": "Agree a bounded pilot with an explicit reversal test",
-      "layout": "native",
-      "keep_ids": [],
-      "headers": [
-        {
-          "id": 31653,
-          "text": "Input metrics: flag-to-owner time, rework, statutory timeliness and grant evidence.",
-          "size": 11,
-          "box": [
-            0.6,
-            6.65,
-            10.1,
-            0.4
-          ]
-        }
-      ],
-      "elements": [
-        {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "Agree a bounded pilot with an explicit reversal test",
-          "size": 30,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "scope",
-          "box": [
-            0.6,
-            1.95,
-            6.1,
-            1.7
-          ],
-          "text": "SCOPE: [N homes], [one scheme/area]\nDURATION: [weeks]\nALL-IN COST: [GBP total]\nDECISION DATE: [date]",
-          "size": 23,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "owners",
-          "box": [
-            7.05,
-            1.95,
-            5.6,
-            1.7
-          ],
-          "text": "OWNERS\nProgramme, Finance, Quality,\nResident Engagement, Digital.\nAppoint accountable people.",
-          "size": 23,
-          "color": "173F35"
-        },
-        {
-          "key": "success",
-          "box": [
-            0.6,
-            3.85,
-            12,
-            1.0
-          ],
-          "text": "SUCCESS: accepted homes/week and agreed input metrics beat the same\nworkflow without AI by [threshold], with safety, quality and choice protected.",
-          "size": 23,
-          "color": "173F35"
-        },
-        {
-          "key": "kill",
-          "box": [
-            0.6,
-            5.05,
-            12,
-            1.0
-          ],
-          "text": "KILL / PIVOT: if rules match accepted outcomes after review effort,\nretain the simpler route and report the negative AI finding.",
-          "size": 24,
-          "color": "173F35",
-          "bold": true
-        }
-      ],
+      "layout": "text",
       "sources": [
         "docs/reference/research/company/pilot-measurement-challenge.md",
         "docs/reference/research/microsoft-fabric-fit-assessment.md",
@@ -3734,6 +3807,53 @@
         "SOURCES: docs/capstone/source/review-2026-12-03.md",
         "PRESENTATION STATUS: prepared, not rehearsed. Original notes and timing remain baseline evidence; the custom show owns current speech.",
         "TIMING: 60 s for this slide (all builds together) · 21:30-22:30 on the 23:45 narration clock.\r"
+      ],
+      "replacements": [
+        {
+          "id": 31650,
+          "from": "Decision today: fund the validation gate.",
+          "to": "Agree a bounded pilot with a reversal test."
+        },
+        {
+          "id": 31653,
+          "from": "Sources: decision design (E02, E10, E11, E13)",
+          "to": "Placeholders stay open until the sponsor chooses them."
+        },
+        {
+          "id": 31692,
+          "from": "NEXT GATE",
+          "to": "BY [date]"
+        },
+        {
+          "id": 31713,
+          "from": "Fund Phase 0: one connected journey and a paired comparator",
+          "to": "[N homes] in [one scheme/area] for [weeks]"
+        },
+        {
+          "id": 31752,
+          "from": "Programme, Finance, technical and control reviewers",
+          "to": "Programme, Finance, Quality, Resident Engagement, Digital"
+        },
+        {
+          "id": 31800,
+          "from": "Accepted handovers per week · preparation and review time · rework · cost per accepted outcome",
+          "to": "Beat the same workflow without AI by [threshold] on accepted homes/week (target: 88)"
+        },
+        {
+          "id": 31857,
+          "from": "A refreshed, finite budget agreed before spend",
+          "to": "[GBP total] all-in: people, integration, review and assurance"
+        },
+        {
+          "id": 31900,
+          "from": "SCALE RULE",
+          "to": "KILL / PIVOT"
+        },
+        {
+          "id": 31923,
+          "from": "Scale when quality, control and net value clear the bar",
+          "to": "If rules match outcomes after review effort, keep the simpler route"
+        }
       ]
     },
     {
@@ -3742,7 +3862,7 @@
       "part_number": 25,
       "baseline_number": 25,
       "title": "One blocked home becomes an owned next action",
-      "layout": "native",
+      "layout": "text",
       "notes": "S22 | See it work: one home, one exception, one accountable next step.\r\nTIMING: 45 s for this slide (all builds together) · 22:30-23:15 on the 23:45 narration clock.\r\n\r\nSAY\r\nNow let me show you, rather than tell you. In the next ten minutes, watch three things.\r\n\r\nWatch the evidence conflict find its owner. Watch what the AI drafts, and what only a person can approve. And watch the record keep the next action, so nothing disappears between teams.\r\n\r\nWe confirm the route at preflight: the live exercise, or a recorded walkthrough of the same steps. Either way you will see the same home, the same exception and the same accountable next step.\r\n\r\nSOURCES AND CALCULATIONS\r\nTen-minute demo runbook: routes L and E, preflight checklist, eight-minute core route (E07, E13).\r\n\r\nRELATED ANSWERS: B18 = slide 45. Question index = slide 27.\r\n",
       "revised_notes": [
         "S22 | One blocked home becomes an owned next action",
@@ -3751,90 +3871,53 @@
         "PRESENTATION STATUS: prepared, not rehearsed. Original notes and timing remain baseline evidence; the custom show owns current speech.",
         "TIMING: 45 s for this slide (all builds together) · 22:30-23:15 on the 23:45 narration clock.\r"
       ],
-      "keep_ids": [],
-      "headers": [
-        {
-          "id": 31930,
-          "text": "Evidence and detailed assumptions in speaker notes.",
-          "size": 11,
-          "box": [
-            0.6,
-            6.65,
-            8.9,
-            0.4
-          ]
-        }
-      ],
-      "elements": [
-        {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "One blocked home becomes an owned next action",
-          "size": 30,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "portfolio",
-          "box": [
-            0.6,
-            2.1,
-            12,
-            0.8
-          ],
-          "text": "Portfolio -> one home -> cited evidence -> owned action",
-          "size": 28,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "labels",
-          "box": [
-            0.6,
-            3.35,
-            12,
-            1.0
-          ],
-          "text": "1:50 demonstration. Synthetic data.\nLive or dated evidence is labelled before it is shown.",
-          "size": 25,
-          "color": "173F35"
-        },
-        {
-          "key": "close",
-          "box": [
-            0.6,
-            4.9,
-            12,
-            1.1
-          ],
-          "text": "The home has an owner, evidence and a deadline to check.\nThat is one input to 88 accepted homes/week, not a completed retrofit.",
-          "size": 25,
-          "color": "173F35"
-        }
-      ],
       "sources": [
         "docs/capstone/demo/runbook.md",
         "docs/capstone/source/review-2026-11-27.md",
         "docs/capstone/source/review-2026-12-01.md",
         "docs/capstone/source/review-2026-12-03.md"
+      ],
+      "replacements": [
+        {
+          "id": 31927,
+          "from": "See it work: one home, one exception,",
+          "to": "One blocked home"
+        },
+        {
+          "id": 31927,
+          "from": "one accountable next step.",
+          "to": "becomes an owned next action."
+        },
+        {
+          "id": 31930,
+          "from": "Sources: demo runbook (E07, E13)",
+          "to": "Synthetic demo data. Evidence is labelled live or dated."
+        },
+        {
+          "id": 31960,
+          "from": "Watch the evidence conflict find its owner",
+          "to": "Follow the bottleneck to one home"
+        },
+        {
+          "id": 32002,
+          "from": "Watch what AI drafts, and what only a person can approve",
+          "to": "Read the cited evidence and what AI drafted"
+        },
+        {
+          "id": 32060,
+          "from": "Watch the record keep the next action",
+          "to": "See the owner and next action"
+        },
+        {
+          "id": 32114,
+          "from": "Ten-minute demo",
+          "to": "1:50 demo"
+        },
+        {
+          "id": 37904,
+          "from": "route confirmed at preflight: live exercise or recorded walkthrough",
+          "to": "synthetic data; live or dated evidence labelled before it is shown"
+        }
       ]
     },
     {
@@ -3843,7 +3926,7 @@
       "part_number": 26,
       "baseline_number": 26,
       "title": "Sponsor the pilot; release it only after the control decisions",
-      "layout": "native",
+      "layout": "text",
       "notes": "S23 | More homes ready, with control intact.\r\nTIMING: 30 s for this slide (all builds together) · 23:15-23:45 on the 23:45 narration clock.\r\n\r\nSAY\r\nLet me close where we started. 15,600 homes to lift by 2030, thousands more to keep safe, and a product that runs that programme one accountable decision at a time.\r\n\r\nAgree the validation gate. Name the owners. And let's start the 2030 run.\r\n\r\nThank you.\r\n\r\nSOURCES AND CALCULATIONS\r\nSummary of the forecast and decision slides.\r\n",
       "revised_notes": [
         "S23 | Sponsor the pilot; release it only after the control decisions",
@@ -3857,84 +3940,16 @@
         "docs/capstone/source/review-2026-12-01.md",
         "docs/capstone/source/review-2026-12-03.md"
       ],
-      "keep_ids": [],
-      "headers": [],
-      "elements": [
+      "replacements": [
         {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "FFFFFF",
-          "bold": true
+          "id": 33364,
+          "from": "Agree the validation gate",
+          "to": "Sponsor the pilot"
         },
         {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "Sponsor the pilot; release it only after the control decisions",
-          "size": 30,
-          "color": "FFFFFF",
-          "bold": true
-        },
-        {
-          "key": "north",
-          "box": [
-            0.6,
-            1.95,
-            12,
-            1.05
-          ],
-          "text": "88 accepted homes/week is the programme target.\nThe pilot tests whether bounded AI adds to the shared workflow.",
-          "size": 26,
-          "color": "FFFFFF",
-          "bold": true
-        },
-        {
-          "key": "gates",
-          "box": [
-            0.6,
-            3.2,
-            12,
-            1.5
-          ],
-          "text": "Before pilot activation:\nRelease approval and accountable RAI task owner; monitoring thresholds;\nresidual-risk acceptance; DPO/Legal chat activation; sensor-to-model limits.",
-          "size": 23,
-          "color": "FFFFFF"
-        },
-        {
-          "key": "more",
-          "box": [
-            0.6,
-            5.05,
-            12,
-            0.65
-          ],
-          "text": "Also approve suspension/restart, scheduled Quality scope and download controls.",
-          "size": 20,
-          "color": "FFFFFF"
-        },
-        {
-          "key": "ask",
-          "box": [
-            0.6,
-            5.8,
-            12,
-            0.65
-          ],
-          "text": "Agree pilot parameters. Return on [date] for go / change / stop.",
-          "size": 24,
-          "color": "FFFFFF",
-          "bold": true
+          "id": 33364,
+          "from": "Start the 2030 run",
+          "to": "Return on [date]"
         }
       ]
     },
@@ -4024,99 +4039,8 @@
       "part_number": 28,
       "baseline_number": 28,
       "title": "Choose bounded AI only while it beats workflow and rules",
-      "layout": "native",
+      "layout": "text",
       "notes": "B01 | Why not fix the process and hire more people instead?\r\nQuestion-led appendix answer | Audience: CEO / COO | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nWe should fix the process regardless. Clear ownership, valid evidence and reliable handoffs are prerequisites, not an AI benefit. The proposal separates workflow improvement from incremental AI value through two comparisons. Additional staff or contractor capacity may still be necessary; the demonstrator does not establish the staffing plan. If rules and templates deliver the better accepted-task result, retain them and report the negative AI finding.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Process improvement is the baseline\r\n- AI must beat the same workflow without AI\r\n- Physical delivery capacity still limits throughput\r\n\r\nVISUAL\r\nThree options with explicit trade-offs: manual/process only; workflow + rules; workflow + bounded AI.\r\n\r\nRETURN\r\nReturn to S04 (slide 4), the bottleneck between teams. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE02 | docs/case_study_48_addendum.md | Purpose and Status; Owner-Approved Exercise Baseline; Numerical Targets and Attribution; Subsequent Application Exercise Builds\r\n   Classification: Declared exercise assumptions, subsequent owner directions and proposals\r\n   Supports: One-home story, human boundaries, GBP fixture arithmetic, real AI/SQL/Azure requirement and value hypotheses\r\n   Limit: Not company commitments, formal governance approval or operational outcomes.\r\nE10 | docs/reference/research/company/pilot-measurement-challenge.md | Comparison 1 and Comparison 2; frozen protocol; benefits scorecard and attribution caveat\r\n   Classification: Measurement design and owner-directed modernisation comparison\r\n   Supports: Separate workflow improvement from incremental AI value; accepted handover and net total effort\r\n   Limit: Not an executed comparison, causal proof or numerical benefit.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- Saved time is capacity until Finance confirms a real value destination.\r\n\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history.",
-      "keep_ids": [],
-      "headers": [
-        {
-          "id": 2663,
-          "text": "Compare accepted homes/week, handling effort and rework. Physical delivery capacity remains a constraint.",
-          "size": 11,
-          "box": [
-            0.6,
-            6.65,
-            8.9,
-            0.4
-          ]
-        }
-      ],
-      "elements": [
-        {
-          "key": "eyebrow",
-          "box": [
-            0.6,
-            0.5,
-            6.3,
-            0.32
-          ],
-          "text": "ZAVA FORWARD / THE PRODUCT DECISION",
-          "size": 12,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "title",
-          "box": [
-            0.6,
-            0.9,
-            12.13,
-            0.8
-          ],
-          "text": "Choose bounded AI only while it beats workflow and rules",
-          "size": 30,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "manual",
-          "box": [
-            0.6,
-            2,
-            3.88,
-            2.7
-          ],
-          "text": "PROCESS / MANUAL\nFix ownership.\nAdd staff where needed.\nPeople bridge records\nand teams.",
-          "size": 23,
-          "color": "173F35"
-        },
-        {
-          "key": "rules",
-          "box": [
-            4.75,
-            2,
-            3.8,
-            2.7
-          ],
-          "text": "WORKFLOW + RULES\nShare evidence and next actions.\nUse predictable checks without model calls.",
-          "size": 23,
-          "color": "173F35"
-        },
-        {
-          "key": "ai",
-          "box": [
-            8.9,
-            2,
-            3.88,
-            2.7
-          ],
-          "text": "WORKFLOW + BOUNDED AI\nAdd evidence reading and drafting.\nPeople check consequential outputs.",
-          "size": 23,
-          "color": "173F35"
-        },
-        {
-          "key": "choice",
-          "box": [
-            0.6,
-            5.05,
-            12,
-            1.3
-          ],
-          "text": "Pilot bounded AI against workflow and rules.\nKeep the simpler route if it matches outcomes after review effort.",
-          "size": 25,
-          "color": "173F35",
-          "bold": true
-        }
-      ],
       "sources": [
         "docs/capstone/source/review-2026-12-03.md"
       ],
@@ -4125,6 +4049,28 @@
         "SAY: There are three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that same workflow. I recommend the third for a pilot because language-heavy evidence reading and drafting are plausible bottlenecks. Predictable checks remain rules. Extra surveyor, contractor or review capacity may still be necessary. We compare the same accepted outcomes and count checking and correction effort. If rules and workflow match AI on those outcomes, we keep the simpler route and report the negative AI finding. The software has to earn its place.",
         "SOURCES: docs/capstone/source/review-2026-12-03.md",
         "PRESENTATION STATUS: prepared, not rehearsed. Original notes and timing remain baseline evidence; the custom show owns current speech."
+      ],
+      "replacements": [
+        {
+          "id": 2658,
+          "from": "APPENDIX · B01 · CEO / COO",
+          "to": "THE OPTIONS"
+        },
+        {
+          "id": 2660,
+          "from": "Why not fix the process and hire more people instead?",
+          "to": "Three options. AI must earn its place."
+        },
+        {
+          "id": 17177,
+          "from": "COMPARISON 1 · READY TO RUN",
+          "to": "PILOT COMPARISON 1"
+        },
+        {
+          "id": 17303,
+          "from": "COMPARISON 2 · READY TO RUN",
+          "to": "PILOT COMPARISON 2"
+        }
       ]
     },
     {
@@ -7230,66 +7176,254 @@
           "bold": true
         },
         {
+          "key": "card-tech",
+          "box": [
+            0.6,
+            1.95,
+            3.9,
+            2.0
+          ],
+          "geometry": "rect",
+          "fill": "E8F1ED"
+        },
+        {
           "key": "annual",
           "box": [
-            0.6,
-            1.9,
-            6,
-            0.65
+            0.82,
+            2.12,
+            3.7,
+            0.55
           ],
           "text": "GBP 9.6k-17.9k / year",
-          "size": 32,
-          "color": "173F35",
-          "bold": true
-        },
-        {
-          "key": "annualscope",
-          "box": [
-            0.6,
-            2.65,
-            6,
-            1.6
-          ],
-          "text": "Illustrative technology scenario:\nPlatform GBP 4.3k-12.6k\n+ inference GBP 5.3k\n20 tasks/home/year; 15,600 homes.",
           "size": 22,
-          "color": "173F35"
-        },
-        {
-          "key": "programme",
-          "box": [
-            7,
-            1.9,
-            5.7,
-            1.8
-          ],
-          "text": "GBP 47.4m conditional grant\nGBP 95m works benchmark\nProgramme-wide context.\nBorrowing protection: unmeasured.",
-          "size": 23,
           "color": "173F35",
           "bold": true
         },
         {
-          "key": "threshold",
+          "key": "annual-label",
+          "box": [
+            0.82,
+            2.78,
+            3.5,
+            0.32
+          ],
+          "text": "technology scenario, illustrative",
+          "size": 15,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "annual-scope",
+          "box": [
+            0.82,
+            3.15,
+            3.5,
+            0.7
+          ],
+          "text": "Platform GBP 4.3k-12.6k + inference GBP 5.3k. 20 tasks/home/year, 15,600 homes.",
+          "size": 13,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "card-grant",
+          "box": [
+            4.72,
+            1.95,
+            3.9,
+            2.0
+          ],
+          "geometry": "rect",
+          "fill": "E8F2FB"
+        },
+        {
+          "key": "grant",
+          "box": [
+            4.94,
+            2.1,
+            3.5,
+            0.6
+          ],
+          "text": "GBP 47.4m",
+          "size": 26,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "grant-label",
+          "box": [
+            4.94,
+            2.78,
+            3.5,
+            0.32
+          ],
+          "text": "conditional grant; GBP 95m works",
+          "size": 15,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "grant-scope",
+          "box": [
+            4.94,
+            3.15,
+            3.5,
+            0.7
+          ],
+          "text": "Programme context, not annual return. Borrowing protection: unmeasured.",
+          "size": 13,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "card-claims",
+          "box": [
+            8.84,
+            1.95,
+            3.9,
+            2.0
+          ],
+          "geometry": "rect",
+          "fill": "EFEAF8"
+        },
+        {
+          "key": "claims",
+          "box": [
+            9.06,
+            2.1,
+            3.5,
+            0.6
+          ],
+          "text": "4-6 claims",
+          "size": 26,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "claims-label",
+          "box": [
+            9.06,
+            2.78,
+            3.5,
+            0.32
+          ],
+          "text": "additional successful claims",
+          "size": 15,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "claims-scope",
+          "box": [
+            9.06,
+            3.12,
+            3.6,
+            0.78
+          ],
+          "text": "At GBP 3,041/home, this covers the technology scenario only. No causal grant gain shown.",
+          "size": 13,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "strip-tech",
           "box": [
             0.6,
+            4.3,
             4.4,
-            12,
-            0.9
+            0.75
           ],
-          "text": "At the GBP 3,041/home benchmark, 4-6 additional successful claims\nwould cover this technology scenario only. No causal grant gain is established.",
-          "size": 23,
-          "color": "173F35"
+          "geometry": "roundRect",
+          "fill": "173F35"
+        },
+        {
+          "key": "strip-tech-text",
+          "box": [
+            0.75,
+            4.4,
+            4.1,
+            0.55
+          ],
+          "text": "Technology GBP 9.6k-17.9k a year",
+          "size": 17,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "strip-arrow",
+          "box": [
+            5.15,
+            4.5,
+            0.55,
+            0.35
+          ],
+          "geometry": "rightArrow",
+          "fill": "C98A1B"
+        },
+        {
+          "key": "strip-claims",
+          "box": [
+            5.85,
+            4.3,
+            4.4,
+            0.75
+          ],
+          "geometry": "roundRect",
+          "fill": "FFF1D6"
+        },
+        {
+          "key": "strip-claims-text",
+          "box": [
+            6.0,
+            4.4,
+            4.1,
+            0.55
+          ],
+          "text": "4-6 extra claims x GBP 3,041",
+          "size": 17,
+          "color": "173F35",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr"
+        },
+        {
+          "key": "strip-note",
+          "box": [
+            10.4,
+            4.3,
+            2.35,
+            0.75
+          ],
+          "text": "A scale test, not payback.",
+          "size": 14,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "band",
+          "box": [
+            0.6,
+            5.5,
+            12.13,
+            0.95
+          ],
+          "geometry": "rect",
+          "fill": "173F35"
         },
         {
           "key": "total",
           "box": [
-            0.6,
-            5.55,
-            12,
+            0.85,
+            5.58,
+            11.65,
             0.8
           ],
           "text": "Pilot all-in cost: [GBP total], including people, integration and assurance.\nMeasure claim value and accepted homes/week against workflow without AI.",
-          "size": 22,
-          "color": "173F35"
+          "size": 17,
+          "color": "FFFFFF",
+          "bold": true
         }
       ],
       "sources": [

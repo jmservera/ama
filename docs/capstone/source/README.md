@@ -118,6 +118,11 @@ The native product section includes the new slide. Original `TIMING` lines
 remain source provenance; `CURRENT ROUTE TIMING` adds the operative 45-second
 shift, giving the historical 24:30 reference route. The 15-minute custom show above
 supersedes that plan for this pitch.
+Pitch pages keep their baseline photographs, icons and diagrams: use the `text`
+layout (in-place replacements) wherever the baseline structure fits, and rebuild a
+page natively only with the designed card, arrow and band vocabulary. A cover is
+not a text wall. The presentation tests fail if a text-layout page drops a baseline
+shape or the cover exceeds 30 words.
 Financial graphics/arithmetic are untouched. Explicit index/topic/answer labels
 are incremented without changing fonts, geometry or targets, including cost-page
 footer numbers. Cost notes permit only the existing fixed status/navigation
