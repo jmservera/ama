@@ -18,7 +18,7 @@ A reader new to the project should start with the
 [panel orientation](./panel-orientation.md), a one-page guide to the argument,
 the pages and what is and is not proven.
 
-Use the [current PPTX](../deck/zava-forward-cowork-v2-draft.pptx) and
+Use the [current PPTX](../deck/zava-forward.pptx) and
 [PDF](../deck/zava-forward.pdf),
 [generated main-route notes](./speaker-script.md),
 [generated appendix answers](./questions-and-answers.md) and

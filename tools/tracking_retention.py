@@ -26,9 +26,9 @@ MANIFEST = "docs/reference/resources/tracking-retention-manifest.json"
 EXPECTED_BYTES = 26_219_104
 ARCHIVE_BASE = Path.home() / ".local/share/ama/tracking-archives"
 CANONICAL = {
-    "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx":
+    "docs/capstone/deck/zava-forward.pptx":
         "39659a3ad9974f802a8418177a9ca0ca8daf7478e71cd82d04cd7677d9ad2cc0",
-    "docs/capstone/deck/zava-forward-cowork-v2-draft.pdf":
+    "docs/capstone/deck/zava-forward.pdf":
         "b816f3f2282ffad4e0afd41cc39ba76a6871bc62c2292c5a62129a4864bd9a9c",
 }
 

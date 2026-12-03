@@ -38,7 +38,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_persona_page_uses_pictures_and_stays_light(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         page = deck.slides[page_of("S24") - 1]
         names = [shape.name for shape in page.shapes]
         number = page_of("S24")
@@ -56,7 +56,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_models_follow_the_deployments_and_gpt_6_judges_only(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         allowed = {page_of("S28"), page_of("B31")}
         notes_allowed = allowed | {page_of("S25")}
         for number, slide in enumerate(deck.slides, 1):
@@ -76,7 +76,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_objective_is_not_called_a_forecast(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         for number in (page_of("S05"), page_of("S05") + 1):
             slide = deck.slides[number - 1]
             text = "\n".join(s.text_frame.text for s in slide.shapes if s.has_text_frame)
@@ -143,7 +143,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         from pptx import Presentation
 
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         route = manifest["presentation_route"]
         codes = [step["code"] for step in route["steps"]]
         pages = {slide["code"]: slide["number"] for slide in manifest["slides"]}
@@ -182,7 +182,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_visible_copy_and_notes_are_clean_and_use_one_clock_in_gbp(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         fragment = re.compile(
             r"(?:,\s*,)|\bPRs?\s*[,.]|\bPR\s{2,}|Detail:\s*\.|Plan\s*[,.]\s*$|\bPortal:\s*assess\s*\.|\(assessment\)"
             r"|\b(?:E\d{2}|S\d{2}[A-Z]?|B\d{2}|FR-?\d{3}|OQ-\d+|NFR-\d+)\b|#\d+"
@@ -207,7 +207,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_spoken_gbp_in_notes_matches_the_slides_and_index_links_resolve(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
 
         def notes(number: int) -> str:
             return deck.slides[number - 1].notes_slide.notes_text_frame.text.replace("\r", "")
@@ -226,7 +226,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             self.assertNotIn("about about", notes(number))
         import zipfile
 
-        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx") as archive:
+        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward.pptx") as archive:
             rels = archive.read("ppt/slides/_rels/slide27.xml.rels").decode()
             page = archive.read("ppt/slides/slide27.xml").decode()
         for part in (61, 62, 64):
@@ -240,7 +240,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
 
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
         baseline = Presentation(CAPSTONE / "source/baseline.pptx")
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         restored = [
             slide for slide in manifest["slides"] if slide["layout"] == "text"
         ]
@@ -275,7 +275,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
         legal = next(slide for slide in manifest["slides"] if slide["code"] == "S03")
         commenced = "Phase 2 commenced on 30 November 2026"
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         visible = " ".join(
             s.text for s in deck.slides[legal["number"] - 1].shapes if s.has_text_frame
         )
@@ -294,7 +294,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_product_argument_is_visible_in_the_delivered_hook_and_pilot_ask(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
 
         def copy(number: int) -> str:
             return "\n".join(
@@ -416,7 +416,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             "S17": ("UK GDPR", "retention", "rights", "Legal/DPO approval", "Named human checks evidence"),
         }
         with zipfile.ZipFile(
-            CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx"
+            CAPSTONE / "deck/zava-forward.pptx"
         ) as deck:
             for code, phrases in expected.items():
                 self.assertIn(code, spoken)
@@ -454,7 +454,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         copy = "\n".join(
             shape.text
             for shape in Presentation(
-                CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx"
+                CAPSTONE / "deck/zava-forward.pptx"
             )
             .slides[cost_page]
             .shapes
@@ -608,7 +608,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
         }
         with zipfile.ZipFile(
-            CAPSTONE / "deck" / "zava-forward-cowork-v2-draft.pptx"
+            CAPSTONE / "deck" / "zava-forward.pptx"
         ) as archive:
             presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
             children = [node.tag for node in presentation]
@@ -675,7 +675,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
             "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
         }
-        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx") as z:
+        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward.pptx") as z:
             presentation = ET.fromstring(z.read("ppt/presentation.xml"))
             targets = {
                 node.attrib["Id"]: node.attrib["Target"]
@@ -709,7 +709,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         with (
             zipfile.ZipFile(CAPSTONE / "source/baseline.pptx") as before,
             zipfile.ZipFile(
-                CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx"
+                CAPSTONE / "deck/zava-forward.pptx"
             ) as after,
         ):
             old = ET.fromstring(before.read("ppt/slides/slide6.xml"))
@@ -743,7 +743,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_progress_counts_use_a_single_line_native_grid(self) -> None:
         from pptx import Presentation
 
-        page = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx").slides[
+        page = Presentation(CAPSTONE / "deck/zava-forward.pptx").slides[
             page_of("S06") - 1
         ]
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
@@ -787,7 +787,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_cost_page_names_services_and_forecasts_without_unknown(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
 
         def visible(code: str) -> str:
             return "\n".join(
@@ -813,7 +813,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             for step in manifest["presentation_route"]["steps"]
         }
         slides = {slide["code"]: slide for slide in manifest["slides"]}
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         self.assertIn("S13", spoken)
         for code in ("S06", "S19"):
             self.assertIn(code, spoken)
@@ -888,7 +888,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             encoding="utf-8"
         )
         with zipfile.ZipFile(
-            CAPSTONE / "deck" / "zava-forward-cowork-v2-draft.pptx"
+            CAPSTONE / "deck" / "zava-forward.pptx"
         ) as archive:
             for code, topic in (("B03", "S08"), ("B06", "S12"), ("B13", "S19")):
                 with self.subTest(code=code):
@@ -940,7 +940,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         from pptx import Presentation
 
         deck = Presentation(
-            str(CAPSTONE / "deck" / "zava-forward-cowork-v2-draft.pptx")
+            str(CAPSTONE / "deck" / "zava-forward.pptx")
         )
 
         def text(number: int) -> str:

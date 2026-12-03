@@ -57,7 +57,7 @@ read model; otherwise use the count-free route. No aggregate has been invented.
 | Work | Current material |
 | --- | --- |
 | Orient a reader, such as a panellist | [Panel orientation](./pitch/panel-orientation.md): argument, pitch blocks, depth by topic, what is built and what is not |
-| Present or review | [PowerPoint](./deck/zava-forward-cowork-v2-draft.pptx) and [matching PDF](./deck/zava-forward.pdf) |
+| Present or review | [PowerPoint](./deck/zava-forward.pptx) and [matching PDF](./deck/zava-forward.pdf) |
 | Edit and rebuild | [Source guide](./source/README.md), [65-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
 | Find image inputs and provenance | [Asset catalog](./source/assets/catalog.json), [retained media](./source/assets/media/) and [official Fabric/Power BI sources](./source/assets/official/README.md) |
 | Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) |

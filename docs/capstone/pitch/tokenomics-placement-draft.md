@@ -19,7 +19,7 @@ criteria 1 and 4 below; criteria 2 and 3 remain open.
 The deck has moved since the
 [2026-10-22 brief](../history/tokenomics-pitch-brief.md) was written. The
 current candidate is the 55-slide
-[Cowork v2 deck](../deck/zava-forward-cowork-v2-draft.pptx), generated notes
+[Cowork v2 deck](../deck/zava-forward.pptx), generated notes
 list a 23:45 narration route inside a 30-minute slot, and the issue text still
 refers to slide 16 and a 15-minute route. The owner should confirm which
 format applies to the capstone before timing is judged.

@@ -16,7 +16,7 @@ Branch `docs/capstone-cowork-story` was reused. Staged and unstaged changes
 were preserved. No stash, reset, branch switch, commit, push, deployment,
 inference, issue update or spending activation was performed.
 
-Inputs: the current `docs/capstone/deck/zava-forward-cowork-v2-draft.pptx`,
+Inputs: the current `docs/capstone/deck/zava-forward.pptx`,
 the six-page map in `COWORK-BRIEF.md`, and the recovered calculations in
 `evidence/ai-cost-evidence.md`. The 18-slide source inventory and older YAML
 decks were not used to reconstruct the 54-slide deck.
@@ -105,7 +105,7 @@ candidate presentation and does not quit the user's PowerPoint application.
 
 ## Delivered Files
 
-* `docs/capstone/deck/zava-forward-cowork-v2-draft.pptx`
+* `docs/capstone/deck/zava-forward.pptx`
   SHA-256 `39659a3ad9974f802a8418177a9ca0ca8daf7478e71cd82d04cd7677d9ad2cc0`
 * `docs/capstone/deck/zava-forward.pdf`
   SHA-256 `b816f3f2282ffad4e0afd41cc39ba76a6871bc62c2292c5a62129a4864bd9a9c`

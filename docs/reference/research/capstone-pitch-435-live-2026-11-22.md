@@ -8,7 +8,7 @@ Scope: synthetic demo, desktop only, documentation only. Owner decisions of 2026
 
 ## Observations (2026-11-22)
 
-* `python-pptx` read of [the v2 deck](../../capstone/deck/zava-forward-cowork-v2-draft.pptx): 55 slides, last changed by commit 05e94d3036. Slide 16 is "Adopt without a big-bang replacement." (S14, adoption, not Tokenomics). Slide 22 is "Model inference. Measure accepted value." (S18; footer "E21: assumed workload; secondary price, 23 Oct 2026, not current verified price. E19: usage only. E05: controls coded; #435 not accepted."). Slide 53 is B25 (CFO card, "no saving, payback or full-project price established") and slide 55 is B27.
+* `python-pptx` read of [the v2 deck](../../capstone/deck/zava-forward.pptx): 55 slides, last changed by commit 05e94d3036. Slide 16 is "Adopt without a big-bang replacement." (S14, adoption, not Tokenomics). Slide 22 is "Model inference. Measure accepted value." (S18; footer "E21: assumed workload; secondary price, 23 Oct 2026, not current verified price. E19: usage only. E05: controls coded; #435 not accepted."). Slide 53 is B25 (CFO card, "no saving, payback or full-project price established") and slide 55 is B27.
 * `az containerapp show -g ama -n ca-cutover-test-demo-api` (existing login, read-only): provisioning `Succeeded`, running status `Running`, latest revision `ca-cutover-test-demo-api--0000053`. This shows the demo API is up; it adds no Tokenomics evidence. Raw output is not retained beyond these values.
 * #432 batch records in [evaluation/heldout-batch-432-live-2026-11-18](./evaluation/heldout-batch-432-live-2026-11-18/): `authorization.json`, `report-live.json` (12 calls, USD 0.000744 at list price, 2,522 tokens).
 

@@ -446,7 +446,7 @@ minimum text, and CxO approximately 12.0; the selected core directs readers
 to the full-size editable technical detail and main page 13.
 
 The final delivery is
-[PPTX](../deck/zava-forward-cowork-v2-draft.pptx) plus
+[PPTX](../deck/zava-forward.pptx) plus
 [PDF](../deck/zava-forward.pdf), regenerated
 [speaker notes](../pitch/speaker-script.md) and
 [27 answers](../pitch/questions-and-answers.md), with

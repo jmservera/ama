@@ -8,7 +8,7 @@ Scope: synthetic demo, desktop only. Owner decision 2026-11-25: add the Tokenomi
 
 ## What changed
 
-* [The delivered deck](../../capstone/deck/zava-forward-cowork-v2-draft.pptx) now has 56 slides. Page 56 is appendix card B28, "What does an accepted proposal cost?", cloned from the B27 card structure. It states the unit (cost per accepted outcome above a quality floor, a proposal), the measured held-out batch (12 synthetic proposals, 2,522 tokens, usage only, #432, 2026-11-18), the gap (no price, no saving, no accepted-proposal count) and what is not claimed. Sources are the [Q&A brief](../../capstone/tokenomics-qa-brief.md) and the [#432 note](./ai-heldout-batch-432-live-2026-11-18.md).
+* [The delivered deck](../../capstone/deck/zava-forward.pptx) now has 56 slides. Page 56 is appendix card B28, "What does an accepted proposal cost?", cloned from the B27 card structure. It states the unit (cost per accepted outcome above a quality floor, a proposal), the measured held-out batch (12 synthetic proposals, 2,522 tokens, usage only, #432, 2026-11-18), the gap (no price, no saving, no accepted-proposal count) and what is not claimed. Sources are the [Q&A brief](../../capstone/tokenomics-qa-brief.md) and the [#432 note](./ai-heldout-batch-432-live-2026-11-18.md).
 * Placement: appended as page 56 so no existing page number or cross-reference moves. The S18 (page 22) notes now list B28 under related answers. B28 buttons: Topic jumps to slide 22, Return to caller jumps to the index (slide 28), as B27 does.
 * [The PDF](../../capstone/deck/zava-forward.pdf) was regenerated with LibreOffice from the edited deck (56 pages).
 

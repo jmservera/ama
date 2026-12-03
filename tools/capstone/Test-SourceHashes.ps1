@@ -58,7 +58,7 @@ if (-not $SemanticOnly) {
     }
     $Convention = 'SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.'
     if ($Receipt.source_verification.source_hash_convention -cne $Convention) { throw 'Receipt hash convention mismatch' }
-    $Delivery = Join-Path $RepoRoot 'docs/capstone/deck/zava-forward-cowork-v2-draft.pptx'
+    $Delivery = Join-Path $RepoRoot 'docs/capstone/deck/zava-forward.pptx'
     if ((Get-FileHash $Delivery -Algorithm SHA256).Hash.ToLowerInvariant() -cne $Receipt.package.candidate_sha256) {
         throw 'Receipt delivery hash mismatch'
     }

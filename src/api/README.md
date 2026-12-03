@@ -325,7 +325,7 @@ missing-browser fallback or passing skipped integration is permitted.
 ## Compact case journey (#552)
 
 The six workflow steps retain text labels and status words alongside the exact
-icons from slide 4 of `docs/capstone/deck/zava-forward-cowork-v2-draft.pptx`.
+icons from slide 3 of `docs/capstone/deck/zava-forward.pptx`.
 The local `web/journey-icons/` PNGs are byte-exact extracts: survey image11,
 assessment image6, funding image12, resident image13, contractor image14 and
 quality image15. A regression checks those bytes against the tracked deck.

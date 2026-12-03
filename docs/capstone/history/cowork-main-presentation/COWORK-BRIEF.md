@@ -28,7 +28,7 @@ approval of spending.
 
 ## Current v2 Revision Direction (2026-10-23)
 
-The owner-selected [54-slide v2 deck](../../deck/zava-forward-cowork-v2-draft.pptx)
+The owner-selected [54-slide v2 deck](../../deck/zava-forward.pptx)
 is the current presentation, not the original 18-slide authoring inventory
 below. Preserve its visual language, main-route timing and appendix navigation.
 Integrate these owner-requested refinements without claiming delivery:
@@ -114,7 +114,7 @@ Before accepting any rebuilt PPTX, run this from the repository root:
 
 ```bash
 .venv/bin/python docs/capstone/pitch/cowork-main-presentation/build_assets.py \
-  --check-only --check-pptx docs/capstone/deck/zava-forward-cowork-v2-draft.pptx
+  --check-only --check-pptx docs/capstone/deck/zava-forward.pptx
 .venv/bin/python -m pytest docs/capstone/pitch/cowork-main-presentation/test_build_assets.py -q
 ```
 

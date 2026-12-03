@@ -618,7 +618,7 @@ if ($MyInvocation.InvocationName -ne '.') {
         $Ancestor = [IO.Path]::GetDirectoryName($Ancestor)
     }
     [void][IO.Directory]::CreateDirectory($Output)
-    $InputPath = Join-Path $RepoRoot 'docs/capstone/deck/zava-forward-cowork-v2-draft.pptx'
+    $InputPath = Join-Path $RepoRoot 'docs/capstone/deck/zava-forward.pptx'
     if ($SourcePath) { $InputPath = (Resolve-Path -LiteralPath $SourcePath).ProviderPath }
     $ExpectedHash = '39659a3ad9974f802a8418177a9ca0ca8daf7478e71cd82d04cd7677d9ad2cc0'
     if ((Get-FileHash $InputPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $ExpectedHash) { throw 'Source SHA256 mismatch; refusing a different native deck' }

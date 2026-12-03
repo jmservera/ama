@@ -91,7 +91,7 @@ raising any assistant's autonomy.
 
 | What | Where |
 | --- | --- |
-| The deck | [PDF](../deck/zava-forward.pdf) and [PowerPoint](../deck/zava-forward-cowork-v2-draft.pptx), same page order |
+| The deck | [PDF](../deck/zava-forward.pdf) and [PowerPoint](../deck/zava-forward.pptx), same page order |
 | What I will say, page by page, with timings | [Speaker script](./speaker-script.md) |
 | Answers to the likely questions, with evidence | [Question bank](./questions-and-answers.md) |
 | How the demo runs and what to do if it breaks | [Demo runbook](../demo/runbook.md) |

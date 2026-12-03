@@ -8,7 +8,7 @@ ms.topic: reference
 
 ## Start Here
 
-Use the [current 54-slide PowerPoint](./deck/zava-forward-cowork-v2-draft.pptx)
+Use the [current 54-slide PowerPoint](./deck/zava-forward.pptx)
 and [matching PDF](./deck/zava-forward.pdf) for the capstone.
 They are review drafts, not proof of rehearsal, product acceptance or measured
 benefits. The historical routes below are evidence, not competing current decks.
@@ -61,7 +61,7 @@ as the capstone scoring candidate on 2026-10-23. Its original v2 PDF, contact
 sheet and both build handoffs are retained there. V1 exports, preview ZIPs
 and the original protected binary are described in those handoffs but are
 not retained in this checkout. The selected scoring path is
-`docs/capstone/deck/zava-forward-cowork-v2-draft.pptx`; an approved unencrypted
+`docs/capstone/deck/zava-forward.pptx`; an approved unencrypted
 v2 export is now supplied at that path. The scorer's actual extractor reads
 54 slides and 54 speaker-note blocks, including the final slide-39 wording
 recorded by Cowork. The earlier protected source is retained as history.

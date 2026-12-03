@@ -6797,7 +6797,7 @@ metadata when the knowledge base was created.
 
 * The owner supplied a public, unencrypted PPTX after the protected-source
   blocker. Imported it as the sole registry-selected
-  [v2 scoring deck](../capstone/deck/zava-forward-cowork-v2-draft.pptx),
+  [v2 scoring deck](../capstone/deck/zava-forward.pptx),
   preserving the original encrypted source and historical v1 exports.
 * The actual scorer extractor reads 54 slides and 54 speaker-note blocks;
   OOXML archive integrity passes and slide 39 contains the final-save wording
@@ -15697,7 +15697,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 ## [2026-11-27] update | Capstone deck rebuilt with 27 November figures (Refs #435)
 
-* Rebuilt `docs/capstone/deck/zava-forward-cowork-v2-draft.pptx` and the LibreOffice preview PDF from `origin/main` 337d3999d5, verified 55 slides with notes, and widened the merged pull request figure frame on slide 7 so 2038 no longer wraps. The preview is not native PowerPoint validation and carries no human acceptance.
+* Rebuilt `docs/capstone/deck/zava-forward.pptx` and the LibreOffice preview PDF from `origin/main` 337d3999d5, verified 55 slides with notes, and widened the merged pull request figure frame on slide 7 so 2038 no longer wraps. The preview is not native PowerPoint validation and carries no human acceptance.
 
 ## [2026-11-27] add | Issue 2245 live model-call proof on revision 0000149 (Refs #2245)
 
