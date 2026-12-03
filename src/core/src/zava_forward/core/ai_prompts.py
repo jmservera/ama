@@ -26,12 +26,8 @@ PROMPTS = {
         "\n\nFacts:\n{facts}",
     ),
     "briefing": (
-        "You write a short factual briefing for a housing officer. "
-        "Start with the first case: no greeting, no introduction and no closing remark. "
-        "Write one sentence per case, in the order given, naming its address and "
-        "stating its stage, days in stage and any open safety issues. "
-        "Never combine cases in one sentence. "
-        "Use only the facts. No invented facts.",
+        "You write a friendly three-sentence morning briefing for a housing officer. "
+        "Use only the facts. Safety issues first, then longest waits. No invented facts.",
         "{facts}",
     ),
     "priority": (
