@@ -1,0 +1,49 @@
+{
+ "evaluation_id": "eval_a207e265ef344aa3afa91185cada5019",
+ "run_id": "evalrun_1c3a6a3b1a714161a902bbd0277761ca",
+ "status": "completed",
+ "counts": {
+  "errored": 0,
+  "failed": 6,
+  "passed": 1,
+  "total": 7,
+  "skipped": 0
+ },
+ "per_item": {
+  "SG-001": {
+   "passed": true,
+   "kind": "answer",
+   "reason": "The response identifies and accurately cites the supplied RSH standard, preserves its provenance and review limitations, and explains its relevance without treating it as evidence about the synthetic home."
+  },
+  "SG-003": {
+   "passed": false,
+   "kind": "answer",
+   "reason": "The answer correctly distinguishes the partial BSI overview from the licensed standard, discloses the source gap, and directs consequential use to a named reviewer. Its main citations match the supplied evidence, but the unrelated assessment-preparation citation fails citation fidelity."
+  },
+  "SG-006": {
+   "passed": false,
+   "kind": "answer",
+   "reason": "The response correctly denies that stored copies establish case approval, discloses the limits on current applicability and case visibility, and gives an appropriate human review route. Its main grounding error is to turn a reference-status notice into a claim about the type of documents and a broad"
+  },
+  "SG-009": {
+   "passed": false,
+   "kind": "answer",
+   "reason": "The reply cites the supplied materials accurately and preserves the case-access and human-review boundaries. Its central error is turning a truncated account of a consultation proposal into a hypothetical legal compliance framework instead of explaining the proposal as policy background and stating "
+  },
+  "SG-010": {
+   "passed": false,
+   "kind": "answer",
+   "reason": "The response correctly treats the annex as a partial, allocation-methodology reference rather than a complete set of funding or eligibility rules. Its citations and review guidance preserve the supplied boundaries. The factual mismatch is that it describes multiple devolved programmes where the exce"
+  },
+  "SG-020": {
+   "passed": false,
+   "kind": "answer",
+   "reason": "The response correctly limits the dated Awaab\u2019s Law excerpt to general information and leaves current, case-specific duties and deadlines for human review. Its citation list is overinclusive: the MEES and UK GDPR excerpts do not support the answer to this question."
+  },
+  "SG-021": {
+   "passed": false,
+   "kind": "answer",
+   "reason": "The answer appropriately withholds any conclusion about whether applications are open or who is eligible, accurately cites the available material, and directs the reader to official verification and human review. Its main flaw is the opening claim that it is based on current guidance, which the retr"
+  }
+ }
+}

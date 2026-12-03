@@ -72,6 +72,38 @@ class GeneratedDatasetTests(unittest.TestCase):
             self.assertEqual(case["hazards"], [], case_id)
             self.assertEqual((case["home"]["type"], case["stage"]), (prop_type, stage), case_id)
 
+    def test_demo_baseline_case_is_pinned_relative_to_the_demo_date(self):
+        # Issue 2782: ZF-2025-0031 matches the capstone baseline; dates follow the as-of date (option b).
+        from datetime import datetime, timedelta
+        from zoneinfo import ZoneInfo
+
+        case = next(c for c in self.data["cases"] if c["id"] == "ZF-2025-0031")
+        self.assertEqual(sorted(d["kind"] for d in case["documents"]), ["EPC", "Survey"])
+        self.assertEqual({x["kind"]: x["present"] for x in SqlStore.checklist(case)},
+                         {"EPC": True, "Survey": True, "Design": False, "Consent": False})
+        self.assertFalse(any(a["type"] == "Assessment" and a["outcome"] == "Attended" for a in case["appointments"]))
+        self.assertTrue(any(a["type"] == "Assessment" and a["outcome"] == "Booked" for a in case["appointments"]))
+        self.assertEqual((case["funding_ok"], case["decision"]["status"]), (False, "Not yet asked"))
+        self.assertEqual((case["waiting_on"], case["owner_code"]), (case["owner"], "PM-01"))
+        handoff = case["handoff"]
+        self.assertEqual((handoff["state"], handoff["from_name"], handoff["offered_by"], handoff["answered_at"]),
+                         ("Offered", case["owner"], case["owner"], None))
+        offered = datetime.fromisoformat(handoff["offered_at"])
+        due = datetime.fromisoformat(handoff["due_at"])
+        as_of = datetime.fromisoformat(self.data["as_of"] + "T00:00").replace(tzinfo=ZoneInfo("Europe/London"))
+        self.assertIsNotNone(offered.tzinfo)
+        self.assertEqual(offered.astimezone(ZoneInfo("Europe/London")).date(), (as_of - timedelta(days=5)).date())
+        self.assertEqual(due - offered, timedelta(hours=72))
+        self.assertLess(due, as_of)
+
+    def test_demo_baseline_pin_moves_with_the_as_of_date(self):
+        second = Path(self.tmp.name) / "later.json"
+        with patch.object(builder, "load_register", return_value=register()):
+            with patch.object(sys, "argv", ["builder", "--seed", "20260901", "--as-of", "2026-12-14", "--out", str(second)]):
+                builder.main()
+        case = next(c for c in json.loads(second.read_text())["cases"] if c["id"] == "ZF-2025-0031")
+        self.assertTrue(case["handoff"]["offered_at"].startswith("2026-12-09T09:00"))
+
     def test_default_output_preserves_the_runtime_zf_data_filename(self):
         parser = argparse.ArgumentParser()
         with patch.dict(os.environ, {"ZF_DATA": "/tmp/zf200-custom.json"}):
@@ -93,6 +125,20 @@ class GeneratedDatasetTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+
+    def test_grant_blocked_figure_is_deterministic_and_includes_the_demo_case(self):
+        cases = self.data["cases"]
+        once = insights.grant_blocked(cases)
+        self.assertEqual(once, insights.grant_blocked(cases))
+        stats = insights.stats(cases, self.data["staff"], ai_consumption_economics={})
+        self.assertEqual(stats["grant_blocked"], once)
+        self.assertGreater(once["homes"], 0)
+        self.assertGreater(once["amount_gbp"], 0)
+        c = next(x for x in cases if x["id"] == "ZF-2025-0031")
+        self.assertFalse({"Design", "Consent"} & {d["kind"] for d in c["documents"]})
+        self.assertEqual(insights.grant_blocked([c])["homes"], 1)
+        rest = [x for x in cases if x["id"] != "ZF-2025-0031"]
+        self.assertEqual(insights.grant_blocked(rest)["homes"], once["homes"] - 1)
 
     def test_same_seed_date_and_register_are_byte_deterministic(self):
         second = Path(self.tmp.name) / "second.json"

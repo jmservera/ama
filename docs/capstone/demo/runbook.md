@@ -7,6 +7,9 @@ ms.topic: how-to
 
 ## Outcome And Timing
 
+The required starting values for every checked case, the sensor cohort and the
+AI release are in the [demo baseline](./demo-baseline.md).
+
 Follow an employee deciding which home needs attention, finding its missing
 evidence and preparing the next action. Then show how the resident controls
 data use and how the contractor receives a narrower view of the work.
@@ -462,6 +465,7 @@ details into chat.
 | 4 | Chat, skill quality-evidence | `What does Awaab's Law require for damp and mould?` | A model answer (Model calls: 1, a token count and the model label) citing the Awaab's Law regulations and Phase 1 guidance among its sources. Click Read saved document on one of them. If the model call is not admitted, show the withheld or rules notice and say so |
 | 5 | Same chat, any skill | `What are the gaps in the documents and what compliance rules are we not fulfilling?` | Wording that names gaps and documents triggers the gap-check path (source decision-gap-check): missing items with probabilities and sources, unapproved. It lists gaps; it does not decide that a rule is satisfied or breached. Legal interpretation stays with a named human |
 | 6 | Account menu, AI observability, then Foundry | Open the conversation | The same turns with selected specialist, spans, duration, outcome and available tokens. Missing fields are unknown, not zero |
+| 7 | Case, resident tab (issue 2771) | As Aadi, choose Draft with AI, read the draft, edit one sentence, then click Send Email | The draft uses the case facts: what we need to do, what the resident may provide, what to have ready for the contractor. Send opens a new tab on `https://outlook.cloud.microsoft.com/mail/deeplink/compose?to=...&subject=...&body=...` (URL-encoded) with the edited text. Aadi reviews and sends from Outlook; the application never sends. Issue 2771 was open on 2026-12-03 and the feature is not in the deployed image, so run this beat only after it is deployed and checked; otherwise skip it and say so |
 
 The shorter wording `What are the gaps and what compliance rules are we not
 fulfilling?` does not name documents, so the gap path may not trigger. Use the
@@ -1122,6 +1126,44 @@ The planned timings have not been validated by a rehearsal.
   or activated by this documentation change.
 * Keep unavailable states and the accessible manual route ready. Do not use
   colour as the sole explanation of an alert, answer origin or approval state.
+
+## Reset and check
+
+Use this before every rehearsal and again at 09:00 UTC on 14 December 2026 (the
+panel is 10:30 CET). Required values are in the [demo baseline](demo-baseline.md).
+Synthetic data and the demo profile only; log case ids and counts, never names,
+documents or credentials.
+
+Owner decisions of 2026-12-03:
+
+* The `assistant_events` prune is approved: run the reset with `--prune-retry-events`. The script reports it as unsupported today and deletes nothing, so until it is extended the rows stay and the count may only grow.
+* Time-dependent values are seeded relative to the demo date (option b), 14 December 2026, not to the day the seed runs.
+* Demo release `DEMO-PROFILE-RELEASE-2701` is never re-issued by the reset. A person issues a new record with a named approver if the old one does not cover the panel.
+
+Commands, from the repository root, with the `src/core` and `src/agents`
+distributions installed:
+
+```bash
+python3 scripts/demo/demo_session.py            # saves a 0600 session cookie
+export ZF_DEPLOYMENT_PROFILE=demo ZF_AZURE_RESOURCE_GROUP=ama
+make demo-check                                  # read-only; python3 scripts/demo/check_demo_baseline.py
+make demo-reset ARGS="--prune-retry-events"      # dry run, prints the report
+make demo-reset APPLY=1 ARGS="--prune-retry-events --out ~/demo-reset-run"   # coordinator only
+```
+
+Run the check first, then the dry run, and apply only when the dry run lists
+changes you expect. Apply writes `before.json`, `after.json` and `report.md`
+and is idempotent. Run the check again after an apply and keep both outputs.
+
+Reading the report:
+
+* Each check is PASS, FAIL, BLOCKED or NOT RUN. FAIL means a value was read and differs from the baseline; BLOCKED means it cannot be read from here (for example the sensor control expiry and the release expiry, which no staff read exposes); NOT RUN means it was switched off.
+* The check exits 0 only when every required check passes. The reset exits 0 when the baseline is met, 1 on drift in a dry run or check, 2 when it refuses to run and 3 when an apply left manual items.
+* The reset itself rejects unreviewed AI proposals on ZF-2025-0031 and ZF-2025-0029 with the reason `demo reset`. Everything else in its Manual rows needs the repository tools with the SQL principal: `demo_document_seed`, `demo_consent_mix` and `demo_handoff_due_seed`.
+* Do not present while any required check is FAIL or BLOCKED without saying so. A busy message during a deploy is the fail-closed answer; wait rather than retry.
+
+The dated result of the first full cycle is in the
+[baseline report](baseline-fix-2026-12-03.md).
 
 ## Live Preflight
 

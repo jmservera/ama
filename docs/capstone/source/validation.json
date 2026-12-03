@@ -440,7 +440,7 @@
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
     "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
     "candidate_sha256": "671bd5f0373813cab46db4f8cb81f137e6160595100bf5d9e5d50d7decfbd238",
-    "pdf_sha256": "b7a54482faa1575b8d5e9a81c5fed6f6bdc6266ed19fbaaa7c6efb8881aaacb0",
+    "pdf_sha256": "b092e1432ec3ce8c53e2a0d08b41912b796bc40f5bb42217c2a9d769b38e91c2",
     "pages": 64,
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
     "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
@@ -451,8 +451,8 @@
     "human_acceptance": false
   },
   "pitch": {
-    "runbook_sha256": "711bf68ab1f77f35d424c338cf6dab423408a3f731cbee68b80fdf24de595e30",
-    "script_sha256": "4bb09dab108d0c275e7a542c15b435fb820f241b2d85da77d49dddb9740f9692",
+    "runbook_sha256": "2e98292315d64534cd812d8a4674147abb6405f9b8e36908627010fd1c1aa696",
+    "script_sha256": "7149bc9a443687ee91653c1d26b60121dc6c006fcf750e8813234eafc91b3f96",
     "question_bank_sha256": "aee3c46908167b3775645dfccd5c69190b20d82e9c34a1575fad2c2682d4dd17",
     "route_name": "Demo-first pitch",
     "physical_pages": [

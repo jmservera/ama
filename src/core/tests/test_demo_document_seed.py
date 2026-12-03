@@ -107,5 +107,69 @@ class DemoDocumentSeed(unittest.TestCase):
                 self.store.docstore.get(cid, did)
 
 
+class BaselineCase(unittest.TestCase):
+    """ZF-2025-0031 keeps Design and Consent as Need whatever its position (Refs #2782)."""
+
+    def setUp(self) -> None:
+        data = build()
+        base = _dataset.case(seed.BASELINE_CASE)  # type: ignore[no-untyped-call]
+        base["owner"] = OWNER
+        data["cases"] = [base] + data["cases"]  # position 0 would otherwise get all four files
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        path = Path(self.tmp.name) / "zavaforward.json"
+        path.write_text(json.dumps(data))
+        self.store = Store(
+            str(path),
+            os.path.join(self.tmp.name, "live.json"),
+            os.path.join(self.tmp.name, "audit.jsonl"),
+        )
+
+    def seeded(self, cid: str) -> list[dict[str, Any]]:
+        return [d for d in self.store.cases[cid]["documents"] if seed.MARK in d]
+
+    def kinds(self) -> list[str]:
+        return sorted(d["kind"] for d in self.seeded(seed.BASELINE_CASE))
+
+    def test_baseline_case_stores_epc_and_survey_only(self) -> None:
+        seed.run(self.store, apply=True)
+        self.assertEqual(self.kinds(), ["EPC", "Survey"])
+        checklist = {
+            x["kind"]: x["present"] for x in Store.checklist(self.store.cases[seed.BASELINE_CASE])
+        }
+        self.assertEqual(
+            checklist, {"EPC": True, "Survey": True, "Design": False, "Consent": False}
+        )
+
+    def test_repair_removes_only_seeded_design_and_consent(self) -> None:
+        case = self.store.cases[seed.BASELINE_CASE]
+        seed.run(self.store, apply=True)
+        for kind in seed.BASELINE_MISSING:
+            did = f"stale-{kind}"
+            self.store.docstore.put(seed.BASELINE_CASE, did, b"x", "text/plain")
+            case["documents"].append({"id": did, "kind": kind, "name": "x.txt", seed.MARK: {}})
+        own = {"id": "own", "kind": "Design", "name": "own.txt", "generated": False}
+        case["documents"].append(own)
+        result = seed.repair_baseline(self.store)
+        self.assertEqual(result["files_removed"], 2)
+        self.assertEqual(self.kinds(), ["EPC", "Survey"])
+        self.assertIn(own, case["documents"])
+        self.assertEqual(seed.repair_baseline(self.store)["files_removed"], 0)
+
+    def test_repair_pins_waiting_on_to_the_owner_once_and_audits(self) -> None:
+        case = self.store.cases[seed.BASELINE_CASE]
+        case["owner"], case["waiting_on"] = OWNER, "Helen Marsden"
+        result = seed.repair_baseline(self.store)
+        self.assertTrue(result["waiting_on_pinned"])
+        self.assertEqual(case["waiting_on"], OWNER)
+        self.assertEqual(case[seed.PIN_MARK]["waiting_on_was"], "Helen Marsden")
+        entries = [
+            e for e in self.store.audit_entries() if e["action"].endswith("_baseline_repaired")
+        ]
+        self.assertEqual(len(entries), 1)
+        self.assertIn("demo baseline reset", entries[0]["detail"])
+        self.assertFalse(seed.repair_baseline(self.store)["applied"])
+
+
 if __name__ == "__main__":
     unittest.main()

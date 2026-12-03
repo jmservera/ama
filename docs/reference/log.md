@@ -16249,3 +16249,48 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Updated the [capstone working set](../capstone/README.md) and its [3 December review](../capstone/source/review-2026-12-03.md) (version 3b): pages 20-22 and 30, the notes and the [runbook](../capstone/demo/runbook.md) name the deployed models read from Azure (GPT-4.1 nano for staff, GPT-4.1 mini for residents per the runbook, Decision 1.1 for the gap check); GPT-6.2 is the evaluation judge only.
 * Added a spoken evals page (31) and an evaluation-runs appendix page (64) built from the committed `staff_grounding_*` result files and the staff-grounding guide, with the guide's limits; page 5 now has a portrait of Aadi Kapoor and Fluent icons in under 130 words; pages 7 and 8 call the EPC C aim an objective, keep "forecast" for the 15,600-home workload and label the chart a target path.
 * Added the persona assets and their provenance to the asset catalog. The deck is 64 pages; the Q&A index is on page 33.
+## [2026-12-03] add | Issue 2781 demo baseline specification
+
+* Added [demo-baseline.md](../capstone/demo/demo-baseline.md) and the evidence note [issue-2781-live-2026-12-03.md](./research/issue-2781-live-2026-12-03.md) with a read-only probe and result summary.
+* Updated the index and linked the spec from the demo runbook.
+## [2026-12-03] add | Issue 2782 baseline fix for ZF-2025-0031
+
+* Added [baseline-fix-2026-12-03.md](../capstone/demo/baseline-fix-2026-12-03.md) with the before and after of the generator pin and document seed fix, plus the replay script under `research/issue-2782-baseline-fix-2026-12-03/`. The baseline spec (issue 2781) was absent; assumptions are in the RPI research note.
+## [2026-12-03] add | Issue 2783 demo baseline reset
+
+* Added [issue-2783-demo-baseline-reset-live-2026-12-03.md](./research/issue-2783-demo-baseline-reset-live-2026-12-03.md): read-only live dry run, drift found, per-criterion table.
+## [2026-12-03] add | Issue 2784 demo baseline checker
+
+* Added [issue-2784-live-2026-12-03.md](./research/issue-2784-live-2026-12-03.md) with its live output: read-only baseline check, assumptions and per-criterion table.
+## [2026-12-03] add | Issue 2785 grant-blocked figure
+
+* Added [issue-2785-grant-blocked-figure-2026-12-03.md](./research/issue-2785-grant-blocked-figure-2026-12-03.md): definition, local evidence and per-criterion table.
+* Updated the index.
+
+## [2026-12-03] add | Issue 2768 failed proposals queue
+
+* Added [issue-2768-live-2026-12-03.md](./research/issue-2768-live-2026-12-03.md): live causes, queue order fix and per-criterion table.
+* Updated the index.
+## [2026-12-03] add | Issue 2773 live re-run on revision 0000327
+
+* Added [issue 2773 r2 note](./research/2026-12-03-issue-2773-live-r2.md) with its evidence folder: two further live evaluations, remaining isolation withholds, local provenance-label fix and a per-criterion table.
+* Updated the index, including the first-pass note.
+## [2026-12-03] add | Issue 2786 runbook Reset and check
+
+* Added the Reset and check section, the exact opening line and the resident draft Send beat to the capstone demo runbook; regenerated the speaker script through its builder and refreshed the validation hashes.
+* Added [issue-2786-live-2026-12-03.md](./research/issue-2786-live-2026-12-03.md) with the live check, reset dry run, owner decisions and per-criterion table, and a full-cycle section in the baseline report.
+## [2026-12-03] add | Issue 2770 demo regulatory alerts
+
+* Added [issue-2770-live-2026-12-03.md](./research/issue-2770-live-2026-12-03.md) with a screenshot: live probes, gate analysis and per-criterion table.
+* Updated the index.
+## [2026-12-03] update | Issue 2772 live proof
+
+* Updated [issue-2772-specialist-screens-split-2026-12-03.md](./research/issue-2772-specialist-screens-split-2026-12-03.md) with live Playwright proof on revision 0000327 and five live screenshots in `research/screenshots/issue-2772/live/`; AC7 live telemetry stays unproven.
+## [2026-12-03] add | Issue 2782 live baseline apply
+
+* Added [issue-2782-live-apply-2026-12-03.md](./research/issue-2782-live-apply-2026-12-03.md) with job scripts, before and after output and a per-criterion table; the prune is unproven (ledger table).
+* Updated the index and `capstone/demo/baseline-fix-2026-12-03.md`.
+## [2026-12-03] add | Issue 2741 live round 3 proof
+
+* Added [issue-2741-live-r3-2026-12-03.md](./research/issue-2741-live-r3-2026-12-03.md) with screenshots and redacted probe output: live proof of the briefing source fix on revision 0000328 and a per-criterion table.
+* Updated the index.

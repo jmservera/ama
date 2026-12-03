@@ -15,6 +15,10 @@ Cases are taken in id order. Every case whose position modulo 5 is 1 or 3 (40 pe
 * position modulo 5 is 3: the Design file is an empty specification template and the Consent
   file is an unsigned form.
 
+The capstone baseline case ZF-2025-0031 (Refs #2782) stores EPC and Survey only, so Design and
+Consent stay Need. `repair-baseline` removes only seeded Design and Consent records from it and pins
+`waiting_on` to the case owner.
+
 Every other case receives four complete files. All text is invented: it names only the case
 reference and the fictional address already on the case, and holds no resident name, phone
 number or real certificate number. Files are stored with the synthetic-safe derivative label that
@@ -40,6 +44,10 @@ SOURCE_VERSION = "2026-12-03"
 REASON = "Synthetic demo documents so the AI summary and gap check have files to read"
 KINDS = ("EPC", "Survey", "Design", "Consent")
 GAP_POSITIONS = {1: "no-consent-file", 3: "blank-design-unsigned-consent"}
+BASELINE_CASE = "ZF-2025-0031"
+BASELINE_STYLE = "baseline-no-design-no-consent"
+BASELINE_MISSING = ("Design", "Consent")
+PIN_MARK = "demo_baseline_pin"
 
 
 def gap_style(position: int) -> str | None:
@@ -106,8 +114,13 @@ def plan(cases: list[dict[str, Any]]) -> list[tuple[dict[str, Any], str | None, 
     for position, case in enumerate(cases):
         if any(isinstance(d, dict) and MARK in d for d in case.get("documents", [])):
             continue
-        style = gap_style(position)
-        kinds = [k for k in KINDS if not (style == "no-consent-file" and k == "Consent")]
+        style = BASELINE_STYLE if case.get("id") == BASELINE_CASE else gap_style(position)
+        kinds = [
+            k
+            for k in KINDS
+            if not (style == "no-consent-file" and k == "Consent")
+            and not (style == BASELINE_STYLE and k in BASELINE_MISSING)
+        ]
         out.append((case, style, kinds))
     return out
 
@@ -197,10 +210,62 @@ def revert(store: Any) -> dict[str, Any]:
     return {"files_removed": removed, "applied": bool(removed)}
 
 
+def repair_baseline(store: Any) -> dict[str, Any]:
+    """Remove seeded Design and Consent records from the baseline case and pin the next action.
+
+    Other documents stay. `waiting_on` is set to the case owner (the demo overlay owner) when it
+    names someone else; the earlier value is kept under `demo_baseline_pin` and the change is
+    audited with the reason `demo baseline reset`.
+    """
+    removed = 0
+    pinned = False
+    with store.lock:
+        case = store.cases.get(BASELINE_CASE)
+        if case is not None:
+            docs = store._case(BASELINE_CASE)["documents"]
+            marked = [
+                d
+                for d in docs
+                if isinstance(d, dict) and MARK in d and d.get("kind") in BASELINE_MISSING
+            ]
+            for doc in marked:
+                docs.remove(doc)
+                store.docstore.delete(BASELINE_CASE, doc["id"])
+                removed += 1
+            owner = case.get("owner")
+            if owner and case.get("waiting_on") != owner:
+                live = store._case(BASELINE_CASE)
+                live[PIN_MARK] = {"synthetic": True, "waiting_on_was": live.get("waiting_on")}
+                live["waiting_on"] = owner
+                pinned = True
+            if removed or pinned:
+                store.audit(
+                    "demo-document-seed",
+                    ACTION + "_baseline_repaired",
+                    BASELINE_CASE,
+                    f"files_removed={removed}; waiting_on_pinned={pinned}; "
+                    "reason=demo baseline reset; synthetic demo data only",
+                )
+                store.save()
+    return {
+        "files_removed": removed,
+        "waiting_on_pinned": pinned,
+        "applied": bool(removed or pinned),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    if not 1 <= len(args) <= 2 or args[0] not in ("inspect", "apply", "revert"):
-        print("usage: demo_document_seed inspect|apply|revert [OWNER]", file=sys.stderr)
+    if not 1 <= len(args) <= 2 or args[0] not in (
+        "inspect",
+        "apply",
+        "revert",
+        "repair-baseline",
+    ):
+        print(
+            "usage: demo_document_seed inspect|apply|revert|repair-baseline [OWNER]",
+            file=sys.stderr,
+        )
         return 2
     if (os.environ.get("ZF_STORE") or "").lower() not in ("sqlite", "mssql"):
         print("ZF_STORE must be sqlite or mssql.", file=sys.stderr)
@@ -210,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
     store = open_store()  # type: ignore[no-untyped-call]
     if args[0] == "revert":
         result = revert(store)
+    elif args[0] == "repair-baseline":
+        result = repair_baseline(store)
     else:
         result = run(
             store, apply=args[0] == "apply", owner=args[1] if len(args) == 2 else DEFAULT_OWNER
