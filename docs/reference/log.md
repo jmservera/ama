@@ -16257,3 +16257,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2768-live-2026-12-03.md](./research/issue-2768-live-2026-12-03.md): live causes, queue order fix and per-criterion table.
 * Updated the index.
+## [2026-12-03] add | Issue 2773 live re-run on revision 0000327
+
+* Added [issue 2773 r2 note](./research/2026-12-03-issue-2773-live-r2.md) with its evidence folder: two further live evaluations, remaining isolation withholds, local provenance-label fix and a per-criterion table.
+* Updated the index, including the first-pass note.

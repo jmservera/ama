@@ -397,6 +397,30 @@ class ReferenceGroundingTests(unittest.TestCase):
         self.assertNotIn("review", own)
         self.assertIn("surveys", own)
 
+    def test_a_document_analysis_provenance_label_is_not_withheld(self) -> None:
+        store = SimpleNamespace(
+            cases={
+                "ZF-9": {
+                    "documents": [
+                        {
+                            "analysis": {
+                                "summary_source": "model",
+                                "gap": {"source": "template", "reason": "tenant divorce papers"},
+                            }
+                        }
+                    ],
+                    "finance": {"invoices": [{"status": "template"}]},
+                }
+            }
+        )
+        values = projection.out_of_scope_values(store, self.f.user)["ZF-9"]
+        self.assertNotIn("model", values)
+        self.assertIn("tenant divorce papers", values)
+        self.assertIn("template", values)
+        own = projection.withheld_case_values(store.cases["ZF-9"], {})
+        self.assertIn("template", own)
+        self.assertNotIn("model", own)
+
     def test_an_ordinary_upload_reason_elsewhere_does_not_withhold_an_answer(self) -> None:
         self.f.store.cases["ZF-2"].setdefault("documents", []).append({"reason": "review"})
         draft = typed_reply("Review the syn-free items with the surveyor.", ["workflow/boundaries"])
