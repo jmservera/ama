@@ -81,7 +81,7 @@ COHORT_HOMES = tuple(
 EXPECT_SOURCES, EXPECT_PROVISIONS = 16, 1313
 RELEASE_MAX_DAYS = 14
 DEMO_TIME = datetime(2026, 12, 14, 11, 30, tzinfo=ZoneInfo("Europe/Paris"))
-GRANTED_STATES = {"fresh", "stale", "no-readings"}
+GRANTED_STATES = {"fresh", "stale", "offline", "future-dated", "no-readings"}
 DECLINED_STATE = "consent-withheld"
 CHECKLIST_EXPECTED = {"EPC": True, "Survey": True, "Design": False, "Consent": False}
 

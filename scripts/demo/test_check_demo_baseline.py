@@ -94,6 +94,13 @@ class SensorTests(unittest.TestCase):
         self.assertEqual(checks[0].status, cdb.PASS)
         self.assertEqual(checks[1].status, cdb.BLOCKED)
 
+    def test_old_readings_still_count_as_granted(self) -> None:
+        ok = {"state": "ok", "freshness": "fresh", "readings": [1], "latest": {}}
+        rows = self.items(10, 10)
+        for state in ("offline", "future-dated"):
+            rows[0]["sensor"]["state"] = state
+            self.assertEqual(cdb.check_sensors(rows, ok, ok)[0].status, cdb.PASS)
+
     def test_wrong_mix_fails(self) -> None:
         ok = {"state": "ok", "freshness": "fresh", "readings": [1]}
         self.assertEqual(cdb.check_sensors(self.items(11, 9), ok, ok)[0].status, cdb.FAIL)

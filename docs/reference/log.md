@@ -16314,4 +16314,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-03] add | Issue 2771 live verification
 
 * Added [issue-2771-live-verify-2026-12-03.md](./research/issue-2771-live-verify-2026-12-03.md) with scripts, screenshots and redacted output: live Draft with AI, edit and Send Email on revision 0000331, chat and App Insights spans, the staff grounding eval (2 of 6) and a per-criterion table. The live draft is the template path because release admission denies the model.
+## [2026-12-03] add | Issue 2781 live cohort read
+
+* Added [issue 2781 cohort note](./research/2026-12-03-issue-2781-cohort-live.md): store probe, three causes of the misread, the 0355 control apply and a per-criterion table.
 * Updated the index.
