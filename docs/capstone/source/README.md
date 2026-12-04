@@ -8,13 +8,14 @@ ms.date: 2026-12-04
 
 The current source is schema 3 with 66 slide records. The order of the
 records in `slides.json` is the physical
-order of the deck: the pitch route first (pages 1-30), then additional content
-(pages 31-33), the Q&A holding slide (page 34), the question index (page 35)
-and the appendix (pages 36-66). `presentation_route` holds
-the 27 spoken steps for a 40-minute interview: about 21:30 of content including
-the demo, a 0:30 buffer and 18:00 for questions. `sections` names the PowerPoint
+order of the deck: the pitch route first (pages 1-29), then additional content
+(pages 30-32), the Q&A holding slide (page 33), the question index (page 34)
+and the appendix (pages 35-66). `presentation_route` holds
+the 25 spoken steps for a 40-minute interview: 18:30 of content including
+the demo, a 0:30 buffer and 21:00 for questions. `sections` names the PowerPoint
 sections. The pitch is not a custom show; pressing F5 plays every slide in
-order.
+order. Skip page 9 in the default spoken route. Delivery history moved to
+page 66; its stable slide part and all prior link destinations are retained.
 
 The [speaker script](../pitch/speaker-script.md) is generated from
 `presentation_route.steps` and embeds the entire
@@ -28,7 +29,7 @@ notes use GBP; protected USD workings stay as dated source units.
 All original action destinations stay fixed. The builder maps baseline note
 references and visible baseline index and topic labels to the current
 physical order. Update authored physical references and the asset catalog
-when pages move. B28 uses baseline part 54 and appears on page 63, with its own slide/notes relationships,
+when pages move. B28 uses baseline part 54 and appears on page 62, with its own slide/notes relationships,
 count/title metadata and copied fixed navigation. It sits after the question
 index and the answers B01-B27 but is not a new clickable entry on the dense legacy QX index.
 Use its direct page number or the custom show. Do not edit the generated PPTX
@@ -133,8 +134,9 @@ receipt and its arithmetic/pool allocation is checked against the slide source.
 `delivery_snapshot` freezes the repository-wide 1 December GitHub counts and
 their SHA/time scope; S06 displays those counts rather than mixing them with
 a stale Project 7 board. Those activity counts are now appendix depth.
-The two demo cuts return from a brief Foundry receipt to the owned action;
-signed-in portal selection and rehearsal remain separate checks.
+The panel cut opens a citation on the assessment-preparation answer and
+returns to the owned action. The extended cut retains the Foundry receipt.
+Day-of preflight and rehearsal remain separate checks.
 
 The owner-requested `azure_cost_summary` marker on S05 permits only two fixed,
 source-derived text additions and an appended planning note on physical page 5.
@@ -169,8 +171,8 @@ template. Existing parts 1-54 keep their names, IDs, actions and destinations;
 new part 55 uses template 12. Schema 3 additionally supports only the declared native B28 appendix and the
 validated pitch route, not arbitrary templates or a new baseline pin.
 
-In the current deck, pages 1-30 are the pitch, pages 31-33 are additional
-content, QA is page 34 and QX is page 35. B01-B31 are pages 36-66.
+In the current deck, pages 1-29 are the pitch, pages 30-32 are additional
+content, QA is page 33 and QX is page 34. B01-B31 are pages 35-65 and S06 is page 66.
 Original pages 15-59 keep their codes; later insertions move their physical positions, which the builder maps.
 The native product section includes the new slide. Original `TIMING` lines
 remain source provenance; `CURRENT ROUTE TIMING` adds the operative 45-second
@@ -277,7 +279,7 @@ or acceptance from earlier reviews. Native PowerPoint and direct keyboard/
 assistive-technology acceptance remain unperformed unless separately evidenced.
 That 16 November revision preserved 55 slides and 108 jumps. The 65-page
 panel revision had 120 actions. The Q&A holding slide adds one action to
-open the index on page 35; the existing links still target the same slides.
+open the index on page 34; the existing links still target the same slides.
 Preserve the immutable baseline and all six protected financial records.
 
 The 16 November rebuild also repairs six stale architecture SVG/native catalog

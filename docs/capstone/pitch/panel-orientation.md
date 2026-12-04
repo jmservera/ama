@@ -10,11 +10,11 @@ ms.topic: overview
 Zava Forward is a shared case workflow with five bounded AI assistants, built
 for a fictional housing association (Case Study 48, Zava North Homes). I am
 asking the panel to sponsor a pilot that compares the same workflow with and
-without AI. The deck is in speaking order: pages 1 to 30 are the pitch, pages
-31 to 33 are additional content. Page 34 holds the screen for questions,
-page 35 is the question index and pages 36 to 66 are the appendix.
+without AI. The deck is in speaking order: pages 1 to 29 are the pitch, pages
+30 to 32 are additional content. Page 33 holds the screen for questions,
+page 34 is the question index and pages 35 to 66 are the appendix.
 
-The pitch is planned for about 21 minutes inside a 40-minute interview, which
+The pitch is planned for 18:30 inside a 40-minute interview, which
 leaves time for your questions at any point. You do not need to read the
 appendix first. It is there so that a question has a page to land on.
 
@@ -36,15 +36,15 @@ rules match AI after review effort, we keep the simpler route.
 | Block | Time | Pages | The claim it makes |
 | --- | --- | --- | --- |
 | Context, problem, stakeholders and stakes | 2:55 | 1 to 6 | The legal and financial pressure is real, delivery stalls at handoffs, and five kinds of people use the product |
-| Options, architecture, trade-offs, evidence and recommendation | 13:35 | 7 to 25 | Bounded AI is worth testing only if it beats the workflow and rules; this is how it is built, controlled and measured; this pilot would settle it |
-| Demo | 2:00 | 26 and the live demo | One blocked home becomes one owned next action |
-| Risks, limitations, cost and the close | 3:00 | 27 to 30 | What we know, what we assume and what the pilot must prove; what it costs; the decision requested |
-| Questions and discussion | 18:00 | 34, with 35 onwards as needed | Your questions, with a page ready for most of them |
+| Options, architecture, trade-offs, evidence and recommendation | 10:35 | 7 to 24, skipping 9 by default | Bounded AI is worth testing only if it beats the workflow and rules |
+| Demo | 2:00 | 25 and the executive cut | One blocked home becomes one owned next action |
+| Risks, limitations, cost and the close | 3:00 | 26 to 29 | What the pilot must prove, what it costs and the decision requested |
+| Questions and discussion | 21:00 | 33, with 34 onwards as needed | Your questions, with a page ready for most of them |
 
 Inside the second block the order is: the three options (7); how the work got
-here (8 to 11); the architecture, the traced question and the controls (12 to
-22); how the answers are measured and what the published study found (23 and
-24); and the pilot proposal (25).
+here (8 to 10); the architecture, the worked law example and the controls (11
+to 21); how answers are measured and what the published study found (22 and
+23); and the pilot proposal (24). The delivery history is on page 66.
 
 ## Where to go for more depth
 
@@ -54,18 +54,18 @@ limit.
 
 | Topic | Pitch page | Further depth |
 | --- | --- | --- |
-| Alternatives and why not buy or replace | 7 | 36 (bounded AI against workflow and rules), 37 (integrate or replace the housing system), 55 (Fabric against SQL) |
-| Architecture and trade-offs | 13, 15 | 45 (full application architecture), 39 (where rules, the decision model and generation fit), 38 (autonomy levels met or changed) |
-| Security and data | 19 to 21, 22 | 56 (hallucination and prompt injection), 57 (UK data boundary), 42 (what stops rubber-stamping) |
-| Failure and resilience | 19 to 21 | 51 (model, cloud or deployment failure), 64 (what each service does when it fails) |
-| Cost | 28, 29 | 40 (technology cost today), 60 to 62 (the Tokenomics unit and limits on runaway use), 63 (grant evidence value against the cost of assistance) |
-| Business case | 10, 25 | 43 (will it double delivery and capture GBP 40 million), 44 (per-home business case and cash exposure) |
-| Evaluation and study | 23, 24 | 46 (what proves it is real), 66 (each evaluation run), 48 (the coding study) |
-| The decision | 25, 30 | 50 (what must happen before a pilot or production decision), 52 (when we can go live and who owns the next step) |
+| Alternatives and why not buy or replace | 7 | 35 (bounded AI against workflow and rules), 36 (integrate or replace the housing system), 54 (Fabric against SQL) |
+| Architecture and trade-offs | 12, 14 | 44 (full application architecture), 38 (where rules, the decision model and generation fit), 37 (autonomy levels met or changed) |
+| Security and data | 18 to 21 | 55 (hallucination and prompt injection), 56 (UK data boundary), 41 (what stops rubber-stamping) |
+| Failure and resilience | 18 to 20 | 50 (model, cloud or deployment failure), 63 (what each service does when it fails) |
+| Cost | 27, 28 | 39 (technology cost today), 59 to 61 (the Tokenomics unit and limits on runaway use), 62 (grant evidence value against the cost of assistance) |
+| Business case | 10, 24 | 42 (will it double delivery and capture GBP 40 million), 43 (per-home business case and cash exposure) |
+| Evaluation and study | 22, 23 | 45 (what proves it is real), 65 (each evaluation run), 47 (the coding study) |
+| The decision | 24, 29 | 49 (what must happen before a pilot or production decision), 51 (when we can go live and who owns the next step) |
 
 ## What is built, and what is not
 
-On page 16 each step of one question carries a chip. Entra sign-in, the role
+On page 15 each step of one question carries a chip. Entra sign-in, the role
 and case checks, the choice of specialist and the check before an answer is
 shown are implemented. The law store (1,313 provisions from 16 sources), the
 model draft, the saved-document view and the Foundry traces are configured,

@@ -131,16 +131,15 @@ class CapstonePitchDocsTest(unittest.TestCase):
         slides = {s["code"]: s for s in manifest["slides"]}
         route = manifest["presentation_route"]
         content = route["demo_seconds"] + sum(s["seconds"] for s in route["steps"])
-        self.assertEqual(1290, content)
+        self.assertEqual(1110, content)
         self.assertEqual(30, route["buffer_seconds"])
         self.assertEqual(2400, route["slot_seconds"])
-        self.assertGreaterEqual(route["reserve_seconds"], 900)
-        self.assertLessEqual(route["reserve_seconds"], 1080)
         self.assertEqual(2400, content + route["buffer_seconds"] + route["reserve_seconds"])
         index = slides["QX"]
         self.assertIn({"key": "index-64", "part": 64}, index["index_links"])
         row = next(e for e in index["elements"] if e["key"] == "index-64")
         self.assertTrue(row["text"].startswith(str(slides["B31"]["number"])))
+        self.assertIn({"key": "index-delivery", "part": slides["S06"]["part_number"]}, index["index_links"])
         spoken = " ".join(slides["S28"]["revised_notes"])
         self.assertIn(f"page {slides['B31']['number']}", spoken)
 
@@ -150,16 +149,16 @@ class CapstonePitchDocsTest(unittest.TestCase):
         route = manifest["presentation_route"]
         steps = [step["code"] for step in route["steps"]]
         pitch = [code for i, code in enumerate(order) if i == 0 or code != order[i - 1]]
-        self.assertEqual(steps, pitch[: len(steps)])
+        self.assertEqual(steps, [code for code in pitch[:pitch.index("S23") + 1] if code != "S09"])
         last = max(i for i, code in enumerate(order) if code == steps[-1])
         self.assertEqual("S23", order[last])
         self.assertEqual(["S03", "S18", "S20", "QA"], order[last + 1 : last + 5])
         qx = order.index("QX")
         self.assertEqual(last + 5, qx)
         self.assertEqual([f"B{n:02d}" for n in range(1, 29)], order[qx + 1 : qx + 29])
-        self.assertEqual(["B30", "B31"], order[-2:])
+        self.assertEqual(["B30", "B31", "S06"], order[-3:])
         self.assertEqual(
-            ["S01", "S02", "S04", "S05", "S24", "S26", "S07", "S09", "S10", "S06", "S12", "S11", "S11A",
+            ["S01", "S02", "S04", "S05", "S24", "S26", "S07", "S10", "S12", "S11", "S11A",
              "S13", "S25", "S15", "S14", "S16", "S17", "S28", "S19", "S21", "S22", "S08", "S29", "S27", "S23"],
             steps,
         )
@@ -171,7 +170,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         options = sum(seconds[c] for c in steps[steps.index("S26") : steps.index("S22")])
         close = sum(seconds[c] for c in steps[steps.index("S08") :])
         self.assertTrue(120 <= context <= 180, context)
-        self.assertTrue(720 <= options <= 840, options)
+        self.assertTrue(600 <= options <= 660, options)
         self.assertTrue(120 <= close <= 180, close)
         self.assertLessEqual(seconds["S22"] + route["demo_seconds"], 120)
         self.assertEqual(set(by_block) - set(steps), set())
@@ -203,13 +202,12 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertNotIn("Kevin", people)
         runbook = (CAPSTONE / "demo/runbook.md").read_text(encoding="utf-8")
         hook = re.search(r"(?ms)^## Executive Hook\n(.*?)(?=^## |\Z)", runbook).group(1)
-        for line in (asks[0], asks[1], asks[4]):
-            self.assertIn(line.replace("\u2019", "'").replace("What's", "What is"), hook.replace("\u2019", "'"))
-        close = next(line for line in hook.splitlines() if line.startswith("| 01:25-01:50"))
+        self.assertIn("Aadi needs to check", hook)
+        close = next(line for line in hook.splitlines() if line.startswith("| 01:05-01:30"))
         show, say = close.split(" | SAY: ", 1)
-        self.assertIn("recorded deadline or say it hasn't been set", show)
+        self.assertIn("deadline, or say no deadline has been set", show)
         self.assertLessEqual(len(say.strip(" |").split()), 35)
-        self.assertIn("What does Awaab's Law require for damp and mould?", hook)
+        self.assertNotIn("What does Awaab's Law require for damp and mould?", hook)
         self.assertIn("Readings stay withheld until the save succeeds; that is the control working.", runbook)
         self.assertIn("ZF-2025-0029", runbook.split("### Optional second wow", 1)[1].split("###", 1)[0])
         steps = visible(pages["S25"])
@@ -270,9 +268,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         with zipfile.ZipFile(CAPSTONE / "deck/zava-forward.pptx") as archive:
             rels = archive.read("ppt/slides/_rels/slide27.xml.rels").decode()
             page = archive.read("ppt/slides/slide27.xml").decode()
-        for part in (61, 62, 64):
+        for part in (7, 61, 62, 64):
             self.assertRegex(rels, rf'rIdJump[^"]*"[^>]*Target="slide{part}\.xml"')
-        self.assertEqual(3, len(re.findall(r'rIdJump[^"]*"\s+action="ppaction://hlinksldjump"', page)))
+        self.assertEqual(4, len(re.findall(r'rIdJump[^"]*"\s+action="ppaction://hlinksldjump"', page)))
 
     def test_designed_pages_keep_their_baseline_graphics(self) -> None:
         from pptx import Presentation
@@ -358,6 +356,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             "348 homes", "Locality B", "16 weeks", "GBP 1.4k", "29 JAN 2027",
             "Finance", "Quality", "Resident Engagement",
             "Digital", "KEEP OR STOP", "simpler route", "Programme target: 88",
+            "PILOT THRESHOLD", "+30% accepted handovers/week", "Power not established",
         ):
             self.assertIn(phrase, ask)
         private_code = re.compile(
@@ -691,7 +690,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             qa_part = slides["QA"]
             qa = ET.fromstring(archive.read(f"ppt/slides/slide{qa_part}.xml"))
             self.assertEqual(
-                ["ZAVA FORWARD", "Thank you", "Q&A", "Question index (page 35)"],
+                ["ZAVA FORWARD", "Thank you", "Q&A", "Question index (page 34)"],
                 [node.text for node in qa.iter() if node.tag.endswith("}t")],
             )
             qa_rels = ET.fromstring(archive.read(f"ppt/slides/_rels/slide{qa_part}.xml.rels"))
@@ -875,8 +874,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         slides = {slide["code"]: slide for slide in manifest["slides"]}
         deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         self.assertIn("S13", spoken)
-        for code in ("S06", "S19"):
-            self.assertIn(code, spoken)
+        self.assertIn("S19", spoken)
         architecture = "\n".join(
             shape.text
             for shape in deck.slides[slides["S13"]["number"] - 1].shapes
@@ -910,22 +908,22 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertIn("+1.19 pp", study)
         self.assertIn("arxiv.org/abs/2611.38898v1", study)
 
-    def test_both_demo_cuts_return_from_the_receipt_to_the_owned_action(self) -> None:
+    def test_panel_demo_shows_assessment_evidence_and_extended_cut_shows_receipt(self) -> None:
         runbook = (CAPSTONE / "demo/runbook.md").read_text()
         hook = runbook.split("## Executive Hook\n", 1)[1].split("\n## ", 1)[0]
         beats = [
             row for row in hook.splitlines()
             if re.match(r"\| \d{2}:\d{2}-\d{2}:\d{2} \|", row)
         ]
-        self.assertEqual(5, len(beats))
+        self.assertEqual(4, len(beats))
         self.assertIn("Show no portfolio count or grant amount", beats[0])
-        self.assertIn("Show the manual checklist", beats[1])
-        self.assertIn("Do not run Check Documents for Gaps", beats[1])
-        self.assertIn("only if verified", beats[3])
+        self.assertIn("assessment-preparation", beats[1])
+        self.assertIn("one cited source", beats[1])
+        self.assertIn("use the manual checklist instead", beats[1])
         self.assertNotIn("21 of 30", "\n".join(beats))
-        self.assertIn("01:25-01:50", beats[-1])
-        for phrase in ("owner", "evidence", "deadline"):
-            self.assertIn(phrase, beats[-1])
+        self.assertIn("01:30-01:50", beats[-1])
+        self.assertIn("Nothing was approved or changed", beats[2])
+        self.assertIn("deadline", beats[2])
         finale = runbook.split(
             "### 10:20-12:00 | Inspect the receipt, then return to the owned action",
             1,

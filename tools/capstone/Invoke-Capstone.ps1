@@ -147,8 +147,8 @@ function Assert-DeckDefinition {
         if ($Part -eq 56 -and ($Slide.code -cne 'B28' -or $Slide.layout -cne 'native' -or $Slide.images)) {
             throw 'Only the declared native Tokenomics appendix is supported'
         }
-        if ($Part -eq 66 -and ($Slide.code -cne 'QA' -or $Slide.number -ne 34 -or
-            $Definition.slides[32].code -cne 'S20' -or $Definition.slides[34].code -cne 'QX' -or
+        if ($Part -eq 66 -and ($Slide.code -cne 'QA' -or $Slide.number -le 1 -or $Slide.number -ge $Count -or
+            $Definition.slides[$Slide.number - 2].code -cne 'S20' -or $Definition.slides[$Slide.number].code -cne 'QX' -or
             $Slide.layout -cne 'native' -or $Template -ne 54 -or $Slide.images)) {
             throw 'The thank-you slide must sit between additional content and the question index'
         }
@@ -1293,7 +1293,7 @@ function Export-PitchMaterials {
                     '## Present this route', ''
                     "Present pages 1-$PitchPages in order: the deck's first $PitchPages pages are the pitch, then additional content, then the question index and appendix. The 1:50 demo follows the recommendation."
                     "Working allocation: $PreparedClock narration/demo, including a $($Route.buffer_seconds)-second delivery buffer, and $ReserveClock questions/discussion within $SlotClock. The panel interview is 40 minutes and the questions can start at any point."
-                    'Context and stakes take 2-3 minutes, options to recommendation 12-14, the demo at most 2, and risks, cost and the close 2-3. Skip or defer any page after the opening if the conversation goes elsewhere.'
+                    'Jump directly between the timed pages. Use unspoken pages for questions, and return to the page you left. Preserve the final sponsor ask.'
                     'Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.'
                     'Physical page order is the speaking order; the PDF holds the same sequence.'
                     $(if ($Definition.notes_clock_revision) { 'Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.' } else { 'The shorter route replaces the former 24:30 narration plan. Original slide TIMING lines are historical reference only.' })
