@@ -16674,4 +16674,8 @@ the dated findings already recorded in this log.
 ## [2026-12-04] add | Issue 2737 live r346 and empty sub-agent fallback
 
 * Added [issue 2737 live r346 note](./research/2026-12-04-issue-2737-live-r346.md) with its evidence folder: 0122 withhold reproduced 2 of 4, local fix in `src/core` chat_panel, 20-question live thread, App Insights counts and a per-criterion table.
+
+## [2026-12-04] add | Issue 2768 live re-measure and rejection logging (r10)
+
+* Added [issue 2768 r10 note](./research/2026-12-04-issue-2768-live-r10.md): a read-only live re-measure on revision 0000347, a log-only fix that records why a model reply was rejected, and a per-criterion table.
 * Updated the index.
