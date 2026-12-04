@@ -40,7 +40,7 @@ const calls = [], pending = [], visibleMarkers = [];
 const latest = {state: "fresh", label: "Recent reading", alert: false,
   temperature_c: 19.2, humidity_pct: 52, source: "Synthetic", age_seconds: 120};
 const points = ["ZF-A", "ZF-B"].map((id, i) => ({
-  id, name: "Synthetic home " + i, lat: 54.9, lon: -1.6, kind: "normal",
+  id, name: "Synthetic home " + i, lat: 54.9, lon: -1.6 + i * 0.01, kind: "normal",
   stage: "Survey", sensor: {state: "not-loaded"}
 }));
 async function api(url, body, signal) {

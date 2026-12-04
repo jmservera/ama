@@ -40,7 +40,7 @@ class MapHomeCardNarrowLayout(unittest.TestCase):
         self.assertTrue(any("position:static" in d for d in rules))
 
     def test_card_is_still_placed_with_the_map_stage(self) -> None:
-        self.assertIn('h("div", { class: "map-stage" }, el, homeCard)', APP)
+        self.assertIn('h("div", { class: "map-stage" }, el, homeCard, picker)', APP)
 
 
 if __name__ == "__main__":

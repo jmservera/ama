@@ -1417,6 +1417,19 @@ console.log("PASS");
             "done",
         )
 
+    def test_assessment_is_not_done_while_the_design_is_absent(self) -> None:
+        absent = [{"kind": "Design", "present": False}, {"kind": "EPC", "present": True}]
+        step = journey(stage="Waiting for block programme", checklist=absent)[1]
+        self.assertEqual((step["state"], step["text"]), ("upcoming", "Earlier step not confirmed"))
+        present = [{"kind": "Design", "present": True}]
+        self.assertEqual(
+            journey(stage="Waiting for block programme", checklist=present)[1]["text"], "Done"
+        )
+        self.assertEqual(journey(stage="Waiting for block programme")[1]["text"], "Done")
+        self.assertEqual(
+            journey(stage="Design in progress", checklist=absent)[1]["text"], "Current"
+        )
+
     def test_blocker_mapping_current_and_unknown(self) -> None:
         for label, index in (
             ("Final checks: funding", 2),

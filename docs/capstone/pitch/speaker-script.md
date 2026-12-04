@@ -864,7 +864,7 @@ details into chat.
 
 | Order | Where | Send or click | Expected evidence |
 | --- | --- | --- | --- |
-| 1 | Case, Documents tab | Click Check Documents for Gaps once; the decision deployment has capacity 1, so do not click twice quickly | A list of missing items among EPC, Survey, Design and Consent, each with a probability and a source; the footer reads Source: Microsoft Decision model, with its model-call count, Unapproved, No record changed. On a refusal or abstain, show the stated manual route and the checklist (Need: Design, Need: Consent) |
+| 1 | Case, Documents tab | Click Check Documents for Gaps once; the decision deployment has capacity 1, so do not click twice quickly | A list of missing items among EPC, Survey, Design and Consent, each with a status, the chance that the item is present and a source (Design and Consent read No Design document on file and No Consent document on file); the footer reads Source: Microsoft Decision model, with its model-call count, Unapproved, No record changed. On a refusal or abstain, show the stated manual route and the checklist (Need: Design, Need: Consent) |
 | 2 | Chat, skill funding-evidence | `What are the official rules behind this funding request?` | Answer origin: deterministic rule, Model calls: 0, sources that include reference entries from the WHSHF technical annex and the MEES government response, and a footer beginning Grounded on reference documents with content hashes. This rules answer carries openable references since pull request #2706 |
 | 3 | Same chat | Click Read saved document beside a reference source | A dialog opens at the cited passage and shows the saved document, its source details and limits. Show Copy document and Open official source; press Escape and focus returns to the source line. Say that the document is a saved snapshot and the official link is the authority to check |
 | 4 | Chat, skill quality-evidence | `What does Awaab's Law require for damp and mould?` | A model answer (Model calls: 1, a token count and the model label) citing the Awaab's Law regulations and Phase 1 guidance among its sources. Click Read saved document on one of them. If the model call is not admitted, show the withheld or rules notice and say so |
@@ -1179,8 +1179,9 @@ the handoff. I can prepare the evidence request without pretending the
 funding or resident decision is complete."
 
 The journey strip groups stages; its Done labels do not certify every
-underlying document or professional sign-off. Here No design recorded yet
-and the missing Design checklist entry remain visible.
+underlying document or professional sign-off. Here Assessment reads Earlier
+step not confirmed, because No design recorded yet and the missing Design
+checklist entry remain visible.
 
 ### 02:50-04:30 | Read a document, check the gaps and explain model cost
 

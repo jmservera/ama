@@ -23,7 +23,9 @@ const CaseWorkspace = (() => {
       const blockers = (c.work?.blockers || []).filter(b => blockerIndex(b, current) === index);
       let state = index < current ? "done" : "upcoming";
       let text = state === "done" ? "Done" : "Not started";
-      if (index < current && ((index === 2 && c.funding?.status !== "Confirmed")
+      const designMissing = (c.checklist || []).some(i => i.kind === "Design" && !i.present);
+      if (index < current && ((index === 1 && designMissing)
+          || (index === 2 && c.funding?.status !== "Confirmed")
           || (index === 3 && c.decision?.status !== "Accepted"))) {
         state = "upcoming"; text = "Earlier step not confirmed";
       }

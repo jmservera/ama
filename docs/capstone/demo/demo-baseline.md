@@ -43,12 +43,14 @@ Reference home for the missing-evidence story. Generator source: seed 20260901, 
 | Documents on file | EPC and Survey present | Generator | Seeded text files now present for all four kinds (drift) |
 | Design | Need, not on file | Generator and runbook | Checklist reads present (drift) |
 | Consent | Need, not on file | Generator and runbook | Checklist reads present (drift) |
-| Assessment | Not done | Runbook route table | Not read; see research note |
+| Assessment | Not done: the journey strip shows Earlier step not confirmed while the Design checklist entry is absent | Runbook route table | Strip showed Done on 2026-12-04 (drift, issue 2830) |
 | Funding | Blocked: the evidence check lists Design and Consent as missing; funding route Not decided | Runbook | Funding status Draft ready, route Not decided (drift) |
 | Resident agreement | Blocked until Consent is on file | Runbook | Not read separately |
 | Owner | Aadi Kapoor | Demo overlay | Aadi Kapoor |
 | Status | Aadi Kapoor accountable | Demo overlay | `handoff.accountable_owner` is Aadi Kapoor |
 | Next action | Aadi Kapoor | Demo overlay | `waiting_on` reads Helen Marsden (drift) |
+| Next action text | "Chase or escalate the overdue handoff to Miguel Garcia. Aadi Kapoor remains accountable." The same wording applies on ZF-2025-0029 with its own owner and receiver | Issue 2830 | Template fixed in code; old text read "Escalate overdue handoff to Aadi Kapoor; ... must keep chasing" on 2026-12-04 |
+| Files on file | Only the seeded files, `epic113-probe-clean.txt` and `demo-assessment-ZF-2025-0031.txt`, plus the generated PDFs | Issue 2830 | `epc-43-twyford-close.txt` and `epic113-probe-pending.txt` were also present on 2026-12-04 (drift); `repair-baseline` retires them |
 | Handoff | Offered to Miguel Garcia, offered by Helen Marsden, unconfirmed (`answered_at` empty, state Offered) | Handoff seed | Matches |
 | Handoff due | Overdue on `D`: due 2026-10-16T08:00Z, so 59 days overdue on 2026-12-14 | `demo_handoff_due_seed` | Matches; overdue on any date after 2026-10-16 |
 | AI suggestions | 0 on the case | Issue request | Not proven; see research note |
@@ -56,7 +58,13 @@ Reference home for the missing-evidence story. Generator source: seed 20260901, 
 
 ### Gap check expected output
 
-On ZF-2025-0031, Check Documents for Gaps must list Design and Consent as likely missing and EPC and Survey as likely present. It states a probability and a source for each item and changes nothing on the case. If the model call is not admitted, use the prepared result and say it is recorded evidence with its date. Abstain fallback: when the documents cannot be read or the call is refused, the answer must say it cannot tell and point to the manual checklist; it must not guess a finding.
+On ZF-2025-0031, Check Documents for Gaps must list Design and Consent as likely missing and EPC and Survey as likely present, with one model call. Each item shows its status and the chance that the item is present, for example "Consent: likely missing (chance present 1%)". The number is never the chance that the item is missing.
+
+Source rule: an item cites a filed document only when a document of that kind is on file. Otherwise the source line reads "No Design document on file" (or the same for Consent), never the name of a file of another kind. The check reads every eligible file in one request, so a second call means a second request was made. It changes nothing on the case.
+
+If the model call is not admitted, use the prepared result and say it is recorded evidence with its date. Abstain fallback: when the documents cannot be read or the call is refused, the answer must say it cannot tell and point to the manual checklist; it must not guess a finding. Run the check once; the decision deployment has capacity 1 and a second run straight away is refused as rate-limited.
+
+`make demo-check --with-model-call` runs the gap check once on ZF-2025-0031 and asserts the pattern, the sources, one call and an unchanged case. Without that flag the row is NOT RUN.
 
 Live reading of 2026-12-04 (see the [second live note](../../reference/research/issue-2781-live-2026-12-04-r2.md)): the Decision model is non-deterministic in practice and often returns 429. A full read of the two seeded files gave EPC uncertain, Survey and Design not above "likely present". The abstain path was seen live three times (`abstained`, `rate-limited`, all four items not checked, manual route). A partial read, where one readable file got a 429, used to report Survey and Consent "likely missing" from the EPC file alone; the check now reports `incomplete` and never calls an item missing when a readable file went unanswered. Do not promise the Design and Consent result live. Run the gap check at preflight, and if the answer is partial or abstained, show the dated prepared result and say so.
 
@@ -119,6 +127,18 @@ Query, over the generator output `cases`:
 N = count(c for c in cases if not c.closed and c.days_in_stage > 60)
 X = count(c in N if not {Design, Consent} <= {d.kind for d in c.documents})
 ```
+
+## Map and list counts
+
+The Overview map count follows the viewport; the case list shows the whole selection. Rule (issue 2831, 4 December 2026 rehearsal): the two agree, or the map says how many matching homes are out of view. Live reads on 2026-12-04 for Waiting 60+ days in Newcastle upon Tyne: map 46, list 46 (selection of 443 open, 71 waiting). The rehearsal's 14 and 12 were viewport counts.
+
+| Check | Expected |
+| --- | --- |
+| `/api/map` with the list filters | `selected` equals the list total |
+| Overview, Waiting 60+ days, Newcastle upon Tyne | ZF-2025-0031 reachable in 5 clicks or fewer through the picker for homes that share a marker position |
+| Read saved document dialog | Closes on a route change |
+
+`scripts/demo/check_demo_baseline.py` reports these in the `map` area.
 
 ## Time values (option b)
 

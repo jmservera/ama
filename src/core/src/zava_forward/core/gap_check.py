@@ -1,6 +1,7 @@
 """Read-only gap check: which required assessment items do the filed documents support (Refs #2618).
 
-One Microsoft-Decision-1.1 request per readable document, one `noul` question per item.
+One Microsoft-Decision-1.1 request for the whole set of readable documents, one `noul` question
+per item. An item cites a filed document only when one of the item's own kind is on file.
 A noul answer is a probability in [0, 1]. Items that are missing, uncertain or not checked are
 handed to a person; any refusal or failure abstains to the manual checklist. The check never writes
 to the case. The release record below is a bounded constructed fixture: it grants no live reliance.
@@ -242,11 +243,8 @@ def _run(
         return _abstain("release-unavailable" if problems else "not-enabled", [])
     if not candidates:
         return _abstain("no-readable-documents", [])
-    best: dict[str, tuple[float, dict[str, Any]]] = {}
     documents: list[dict[str, Any]] = []
-    calls = 0
-    incomplete = False
-    model = reason = None
+    sendable: list[tuple[dict[str, Any], str]] = []
     for doc, data in candidates:
         entry = dict(
             id=doc["id"],
@@ -273,60 +271,54 @@ def _run(
         if text is None:
             entry["note"] = "Not a text file; a person reads it."
             continue
-        text = text[:MAX_TEXT]
-        try:
-            task_contracts.enforce(TASK, dict(document_text=text))
-        except task_contracts.ContractRefusal:
+        sendable.append((entry, text))
+    if not sendable:
+        return _abstain("no-document-sent", documents)
+    # One request for the whole file set: the model sees every eligible document once, with
+    # neutral separators so a file name or kind cannot steer an answer.
+    share = max(1, MAX_TEXT // len(sendable) - 24)
+    entries = [entry for entry, _ in sendable]
+    bundle = "\n".join(
+        f"--- Document {n} ---\n{text[:share]}" for n, (_, text) in enumerate(sendable, 1)
+    )[:MAX_TEXT]
+    try:
+        task_contracts.enforce(TASK, dict(document_text=bundle))
+    except task_contracts.ContractRefusal:
+        for entry in entries:
             entry["note"] = "Holds content that is not sent to AI; a person reads it."
-            continue
-        try:
-            bound.reserve()
-        except BoundSpent as error:
-            reason = str(error)
-            incomplete = True
-            break
-        calls += 1
-        try:
-            got = store.ai.decision(text, build_questions())
-            probabilities = parse_answers(got["answers"])
-            bound.settle(int(got.get("tokens") or 0))
-        except DecisionUnavailable as error:
-            reason = error.reason
-            incomplete = True
+        return _abstain("no-document-sent", documents)
+    try:
+        bound.reserve()
+    except BoundSpent as error:
+        return _abstain(str(error), documents)
+    try:
+        got = store.ai.decision(bundle, build_questions())
+        probabilities = parse_answers(got["answers"])
+        bound.settle(int(got.get("tokens") or 0))
+    except DecisionUnavailable as error:
+        for entry in entries:
             entry["note"] = "The model did not answer; a person reads it."
-            if error.reason == "rate-limited":
-                break
-            continue
-        except (DispatchDenied, InputRefused) as error:
-            reason = str(error) or "refused"
-            incomplete = True
+        return _abstain(error.reason, documents, 1)
+    except (DispatchDenied, InputRefused) as error:
+        for entry in entries:
             entry["note"] = "Not sent to AI."
-            break
+        return _abstain(str(error) or "refused", documents, 1)
+    model = got.get("model") or "microsoft-decision-1.1"
+    for entry in entries:
         entry["checked"] = True
-        model = got.get("model") or "microsoft-decision-1.1"
-        for kind, p in probabilities.items():
-            if kind not in best or p > best[kind][0]:
-                best[kind] = (p, entry)
-    if not best:
-        return _abstain(reason or "no-document-sent", documents, calls)
+    calls, reason = 1, None
     items = []
     for kind in ITEMS:
-        if kind in best:
-            p, doc_entry = best[kind]
-            status = classify(p)
-            # A readable file went unanswered, so no item can be called missing.
-            if incomplete and status == STATUS_MISSING:
-                status = STATUS_UNCERTAIN
-            items.append(
-                dict(
-                    kind=kind,
-                    probability=round(p, 3),
-                    status=status,
-                    source=dict(id=doc_entry["id"], name=doc_entry["name"], url=doc_entry["url"]),
-                )
+        p = probabilities[kind]
+        items.append(
+            dict(
+                kind=kind,
+                probability=round(p, 3),
+                status=classify(p),
+                source=_source(kind, entries),
+                note=_source_note(kind, p, entries),
             )
-        else:
-            items.append(dict(kind=kind, probability=None, status=STATUS_UNCHECKED, source=None))
+        )
     observation = telemetry.current()
     if observation is not None:
         observation.annotate(outcome="proposed")
@@ -338,7 +330,7 @@ def _run(
         model=model,
         model_calls=calls,
         reason=reason,
-        incomplete=incomplete,
+        incomplete=False,
         items=items,
         documents=documents,
         manual_route=MANUAL,
@@ -349,6 +341,27 @@ def _run(
             present_at=PRESENT_AT, missing_at=MISSING_AT, status="proposed, not approved"
         ),
     )
+
+
+def _source(kind: str, entries: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The filed document of the item's own kind; never a file of another kind."""
+    for entry in entries:
+        if entry["kind"] == kind:
+            return dict(id=entry["id"], name=entry["name"], url=entry["url"])
+    return None
+
+
+def _source_note(kind: str, p: float, entries: list[dict[str, Any]]) -> str | None:
+    if _source(kind, entries) is not None:
+        return None
+    if p >= PRESENT_AT:
+        return f"Found in a document filed under another kind; no {kind} document on file."
+    return f"No {kind} document on file."
+
+
+def percent_label(item: dict[str, Any]) -> str:
+    """Status with the chance that the item is present, so a low number is not misread."""
+    return f"{item['status']} (chance present {round(item['probability'] * 100)}%)"
 
 
 _ASKS = re.compile(
@@ -379,12 +392,12 @@ def chat_answer(result: dict[str, Any]) -> tuple[str, list[str], dict[str, str]]
             lines.append(f"{item['kind']}: not checked, a person checks.")
             continue
         src = item["source"]
-        cite = f"documents/{src['id']}"
-        cites.append(cite)
-        extra[cite] = f"{src['name']} ({src['url']})"
-        lines.append(
-            f"{item['kind']}: {item['status']} (probability {item['probability']:.2f}, source {src['name']})."  # noqa: E501
-        )
+        if src:
+            cite = f"documents/{src['id']}"
+            cites.append(cite)
+            extra[cite] = f"{src['name']} ({src['url']})"
+        where = f"source {src['name']}" if src else item.get("note") or "no source document"
+        lines.append(f"{item['kind']}: {percent_label(item)}, {where}.")
     text = (
         "Gap check by the Microsoft Decision model, one question per required item. "
         + " ".join(lines)

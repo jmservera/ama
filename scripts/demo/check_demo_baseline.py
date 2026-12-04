@@ -41,6 +41,7 @@ AREAS = (
     "AI",
     "wow figure",
     "time-dependent values",
+    "map",
 )
 FLAGSHIP, RESIDENT_HOME, FRESH_HOME, QUALITY_HOME = (
     "ZF-2025-0031",
@@ -85,7 +86,21 @@ GRANTED_STATES = {"fresh", "stale", "offline", "future-dated", "no-readings"}
 DECLINED_STATE = "consent-withheld"
 CHECKLIST_EXPECTED = {"EPC": True, "Survey": True, "Design": False, "Consent": False}
 
+BASELINE_DOCUMENTS = ("epic113-probe-clean.txt", "demo-assessment-ZF-2025-0031.txt")
+NEXT_ACTION_LEAD = "Chase or escalate the overdue handoff to "
+VOLATILE = {"elapsed_hours", "overdue_hours"}
+WEB = Path(__file__).resolve().parents[2] / "src/api/src/zava_forward/api/web"
+GAP_PRESENT, GAP_MISSING = ("EPC", "Survey"), ("Design", "Consent")
+
 Getter = Callable[[str], Any]
+
+# Issue 2831: the Overview map route to the flagship flat and the map/list count rule.
+MAP_AREA = "Newcastle upon Tyne"
+MAP_FILTER = "flag=long&area=Newcastle%20upon%20Tyne"
+MAX_MAP_CLICKS = 5
+READER_SOURCE = (
+    Path(__file__).resolve().parents[2] / "src/api/src/zava_forward/api/web/grounding-reader.js"
+)
 
 
 @dataclass
@@ -104,13 +119,31 @@ class ReadOnlyViolation(Exception):
 class StaffReader:
     """GET-only wrapper: any other HTTP verb is refused before it reaches the network."""
 
-    def __init__(self, request_context: Any, base_url: str) -> None:
-        self._ctx, self._base = request_context, base_url.rstrip("/")
+    def __init__(self, request_context: Any, base_url: str, page: Any = None) -> None:
+        self._ctx, self._base, self.page = request_context, base_url.rstrip("/"), page
 
     def request(self, method: str, path: str) -> Any:
         if method.upper() != "GET":
             raise ReadOnlyViolation(method)
         return self._ctx.get(self._base + path)
+
+    def run_gap_check(self) -> Any:
+        """The one allowed write-shaped call: the gap check, which the API documents as read-only."""
+        base = self._base
+        resp = self._ctx.post(
+            f"{base}/api/cases/{FLAGSHIP}/gap-check",
+            data="{}",
+            headers={
+                "Content-Type": "application/json",
+                "X-ZF-CSRF": "1",
+                "Origin": base,
+                "Referer": f"{base}/app",
+            },
+            timeout=120000,
+        )
+        if not resp.ok:
+            raise RuntimeError(f"HTTP {resp.status} for gap-check")
+        return resp.json()
 
     def get(self, path: str) -> Any:
         resp = self.request("GET", path)
@@ -206,6 +239,128 @@ def check_flagship(case: dict[str, Any], proposals: list[dict[str, Any]]) -> lis
             f"confirmed {bool(handoff.get('confirmed_receiver'))}",
         ),
         _c(a, "0 AI suggestions", not ai, f"{len(ai)} unreviewed AI proposals for the case"),
+    ]
+
+
+def assessment_step_text(case: dict[str, Any]) -> str | None:
+    """The Assessment step text the shipped case journey shows for this case; None if unreadable."""
+    script = (
+        "const vm=require('vm'),fs=require('fs');"
+        "const c=JSON.parse(fs.readFileSync(0,'utf8'));"
+        f"const src=fs.readFileSync({json.dumps(str(WEB / 'case-workspace.js'))},'utf8');"
+        "console.log(vm.runInNewContext(src+';JSON.stringify(CaseWorkspace.journey('"
+        "+JSON.stringify(c)+')[1].text)',{}))"
+    )
+    try:
+        done = subprocess.run(
+            ["node", "-e", script],
+            input=json.dumps(case),
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=True,
+        )
+        return str(json.loads(done.stdout))
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def _next_action_ok(case: dict[str, Any]) -> tuple[bool, str]:
+    handoff = case.get("handoff") or {}
+    text = str(handoff.get("escalation_next_action") or "")
+    owner, receiver = handoff.get("accountable_owner"), handoff.get("proposed_receiver")
+    want = f"{NEXT_ACTION_LEAD}{receiver}. {owner} remains accountable."
+    return text.startswith(want) and "must keep chasing" not in text, text[:140]
+
+
+def check_drift(
+    case: dict[str, Any], strip: str | None, case_0029: dict[str, Any] | None
+) -> list[Check]:
+    """Data drift rows of the 4 December rehearsal (issue 2830)."""
+    a = FLAGSHIP
+    stray = sorted(
+        str(d.get("name"))
+        for d in case.get("documents") or []
+        if not d.get("generated")
+        and "demo_document_seed" not in d
+        and d.get("name") not in BASELINE_DOCUMENTS
+    )
+    out = [
+        _c(
+            a,
+            "only the baseline documents on file",
+            not stray,
+            f"{len(stray)} files outside the baseline" + (f": {', '.join(stray)}" if stray else ""),
+        )
+    ]
+    if strip is None:
+        out.append(Check(a, "Assessment step is not Done", BLOCKED, "case journey not readable"))
+    else:
+        out.append(_c(a, "Assessment step is not Done", strip != "Done", f"strip shows {strip}"))
+    ok, text = _next_action_ok(case)
+    out.append(_c(a, "next action wording", ok, text))
+    if case_0029 is None:
+        out.append(Check(RESIDENT_HOME, "ZF-2025-0029 next action wording", BLOCKED, "not read"))
+    else:
+        ok, text = _next_action_ok(case_0029)
+        out.append(_c(RESIDENT_HOME, "ZF-2025-0029 next action wording", ok, text))
+    return out
+
+
+def _stable(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: _stable(v) for k, v in value.items() if k not in VOLATILE}
+    if isinstance(value, list):
+        return [_stable(v) for v in value]
+    return value
+
+
+def check_gap(result: dict[str, Any], before: dict[str, Any], after: dict[str, Any]) -> list[Check]:
+    """One gap-check run on the baseline case (issue 2830)."""
+    a = FLAGSHIP
+    if result.get("outcome") != "proposed":
+        return [
+            Check(
+                a,
+                "gap check answered",
+                BLOCKED,
+                f"{result.get('outcome')}: {result.get('reason')}, {result.get('model_calls')} calls"
+                "; wait a minute and run once more",
+            )
+        ]
+    items = {i["kind"]: i for i in result.get("items") or []}
+    pattern = all(items.get(k, {}).get("status") == "likely present" for k in GAP_PRESENT) and all(
+        items.get(k, {}).get("status") == "likely missing" for k in GAP_MISSING
+    )
+    unsourced = [
+        k
+        for k, i in items.items()
+        if not (i.get("source") or {}).get("id") and not str(i.get("note") or "").startswith("No ")
+    ]
+    wrong_kind = [k for k in GAP_MISSING if (items.get(k) or {}).get("source")]
+    return [
+        _c(
+            a,
+            "EPC and Survey likely present, Design and Consent likely missing",
+            pattern,
+            ", ".join(f"{k} {i.get('status')} {i.get('probability')}" for k, i in items.items()),
+        ),
+        _c(
+            a,
+            "each item carries a real source",
+            not unsourced and not wrong_kind,
+            "no source and no 'No X document on file' note: "
+            + (", ".join(unsourced) or "none")
+            + "; a source cited for an absent kind: "
+            + (", ".join(wrong_kind) or "none"),
+        ),
+        _c(a, "1 model call", result.get("model_calls") == 1, f"{result.get('model_calls')} calls"),
+        _c(
+            a,
+            "case unchanged",
+            _stable(before) == _stable(after),
+            "case record compared before and after, clock fields ignored",
+        ),
     ]
 
 
@@ -324,10 +479,8 @@ def check_ai(
                 f"extension moved and only a private SQL read shows{note}",
             )
         )
-    detail = (
-        "no GET-only model probe exists" if with_model_call else "opt in with --with-model-call"
-    )
-    out.append(Check("AI", "model call", NOT_RUN, detail, required=False))
+    if not with_model_call:
+        out.append(Check("AI", "model call", NOT_RUN, "opt in with --with-model-call", False))
     return out
 
 
@@ -370,7 +523,12 @@ def check_time(case: dict[str, Any], now: datetime) -> list[Check]:
     ]
 
 
-def collect(get: Getter, now: datetime, with_model_call: bool = False) -> list[Check]:
+def collect(
+    get: Getter,
+    now: datetime,
+    with_model_call: bool = False,
+    run_gap: Callable[[], Any] | None = None,
+) -> list[Check]:
     checks: list[Check] = []
 
     def need(area: str, name: str, path: str) -> Any:
@@ -388,6 +546,15 @@ def collect(get: Getter, now: datetime, with_model_call: bool = False) -> list[C
         checks += check_flagship(case, props.get("proposals", []))
     if case is not None:
         checks += check_time(case, now)
+        case29, _ = _read(RESIDENT_HOME, "case record", get, f"/api/cases/{RESIDENT_HOME}")
+        checks += check_drift(case, assessment_step_text(case), case29)
+        if with_model_call and run_gap is not None:
+            try:
+                result = run_gap()
+                after = get(f"/api/cases/{FLAGSHIP}")
+                checks += check_gap(result, case, after)
+            except Exception as exc:  # noqa: BLE001 - an unreadable run is BLOCKED, never a pass
+                checks.append(Check(FLAGSHIP, "gap check answered", BLOCKED, str(exc)[:160]))
     s29 = need(RESIDENT_HOME, "employee sensor view", f"/api/cases/{RESIDENT_HOME}/sensors")
     if s29 is not None:
         checks += check_resident_home(s29)
@@ -409,7 +576,133 @@ def collect(get: Getter, now: datetime, with_model_call: bool = False) -> list[C
     unaccepted = need("wow figure", "handoffs", "/api/handoffs/unaccepted")
     if unaccepted is not None and me is not None:
         checks += check_wow(unaccepted, (me.get("user") or {}).get("code"))
+    checks += collect_map(get)
     return checks
+
+
+def check_map_count(map_view: dict[str, Any], list_total: int) -> list[Check]:
+    """The map count follows the viewport; it must equal the list count or say what differs."""
+    in_view, selected = map_view.get("total"), map_view.get("selected")
+    if selected is None:
+        return [
+            _c(
+                "map",
+                "map and list count",
+                in_view == list_total,
+                f"map in view {in_view}, list {list_total}; the map does not report the selected count",
+            )
+        ]
+    return [
+        _c(
+            "map",
+            "map and list count",
+            selected == list_total,
+            f"map selected {selected} (in view {in_view}), list {list_total}",
+        )
+    ]
+
+
+def check_shared_coordinates(items: list[dict[str, Any]]) -> list[Check]:
+    """Report how many homes share a marker position; the route check proves they stay reachable."""
+    places = Counter((i.get("lat"), i.get("lon")) for i in items)
+    shared = sorted((n for n in places.values() if n > 1), reverse=True)
+    own = [i for i in items if i.get("id") == FLAGSHIP]
+    where = (own[0].get("lat"), own[0].get("lon")) if own else None
+    group = places[where] if where else 0
+    return [
+        _c(
+            "map",
+            "flagship shares a marker position",
+            bool(own),
+            f"{FLAGSHIP} {'in the filtered map' if own else 'missing from the filtered map'}; "
+            f"{group} homes at its position; shared positions {shared[:3]}",
+        )
+    ]
+
+
+def check_dialog_source(text: str) -> list[Check]:
+    ok = "hashchange" in text and ".close()" in text
+    return [
+        _c(
+            "map",
+            "saved document dialog closes on navigation (checkout source)",
+            ok,
+            "grounding reader listens for hashchange"
+            if ok
+            else "no hashchange close in the reader",
+        )
+    ]
+
+
+def collect_map(get: Getter) -> list[Check]:
+    checks: list[Check] = []
+    listing, blocked = _read("map", "list count", get, f"/api/cases?view=all&{MAP_FILTER}&limit=1")
+    if blocked:
+        return [blocked]
+    full, blocked = _read("map", "map read", get, f"/api/map?{MAP_FILTER}&zoom=9")
+    if blocked:
+        return [blocked]
+    checks += check_map_count(full, int(listing["total"]))
+    # A one-flat-wide viewport at full zoom, as the rehearsal saw (14 then 12 against 46).
+    flat = next((i for i in full["items"] if i["id"] == FLAGSHIP), None)
+    if flat:
+        pad = 0.0005
+        box = f"{flat['lat'] - pad},{flat['lon'] - pad},{flat['lat'] + pad},{flat['lon'] + pad}"
+        view, blocked = _read(
+            "map", "map viewport read", get, f"/api/map?{MAP_FILTER}&zoom=18&bbox={box}"
+        )
+        if blocked:
+            checks.append(blocked)
+        else:
+            checks += check_map_count(view, int(listing["total"]))
+    checks += check_shared_coordinates(full["items"])
+    try:
+        checks += check_dialog_source(READER_SOURCE.read_text(encoding="utf-8"))
+    except OSError as exc:
+        checks.append(
+            Check(
+                "map",
+                "saved document dialog closes on navigation (checkout source)",
+                BLOCKED,
+                type(exc).__name__,
+            )
+        )
+    return checks
+
+
+def map_route(page: Any, base_url: str) -> Check:
+    """Overview to ZF-2025-0031 using only user clicks: tile, area, marker, flat, Open home."""
+    name = f"reach {FLAGSHIP} from the map in {MAX_MAP_CLICKS} clicks or fewer"
+    clicks = 0
+    try:
+        page.goto(base_url.rstrip("/") + "/app#/overview", wait_until="load")
+        page.get_by_role("button", name="Waiting 60+ days").first.click(timeout=60000)
+        clicks += 1
+        page.select_option("#mapArea", MAP_AREA)
+        clicks += 1
+        page.wait_for_timeout(2500)
+        groups = page.locator(".map-group")
+        if groups.count() == 0:
+            return Check(
+                "map", name, FAIL, "no grouped marker: shared-position homes cannot be picked"
+            )
+        found = False
+        for index in range(groups.count()):
+            groups.nth(index).locator("xpath=..").dispatch_event("click")
+            if page.locator(".map-picker-list button", has_text=FLAGSHIP).count():
+                found = True
+                break
+        if not found:
+            return Check("map", name, FAIL, f"no picker lists {FLAGSHIP}")
+        clicks += 1
+        page.locator(".map-picker-list button", has_text=FLAGSHIP).first.click()
+        clicks += 1
+        page.get_by_role("link", name="Open home").first.click()
+        clicks += 1
+        page.wait_for_url(f"**#/case/{FLAGSHIP}", timeout=15000)
+    except Exception as exc:  # noqa: BLE001 - a page that cannot be driven is a fail, never a pass
+        return Check("map", name, FAIL, f"after {clicks} clicks: {type(exc).__name__}"[:160])
+    return _c("map", name, clicks <= MAX_MAP_CLICKS, f"{clicks} clicks")
 
 
 def deployment_checks(group: str) -> list[Check]:
@@ -476,6 +769,7 @@ def staff_session(base_url: str) -> Iterator[StaffReader]:
         browser = pw.chromium.launch()
         try:
             ctx = browser.new_context()
+            ctx.set_default_timeout(120000)
             page = ctx.new_page()
             page.goto(base_url.rstrip("/") + "/sign-in")
             for _ in range(4):
@@ -497,7 +791,7 @@ def staff_session(base_url: str) -> Iterator[StaffReader]:
                 page.wait_for_load_state("load", timeout=15000)
             except Exception:  # noqa: BLE001, S110 - a polling page may never settle
                 pass
-            yield StaffReader(ctx.request, base_url)
+            yield StaffReader(ctx.request, base_url, page)
         finally:
             browser.close()
 
@@ -545,7 +839,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         base = args.base_url or discover_base_url(args.resource_group, args.api_app)
         with staff_session(base) as reader:
-            checks += collect(reader.get, now, args.with_model_call)
+            checks += collect(reader.get, now, args.with_model_call, reader.run_gap_check)
+            if reader.page is not None:
+                checks.append(map_route(reader.page, base))
     except Exception as exc:  # noqa: BLE001 - an unreachable API blocks every data area
         checks += [
             Check(area, "staff API", BLOCKED, f"{type(exc).__name__}: {exc}"[:160])

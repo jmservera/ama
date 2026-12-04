@@ -199,13 +199,18 @@ def attach_sensors(view, sensors=None):
 def map_view(cases, f, bbox=None, zoom=None, cap=MAP_CAP, sensors=None):
     """Points when few enough, otherwise grid clusters. bbox is (south, west, north, east).
 
+    `total` counts the homes inside the viewport; `selected` counts every home matching the filters, which is
+    what the case list shows.
+
     `sensors` maps the shown home ids to bounded sensor summaries. It is already permission-projected
     by the caller and used only for points; without it each point says sensors are not connected."""
     pts = []
+    selected = 0
     for c in cases:
         if c["closed"] or not matches(c, f):
             continue
         map_case(c)
+        selected += 1
         lat, lon = c["home"]["lat"], c["home"]["lon"]
         if bbox and not (bbox[0] <= lat <= bbox[2] and bbox[1] <= lon <= bbox[3]):
             continue
@@ -217,7 +222,7 @@ def map_view(cases, f, bbox=None, zoom=None, cap=MAP_CAP, sensors=None):
                       address=f"{c['home']['address']}, {c['home']['postcode']}", stage=c["stage"],
                       kind="hazard" if has_hazard(c) else "long" if c["days_in_stage"] >= LONG_WAIT else "normal")
                  for c, lat, lon in sorted(pts, key=lambda p: p[0]["id"])]
-        return attach_sensors(dict(mode="points", total=total, shown=len(items), cap=cap, bounds=bounds, items=items), sensors)
+        return attach_sensors(dict(mode="points", total=total, selected=selected, shown=len(items), cap=cap, bounds=bounds, items=items), sensors)
     z = 8 if zoom is None else max(0, min(20, int(zoom)))
     cell = 360.0 / (2 ** z) / 4
     while True:
@@ -235,7 +240,7 @@ def map_view(cases, f, bbox=None, zoom=None, cap=MAP_CAP, sensors=None):
         cell *= 2
     items = [dict(lat=g[1] / g[0], lon=g[2] / g[0], count=g[0], hazards=g[3], long=g[4], key=f"{k[0]}:{k[1]}")
              for k, g in sorted(cells.items())]
-    return dict(mode="clusters", total=total, shown=len(items), cap=cap, bounds=bounds, items=items)
+    return dict(mode="clusters", total=total, selected=selected, shown=len(items), cap=cap, bounds=bounds, items=items)
 
 
 def visits(cases, owner=None):

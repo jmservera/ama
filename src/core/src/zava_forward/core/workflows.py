@@ -318,9 +318,10 @@ def handoff_sla(c, *, as_of=None, policy=None, max_age_hours=None, staff=None):
         )
     elif needs_escalation:
         escalation_next_action = (
-            f"Escalate overdue handoff to {target}; {accountable} remains accountable owner "
-            f"and must keep chasing {proposed}."
+            f"Chase or escalate the overdue handoff to {proposed}. {accountable} remains accountable."
         )
+        if target and target != accountable:
+            escalation_next_action += f" Escalation goes to {target}."
     elif state in (HANDOFF_OPEN, "Received"):
         if limit_hours is not None or due_dt is not None:
             escalation_next_action = (

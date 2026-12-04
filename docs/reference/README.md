@@ -106,7 +106,11 @@ records the sensor cohort misread and fix.
 The [live receiver hang note](./research/2026-12-04-issue-2201-live-receiver-hang.md)
 (issue 2201) records the receiver hang, lock and collation causes and fixes.
 
+The [issue 2831 map evidence](./research/2026-12-04-issue-2831-demo-map-live.md) records the marker picker, map/list count label, saved-document dialog fix and a per-criterion table (#2831).
+
 The [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md) records the live dry run, two idempotent applies, the refusal checks, the idle-revision guard fix and a per-criterion table (#2783).
+
+The [issue 2830 evidence note](./research/2026-12-04-issue-2830-gap-check-and-drift-evidence.md) records the live gap-check and ZF-2025-0031 drift evidence, the failing-then-passing checks and a per-criterion table (#2830).
 
 The runbook Reset and check section (issue 2786) has its own
 [evidence note](./research/issue-2786-live-2026-12-03.md): the live check, the

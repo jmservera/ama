@@ -2528,8 +2528,8 @@ function documentsPanel(c, id, refresh) {
     try {
       const r = await api(`/api/cases/${encodeURIComponent(id)}/gap-check`, {});
       const rows = r.items.map((i) => h("li", {},
-        `${i.kind}: ${i.status}${i.probability === null ? "" : `, probability ${i.probability.toFixed(2)}`}. `,
-        i.source ? h("a", { href: i.source.url }, `Source: ${i.source.name}`) : "No source document. A person checks.",
+        `${i.kind}: ${i.status}${i.probability === null ? "" : ` (chance present ${Math.round(i.probability * 100)}%)`}. `,
+        i.source ? h("a", { href: i.source.url }, `Source: ${i.source.name}`) : `${i.note || "No source document."} A person checks.`,
         referenceLinks(i.references, i.kind)));
       gapOut.replaceChildren(
         h("p", { class: "muted" }, r.source === "decision"
@@ -2552,7 +2552,7 @@ function documentsPanel(c, id, refresh) {
     }
     const gap = r.gap;
     const items = gap && gap.outcome === "proposed"
-      ? h("ul", { class: "list" }, gap.items.map((i) => h("li", {}, `${i.kind}: ${i.status}${i.probability === null ? "" : `, probability ${i.probability.toFixed(2)}`}`)))
+      ? h("ul", { class: "list" }, gap.items.map((i) => h("li", {}, `${i.kind}: ${i.status}${i.probability === null ? "" : ` (chance present ${Math.round(i.probability * 100)}%)`}`)))
       : h("p", { class: "muted" }, "No gap result from the model. Use the checklist above and read the documents.");
     return h("li", { "data-analysis-state": "done" }, h("strong", {}, name),
       h("p", {}, r.summary ? `Summary: ${r.summary}` : "No summary was produced. Read the document."),
@@ -3294,7 +3294,34 @@ function mapPanel(coordinator = null, filters = null) {
     address, h("dl", {}, h("dt", {}, "Case"), caseId, h("dt", {}, "Current stage"), stage,
       h("dt", {}, "Map status"), status),
     sensorBox, navigate, specialist);
+  const coordKey = (p) => `${p.lat},${p.lon}`;
+  const pickerTitle = h("h3", { id: "map-picker-title", tabindex: "-1" });
+  const pickerList = h("ul", { class: "plainlist map-picker-list" });
+  let pickerOwner = null;
+  const closePicker = (restore = true) => {
+    if (picker.hidden) return;
+    picker.hidden = true;
+    pickerList.replaceChildren();
+    if (restore && pickerOwner) restoreMarker(pickerOwner);
+    pickerOwner = null;
+  };
+  const picker = h("section", { class: "map-home-card map-picker", hidden: true, "aria-labelledby": "map-picker-title" },
+    h("div", { class: "map-home-header" }, pickerTitle,
+      h("button", { type: "button", class: "alt map-home-close", "aria-label": "Close home list",
+        onclick: () => closePicker() }, h("span", { "aria-hidden": "true" }, "\u00d7"))),
+    pickerList);
+  const showPicker = (group) => {
+    closeHome(false);
+    pickerOwner = group[0].id;
+    pickerTitle.textContent = `${group.length} homes share this location`;
+    pickerList.replaceChildren(...group.map((q) => h("li", {},
+      h("button", { type: "button", class: "linkbtn", onclick: () => { closePicker(false); showHome(q); } },
+        withSensor(`${q.name}, ${q.id}, ${q.address}, ${MAP_SIGNALS[q.kind].label}`, q)))));
+    picker.hidden = false;
+    pickerTitle.focus();
+  };
   const showHome = (point, focus = true) => {
+    closePicker(false);
     const changed = selectedId !== point.id;
     selectedId = point.id;
     title.textContent = point.name || point.id;
@@ -3334,7 +3361,7 @@ function mapPanel(coordinator = null, filters = null) {
     h("p", {}, "Select a home for a summary, then choose Open home. Escape closes the summary first."),
     h("p", {}, Object.entries(MAP_SIGNALS).map(([kind, signal]) => h("span", { class: `key ${kind}` }, mapSymbol(kind), signal.label))),
     sensorFilter, info, retry, tileNote, listBox, open);
-  const mapStage = h("div", { class: "map-stage" }, el, homeCard);
+  const mapStage = h("div", { class: "map-stage" }, el, homeCard, picker);
   const filterSlot = filters ? h("div", { class: "map-filter-slot" }, filters) : null;
   const dialog = h("dialog", { class: "map-dialog", "aria-labelledby": "map-title",
     oncancel: (event) => { event.preventDefault(); collapse(); } });
@@ -3342,7 +3369,11 @@ function mapPanel(coordinator = null, filters = null) {
     onclick: () => dialog.open ? collapse() : expand() }, "Expand map");
   const workspace = h("div", { class: "map-workspace" }, sidebar, mapStage);
   const box = h("section", { class: "card map-panel", "aria-labelledby": "map-title", onkeydown: (event) => {
-    if (event.key === "Escape" && selectedId !== null) {
+    if (event.key === "Escape" && !picker.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
+      closePicker();
+    } else if (event.key === "Escape" && selectedId !== null) {
       event.preventDefault();
       event.stopPropagation();
       closeHome();
@@ -3353,7 +3384,7 @@ function mapPanel(coordinator = null, filters = null) {
   const resize = () => map?.invalidateSize({ pan: true, animate: false });
   function expand() {
     if (slot.inert) return;
-    sidebar.prepend(homeCard);
+    sidebar.prepend(homeCard, picker);
     if (filters) box.insertBefore(filters, workspace);
     dialog.append(box);
     document.body.append(dialog);
@@ -3369,7 +3400,7 @@ function mapPanel(coordinator = null, filters = null) {
     dialog.close();
     slot.append(box);
     if (filters) filterSlot.append(filters);
-    mapStage.append(homeCard);
+    mapStage.append(homeCard, picker);
     dialog.remove();
     document.body.classList.remove("map-expanded");
     toggle.textContent = "Expand map";
@@ -3412,6 +3443,9 @@ function mapPanel(coordinator = null, filters = null) {
     if (sensorAlert(p)) icon.append(h("span", { class: "sensor-flag" }, "S"));
     return icon;
   };
+  // The count follows the viewport; the list below it covers the whole selection, so say so when they differ.
+  const outOfView = (d) => Number.isInteger(d.selected) && d.selected > d.total
+    ? ` in this view. ${d.selected} homes match these filters; Show these as a list opens all ${d.selected}.` : "";
   const renderView = (d) => {
     const points = d.mode === "points";
     const items = alertsOnly && points ? d.items.filter(sensorAlert) : d.items;
@@ -3422,14 +3456,17 @@ function mapPanel(coordinator = null, filters = null) {
     info.textContent = coordinator
       ? `${d.total} permitted records in this selection; ${d.mapped} with coordinates; ${d.missing_geocode} with unknown or invalid coordinates. ${d.in_view} mapped records in this viewport, ${d.shown} ${d.mode === "clusters" ? "clusters" : "markers"}. The record list includes every selected case.`
       : d.mode === "clusters"
-      ? `${d.total} homes in this view, grouped into ${d.shown} areas. Zoom in to see each home.`
-      : `${d.total} ${d.total === 1 ? "home" : "homes"} shown`;
+      ? `${d.total} homes in this view, grouped into ${d.shown} areas. Zoom in to see each home.${outOfView(d)}`
+      : `${d.total} ${d.total === 1 ? "home" : "homes"} shown${outOfView(d)}`;
     renderList(d, items);
     const focusedMarker = [...markers].find(([, marker]) => marker.getElement() === document.activeElement)?.[0];
     const cardFocused = homeCard.contains(document.activeElement);
     const previousSelection = selectedId;
     markers.clear();
     layer.clearLayers();
+    closePicker(false);
+    const sharedAt = new Map();
+    if (d.mode === "points") items.forEach((p) => sharedAt.set(coordKey(p), [...(sharedAt.get(coordKey(p)) || []), p]));
     items.forEach((p) => {
       if (d.mode === "clusters") {
         const label = `${p.count} homes, ${p.hazards} with a safety issue open. Zoom in to this area`;
@@ -3440,6 +3477,20 @@ function mapPanel(coordinator = null, filters = null) {
           keyboard: true, autoPanOnFocus: false, title: label, alt: label });
         mapAction(m, () => map.setView([p.lat, p.lon], Math.min(map.getZoom() + 2, 18), { animate: false }));
         m.addTo(layer);
+        return;
+      }
+      const shared = sharedAt.get(coordKey(p));
+      if (shared.length > 1) {
+        if (shared[0] !== p) return;
+        const label = `${shared.length} homes share this location. Choose one from the list`;
+        const icon = h("span", { class: "map-symbol map-group", "aria-hidden": "true" },
+          svg("svg", { viewBox: "0 0 28 28", focusable: "false" }, svg("polygon", { points: "14,1 26,7.5 26,20.5 14,27 2,20.5 2,7.5" })),
+          h("span", { class: "marker-code" }, String(shared.length)));
+        const m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "map-marker", html: icon, iconSize: [28, 28] }),
+          keyboard: true, autoPanOnFocus: false, bubblingMouseEvents: false, title: label, alt: label });
+        mapAction(m, () => showPicker(shared));
+        m.addTo(layer);
+        shared.forEach((q) => markers.set(q.id, m));
         return;
       }
       const label = withSensor(`${p.name}, ${MAP_SIGNALS[p.kind].label}`, p);
@@ -3498,6 +3549,7 @@ function mapPanel(coordinator = null, filters = null) {
       layer = L.layerGroup().addTo(map);
       map.on("moveend", () => { if (!fitting) draw(false); });
       map.on("click", () => closeHome());
+      map.on("click", () => closePicker(false));
     }
     const b = map.getBounds();
     const view = fit ? "" : `&bbox=${[b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].join(",")}`;

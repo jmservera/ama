@@ -397,6 +397,9 @@
     return node;
   }
 
+  // The modal belongs to the page it was opened on; a route change must not leave it over another case.
+  root.addEventListener("hashchange", () => { if (dialog?.open) dialog.close(); });
+
   Object.assign(api, { open, button });
   root.GroundingReader = api;
 })(typeof window !== "undefined" ? window : globalThis);

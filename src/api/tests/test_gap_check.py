@@ -81,7 +81,36 @@ class GapCheckTests(GapCheckBase):
         self.assertEqual(by["EPC"]["status"], gap_check.STATUS_MISSING)
         self.assertEqual(by["Design"]["status"], gap_check.STATUS_UNCERTAIN)
         self.assertEqual(by["Survey"]["source"]["url"], f"/api/docs/ZF-1/{self.doc['id']}")
+        self.assertIsNone(by["EPC"]["source"])
         self.assertEqual(result["review_needed"], ["EPC", "Design", "Consent"])
+
+    def test_two_documents_make_one_call_and_sources_follow_the_item_kind(self):
+        epc = self.add("epc-certificate.txt", b"Energy Performance Certificate, rating D.")
+        with self.store.lock:
+            for d in self.store._case("ZF-1")["documents"]:
+                if d["id"] == epc["id"]:
+                    d["kind"] = "EPC"
+        self.reply = answers(EPC=0.9, Survey=0.93, Design=0.05, Consent=0.01)
+        result = self.store.gap_check(self.sam, "ZF-1")
+        self.assertEqual((result["model_calls"], len(self.calls)), (1, 1))
+        state = self.calls[0][0]
+        self.assertIn("Moisture survey", state)
+        self.assertIn("Energy Performance Certificate", state)
+        self.assertNotIn("epc-certificate.txt", state)
+        by = {i["kind"]: i for i in result["items"]}
+        self.assertEqual(by["EPC"]["source"]["id"], epc["id"])
+        self.assertEqual(by["Survey"]["source"]["id"], self.doc["id"])
+        for kind in ("Design", "Consent"):
+            self.assertIsNone(by[kind]["source"])
+            self.assertEqual(by[kind]["note"], f"No {kind} document on file.")
+        self.assertEqual(result["review_needed"], ["Design", "Consent"])
+
+    def test_chat_answer_labels_the_chance_present_and_cites_only_real_sources(self):
+        self.reply = answers(EPC=0.01, Survey=0.93, Design=0.01, Consent=0.01)
+        text, cites, _ = gap_check.chat_answer(self.store.gap_check(self.sam, "ZF-1"))
+        self.assertIn("EPC: likely missing (chance present 1%), No EPC document on file.", text)
+        self.assertNotIn("probability", text)
+        self.assertEqual(cites, [f"documents/{self.doc['id']}"])
 
     def test_read_only(self):
         before = deepcopy(self.store._case("ZF-1"))
@@ -118,25 +147,17 @@ class GapCheckTests(GapCheckBase):
             self.assertTrue(all(i["status"] == gap_check.STATUS_UNCHECKED for i in result["items"]))
             self.assertIn("checklist", result["manual_route"])
 
-    def test_unanswered_file_means_no_item_is_called_missing(self):
+    def test_unanswered_call_abstains_instead_of_calling_items_missing(self):
         self.add("second.txt", b"Retrofit design and specification.")
-        replies = [answers(), DecisionUnavailable("rate-limited")]
 
         def decision(state, questions, timeout=20):
-            reply = replies.pop(0)
-            if isinstance(reply, Exception):
-                raise reply
-            return reply
+            raise DecisionUnavailable("rate-limited")
 
         self.store.ai.decision = decision
         result = self.store.gap_check(self.sam, "ZF-1")
-        self.assertEqual((result["outcome"], result["reason"]), ("proposed", "rate-limited"))
-        self.assertTrue(result["incomplete"])
-        statuses = {i["kind"]: i["status"] for i in result["items"]}
-        self.assertNotIn(gap_check.STATUS_MISSING, statuses.values())
-        self.assertEqual(statuses["EPC"], gap_check.STATUS_UNCERTAIN)
-        self.assertEqual(statuses["Survey"], gap_check.STATUS_PRESENT)
-        self.assertIn("no item is called missing", gap_check.chat_answer(result)[0])
+        self.assertEqual((result["outcome"], result["reason"]), ("abstained", "rate-limited"))
+        self.assertEqual(result["model_calls"], 1)
+        self.assertEqual({i["status"] for i in result["items"]}, {"not checked"})
 
     def test_complete_read_still_calls_items_missing(self):
         result = self.store.gap_check(self.sam, "ZF-1")

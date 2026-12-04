@@ -482,9 +482,9 @@ details into chat.
 
 | Order | Where | Send or click | Expected evidence |
 | --- | --- | --- | --- |
-| 1 | Case, Documents tab | Click Check Documents for Gaps once; the decision deployment has capacity 1, so do not click twice quickly | A list of missing items among EPC, Survey, Design and Consent, each with a probability and a source; the footer reads Source: Microsoft Decision model, with its model-call count, Unapproved, No record changed. On a refusal or abstain, show the stated manual route and the checklist (Need: Design, Need: Consent) |
+| 1 | Case, Documents tab | Click Check Documents for Gaps once; the decision deployment has capacity 1, so do not click twice quickly | A list of missing items among EPC, Survey, Design and Consent, each with a status, the chance that the item is present and a source (Design and Consent read No Design document on file and No Consent document on file); the footer reads Source: Microsoft Decision model, with its model-call count, Unapproved, No record changed. On a refusal or abstain, show the stated manual route and the checklist (Need: Design, Need: Consent) |
 | 2 | Chat, skill funding-evidence | `What are the official rules behind this funding request?` | Answer origin: deterministic rule, Model calls: 0, sources that include reference entries from the WHSHF technical annex and the MEES government response, and a footer beginning Grounded on reference documents with content hashes. This rules answer carries openable references since pull request #2706 |
-| 3 | Same chat | Click Read saved document beside a reference source | A dialog opens at the cited passage and shows the saved document, its source details and limits. Show Copy document and Open official source; press Escape and focus returns to the source line. Say that the document is a saved snapshot and the official link is the authority to check |
+| 3 | Same chat | Click Read saved document beside a reference source | A dialog opens at the cited passage and shows the saved document, its source details and limits. Show Copy document and Open official source; press Escape and focus returns to the source line. Say that the document is a saved snapshot and the official link is the authority to check. The dialog closes when you move to another case. For the funding annex, whose cited page 3 is the allocation method for Greater Manchester and the West Midlands, say: "This is the official funding annex; the cited section is the allocation method, so a person still checks eligibility in the Wave 3 guidance." |
 | 4 | Chat, skill quality-evidence | `What does Awaab's Law require for damp and mould?` | A model answer (Model calls: 1, a token count and the model label) citing the Awaab's Law regulations and Phase 1 guidance among its sources. Click Read saved document on one of them. If the model call is not admitted, show the withheld or rules notice and say so |
 | 5 | Same chat, any skill | `What are the gaps in the documents and what compliance rules are we not fulfilling?` | Wording that names gaps and documents triggers the gap-check path (source decision-gap-check): missing items with probabilities and sources, unapproved. It lists gaps; it does not decide that a rule is satisfied or breached. Legal interpretation stays with a named human |
 | 6 | Account menu, AI observability, then Foundry | Open the conversation | The same turns with selected specialist, spans, duration, outcome and available tokens. Missing fields are unknown, not zero |
@@ -762,11 +762,20 @@ the follow-up example, I am switching to Kevin's blocked retrofit handoff at
 Tebay Drive." Do not imply this is rank 1 or that opening a map dispatches
 the safety work.
 
-Action: choose [Overview](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/overview),
-then Expand map. Choose Newcastle upon Tyne in Show map for if needed.
-Find the marker labelled Kevin Bell, Waiting 60+ days; keyboard focus and
-Enter also open it. Read the reference ZF-2025-0031 before continuing,
-because several flats share these coordinates.
+Action (5 clicks or fewer, once the picker build is deployed): choose
+[Overview](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/overview),
+then the Waiting 60+ days tile (1), Newcastle upon Tyne in Show map for (2),
+the numbered marker at 157 to 167 Tebay Drive (3), Kevin Bell's flat ZF-2025-0031
+in the list of homes that share the location (4), then Open home (5). Expand
+map is optional. Keyboard focus and Enter also open the marker. Read the
+reference ZF-2025-0031 before continuing. If the live app still shows one
+marker per flat (the image predates the picker), open Kevin through Show these
+as a list instead.
+
+Count note: the map count follows the viewport. When it is lower than the
+selection it says so, for example "12 homes shown in this view. 46 homes match
+these filters; Show these as a list opens all 46." Read it aloud rather than
+treating the 46 in the list as a mismatch.
 
 Point to the resident label, address/postcode, reference, current stage and
 map status. The key uses Normal, Waiting 60+ days and Safety issue open with
@@ -797,8 +806,9 @@ the handoff. I can prepare the evidence request without pretending the
 funding or resident decision is complete."
 
 The journey strip groups stages; its Done labels do not certify every
-underlying document or professional sign-off. Here No design recorded yet
-and the missing Design checklist entry remain visible.
+underlying document or professional sign-off. Here Assessment reads Earlier
+step not confirmed, because No design recorded yet and the missing Design
+checklist entry remain visible.
 
 ### 02:50-04:30 | Read a document, check the gaps and explain model cost
 

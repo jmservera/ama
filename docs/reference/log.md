@@ -16581,3 +16581,16 @@ the dated findings already recorded in this log.
 
 * Added `research/issue-2781-live-2026-12-04-r2.md` with its evidence folder: live re-read of the demo baseline criteria, a partial-read defect in the gap check (fixed in `gap_check.py`), and a per-criterion table.
 * Updated the gap-check section of `capstone/demo/demo-baseline.md` and the index entry.
+## [2026-12-04] ingest | Gap check and ZF-2025-0031 drift evidence (#2830)
+
+* Added `research/2026-12-04-issue-2830-gap-check-and-drift-evidence.md`: live
+  reads, direct Decision-model probes, root causes, failing-then-passing check
+  evidence and a per-criterion table.
+* Updated `docs/capstone/demo/demo-baseline.md`, `runbook.md` and
+  `docs/capstone/pitch/speaker-script.md` for the gap-check source and label
+  rule, the Assessment strip and the next-action wording.
+* Open: the live fix needs a deployment and `repair-baseline`; ZF-2025-0029
+  also holds Twyford Close files that this issue does not name.
+## [2026-12-04] add | Issue 2831 demo map evidence
+
+* Added [the issue 2831 note](research/2026-12-04-issue-2831-demo-map-live.md) with live reads, local browser proof and a per-criterion table. Updated the demo runbook and baseline spec (map route, count rule, funding-annex SAY line) and indexed the note.
