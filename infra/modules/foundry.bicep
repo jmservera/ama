@@ -17,6 +17,9 @@ param userPrincipalIds array
 @description('Nonempty model deployments. One model can back both logical tiers; two or more use the first two in order. Task quality and activation remain separately gated.')
 @minLength(1)
 param deployments array
+@description('Thousands of tokens per minute for the retrieval embedding deployment; 0 creates none. Kept apart from deployments so it never becomes the standard or capable chat tier or counts against the chat capacity budget.')
+@minValue(0)
+param embeddingCapacity int = 0
 @description('Development only. Allows connectivity from external networks in addition to the private endpoints.')
 param allowPublicNetworkAccess bool = false
 
@@ -121,6 +124,25 @@ resource models 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = 
     raiPolicyName: 'Microsoft.DefaultV2'
   }
 }]
+
+resource embedding 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = if (embeddingCapacity > 0) {
+  parent: account
+  dependsOn: [models]
+  name: 'text-embedding-3-small'
+  sku: {
+    name: 'GlobalStandard'
+    capacity: embeddingCapacity
+  }
+  properties: {
+    model: {
+      format: 'OpenAI'
+      name: 'text-embedding-3-small'
+      version: '1'
+    }
+    versionUpgradeOption: 'NoAutoUpgrade'
+    raiPolicyName: 'Microsoft.DefaultV2'
+  }
+}
 
 resource openAiUser 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for principalId in userPrincipalIds: {
   scope: account
