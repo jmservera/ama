@@ -35,14 +35,17 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     page = b.new_context(viewport={"width": 1440, "height": 900}).new_page()
     if LABEL == "after":
-        # Live data, locally modified app.js: the change is not deployed (no push), so the after run swaps only that asset.
-        local_js = (OUT.parents[3] / "src/api/src/zava_forward/api/web/app.js").read_text()
-        page.route(
-            "**/app.js*",
-            lambda r: r.fulfill(status=200, content_type="application/javascript", body=local_js)
-            if r.request.url.split("?")[0].endswith("/app.js")
-            else r.continue_(),
-        )
+        # Live data, locally modified app.js: the change is not deployed (no push), so the after run swaps the local web .js assets.
+        web = OUT.parents[3] / "src/api/src/zava_forward/api/web"
+
+        def local_asset(route):
+            name = route.request.url.split("?")[0].rsplit("/", 1)[-1]
+            if name.endswith(".js") and (web / name).is_file():
+                route.fulfill(status=200, content_type="application/javascript", body=(web / name).read_text())
+            else:
+                route.continue_()
+
+        page.route("**/*.js*", local_asset)
     page.goto(APP + "/app", wait_until="domcontentloaded", timeout=60000)
     for _ in range(10):
         if page.url.startswith(APP):

@@ -16,3 +16,17 @@ Evidence for issue #2769 (synthetic demo, desktop). Method, outputs and screensh
 | AI assistance | 682 | 682 |
 
 The after run used the live API data with the locally changed `app.js` swapped in, because the change is a local commit and not deployed. The per-criterion proven and unproven table, validation list and reasons are in `reports/2026-12-04/issue-2769-live-r2/rpi/issue-2769-live-changes.md`. Open: Resident, Quality and AI tabs are not reduced; person-run assistive-technology testing is excluded for the demo.
+
+## Round 3 (suggestion list folded)
+
+The Resident tab listed one visible summary per suggestion (28 or more on ZF-2025-0031). The suggestion list is now inside one closed details ("Show suggestions on this page"); the status line and Newer/Older buttons stay visible. Live run, same signed-in demo user and data, deployed JS for "before" and local `app.js` plus `panels.js` swapped in for "after" (`2026-12-04-issue-2769-live/r3/`, `live_tabs.py`):
+
+| Tab (ZF-2025-0031) | Before | After |
+| --- | --- | --- |
+| Overview | 140 | 117 |
+| Blockers and safety | 919 | 896 |
+| History | 260 | 237 |
+| Resident | 907 | 662 |
+| Quality and handover | 615 | 615 |
+
+Blockers counts vary by run because live data changes; the AI tab read 113 words in both r3 runs with its count label unavailable, so it is not comparable with the earlier 682. Quality and AI tab reductions remain open. The per-criterion table is in `reports/2026-12-04/issue-2769-live-r3/rpi/issue-2769-live-changes.md`.

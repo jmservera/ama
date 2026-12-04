@@ -16683,3 +16683,7 @@ the dated findings already recorded in this log.
 ## [2026-12-04] add | Issue 2784 demo check live proof
 
 * Added [2026-12-04-issue-2784-demo-check-live.md](./research/2026-12-04-issue-2784-demo-check-live.md): two live runs of `make demo-check`, the drift it reports, a per-criterion table and the gap-check fix for a record with no stored bytes. Updated the index.
+
+## [2026-12-04] update | Issue 2769 suggestion list folded on the Resident tab
+
+* Extended the [issue 2769 case tab text evidence](./research/2026-12-04-issue-2769-case-tab-text-evidence.md) with a round 3 live before and after run: Resident tab 907 to 662 words after folding the suggestion list.
