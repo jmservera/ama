@@ -1,0 +1,6 @@
+48394e2cee601baad652fddf26f46b3b363e8001344901a873b17b00185239ee  .copilot-tracking/research/2026-12-04/issue-2828-live-research.md -> docs/reference/research/reports/2026-12-04/issue-2828-live/rpi/research/issue-2828-live-research.md
+e0ec3d5775e1f46fe7c67dfaac9515a9137804b6b170a8e4d82e65c46e23c391  .copilot-tracking/plans/2026-12-04/issue-2828-live-plan.md -> docs/reference/research/reports/2026-12-04/issue-2828-live/rpi/plans/issue-2828-live-plan.md
+3490dfbe57d47593f8b873a08f1a3c86186071cf6a9b4970e8f3598bfba1300e  .copilot-tracking/plans/2026-12-04/issue-2828-live-critique.md -> docs/reference/research/reports/2026-12-04/issue-2828-live/rpi/plans/issue-2828-live-critique.md
+747f473f082f004d02c03075136bd80f1155c06a54fd7a2ba862c5b1e9de6597  .copilot-tracking/details/2026-12-04/issue-2828-live-details.md -> docs/reference/research/reports/2026-12-04/issue-2828-live/rpi/details/issue-2828-live-details.md
+c2287a878667cc4598a6e59257bb7037f2e5a500e6fc6c31e13ae7ec14c23761  .copilot-tracking/changes/2026-12-04/issue-2828-live-changes.md -> docs/reference/research/reports/2026-12-04/issue-2828-live/rpi/changes/issue-2828-live-changes.md
+56ad825911a1bd539ffcbc2298391e462357cc08324a2061fe1f7688ff99d6bc  .copilot-tracking/reviews/2026-12-04/issue-2828-live-review.md -> docs/reference/research/reports/2026-12-04/issue-2828-live/rpi/reviews/issue-2828-live-review.md

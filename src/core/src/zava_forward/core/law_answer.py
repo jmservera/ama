@@ -11,7 +11,7 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
-from .reference_grounding import TIMESCALE
+from .reference_grounding import LAW_REQUIRED, TIMESCALE, timescale_markers
 
 LAW_SOURCE_PREFIX = "awaabs-law"
 MAX_LINES = 6
@@ -51,29 +51,47 @@ def _sentences(text: str) -> list[str]:
 
 
 def law_rules_answer(bundle: Mapping[str, Any]) -> tuple[str, list[str]] | None:
-    """Answer text and its reference citation ids, or None when no timescale is stored."""
-    lines: list[str] = []
-    cites: list[str] = []
+    """Answer text and its reference citation ids, or None when no timescale is stored.
+
+    Each required timescale the stored provisions state is covered first, then the remaining
+    lines fill the budget in source order.
+    """
+    candidates: list[tuple[str, str, str]] = []
     seen: set[str] = set()
     for source in bundle.get("sources", []):
         if not str(source["source_id"]).startswith(LAW_SOURCE_PREFIX):
             continue
         cite = f"reference/{source['id']}"
-        taken = 0
         for sentence in _sentences(str(source["text"])):
             key = sentence.casefold()
-            if key in seen or taken >= PER_SOURCE:
+            if key in seen:
                 continue
             seen.add(key)
-            taken += 1
             where = f"{source['title']}, {source['provision']}"
-            lines.append(f"* {sentence} ({where})")
-            if cite not in cites:
-                cites.append(cite)
-            if len(lines) >= MAX_LINES:
+            candidates.append((f"* {sentence} ({where})", cite, sentence))
+    chosen: list[int] = []
+    covered: set[str] = set()
+    for need in LAW_REQUIRED:
+        if need in covered:
+            continue
+        for idx, (_, _, sentence) in enumerate(candidates):
+            if idx not in chosen and need in timescale_markers(sentence):
+                chosen.append(idx)
+                covered |= timescale_markers(sentence)
                 break
-        if len(lines) >= MAX_LINES:
+    per_cite = {c: sum(candidates[i][1] == c for i in chosen) for _, c, _ in candidates}
+    for idx, (_, cite, _) in enumerate(candidates):
+        if len(chosen) >= MAX_LINES:
             break
-    if not lines:
+        if idx not in chosen and per_cite[cite] < PER_SOURCE:
+            chosen.append(idx)
+            per_cite[cite] += 1
+    chosen = sorted(chosen[:MAX_LINES])
+    if not chosen:
         return None
+    lines = [candidates[i][0] for i in chosen]
+    cites: list[str] = []
+    for i in chosen:
+        if candidates[i][1] not in cites:
+            cites.append(candidates[i][1])
     return "\n".join([LEAD, *lines, "", CLOSE]), cites

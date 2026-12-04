@@ -80,6 +80,8 @@ from zava_forward.core.reference_grounding import (
     attach_snapshot,
     citation_sources,
     law_requirements_question,
+    law_timescales_stated,
+    missing_law_timescales,
     visible_notice,
 )
 from zava_forward.core.regulatory_output_guard import GuardTelemetry, inspect_regulatory_output
@@ -208,6 +210,21 @@ LAW_INSTRUCTION = (
     "states it, using the number and unit exactly as written. Do not say the sources are "
     "silent on a timescale that an excerpt states."
 )
+
+
+def law_instruction(bundle: Any) -> str:
+    """LAW_INSTRUCTION plus the timescales the supplied excerpts state, so none is left out."""
+    stated = law_timescales_stated(bundle) if bundle else []
+    if not stated:
+        return LAW_INSTRUCTION
+    return (
+        LAW_INSTRUCTION
+        + " The excerpts state "
+        + ", ".join(stated)
+        + "; the answer must mention each of them, including any emergency timescale."
+    )
+
+
 LAW_RULES_NOTE = (
     "This answer quotes the stored provisions only. No generative AI model wrote it and "
     "the generative draft, if any, was not shown. No record was changed. A person decides "
@@ -1743,7 +1760,7 @@ class ChatPanel:
             if reference_bundle is not None:
                 system += " " + REFERENCE_INSTRUCTIONS
                 if law_question:
-                    system += LAW_INSTRUCTION
+                    system += law_instruction(reference_bundle)
                 if isinstance(skill, str):
                     system += REFERENCE_REPLY_INSTRUCTIONS
             if isinstance(skill, str):
@@ -1778,7 +1795,7 @@ class ChatPanel:
                 if reference_bundle is not None:
                     base += " " + REFERENCE_INSTRUCTIONS + REFERENCE_REPLY_INSTRUCTIONS
                     if law_question:
-                        base += LAW_INSTRUCTION
+                        base += law_instruction(reference_bundle)
                 return (
                     f"{base} Selected advisory skill: {agent}. "
                     f"Purpose: {REGISTRY[agent]['purpose']}. {BOUNDARY} {SUB_AGENT_NOTE}"
@@ -2071,16 +2088,23 @@ class ChatPanel:
             or (receipt.get("withhold_reason") == "reference-contract" and output_capped)
         )
         law_handled = False
-        if (
-            law_question
-            and not over_limit
-            and len(masked) <= MAX_QUESTION_CHARS
-            and (kind in ("fallback", "abstain") or ungrounded)
-        ):
-            # A law question is answered from the stored provisions, never from case-card text.
-            law_skill = skill if isinstance(skill, str) and skill in REFERENCE_TOPICS else GENERAL
-            law_bundle = None
+        law_bundle = None
+        law_skill = skill if isinstance(skill, str) and skill in REFERENCE_TOPICS else GENERAL
+        law_open = law_question and not over_limit and len(masked) <= MAX_QUESTION_CHARS
+        needs_law_answer = law_open and (kind in ("fallback", "abstain") or ungrounded)
+        if law_open and not needs_law_answer and kind == "answer" and source is None:
+            # A model draft that leaves out a timescale the stored provisions state is replaced.
             if self.references is not None:
+                try:
+                    law_bundle = self.references(law_skill, masked)
+                except Exception:  # noqa: BLE001 - an unreadable bundle keeps the checked draft
+                    logging.getLogger(__name__).warning("Law answer reference read failed")
+            needs_law_answer = law_bundle is not None and bool(
+                missing_law_timescales(text, law_bundle)
+            )
+        if needs_law_answer:
+            # A law question is answered from the stored provisions, never from case-card text.
+            if law_bundle is None and self.references is not None:
                 try:
                     law_bundle = self.references(law_skill, masked)
                 except Exception:  # noqa: BLE001 - any read failure takes the unavailable answer

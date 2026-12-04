@@ -16614,3 +16614,7 @@ the dated findings already recorded in this log.
   image `c0f2f65f3`: the runbook records the 2828 results, the trace lookup by
   conversation id and the picker map route; the evidence is in
   `research/issue-2832-live-2026-12-04/evidence/`.
+## [2026-12-04] add | Issue 2828 live check, revision 337
+
+* Added [the revision 337 note](research/2026-12-04-issue-2828-live-337-evidence.md): why passing drafts omitted 24 hours, the replacement rule, gap-check wording, the stray demo file and a per-criterion table.
+* Updated the index.

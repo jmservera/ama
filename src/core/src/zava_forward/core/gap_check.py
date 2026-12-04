@@ -28,10 +28,10 @@ MANUAL = "Use the document checklist and read the filed documents."
 
 # Constructed proposals, not approved thresholds.
 ITEMS = {
-    "EPC": "Is this document an Energy Performance Certificate, or does it include one for the property?",  # noqa: E501
-    "Survey": "Does this document contain a property or retrofit survey, such as a condition, moisture or asbestos survey?",  # noqa: E501
-    "Design": "Does this document contain a retrofit design, specification or measures schedule for the property?",  # noqa: E501
-    "Consent": "Does this document record the resident's signed consent to the works?",
+    "EPC": "Is there an Energy Performance Certificate for the property in any of the documents, or does any document include one?",  # noqa: E501
+    "Survey": "Does any of the documents contain a property or retrofit survey, such as a condition, moisture or asbestos survey?",  # noqa: E501
+    "Design": "Does any of the documents contain a retrofit design, specification or measures schedule listing the works for the property? General energy saving recommendations are not a design.",  # noqa: E501
+    "Consent": "Does any of the documents record the resident's signed consent to the works?",
 }
 STATUS_PRESENT = "likely present"
 STATUS_MISSING = "likely missing"
