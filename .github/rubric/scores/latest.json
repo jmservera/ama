@@ -2,25 +2,25 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-03T22:52:20+00:00",
-  "commit": "d53c298caa9ddf707d2c7177f720aa2d940dc7fd",
+  "scored_at": "2026-12-04T02:05:58+00:00",
+  "commit": "2aad075cc55653498850fbe63591bb06cdf0d7e4",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47220820640",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47247537543",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "8380b201dda07c013f37ac47039dcbe90782b2fe6cb951603618011140bd0b74",
+    "solution-code": "3aafa617976ff7d713a3e705a9428d26f3b4798a47bc1f2571356ae481d9fa22",
     "infrastructure": "c26b214b178d04740069a278a7c262ce37aa1d3ef87aa6ab7d9357cced9c52f9",
-    "capstone-deck": "3e5f6acf803aac10e203f54a91434104bc0eba70071aee8444d676e2fc095195",
-    "pitch": "dd070e3770c2ba5b11d35a259006310dfdce65a4a7f3abea7e73ebabe5ed64a9",
-    "thought-leadership": "1726404cd38aece7d05e857ddbcfd1fb818eac16f8893141e0810496a924ed0a"
+    "capstone-deck": "250390c9b7f74aaca75c2a9921137c941cadc9fe8f655b81de5f4e2d072ac254",
+    "pitch": "946438464c2b56c8dd60f56df698f9c00fa1c6c5130ee8db6d37e6fc40afda10",
+    "thought-leadership": "da54e71e43187ca189eb8fb53f2b9faf1ed42ebec557f2a4c8b5ed8b9d4bdd6b"
   },
-  "total": 84,
+  "total": 86,
   "sections": {
     "A": 35,
-    "B": 25,
-    "C": 12,
+    "B": 26,
+    "C": 13,
     "D": 12
   },
   "floors_met": true,
@@ -32,7 +32,7 @@
         "src/core/src/zava_forward/core/chat_panel.py:1111-1175",
         "src/core/src/zava_forward/core/chat_routing.py:79-136"
       ],
-      "rationale": "New _consult sub-agent fan-out and routing's agent list keep clean module boundaries (ChatPanel, chat_routing, assistants.REGISTRY) with no new coupling or shared mutable state; each sub-agent call is isolated with its own span. Ceiling (5) unchanged."
+      "rationale": "New _consult sub-agent fan-out and routing agent list keep clean module boundaries with no new coupling or shared mutable state; each sub-agent call isolated with its own span. Ceiling (5) unchanged."
     },
     "A2": {
       "score": 5,
@@ -47,7 +47,7 @@
         "src/api/src/zava_forward/api/server.py:1607-1621",
         "src/core/src/zava_forward/core/reference_grounding.py:79-82"
       ],
-      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but the route stays role-gated and hash-verified (409 on integrity mismatch); documented residual-risk disclosure in issue-2740 evidence names the source-owner confirmation gap rather than hiding it. Ceiling (5) unchanged."
+      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
@@ -55,7 +55,7 @@
         "src/core/src/zava_forward/core/ai_tasks.py:208-275",
         "docs/reference/research/issue-2741-briefing-live-2026-12-02.md:9-21"
       ],
-      "rationale": "briefing_items/briefing_facts close a real gap (greeting as item, unresolved figures, merged cases) with server-side verification apart from model citations, backed by new tests and an evidence doc disclosing what is unproven live. Ceiling (5) unchanged."
+      "rationale": "briefing_items/briefing_facts close a real gap with server-side verification, backed by new tests and an evidence doc disclosing what is unproven live. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
@@ -63,7 +63,7 @@
         "src/core/src/zava_forward/core/chat_panel.py:830-851",
         "docs/reference/research/issue-2736-withhold-diag-2026-12-03.md:9-16"
       ],
-      "rationale": "withhold_diagnostic adds content-free gate/count/class/token observability on withheld replies (receipt and log), fixing an opaque placeholder bug seen live (issue-2736). New tests assert no leakage. Ceiling (5) unchanged."
+      "rationale": "withhold_diagnostic adds content-free observability on withheld replies, fixing a documented live bug, with new tests asserting no leakage. Ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
@@ -71,7 +71,7 @@
         "src/core/tests/test_chat_demo_meter.py:93-104",
         "docs/reference/research/issue-2737-chat-limits-2026-12-02.md:9-18"
       ],
-      "rationale": "ensure_assistant seeds per-capability demo spend authority, fixing a measured live failure documented with App Insights counts and a before/after per-criterion table. Ceiling (5) unchanged."
+      "rationale": "ensure_assistant seeds per-capability demo spend authority, fixing a measured live failure documented with a before/after table. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -79,55 +79,61 @@
         "src/core/src/zava_forward/core/chat_routing.py:107-136",
         "src/core/src/zava_forward/core/chat_panel.py:1645-1660"
       ],
-      "rationale": "route_question returns up to three agents and ChatPanel._consult dispatches each in its own invoke_agent span; a bounded, deliberate coordination pattern, not a new autonomous decision loop. Ceiling (5) unchanged."
+      "rationale": "route_question returns up to three agents dispatched in separate spans; a bounded, deliberate coordination pattern, not a new autonomous decision loop. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
       "evidence": [
-        "docs/capstone/demo/runbook.md:409-465",
-        "docs/capstone/pitch/speaker-script.md:44-63"
+        "docs/capstone/pitch/speaker-script.md:7-67",
+        "docs/capstone/pitch/panel-orientation.md:1-60"
       ],
-      "rationale": "New AI-forward flow section adds a clearer four-claim arc (grounding, open document, gap check, evaluation) tied to the hook. Written structure improved; no live delivery evidence. Baseline unchanged (no new evidence this run)."
+      "rationale": "New five-block pitch arc (context/stakes, options-to-recommendation, demo, risks/cost/close, questions) plus a panel-orientation page state the argument explicitly. Structure stronger; no live delivery evidence. Unchanged at 4."
     },
     "B2": {
       "score": 4,
       "evidence": [
-        "docs/capstone/demo/runbook.md:1-40"
+        "docs/capstone/demo/runbook.md:409-465",
+        "docs/capstone/pitch/panel-orientation.md:49-60"
       ],
-      "rationale": "Runbook gives a plausible operational walkthrough but live execution is not yet demonstrated this run. Baseline unchanged."
+      "rationale": "New depth-on-request structure and a 'where to go for more depth' table show deliberate register calibration (executive route vs appendix depth), but this remains written preparation; no live register-switching evidence this run. Baseline unchanged at 4."
     },
     "B3": {
       "score": 3,
       "evidence": [
-        "docs/capstone/pitch/speaker-script.md:1-30"
+        "docs/capstone/pitch/speaker-script.md:62-70",
+        "docs/capstone/demo/baseline-cycle-2026-12-03.md:1-20"
       ],
-      "rationale": "Script present but rehearsal/delivery evidence limited. Baseline unchanged."
+      "rationale": "Demo hook timing is tightened (16:40-18:30, 1:50) and a fresh 3 December baseline check/fix cycle improves demo readiness evidence, but live delivery and recovery from a break are still undemonstrated. Baseline unchanged at 3."
     },
     "B4": {
       "score": 3,
       "evidence": [
-        "docs/capstone/demo/runbook.md:1-20"
+        "docs/capstone/pitch/panel-orientation.md:92-98",
+        "docs/capstone/demo/runbook.md:86-88"
       ],
-      "rationale": "Partial coverage of stated claims in demo materials; baseline unchanged pending live evidence."
+      "rationale": "New panel-conversation guidance adds concrete Q&A composure scripts (one-sentence answer then bridge back, 'I have not implemented or tested that...'), which is useful written preparation for depth under challenge, but no live Q&A evidence exists this run. Baseline unchanged at 3."
     },
     "B5": {
-      "score": 2,
-      "evidence": [],
-      "rationale": "Limited evidence of live Q&A readiness; baseline unchanged, no new material this run."
+      "score": 3,
+      "evidence": [
+        "docs/capstone/pitch/speaker-script.md:9-12"
+      ],
+      "rationale": "Timing was reworked for a 40-minute slot (22:00 content, 18:00 Q&A) replacing an inconsistent 15-minute plan, improving time-discipline planning, but delivery craft still requires a live rehearsal/performance that is not present. Baseline unchanged at 3."
     },
     "B6": {
       "score": 4,
       "evidence": [
-        "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx"
+        "docs/capstone/deck/zava-forward.pptx",
+        "docs/capstone/pitch/README.md:14-18"
       ],
-      "rationale": "Deck exists and is substantive; thought-leadership framing present but live delivery unproven. Baseline unchanged."
+      "rationale": "Deck exists (now at docs/capstone/deck/zava-forward.pptx) and capstone documentation is substantive and cross-linked, including the new panel orientation page; thought-leadership framing present but live delivery unproven. Baseline unchanged."
     },
     "B7": {
       "score": 5,
       "evidence": [
-        "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx:slide1"
+        "docs/capstone/deck/zava-forward.pptx:slide5"
       ],
-      "rationale": "Deck narrative and visual quality strong per prior assessment. Baseline unchanged."
+      "rationale": "Deck narrative and visual quality strong, with labelled scenario figures and explicit caveats (e.g. Slide 5/6 cost figures marked as planning scenarios, not entitlements). Baseline unchanged."
     },
     "C1": {
       "score": 5,
@@ -137,9 +143,12 @@
       "rationale": "Strong grounding in company-specific evidence maintained. Baseline unchanged."
     },
     "C2": {
-      "score": 2,
-      "evidence": [],
-      "rationale": "Weak area per baseline; no new evidence provided this run to justify change."
+      "score": 3,
+      "evidence": [
+        "docs/capstone/pitch/panel-orientation.md:84-90",
+        "docs/capstone/demo/runbook.md:86-88"
+      ],
+      "rationale": "New panel-conversation guidance scripts clarifying questions, bridging and honest validated/unvalidated framing, directly addressing C2. Prepared, not demonstrated live. Raised from baseline 2 to 3."
     },
     "C3": {
       "score": 5,
@@ -165,7 +174,7 @@
     "D3": {
       "score": 3,
       "evidence": [],
-      "rationale": "Area previously flagged as weaker; no new evidence this run to justify change."
+      "rationale": "Area previously flagged as weaker; thought-leadership change this run is a minor README addition (alphaXiv/LinkedIn mentions), not new evidence for this criterion. Baseline unchanged."
     }
   }
 }
