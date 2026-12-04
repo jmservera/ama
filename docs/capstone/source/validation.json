@@ -2,7 +2,7 @@
   "source_as_of": "2026-12-04",
   "status": "local-package-verified-prior-native-render-retained",
   "revision": "Pages in speaking order: pages 1 to 30 are the pitch (context and stakes, options to recommendation, demo, risks, cost and close), pages 31 to 33 are additional content, then the question index and appendix; 40-minute interview plan with about 21:30 of content, a 0:30 buffer and 18:00 for questions; objective, forecast and target path labelled; deployed models named; earned autonomy; cost by service; a pilot proposal for the panel to confirm; 65 pages",
-  "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements. Collaboration metadata removed on 4 December. The native-render block below is historical evidence for the pre-cleanup package, not a fresh render of the sanitized delivery. All slide, note and media bytes remain unchanged.",
+  "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements. Collaboration metadata removed on 4 December. The native-render block below is historical evidence for the pre-cleanup package, not a fresh render of the sanitized delivery. All slide, note and media bytes remain unchanged. History retired on 4 December: only the cost-source citation in notesSlide5.xml changed; all slide, media, navigation, timing and other note bytes remain unchanged. The retained native-render candidate hash remains historical.",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
@@ -509,10 +509,10 @@
       43
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "f1c69da390da5d7f245400bf0281df8a32718fbf8fb5716960c4daf084899663",
+    "candidate_sha256": "3db33acef889a9db4cab8231aa66350264f157ef88c3e06aa0c7400090cc77fa",
     "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "1a5f97bc878e0bde93d9e63ef8c8d8c424ecfc2b9240fab6ef304f95a0f97f47",
+    "manifest_sha256": "1d466c1626fbaf954d75ea1a3acc48424ca1ad724176bb3bedc1667c4789b49d",
     "asset_catalog_sha256": "5538cabb09b5b973551d1e28dada85d624bd4f2cf918da0ae9649b3f9f51d253",
     "builder_sha256": "bec2c2275d0863ed6138c99e2bc574320c5a4f5997acd8bf9cc63ed9a3a3c5fd",
     "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
@@ -538,8 +538,8 @@
   },
   "pitch": {
     "runbook_sha256": "14a18b1c95b8958d6029f497b239c0e8a3c742708c52b50cab3db26321e27305",
-    "script_sha256": "0add00528fcaab8c33c1b24e1d2e31dc5cfae562aeb681e659074de488e14f2d",
-    "question_bank_sha256": "03b93fa0a535f2fede8eea6535a4cbaa30fbff8827843b0be13a18630cfd0801",
+    "script_sha256": "d632e4a7db10418b1758302e7ede7e4ef47748bbe0d45f189f8ad95229e44307",
+    "question_bank_sha256": "dc3a61037d77e9649079f5ba53a4bc09b19bc26c82603c07070acfb7fe8c3ebd",
     "route_name": "Pitch",
     "physical_pages": [
       1,
@@ -581,20 +581,30 @@
   },
   "checks": {
     "python_presentation_regressions": {
-      "passed": 34,
+      "passed": 35,
       "failures": 0,
       "errors": 0,
       "skipped": 0
     },
     "powershell_guards": "Build/Verify; Test-DeckInsertion (route/GBP/navigation/mutation); Test-CostStatus; Test-NativeShapes (32); Test-SourceHashes",
-    "documentation": "Changed JSON parsed; 30 relative paths/anchors checked; staged and unstaged diff --check passed. No repository-wide documentation build exists.",
+    "documentation": "64 maintained links/anchors to preserved destinations checked; zero maintained links into retired history. The broader changed-doc check still reports three pre-existing private-input README links. JSON and whitespace checks passed.",
     "collaboration_metadata": {
-      "packages_checked": 5,
+      "packages_checked": 4,
       "history_parts_or_references": 0,
       "unchanged_slides_notes_media": true,
       "sanitizer_tests_passed": 2
     },
-    "lint": "Both new helpers pass ruff check and format. The existing presentation test module retains four identical baseline lint findings; no introduced findings."
+    "lint": "Both new helpers pass ruff check and format. The existing presentation test module retains four identical baseline lint findings; no introduced findings.",
+    "history_retirement": {
+      "receipt": "../../reference/resources/capstone-history-retirement-2026-12-04.json",
+      "removed_files": 63,
+      "changed_package_members": [
+        "ppt/notesSlides/notesSlide5.xml"
+      ],
+      "only_change": "Repoint preserved cost evidence citation; visible slide content and every other member unchanged",
+      "native_render": "Not repeated; unchanged PDF retained as prior visual evidence, not current notes receipt",
+      "focused_python_tests_passed": 133
+    }
   },
   "privacy_cleanup_receipt": "../../reference/resources/disclosure-cleanup-2026-12-04.json"
 }

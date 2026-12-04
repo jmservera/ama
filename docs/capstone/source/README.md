@@ -109,6 +109,14 @@ personal values. The exact pre-cleanup current delivery remains in Git at
 the recorded original revision; it is newer than the private backup. The
 baseline and other selected original inputs were verified in that backup.
 
+On 4 December the owner also retired the obsolete history folder. The
+[retirement receipt](../../reference/resources/capstone-history-retirement-2026-12-04.json)
+records verified recovery for every selected file, including exact
+reconstruction of the sanitized historical baseline. The current build
+still uses this source folder's baseline, manifest, media and shared native
+helper. Only the cost-evidence path in one note changes in the rebuilt deck;
+slide content, navigation and timings do not change.
+
 The retained PDF and its native-render receipt describe the earlier delivery.
 No new render or visual/accessibility acceptance is implied by removing
 non-rendering metadata. The current package receipt is checked separately.

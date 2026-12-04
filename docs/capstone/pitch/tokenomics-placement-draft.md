@@ -17,7 +17,7 @@ batch of up to USD 5 is authorised. Those decisions are recorded under
 criteria 1 and 4 below; criteria 2 and 3 remain open.
 
 The deck has moved since the
-[2026-10-22 brief](../history/tokenomics-pitch-brief.md) was written. The
+[archived 2026-10-22 brief](../../reference/resources/capstone-history-retirement-2026-12-04.json) was written. The
 current candidate is the 55-slide
 [Cowork v2 deck](../deck/zava-forward.pptx), generated notes
 list a 23:45 narration route inside a 30-minute slot, and the issue text still
@@ -78,7 +78,7 @@ do not have a verified price or a cost per accepted proposal, and I will not
 estimate one today. The next gate measures it on held-out cases."
 
 Sources: [AI Tokenomics note](../../reference/resources/ai-tokenomics.md),
-the [2026-10-22 brief](../history/tokenomics-pitch-brief.md) and B25. The
+the [archived 2026-10-22 brief](../../reference/resources/capstone-history-retirement-2026-12-04.json) and B25. The
 10 to 25 percent token-share claim, "industry standard" wording and any
 internal Microsoft material stay out.
 

@@ -1,7 +1,7 @@
 ---
 title: Tracking Retention Policy
 description: Explicit preservation, durable source ownership and reversible generated-output cleanup
-ms.date: 2026-10-24
+ms.date: 2026-12-04
 ms.topic: reference
 ---
 
@@ -87,17 +87,27 @@ a bypass or a false claim that this historical check still passes.
 ## Durable Reproduction and Evidence
 
 Use the [current capstone source guide](../../capstone/source/README.md)
-for the complete 54-slide native/JSON build, retained media and external-output
-commands. The [historical native recovery guide](../../capstone/history/cowork-main-presentation/native-recovery/README.md)
-describes the earlier six-slide recovery, not the current authoring route.
-The [29 October restore map](../../capstone/history/README.md#archive-and-restore)
-records the owner's separate finite selection of 15 obsolete capstone exports,
-full snapshot readback, selected restoration and protected-byte checks. It does
-not expand deletion authority or change the prior PR 438 archive contract.
-The [dated build narrative](../../capstone/history/cowork-generated/native-recovery-build-2026-10-24.md)
-is a byte-preserved historical copy, including its original paths and commands;
-the current source guide supplies the new reproduction commands. The original remains for
-append-only log compatibility.
+for the current 65-slide native/JSON build, retained media and external-output
+commands. The owner retired the obsolete capstone history folder on
+4 December 2026, together with its six-slide recovery entry point and the
+one-off reorganization mover. The shared native-shape helper remains.
+
+The [history retirement receipt](../resources/capstone-history-retirement-2026-12-04.json)
+records the finite 63-file selection, hashes and verified restore readback.
+Custody uses the owner's existing private snapshot and the published cleanup
+revision for nine newer text versions; the sanitized historical baseline was
+reconstructed exactly from its preserved original with the retained sanitizer.
+A temporary selection archive was fully read back and restored, then removed.
+No new permanent local archive or remote write was needed.
+
+The same receipt preserves the earlier 15-export selection and archive hash.
+That older owner-local archive was not reverified in this run and is not
+guaranteed available on another machine. Original handoffs, findings and
+embedded paths remain recoverable from the recorded Git revisions; immutable
+tracking and append-only log entries remain unchanged. Live cost workings and
+process-map text were integrated into maintained syntheses. This finite owner
+decision grants no wider historical deletion authority and changes no review
+or publication gate.
 
 Exactly 12 byte-preserved assurance/PRD files are grouped under
 [reports](../research/reports/). Their siblings, original FAIL/Blocked outcomes,

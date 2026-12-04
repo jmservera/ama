@@ -5,6 +5,11 @@ ms.date: 2026-12-04
 ms.topic: how-to
 ---
 
+![Capstone rubric score](/.github/rubric/scores/badge.svg)
+
+The badge shows the latest recorded [capstone rubric score](/.github/rubric/README.md).
+
+
 ## Start Here
 
 New to the project? Read the [panel orientation](./pitch/panel-orientation.md):
@@ -73,7 +78,7 @@ read model; otherwise use the count-free route. No aggregate has been invented.
 | Explain UK boundaries and sovereign options | [Dated service matrix and possible migration path](../architecture/environment-region-quota-strategy.md#uk-data-boundary-and-sovereign-migration-options-2026-11-27); public controls, local replacements, preview limits and separate identity/model/provider checks |
 | Explain brief fidelity and the evolving product | [8 November autonomy/story review](./source/review-2026-11-08.md): exact requested/current levels, three help modes, historical Decision 1, optional resident access, design-thinking decisions and refreshable progress snapshot |
 | Inspect findings and checks | [30 October illustrated visual refresh](./source/review-2026-10-30.md#illustrated-visual-refresh-on-linux), earlier roadmap findings on the same page and preserved [29 October review](./source/review-2026-10-29.md) |
-| Recover previous work | [History and restore map](./history/README.md); original findings and authoring sources are retained |
+| Recover previous work | [History retirement and restore receipt](../reference/resources/capstone-history-retirement-2026-12-04.json); exact Git revisions, hashes and prior archive accounting |
 | Read the published research | [Public arXiv v1](https://arxiv.org/abs/2611.38898v1) and [coauthored source package](./thought-leadership/everything-but-the-software/README.md): completed exploratory study with adverse results and explicit limits; public preprint, not peer-review acceptance |
 
 The PPTX and PDF are drafts for owner review. Prepared notes, native rendering
@@ -118,12 +123,14 @@ Keep pitch and demo material together with the same deck revision. Do not edit
 the generated speaker notes or Q&A independently of the source manifest.
 Only actual rehearsal/delivery records should be described as transcripts.
 
-The historical 18-slide brief, seven editable Excalidraw diagrams, original
-Azure icon sources and earlier native recovery inputs are under
-[history](./history/README.md). They are not another current build route.
-The 15 approved redundant exports were archived and restored before removal;
-their exact paths and hashes are in the
-[cleanup receipt](./history/reorganization-2026-10-29.json).
+The owner retired the obsolete history folder on 4 December 2026. Its
+18-slide brief, old diagrams, handoffs and original findings remain recoverable
+through the [finite retirement receipt](../reference/resources/capstone-history-retirement-2026-12-04.json),
+not another current build route. The receipt also preserves the earlier
+15-export archive accounting without exposing an owner-local absolute path.
+The active baseline, media and shared native-shape helper remain in place.
+The obsolete six-slide recovery command and one-off reorganization mover
+were retired with their history-only inputs.
 
 ## Rebuild
 

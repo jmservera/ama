@@ -1,0 +1,732 @@
+{
+  "date": "2026-12-04",
+  "scope": "Owner-approved removal of exactly 63 current docs/capstone/history files",
+  "publication": "Local changes only; no commit, push, PR or Git-history rewrite",
+  "custody": {
+    "private_snapshot": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+    "published_snapshot": "16de7fdec61318524c3a963bdf28a918b456ea98",
+    "basis": "Existing owner-approved private snapshot plus exact newer public cleanup versions. One sanitized baseline is exactly reconstructible with the retained sanitizer. These are preservation refs, not a new archive service.",
+    "temporary_selection_archive_sha256": "369fba60046edff0bd4baae396f2caacd092e854387b4f9832e4d0d80cb510c8",
+    "archive_readback_and_every_member_restore_verified": true,
+    "temporary_archive_retained": false,
+    "new_permanent_local_backup_created": false
+  },
+  "selection_count": 63,
+  "selection_bytes": 4403720,
+  "members": [
+    {
+      "path": "docs/capstone/history/README.md",
+      "bytes": 4538,
+      "sha256": "cd3a617f159c7e8c46b31878196aec7d51fed4eae7bfb03bd0b3bcc049323a9a",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/README.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-generated/BUILD-HANDOFF-v2.md",
+      "bytes": 14362,
+      "sha256": "a0e81ad00fe698851bac0523c7010bcb1b623e6b79312821657b2b6af6b048e1",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-generated/BUILD-HANDOFF-v2.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-generated/BUILD-HANDOFF.md",
+      "bytes": 21918,
+      "sha256": "f8a8c07b272216f9a3a4bea5e984d0a0b7c85d93e52a1de672cc67eada6b23ec",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-generated/BUILD-HANDOFF.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-generated/README.md",
+      "bytes": 8228,
+      "sha256": "e913c09bb42054ec4e78036a358287049eb0531eb72b5f2fc47b8b8a81d2ff13",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/cowork-generated/README.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-generated/native-recovery-build-2026-10-24.md",
+      "bytes": 7648,
+      "sha256": "f23015a1d1bdcb068d26927b0d7bbf6791fc8077410c8c837dc9b70887fbe5c2",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/cowork-generated/native-recovery-build-2026-10-24.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-generated/presentation-review-2026-10-25.md",
+      "bytes": 14121,
+      "sha256": "2eeeed1b253887dd82c286c857989266d9219f334f6d44029de7a560dc3bb697",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/cowork-generated/presentation-review-2026-10-25.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-generated/refinement-2026-10-23/README.md",
+      "bytes": 4589,
+      "sha256": "c9dc8ccb825d02b7ed9f42dc142a4d61096425f531f11814994ce57c98e224f4",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/cowork-generated/refinement-2026-10-23/README.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-generated/review-corrections-2026-10-24.md",
+      "bytes": 7227,
+      "sha256": "e7fd99b1e3aa44d5b9be4426eeb4842f64f1577efa90479ba13d20e51d130d7a",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/cowork-generated/review-corrections-2026-10-24.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/COWORK-BRIEF.md",
+      "bytes": 16094,
+      "sha256": "bb013ff27d29c7c6a4890521aba006ebd487f5ef6132f40bccdd6fcae62d0a9b",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/cowork-main-presentation/COWORK-BRIEF.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/README.md",
+      "bytes": 9298,
+      "sha256": "9f23a5c6d3d6c00292e7cbd20e8ae41a6ed91c10b09ed0dbc45746a63339d2ca",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/cowork-main-presentation/README.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/aca.svg",
+      "bytes": 3169,
+      "sha256": "b53c7e6b7af75b25c04231a7dff85074f0c32cc1c306376350c0c8df0cb64417",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/aca.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/blob.svg",
+      "bytes": 1157,
+      "sha256": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/blob.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/cost.svg",
+      "bytes": 1495,
+      "sha256": "2eea56741367379e70fd785e1dba255bcf634ca9ca0bfaca70466ca74b76da51",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/cost.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/entra.svg",
+      "bytes": 1376,
+      "sha256": "bad6673e76100221dfeb7adaebb4a6778c255c07afbdef742bf18527fe5115ab",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/entra.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/foundry.svg",
+      "bytes": 2824,
+      "sha256": "fab039a771f72780ae34e59065d61c66a02d3c347d50923ef2956f34912ea02c",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/foundry.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/iot.svg",
+      "bytes": 1951,
+      "sha256": "919f07454d5648351455a60965a443c83b51e1f725ab70478d5f579349a29649",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/iot.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/monitor.svg",
+      "bytes": 1934,
+      "sha256": "1396f59a7d8fd7505a423842b987c9b343a092263d1ab5c7b0d94d58d8b17448",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/monitor.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/openai.svg",
+      "bytes": 805,
+      "sha256": "4859f2c78b6b81acbbaf94e7348cb7dcbe97955a038be903de01cf46a7206aad",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/openai.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/sql.svg",
+      "bytes": 2420,
+      "sha256": "a26124a2b188ccf910520c935c726f7364e0f5935d7a4319ebcab9c80a40e475",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/sql.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/assets/azure/vault.svg",
+      "bytes": 2231,
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/assets/azure/vault.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/audience-and-delivery.md",
+      "bytes": 7948,
+      "sha256": "fb689425f741a6ddd39370668ec8baa4907f4caebef03279bd30ad6f59b186d6",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/audience-and-delivery.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/backup-slides.md",
+      "bytes": 32132,
+      "sha256": "36081492e36ec5c35aca13f44c3494770b8a715ee9d20d4b2976d8021b2855f5",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/backup-slides.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/build_assets.py",
+      "bytes": 28866,
+      "sha256": "e920c8c230bb17aa2e2d9b3f9e045a588f7d33eba0af6dfd76628ed6f2417180",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/build_assets.py",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/demo-runbook.md",
+      "bytes": 11761,
+      "sha256": "e3f00137e2c8f0d85a0db91d618bbb1aa0abf96ad84e51383bc791d29eac6169",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/demo-runbook.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/01-the-idea.excalidraw",
+      "bytes": 29223,
+      "sha256": "c6773368567541453e6441be76b92d7575afdf8962491e38d16491ceed0c5c41",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/01-the-idea.excalidraw",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/01-the-idea.png",
+      "bytes": 113031,
+      "sha256": "9be20282fee26fcb823d6206aeace05b13e29a649a21061b2c9e3c4cf779fbdf",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/01-the-idea.png",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/01-the-idea.svg",
+      "bytes": 12162,
+      "sha256": "66451d33b336a84bbdc92734d9b3ef4a2d1d97cc721e8bd020b8e91575d5d060",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/01-the-idea.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/02-ai-placement.excalidraw",
+      "bytes": 26026,
+      "sha256": "c723031625f1122a8faffe8efecd2e49bb902b5370a448ceea9fbbb2ccffe093",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/02-ai-placement.excalidraw",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/02-ai-placement.png",
+      "bytes": 117335,
+      "sha256": "a27503e709ffa90db9669b12e744075671529b9408b4fa0631087da509f8ce04",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/02-ai-placement.png",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/02-ai-placement.svg",
+      "bytes": 8972,
+      "sha256": "ba2fd09a1d1b54723438a0f7c964ea9fa80daff14bebf18794194b591cad1408",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/02-ai-placement.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/03-runtime.excalidraw",
+      "bytes": 45477,
+      "sha256": "cd621a3d343ded2522312abc0db387f7a52652df6dc2df7be724c7e78c1cbdda",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/03-runtime.excalidraw",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/03-runtime.png",
+      "bytes": 136911,
+      "sha256": "513ccf7d7f571418e0c0d4f38ec995460473f2aa038a87510930ee49bd2ba349",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/03-runtime.png",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/03-runtime.svg",
+      "bytes": 19750,
+      "sha256": "c3d10a278c69b3f19a5afdd00b2eed5f413d6b8b4164e451dedebc7bca7ff050",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/03-runtime.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/04-controlled-ai-flow.excalidraw",
+      "bytes": 21091,
+      "sha256": "6c024911dd9e84229ef154bbe22c93aa1c1bc4a386be06c4212432b207db7272",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/04-controlled-ai-flow.excalidraw",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/04-controlled-ai-flow.png",
+      "bytes": 114680,
+      "sha256": "92ddace2ceb3c6e552e2316c884f96752efded992a15c6d9df354725c26e9606",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/04-controlled-ai-flow.png",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/04-controlled-ai-flow.svg",
+      "bytes": 3831,
+      "sha256": "80c4251143370a04c9238a0297fd1ffbac7237da4a611cd2af0c2e844bebef09",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/04-controlled-ai-flow.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/05-operations.excalidraw",
+      "bytes": 29265,
+      "sha256": "55020cfa4d32e08c62ea24427009eb14a46bbbdfafa0f8f25f6fffaf8e8f204d",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/05-operations.excalidraw",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/05-operations.png",
+      "bytes": 136515,
+      "sha256": "23d4c9d78ef4e23e82df554beace6b223cf1a2e13f1b775165f21b50281922ce",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/05-operations.png",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/05-operations.svg",
+      "bytes": 13554,
+      "sha256": "760bb9441674df73e62dc1fb0eacf01dda80f4408b37d72ab038c1556c4b64b9",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/05-operations.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/06-sensor-target.excalidraw",
+      "bytes": 29178,
+      "sha256": "06d96aac09eb9e4159527d28b2804e46e3fa5d731e3e186a7fb2cdee49efa60e",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/06-sensor-target.excalidraw",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/06-sensor-target.png",
+      "bytes": 109171,
+      "sha256": "043fef76124bc51c4be537c5238ea60977f9b521b9010a185acd5d84a7b405da",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/06-sensor-target.png",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/06-sensor-target.svg",
+      "bytes": 10119,
+      "sha256": "b62c3d5668dad59cd5b2cc357685963328e42498bd0b6c5bfe6e1c2b7b955c02",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/06-sensor-target.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/07-tokenomics.excalidraw",
+      "bytes": 25373,
+      "sha256": "afb2cd34de155841ff5df9aac9c52d6fa54134514e9b18bcc26c234a57c06bec",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/07-tokenomics.excalidraw",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/07-tokenomics.png",
+      "bytes": 140203,
+      "sha256": "a58eab7e449044deb55642f884fa16f7215e312eedab3214e6e1f8d6999fd3b3",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/07-tokenomics.png",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/07-tokenomics.svg",
+      "bytes": 7122,
+      "sha256": "5cf9af4a7169b30437ea558a03126e52dcf1d0835b96a34144250979a22bf846",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/07-tokenomics.svg",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/diagrams/README.md",
+      "bytes": 8847,
+      "sha256": "dd24dfc5e0135a29db0b1c5f38668ba4035e6ec015ebcbf2d1bf9da5f17c9ed6",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/diagrams/README.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/evidence/README.md",
+      "bytes": 3665,
+      "sha256": "01197f309b3d3cda94db4dbef54967eb924cf97e6769dc8f78bb731400b0bae9",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/evidence/README.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/evidence/ai-cost-evidence.md",
+      "bytes": 16621,
+      "sha256": "f9dd37efbf0ed7c27ff70c601d8c5d5d33e8e08ad8bf508d491329f624796130",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/evidence/ai-cost-evidence.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/evidence/delivery-method-evidence.md",
+      "bytes": 13101,
+      "sha256": "74a5144526001b18a1ce3b55591c9697de02e04e88bcef9c11307113773c4865",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/evidence/delivery-method-evidence.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/evidence/project-snapshot.html",
+      "bytes": 3500,
+      "sha256": "56ee27526b2bd80fe89becfc03479affbf8a89c7c48d67c53fb0dba0367295e5",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/evidence/project-snapshot.html",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/evidence/project-snapshot.json",
+      "bytes": 70038,
+      "sha256": "c2820124b8cb0f8932d84206396cadf31c5fe374f32c11159cd759350d33fea0",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/evidence/project-snapshot.json",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/evidence/project-snapshot.png",
+      "bytes": 180069,
+      "sha256": "5b1739461354225ae14b9940a39f91c4473ad32eb5a31c39902a42c91e2973e2",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/evidence/project-snapshot.png",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/evidence/sources.json",
+      "bytes": 13553,
+      "sha256": "5c09815458908852e81cd869e97796d41d9fd3476669140c3cd05b7ad859f206",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/evidence/sources.json",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/native-recovery/README.md",
+      "bytes": 4210,
+      "sha256": "ea52ba1309be18c2bebdb5436c998b3978882a0f32fd24a03ab177a80f6535de",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/native-recovery/README.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/native-recovery/baseline/original.pptx",
+      "bytes": 2572731,
+      "sha256": "b34ac898f19a70ff569d78cdd9dce4c9112d5e4815775da1886a6d67d1a49c2b",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/native-recovery/baseline/original.pptx",
+      "restore_readback_verified": true,
+      "transform": {
+        "operation": "tools/capstone/sanitize_metadata.py",
+        "tool_sha256": "ee68ffe85f0c5f034762a704270fff0101323630e6a7efd9bb29e38e63a0395c",
+        "source_sha256": "d41acc969efb1687cfdd0103b753a62ea697005652760b1579a8e6de955cf447"
+      }
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/slides.json",
+      "bytes": 69188,
+      "sha256": "f700ac19e83c2197943e8f8081183301be55e9d51614deb05b109d0136b583fa",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/slides.json",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/speaker-script.md",
+      "bytes": 37391,
+      "sha256": "6750685d4df688a722d9bb4e02f6ce118d475682dd2a56cbfb1e47cb3ee7393f",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/speaker-script.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/test_build_assets.py",
+      "bytes": 6980,
+      "sha256": "ad36d69d9344a5df42f239c8234817fbf3893513859a3e6572f2a61fa0cb0aad",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/cowork-main-presentation/test_build_assets.py",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/tokenomics-worksheet.csv",
+      "bytes": 3184,
+      "sha256": "41b117eee285709117c136502204f475ff4653402862350a0d7c458bbfa13dad",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/tokenomics-worksheet.csv",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/validation.md",
+      "bytes": 6095,
+      "sha256": "5de59c9e2b6a06597a0c95ce0d0f4b56c5c2f469f4fbc70b19365992582eb3a3",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/cowork-main-presentation/validation.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/reorganization-2026-10-29.json",
+      "bytes": 4525,
+      "sha256": "0b0d2cd93666eb9f974b363aec0066f2472be63c230f3ef44e02ef68eedf1c65",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/reorganization-2026-10-29.json",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/storage-map-before-reorganization.md",
+      "bytes": 23534,
+      "sha256": "a68384b7780d88ed0bfc589840a436212ec2d6e644f2a633a84ebb324369e2db",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/storage-map-before-reorganization.md",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "docs/capstone/history/tokenomics-pitch-brief.md",
+      "bytes": 9407,
+      "sha256": "29ecfb13f40dbf5cb03f0e4266cb285f0d8585e6df56fca1b2b554f024ee5f25",
+      "git_revision": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+      "git_path": "docs/capstone/history/tokenomics-pitch-brief.md",
+      "restore_readback_verified": true
+    }
+  ],
+  "prior_2026_10_29_cleanup": {
+    "date": "2026-10-29T22:37:04.0898645Z",
+    "approved_selection_count": 15,
+    "approval": "Owner approved this exact finite selection in the capstone reorganization session.",
+    "archive": "Owner-local archive; not reverified or guaranteed available on this machine",
+    "archive_sha256": "ab7e423d22df5fba3847d3d25a9704ee4728fda26501f5845902a3bd9860d025",
+    "inventory_members": 4411,
+    "full_archive_readback": true,
+    "selected_restore_verified": true,
+    "protected_bytes_before_and_after": true,
+    "selected_removed": [
+      {
+        "path": "docs/capstone/deck/draft/zava-forward-executive-draft.pptx",
+        "type": "file",
+        "size": 607754,
+        "sha256": "f14ee526ef93e9412b7b3409245307a8fd5cd3b7b3e52a21b6082d99527eb603"
+      },
+      {
+        "path": "docs/capstone/deck/draft/architecture-runtime-native.png",
+        "type": "file",
+        "size": 1132428,
+        "sha256": "498a3c63ad5482aed3927ba549f85c1a37e03a5541dec476a2abc3fb2e2808c5"
+      },
+      {
+        "path": "docs/capstone/deck/draft/architecture-operations-native.png",
+        "type": "file",
+        "size": 1217229,
+        "sha256": "c40c0fe106141af4090f4f288d9fbf600105fedb1e6861078618a076e4586439"
+      },
+      {
+        "path": "docs/capstone/deck/draft/architecture-executive-native.png",
+        "type": "file",
+        "size": 941420,
+        "sha256": "d925e2e94d55d474dd07c3e733b6664bd8bc3b96f5cead27a195837b3b14f2f3"
+      },
+      {
+        "path": "docs/capstone/deck/draft/architecture-deferred-native.png",
+        "type": "file",
+        "size": 1191856,
+        "sha256": "3fade90251a63922436d26ee968051dee39ee70512a766b0c50d01fbe447a8a9"
+      },
+      {
+        "path": "docs/capstone/deck/draft/agents-in-retrofit-process.svg",
+        "type": "file",
+        "size": 17484,
+        "sha256": "340d661a6daf15ab97e81daf5f37ca2a417bf5edc9e770d4ab9f3658c2962e60"
+      },
+      {
+        "path": "docs/capstone/deck/draft/agents-in-retrofit-process.png",
+        "type": "file",
+        "size": 293135,
+        "sha256": "8e4d3ebe2b976e14f3a35c8daa9d6d4460ef372faa4926cbb6ca343285dfd010"
+      },
+      {
+        "path": "docs/capstone/deck/draft/agents-in-retrofit-process-native.png",
+        "type": "file",
+        "size": 1088446,
+        "sha256": "74a2d1470799b6e4d21c3116a8cb7738cb2ae028b510b982734a2cbd39076ae2"
+      },
+      {
+        "path": "docs/capstone/deck/cowork-generated/Zava Forward v2 - More homes ready with control intact.pdf",
+        "type": "file",
+        "size": 15796158,
+        "sha256": "29778c0324eb58444bc515ae80206af8730c813e511f000c2194923928d87d21"
+      },
+      {
+        "path": "docs/capstone/deck/cowork-generated/Zava Forward v2 - contact sheet.png",
+        "type": "file",
+        "size": 3762521,
+        "sha256": "f20ab736d7d27a57ef9af4be2f3a855c97c38d6c5612eb780c7c9f647eec8ba3"
+      },
+      {
+        "path": "docs/capstone/deck/cowork-generated/refinement-2026-10-23/slide-9.png",
+        "type": "file",
+        "size": 89949,
+        "sha256": "6a340a1e52e5df8018c3730fd92b5a05c5114639adde725cb7bcae7bbaeed95e"
+      },
+      {
+        "path": "docs/capstone/deck/cowork-generated/refinement-2026-10-23/slide-46.png",
+        "type": "file",
+        "size": 92561,
+        "sha256": "8da69915d5f46f29b461e563f2e4fbf9b34855c66af3acaeb4d38a8548bea7e0"
+      },
+      {
+        "path": "docs/capstone/deck/cowork-generated/refinement-2026-10-23/slide-33.png",
+        "type": "file",
+        "size": 76145,
+        "sha256": "709333c3c1ed3367020b9bd397f0742fea947daa9fc4151163633269ad156774"
+      },
+      {
+        "path": "docs/capstone/deck/cowork-generated/refinement-2026-10-23/slide-19.png",
+        "type": "file",
+        "size": 146850,
+        "sha256": "447a9cf9bf913578812353276461bbfc295a827dd0795f0c0fbef62bdeedf085"
+      },
+      {
+        "path": "docs/capstone/deck/cowork-generated/refinement-2026-10-23/slide-13.png",
+        "type": "file",
+        "size": 1065470,
+        "sha256": "58d81d748ff22bf8b754ef650996e87d4e4695842befc9676dbb72a3e7222a6c"
+      }
+    ],
+    "moves": [
+      {
+        "from": "docs/capstone/pitch/cowork-main-presentation",
+        "to": "docs/capstone/history/cowork-main-presentation"
+      },
+      {
+        "from": "docs/capstone/pitch/tokenomics-pitch-brief.md",
+        "to": "docs/capstone/history/tokenomics-pitch-brief.md"
+      },
+      {
+        "from": "docs/capstone/deck/cowork-generated",
+        "to": "docs/capstone/history/cowork-generated"
+      }
+    ],
+    "active_baseline": "docs/capstone/source/baseline.pptx",
+    "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
+    "local_custody_only": true,
+    "git_history_rewritten": false,
+    "original_receipt": {
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "docs/capstone/history/reorganization-2026-10-29.json",
+      "sha256": "0b0d2cd93666eb9f974b363aec0066f2472be63c230f3ef44e02ef68eedf1c65"
+    }
+  },
+  "live_evidence_destinations": {
+    "recovered_cost_workings": "docs/reference/resources/ai-tokenomics.md#recovered-council-comparison-2026-10-24",
+    "bounded_process_text_and_value_tests": "docs/reference/research/company/agent-request-challenge.md#agents-in-the-retrofit-process-2026-10-13"
+  },
+  "limits": [
+    "No original Review outcome or prior archive claim was regraded.",
+    "Historical tracking/log/export paths remain original evidence, not live links.",
+    "The prior owner-local 15-export archive has not been reverified in this run.",
+    "A restore must use a new empty directory and verify each recorded SHA-256."
+  ],
+  "retired_history_only_tools": [
+    {
+      "path": "tools/cowork-native-recovery/Invoke-Recovery.ps1",
+      "sha256": "11f326847a9b1e64bcf0413f1f0fc53ad9da2e0844dccc00f09ac58414383345",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "tools/cowork-native-recovery/Invoke-Recovery.ps1",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "tools/cowork-native-recovery/content/recovery.json",
+      "sha256": "387f700b9f73a4a8db808e862b9ae01e351061b7d40c56c7137d488b9ab53574",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "tools/cowork-native-recovery/content/recovery.json",
+      "restore_readback_verified": true
+    },
+    {
+      "path": "tools/capstone/Move-CapstoneMaterials.ps1",
+      "sha256": "6b7b8781442c5fcc4c1b8768e817f9eed5938b647255cdc10537b8619ab2041d",
+      "git_revision": "16de7fdec61318524c3a963bdf28a918b456ea98",
+      "git_path": "tools/capstone/Move-CapstoneMaterials.ps1",
+      "restore_readback_verified": true
+    }
+  ],
+  "presentation": {
+    "before_sha256": "f1c69da390da5d7f245400bf0281df8a32718fbf8fb5716960c4daf084899663",
+    "after_sha256": "3db33acef889a9db4cab8231aa66350264f157ef88c3e06aa0c7400090cc77fa",
+    "changed_members": [
+      "ppt/notesSlides/notesSlide5.xml"
+    ],
+    "permitted_change_exactly_verified": true,
+    "slides_media_navigation_and_other_notes_byte_identical": true,
+    "pdf_unchanged": true
+  },
+  "validation": {
+    "tier": "focused",
+    "basis": "Documentation, presentation citation and history-only local authoring-tool removal; current builder, application, infrastructure and gate semantics unchanged",
+    "python_tests": {
+      "presentation": 35,
+      "metadata_sanitizer": 2,
+      "link_checker": 13,
+      "rubric_prepare": 83,
+      "total_passed": 133
+    },
+    "powershell": "Build; Verify; Test-DeckInsertion; Test-CostStatus; Test-NativeShapes (32); Test-SourceHashes passed",
+    "integrity": {
+      "history_files_removed": 63,
+      "history_directory_absent": true,
+      "preservation_members_verified": 63,
+      "protected_hashes_checked": 14329,
+      "cost_table_rows_preserved": 17,
+      "process_table_rows_preserved": 7,
+      "relocated_source_links_and_anchors_checked": 64,
+      "maintained_links_to_retired_history": 0,
+      "baseline_broken_links": [
+        "docs/reference/log.md",
+        "docs/reference/research/retrofit-synthetic-data/data-dictionary.md",
+        "src/api/README.md"
+      ],
+      "head_unchanged": true
+    },
+    "secret_pattern_findings": 0,
+    "lint": "New metadata helpers pass; four existing presentation-test lint findings unchanged; no new findings",
+    "whitespace": "staged and unstaged diff --check passed",
+    "broad_link_check": "Failed only on three existing README-private.txt references already present in untouched staged inputs; no maintained link into retired history remains",
+    "native_render": "Not repeated: all visible slide bytes unchanged; one evidence citation changed in notes only",
+    "hosted_ci": "Not run: uncommitted local candidate",
+    "independent_exact_head_publication_review": "Not run; remains a publication requirement",
+    "review_record": ".copilot-tracking/reviews/logs/2026-12-04/capstone-history-retirement-review.md"
+  }
+}

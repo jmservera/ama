@@ -506,6 +506,62 @@ retains its failed first attempt and comparison limits.
 * [Defender billing-model guidance](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-portal/estimate-track-costs), retrieved 2026-11-27: DWU model is preview and requires subscription movement. A public DWU meter does not establish this subscription's migration, protected quantity or actual charge.
 * [Core admission source](../../../src/core/src/zava_forward/core/ai_consumption.py), authority and atomic reservation; [assistant source](../../../src/core/src/zava_forward/core/assistants.py), deterministic evidence predicates and generated findings. Source mechanisms are not operational acceptance.
 
+## Recovered Council Comparison (2026-10-24)
+
+This dated planning calculation was retained when the obsolete capstone
+history folder was retired on 2026-12-04. The
+[retirement receipt](./capstone-history-retirement-2026-12-04.json) identifies
+the original evidence and handoff versions. The
+[dated statistics report](../research/sector/uk-social-housing-retrofit-damp-stats-report.md)
+records the retrofit benchmark and third-party Azure price mirrors used on
+2026-10-23. This is not a new price, scheme-availability or legal-currentness
+check. Later dated measurements and planning models above remain separate.
+
+### Historical AI Inference Scenario
+
+| Step | Calculation | Result |
+| --- | --- | --- |
+| Observed mean | 6,884 tokens / 5 operator runs | 1,376.8 tokens/run, not accepted outcomes |
+| Assumed larger task | 1,376.8 x 10 | 13,768 tokens/task |
+| Assumed work per home | 13,768 x 20 tasks | 275,360 tokens/home |
+| Dated price assumption | All tokens priced at USD 1.60/million, the reported GPT-4.1 mini output rate | Conservative input/output treatment at that rate, not a cap on total use |
+| Inference per home | 275,360 / 1,000,000 x USD 1.60 | USD 0.440576, about USD 0.44 |
+| Modelled cohort | 60,000 x 26% below EPC C | 15,600 homes, not a measured Zava stock survey |
+| Programme inference | USD 0.440576 x 15,600 | USD 6,872.9856, about USD 6,873 |
+| Workload sensitivity | Double assumed task count or tokens/task | USD 0.881152/home; USD 13,745.9712 total |
+
+Twenty tasks and the tenfold multiplier are planning assumptions, not measured
+lifetime usage. Repeated chat, retries, evaluations, other models and future
+price changes can increase costs. The five-run observation does not prove
+quality or acceptance. This illustration does not close the measured
+cost-per-accepted-proposal or cost-per-accepted-home gap.
+
+### Historical Works and Funding Scenario
+
+| Step | Calculation | Result |
+| --- | --- | --- |
+| Historical HA benchmark | Mean modelled cost to reach EPC C in the earlier report | GBP 6,082/home, not a quotation or the GBP 20,000 exercise package |
+| Cohort works | 15,600 x GBP 6,082 | GBP 94,879,200, about GBP 94.9m |
+| Illustrative grant share | min(50% x GBP 6,082, GBP 7,500) | GBP 3,041/home |
+| Illustrative cohort grant | 15,600 x GBP 3,041 | GBP 47,439,600, about GBP 47.4m |
+| Remaining works contribution | GBP 6,082 - GBP 3,041 | GBP 3,041/home before other costs |
+
+The grant calculation assumes every modelled home and the entire benchmark
+cost qualify, sufficient allocation, an award and successful claims. These
+are not established. GBP 7,500 is the historical ordinary cap used in the
+source, not an automatic grant for every home. Actual eligibility, eligible
+costs, scheme-specific caps, co-funding, deadlines and availability require
+current official verification and Finance/funder review. An award is not cash.
+
+For the same-period illustration, let P be all non-inference project costs
+in USD, including implementation, integration, hosting, support, security,
+evaluation and human review. The illustrative total is P + USD 6,872.9856;
+divide by 15,600 for cost per planned home. P was not priced in this historical
+scenario. It establishes no full project total, payback or project-to-works
+percentage. Currency comparison needs a dated Finance-approved exchange rate.
+The later full Azure planning model above does not retrospectively turn this
+scenario into a bill or an accepted-outcome measurement.
+
 ## Gaps
 
 | Gap | Why it matters | Where it is tracked |
@@ -528,8 +584,9 @@ existing criterion was changed or ticked.
 
 Use the current drafting insert above and
 [current capstone authoring source](../../capstone/source/README.md) for new
-placement. The [historical Tokenomics pitch brief](../../capstone/history/tokenomics-pitch-brief.md)
-preserves earlier options, not the current deck or a rehearsed script.
+placement. The [retirement receipt](./capstone-history-retirement-2026-12-04.json)
+identifies the archived 22 October Tokenomics brief and its earlier options;
+it is not the current deck or a rehearsed script.
 
 ## Review Triggers
 

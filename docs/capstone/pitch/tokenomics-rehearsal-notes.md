@@ -134,7 +134,7 @@ is 40 to 46 s of the 60 s block at these rates. Only a timed run settles this.
 | 6,884 tokens over five runs on one model | Historical operator observation (E19); not accepted work | [B25](./questions-and-answers.md#page-53--b25), [Q&A brief](../tokenomics-qa-brief.md) |
 | 1,376.8 tokens per run | Derived arithmetic from the observation | B25 workings |
 | 10 times per task and 20 tasks per home | Assumptions, not measured workload | B25 workings |
-| USD 1.60 per million tokens | Assumption: GPT-4.1-mini output-rate, secondary source dated 2026-10-23, unverified; official 2026-10-31 retrieval recorded rates unavailable | [AI cost evidence](../history/cowork-main-presentation/evidence/ai-cost-evidence.md), [AI Tokenomics](../../reference/resources/ai-tokenomics.md) |
+| USD 1.60 per million tokens | Assumption: GPT-4.1-mini output-rate, secondary source dated 2026-10-23, unverified; official 2026-10-31 retrieval recorded rates unavailable | [Recovered cost workings](../../reference/resources/ai-tokenomics.md#recovered-council-comparison-2026-10-24), [AI Tokenomics](../../reference/resources/ai-tokenomics.md) |
 | USD 0.44 per home (0.440576) | Labelled planning scenario, inference only; not a price, cost or project cost | B25 workings, owner decision 2026-11-13 |
 | USD 6,872.9856 across 15,600 modelled homes | Modelled scenario total; not a forecast or saving | B25 workings |
 | USD 0.881152 per home if workload doubles | Sensitivity of the same scenario | B25 workings |

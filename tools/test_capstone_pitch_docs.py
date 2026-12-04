@@ -42,7 +42,6 @@ class CapstonePitchDocsTest(unittest.TestCase):
         paths = [
             CAPSTONE / "deck/zava-forward.pptx",
             CAPSTONE / "source/baseline.pptx",
-            CAPSTONE / "history/cowork-main-presentation/native-recovery/baseline/original.pptx",
             retained / "original.pptx",
             retained / "zava-forward-cowork-v2-draft.pptx",
         ]
@@ -54,6 +53,16 @@ class CapstonePitchDocsTest(unittest.TestCase):
                 for name in archive.namelist():
                     if name.endswith(".rels") or name == "[Content_Types].xml":
                         self.assertNotIn(b"changesInfo", archive.read(name))
+
+    def test_retired_history_cost_citation_uses_preserved_evidence(self) -> None:
+        import zipfile
+
+        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward.pptx") as archive:
+            notes = archive.read("ppt/notesSlides/notesSlide5.xml")
+        self.assertNotIn(b"docs/capstone/history/", notes)
+        self.assertIn(b"docs/reference/resources/ai-tokenomics.md", notes)
+        evidence = (ROOT / "docs/reference/resources/ai-tokenomics.md").read_text()
+        self.assertIn("## Recovered Council Comparison (2026-10-24)", evidence)
 
     def test_persona_page_uses_pictures_and_stays_light(self) -> None:
         from pptx import Presentation
@@ -671,7 +680,8 @@ class CapstonePitchDocsTest(unittest.TestCase):
             for target in LINK.findall(doc.read_text(encoding="utf-8")):
                 if re.match(r"[a-z]+:", target):
                     continue
-                if not (doc.parent / target).resolve().exists():
+                path = ROOT / target.lstrip("/") if target.startswith("/") else doc.parent / target
+                if not path.resolve().exists():
                     broken.append(f"{doc.relative_to(ROOT)} -> {target}")
         self.assertEqual([], broken)
 
