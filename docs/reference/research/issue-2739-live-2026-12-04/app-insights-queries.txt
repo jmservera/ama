@@ -1,0 +1,126 @@
+// Q1
+// AppDependencies | where TimeGenerated > ago(2d) | where Name startswith 'invoke_agent' or Name=='chat' | summarize n=count(), failed=countif(Success==false), t0=min(TimeGenerated), t1=max(TimeGenerated) by Name | order by n desc | take 14
+{'Name': 'chat', 'failed': '2743', 'n': '4647', 't0': '2026-12-02T22:11:57.5885111Z', 't1': '2026-12-04T21:34:13.7537734Z'}
+{'Name': 'invoke_agent employee-assistant', 'failed': '9', 'n': '3533', 't0': '2026-12-02T22:11:47.3399404Z', 't1': '2026-12-04T21:34:09.9257724Z'}
+{'Name': 'invoke_agent general', 'failed': '2', 'n': '2545', 't0': '2026-12-02T22:11:49.5278523Z', 't1': '2026-12-04T21:32:00.3506422Z'}
+{'Name': 'invoke_agent funding-evidence', 'failed': '748', 'n': '1058', 't0': '2026-12-02T22:15:18.0879343Z', 't1': '2026-12-04T21:23:10.1058827Z'}
+{'Name': 'invoke_agent briefing', 'failed': '0', 'n': '796', 't0': '2026-12-02T22:37:46.7923284Z', 't1': '2026-12-04T21:34:13.6458999Z'}
+{'Name': 'invoke_agent assessment-preparation', 'failed': '645', 'n': '749', 't0': '2026-12-02T22:36:39.0078304Z', 't1': '2026-12-04T21:34:10.4977029Z'}
+{'Name': 'invoke_agent quality-evidence', 'failed': '152', 'n': '467', 't0': '2026-12-02T22:39:48.0895719Z', 't1': '2026-12-04T21:20:56.3819613Z'}
+{'Name': 'invoke_agent works-resident-coordination', 'failed': '257', 'n': '360', 't0': '2026-12-02T22:36:37.074907Z', 't1': '2026-12-04T21:04:14.7467569Z'}
+{'Name': 'invoke_agent gap-check', 'failed': '32', 'n': '233', 't0': '2026-12-03T00:34:24.3725681Z', 't1': '2026-12-04T21:18:46.0300184Z'}
+{'Name': 'invoke_agent read-document', 'failed': '2', 'n': '99', 't0': '2026-12-03T07:37:54.5719615Z', 't1': '2026-12-04T20:50:21.7714501Z'}
+{'Name': 'invoke_agent message', 'failed': '0', 'n': '88', 't0': '2026-12-03T08:24:42.180782Z', 't1': '2026-12-04T21:33:38.0779267Z'}
+{'Name': 'invoke_agent stock-prioritisation', 'failed': '6', 'n': '75', 't0': '2026-12-02T22:41:25.6177504Z', 't1': '2026-12-04T20:49:56.5830134Z'}
+{'Name': 'invoke_agent summary', 'failed': '0', 'n': '2', 't0': '2026-12-02T22:27:54.3478953Z', 't1': '2026-12-03T08:43:46.9554626Z'}
+{'Name': 'invoke_agent p1-all', 'failed': '0', 'n': '1', 't0': '2026-12-02T22:43:59.6034803Z', 't1': '2026-12-02T22:43:59.6034803Z'}
+
+// Q2
+// AppDependencies | where TimeGenerated > ago(2d) and Name=='chat' and Success==false | extend p=parse_json(Properties) | summarize n=count(), t0=min(TimeGenerated), t1=max(TimeGenerated) by why=tostring(p['otel.status_description']) | order by n desc
+{'n': '1804', 't0': '2026-12-03T16:49:56.4334537Z', 't1': '2026-12-04T10:49:11.2487366Z', 'why': 'DispatchHeld:meter-capacity-reached'}
+{'n': '312', 't0': '2026-12-03T02:14:49.6426238Z', 't1': '2026-12-04T20:44:59.8212578Z', 'why': 'DispatchHeld:liability-unknown'}
+{'n': '282', 't0': '2026-12-02T22:36:40.8761439Z', 't1': '2026-12-02T22:50:24.4449988Z', 'why': 'DispatchHeld:authority-unknown'}
+{'n': '164', 't0': '2026-12-03T10:05:35.1800511Z', 't1': '2026-12-04T20:47:51.8982244Z', 'why': 'DecisionUnavailable:rate-limited'}
+{'n': '96', 't0': '2026-12-03T02:14:35.5420644Z', 't1': '2026-12-04T21:19:34.6790946Z', 'why': 'HTTPError:http_429'}
+{'n': '41', 't0': '2026-12-03T14:06:18.1813583Z', 't1': '2026-12-04T20:40:17.6519663Z', 'why': 'ProgrammingError:sql_error'}
+{'n': '16', 't0': '2026-12-03T10:04:34.7100853Z', 't1': '2026-12-04T16:38:01.0759386Z', 'why': 'DispatchWithdrawn:refused'}
+{'n': '14', 't0': '2026-12-03T03:07:51.5482975Z', 't1': '2026-12-04T20:50:37.0464117Z', 'why': 'DispatchHeld:authority-expired'}
+{'n': '12', 't0': '2026-12-03T08:02:08.9745123Z', 't1': '2026-12-04T16:07:45.4332513Z', 'why': 'DispatchWithdrawn:fence-stalled'}
+{'n': '1', 't0': '2026-12-04T18:54:47.2202336Z', 't1': '2026-12-04T18:54:47.2202336Z', 'why': 'HTTPError:http_500'}
+{'n': '1', 't0': '2026-12-04T20:41:29.6626764Z', 't1': '2026-12-04T20:41:29.6626764Z', 'why': 'TimeoutError:request_timed_out'}
+
+// Q3
+// AppDependencies | where TimeGenerated > ago(2d) and Name=='chat' | extend p=parse_json(Properties) | extend why=tostring(p['otel.status_description']) | where why contains '429' or why contains 'liability' | project TimeGenerated, why | order by TimeGenerated desc | take 20
+{'TimeGenerated': '2026-12-04T21:19:34.6790946Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T21:18:47.7590919Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T21:18:11.6132915Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T21:07:36.3716653Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T21:07:05.6241127Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T21:06:39.1679494Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T21:00:28.9405008Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T21:00:01.2214988Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:59:37.8050532Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:59:37.0490681Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:59:30.4315792Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:59:14.6966251Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:58:59.2866184Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:58:55.0195274Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:58:35.7111519Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:58:34.2676829Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:58:30.3050325Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:58:17.66928Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:44:59.8212578Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TimeGenerated': '2026-12-04T20:44:30.5332555Z', 'why': 'DispatchHeld:liability-unknown'}
+
+// Q4
+// AppDependencies | where TimeGenerated > ago(1d) and Name=='invoke_agent general' | extend p=parse_json(Properties) | project TimeGenerated, Success, conv=tostring(p['gen_ai.conversation.id']), prov=tostring(p['gen_ai.provider.name']), kind=tostring(p['zf.model.kind']), tin=tostring(p['gen_ai.usage.input_tokens']) | order by TimeGenerated desc | take 8
+ERROR: (BadArgumentError) The request had some invalid properties
+Code: BadArgumentError
+Message: The request had some invalid properties
+Inner error: {
+    "code": "SyntaxError",
+    "message": "A recognition error occurred in the query.",
+    "innererror": {
+        "code": "SYN0002",
+        "message": "Query could not be parsed at 'kind' on line [1,236]",
+        "line": 1,
+        "pos": 236,
+        "token": "kind"
+    }
+}
+
+
+// Q4
+// AppDependencies | where TimeGenerated > ago(1d) and Name=='invoke_agent general' | extend p=parse_json(Properties) | project TimeGenerated, Success, conv=tostring(p['gen_ai.conversation.id']), prov=tostring(p['gen_ai.provider.name']), mk=tostring(p['zf.model.kind']), tin=tostring(p['gen_ai.usage.input_tokens']) | order by TimeGenerated desc | take 8
+{'Success': 'True', 'TimeGenerated': '2026-12-04T21:32:00.3506422Z', 'conv': 'CT-a66d1fda664f49d3', 'mk': 'none', 'prov': 'azure.ai.openai', 'tin': ''}
+{'Success': 'True', 'TimeGenerated': '2026-12-04T21:31:51.2082937Z', 'conv': 'CT-a66d1fda664f49d3', 'mk': 'none', 'prov': 'azure.ai.openai', 'tin': ''}
+{'Success': 'True', 'TimeGenerated': '2026-12-04T21:31:44.5986323Z', 'conv': 'CT-a66d1fda664f49d3', 'mk': 'rule', 'prov': 'azure.ai.openai', 'tin': ''}
+{'Success': 'True', 'TimeGenerated': '2026-12-04T21:31:38.3111993Z', 'conv': 'CT-a66d1fda664f49d3', 'mk': 'rule', 'prov': 'azure.ai.openai', 'tin': ''}
+{'Success': 'True', 'TimeGenerated': '2026-12-04T21:31:31.8307731Z', 'conv': 'CT-a66d1fda664f49d3', 'mk': 'rule', 'prov': 'azure.ai.openai', 'tin': ''}
+{'Success': 'True', 'TimeGenerated': '2026-12-04T21:31:22.0289267Z', 'conv': 'CT-a66d1fda664f49d3', 'mk': 'rule', 'prov': 'azure.ai.openai', 'tin': ''}
+{'Success': 'True', 'TimeGenerated': '2026-12-04T21:31:12.7094358Z', 'conv': 'CT-a66d1fda664f49d3', 'mk': 'rule', 'prov': 'azure.ai.openai', 'tin': ''}
+{'Success': 'True', 'TimeGenerated': '2026-12-04T21:31:05.5691903Z', 'conv': 'CT-a66d1fda664f49d3', 'mk': 'rule', 'prov': 'azure.ai.openai', 'tin': ''}
+
+// Q5
+// AppDependencies | where TimeGenerated > ago(8h) and Name=='chat' and Success==false | extend p=parse_json(Properties) | extend why=tostring(p['otel.status_description']) | where why !contains 'meter-capacity' | summarize n=count(), t0=min(TimeGenerated), t1=max(TimeGenerated) by why, bin(TimeGenerated,30m) | order by TimeGenerated desc | take 40
+{'TimeGenerated': '2026-12-04T21:00:00Z', 'n': '8', 't0': '2026-12-04T21:00:01.2214988Z', 't1': '2026-12-04T21:19:34.6790946Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:30:00Z', 'n': '1', 't0': '2026-12-04T20:41:29.6626764Z', 't1': '2026-12-04T20:41:29.6626764Z', 'why': 'TimeoutError:request_timed_out'}
+{'TimeGenerated': '2026-12-04T20:30:00Z', 'n': '10', 't0': '2026-12-04T20:58:17.66928Z', 't1': '2026-12-04T20:59:37.8050532Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T20:30:00Z', 'n': '5', 't0': '2026-12-04T20:41:12.0725248Z', 't1': '2026-12-04T20:47:51.8982244Z', 'why': 'DecisionUnavailable:rate-limited'}
+{'TimeGenerated': '2026-12-04T20:30:00Z', 'n': '19', 't0': '2026-12-04T20:40:56.0267321Z', 't1': '2026-12-04T20:44:59.8212578Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TimeGenerated': '2026-12-04T20:30:00Z', 'n': '2', 't0': '2026-12-04T20:40:53.054716Z', 't1': '2026-12-04T20:50:37.0464117Z', 'why': 'DispatchHeld:authority-expired'}
+{'TimeGenerated': '2026-12-04T20:30:00Z', 'n': '1', 't0': '2026-12-04T20:40:17.6519663Z', 't1': '2026-12-04T20:40:17.6519663Z', 'why': 'ProgrammingError:sql_error'}
+{'TimeGenerated': '2026-12-04T20:00:00Z', 'n': '3', 't0': '2026-12-04T20:15:48.1379592Z', 't1': '2026-12-04T20:18:28.9751925Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TimeGenerated': '2026-12-04T20:00:00Z', 'n': '2', 't0': '2026-12-04T20:13:45.1886594Z', 't1': '2026-12-04T20:15:03.2204884Z', 'why': 'ProgrammingError:sql_error'}
+{'TimeGenerated': '2026-12-04T20:00:00Z', 'n': '3', 't0': '2026-12-04T20:12:06.1618537Z', 't1': '2026-12-04T20:12:48.8664477Z', 'why': 'DispatchHeld:authority-expired'}
+{'TimeGenerated': '2026-12-04T19:30:00Z', 'n': '1', 't0': '2026-12-04T19:40:59.043862Z', 't1': '2026-12-04T19:40:59.043862Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TimeGenerated': '2026-12-04T19:30:00Z', 'n': '1', 't0': '2026-12-04T19:39:10.7590385Z', 't1': '2026-12-04T19:39:10.7590385Z', 'why': 'ProgrammingError:sql_error'}
+{'TimeGenerated': '2026-12-04T19:30:00Z', 'n': '1', 't0': '2026-12-04T19:39:32.0482613Z', 't1': '2026-12-04T19:39:32.0482613Z', 'why': 'DispatchHeld:authority-expired'}
+{'TimeGenerated': '2026-12-04T19:30:00Z', 'n': '1', 't0': '2026-12-04T19:39:53.562607Z', 't1': '2026-12-04T19:39:53.562607Z', 'why': 'DecisionUnavailable:rate-limited'}
+{'TimeGenerated': '2026-12-04T19:00:00Z', 'n': '6', 't0': '2026-12-04T19:26:42.138972Z', 't1': '2026-12-04T19:27:59.0622268Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T18:30:00Z', 'n': '1', 't0': '2026-12-04T18:43:24.4409335Z', 't1': '2026-12-04T18:43:24.4409335Z', 'why': 'DecisionUnavailable:rate-limited'}
+{'TimeGenerated': '2026-12-04T18:30:00Z', 'n': '4', 't0': '2026-12-04T18:55:11.3583313Z', 't1': '2026-12-04T18:55:40.859784Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TimeGenerated': '2026-12-04T18:30:00Z', 'n': '3', 't0': '2026-12-04T18:50:14.5193484Z', 't1': '2026-12-04T18:52:08.0900048Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T18:30:00Z', 'n': '1', 't0': '2026-12-04T18:54:47.2202336Z', 't1': '2026-12-04T18:54:47.2202336Z', 'why': 'HTTPError:http_500'}
+{'TimeGenerated': '2026-12-04T18:00:00Z', 'n': '12', 't0': '2026-12-04T18:25:41.5417429Z', 't1': '2026-12-04T18:28:29.864883Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T17:30:00Z', 'n': '6', 't0': '2026-12-04T17:36:16.9384266Z', 't1': '2026-12-04T17:42:11.8351984Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T17:30:00Z', 'n': '2', 't0': '2026-12-04T17:34:46.9152729Z', 't1': '2026-12-04T17:37:13.5159095Z', 'why': 'DecisionUnavailable:rate-limited'}
+{'TimeGenerated': '2026-12-04T17:30:00Z', 'n': '1', 't0': '2026-12-04T17:37:53.4654279Z', 't1': '2026-12-04T17:37:53.4654279Z', 'why': 'ProgrammingError:sql_error'}
+{'TimeGenerated': '2026-12-04T17:00:00Z', 'n': '5', 't0': '2026-12-04T17:25:12.20391Z', 't1': '2026-12-04T17:29:13.992018Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TimeGenerated': '2026-12-04T17:00:00Z', 'n': '1', 't0': '2026-12-04T17:21:07.5098847Z', 't1': '2026-12-04T17:21:07.5098847Z', 'why': 'ProgrammingError:sql_error'}
+{'TimeGenerated': '2026-12-04T17:00:00Z', 'n': '1', 't0': '2026-12-04T17:14:59.0915674Z', 't1': '2026-12-04T17:14:59.0915674Z', 'why': 'DispatchHeld:authority-expired'}
+{'TimeGenerated': '2026-12-04T16:30:00Z', 'n': '1', 't0': '2026-12-04T16:34:06.2444294Z', 't1': '2026-12-04T16:34:06.2444294Z', 'why': 'DecisionUnavailable:rate-limited'}
+{'TimeGenerated': '2026-12-04T16:30:00Z', 'n': '1', 't0': '2026-12-04T16:34:40.1619063Z', 't1': '2026-12-04T16:34:40.1619063Z', 'why': 'ProgrammingError:sql_error'}
+{'TimeGenerated': '2026-12-04T16:30:00Z', 'n': '7', 't0': '2026-12-04T16:39:45.4205539Z', 't1': '2026-12-04T16:40:52.46215Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T16:30:00Z', 'n': '5', 't0': '2026-12-04T16:38:44.7342168Z', 't1': '2026-12-04T16:41:27.5045839Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TimeGenerated': '2026-12-04T16:30:00Z', 'n': '1', 't0': '2026-12-04T16:38:01.0759386Z', 't1': '2026-12-04T16:38:01.0759386Z', 'why': 'DispatchWithdrawn:refused'}
+{'TimeGenerated': '2026-12-04T16:00:00Z', 'n': '1', 't0': '2026-12-04T16:07:45.4332513Z', 't1': '2026-12-04T16:07:45.4332513Z', 'why': 'DispatchWithdrawn:fence-stalled'}
+{'TimeGenerated': '2026-12-04T15:30:00Z', 'n': '1', 't0': '2026-12-04T15:41:40.5409531Z', 't1': '2026-12-04T15:41:40.5409531Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T14:30:00Z', 'n': '4', 't0': '2026-12-04T14:33:47.8867206Z', 't1': '2026-12-04T14:35:22.4866229Z', 'why': 'ProgrammingError:sql_error'}
+{'TimeGenerated': '2026-12-04T14:30:00Z', 'n': '7', 't0': '2026-12-04T14:45:58.7089919Z', 't1': '2026-12-04T14:59:51.175575Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T14:30:00Z', 'n': '2', 't0': '2026-12-04T14:34:02.8802392Z', 't1': '2026-12-04T14:44:58.2778096Z', 'why': 'DispatchHeld:authority-expired'}
+{'TimeGenerated': '2026-12-04T14:30:00Z', 'n': '10', 't0': '2026-12-04T14:35:39.7984269Z', 't1': '2026-12-04T14:42:20.2191078Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TimeGenerated': '2026-12-04T14:30:00Z', 'n': '3', 't0': '2026-12-04T14:34:16.843828Z', 't1': '2026-12-04T14:39:37.4429115Z', 'why': 'DecisionUnavailable:rate-limited'}
+{'TimeGenerated': '2026-12-04T13:30:00Z', 'n': '4', 't0': '2026-12-04T13:56:39.1900486Z', 't1': '2026-12-04T13:59:23.1728673Z', 'why': 'HTTPError:http_429'}
+{'TimeGenerated': '2026-12-04T13:30:00Z', 'n': '6', 't0': '2026-12-04T13:36:50.7725794Z', 't1': '2026-12-04T13:37:02.138582Z', 'why': 'DispatchHeld:liability-unknown'}
+

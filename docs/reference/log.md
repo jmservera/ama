@@ -16646,3 +16646,7 @@ the dated findings already recorded in this log.
 
 * Added [issue 2785 live note](./research/2026-12-04-issue-2785-live-research.md) with its evidence folder: live API read, screenshot, per-criterion table.
 * Corrected the demo runbook wow-figure section, which still said no figure existed. Updated the index.
+## [2026-12-04] add | Issue 2739 live re-check and settlement retry
+
+* Added [2026-12-04-issue-2739-live-recheck.md](./research/2026-12-04-issue-2739-live-recheck.md) with its evidence folder: App Insights queries on revision 0000345, a per-criterion table, and the SQL write-lock settlement defect fixed locally in `src/core`.
+* Updated the index.

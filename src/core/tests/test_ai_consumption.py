@@ -517,6 +517,40 @@ class ConsumptionTests(unittest.TestCase):
         with self.assertRaisesRegex(DispatchHeld, "liability-unknown"):
             self.ledger.reserve(self.context("late"), MODEL, 1000, 100)
 
+    def settle_after_failures(self, errors: list[Exception]) -> Any:
+        self.authorize()
+        ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        real, pending = self.port.transaction, list(errors)
+
+        def flaky() -> Any:
+            if pending:
+                raise pending.pop(0)
+            return real()
+
+        with patch.object(self.port, "transaction", flaky):
+            try:
+                self.ledger.complete(ticket, None, None, "rate-limited")
+            except Exception as error:
+                return error
+        return None
+
+    def test_settlement_retries_once_after_a_write_lock_timeout(self) -> None:
+        busy = type("ProgrammingError", (Exception,), {"__module__": "pyodbc"})
+        message = "could not take the write lock"
+        self.assertIsNone(self.settle_after_failures([busy(message)]))
+        self.assertEqual(sum(r["kind"] == "completed" for r in self.records()), 1)
+        self.complete(self.ledger.reserve(self.context("after-lock"), MODEL, 1000, 100))
+
+    def test_settlement_retry_is_limited_to_one_lock_timeout(self) -> None:
+        busy = type("ProgrammingError", (Exception,), {"__module__": "pyodbc"})
+        message = "could not take the write lock"
+        self.assertIsInstance(self.settle_after_failures([busy(message), busy(message)]), busy)
+        self.assertEqual(sum(r["kind"] == "completed" for r in self.records()), 0)
+
+    def test_settlement_does_not_retry_other_errors(self) -> None:
+        error = self.settle_after_failures([ValueError("could not take the write lock")])
+        self.assertIsInstance(error, ValueError)
+
     def test_other_provider_failures_still_hold_the_window(self) -> None:
         for outcome in ("provider-unavailable", "timeout"):
             with self.subTest(outcome=outcome):

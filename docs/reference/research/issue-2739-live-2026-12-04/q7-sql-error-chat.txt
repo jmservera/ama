@@ -1,0 +1,2 @@
+// Q7 AppDependencies | where TimeGenerated > ago(2d) and Name=='chat' and Success==false | extend p=parse_json(Properties) | extend why=tostring(p['otel.status_description']) | where why contains 'sql' | summarize n=count(), mind=min(DurationMs), maxd=max(DurationMs) by why, br=tostring(p['zf.error.branch']), cap=tostring(p['zf.capability'])
+{'br': 'mssqlstore.py:279:_run', 'cap': '', 'maxd': '40146.901', 'mind': '15022.276', 'n': '41', 'why': 'ProgrammingError:sql_error'}

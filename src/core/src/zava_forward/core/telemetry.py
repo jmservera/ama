@@ -421,8 +421,14 @@ def _exception_error(exc: BaseException) -> tuple[str, str]:
         suffix = f":{sub}" if isinstance(sub, str) and _SAFE_CODE.fullmatch(sub) else ""
         return ("timeout" if code == "timeout" else "error"), f"ModelUnavailable:{code}{suffix}"
     if _is_db_error(exc):
-        native = _db_error(exc)["db_native_error"]
-        return "error", f"{safe_cls}:sql_{native}" if native else f"{safe_cls}:sql_error"
+        info = _db_error(exc)
+        native = info["db_native_error"]
+        if native:
+            return "error", f"{safe_cls}:sql_{native}"
+        # The store raises error 50002 with this text; the driver message carries no number.
+        if "could not take the write lock" in str(info["db_error_message"]):
+            return "error", f"{safe_cls}:sql_write_lock_timeout"
+        return "error", f"{safe_cls}:sql_error"
     if isinstance(exc, ValueError) or safe_cls == "ModelMismatch":
         return "rejected", f"{safe_cls}:validation_failed"
     return "error", f"{safe_cls}:unhandled_exception"

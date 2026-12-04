@@ -722,6 +722,10 @@ tokens and zero charge, still counts against the call budget and is not held. Ev
 other failure, and any settlement at or after 40 seconds, stays `liability-unknown`
 and holds the budget window (issue #2739).
 
+A settlement write that fails on the SQL write-lock timeout is retried once in a fresh
+transaction; an unsettled reservation would otherwise hold the whole window as
+`liability-unknown` 40 seconds later (issue #2739). A late retry is still held.
+
 `report(...)["by_capability"]` attributes, per assistant capability, calls,
 proposals, measured total tokens, human-accepted proposals and mean tokens per
 accepted proposal. Any value without complete measured tokens or an accepted
