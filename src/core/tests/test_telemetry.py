@@ -495,6 +495,17 @@ class TelemetryTests(unittest.TestCase):
         self.assertTrue((span.status.description or "").endswith("sql_208"))
         self.assertTrue(str(attrs["zf.error.branch"]).startswith("test_telemetry.py"))
 
+    def test_write_lock_timeout_has_its_own_span_reason(self) -> None:
+        driver_exc = type(
+            "ProgrammingError", (Exception,), {"__module__": "mssql_python.exceptions"}
+        )
+        lock = driver_exc("Syntax error or access violation; could not take the write lock")
+        other = driver_exc("Syntax error or access violation; something else")
+        self.assertEqual(
+            telemetry._exception_error(lock), ("error", "ProgrammingError:sql_write_lock_timeout")
+        )
+        self.assertEqual(telemetry._exception_error(other), ("error", "ProgrammingError:sql_error"))
+
     def test_stage_is_a_span_only_timing_with_a_closed_vocabulary(self) -> None:
         with capture_telemetry() as captured:
             with telemetry.stage("listing.select"):

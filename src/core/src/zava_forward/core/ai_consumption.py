@@ -1127,6 +1127,16 @@ class Consumption:
             raise DispatchHeld(held)
 
     def complete(self, rid: str, value: object, model: object, outcome: str) -> None:
+        from .mssqlstore import is_write_lock_busy
+
+        try:
+            self.complete_in(None, rid, value, model, outcome)
+            return
+        except Exception as error:
+            if not is_write_lock_busy(error):
+                raise
+        # One retry in a fresh transaction: an unsettled reservation holds the whole budget as
+        # liability-unknown 40 seconds later, and a settlement after 40 seconds is still held.
         self.complete_in(None, rid, value, model, outcome)
 
     def complete_in(self, db: Any, rid: str, value: object, model: object, outcome: str) -> None:
