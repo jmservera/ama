@@ -63,6 +63,20 @@ class FlagshipTests(unittest.TestCase):
         )
         self.assertIn("1 unreviewed", checks[-1].detail)
 
+    def test_unseeded_readable_file_fails_gap_check_row(self) -> None:
+        case = good_case()
+        case["documents"] = [
+            {"id": "D1", "ai_derivative": None},
+            {"id": "s1", "ai_derivative": "synthetic_safe", "demo_document_seed": {"gap": None}},
+            {"id": "x9", "ai_derivative": "synthetic_safe"},
+        ]
+        failed = [c for c in cdb.check_flagship(case, []) if c.status == cdb.FAIL]
+        self.assertEqual(
+            [c.name for c in failed], ["gap check reads only the seeded EPC and Survey files"]
+        )
+        self.assertIn("x9", failed[0].detail)
+        self.assertNotIn("s1", failed[0].detail)
+
     def test_ledger_history_rows_are_not_suggestions(self) -> None:
         rows = [
             {"case_id": "ZF-2025-0031", "state": "disabled"},

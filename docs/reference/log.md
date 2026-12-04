@@ -16343,3 +16343,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-04] add | Issue 2783 live apply proof
 
 * Added [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md): live dry run, two idempotent applies, refusals, an idle-revision guard fix and a per-criterion table.
+## [2026-12-04] add | Issue 2781 live re-proof
+
+* Added [issue 2781 live note](./research/issue-2781-live-2026-12-04.md): per-criterion table, live gap check finding on ZF-2025-0031 and the check row that detects it.
+* Updated the index.
