@@ -14,8 +14,8 @@ inference scenario, GBP 6,082 works benchmark and conditional GBP 3,041/home
 grant illustration, not measured accepted-outcome economics or guaranteed
 funding. The [native revision map](./COWORK-BRIEF.md#owner-requested-cost-recovery-2026-10-24)
 identifies the six revised v2 pages. The current
-[PPTX](../../deck/zava-forward-cowork-v2-draft.pptx) and
-[native PowerPoint PDF](../../deck/zava-forward-cowork-v2-draft.pdf) now include
+[PPTX](../../deck/zava-forward.pptx) and
+[native PowerPoint PDF](../../deck/zava-forward.pdf) now include
 this recovery. The [build record](../../deck/cowork-generated/native-recovery-build-2026-10-24.md)
 records 54 slides/notes, 27 native caller returns, exact-part preservation,
 native previews and remaining independent review/approval gates.
@@ -39,8 +39,8 @@ not excluded, implemented or measured as a saving.
 Choose the authoring mode before handing over files:
 
 * Current-v2 revision: give Cowork this entire folder **and** the current
-	[54-slide PPTX](../../deck/zava-forward-cowork-v2-draft.pptx), its
-	[current PDF](../../deck/zava-forward-cowork-v2-draft.pdf), the
+	[54-slide PPTX](../../deck/zava-forward.pptx), its
+	[current PDF](../../deck/zava-forward.pdf), the
 	[refinement folder](../../deck/cowork-generated/refinement-2026-10-23/README.md)
 	including its five previews, and the
 	[dated correction record](../../deck/cowork-generated/review-corrections-2026-10-24.md).
@@ -134,7 +134,7 @@ Every future PowerPoint build must also pass the
 From the repository root, substitute the new candidate path when appropriate:
 
 ```bash
-.venv/bin/python docs/capstone/pitch/cowork-main-presentation/build_assets.py --check-only --check-pptx docs/capstone/deck/zava-forward-cowork-v2-draft.pptx
+.venv/bin/python docs/capstone/pitch/cowork-main-presentation/build_assets.py --check-only --check-pptx docs/capstone/deck/zava-forward.pptx
 .venv/bin/python -m pytest docs/capstone/pitch/cowork-main-presentation/test_build_assets.py -q
 ```
 

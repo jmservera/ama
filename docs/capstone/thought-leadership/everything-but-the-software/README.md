@@ -14,6 +14,20 @@ Published title: *Everything but the Software: Stable Retention, Missing Feature
 or measured readership. The manuscript, results and historical revision
 records are unchanged by this status update.
 
+The same preprint is also listed on
+[alphaXiv](https://www.alphaxiv.org/abs/2611.38898), an open discussion layer
+for arXiv papers, where it carries the title, abstract and PDF and shows the
+submission date of 28 November 2026. The page was checked on 4 December 2026.
+That is a second public place where readers outside the cohort can find and
+discuss it; it records no readership, comments or citations.
+
+The author also published a public LinkedIn post about the paper on
+4 December 2026 ([post](https://www.linkedin.com/posts/jmservera_githubcopilot-hvecore-aiagents-share-7534417682377367553-sFMK/)).
+It tells the story of the failed sign-in, the hypothesis and the experiment
+with 315 runs, and credits the coauthor. The page loaded for a signed-out reader
+when checked on 4 December, about two minutes after posting. Reactions, comments
+and reach are not recorded here; add them with their dates once there are any.
+
 ## Final editorial pass, 26 November
 
 The [revision record](./anc/revision-report.md#final-arxiv-release-pass-26-november)

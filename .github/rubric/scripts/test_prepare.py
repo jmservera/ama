@@ -202,7 +202,7 @@ def test_given_deck_size_override_when_computed_then_only_deck_limit_changes(
     if limit is not None:
         deck_entry["max_file_bytes"] = limit
     registry_path.write_text(json.dumps(registry), encoding="utf-8")
-    deck_path = "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx"
+    deck_path = "docs/capstone/deck/zava-forward.pptx"
     (root / deck_path).parent.mkdir(parents=True)
     (root / deck_path).write_bytes(b"x" * size)
     (root / "docs/brds/oversize.md").write_bytes(b"x" * (MAX_BYTES + 1))
@@ -218,7 +218,6 @@ def test_given_deck_size_override_when_computed_then_only_deck_limit_changes(
 @pytest.mark.parametrize(
     ("path", "expected"),
     [
-        ("docs/capstone/deck/zava-forward-cowork-v2-draft.pptx", True),
         ("docs/capstone/deck/zava-forward.pptx", True),
         ("docs/capstone/deck/zava-forward-executive-draft.pptx", False),
         ("docs/capstone/deck/cowork-generated/Zava Forward - More homes ready with control intact.pptx", False),

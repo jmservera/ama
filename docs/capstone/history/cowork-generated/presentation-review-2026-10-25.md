@@ -7,8 +7,8 @@ ms.topic: reference
 
 ## Current Candidate
 
-The [current PPTX](../zava-forward-cowork-v2-draft.pptx) and
-[native PowerPoint PDF](../zava-forward-cowork-v2-draft.pdf) include the
+The [current PPTX](../zava-forward.pptx) and
+[native PowerPoint PDF](../zava-forward.pdf) include the
 25 October paper and customer-journey investigation. They retain 54 slides,
 54 nonempty notes, the section/order metadata and all 27 native Return to
 caller actions. They remain drafts for owner review, not an accepted product,
@@ -179,7 +179,7 @@ source into external scratch, then build and verify:
 ```bash
 OUTPUT="$HOME/.local/share/ama/presentation-review-reproduction"
 mkdir -p "$OUTPUT"
-git show c1e2272a:docs/capstone/deck/zava-forward-cowork-v2-draft.pptx > "$OUTPUT/source.pptx"
+git show c1e2272a:docs/capstone/deck/zava-forward.pptx > "$OUTPUT/source.pptx"
 pwsh -NoProfile -File tools/cowork-native-recovery/Invoke-StoryReview.ps1 -Action Build -RepoRoot "$PWD" -SourcePath "$OUTPUT/source.pptx" -OutputDir "$OUTPUT"
 pwsh -NoProfile -File tools/cowork-native-recovery/Invoke-StoryReview.ps1 -Action Verify -RepoRoot "$PWD" -SourcePath "$OUTPUT/source.pptx" -OutputDir "$OUTPUT"
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python docs/capstone/pitch/cowork-main-presentation/build_assets.py --check-only --check-pptx "$OUTPUT/zava-forward-story-review.pptx"

@@ -41,7 +41,7 @@ The owner selected Cowork v2 as the capstone presentation to score on
 repository despite their Microsoft Confidential marking. They remain drafts,
 not an accepted assessment, observed rehearsal or approved operational product.
 
-The owner subsequently supplied the [public v2 PPTX](../zava-forward-cowork-v2-draft.pptx).
+The owner subsequently supplied the [public v2 PPTX](../zava-forward.pptx).
 It is the owner-designated current deck. Local verification with the scorer's
 actual extractor found 54 slides and 54 speaker-note blocks and confirmed
 the final slide-39 wording. The earlier protected source is retained below
@@ -49,7 +49,7 @@ in the handoff history only; its binary is not retained in this checkout.
 
 The [IoT and optional-portal refinement](./refinement-2026-10-23/README.md)
 now updates five slides and their notes at that same PPTX path. Use its
-[new native PowerPoint PDF](../zava-forward-cowork-v2-draft.pdf) and five
+[new native PowerPoint PDF](../zava-forward.pdf) and five
 native previews for the current revision. The import checks and original
 hash below describe the supplied pre-refinement file, not today's revised bytes.
 
@@ -83,7 +83,7 @@ is retained. Cowork's validation claims are not independent local checks.
 ## Scoring Selection and Local Validation
 
 The owner-designated current deck remains
-`docs/capstone/deck/zava-forward-cowork-v2-draft.pptx`. The
+`docs/capstone/deck/zava-forward.pptx`. The
 [artifact registry](../../../../.github/rubric/artifacts.json) selects this exact
 path with a 20,000,000-byte allowance. The
 [historical executive deck](../draft/zava-forward-executive-draft.pptx) and

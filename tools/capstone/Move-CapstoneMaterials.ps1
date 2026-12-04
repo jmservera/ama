@@ -203,7 +203,7 @@ if ($MyInvocation.InvocationName -ne '.') {
         @{ path = $State.path; event = 'removed'; sha256 = $State.sha256 } | ConvertTo-Json -Compress | Add-Content $Journal
     }
     [void][IO.Directory]::CreateDirectory((Join-Path $RepoRoot 'docs/capstone/source'))
-    Copy-Item -LiteralPath (Join-Path $RepoRoot 'docs/capstone/deck/zava-forward-cowork-v2-draft.pptx') -Destination (Join-Path $RepoRoot $Baseline)
+    Copy-Item -LiteralPath (Join-Path $RepoRoot 'docs/capstone/deck/zava-forward.pptx') -Destination (Join-Path $RepoRoot $Baseline)
     [void][IO.Directory]::CreateDirectory((Join-Path $RepoRoot 'docs/capstone/history'))
     foreach ($Move in $Moves) {
         Move-Item -LiteralPath (Join-Path $RepoRoot $Move.from) -Destination (Join-Path $RepoRoot $Move.to)

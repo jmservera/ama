@@ -98,7 +98,7 @@ function Assert-DeckDefinition {
     $Insertion = $Definition.insertion
     $Count = 55
     if ($Definition.schema_version -eq 3) { $Count = $Definition.slides.Count }
-    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62, 64)) { throw 'Only the declared 56, 62 or 64 slide manifests are supported' }
+    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62, 64, 65)) { throw 'Only the declared 56, 62, 64 or 65 slide manifests are supported' }
     if ($Definition.schema_version -notin @(2, 3) -or $Definition.slide_count -ne $Count -or
         $Definition.slides.Count -ne $Count -or (@($Definition.slides.number) -join ',') -cne ((1..$Count) -join ',') -or
         $Insertion.after_baseline_slide -ne 12 -or $Insertion.template_slide -ne 12 -or
@@ -108,9 +108,15 @@ function Assert-DeckDefinition {
     if ($Definition.schema_version -eq 3) {
         $Parts = @($Definition.slides | ForEach-Object { [int]$_.part_number })
         if (@($Parts | Select-Object -Unique).Count -ne $Parts.Count) { throw 'Baseline slide mapping changed' }
-        $Order = @($Parts | Where-Object { $_ -le 56 })
-        if (($Order -join ',') -cne ((@(1..12) + 55 + @(13..54) + 56) -join ',')) { throw 'Baseline slide mapping changed' }
+        $Order = @($Parts | Where-Object { $_ -le 56 } | Sort-Object)
+        if (($Order -join ',') -cne ((1..56) -join ',')) { throw 'Baseline slide mapping changed' }
         if ((@($Parts | Where-Object { $_ -ge 57 } | Sort-Object) -join ',') -cne ((57..$Count) -join ',')) { throw 'Baseline slide mapping changed' }
+        $Starts = @($Definition.sections | ForEach-Object { [int]$_.first_part })
+        if (-not $Starts.Count -or @($Starts | Select-Object -Unique).Count -ne $Starts.Count -or $Starts[0] -ne [int]$Definition.slides[0].part_number -or
+            @($Definition.sections | Where-Object { -not $_.name -or $_.first_part -notin $Parts }).Count -or
+            (@($Starts | Where-Object { $_ -in $Parts } | ForEach-Object { [array]::IndexOf($Parts, $_) }) -join ',') -cne ((@($Starts | ForEach-Object { [array]::IndexOf($Parts, $_) } | Sort-Object) -join ','))) {
+            throw 'Deck sections must start at declared pages in physical order'
+        }
     }
     foreach ($Slide in $Definition.slides) {
         $Part = $Slide.number
@@ -173,7 +179,7 @@ function Assert-AppendixRoute {
 function Assert-PresentationRoute {
     param($Definition)
     $Route = $Definition.presentation_route
-    if ($Route.name -cne 'Demo-first pitch' -or $Route.slot_seconds -ne 900 -or
+    if ($Route.name -cne 'Pitch' -or $Route.slot_seconds -ne 2400 -or
         $Route.demo_after -cne 'S22' -or $Route.demo_seconds -ne 110 -or
         $Route.demo_source -cne 'docs/capstone/demo/runbook.md' -or
         $Route.steps.Count -lt 2 -or $Route.steps[0].code -cne 'S01' -or
@@ -187,7 +193,7 @@ function Assert-PresentationRoute {
     }
     $Seconds = [int]$Route.demo_seconds
     foreach ($Step in $Route.steps) {
-        if (@($Definition.slides | Where-Object code -CEQ $Step.code).Count -ne 1 -or
+        if (@($Definition.slides | Where-Object code -CEQ $Step.code).Count -lt 1 -or
             ($Step.seconds -isnot [long] -and $Step.seconds -isnot [int]) -or
             $Step.seconds -le 0 -or -not $Step.say.Trim()) { throw 'Invalid pitch step or missing spoken text' }
         $Seconds += $Step.seconds
@@ -198,7 +204,7 @@ function Assert-PresentationRoute {
         $Buffer = [int]$Route.buffer_seconds
     }
     if ($Route.reserve_seconds -lt 120 -or $Seconds + $Buffer + $Route.reserve_seconds -ne $Route.slot_seconds) {
-        throw 'Pitch timing must include the demo and a question reserve inside 15 minutes'
+        throw 'Pitch timing must include the demo and a question reserve inside the 40-minute slot'
     }
 }
 
@@ -325,28 +331,21 @@ function Get-InsertionParts {
     $Titles = $App.SelectSingleNode('/ep:Properties/ep:TitlesOfParts/vt:vector', $AppNamespaces)
     if ($Titles.size -cne '57') { throw 'Unexpected native titles vector' }
     $Title = $App.CreateElement('vt', 'lpstr', $AppNamespaces.LookupNamespace('vt'))
-    $Title.InnerText = $Definition.slides[12].title
+    $Title.InnerText = @($Definition.slides | Where-Object { (Get-DeckPartNumber $_) -eq 55 })[0].title
     [void]$Titles.InsertAfter($Title, $Titles.ChildNodes[14])
     $Titles.SetAttribute('size', '58')
     $Parts['docProps/app.xml'] = Get-XmlBytes $App
     if ($Definition.schema_version -eq 3) {
         $Titles.SetAttribute('size', '58')
-        foreach ($Appended in 56..$Definition.slide_count) {
+        foreach ($Appended in @($Definition.slides | ForEach-Object { [int](Get-DeckPartNumber $_) } | Where-Object { $_ -ge 56 } | Sort-Object)) {
             $AppendedSpec = @($Definition.slides | Where-Object { (Get-DeckPartNumber $_) -eq $Appended })[0]
-            $Predecessor = $Definition.slides[$AppendedSpec.number - 2]
-            $PredecessorNode = $NodeByPart[[int](Get-DeckPartNumber $Predecessor)]
-            $PredecessorSection = $Presentation.SelectSingleNode("//p14:section/p14:sldIdLst/p14:sldId[@id='$($PredecessorNode.GetAttribute('id'))']", $Namespaces)
-            if (-not $PredecessorNode -or -not $PredecessorSection) { throw "No native section for the page before part $Appended" }
             $AppendedTemplate = Get-DeckTemplateNumber $AppendedSpec
             $AppendedRelationship = "rIdAppended$Appended"
             $NewId = $Presentation.CreateElement('p', 'sldId', $Namespaces.LookupNamespace('p'))
             $NewId.SetAttribute('id', [string]($Id + $Appended - 55))
             [void]$NewId.SetAttribute('id', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', $AppendedRelationship)
-            [void]$List.InsertAfter($NewId, $PredecessorNode)
+            [void]$List.AppendChild($NewId)
             $NodeByPart[$Appended] = $NewId
-            $SectionId = $Presentation.CreateElement('p14', 'sldId', $Namespaces.LookupNamespace('p14'))
-            $SectionId.SetAttribute('id', [string]($Id + $Appended - 55))
-            [void]$PredecessorSection.ParentNode.InsertAfter($SectionId, $PredecessorSection)
             $Relationship = $Relationships.CreateElement('Relationship', $RelationshipNamespace)
             $Relationship.SetAttribute('Id', $AppendedRelationship)
             $Relationship.SetAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide')
@@ -371,15 +370,49 @@ function Get-InsertionParts {
                 $Override.SetAttribute('ContentType', $Pair[1])
                 [void]$Types.DocumentElement.AppendChild($Override)
             }
-            foreach ($Name in @('Slides', 'Notes')) { $App.SelectSingleNode("/ep:Properties/ep:$Name", $AppNamespaces).InnerText = [string]$Appended }
-            $Count.InnerText = [string]$Appended
             $Title = $App.CreateElement('vt', 'lpstr', $AppNamespaces.LookupNamespace('vt'))
             $Title.InnerText = $AppendedSpec.title
             [void]$Titles.AppendChild($Title)
-            $Titles.SetAttribute('size', [string](58 + $Appended - 55))
         }
+        # Physical order, section membership and the title list all follow the manifest order.
+        $TitleNodes = @($Titles.ChildNodes)
+        $TitleByPart = @{}
+        foreach ($Slide in $Definition.slides) {
+            $PartNumber = [int](Get-DeckPartNumber $Slide)
+            if ($PartNumber -le 12) { $TitleByPart[$PartNumber] = $TitleNodes[2 + $PartNumber].InnerText }
+            elseif ($PartNumber -le 54) { $TitleByPart[$PartNumber] = $TitleNodes[3 + $PartNumber].InnerText }
+            else { $TitleByPart[$PartNumber] = $Slide.title }
+        }
+        foreach ($Node in @($TitleNodes | Select-Object -Skip 3)) { [void]$Titles.RemoveChild($Node) }
+        foreach ($Slide in $Definition.slides) {
+            [void]$List.AppendChild($NodeByPart[[int](Get-DeckPartNumber $Slide)])
+            $Title = $App.CreateElement('vt', 'lpstr', $AppNamespaces.LookupNamespace('vt'))
+            $Title.InnerText = $TitleByPart[[int](Get-DeckPartNumber $Slide)]
+            [void]$Titles.AppendChild($Title)
+        }
+        $SectionList = $Presentation.SelectSingleNode('//p14:sectionLst', $Namespaces)
+        foreach ($OldSection in @($SectionList.SelectNodes('p14:section', $Namespaces))) { [void]$SectionList.RemoveChild($OldSection) }
+        $CurrentSection = $null
+        foreach ($Slide in $Definition.slides) {
+            $PartNumber = [int](Get-DeckPartNumber $Slide)
+            $Start = @($Definition.sections | Where-Object { [int]$_.first_part -eq $PartNumber })
+            if ($Start.Count) {
+                $Section = $Presentation.CreateElement('p14', 'section', $Namespaces.LookupNamespace('p14'))
+                $Section.SetAttribute('name', $Start[0].name)
+                $Section.SetAttribute('id', '{' + ([guid]::new([Security.Cryptography.MD5]::HashData([Text.Encoding]::UTF8.GetBytes([string]$Start[0].name)))).ToString().ToUpperInvariant() + '}')
+                $CurrentSection = $Presentation.CreateElement('p14', 'sldIdLst', $Namespaces.LookupNamespace('p14'))
+                [void]$Section.AppendChild($CurrentSection)
+                [void]$SectionList.AppendChild($Section)
+            }
+            $SectionSlide = $Presentation.CreateElement('p14', 'sldId', $Namespaces.LookupNamespace('p14'))
+            $SectionSlide.SetAttribute('id', $NodeByPart[$PartNumber].GetAttribute('id'))
+            [void]$CurrentSection.AppendChild($SectionSlide)
+        }
+        foreach ($Name in @('Slides', 'Notes')) { $App.SelectSingleNode("/ep:Properties/ep:$Name", $AppNamespaces).InnerText = [string]$Definition.slide_count }
+        $Count.InnerText = [string]$Definition.slide_count
+        $Titles.SetAttribute('size', [string]($Definition.slide_count + 3))
         $Shows = $Presentation.CreateElement('p', 'custShowLst', $Namespaces.LookupNamespace('p'))
-        $Routes = @($Definition.presentation_route)
+        $Routes = @()
         if ($Definition.appendix_route) { $Routes += $Definition.appendix_route }
         for ($Index = 0; $Index -lt $Routes.Count; $Index++) {
             $Show = $Presentation.CreateElement('p', 'custShow', $Namespaces.LookupNamespace('p'))
@@ -398,17 +431,11 @@ function Get-InsertionParts {
             [void]$Show.AppendChild($ShowSlides)
             [void]$Shows.AppendChild($Show)
         }
-        $ShowAnchor = $Presentation.SelectSingleNode('/p:presentation/p:defaultTextStyle', $Namespaces)
-        if (-not $ShowAnchor) { throw 'Pinned baseline default text style is missing' }
-        [void]$Presentation.DocumentElement.InsertBefore($Shows, $ShowAnchor)
-        $Properties = Get-PartDocument $Archive 'ppt/presProps.xml'
-        $PropertyNamespaces = Get-Namespaces $Properties
-        $All = $Properties.SelectSingleNode('//p:showPr/p:sldAll', $PropertyNamespaces)
-        if (-not $All) { throw 'Expected baseline all-slide show properties' }
-        $Selection = $Properties.CreateElement('p', 'custShow', $Namespaces.LookupNamespace('p'))
-        $Selection.SetAttribute('id', '0')
-        [void]$All.ParentNode.ReplaceChild($Selection, $All)
-        $Parts['ppt/presProps.xml'] = Get-XmlBytes $Properties
+        if ($Routes.Count) {
+            $ShowAnchor = $Presentation.SelectSingleNode('/p:presentation/p:defaultTextStyle', $Namespaces)
+            if (-not $ShowAnchor) { throw 'Pinned baseline default text style is missing' }
+            [void]$Presentation.DocumentElement.InsertBefore($Shows, $ShowAnchor)
+        }
         $Parts['ppt/presentation.xml'] = Get-XmlBytes $Presentation
         $Parts['ppt/_rels/presentation.xml.rels'] = Get-XmlBytes $Relationships
         $Parts['[Content_Types].xml'] = Get-XmlBytes $Types
@@ -597,7 +624,15 @@ function Get-CostStatusReplacements {
             [pscustomobject]@{ id = 63877; from = 'controls proposed'; to = 'controls coded' }
             [pscustomobject]@{ id = 64007; from = 'IN PLACE'; to = 'CODED' }
             [pscustomobject]@{ id = 64042; from = 'NEXT'; to = 'HELD' }
-            [pscustomobject]@{ id = 64061; from = 'proposed money budgets per task and period'; to = 'coded money budgets per task and period' }
+            [pscustomobject]@{ id = 64061; from = 'proposed money budgets per task and period'; to = 'spending limit: Finance decides' }
+            [pscustomobject]@{ id = 64061; from = 'per-request call and depth limits'; to = 'people and integration: sized in the pilot' }
+            [pscustomobject]@{ id = 64024; from = 'finite calls, tokens and expiry per authority'; to = 'every assistant call metered' }
+            [pscustomobject]@{ id = 64024; from = 'usage captured on the assistant path'; to = 'usage recorded for each task' }
+            [pscustomobject]@{ id = 64061; from = 'accepted-outcome cost: not yet measured'; to = 'accepted-outcome cost: measured in the pilot' }
+            [pscustomobject]@{ id = 65964; from = 'Unknown'; to = 'Yours to set' }
+            [pscustomobject]@{ id = 65964; from = 'No accepted-outcome'; to = 'The pilot measures what' }
+            [pscustomobject]@{ id = 65964; from = 'unit cost established'; to = 'one accepted home costs' }
+            [pscustomobject]@{ id = 63962; from = 'Full project TCO and accepted-outcome cost remain unknown.'; to = 'The pilot measures what one accepted home costs.' }
         )
     }
     if ($Number -eq 52) {
@@ -795,7 +830,7 @@ function Update-PitchNotes {
         $Kept += $Line
     }
     if ($Step) {
-        $Clock = "PITCH CLOCK: $(Format-Clock $Step.start)-$(Format-Clock $Step.end) ($($Step.seconds) s) on the 15-minute pitch clock. SAY: $($Step.step.say)"
+        $Clock = "PITCH CLOCK: $(Format-Clock $Step.start)-$(Format-Clock $Step.end) ($($Step.seconds) s) on the pitch clock. SAY: $($Step.step.say)"
     } else {
         $Clock = 'PITCH CLOCK: not on the spoken route; use this page only to answer a question.'
     }
@@ -1068,7 +1103,7 @@ function Test-DeckCandidate {
         $ExpectedOrder = @($Definition.slides | ForEach-Object { "slides/slide$(Get-DeckPartNumber $_).xml" })
         if (($Order -join ',') -cne ($ExpectedOrder -join ',')) { throw 'Physical presentation order differs from manifest' }
         if ($Definition.presentation_route) {
-            $Routes = @($Definition.presentation_route)
+            $Routes = @()
             if ($Definition.appendix_route) { $Routes += $Definition.appendix_route }
             $Shows = @($Presentation.SelectNodes('/p:presentation/p:custShowLst/p:custShow', $Namespaces))
             if ($Shows.Count -ne $Routes.Count) { throw 'Custom show count differs from source routes' }
@@ -1087,9 +1122,29 @@ function Test-DeckCandidate {
                 if (($ActualRoute -join ',') -cne ($ExpectedRoute -join ',')) { throw 'Custom show differs from source route' }
             }
             $Properties = Get-PartDocument $Candidate 'ppt/presProps.xml'
-            if ($Properties.SelectSingleNode('//p:showPr/p:custShow', (Get-Namespaces $Properties)).id -cne '0') {
-                throw 'Default custom show is not selected'
+            if (-not $Properties.SelectSingleNode('//p:showPr/p:sldAll', (Get-Namespaces $Properties))) {
+                throw 'The default slide show must play every slide in physical order'
             }
+            $Namespaces.AddNamespace('p14', 'http://schemas.microsoft.com/office/powerpoint/2010/main')
+            $ExpectedSections = @()
+            foreach ($Slide in $Definition.slides) {
+                $Start = @($Definition.sections | Where-Object { [int]$_.first_part -eq (Get-DeckPartNumber $Slide) })
+                if ($Start.Count) { $ExpectedSections += "$($Start[0].name):" }
+                $ExpectedSections[-1] += "slides/slide$(Get-DeckPartNumber $Slide).xml,"
+            }
+            $ActualSections = @()
+            $ListNodes = @($Presentation.SelectNodes('/p:presentation/p:sldIdLst/p:sldId', $Namespaces))
+            foreach ($SectionNode in @($Presentation.SelectNodes('//p14:section', $Namespaces))) {
+                $Entry = "$($SectionNode.GetAttribute('name')):"
+                foreach ($SectionSlide in @($SectionNode.SelectNodes('p14:sldIdLst/p14:sldId', $Namespaces))) {
+                    $SlideId = $SectionSlide.GetAttribute('id')
+                    $ListNode = @($ListNodes | Where-Object { $_.GetAttribute('id') -ceq $SlideId })[0]
+                    $RelationshipId = $ListNode.GetAttribute('id', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships')
+                    $Entry += "$(@($Relationships.DocumentElement.ChildNodes | Where-Object Id -CEQ $RelationshipId)[0].Target),"
+                }
+                $ActualSections += $Entry
+            }
+            if (($ActualSections -join "`n") -cne ($ExpectedSections -join "`n")) { throw 'Deck sections differ from the manifest' }
         }
         $CostNavigationUpdates = @()
         $CostStatusUpdates = @()
@@ -1118,7 +1173,7 @@ function Test-DeckCandidate {
             changed_members = $Changed; timing_preserved = (-not $Definition.notes_clock_revision); single_pitch_clock = [bool]$Definition.notes_clock_revision
             baseline_mapping_preserved = $true; physical_slide_order_verified = $true
             inserted_main_slide = $(if ($Definition.insertion) { 13 } else { $null })
-            narration_seconds = $(if ($Definition.presentation_route) { 900 - $Definition.presentation_route.reserve_seconds } elseif ($Definition.insertion) { 1470 } else { 1425 })
+            narration_seconds = $(if ($Definition.presentation_route) { $Definition.presentation_route.slot_seconds - $Definition.presentation_route.reserve_seconds } elseif ($Definition.insertion) { 1470 } else { 1425 })
             presentation_route = $Definition.presentation_route
             native_navigation_preserved = $true; six_cost_slide_bytes_preserved = ($CostStatusUpdates.Count -eq 0 -and $CostLabelUpdates.Count -eq 0 -and $CostSummaryUpdates.Count -eq 0)
             approved_additive_azure_summary_pages = $CostSummaryUpdates
@@ -1224,21 +1279,23 @@ function Export-PitchMaterials {
                 $Prepared = [int]$Route.slot_seconds - [int]$Route.reserve_seconds
                 $PreparedClock = '{0:00}:{1:00}' -f [Math]::Floor($Prepared / 60), ($Prepared % 60)
                 $ReserveClock = '{0}:{1:00}' -f [Math]::Floor($Route.reserve_seconds / 60), ($Route.reserve_seconds % 60)
+                $SlotClock = '{0:00}:{1:00}' -f [Math]::Floor($Route.slot_seconds / 60), ($Route.slot_seconds % 60)
+                $PitchPages = @($Definition.slides | Where-Object code -CEQ $Route.steps[-1].code)[-1].number
                 $Lines = @(
-                    '---', 'title: Demo-first capstone speaker script'
+                    '---', 'title: Capstone pitch speaker script'
                     'description: Timed pitch with the complete demo runbook embedded; prepared, not rehearsed'
                     "ms.date: $ContentDate", 'ms.topic: how-to', '---', ''
                     '## Present this route', ''
-                    'Use the PowerPoint custom show "Demo-first pitch". The business argument precedes the 1:50 demo.'
-                    "Working allocation: $PreparedClock narration/demo, including a $($Route.buffer_seconds)-second delivery buffer, and $ReserveClock questions/recovery within 15:00."
-                    'The calendar block is 60 minutes. Confirm the speaking allocation; give any additional time to questions.'
+                    "Present pages 1-$PitchPages in order: the deck's first $PitchPages pages are the pitch, then additional content, then the question index and appendix. The 1:50 demo follows the recommendation."
+                    "Working allocation: $PreparedClock narration/demo, including a $($Route.buffer_seconds)-second delivery buffer, and $ReserveClock questions/discussion within $SlotClock. The panel interview is 40 minutes and the questions can start at any point."
+                    'Context and stakes take 2-3 minutes, options to recommendation 12-14, the demo at most 2, and risks, cost and the close 2-3. Skip or defer any page after the opening if the conversation goes elsewhere.'
                     'Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.'
-                    'Physical page numbers stay stable; the PDF contains the full deck, not the custom-show sequence.'
+                    'Physical page order is the speaking order; the PDF holds the same sequence.'
                     $(if ($Definition.notes_clock_revision) { 'Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.' } else { 'The shorter route replaces the former 24:30 narration plan. Original slide TIMING lines are historical reference only.' })
                     "Candidate SHA-256: ``$($Report.candidate_sha256)``. No performed rehearsal or current live acceptance is claimed.", ''
                     '## Audience and decision', ''
-                    'Lead with the legal trigger and money at stake, show who the product serves, compare options, then demonstrate the owned next action and trace one question end to end.'
-                    'Ask for the same-home pilot with explicit scope, duration, GBP cost, thresholds, owners and decision date. Unchosen parameters stay as placeholders.', ''
+                    'Lead with the legal trigger and money at stake, show who the product serves, compare options, then design, evidence and a recommendation, demonstrate the owned next action, and close on risks, cost and the decision.'
+                    'Ask for the same-home pilot. The proposed scope, duration, GBP cost, threshold and date are an example for the panel to confirm or change.', ''
                     '## Timed speaking script', ''
                 )
                 $Runbook = [IO.File]::ReadAllText((Resolve-LocalInput $RepoRoot $Route.demo_source)).Replace("`r", '')
@@ -1276,7 +1333,7 @@ function Export-PitchMaterials {
                     $Elapsed += [int]$Route.buffer_seconds
                 }
                 if ($Elapsed -ne $Prepared) { throw 'Generated script timing differs from the route' }
-                $Lines += @("### $PreparedClock-15:00 | questions and recovery", '', 'Let the question finish. Restate the concern, answer directly, then open one appendix or identify the missing evidence and its owner. Do not repeat the pitch.', '', '## Delivery cues', '', '* Stand still for the opening and final decision; look at the room rather than the screen.', '* In the demo, point to the evidence and next owner. Stop moving the cursor while speaking.', '* Slow down for costs and denominators. An unknown accepted-outcome count is a result to disclose, not a number to fill in.', '* Use one gesture along the architecture path. Answer a deeper question from the mechanism and its failure route.', '* Keep the resident choice and independent safety service explicit; dress for the executive setting without distracting from the product.', '', '## Embedded demo runbook', '')
+                $Lines += @("### $PreparedClock-$SlotClock | questions and discussion", '', 'Let the question finish. Restate the concern, answer directly, then open one appendix or identify the missing evidence and its owner. Do not repeat the pitch.', '', '## Delivery cues', '', '* Stand still for the opening and final decision; look at the room rather than the screen.', '* In the demo, point to the evidence and next owner. Stop moving the cursor while speaking.', '* Slow down for costs and denominators. An unknown accepted-outcome count is a result to disclose, not a number to fill in.', '* Use one gesture along the architecture path. Answer a deeper question from the mechanism and its failure route.', '* Keep the resident choice and independent safety service explicit; dress for the executive setting without distracting from the product.', '', '## Embedded demo runbook', '')
                 $Lines += @($Runbook.TrimEnd(), '', '## Q&A preparation', '', 'Let the challenge finish. Restate it before answering; distinguish known evidence from assumptions. If evidence is missing, name the check and accountable role.', '')
                 foreach ($Question in $Route.qa_prep) {
                     $Lines += @("### $($Question.question)", '', "SAY: $($Question.answer)", '', "REFERENCE: $($Question.reference)", '')
@@ -1285,7 +1342,7 @@ function Export-PitchMaterials {
                 if ($Definition.appendix_route) {
                     $Extra = $Definition.appendix_route
                     $Lines += @('', '## Optional secondary story', '',
-                        "Use the separate PowerPoint custom show `"$($Extra.name)`" only when the panel confirms six additional minutes. It is not part of the 15-minute pitch or its two-minute question reserve. For one question, use only the relevant chapter and return deliberately to the interrupted page.", '')
+                        "Use the separate PowerPoint custom show `"$($Extra.name)`" only when the panel confirms six additional minutes. It is not part of the pitch or its question reserve. For one question, use only the relevant chapter and return deliberately to the interrupted page.", '')
                     $Elapsed = 0
                     foreach ($Step in $Extra.steps) {
                         $Spec = @($Definition.slides | Where-Object code -CEQ $Step.code)[0]

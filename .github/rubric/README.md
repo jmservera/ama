@@ -28,12 +28,7 @@ A criterion can only move when an artifact that informs it changes, and every mo
 ### Owner-Selected Cowork v2 Deck (2026-10-23)
 
 The registry selects only
-`docs/capstone/deck/zava-forward-cowork-v2-draft.pptx` and its renamed
-successor `docs/capstone/deck/zava-forward.pptx` for `capstone-deck`. Both
-names are listed for one transition: PR scoring reads the registry from base
-`main`, so the rename pull request is scored against a registry that already
-knows the new path. Merge the rename only after this registry change is on
-`main`, as a pure rename with identical content.
+`docs/capstone/deck/zava-forward.pptx` for `capstone-deck`.
 The older executive deck and the
 [imported Cowork source and historical exports](../../docs/capstone/history/cowork-generated/README.md)
 are not alternate scored decks. The imported source PPTX is encrypted;

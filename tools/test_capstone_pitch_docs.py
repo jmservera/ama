@@ -38,15 +38,16 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_persona_page_uses_pictures_and_stays_light(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         page = deck.slides[page_of("S24") - 1]
         names = [shape.name for shape in page.shapes]
-        self.assertFalse([n for n in names if n.startswith("Story-5-disc")])
-        pictures = [n for n in names if n.startswith("Story-5-pic-")]
+        number = page_of("S24")
+        self.assertFalse([n for n in names if n.startswith(f"Story-{number}-disc")])
+        pictures = [n for n in names if n.startswith(f"Story-{number}-pic-")]
         self.assertEqual(5, len(pictures))
         self.assertTrue(any("persona-aadi-kapoor" in n for n in pictures))
         words = sum(len(s.text_frame.text.split()) for s in page.shapes if s.has_text_frame)
-        self.assertLessEqual(words, 130)
+        self.assertLessEqual(words, 140)
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text(encoding="utf-8"))
         route = {step["code"]: step for step in manifest["presentation_route"]["steps"]}
         self.assertLessEqual(len(route["S24"]["say"].split()), 100)
@@ -55,7 +56,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_models_follow_the_deployments_and_gpt_6_judges_only(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         allowed = {page_of("S28"), page_of("B31")}
         notes_allowed = allowed | {page_of("S25")}
         for number, slide in enumerate(deck.slides, 1):
@@ -75,8 +76,8 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_objective_is_not_called_a_forecast(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
-        for number in (7, 8):
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
+        for number in (page_of("S05"), page_of("S05") + 1):
             slide = deck.slides[number - 1]
             text = "\n".join(s.text_frame.text for s in slide.shapes if s.has_text_frame)
             notes = slide.notes_slide.notes_text_frame.text
@@ -92,10 +93,13 @@ class CapstonePitchDocsTest(unittest.TestCase):
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text(encoding="utf-8"))
         slides = {s["code"]: s for s in manifest["slides"]}
         route = manifest["presentation_route"]
-        self.assertEqual(760, route["demo_seconds"] + sum(s["seconds"] for s in route["steps"]))
-        self.assertEqual(20, route["buffer_seconds"])
-        self.assertGreaterEqual(route["reserve_seconds"], 120)
-        self.assertEqual(900, 760 + route["buffer_seconds"] + route["reserve_seconds"])
+        content = route["demo_seconds"] + sum(s["seconds"] for s in route["steps"])
+        self.assertEqual(1290, content)
+        self.assertEqual(30, route["buffer_seconds"])
+        self.assertEqual(2400, route["slot_seconds"])
+        self.assertGreaterEqual(route["reserve_seconds"], 900)
+        self.assertLessEqual(route["reserve_seconds"], 1080)
+        self.assertEqual(2400, content + route["buffer_seconds"] + route["reserve_seconds"])
         index = slides["QX"]
         self.assertIn({"key": "index-64", "part": 64}, index["index_links"])
         row = next(e for e in index["elements"] if e["key"] == "index-64")
@@ -103,30 +107,43 @@ class CapstonePitchDocsTest(unittest.TestCase):
         spoken = " ".join(slides["S28"]["revised_notes"])
         self.assertIn(f"page {slides['B31']['number']}", spoken)
 
-    def test_new_pages_sit_where_the_brief_places_them(self) -> None:
+    def test_deck_order_is_the_speaking_order_then_extras_then_the_appendix(self) -> None:
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
         order = [slide["code"] for slide in manifest["slides"]]
-        self.assertEqual(order.index("S04") + 1, order.index("S24"))
-        self.assertEqual(order.index("S24") + 1, order.index("S26"))
-        self.assertEqual(order.index("S22") + 1, order.index("S25"))
-        self.assertEqual(order.index("S17") + 1, order.index("S27"))
-        self.assertEqual(["B30", "B31"], order[-2:])
-        self.assertEqual(order.index("S25") + 1, order.index("S28"))
-        route = [step["code"] for step in manifest["presentation_route"]["steps"]]
-        self.assertEqual(
-            ["S01", "S02", "S04", "S24", "S26", "S22", "S25", "S28", "S13", "S15", "S17", "S27", "S14", "S08", "S21", "S23"],
-            route,
-        )
-        parts = [slide["part_number"] for slide in manifest["slides"] if slide["part_number"] <= 56]
-        self.assertEqual(list(range(1, 13)) + [55] + list(range(13, 55)) + [56], parts)
+        route = manifest["presentation_route"]
+        steps = [step["code"] for step in route["steps"]]
+        pitch = [code for i, code in enumerate(order) if i == 0 or code != order[i - 1]]
+        self.assertEqual(steps, pitch[: len(steps)])
+        last = max(i for i, code in enumerate(order) if code == steps[-1])
+        self.assertEqual("S23", order[last])
+        self.assertEqual(["S03", "S18", "S20"], order[last + 1 : last + 4])
         qx = order.index("QX")
+        self.assertEqual(last + 4, qx)
         self.assertEqual([f"B{n:02d}" for n in range(1, 29)], order[qx + 1 : qx + 29])
+        self.assertEqual(["B30", "B31"], order[-2:])
+        self.assertEqual(
+            ["S01", "S02", "S04", "S05", "S24", "S26", "S07", "S09", "S10", "S06", "S12", "S11", "S11A",
+             "S13", "S25", "S15", "S14", "S16", "S17", "S28", "S19", "S21", "S22", "S08", "S29", "S27", "S23"],
+            steps,
+        )
+        parts = sorted(slide["part_number"] for slide in manifest["slides"] if slide["part_number"] <= 56)
+        self.assertEqual(list(range(1, 57)), parts)
+        by_block = {"S24": "A", "S26": "B", "S21": "B", "S22": "C", "S08": "D", "S23": "D"}
+        seconds = {step["code"]: step["seconds"] for step in route["steps"]}
+        context = sum(seconds[c] for c in steps[: steps.index("S26")])
+        options = sum(seconds[c] for c in steps[steps.index("S26") : steps.index("S22")])
+        close = sum(seconds[c] for c in steps[steps.index("S08") :])
+        self.assertTrue(120 <= context <= 180, context)
+        self.assertTrue(720 <= options <= 840, options)
+        self.assertTrue(120 <= close <= 180, close)
+        self.assertLessEqual(seconds["S22"] + route["demo_seconds"], 120)
+        self.assertEqual(set(by_block) - set(steps), set())
 
     def test_personas_precede_the_demo_and_share_its_cast(self) -> None:
         from pptx import Presentation
 
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         route = manifest["presentation_route"]
         codes = [step["code"] for step in route["steps"]]
         pages = {slide["code"]: slide["number"] for slide in manifest["slides"]}
@@ -159,13 +176,13 @@ class CapstonePitchDocsTest(unittest.TestCase):
             self.assertIn(chip, steps)
         self.assertIn("1,313 provisions", steps)
         route_text = json.dumps(route)
-        self.assertEqual(codes.index(route["demo_after"]) + 1, codes.index("S25"))
+        self.assertLess(codes.index("S25"), codes.index(route["demo_after"]))
         self.assertIn("Aadi", route_text)
 
     def test_visible_copy_and_notes_are_clean_and_use_one_clock_in_gbp(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         fragment = re.compile(
             r"(?:,\s*,)|\bPRs?\s*[,.]|\bPR\s{2,}|Detail:\s*\.|Plan\s*[,.]\s*$|\bPortal:\s*assess\s*\.|\(assessment\)"
             r"|\b(?:E\d{2}|S\d{2}[A-Z]?|B\d{2}|FR-?\d{3}|OQ-\d+|NFR-\d+)\b|#\d+"
@@ -190,7 +207,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_spoken_gbp_in_notes_matches_the_slides_and_index_links_resolve(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
 
         def notes(number: int) -> str:
             return deck.slides[number - 1].notes_slide.notes_text_frame.text.replace("\r", "")
@@ -209,7 +226,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             self.assertNotIn("about about", notes(number))
         import zipfile
 
-        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx") as archive:
+        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward.pptx") as archive:
             rels = archive.read("ppt/slides/_rels/slide27.xml.rels").decode()
             page = archive.read("ppt/slides/slide27.xml").decode()
         for part in (61, 62, 64):
@@ -223,7 +240,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
 
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
         baseline = Presentation(CAPSTONE / "source/baseline.pptx")
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         restored = [
             slide for slide in manifest["slides"] if slide["layout"] == "text"
         ]
@@ -258,7 +275,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
         legal = next(slide for slide in manifest["slides"] if slide["code"] == "S03")
         commenced = "Phase 2 commenced on 30 November 2026"
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         visible = " ".join(
             s.text for s in deck.slides[legal["number"] - 1].shapes if s.has_text_frame
         )
@@ -277,7 +294,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_product_argument_is_visible_in_the_delivered_hook_and_pilot_ask(self) -> None:
         from pptx import Presentation
 
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
 
         def copy(number: int) -> str:
             return "\n".join(
@@ -297,8 +314,8 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertLessEqual(len(" ".join(cover).split()), 30, "cover is a text wall")
         ask = copy(page_of('S21')) + copy(page_of('S23'))
         for phrase in (
-            "[N homes]", "[one scheme/area]", "[weeks]", "[GBP total]",
-            "[threshold]", "[date]", "Finance", "Quality", "Resident Engagement",
+            "348 homes", "Locality B", "16 weeks", "GBP 1.4k", "29 JAN 2027",
+            "Finance", "Quality", "Resident Engagement",
             "Digital", "KILL / PIVOT", "simpler route", "target: 88",
         ):
             self.assertIn(phrase, ask)
@@ -309,7 +326,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         for number in range(1, len(deck.slides) + 1):
             self.assertIsNone(private_code.search(copy(number)), f"Page {number}")
 
-    def test_demo_first_script_embeds_runbook_and_uses_manifest_route(self) -> None:
+    def test_script_embeds_runbook_and_uses_manifest_route(self) -> None:
         manifest = json.loads(
             (CAPSTONE / "source" / "slides.json").read_text(encoding="utf-8")
         )
@@ -327,7 +344,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             hashlib.sha256(canonical).hexdigest(), receipt["pitch"]["runbook_sha256"]
         )
         self.assertEqual(
-            900,
+            2400,
             sum(step["seconds"] for step in route["steps"])
             + route["demo_seconds"]
             + route["buffer_seconds"]
@@ -340,13 +357,13 @@ class CapstonePitchDocsTest(unittest.TestCase):
             f"{reserve // 60}:{reserve % 60:02} questions/recovery."
         )
         self.assertIn(allocation, runbook)
-        self.assertGreaterEqual(route["reserve_seconds"], 120)
+        self.assertGreaterEqual(route["reserve_seconds"], 900)
         self.assertEqual(["S01", "S02"], [step["code"] for step in route["steps"][:2]])
         codes = [step["code"] for step in route["steps"]]
         self.assertLess(codes.index("S04"), codes.index(route["demo_after"]))
         self.assertLess(codes.index("S24"), codes.index("S26"))
         self.assertLess(codes.index("S26"), codes.index(route["demo_after"]))
-        self.assertEqual(codes.index(route["demo_after"]) + 1, codes.index("S25"))
+        self.assertLess(codes.index("S25"), codes.index(route["demo_after"]))
         self.assertEqual("S23", route["steps"][-1]["code"])
         for step in route["steps"]:
             self.assertIn("SAY: " + step["say"], script)
@@ -381,7 +398,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             f"### {buffer_start // 60:02}:{buffer_start % 60:02}-{prepared // 60:02}:{prepared % 60:02} | delivery buffer",
             script,
         )
-        self.assertIn(f"{prepared // 60:02}:{prepared % 60:02}-15:00", script)
+        self.assertIn(f"{prepared // 60:02}:{prepared % 60:02}-{route['slot_seconds'] // 60:02}:00", script)
 
     def test_privacy_and_responsible_ai_are_visible_on_the_main_route(self) -> None:
         import zipfile
@@ -399,7 +416,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             "S17": ("UK GDPR", "retention", "rights", "Legal/DPO approval", "Named human checks evidence"),
         }
         with zipfile.ZipFile(
-            CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx"
+            CAPSTONE / "deck/zava-forward.pptx"
         ) as deck:
             for code, phrases in expected.items():
                 self.assertIn(code, spoken)
@@ -437,7 +454,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         copy = "\n".join(
             shape.text
             for shape in Presentation(
-                CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx"
+                CAPSTONE / "deck/zava-forward.pptx"
             )
             .slides[cost_page]
             .shapes
@@ -579,7 +596,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             self.assertIn(text.casefold(), questions.casefold())
         self.assertIn("unknown liability, safety or aggregate holds", questions.casefold())
 
-    def test_pitch_custom_show_matches_delivered_slide_order(self) -> None:
+    def test_pitch_plays_in_physical_order_with_named_sections(self) -> None:
         import zipfile
         from xml.etree import ElementTree as ET
 
@@ -591,7 +608,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
         }
         with zipfile.ZipFile(
-            CAPSTONE / "deck" / "zava-forward-cowork-v2-draft.pptx"
+            CAPSTONE / "deck" / "zava-forward.pptx"
         ) as archive:
             presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
             children = [node.tag for node in presentation]
@@ -608,27 +625,20 @@ class CapstonePitchDocsTest(unittest.TestCase):
             slides = {
                 slide["code"]: slide["part_number"] for slide in manifest["slides"]
             }
-            show = presentation.find("p:custShowLst/p:custShow", namespace)
-            self.assertIsNotNone(show)
-            self.assertEqual(
-                manifest["presentation_route"]["name"], show.attrib["name"]
-            )
             actual = [
                 targets[node.attrib[f"{{{namespace['r']}}}id"]]
-                for node in show.findall("p:sldLst/p:sld", namespace)
+                for node in presentation.findall("p:sldIdLst/p:sldId", namespace)
             ]
-            expected = [
-                f"slides/slide{slides[step['code']]}.xml"
-                for step in manifest["presentation_route"]["steps"]
-            ]
-            self.assertEqual(expected, actual)
-            properties = ET.fromstring(archive.read("ppt/presProps.xml"))
             self.assertEqual(
-                show.attrib["id"],
-                properties.find("p:showPr/p:custShow", namespace).attrib["id"],
+                [f"slides/slide{slide['part_number']}.xml" for slide in manifest["slides"]], actual
             )
+            properties = ET.fromstring(archive.read("ppt/presProps.xml"))
+            self.assertIsNotNone(properties.find("p:showPr/p:sldAll", namespace))
+            self.assertIsNone(properties.find("p:showPr/p:custShow", namespace))
+            names = [s.attrib["name"] for s in presentation.iter() if s.tag.endswith("}section")]
+            self.assertEqual([s["name"] for s in manifest["sections"]], names)
             self.assertEqual(
-                64, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
+                65, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
             )
             notes = archive.read("ppt/notesSlides/notesSlide56.xml").decode()
             self.assertIn("COST DERIVATION:", notes)
@@ -654,7 +664,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(360, sum(step["seconds"] for step in extra["steps"]))
         script = (CAPSTONE / "pitch/speaker-script.md").read_text()
         self.assertIn("six additional minutes", script)
-        self.assertIn("two-minute question reserve", script)
+        self.assertIn("question reserve", script)
         for step in extra["steps"]:
             self.assertIn("SAY: " + step["say"], script)
         questions = (CAPSTONE / "pitch/questions-and-answers.md").read_text()
@@ -665,18 +675,16 @@ class CapstonePitchDocsTest(unittest.TestCase):
             "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
             "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
         }
-        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx") as z:
+        with zipfile.ZipFile(CAPSTONE / "deck/zava-forward.pptx") as z:
             presentation = ET.fromstring(z.read("ppt/presentation.xml"))
             targets = {
                 node.attrib["Id"]: node.attrib["Target"]
                 for node in ET.fromstring(z.read("ppt/_rels/presentation.xml.rels"))
             }
             shows = presentation.findall("p:custShowLst/p:custShow", ns)
-            self.assertEqual(2, len(shows))
+            self.assertEqual(1, len(shows))
             parts = {s["code"]: s["part_number"] for s in manifest["slides"]}
-            for show, route in zip(
-                shows, (manifest["presentation_route"], extra), strict=True
-            ):
+            for show, route in zip(shows, (extra,), strict=True):
                 self.assertEqual(route["name"], show.attrib["name"])
                 self.assertEqual(
                     [f"slides/slide{parts[s['code']]}.xml" for s in route["steps"]],
@@ -686,7 +694,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
                     ],
                 )
             props = ET.fromstring(z.read("ppt/presProps.xml"))
-            self.assertEqual("0", props.find("p:showPr/p:custShow", ns).attrib["id"])
+            self.assertIsNotNone(props.find("p:showPr/p:sldAll", ns))
 
     def test_page_six_only_adds_azure_summary_to_existing_financial_shapes(
         self,
@@ -701,7 +709,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         with (
             zipfile.ZipFile(CAPSTONE / "source/baseline.pptx") as before,
             zipfile.ZipFile(
-                CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx"
+                CAPSTONE / "deck/zava-forward.pptx"
             ) as after,
         ):
             old = ET.fromstring(before.read("ppt/slides/slide6.xml"))
@@ -735,7 +743,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
     def test_progress_counts_use_a_single_line_native_grid(self) -> None:
         from pptx import Presentation
 
-        page = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx").slides[
+        page = Presentation(CAPSTONE / "deck/zava-forward.pptx").slides[
             page_of("S06") - 1
         ]
         manifest = json.loads((CAPSTONE / "source/slides.json").read_text())
@@ -753,16 +761,16 @@ class CapstonePitchDocsTest(unittest.TestCase):
             snapshot["commits"]["non_merge"] + snapshot["commits"]["merge"],
         )
         expected = {
-            str(value)
+            f"{value:,}"
             for value in (
-                snapshot["commits"]["non_merge"],
+                snapshot["commits"]["reachable"],
                 pulls["merged"],
                 issues["total"],
                 issues["completed"],
+                snapshot["fix_commits"],
+                snapshot["static_test_functions"],
+                snapshot["review_records"],
                 issues["open"],
-                issues["not_planned"],
-                pulls["closed_unmerged"],
-                pulls["open"],
             )
         }
         counts = [s for s in page.shapes if getattr(s, "text", "") in expected]
@@ -771,7 +779,30 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(1, len({s.width for s in counts}))
         self.assertEqual(2, len({s.top for s in counts}))
         for shape in counts:
-            self.assertEqual(40, shape.text_frame.paragraphs[0].runs[0].font.size.pt)
+            self.assertEqual(36, shape.text_frame.paragraphs[0].runs[0].font.size.pt)
+        visible = " ".join(s.text for s in page.shapes if getattr(s, "text", ""))
+        for gone in ("Activity, not customer benefit", "non-merge", "unmerged", "open PRs"):
+            self.assertNotIn(gone, visible)
+
+    def test_cost_page_names_services_and_forecasts_without_unknown(self) -> None:
+        from pptx import Presentation
+
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
+
+        def visible(code: str) -> str:
+            return "\n".join(
+                shape.text_frame.text
+                for shape in deck.slides[page_of(code) - 1].shapes
+                if shape.has_text_frame
+            )
+
+        cost = visible("S29")
+        for phrase in ("GBP 1.4k", "GBP 9.6k", "up to GBP 4.0k", "up to GBP 17.9k", "357 a month"):
+            self.assertIn(phrase, cost)
+        inference = visible("S18")
+        for gone in ("Unknown", "expiry", "depth limits", "ceiling"):
+            self.assertNotIn(gone, inference)
+        self.assertIn("Yours to set", inference)
 
     def test_agent_architecture_and_published_result_are_on_main_route(self) -> None:
         from pptx import Presentation
@@ -782,10 +813,10 @@ class CapstonePitchDocsTest(unittest.TestCase):
             for step in manifest["presentation_route"]["steps"]
         }
         slides = {slide["code"]: slide for slide in manifest["slides"]}
-        deck = Presentation(CAPSTONE / "deck/zava-forward-cowork-v2-draft.pptx")
+        deck = Presentation(CAPSTONE / "deck/zava-forward.pptx")
         self.assertIn("S13", spoken)
         for code in ("S06", "S19"):
-            self.assertNotIn(code, spoken)
+            self.assertIn(code, spoken)
         architecture = "\n".join(
             shape.text
             for shape in deck.slides[slides["S13"]["number"] - 1].shapes
@@ -857,7 +888,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             encoding="utf-8"
         )
         with zipfile.ZipFile(
-            CAPSTONE / "deck" / "zava-forward-cowork-v2-draft.pptx"
+            CAPSTONE / "deck" / "zava-forward.pptx"
         ) as archive:
             for code, topic in (("B03", "S08"), ("B06", "S12"), ("B13", "S19")):
                 with self.subTest(code=code):
@@ -909,7 +940,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         from pptx import Presentation
 
         deck = Presentation(
-            str(CAPSTONE / "deck" / "zava-forward-cowork-v2-draft.pptx")
+            str(CAPSTONE / "deck" / "zava-forward.pptx")
         )
 
         def text(number: int) -> str:

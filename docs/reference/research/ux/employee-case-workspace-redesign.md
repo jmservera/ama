@@ -17,7 +17,7 @@ the [content standard](./content-standard.md).
 Evidence labels: the problem (one long page) is observed in code. That staff
 find the new layout easier is an assumption (hypothesis) until tested with real
 case officers. Nothing here is a conformance claim. Slide 4 of
-`docs/capstone/deck/zava-forward-cowork-v2-draft.pptx` supplies the six step
+`docs/capstone/deck/zava-forward.pptx` supplies the six step
 names, five blockers and the principle "A conflicting record should stop one
 approval, not all useful work".
 

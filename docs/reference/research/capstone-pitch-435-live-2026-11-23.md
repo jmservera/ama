@@ -10,7 +10,7 @@ Scope: synthetic demo, desktop only, documentation only. Owner decisions of 2026
 
 * `main` and the worktree head are both `342fad401d`.
 * Read-only `az containerapp revision list` with the existing login: `ca-cutover-test-demo-api` has one active revision, `0000054` (Healthy, 100% traffic, created 2026-11-22T23:14:23Z); `ca-resident-demo` has `0000026` (Healthy, 100%, created 2026-11-22T23:14:37Z). Both apps are up; neither serves Tokenomics content, so the revisions add no acceptance evidence for #435.
-* `python-pptx` read of [the v2 deck](../../capstone/deck/zava-forward-cowork-v2-draft.pptx): 55 slides; slide 22 "Model inference. Measure accepted value.", slide 53 is the B25 CFO card, slide 55 the B27 card; last changed by `05e94d3036`.
+* `python-pptx` read of [the v2 deck](../../capstone/deck/zava-forward.pptx): 55 slides; slide 22 "Model inference. Measure accepted value.", slide 53 is the B25 CFO card, slide 55 the B27 card; last changed by `05e94d3036`.
 * The held-out batch code path from #1559 still passes offline: `unittest tests.test_heldout_batch tests.test_heldout_aoai` in `src/agents` ran 56 tests, OK.
 * #432 batch records remain in [evaluation/heldout-batch-432-live-2026-11-18](./evaluation/heldout-batch-432-live-2026-11-18/) (12 calls, USD 0.000744 at list price, 2,522 tokens).
 

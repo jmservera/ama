@@ -7,8 +7,8 @@ ms.topic: reference
 
 ## Current Files
 
-Use the [revised PPTX](../../zava-forward-cowork-v2-draft.pptx) and
-[native PowerPoint PDF](../../zava-forward-cowork-v2-draft.pdf).
+Use the [revised PPTX](../../zava-forward.pptx) and
+[native PowerPoint PDF](../../zava-forward.pdf).
 The deck still has 54 slides, the same sections, slide IDs and navigation
 labels. The planned timing is retained, not newly rehearsed. Retained Cowork
 handoffs and original v2 exports remain unchanged. Unretained source

@@ -6797,7 +6797,7 @@ metadata when the knowledge base was created.
 
 * The owner supplied a public, unencrypted PPTX after the protected-source
   blocker. Imported it as the sole registry-selected
-  [v2 scoring deck](../capstone/deck/zava-forward-cowork-v2-draft.pptx),
+  [v2 scoring deck](../capstone/deck/zava-forward.pptx),
   preserving the original encrypted source and historical v1 exports.
 * The actual scorer extractor reads 54 slides and 54 speaker-note blocks;
   OOXML archive integrity passes and slide 39 contains the final-save wording
@@ -15697,7 +15697,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 ## [2026-11-27] update | Capstone deck rebuilt with 27 November figures (Refs #435)
 
-* Rebuilt `docs/capstone/deck/zava-forward-cowork-v2-draft.pptx` and the LibreOffice preview PDF from `origin/main` 337d3999d5, verified 55 slides with notes, and widened the merged pull request figure frame on slide 7 so 2038 no longer wraps. The preview is not native PowerPoint validation and carries no human acceptance.
+* Rebuilt `docs/capstone/deck/zava-forward.pptx` and the LibreOffice preview PDF from `origin/main` 337d3999d5, verified 55 slides with notes, and widened the merged pull request figure frame on slide 7 so 2038 no longer wraps. The preview is not native PowerPoint validation and carries no human acceptance.
 
 ## [2026-11-27] add | Issue 2245 live model-call proof on revision 0000149 (Refs #2245)
 
@@ -16301,6 +16301,22 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue-2770-live-r2-2026-12-03.md](./research/issue-2770-live-r2-2026-12-03.md) with probe scripts, outputs and a screenshot: gates unchanged on revision 329, per-criterion table.
 * Updated the index.
+
+## [2026-12-03] update | Capstone panel feedback (version 3c)
+
+* Updated the 65-page capstone deck, the 17-slide route (12:30 plus a 0:30 buffer), the runbook and the [3 December review](../capstone/source/review-2026-12-03.md): honest AI wording for the sponsor and contractor, a delivery-history page with refreshed counts, icons on the autonomy page, a cost-by-service page with pilot and production forecasts, a concrete pilot proposal for the panel to confirm, and layout fixes on three pages.
+* Added the decisions still open before 14 December, with options, to the review.
+
+
+## [2026-12-03] update | Capstone version 3d: recommendations accepted and panel guidance checked
+
+* Updated the [3 December review](../capstone/source/review-2026-12-03.md), the runbook and the capstone READMEs: the 45-minute panel interview guidance, a panel-conversation section, "up to 21 of 30" wording, the spoken "by 2030" line, and the case-owner photo replaced by an icon.
+* Added a speaking-order PDF of the 17 pitch pages to `docs/capstone/deck/`.
+
+## [2026-12-03] update | Capstone version 3e: speaking order and the 40-minute plan
+
+* Reordered the 65-page deck into speaking order (pitch pages 1 to 30, additional content, question index, appendix), replaced the pitch custom show with named PowerPoint sections, and retimed the route to a 40-minute interview (21:30 of content, a 0:30 buffer, 18:00 for questions). Removed the speaking-order PDF added earlier the same day.
+* Updated the [3 December review](../capstone/source/review-2026-12-03.md), the runbook and the capstone READMEs for the new page numbers and blocks.
 
 ## [2026-12-03] update | Issue 2782 final live baseline cycle
 

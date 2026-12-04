@@ -1460,7 +1460,7 @@ console.log("PASS");
 
     def test_journey_icons_are_exact_six_step_presentation_assets(self) -> None:
         root = Path(__file__).resolve().parents[3]
-        deck = root / "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx"
+        deck = root / "docs/capstone/deck/zava-forward.pptx"
         icons = evaluate("CaseWorkspace.steps.map(step => step.icon)")
         expected = ["survey", "assessment", "funding", "resident", "contractor", "quality"]
         self.assertEqual(icons, expected)

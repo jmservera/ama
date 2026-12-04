@@ -13,7 +13,7 @@
       "source_native": "diagrams/architecture/cxo-architecture.excalidraw",
       "source_native_sha256": "7d2aae927ed5067af95cde0f1b1d72e795482bba9e9dc9b662e2eba4d7d35328",
       "slides": [
-        14
+        13
       ],
       "derivation": "Original application concept and receiving chain; headless Chromium screenshot of the SVG, scale 1.5 (Excalidraw CLI unavailable on this host), no account/upload.",
       "provenance": "Source-backed logical application/data scope, not network or live deployment; separate resident/OneDrive/device/AI acceptance and human decision boundaries remain explicit."
@@ -31,7 +31,7 @@
       "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
       "source_frame": "core",
       "slides": [
-        43
+        44
       ],
       "derivation": "Local Excalidraw CLI 0.3.0 native core-frame PNG, existing Chromium, scale 1.5, no account/upload. Selected core with directions to main13 deployment and full-size editable detail.",
       "provenance": "Original reference-style drawing grounded in Bicep and a bounded architecture review. PaaS/private-endpoint boundaries, conditional paths, separate resident processing and unproved live/compliance acceptance remain distinct."
@@ -49,7 +49,7 @@
       "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
       "source_frame": "deployment",
       "slides": [
-        15
+        14
       ],
       "derivation": "Local Excalidraw CLI 0.3.0 native deployment-frame PNG, existing Chromium, scale 1.5, no account/upload. Same source model, 2400x1170 wide frame; all projection text is 34 native pixels.",
       "provenance": "Full source-backed Azure responsibility view, including home receiving chain, retained SQL telemetry/history and on-read averages, separate resident target, supporting services and gated options. Materialization, sensor-to-Quality linkage, shared managed identity/live resident/device and compliance acceptance remain unproved. No new Azure service adoption or runtime behavior."
@@ -64,7 +64,7 @@
       "pixel_width": 512,
       "pixel_height": 512,
       "slides": [
-        27
+        33
       ],
       "source_page": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons",
       "download_url": "https://raw.githubusercontent.com/microsoft/fabric-samples/main/docs-samples/Icons.zip",
@@ -84,7 +84,7 @@
       "pixel_width": 512,
       "pixel_height": 512,
       "slides": [
-        27
+        33
       ],
       "source_page": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons",
       "download_url": "https://raw.githubusercontent.com/microsoft/fabric-samples/main/docs-samples/Icons.zip",
@@ -107,7 +107,7 @@
       "id": "resident-journey",
       "part": "ppt/media/journey-resident.png",
       "slides": [
-        16
+        12
       ],
       "provenance": "DT Coach bounded synthesis from retained public repository evidence; pain/gain hypotheses, not direct resident research. Editable Excalidraw, SVG, PNG, generator and text equivalent retained together."
     },
@@ -122,9 +122,9 @@
       "id": "persona-aadi-kapoor",
       "part": "ppt/media/persona-aadi-kapoor.png",
       "slides": [
-        5
+        6
       ],
-      "provenance": "Profile photo of the tenant demo account named Aadi Kapoor, the synthetic case-owner persona. Origin of the photo is not independently verified; its use on the persona page was directed by the owner on 2026-12-03."
+      "provenance": "Profile photo of the Entra demo account named Aadi Kapoor, part of the synthetic demo data; the persona is not a real person. Its use on the persona page was directed by the owner on 2026-12-03."
     },
     {
       "path": "assets/personas/icon-building-bank.png",
@@ -137,7 +137,7 @@
       "id": "icon-building-bank",
       "part": "ppt/media/icon-building-bank.png",
       "slides": [
-        5
+        6
       ],
       "provenance": "Persona icon for the sponsor. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
       "licence_source": {
@@ -159,7 +159,7 @@
       "id": "icon-home",
       "part": "ppt/media/icon-home.png",
       "slides": [
-        5
+        6
       ],
       "provenance": "Persona icon for the resident. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
       "licence_source": {
@@ -181,7 +181,7 @@
       "id": "icon-wrench",
       "part": "ppt/media/icon-wrench.png",
       "slides": [
-        5
+        6
       ],
       "provenance": "Persona icon for the contractor. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
       "licence_source": {
@@ -203,9 +203,119 @@
       "id": "icon-shield-checkmark",
       "part": "ppt/media/icon-shield-checkmark.png",
       "slides": [
-        5
+        6
       ],
       "provenance": "Persona icon for the reviewers. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-stock.png",
+      "sha256": "5aa3f782d35cf410a5bf85d3d073adf8dcbd062d2ed809026fba34ed93db5ff6",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-stock.svg",
+      "source_sha256": "4a8ad3ac28a38ab63576994c832548b1a236251e8fead52727e97f1dc5b8bf22",
+      "derivation": "Fluent UI System Icons 'Building Multiple' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-stock",
+      "part": "ppt/media/icon-stock.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Stock autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-assessment.png",
+      "sha256": "cd05d7887110e9646ff09a6b89bcc82afe110a1240b7ad13025df1f6f72ffd9d",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-assessment.svg",
+      "source_sha256": "87e812613418af3645581c362931de351492b8f2fa0051f360b6d24a5788b7b1",
+      "derivation": "Fluent UI System Icons 'Clipboard Checkmark' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-assessment",
+      "part": "ppt/media/icon-assessment.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Assessment autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-funding.png",
+      "sha256": "0b2933c5eb99a1026283bc712f59f742a6f19e313fce6c3fd845bdfeb8e848cd",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-funding.svg",
+      "source_sha256": "e3141eeb8f4f2b615027e04228ff07945d40966286efe27b70d2dfcf65d40db1",
+      "derivation": "Fluent UI System Icons 'Money' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-funding",
+      "part": "ppt/media/icon-funding.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Funding autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-coordination.png",
+      "sha256": "293406a64bd48330cf14702dcc786ceb271328e5750010232999af87d2d03b25",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-coordination.svg",
+      "source_sha256": "27e8166160fd0aa1b075f665d5408773919f7262c0faa0bf895fdfcd8f0f6e55",
+      "derivation": "Fluent UI System Icons 'Calendar Checkmark' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-coordination",
+      "part": "ppt/media/icon-coordination.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Coordination autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-quality.png",
+      "sha256": "4d828726fba162e1bfe3d186137d1135d0b9a2bce6995e015dc8b4070bec7ba6",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-quality.svg",
+      "source_sha256": "6c795b09c47be44654e52acf6f5bb4488049ac774007dc0586bbfdaeb591a7e5",
+      "derivation": "Fluent UI System Icons 'Shield Checkmark' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-quality",
+      "part": "ppt/media/icon-quality.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Quality autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
       "licence_source": {
         "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
         "retrieved": "2026-12-03",

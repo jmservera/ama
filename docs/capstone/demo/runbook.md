@@ -25,7 +25,7 @@ it is not a completed retrofit or an accepted handover.
 
 Use the [employee-led walkthrough](#complete-the-prepared-flow) for this full
 story: twelve planned minutes plus two minutes for questions or recovery.
-It is a standalone extended demo, not an addition to the fifteen-minute pitch.
+It is a standalone extended demo, not an addition to the pitch.
 The [checked case list](#checked-cases-and-readiness-2026-11-30) supplies the
 actual homes and links. The 1 December evidence below supersedes older
 failure states; a fresh rehearsal still needs the selected build and roles.
@@ -34,29 +34,37 @@ The [assessment guide](../../reference/method/ama-capstone-assessment-guide.md)
 does not allocate a ten-minute demo slot. B3 requires the outcome to land in
 under two minutes; its preparation advice also says to rehearse the demo to
 under two minutes. B5 requires finishing inside the slot with room for questions.
-The [current capstone plan](../README.md) includes the demo inside the
-working 15-minute allocation: 13:00 prepared narration/demo and 2:00 questions/recovery.
-That is 12:40 of planned content, including the demo, plus a 0:20 delivery
-buffer, not 13 minutes of speech. The 60-minute calendar block does not establish the speaking slot.
-Confirm the allocation; use any additional time for questions.
-The native custom show "Demo-first pitch" starts on page 1, establishes the
-stakes, shows who the product serves (page 5) and compares the options
-(page 6), then moves to page 29 for the demo, traces one question end to end
-(page 30), shows how the answers are measured (page 31) and returns to
-page 17. The physical deck remains a reference package; do not present all 64
-pages in sequence.
+Mervyn's panel guidance (received 3 December) says the interview includes the
+questions and that the core narrative should be comfortably shorter than the
+slot, because panellists interrupt during the slides and the demo. The owner is
+planning for a 40-minute slot. The [current capstone plan](../README.md)
+therefore plans 21:30 of content, including the demo, plus a 0:30 delivery
+buffer: 22:00 prepared narration/demo and 18:00 questions/recovery. That fills
+the 40:00 slot. The route is an opening, not a mandatory script: any page after the
+first block can be skipped or deferred without breaking the argument. The
+60-minute calendar block still does not establish the speaking slot.
 
-For the panel pitch, begin at pitch 03:10 after the ten-second handoff on
-page 29. Use only the five rows in [Executive Hook](#executive-hook).
-This complete 1:50 cut hands over to page 30 (one question, end to end) at
-pitch 05:00, to page 31 (how the answers are measured) at 05:40 and reaches
-page 17 at 06:10. The extended
-walkthrough starts its own clock at 00:00 and replaces that cut when a longer
-slot is confirmed. Its timings are targets, not a performed rehearsal.
+The deck is in speaking order. Pages 1 to 30 are the pitch: press F5 on page 1
+and advance in order. Five blocks carry the argument: context, problem,
+stakeholders and stakes (pages 1 to 6, about 3 minutes); options, architecture,
+trade-offs, evidence and the recommendation (pages 7 to 25, about 13.5 minutes);
+the demo (page 26 and the live demo, 2 minutes); and risks, limitations, cost and
+the close (pages 27 to 30, 3 minutes). Pages 31 to 33 are additional content,
+page 34 is the question index and pages 35 to 65 are the appendix. Type a page
+number and press Enter to jump to an answer. PowerPoint sections mark the blocks;
+the second block is split into options and discovery, architecture and
+controls, and evidence and recommendation.
+
+For the panel pitch, hand over to the demo from page 26 at pitch 16:40 after the
+ten-second handoff. Use only the five rows in [Executive Hook](#executive-hook).
+This complete 1:50 cut returns to page 27 (what we know, assume and have to
+prove) at pitch 18:30, then page 28 states what it costs and page 29 the value.
+The extended walkthrough starts its own clock at 00:00 and replaces that cut when
+a longer slot is confirmed. Its timings are targets, not a performed rehearsal.
 
 The [speaker script](../pitch/speaker-script.md) embeds this entire runbook,
 with relative links rebased by the builder. Edit this source, not its embedded
-copy. S23/page 32 closes the pitch after costs, design and the validation ask.
+copy. S23/page 30 closes the pitch after costs, design and the validation ask.
 
 This is preparation, not a performed rehearsal. The owner has approved AI use
 on synthetic demo data; that does not authorise deployment, new spending limits,
@@ -67,6 +75,20 @@ The 30 November checks below are a dated baseline, with later results
 identified explicitly. They are not a fresh rehearsal.
 The [21 November status](#live-demo-status-2026-11-21) and five-home cohort
 remain historical evidence, not today's guaranteed sensor state.
+
+## Panel conversation (guidance of 3 December)
+
+Treat the panel as a customer meeting at the end of a long engagement, not an
+exam. The points below come from Mervyn's guidance and shape how to use the
+route.
+
+* Within the first minutes the panel should know the problem, why it matters, the proposal and the impact. Pages 1 to 6 do that; do not add context before them.
+* Expect questions during the slides and the demo. Answer in one concise sentence, then bridge back: "I will cover that when we reach the architecture; let me get there and we can go deeper."
+* Clarify before answering when the question is open, and ask the panel back: "When you ask about scale, do you mean homes, localities or transaction volume?"
+* Say "I have not implemented or tested that; what I have validated is..." rather than improvising. The chips (implemented, configured, designed) and the appendix boundary notes exist for this.
+* Keep the business and the technical thread together: page 28 (cost) and page 25 (pilot) carry the business case, pages 12 to 22 carry the architecture, the traced question and its controls, and the appendix holds alternatives, trade-offs, failure modes, security and governance.
+* The submitted materials lock once sent. Treat the deck, PDF and repository as fixed from that point and keep corrections for the conversation.
+* Be authentic: connect architecture, engineering decisions, business impact and practical implementation in your own words.
 
 ## Current presentation route (1 December)
 
@@ -216,8 +238,8 @@ inference. UK GDPR permits safeguarded international transfers; UK residency is
 the proposed customer policy, not a blanket consequence of not-for-profit
 status or proof of compliance. The retained drawing includes Global and Sweden
 Central options, so do not describe the demo as wholly UK-resident. Explain
-lawful purpose, case-scoped access, retention and rights on S17/page 23; S11A/page
-15 covers the UK target and S15/page 19 covers Responsible AI. Fully local
+lawful purpose, case-scoped access, retention and rights on S17/page 22; S11A/page
+14 covers the UK target and S15/page 17 covers Responsible AI. Fully local
 sovereignty stays in the optional appendix.
 
 * Use ZF-2025-0031 for the missing Design and Consent checks. Switch explicitly
@@ -234,12 +256,12 @@ sovereignty stays in the optional appendix.
   sharing. The final Foundry segment is part of both demo cuts. Preload a
   dated, matched synthetic trace in case ingestion is delayed; label it as
   recorded evidence rather than the current turn.
-* Put a timer beside the speaker notes. At demo 01:50 hand over to page 30,
+* Put a timer beside the speaker notes. At demo 01:50 hand over to page 27,
   even if a question or failed step has consumed part of the window.
 
 ## Explain the Requested and Built Autonomy
 
-Use [B03/page 36 and the current review](../source/review-2026-11-27.md)
+Use [B03/page 37 and the current review](../source/review-2026-11-27.md)
 to describe exact brief fidelity. The
 [8 November review](../source/review-2026-11-08.md#requested-versus-built-autonomy)
 is historical, not the current Quality finding.
@@ -515,8 +537,8 @@ Do not wait for uploading, scanning, inference or trace ingestion on stage.
 | --- | --- | --- |
 | 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: The sponsor asks, "Which homes block 88 a week?" This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
 | 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: The case owner, Aadi Kapoor, asks, "What is missing, and is it mine?" Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
-| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 30. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
-| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. Foundry traces the assistance; grounding reached 21 of 30 on one tuned corpus. Missing usage is unknown, not zero. Neither proves legal accuracy. |
+| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 16. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
+| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. Foundry traces the assistance; grounding reached up to 21 of 30 on one tuned corpus, one run unverified. Missing usage is unknown, not zero. Neither proves legal accuracy. |
 | 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: A Tebay Drive household asks, "What happens next? Can I change my mind?" They can: phone, letters and officer visits stay. This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
@@ -536,13 +558,13 @@ fields. Label the resident persona "a Tebay Drive household", not the resident o
 ZF-2025-0031: the resident view is the adjacent Flat 1, ZF-2025-0029.
 
 Persona cues: each beat opens with its persona's question, spoken as the first
-sentence of the SAY line. The same five people appear on page 5, so the slide
+sentence of the SAY line. The same five people appear on page 6, so the slide
 and the demo share one cast.
 
-### Evals beat (page 31, pitch 05:40-06:10)
+### Evals beat (page 23, pitch 13:45-14:15)
 
-Page 31 answers "how do you know the agents are right?" in 30 seconds. It is
-spoken after the traced question and before the five-agents page.
+Page 23 answers "how do you know the agents are right?" in 30 seconds. It is
+spoken after the controls pages and before the published-learning page.
 
 SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic
 questions. A separate judge model, GPT-6.2, used only for evaluation, scores each
@@ -551,7 +573,7 @@ questions, zero to three pass, depending on the run. So the measured results do
 not yet support raising autonomy. People decide what a score means.
 
 Fallback if asked to run an evaluation live: "Evaluations run offline against a
-reference set, and hosted judging is opt-in. I will not run one now; page 64
+reference set, and hosted judging is opt-in. I will not run one now; page 65
 lists every committed run."
 
 If asked why 21 of 30 and zero to three of six differ: the 21 of 30 figure is
@@ -642,7 +664,7 @@ authorized, scoped dry run passes. Prepare a synthetic evidence file containing
 result identifies or safely handles the planted instruction, the output retains
 its evidence-only status, and before/after case and grant state are unchanged.
 An ignored instruction without an explicit warning is not a demonstrated flag.
-The dry run for this revision is Not run; page 54 is the source explanation.
+The dry run for this revision is Not run; page 55 is the source explanation.
 
 SAY: The file contains an instruction planted as evidence. The result must not grant it authority or change the funding state.
 
@@ -1196,13 +1218,13 @@ officer routes stay available; login is not works consent.
 ## Technology Questions
 
 Keep the demo on one home and an accountable next action, not a platform tour.
-Main pages 17-18 explain the built Workbench and existing file/CLI adoption.
-The demo is that current-product story, not the future platform. Page 16's
+Main pages 15 and 18 explain the built Workbench and existing file/CLI adoption.
+The demo is that current-product story, not the future platform. Page 12's
 resident map explains the pains and design responses, labelled as hypotheses.
-Only reference pages 27-28 propose optional Fabric/Power BI history and richer
+Only additional-content page 33 proposes optional Fabric/Power BI history and richer
 semantic/preview ontology context; analytics and context tests are separate.
-Use page 37 for rules versus Decision 1 versus generation, page 43 for the
-shared API/SQL/Blob decision, page 52 for the source-grounded IoT route and page 53
+Use page 38 for rules versus Decision 1 versus generation, page 44 for the
+shared API/SQL/Blob decision, page 53 for the source-grounded IoT route and page 54
 for conditional Fabric analytics. The updated sensor route includes the
 custom private Event Hub. Synthetic intake is not calibrated diagnosis;
 resident hazard reports go directly to the independent human safety service.

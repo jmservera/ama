@@ -14,8 +14,12 @@ decision is not production approval, renewed spending authority or a Fabric
 purchase. Preserve resident choice, independent professional review and
 Finance authority throughout.
 
-Use the [current PPTX](../deck/zava-forward-cowork-v2-draft.pptx) and
-[PDF](../deck/zava-forward-cowork-v2-draft.pdf),
+A reader new to the project should start with the
+[panel orientation](./panel-orientation.md), a one-page guide to the argument,
+the pages and what is and is not proven.
+
+Use the [current PPTX](../deck/zava-forward.pptx) and
+[PDF](../deck/zava-forward.pdf),
 [generated main-route notes](./speaker-script.md),
 [generated appendix answers](./questions-and-answers.md) and
 [demo runbook](../demo/runbook.md). The
@@ -29,7 +33,7 @@ the
 [offline current-deck assessment and Tokenomics statement audit](./current-deck-assessment-2026-11-12.md)
 records an unscored guide challenge (not a panel score or approval); the
 [20-criterion assessment challenge](./capstone-assessment-challenge.md) adds
-evidence per judgement, floors and the Slide 25, B25 and B27 position. Edit the
+evidence per judgement, floors and the Slide 29, B25 and B27 position. Edit the
 [source manifest](../source/slides.json), not these generated notes.
 
 ## Deliberate Audience Sequence
@@ -48,22 +52,35 @@ describe the conditional future. Keep one factual core across those registers.
 
 ## Current Route
 
-The current route is the native "Demo-first pitch" custom show, not physical
-pages 1-32 in sequence. Its 16 selected slides follow the
-[3 December product-argument change map](../source/review-2026-12-03.md).
-Who the product serves (page 5, with Aadi Kapoor's portrait and icons) and the options comparison (page 6, a
-chip-free copy of page 34) precede the demo; one demo question is traced end to
-end on page 30 straight after it, and page 31 shows how the answers are measured (a separate judge model scores them against a rubric; zero to three of six baseline questions pass today); the agent graph remains on page 17. Build counts and study detail are Q&A material. The
-[speaker script](./speaker-script.md) gives the
-spoken text, deliberate jumps and complete embedded runbook. Demo at 03:10,
-slides again at 05:00, planned close at 12:40, buffer until 13:00, then at
-least two minutes for questions. Confirm the speaking allocation within the
-60-minute calendar block. Page 24 (a chip-free copy of page 61) leads with about GBP 1 per home a year,
-illustrative, and compares annual GBP technology assumptions
-with conditional grant claim equivalents; all-in pilot cost remains open.
-Pages 25 and 60 retain the earlier inference scenario and model-policy detail
-for questions. The short and extended demos inspect a matched Foundry
-receipt briefly, then return to the home's owner, evidence and deadline.
+The current route is the deck itself in physical order: pages 1-30 are the pitch,
+pages 31-33 are additional content and the rest is the question index and
+appendix. The [panel orientation](./panel-orientation.md) is the one-page
+guide for a reader who has not seen the project; the pitch follows the
+[3 December change map](../source/review-2026-12-03.md).
+
+The pitch has five blocks inside a 40-minute interview that includes the
+questions (Mervyn's guidance, 3 December). Context, problem, stakeholders and
+stakes take pages 1-6 (2:55); options, architecture, trade-offs, evidence and
+the recommendation take pages 7-25 (13:35); the demo takes page 26 and the live
+demo at 16:40-18:30; risks, limitations, cost and the close take pages 27-30
+(3:00). Planned content ends at 21:30, a 0:30 buffer follows and 18:00 remains
+for questions and discussion, so the route is the opening and the rest is
+conversation. The [speaker script](./speaker-script.md) gives the spoken text,
+the depth to open if a question asks for it and the complete embedded runbook.
+
+Who the product serves is page 6, with Aadi Kapoor's portrait and icons. The
+options comparison is page 7, a chip-free copy of page 35. One demo question is
+traced end to end on page 16, before the demo, and page 23 shows how the answers
+are measured (a separate judge model scores them against a rubric; zero to three
+of six baseline questions pass today). The agent graph is page 15. Build counts
+and study detail are Q&A material. Page 28 states what the platform costs by
+service, with the pilot and production forecasts. Page 29, a chip-free copy of
+page 62, leads with about GBP 1 per home a year, illustrative, and compares
+annual GBP technology assumptions with conditional grant claim equivalents;
+all-in pilot cost remains open. Pages 32 and 61 retain the earlier inference
+scenario and model-policy detail for questions. The short and extended demos
+inspect a matched Foundry receipt briefly, then return to the home's owner,
+evidence and deadline.
 The [public arXiv paper](https://arxiv.org/abs/2611.38898v1) now carries the
 published exploratory finding; it is not peer-review acceptance.
 See the [1 December review](../source/review-2026-12-01.md) for current claims,
@@ -78,10 +95,10 @@ plan. They retain useful appendix and audience pointers, but their late demo,
 24:30 timing, running-study status and blanket L2 Quality description are
 superseded for the current pitch.
 
-Physical pages 1-32 are the main story, page 33 is the question index and
-pages 34-60 are 27 optional appendix answers. Progressive builds share their
+Physical pages 1-30 are the pitch, pages 31-33 are additional content, page 34 is the question index and
+pages 35-61 are 27 optional appendix answers. Progressive builds share their
 stated slot; they are not extra narration minutes. The new full deployment
-slide on page 15 has a 45-second slot. The revised route finishes
+slide on page 14 has a 45-second slot. The revised route finishes
 at 24:30, leaving 5:30 inside the 30-minute presentation slot for questions
 and contingency. Original `TIMING` lines retain baseline provenance;
 `CURRENT ROUTE TIMING` gives the operative shifted windows.
@@ -97,47 +114,47 @@ proposed only near the end of the main presentation, before optional Q&A.
 
 | Moment | Main message / optional depth |
 | --- | --- |
-| Page 10: discovery method | Brief/sector evidence -> role research instruments -> journey hypotheses -> pain/design/test; eight earlier challenge instruments versus nine later atlas instruments, not interviews |
-| Pages 9/12: project history | Dated activity and scope growth, not housing outcomes; completed and not-planned issues stay distinct. Refresh the 8 November snapshot before final delivery |
-| Page 11: recommendation and brief fidelity | Rules-only baseline, chosen rules-plus-bounded-AI path and separately tested wider autonomy; exact L2-L4 request and preserved rights |
-| Page 14: CxO application map | Company identity with separate app roles, Workbench/API, controlled records/evidence, file/device inputs and task-scoped advice; dashed integrations remain gated |
-| Page 15 / S11A: full deployment | Home sensors -> IoT Hub -> Event Hubs -> validated/idempotent intake -> SQL retained observations/history and on-read averages. Include resident own-case/assisted routes and supporting Azure services; optional edge/token/background/queue/model/simulator gates are not new deployment authority |
-| Page 16: resident journey | DT Coach's editable Excalidraw map connects actions/needs, pain hypotheses and proposed gains across five moments; direct validation pending |
-| Page 17: causal state-flow and help | A fictional source conflict -> coded gates -> owned correction; optional AI prepares a proposal; a person uses controlled actions. Follow-up chat is not a write/approval tool |
+| Page 8: discovery method | Brief/sector evidence -> role research instruments -> journey hypotheses -> pain/design/test; eight earlier challenge instruments versus nine later atlas instruments, not interviews |
+| Pages 11/9: project history | Dated activity and scope growth, not housing outcomes; completed and not-planned issues stay distinct. Refresh the 8 November snapshot before final delivery |
+| Page 27: recommendation and brief fidelity | Rules-only baseline, chosen rules-plus-bounded-AI path and separately tested wider autonomy; exact L2-L4 request and preserved rights |
+| Page 13: CxO application map | Company identity with separate app roles, Workbench/API, controlled records/evidence, file/device inputs and task-scoped advice; dashed integrations remain gated |
+| Page 14 / S11A: full deployment | Home sensors -> IoT Hub -> Event Hubs -> validated/idempotent intake -> SQL retained observations/history and on-read averages. Include resident own-case/assisted routes and supporting Azure services; optional edge/token/background/queue/model/simulator gates are not new deployment authority |
+| Page 12: resident journey | DT Coach's editable Excalidraw map connects actions/needs, pain hypotheses and proposed gains across five moments; direct validation pending |
+| Page 15: causal state-flow and help | A fictional source conflict -> coded gates -> owned correction; optional AI prepares a proposal; a person uses controlled actions. Follow-up chat is not a write/approval tool |
 | Page 18: bounded adoption | Existing preview/quarantine/export library and CLI, not an accepted web import journey or live enterprise replacement |
-| Page 19: autonomy and AI placement | All five requested/current levels; coded state-flow, current generative proposals and historical Decision 1 do different jobs. Complete drafts and L3/L4 actions remain unfinished |
-| Pages 26-28: lesson, future, decision | Test usability, then propose future portfolio history and semantic/preview ontology context. Compare analytics and agent context independently; retain the simpler route when it wins |
-| Page 26: study now underway | Registered OSF base, unregistered exploratory amendments and coauthor execution separation; no experimental outcome claims |
-| Page 46 / B13 | Three models/five arms, selected 21/default 12, F1-F10 + CR1 and all three implementation epochs. Completed steps are not independent replicates or one frozen source |
-| Page 36 / B03 | Full autonomy matrix: Stock L2 boundary matches; Assessment/Funding preparation is partial; Coordination/Quality authority is reduced |
-| Page 37 / B04 | Historical scoring/current generation; Decision 1 must beat the parser/manual comparator, not claim unmeasured savings |
-| Page 39 / B06 | Why optional resident website/advice was added, record-use versus works consent, assisted routes, synthetic callbacks and default-off AI |
-| Page 43 / B10 | Readable core projection of the full Bicep-grounded Azure reference; private endpoints versus managed services, conditional AI and separate full-view options |
-| Page 52 / B19 | Source-only synthetic IoT flow, private Event Hub, SQL readings/derived averages and independent human safety route |
-| Page 53 / B20 | When Fabric adds value beyond SQL: compare conditional analytics against SQL/history plus Power BI |
-| Page 25 / S18 | Tokenomics on the main route of the 55-slide v2 deck. The USD 0.44 per home figure is a labelled scenario, not a measured result; owner decision of 2026-11-13 for #435 AC1 and AC4, see the [placement draft](./tokenomics-placement-draft.md). Pages 58 and 60 (B25, B27) are the question cards |
-| Page 60 / B27 | One chosen skill/one bounded call; source-coded financial admission and durable request bounds versus still-unproved whole-journey cost acceptance |
-| Pages 29-32 | State the demo evidence route before showing it; close on the next accountable decision |
+| Page 17: autonomy and AI placement | All five requested/current levels; coded state-flow, current generative proposals and historical Decision 1 do different jobs. Complete drafts and L3/L4 actions remain unfinished |
+| Pages 24, 33 and 25: lesson, future, decision | Test usability, then propose future portfolio history and semantic/preview ontology context. Compare analytics and agent context independently; retain the simpler route when it wins |
+| Page 24: study now underway | Registered OSF base, unregistered exploratory amendments and coauthor execution separation; no experimental outcome claims |
+| Page 47 / B13 | Three models/five arms, selected 21/default 12, F1-F10 + CR1 and all three implementation epochs. Completed steps are not independent replicates or one frozen source |
+| Page 37 / B03 | Full autonomy matrix: Stock L2 boundary matches; Assessment/Funding preparation is partial; Coordination/Quality authority is reduced |
+| Page 38 / B04 | Historical scoring/current generation; Decision 1 must beat the parser/manual comparator, not claim unmeasured savings |
+| Page 40 / B06 | Why optional resident website/advice was added, record-use versus works consent, assisted routes, synthetic callbacks and default-off AI |
+| Page 44 / B10 | Readable core projection of the full Bicep-grounded Azure reference; private endpoints versus managed services, conditional AI and separate full-view options |
+| Page 53 / B19 | Source-only synthetic IoT flow, private Event Hub, SQL readings/derived averages and independent human safety route |
+| Page 54 / B20 | When Fabric adds value beyond SQL: compare conditional analytics against SQL/history plus Power BI |
+| Page 32 / S18 | Tokenomics on the main route of the 55-slide v2 deck. The USD 0.44 per home figure is a labelled scenario, not a measured result; owner decision of 2026-11-13 for #435 AC1 and AC4, see the [placement draft](./tokenomics-placement-draft.md). Pages 58 and 60 (B25, B27) are the question cards |
+| Page 61 / B27 | One chosen skill/one bounded call; source-coded financial admission and durable request bounds versus still-unproved whole-journey cost acceptance |
+| Pages 26-30 | State the demo evidence route before showing it; close on the next accountable decision |
 
 ## Delivery At The Important Moments
 
 * Keep posture still for the recommendation and the final ask; do not talk to the diagram.
 * Use one measured gesture across the workflow, then separate resident, professional and Finance decisions.
-* On page 15, trace the receiving chain once, then the resident permission boundary. Use a measured gesture for private endpoints; do not read every Azure label. State that averages are derived on read and Quality sensor linkage remains gated.
-* On page 16, trace contact, choice and aftercare once; do not read every map cell. Distinguish the pain hypothesis, designed response and actual test.
-* On pages 27-28, pause on "future, not today's product" and "ontology is preview"; explain the benefit in business terms before naming components.
+* On page 14, trace the receiving chain once, then the resident permission boundary. Use a measured gesture for private endpoints; do not read every Azure label. State that averages are derived on read and Quality sensor linkage remains gated.
+* On page 12, trace contact, choice and aftercare once; do not read every map cell. Distinguish the pain hypothesis, designed response and actual test.
+* On page 33, pause on "future, not today's product" and "ontology is preview"; explain the benefit in business terms before naming components.
 * Say "historical observation", "source implementation", "proposed" or "not evaluated" where each applies.
-* On page 17, trace responsibility, channel, specialist and engine once.
+* On page 15, trace responsibility, channel, specialist and engine once.
   Explain that research/coding agents are outside the deployed hierarchy;
   more logical agents do not create more decision authority.
-* On page 26, lead with the public result and its product lesson. Credit
+* On page 24, lead with the public result and its product lesson. Credit
   Isabel's data collection and distinguish the registered base from
   unregistered amendments without claiming institutional independence.
 * End the demo on the matched Foundry turn. Read fields that exist; missing
   tokens or model identity stay Unknown. Keep the cursor still while speaking.
 * Slow the voice for currencies, denominators, alternatives and unknowns; do not rush caveats after a confident claim.
 * Keep facial expression neutral and attentive during challenge; restate the objection before defending the design.
-* On page 11, concede the earlier wording: the case already reserved approvals.
+* On page 27, concede the earlier wording: the case already reserved approvals.
   Explain the real reductions without claiming the requested L3/L4 levels were
   inherently unsafe. Use the [dated review](../source/review-2026-11-08.md) for
   the decision trace and current evidence limits.

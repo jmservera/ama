@@ -8,7 +8,7 @@ Scope: synthetic demo, desktop only, documentation only. Owner decisions of 2026
 
 ## Retained observations (2026-11-20)
 
-`python-pptx` read of [the v2 deck](../../capstone/deck/zava-forward-cowork-v2-draft.pptx), which has 55 slides and was last changed by commit 05e94d303 (not by any Tokenomics work):
+`python-pptx` read of [the v2 deck](../../capstone/deck/zava-forward.pptx), which has 55 slides and was last changed by commit 05e94d303 (not by any Tokenomics work):
 
 * Slide 22: title "Model inference. Measure accepted value."; footer "E21: assumed workload; secondary price, 23 Oct 2026, not current verified price. E19: usage only. E05: controls coded; #435 not accepted."
 * Slide 53 (B25): "What is your Tokenomics unit and can the AI bill run away?"; "#435 not accepted; no saving, payback or full-project price established."

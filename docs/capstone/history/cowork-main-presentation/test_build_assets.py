@@ -103,7 +103,7 @@ def test_given_changed_cost_input_when_figures_stale_then_rebuild_fails(package,
 
 def test_given_current_native_deck_when_checked_then_cost_comparison_preserved(package):
     root = Path(__file__).resolve().parents[4]
-    deck = root / "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx"
+    deck = root / "docs/capstone/deck/zava-forward.pptx"
 
     result = rebuild(package, "--check-only", "--check-pptx", str(deck))
 
@@ -113,7 +113,7 @@ def test_given_current_native_deck_when_checked_then_cost_comparison_preserved(p
 @pytest.mark.parametrize("qualifier", ["Planning", "Assumed workload"])
 def test_given_deck_slide_52_without_scenario_label_when_checked_then_fails(package, tmp_path, qualifier):
     root = Path(__file__).resolve().parents[4]
-    deck = root / "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx"
+    deck = root / "docs/capstone/deck/zava-forward.pptx"
     edited = tmp_path / "edited.pptx"
     with ZipFile(deck) as source, ZipFile(edited, "w") as target:
         for item in source.infolist():
@@ -147,7 +147,7 @@ def test_given_missing_cost_qualification_when_checked_then_fails(package, ident
 ])
 def test_given_missing_or_unsafe_native_cost_slide_when_checked_then_fails(package, replacement):
     root = Path(__file__).resolve().parents[4]
-    source = root / "docs/capstone/deck/zava-forward-cowork-v2-draft.pptx"
+    source = root / "docs/capstone/deck/zava-forward.pptx"
     target = package / "changed.pptx"
     with ZipFile(source) as original, ZipFile(target, "w") as changed:
         for part in original.infolist():
