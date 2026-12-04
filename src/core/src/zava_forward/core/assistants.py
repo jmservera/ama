@@ -144,6 +144,9 @@ RULES = {
 MODEL_CALLS_PER_ATTEMPT = 1
 AGENT_DEPTH = 1
 ATTEMPT_CEILING = 3
+# A finance hold taken before any provider request clears with the demo meter's 15 minute slot, so the
+# task waits for the next slot instead of being stored as a failed proposal; attempts still bound the retries.
+HOLD_RETRY_SECONDS = 900
 PERMIT_LEASE_MARGIN = 38.0  # seconds of lease a permit needs: 2 permit + 8 dispatch + 15 provider + 10 post, plus margin
 PERMIT_WINDOW = 2.0  # price and authority must stay valid this long after the permit
 PERMIT_REQUEST = (
@@ -4037,6 +4040,16 @@ class Assistants:
                     else "failed"
                 )
             )
+            held_unsent = (
+                state == "failed"
+                and not quarantined
+                and output is None
+                and envelope.get("outcome") == "financial-held"
+                and not envelope.get("meter_id")
+                and current["attempts"] < self.limits.attempts
+            )
+            if held_unsent:
+                state = "pending"
             if envelope.get("meter_root") and state != "pending":
                 held = self.consumption.publish_output(
                     envelope["meter_root"], task["id"], eligible=state == "ready", db=db
@@ -4054,6 +4067,8 @@ class Assistants:
                 envelope=envelope, output=output, reason=failure, verification=None, review=None
             )
             delay = self.limits.backoff * current["attempts"] if state == "pending" else 0
+            if held_unsent:
+                delay = HOLD_RETRY_SECONDS
             result = db.execute(
                 "UPDATE assistant_tasks SET body=?,state=?,not_before=?,lease_until=0,revision=revision+1 WHERE id=? AND owner=? AND fence=? AND state='leased' AND lease_until>?",
                 (
@@ -4288,7 +4303,7 @@ class Assistants:
         if failure:
             observation.fail(
                 "timeout" if safe_outcome == "timeout" else "error",
-                detail=f"ProposalFailed:{safe_outcome}",
+                detail=telemetry.failure_detail(result.get("outcome"), result.get("reason")),
             )
         agent_diagnostics.record(
             skill=task["capability"],

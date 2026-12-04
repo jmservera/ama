@@ -355,6 +355,14 @@ def safe_code(value: object, default: str = "failed") -> str:
     return value if isinstance(value, str) and _SAFE_CODE.fullmatch(value) else default
 
 
+def failure_detail(outcome: object, reason: object = None) -> str:
+    """Span detail for a failed proposal; a finance hold also names its closed hold code."""
+    code = safe_code(outcome, "failed")
+    if code == "financial-held":
+        return f"ProposalFailed:{code}:{safe_code(reason, 'unknown')}"
+    return f"ProposalFailed:{code}"
+
+
 def safe_class_name(exc: BaseException) -> str:
     cls = type(exc).__name__
     return cls if _SAFE_CLASS.fullmatch(cls) else "Exception"

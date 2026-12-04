@@ -16627,3 +16627,8 @@ the dated findings already recorded in this log.
 
 * Added [issue 2839 live note](./research/issue-2839-live-2026-12-04.md): live before waits, trace evidence, local scan and read reductions, a wait-budget check and a per-criterion table.
 * Updated the demo runbook, the baseline spec and the index.
+
+## [2026-12-04] add | Issue 2768 live check r5
+
+* Added [issue 2768 r5 note](./research/2026-12-04-issue-2768-live-r5.md): live queue order on revision 0000339, the remaining finance-hold defect and fix, and a per-criterion table.
+* Updated the index.

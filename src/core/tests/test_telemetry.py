@@ -19,6 +19,19 @@ CANARY = "resident=private@example.invalid prompt=PRIVATE_PAYLOAD"
 
 
 class TelemetryTests(unittest.TestCase):
+    def test_failure_detail_names_only_a_safe_finance_hold_code(self) -> None:
+        self.assertEqual(
+            telemetry.failure_detail("financial-held", "liability-unknown"),
+            "ProposalFailed:financial-held:liability-unknown",
+        )
+        self.assertEqual(
+            telemetry.failure_detail("financial-held", "Raw Error: secret"),
+            "ProposalFailed:financial-held:unknown",
+        )
+        self.assertEqual(
+            telemetry.failure_detail("timeout", "liability-unknown"), "ProposalFailed:timeout"
+        )
+
     def test_default_off_has_no_spans_or_context(self) -> None:
         with patch.dict(os.environ, {}, clear=True), patch.object(telemetry, "_runtime", None):
             telemetry.initialize("zava-forward-api")

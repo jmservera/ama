@@ -1688,6 +1688,19 @@ class DurabilityTests(Base):
             values = db.execute("SELECT actual FROM assistant_attempts ORDER BY fence").fetchall()
             self.assertEqual(values, [(None,), (130,)])
 
+    def test_unsent_financial_hold_waits_for_the_next_slot_then_fails_when_attempts_run_out(self):
+        self.provider.outcome = "financial-held"
+        p = self.service.invoke(self.pm, "funding-evidence", "ZF-1")
+        self.service.execute(p["id"])
+        first = self.service.detail(self.pm, p["id"])
+        self.assertEqual((first["state"], first["attempts"]), ("pending", 1))
+        self.assertFalse(self.service.execute(p["id"]))  # parked until the hold interval has passed
+        self.expire(p["id"])
+        self.service.execute(p["id"])
+        last = self.service.detail(self.pm, p["id"])
+        self.assertEqual((last["state"], last["attempts"]), ("failed", 2))
+        self.assertEqual(self.provider.calls, 2)
+
     def test_allowance_no_restart_daily_reset_or_expiry_extension(self):
         p = self.service.invoke(self.pm, "stock-prioritisation", "ZF-1")
         self.service.claim(p["id"], "one")

@@ -455,6 +455,10 @@ class ConsumptionApi(unittest.TestCase):
         )
         task = self.service.invoke(self.pm, "assessment-preparation", "ZF-1")
         self.service.execute(task["id"])
+        self.assertEqual(self.service.detail(self.pm, task["id"])["state"], "pending")
+        with self.service.transaction() as db:  # a permanent hold fails once attempts run out
+            db.execute("UPDATE assistant_tasks SET not_before=0 WHERE id=?", (task["id"],))
+        self.service.execute(task["id"])
         task = self.service.detail(self.pm, task["id"])
         self.assertEqual(task["state"], "failed")
         self.assertIn("ordinary case", task["manual"])
