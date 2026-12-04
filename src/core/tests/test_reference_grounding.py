@@ -430,6 +430,28 @@ class ReferenceGroundingTests(unittest.TestCase):
         self.assertIn("template", own)
         self.assertNotIn("model", own)
 
+    def test_a_closed_workflow_label_is_not_withheld_but_other_values_are(self) -> None:
+        store = SimpleNamespace(
+            cases={
+                "ZF-9": {
+                    "finance": {
+                        "invoices": [{"status": "Exceptions"}, {"status": "Awaiting Dave Smith"}]
+                    },
+                    "service_requests": [{"route": "Complaint"}],
+                    "contacts": [{"purpose": "Exceptions"}],
+                }
+            }
+        )
+        values = projection.out_of_scope_values(store, self.f.user)["ZF-9"]
+        self.assertIn("awaiting dave smith", values)
+        self.assertNotIn("exceptions", values)
+        self.assertNotIn("complaint", values)
+        own = projection.withheld_case_values(store.cases["ZF-9"], {})
+        self.assertNotIn("complaint", own)
+        self.assertIn("exceptions", own)
+        invoices_only = {"finance": {"invoices": [{"status": "Exceptions"}]}}
+        self.assertEqual(projection.withheld_case_values(invoices_only, {}), ())
+
     def test_an_ordinary_upload_reason_elsewhere_does_not_withhold_an_answer(self) -> None:
         self.f.store.cases["ZF-2"].setdefault("documents", []).append({"reason": "review"})
         draft = typed_reply("Review the syn-free items with the surveyor.", ["workflow/boundaries"])

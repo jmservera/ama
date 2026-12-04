@@ -1,0 +1,53 @@
+{
+ "task_id": "issue-2773-live-20261204",
+ "task_slug": "issue-2773-live",
+ "parent_task": null,
+ "mode": "automatic",
+ "active_phase": "Follow-up",
+ "status": "completed",
+ "session_status": "running",
+ "artifact_paths": {
+  "research": ".copilot-tracking/research/2026-12-04-issue-2773-live-research.md",
+  "plan": ".copilot-tracking/plans/2026-12-04-issue-2773-live-plan.md",
+  "details": ".copilot-tracking/details/2026-12-04-issue-2773-live-details.md",
+  "critique": ".copilot-tracking/plans/2026-12-04-issue-2773-live-critique.md",
+  "changes": ".copilot-tracking/changes/2026-12-04-issue-2773-live-changes.md",
+  "review": ".copilot-tracking/reviews/2026-12-04-issue-2773-live-review.md"
+ },
+ "confirmed_decisions": [
+  {
+   "decision": "Demo only; live Azure authorised; no push",
+   "status": "confirmed",
+   "evidence": "owner brief 2026-11-18"
+  },
+  {
+   "decision": "Critique executed once, verdict proceed",
+   "status": "done",
+   "evidence": ".copilot-tracking/plans/2026-12-04-issue-2773-live-critique.md"
+  },
+  {
+   "decision": "Review executed once; outcome conformant with routed items",
+   "status": "done",
+   "evidence": ".copilot-tracking/reviews/2026-12-04-issue-2773-live-review.md"
+  }
+ ],
+ "blockers": [],
+ "next_action": {
+  "phase": "Follow-up",
+  "action": "Owner selects follow-up"
+ },
+ "prioritized_follow_ups": [
+  {
+   "rank": 1,
+   "task": "Deploy and re-check invoice status/route withholds live",
+   "rationale": "proves the local fix",
+   "evidence": "r4 note"
+  },
+  {
+   "rank": 2,
+   "task": "Improve staff reference answer content (consultation vs current rules, embedded instructions)",
+   "rationale": "all answers fail rubric",
+   "evidence": "results_r1b_full_citations.json"
+  }
+ ]
+}
