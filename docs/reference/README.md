@@ -28,8 +28,11 @@ provenance from the Tokenomics note. The owner subsequently confirmed that
 per-home geography inputs intentionally remain tracked under the
 [synthetic-demo disclaimer](../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md):
 they are for this repository only, not production or use outside it. Fictional
-property attributes remain distinct from real OpenStreetMap map anchors. Selected
-PPTX packages have sanitized collaboration metadata, and the 28 November
+property attributes remain distinct from real OpenStreetMap map anchors.
+The [data dictionary](./research/retrofit-synthetic-data/data-dictionary.md#private-stock-geography-register)
+and [local API instructions](../../src/api/README.md#run-it-locally) distinguish
+these tracked source inputs from ignored generated working data.
+Selected PPTX packages have sanitized collaboration metadata, and the 28 November
 deployment export is now a labelled public configuration projection.
 Original research and selected inputs were verified against the owner's
 private backup. This changes current files, not Git history or published

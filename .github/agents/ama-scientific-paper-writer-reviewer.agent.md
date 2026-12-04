@@ -93,7 +93,7 @@ writing, revising or reviewing. Read its source-package
 [README](../../docs/capstone/thought-leadership/everything-but-the-software/README.md),
 the relevant author-review/disposition in
 [anc/revision-report.md](../../docs/capstone/thought-leadership/everything-but-the-software/anc/revision-report.md),
-and the current [author review](../../docs/capstone/thought-leadership/everything-but-the-software/review.md).
+and any current author review included in the agreed inputs.
 Recover unresolved author TODOs, source pins and evidence locators, the current
 manuscript and active TeX inputs, including
 [anc/experiment-protocol.tex](../../docs/capstone/thought-leadership/everything-but-the-software/anc/experiment-protocol.tex).

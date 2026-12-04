@@ -5391,13 +5391,12 @@ photo can render; script/default/frame source permissions are unchanged.
 
 ## Run it locally
 
-The working data is built from the private stock-geography register. It holds
-real OpenStreetMap addresses with invented residents, contractors and staff, so
-it is git-ignored, binds to loopback only and must never be committed, deployed
-or shared. The address-bearing and per-home source inputs are not in the
-public checkout. Existing local copies are ignored; a fresh checkout needs
-the owner's private restore process described in the
-[geography input README](../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt).
+The local working JSON uses real OpenStreetMap addresses with invented
+residents, contractors and staff. Keep it git-ignored; do not commit, deploy or
+share that working file, and bind the local API to loopback only. Its
+stock-geography source inputs remain tracked under the
+[geography input disclaimer](../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md)
+for synthetic demos in this repository only, not production or use outside it.
 
 ```bash
 python3 -m pip install --no-deps -e src/core -e src/agents -e src/api   # modules moved in M1 to M5 (ADR 0006)

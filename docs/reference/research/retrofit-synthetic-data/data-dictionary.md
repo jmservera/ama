@@ -232,7 +232,7 @@ regressions enforce the bounded contracts, without reading private working data.
 | --- | --- | --- |
 | Year-one operating CSV pack and manifest | Public | This file, table sections above |
 | Operational JSON seed | Private (`ZF_DATA`, outside the repository) | [Private MVP JSON extension](#separate-private-mvp-json-extension) |
-| 60,000-home stock register and map overlay | Private (`support/`) | [Private stock geography register](#private-stock-geography-register) |
+| 60,000-home stock register and map overlay | Tracked; repository-only synthetic demos (`support/`) | [Private stock geography register](#private-stock-geography-register) |
 | Stock-scale homes, households/tenancies and events | Private generated snapshots (`ZF_DATA/scale-fixture`) | [Stock-scale fixture](#stock-scale-household-and-tenancy-fixture-2026-10-15) |
 | Derived fabric, link reports and linked cases | Private generated snapshots (`ZF_DATA/stock-fabric`) | [Derived fabric and links](#derived-stock-fabric-and-link-reports) |
 | Stock EPC, surveys and conflict manifest/summary | Private source-anchor working area (`support/`) | [EPC/survey fixture](#stock-epc-surveys-and-conflicts) |
@@ -259,9 +259,11 @@ remain a gap before operational reliance.
 
 ### Private stock geography register
 
-The address-bearing and per-home payloads are not distributed in the public
-checkout as of 2026-12-04. The [input README](../../../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt)
-records private restoration and the aggregate files retained publicly.
+The address-bearing and per-home source inputs remain tracked for synthetic
+demonstrations in this repository only, not production or use outside it.
+Their historical `private-*` filenames do not describe current Git visibility.
+The [input README](../../../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md)
+records source provenance and synthetic-data limits.
 
 `private-north-east-stock-register.csv` holds one row per synthetic home
 (`SYN-NE-nnnnnn`). `map_address`, `postcode`, `latitude`, `longitude`,

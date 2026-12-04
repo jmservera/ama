@@ -16548,3 +16548,31 @@ the dated findings already recorded in this log.
 * Validation: 13 link-checker regression tests passed, with no unresolved link
   in 33 changed documents. All 1,565 protected code, data, tooling and capstone
   files match the start of this conflict resolution.
+
+## [2026-12-04] lint | Repair cleanup PR Core documentation links
+
+* [Core shard 2/3](https://github.com/jmservera/ama/actions/runs/47307236811/job/144953484463)
+  ran 1,375 tests with one failure and 33 skips. The failure identified three
+  unresolved documentation links; a tracked-files-only local reproduction
+  confirmed the same three missing targets.
+* Corrected the [scientific-paper agent](../../.github/agents/ama-scientific-paper-writer-reviewer.agent.md)
+  to read current author reviews within the agreed inputs without assuming
+  the owner-removed review file still exists. Other review, evidence and
+  approval boundaries remain unchanged.
+* Updated the [data dictionary](./research/retrofit-synthetic-data/data-dictionary.md#private-stock-geography-register),
+  [API instructions](../../src/api/README.md#run-it-locally) and this knowledge
+  base's index to use the current geography README. Reconciled the adjacent
+  withdrawal claims with the owner's retained, repository-only synthetic-demo
+  policy; generated working JSON remains private and ignored.
+* This focused repair changes documentation only. No application, synthetic
+  payload, deck, test or gate behavior changed. Existing ignored catalogue
+  material remains untouched; it is absent from hosted checkouts.
+* Validation: both Core live-link tests passed in the Git-tracked checkout
+  view, alongside all 13 legacy-reference regression tests. The changed-document
+  check found no reference or link violations in five documents; working and
+  staged whitespace checks passed. The unrestricted local scan also reads the
+  ignored catalogue, which retains 31 local-only broken references.
+* A scoped self-review of the agent's reference correction found no required
+  findings; its frontmatter and other instructions are unchanged. This is not
+  independent review. No commit, staging, push or hosted rerun was performed;
+  broader cleanup publication gates remain pending.
