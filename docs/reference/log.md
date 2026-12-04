@@ -16334,3 +16334,8 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue 2781 cohort note](./research/2026-12-03-issue-2781-cohort-live.md): store probe, three causes of the misread, the 0355 control apply and a per-criterion table.
 * Updated the index.
+
+## [2026-12-04] add | Issue 2201 live receiver hang
+
+* Added [issue 2201 receiver note](./research/2026-12-04-issue-2201-live-receiver-hang.md): run history, three root causes and a per-criterion table.
+* Updated the index.

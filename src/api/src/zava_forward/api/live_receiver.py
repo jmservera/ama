@@ -11,6 +11,8 @@ import argparse
 import asyncio
 import os
 import sys
+import threading
+import time
 from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -51,6 +53,40 @@ def activation(env: Mapping[str, str], control: live_control.Control) -> Activat
 
 
 POLL_SECONDS = 2.0
+PROGRESS_SECONDS = 60.0
+HARD_GRACE_SECONDS = 60.0
+HARD_DEADLINE_EXIT = 3
+
+
+def arm_watchdog(
+    seconds: float, grace: float = HARD_GRACE_SECONDS, exit_now: Callable[[int], object] = os._exit
+) -> threading.Timer:
+    """Exit after the window plus grace even when a SQL thread is stuck in the driver.
+
+    A write cannot be cancelled once it is in a worker thread, and `asyncio.run` waits for that
+    thread, so without this a stuck write holds the job silent until the platform timeout.
+    """
+
+    def expire() -> None:
+        print("error_type=RECEIVER_HARD_DEADLINE", file=sys.stderr, flush=True)
+        exit_now(HARD_DEADLINE_EXIT)
+
+    timer = threading.Timer(seconds + grace, expire)
+    timer.daemon = True
+    timer.start()
+    return timer
+
+
+async def _heartbeat(receiver: HubReceiver, started: float, every: float) -> None:
+    while True:
+        await asyncio.sleep(every)
+        print(
+            f"progress elapsed={int(time.monotonic() - started)}s"
+            f" receipts={getattr(receiver, 'receipt_count', 0)}"
+            f" sql_retries={getattr(receiver, 'sql_retries', 0)}",
+            file=sys.stderr,
+            flush=True,
+        )
 
 
 def window_seconds(control: live_control.Control, seconds: float, now: datetime) -> float:
@@ -108,6 +144,7 @@ async def run_window(
     reload: Callable[[], live_control.Control] | None = None,
     clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     poll: float = POLL_SECONDS,
+    progress: float = PROGRESS_SECONDS,
 ) -> int:
     """One receive window; refuses unless the control is enabled and unexpired. Returns receipts.
 
@@ -118,6 +155,7 @@ async def run_window(
     receiver = receiver_type(ingestion, activation(env, control), bindings(control))
     stop = asyncio.Event()
     watcher = asyncio.create_task(_watch(control, reload, clock, stop, poll)) if reload else None
+    beat = asyncio.create_task(_heartbeat(receiver, time.monotonic(), progress))
     try:
         try:
             receipts = await receiver.run(
@@ -139,9 +177,12 @@ async def run_window(
                 f"rejected={sum(rejected.values())} reasons={summary}", file=sys.stderr, flush=True
             )
     finally:
+        beat.cancel()
         if watcher is not None:
             watcher.cancel()
-            await asyncio.gather(watcher, return_exceptions=True)
+        await asyncio.gather(
+            beat, *([watcher] if watcher is not None else []), return_exceptions=True
+        )
     return len(receipts)
 
 
@@ -160,12 +201,14 @@ def main(argv: Sequence[str], env: Mapping[str, str] | None = None) -> int:
     parser.add_argument("--seconds", type=float, default=240.0)
     parser.add_argument("--events", type=int, default=1000)
     args = parser.parse_args(list(argv))
+    watchdog: threading.Timer | None = None
     try:
         if not args.control_file:
             raise StreamError("CONTROL_REQUIRED")
         control = live_control.load(Path(args.control_file))
         now = datetime.now(UTC)
         window_seconds(control, args.seconds, now)
+        watchdog = arm_watchdog(args.seconds)
         count = asyncio.run(
             run_window(
                 control,
@@ -184,6 +227,9 @@ def main(argv: Sequence[str], env: Mapping[str, str] | None = None) -> int:
         print(f"error_type={type(error).__name__}", file=sys.stderr, flush=True)
         print("Cannot run: RECEIVER_FAILED", file=sys.stderr)
         return 4
+    finally:
+        if watchdog is not None:
+            watchdog.cancel()
     print(f"receipts={count}")
     return 0
 

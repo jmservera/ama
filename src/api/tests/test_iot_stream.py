@@ -341,6 +341,33 @@ class ReceiverTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.receiver.sql_retries, 1)
         self.assertEqual(self.count("sensor_reading"), 1)
 
+    async def test_bounded_window_rides_out_a_busy_write_lock_past_the_backoff_list(self) -> None:
+        self.events = [("0", event(observations()[0]))]
+        self.receiver.sql_backoff = (0.0,)
+        consume = self.receiver.ingestion.consume
+        calls = {"n": 0}
+
+        def busy(*args: object, **kwargs: object) -> tuple[Receipt, ...]:
+            calls["n"] += 1
+            if calls["n"] <= 3:
+                raise ConsumerError("SENSOR_WRITE_LOCK_BUSY")
+            return consume(*args, **kwargs)
+
+        with patch.object(self.receiver.ingestion, "consume", side_effect=busy):
+            receipts = await self.run_receiver(5, bounded=True)
+        self.assertEqual(len(receipts), 1)
+        self.assertEqual(self.receiver.sql_retries, 3)
+        self.assertEqual(self.receiver.receipt_count, 1)
+
+    async def test_unbounded_run_keeps_a_busy_write_lock_fatal(self) -> None:
+        self.events = [("0", event(observations()[0]))]
+        with patch.object(
+            self.receiver.ingestion, "consume", side_effect=ConsumerError("SENSOR_WRITE_LOCK_BUSY")
+        ) as consume:
+            with self.assertRaisesRegex(StreamError, "^SENSOR_WRITE_LOCK_BUSY$"):
+                await self.run_receiver(2)
+        self.assertEqual(consume.call_count, 1)
+
     async def test_bounded_window_ends_normally_when_the_deadline_hits_a_write(self) -> None:
         self.events = [("0", event(observations()[0]))]
         with patch(

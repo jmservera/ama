@@ -293,8 +293,9 @@ _MSSQL_BODY = (
     "AS BEGIN SET NOCOUNT ON; IF EXISTS (SELECT 1 FROM assistant_dispatch_gate g"
     " WHERE g.expires_at >"
     " DATEDIFF_BIG(MILLISECOND, CONVERT(datetime2,'1970-01-01'), SYSUTCDATETIME()) / 1000.0"
-    " AND (g.home_id IN (SELECT JSON_VALUE(body,'$.home_id') FROM inserted UNION"
-    " SELECT JSON_VALUE(body,'$.home_id') FROM deleted)"
+    " AND (g.home_id IN (SELECT JSON_VALUE(body,'$.home_id') COLLATE Latin1_General_100_BIN2"
+    " FROM inserted UNION"
+    " SELECT JSON_VALUE(body,'$.home_id') COLLATE Latin1_General_100_BIN2 FROM deleted)"
     " OR EXISTS (SELECT 1 FROM inserted WHERE ISJSON(body) <> 1)"
     " OR EXISTS (SELECT 1 FROM deleted WHERE ISJSON(body) <> 1)))"
     " BEGIN IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;"
@@ -319,6 +320,8 @@ def ensure_control_guard(db: Connection, mssql: bool) -> None:
         db.execute(
             "IF OBJECT_ID(N'sensor_consumer_control_guard', N'TR') IS NULL OR"
             " CHARINDEX(N'assistant_dispatch_gate', OBJECT_DEFINITION(OBJECT_ID("
+            "N'sensor_consumer_control_guard'))) = 0 OR"
+            " CHARINDEX(N'COLLATE Latin1_General_100_BIN2', OBJECT_DEFINITION(OBJECT_ID("
             "N'sensor_consumer_control_guard'))) = 0 EXEC(N'" + body.replace("'", "''") + "')"
         )
         return
