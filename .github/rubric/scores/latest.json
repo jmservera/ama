@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-04T21:51:54+00:00",
-  "commit": "dc09d099e4949d82f3d8673f74ea727e0c1b3b06",
+  "scored_at": "2026-12-04T22:12:16+00:00",
+  "commit": "a4b3d4c0240f566aa00cdc5fd9801ec5432c2c71",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47431514441",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47434898017",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "284624617763d5bf4a64fcca03d332c7b169cd327034d8353825811b7c6c9d4f",
+    "solution-code": "543a70dc88dfa055279b24287deafa6281723f4e249b840287f9fe26194c11ac",
     "infrastructure": "478c4302aa915d269bd2060bba45577e7c5e0e40a72549ad5ea2eae59b1cbd59",
     "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
     "pitch": "16d41f1878ec822af446077ffac90551792c2b38667a3189ea9b72901abe18a1",
@@ -52,19 +52,19 @@
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/gap_check.py:313-322",
-        "src/api/tests/test_gap_check.py:121-144"
+        "src/core/src/zava_forward/core/ai_consumption.py:1129-1139",
+        "src/core/tests/test_ai_consumption.py:520-553"
       ],
-      "rationale": "This push fixes a real completeness gap: a partially-read document set no longer mislabels an item 'missing'; new tests cover both the partial-read and complete-read paths. Ceiling (5) unchanged."
+      "rationale": "Settlement write-lock-timeout retry closes a disclosed gap (issue 2739): a lost write-lock settlement no longer silently holds the whole budget window; retry bounded to one attempt, other errors still raise. Reinforces ceiling (5); unchanged."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/projection.py:538-568",
-        "src/core/src/zava_forward/core/lawstore.py:476-483",
-        "src/core/tests/test_awaabs_law_answer_2828.py:237-295"
+        "src/core/src/zava_forward/core/ai_consumption.py:1129-1139",
+        "src/core/src/zava_forward/core/telemetry.py:424-430",
+        "src/core/tests/test_telemetry.py:498-508"
       ],
-      "rationale": "Issue 2839: a per-request memo cuts out-of-scope scans 6 to 2 per turn and LawStore.provisions batches provision reads 4 to 1, both measured locally and covered by new tests. Reinforces, does not exceed, ceiling (5)."
+      "rationale": "Resilience pattern (single retry then fail-closed) added for a named SQL write-lock timeout, with its own telemetry span reason (sql_write_lock_timeout) for observability and new unit tests covering retry and still-held late case. Reinforces ceiling (5); unchanged."
     },
     "A6": {
       "score": 5,
