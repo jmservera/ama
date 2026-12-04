@@ -118,6 +118,31 @@ class GapCheckTests(GapCheckBase):
             self.assertTrue(all(i["status"] == gap_check.STATUS_UNCHECKED for i in result["items"]))
             self.assertIn("checklist", result["manual_route"])
 
+    def test_unanswered_file_means_no_item_is_called_missing(self):
+        self.add("second.txt", b"Retrofit design and specification.")
+        replies = [answers(), DecisionUnavailable("rate-limited")]
+
+        def decision(state, questions, timeout=20):
+            reply = replies.pop(0)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+
+        self.store.ai.decision = decision
+        result = self.store.gap_check(self.sam, "ZF-1")
+        self.assertEqual((result["outcome"], result["reason"]), ("proposed", "rate-limited"))
+        self.assertTrue(result["incomplete"])
+        statuses = {i["kind"]: i["status"] for i in result["items"]}
+        self.assertNotIn(gap_check.STATUS_MISSING, statuses.values())
+        self.assertEqual(statuses["EPC"], gap_check.STATUS_UNCERTAIN)
+        self.assertEqual(statuses["Survey"], gap_check.STATUS_PRESENT)
+        self.assertIn("no item is called missing", gap_check.chat_answer(result)[0])
+
+    def test_complete_read_still_calls_items_missing(self):
+        result = self.store.gap_check(self.sam, "ZF-1")
+        self.assertFalse(result["incomplete"])
+        self.assertEqual(result["items"][0]["status"], gap_check.STATUS_MISSING)
+
     def test_malformed_answers_abstain(self):
         self.reply = answers(EPC=1.5)
         self.assertEqual(self.store.gap_check(self.sam, "ZF-1")["outcome"], "abstained")

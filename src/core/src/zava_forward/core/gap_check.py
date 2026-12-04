@@ -245,6 +245,7 @@ def _run(
     best: dict[str, tuple[float, dict[str, Any]]] = {}
     documents: list[dict[str, Any]] = []
     calls = 0
+    incomplete = False
     model = reason = None
     for doc, data in candidates:
         entry = dict(
@@ -282,6 +283,7 @@ def _run(
             bound.reserve()
         except BoundSpent as error:
             reason = str(error)
+            incomplete = True
             break
         calls += 1
         try:
@@ -290,12 +292,14 @@ def _run(
             bound.settle(int(got.get("tokens") or 0))
         except DecisionUnavailable as error:
             reason = error.reason
+            incomplete = True
             entry["note"] = "The model did not answer; a person reads it."
             if error.reason == "rate-limited":
                 break
             continue
         except (DispatchDenied, InputRefused) as error:
             reason = str(error) or "refused"
+            incomplete = True
             entry["note"] = "Not sent to AI."
             break
         entry["checked"] = True
@@ -309,11 +313,15 @@ def _run(
     for kind in ITEMS:
         if kind in best:
             p, doc_entry = best[kind]
+            status = classify(p)
+            # A readable file went unanswered, so no item can be called missing.
+            if incomplete and status == STATUS_MISSING:
+                status = STATUS_UNCERTAIN
             items.append(
                 dict(
                     kind=kind,
                     probability=round(p, 3),
-                    status=classify(p),
+                    status=status,
                     source=dict(id=doc_entry["id"], name=doc_entry["name"], url=doc_entry["url"]),
                 )
             )
@@ -330,6 +338,7 @@ def _run(
         model=model,
         model_calls=calls,
         reason=reason,
+        incomplete=incomplete,
         items=items,
         documents=documents,
         manual_route=MANUAL,
@@ -380,5 +389,10 @@ def chat_answer(result: dict[str, Any]) -> tuple[str, list[str], dict[str, str]]
         "Gap check by the Microsoft Decision model, one question per required item. "
         + " ".join(lines)
         + f" {calls} Items that are missing, uncertain or not checked go to a person. No record was changed."  # noqa: E501
+        + (
+            " Not every readable document was read, so no item is called missing."
+            if result.get("incomplete")
+            else ""
+        )
     )
     return text, sorted(set(cites)), extra

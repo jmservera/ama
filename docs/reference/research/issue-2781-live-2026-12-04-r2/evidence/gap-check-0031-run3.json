@@ -1,0 +1,27 @@
+{
+ "case": "ZF-2025-0031",
+ "methods": [
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "POST"
+ ],
+ "authenticated": true,
+ "button_found": true,
+ "result_text": "Source: Microsoft Decision model (microsoft-decision-1.1). Model calls: 2. This is an AI estimate and a suggestion. A person has not approved it. The case and its documents are unchanged. Next: check each item against its document, then add or request any document that is missing.\n\nEPC: uncertain, probability 0.71. Source: epc-certificate.txt\n\nOfficial references for EPC:\n\nSocial rented sector MEES government response 2026. Read saved document Official source\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.\n\nSurvey: likely missing, probability 0.01. Source: epc-certificate.txt\n\nOfficial references for Survey:\n\nPAS 2035:2023 BSI overview. Read saved document Official source\nSafety and Quality Standard (RSH). Read saved document Official source\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.\n\nDesign: uncertain, probability 0.58. Source: epc-certificate.txt\n\nOfficial references for Design:\n\nPAS 2035:2023 BSI overview. Read saved document Official source\nSafety and Quality Standard (RSH). R",
+ "requests_after_click": [
+  "POST"
+ ]
+}
