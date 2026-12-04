@@ -235,3 +235,21 @@ class LedgerSchemaTests(unittest.TestCase):
         consumer = object.__new__(SensorConsumer)
         consumer.mssql = True
         consumer._check_reading_schema(Db())  # type: ignore[arg-type]
+
+
+class ControlGuardCollationTests(unittest.TestCase):
+    def test_guard_trigger_compares_home_ids_with_an_explicit_collation(self) -> None:
+        from zava_forward.core.sensor_consumer import ensure_control_guard
+
+        statements: list[str] = []
+
+        class Db:
+            def execute(self, sql: str, *args: object) -> None:
+                statements.append(sql)
+
+        ensure_control_guard(Db(), True)  # type: ignore[arg-type]
+        guard = next(s for s in statements if "sensor_consumer_control_guard" in s)
+        collated = "JSON_VALUE(body,''$.home_id'') COLLATE Latin1_General_100_BIN2"
+        self.assertEqual(guard.count(collated), 2)
+        # A trigger deployed before the fix is replaced, not kept.
+        self.assertIn("CHARINDEX(N'COLLATE Latin1_General_100_BIN2'", guard)

@@ -272,6 +272,50 @@ class ReceiverTests(unittest.TestCase):
         )
         self.assertEqual((count, seen), (2, {"bound": 3, "seconds": 30.0}))
 
+    def test_window_prints_progress_while_receiving(self) -> None:
+        class Fake:
+            receipt_count = 4
+            sql_retries = 1
+
+            def __init__(self, *args: object) -> None:
+                pass
+
+            async def run(self, **kwargs: object) -> tuple[int, ...]:
+                await asyncio.sleep(0.2)
+                return (1,)
+
+        control = lc.parse(document())
+        err = io.StringIO()
+        with patch("sys.stderr", err):
+            asyncio.run(
+                rx.run_window(
+                    control,
+                    {},
+                    object(),  # type: ignore[arg-type]
+                    240.0,
+                    10,
+                    control.expires_at - timedelta(seconds=30),
+                    receiver_type=Fake,  # type: ignore[arg-type]
+                    progress=0.05,
+                )
+            )
+        self.assertIn("progress elapsed=0s receipts=4 sql_retries=1\n", err.getvalue())
+
+    def test_watchdog_exits_when_a_stuck_write_outlives_the_window(self) -> None:
+        exits: list[int] = []
+        err = io.StringIO()
+        with patch("sys.stderr", err):
+            timer = rx.arm_watchdog(0.0, grace=0.05, exit_now=exits.append)
+            timer.join(2)
+        self.assertEqual((exits, err.getvalue()), ([3], "error_type=RECEIVER_HARD_DEADLINE\n"))
+
+    def test_watchdog_can_be_cancelled_by_a_finished_run(self) -> None:
+        exits: list[int] = []
+        timer = rx.arm_watchdog(0.0, grace=0.3, exit_now=exits.append)
+        timer.cancel()
+        timer.join(1)
+        self.assertEqual(exits, [])
+
     def test_failed_window_prints_only_error_class_fields(self) -> None:
         class Fake:
             callback_error_type = None

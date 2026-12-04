@@ -233,6 +233,9 @@ def _lookback_seconds() -> float | None:
     return value
 
 
+RETRYABLE_SQL = frozenset({"SENSOR_SQL_UNAVAILABLE", "SENSOR_WRITE_LOCK_BUSY"})
+
+
 class HubReceiver:
     def __init__(
         self,
@@ -248,6 +251,7 @@ class HubReceiver:
         self.activation = activation
         self.rejected: dict[str, int] = {}
         self.sql_retries = 0
+        self.receipt_count = 0
         self.callback_error_type: str | None = None
         self.receive_error_type: str | None = None
         self.sql_backoff: tuple[float, ...] = (2.0, 5.0, 15.0, 30.0)
@@ -286,6 +290,7 @@ class HubReceiver:
         admitted = 0
         self.rejected = {}
         self.sql_retries = 0
+        self.receipt_count = 0
         self.callback_error_type = None
         self.receive_error_type = None
 
@@ -330,14 +335,21 @@ class HubReceiver:
                             receipt = (await _bounded(asyncio.shield(sql), deadline))[0]
                             break
                         except ConsumerError as unavailable:
-                            # A refused connection or rolled-back write is safe to repeat;
-                            # an uncertain commit and every other code stay fatal.
+                            # A refused connection, rolled-back write or timed-out write lock
+                            # (BEGIN failed before any statement) is safe to repeat; an uncertain
+                            # commit and every other code stay fatal. A busy lock keeps its last
+                            # delay until the window ends, since an overlapping writer is transient.
+                            code = str(unavailable)
                             delay = next(delays, None)
-                            if str(unavailable) != "SENSOR_SQL_UNAVAILABLE" or delay is None:
+                            if code == "SENSOR_WRITE_LOCK_BUSY" and bounded_window:
+                                last_delay = self.sql_backoff[-1] if self.sql_backoff else 1.0
+                                delay = last_delay if delay is None else delay
+                            if code not in RETRYABLE_SQL or delay is None:
                                 raise
                             self.sql_retries += 1
                             await asyncio.sleep(min(delay, max(0.0, deadline - time.monotonic())))
                     receipts.append(receipt)
+                    self.receipt_count = len(receipts)
                     if finished.is_set() or (stop and stop.is_set()):
                         return
                     if len(receipts) >= max_events:

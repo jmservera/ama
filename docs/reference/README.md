@@ -52,6 +52,9 @@ its [evidence note](./research/issue-2781-live-2026-12-03.md). The
 [live cohort read note](./research/2026-12-03-issue-2781-cohort-live.md)
 records the sensor cohort misread and fix.
 
+The [live receiver hang note](./research/2026-12-04-issue-2201-live-receiver-hang.md)
+(issue 2201) records the receiver hang, lock and collation causes and fixes.
+
 The runbook Reset and check section (issue 2786) has its own
 [evidence note](./research/issue-2786-live-2026-12-03.md): the live check, the
 reset dry run and the owner decisions of 3 December.
