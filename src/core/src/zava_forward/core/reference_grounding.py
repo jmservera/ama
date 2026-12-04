@@ -27,6 +27,11 @@ TIMESCALE = re.compile(r"\b\d+\s+(?:working\s+)?(?:days?|hours?)\b", re.I)
 # The timescales every Awaab's Law requirements answer must state (emergency, investigation,
 # safety work), whenever the supplied provisions give them.
 LAW_REQUIRED = ("24 hours", "10 working days", "5 working days")
+LAW_REQUIRED_ROLE = {
+    "24 hours": "emergency hazards",
+    "10 working days": "significant hazards, investigation",
+    "5 working days": "safety work after the investigation",
+}
 _LAW_NAME = re.compile(r"awaab|hazards? in social housing|damp\s+(?:and|&)\s+mou?ld", re.I)
 _LAW_ASK = re.compile(
     r"\b(?:requires?|required|requirements?|timescales?|time\s*frames?|deadlines?|how\s+long|"
@@ -146,6 +151,18 @@ def law_timescales_stated(bundle: Mapping[str, Any]) -> list[str]:
         if str(source.get("source_id", "")).startswith("awaabs-law"):
             found |= timescale_markers(str(source.get("text", "")))
     return [t for t in LAW_REQUIRED if t in found]
+
+
+def law_timescale_request(bundle: Mapping[str, Any]) -> str:
+    """User-turn request to state each required timescale the bundle gives, or an empty string."""
+    stated = law_timescales_stated(bundle)
+    if not stated:
+        return ""
+    listed = ", ".join(f"{t} ({LAW_REQUIRED_ROLE[t]})" for t in stated)
+    return (
+        "The answer must state each of these timescales exactly as written: "
+        f"{listed}. Write one * bullet for each, naming the hazard type, in the answer string."
+    )
 
 
 def missing_law_timescales(answer: str, bundle: Mapping[str, Any]) -> list[str]:

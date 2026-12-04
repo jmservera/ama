@@ -18,6 +18,7 @@ from zava_forward.core.reference_grounding import (
     ReferenceGrounding,
     excerpt_window,
     law_requirements_question,
+    law_timescale_request,
     timescale_markers,
 )
 
@@ -149,6 +150,55 @@ class AwaabsLawAnswerTests(unittest.TestCase):
         hint = chat_panel.law_instruction(bundle)
         self.assertIn("24 hours, 10 working days, 5 working days", hint)
         self.assertEqual(chat_panel.law_instruction(None), chat_panel.LAW_INSTRUCTION)
+
+    def test_user_turn_request_keeps_a_generative_answer_with_all_timescales(self) -> None:
+        # The live small model ignored the system-prompt hint and omitted 24 hours (revision 338);
+        # it states the emergency timescale only when the user turn asks for it.
+        seen: list[str] = []
+
+        def obedient(system: str, user: str, *_: Any) -> str:
+            seen.append(user)
+            bundle = self.f.references("quality-evidence", QUESTION)
+            cites = [f"reference/{s['id']}" for s in bundle["sources"]]
+            answer = "Significant hazards need investigation within 10 working days."
+            if "24 hours (emergency hazards)" in user:
+                answer = (
+                    "Emergency hazards need investigation and safety work within 24 hours. "
+                    "Significant hazards need investigation within 10 working days, then "
+                    "safety work within 5 working days."
+                )
+            return json.dumps(
+                {
+                    "answer": answer,
+                    "citations": cites,
+                    "basis": "reference",
+                    "record_scope": "workflow/visibility",
+                    "reference_scope": "reference/status",
+                    "handoff": {
+                        "text": "Ask a named legal, compliance or professional owner.",
+                        "citations": ["reference/status"],
+                    },
+                }
+            )
+
+        for case_id in ("ZF-1", None):
+            with self.subTest(case_id=case_id):
+                tid = self.f.store.chat_create_thread(self.f.user, case_id=case_id)["id"]
+                panel = ChatPanel(self.f.iso, obedient, references=self.f.references)
+                reply = panel.ask(self.f.user, tid, QUESTION, skill="quality-evidence")
+                self.assertEqual(reply["kind"], "answer", reply)
+                self.assertEqual(reply["answer_origin"], "generative_model")
+                self.assertEqual(reply["consumption"]["model_calls"], 1)
+                for phrase in ("24 hours", "10 working days", "5 working days"):
+                    self.assertIn(phrase, reply["reply"])
+                self.assertTrue(seen[-1].rstrip().endswith("in the answer string."))
+
+    def test_timescale_request_lists_only_stated_timescales(self) -> None:
+        self.assertEqual(law_timescale_request({"sources": []}), "")
+        bundle = {"sources": [{"source_id": "awaabs-law-x", "text": "Act within 10 working days."}]}
+        request = law_timescale_request(bundle)
+        self.assertIn("10 working days (significant hazards, investigation)", request)
+        self.assertNotIn("24 hours", request)
 
     def test_rules_answer_covers_required_timescales_before_filling(self) -> None:
         filler = "\n".join(

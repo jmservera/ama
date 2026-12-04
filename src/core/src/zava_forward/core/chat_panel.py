@@ -80,6 +80,7 @@ from zava_forward.core.reference_grounding import (
     attach_snapshot,
     citation_sources,
     law_requirements_question,
+    law_timescale_request,
     law_timescales_stated,
     missing_law_timescales,
     visible_notice,
@@ -1772,9 +1773,15 @@ class ChatPanel:
                 )
                 system += skill_instruction
                 case_system += skill_instruction
+            law_tail = (
+                law_timescale_request(reference_bundle)
+                if law_question and reference_bundle is not None
+                else ""
+            )
             if (
                 reference_bundle is not None
-                and len(system) + len(prompt) + len(citation_hint(sources)) > MAX_INPUT_CHARS
+                and len(system) + len(prompt) + len(citation_hint(sources)) + len(law_tail)
+                > MAX_INPUT_CHARS
             ):
                 sources = case_sources
                 reference_bundle = None
@@ -1785,6 +1792,9 @@ class ChatPanel:
                 prompt = "\n\n".join(parts)
             if reference_bundle is not None and isinstance(skill, str):
                 prompt = f"{prompt}\n\n{citation_hint(sources)}"
+                if law_tail:
+                    # The small model ignores the system-prompt hint, so the user turn carries it.
+                    prompt = f"{prompt}\n\n{law_tail}"
             sub_agents = [
                 a for a in (routing or {}).get("agents", []) if skill == GENERAL and a in REGISTRY
             ]

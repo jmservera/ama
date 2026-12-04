@@ -16618,3 +16618,8 @@ the dated findings already recorded in this log.
 
 * Added [the revision 337 note](research/2026-12-04-issue-2828-live-337-evidence.md): why passing drafts omitted 24 hours, the replacement rule, gap-check wording, the stray demo file and a per-criterion table.
 * Updated the index.
+
+## [2026-12-04] add | Issue 2828 live check, revision 338
+
+* Added [the revision 338 note](research/2026-12-04-issue-2828-live-338-evidence.md): why the small model omitted 24 hours and every answer fell back to decision_rule, the user-turn timescale request, the 46 alert rows traced to spend-held and financial-held bursts, and a per-criterion table.
+* Updated the index.
