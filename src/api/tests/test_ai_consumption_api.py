@@ -1453,6 +1453,7 @@ class ConsumptionApi(unittest.TestCase):
                 self.assertIsNone(fixture.service.claim(task["id"], "retry-worker"))
                 self.assertEqual(len(fixture.requests), 1)
 
+    @patch("zava_forward.core.ai_consumption.MAX_EVENTS", 10000)
     def test_exact_capacity_publication_returns_persisted_manual_routes(self) -> None:
         for backend in ("sql", "json"):
             for path in ("legacy", "priority", "chat"):
@@ -1576,6 +1577,7 @@ class ConsumptionApi(unittest.TestCase):
                     )
                     self.assertEqual(len(fixture.requests), 1)
 
+    @patch("zava_forward.core.ai_consumption.MAX_EVENTS", 10000)
     def test_assistant_completion_preserves_capacity_quarantine_and_terminal_release(self) -> None:
         for model in ("test-model", "other-model"):
             for capacity in (False, True):

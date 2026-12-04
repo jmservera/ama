@@ -26,7 +26,7 @@ from . import rai_release
 LOG = logging.getLogger(__name__)
 SCHEMA = "ai-consumption-v1"
 PARTITION = "ai-consumption"
-MAX_EVENTS = 10000
+MAX_EVENTS = 50000
 UNKNOWN = "Unknown"
 REJECTED_USAGE: dict[str, int | None] = dict(
     prompt_tokens=0, completion_tokens=0, total_tokens=0, cached_tokens=0, reasoning_tokens=0
