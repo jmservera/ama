@@ -29,9 +29,21 @@ from urllib.request import urlopen
 PROJECTS = ("core", "agents", "api", "orchestrator", "importer")
 IMAGE_CONCURRENCY = 4
 IMAGES = ("api", "agents", "orchestrator", "importer")
-INERT_PREFIXES = ("docs/", ".copilot-tracking/", "support/", "tools/synthetic-data/", "tools/cohort.md")
+INERT_PREFIXES = (
+    "docs/",
+    ".copilot-tracking/",
+    "support/",
+    "tools/synthetic-data/",
+    "tools/cohort.md",
+)
 # Paths no test reads (the link test skips both); markdown elsewhere, docs/ included, is test input.
-RECEIPT_INERT_PREFIXES = (".copilot-tracking/", "support/", "tools/synthetic-data/", "tools/cohort.md", ".github/rubric/scores/")
+RECEIPT_INERT_PREFIXES = (
+    ".copilot-tracking/",
+    "support/",
+    "tools/synthetic-data/",
+    "tools/cohort.md",
+    ".github/rubric/scores/",
+)
 # Projects whose unit suite may be split across worker processes, with the maximum shard count.
 SHARDED_PROJECTS = {"api": 3}
 # Unit suite ceiling in seconds; core ran 1535 s on a loaded host (issue #470), so it gets double.
