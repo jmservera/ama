@@ -159,7 +159,7 @@ class DocumentFactsTests(unittest.TestCase):
                         issues=[],
                         source_valid=1,
                     )
-                    for n in range(41)
+                    for n in range(201)
                 ]
             },
         ]
@@ -191,14 +191,14 @@ class DocumentFactsTests(unittest.TestCase):
                     issues=[dict(severity="warning", message="M" * 500) for _ in range(10)],
                     source_valid=1,
                 )
-                for n in range(40)
+                for n in range(200)
             ],
         }
         facts = parse_document_facts(raw)
         answer, sources = document_answer(facts)
         self.assertIn("I" * 500, answer)
-        self.assertEqual(answer.count("M" * 500), 400)
-        self.assertEqual(len(sources), 60)
+        self.assertEqual(answer.count("M" * 500), 2000)
+        self.assertEqual(len(sources), 220)
         doc = PresentedDocument(
             "D",
             "EPC",

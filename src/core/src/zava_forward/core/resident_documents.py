@@ -59,7 +59,7 @@ def parse_document_facts(raw: Any) -> DocumentFacts:
     if not isinstance(raw, dict) or set(raw) != {"requests", "documents"}:
         raise DocumentFactsInvalid("document_shape")
     requests = _rows(raw["requests"], 20)
-    documents = _rows(raw["documents"], 40)
+    documents = _rows(raw["documents"], 200)
     parsed_requests = []
     for row in requests or []:
         if set(row) != {"id", "kind", "how_to_provide"}:
