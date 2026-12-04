@@ -2782,3 +2782,5 @@ The [issue 2736 revision 0000315 note](./research/issue-2736-live-verify3-2026-1
 The [issue 2771 email draft note](./research/issue-2771-email-draft-2026-12-03.md) records the case-grounded Draft with AI on the Resident tab, the Send Email Outlook compose link (client-side, no auto-send), local Playwright proof, the live demo baseline and its per-criterion table.
 
 The [issue 2771 live verification note](./research/issue-2771-live-verify-2026-12-03.md) records the live Playwright check of Draft with AI and Send Email on revision 0000331, one chat round, App Insights spans and the staff grounding eval (2 of 6), with a per-criterion table.
+
+The [issue 2741 live round 7 note](./research/issue-2741-live-r7-2026-12-04.md) records a live re-probe of the My Cases briefing on revision 0000332 (rules path; model dispatch held), two briefing fixes with tests and a per-criterion table.

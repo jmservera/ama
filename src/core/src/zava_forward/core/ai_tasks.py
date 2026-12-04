@@ -205,6 +205,19 @@ def statement_sources(text: str, sources: Any, bullets: bool = False) -> list[di
     return statements
 
 
+# "No open safety issues" is a claim the record can confirm, not one it contradicts.
+NEGATED_SAFETY = re.compile(r"\b(?:no|not|without|zero|nil)\b(?:\s+\w+){0,2}?\s+safety\b")
+
+
+def split_case_markers(markers: list[str], case_ids: Any) -> list[str]:
+    """Split a marker that lists several case ids, such as "ZF-1, ZF-2", into one marker per id."""
+    out: list[str] = []
+    for m in markers:
+        parts = [x.strip() for x in re.split(r"[,;]", m) if x.strip()]
+        out.extend(parts if len(parts) > 1 and all(x in case_ids for x in parts) else [m])
+    return list(dict.fromkeys(out))
+
+
 def briefing_facts(c: Mapping[str, Any]) -> dict[str, Any]:
     """The checkable facts of one case that a briefing item may state."""
     return dict(
@@ -261,7 +274,8 @@ def briefing_items(
         for n in re.findall(r"\b(\d+) days\b", text):
             if int(n) not in days:
                 unresolved.append(f"{n} days is not a days-in-stage figure of the cases named here")
-        if "safety" in folded and not any(by_id[c]["open_safety"] for c in refs):
+        asserts_safety = "safety" in NEGATED_SAFETY.sub("", folded)
+        if asserts_safety and not any(by_id[c]["open_safety"] for c in refs):
             unresolved.append("safety issue is not open on the cases named here")
         model_cites = list(st.get("citations", []))
         record_matches = [m for m in dict.fromkeys(matched) if m not in model_cites]
@@ -444,6 +458,7 @@ def finish(store, user, task, case_ids, r, workflow_text, sources, template_cite
         if item_facts is not None:
             shaped, non_items = briefing_items(statement_sources(r["text"], sources, bullets), item_facts)
             text = " ".join(i["text"] for i in shaped)
+            bad = split_case_markers(bad, sources)
             dropped += non_items
     else:
         text = r["text"]
