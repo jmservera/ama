@@ -295,6 +295,39 @@ class OutcomeTests(unittest.TestCase):
         self.assertEqual(cdb.check_wow([row], "B")[0].status, cdb.FAIL)
 
 
+class MapTests(unittest.TestCase):
+    def test_viewport_count_that_differs_from_the_list_without_a_label_fails(self) -> None:
+        old = {"total": 12, "items": []}
+        self.assertEqual(statuses(cdb.check_map_count(old, 46)), [cdb.FAIL])
+
+    def test_selected_count_labels_the_viewport_difference(self) -> None:
+        new = {"total": 12, "selected": 46, "items": []}
+        self.assertEqual(statuses(cdb.check_map_count(new, 46)), [cdb.PASS])
+        self.assertEqual(statuses(cdb.check_map_count({"total": 46, "items": []}, 46)), [cdb.PASS])
+        self.assertEqual(
+            statuses(cdb.check_map_count({"total": 12, "selected": 40}, 46)), [cdb.FAIL]
+        )
+
+    def test_flagship_must_be_in_the_filtered_map(self) -> None:
+        items = [
+            {"id": "ZF-2025-0031", "lat": 1.0, "lon": 2.0},
+            {"id": "ZF-2025-0041", "lat": 1.0, "lon": 2.0},
+        ]
+        self.assertEqual(statuses(cdb.check_shared_coordinates(items)), [cdb.PASS])
+        self.assertEqual(statuses(cdb.check_shared_coordinates(items[1:])), [cdb.FAIL])
+
+    def test_reader_must_close_on_navigation(self) -> None:
+        self.assertEqual(statuses(cdb.check_dialog_source("dialog.close()")), [cdb.FAIL])
+        self.assertEqual(
+            statuses(
+                cdb.check_dialog_source("addEventListener('hashchange', () => dialog.close())")
+            ),
+            [cdb.PASS],
+        )
+        source = cdb.READER_SOURCE.read_text(encoding="utf-8")
+        self.assertEqual(statuses(cdb.check_dialog_source(source)), [cdb.PASS])
+
+
 class ReadOnlyTests(unittest.TestCase):
     def test_only_get_reaches_the_network(self) -> None:
         class Ctx:

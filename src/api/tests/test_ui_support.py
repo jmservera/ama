@@ -209,6 +209,21 @@ class MapListAndTiles(Base):
         self.assertLess(narrow["total"], d["total"])
         self.assertEqual(self.call(sam, "/api/map?bbox=bad")[0], 400)
 
+    def test_map_reports_the_selection_size_beside_the_viewport_count(self):
+        sam = self.login("sam@example.test")
+        _, whole, _ = self.call(sam, "/api/map")
+        self.assertEqual(whole["selected"], whole["total"])
+        _, narrow, _ = self.call(sam, "/api/map?bbox=53.99,-1.6,54.015,-1.4")
+        self.assertEqual(narrow["selected"], whole["selected"])
+        self.assertLess(narrow["total"], narrow["selected"])
+
+    def test_front_end_labels_a_viewport_count_and_picks_among_shared_markers(self):
+        js = (WEB / "app.js").read_text()
+        for needle in ("Show these as a list opens all", "homes share this location", "map-picker-list"):
+            self.assertIn(needle, js)
+        reader = (WEB / "grounding-reader.js").read_text()
+        self.assertIn('root.addEventListener("hashchange"', reader)
+
     def test_front_end_wires_the_list_alternative_and_tile_config(self):
         js = (WEB / "app.js").read_text()
         for needle in ("maplist", "me.map.tiles", "aria-live", "Show the map areas as a list"):

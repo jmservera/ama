@@ -16591,3 +16591,6 @@ the dated findings already recorded in this log.
   rule, the Assessment strip and the next-action wording.
 * Open: the live fix needs a deployment and `repair-baseline`; ZF-2025-0029
   also holds Twyford Close files that this issue does not name.
+## [2026-12-04] add | Issue 2831 demo map evidence
+
+* Added [the issue 2831 note](research/2026-12-04-issue-2831-demo-map-live.md) with live reads, local browser proof and a per-criterion table. Updated the demo runbook and baseline spec (map route, count rule, funding-annex SAY line) and indexed the note.

@@ -128,6 +128,18 @@ N = count(c for c in cases if not c.closed and c.days_in_stage > 60)
 X = count(c in N if not {Design, Consent} <= {d.kind for d in c.documents})
 ```
 
+## Map and list counts
+
+The Overview map count follows the viewport; the case list shows the whole selection. Rule (issue 2831, 4 December 2026 rehearsal): the two agree, or the map says how many matching homes are out of view. Live reads on 2026-12-04 for Waiting 60+ days in Newcastle upon Tyne: map 46, list 46 (selection of 443 open, 71 waiting). The rehearsal's 14 and 12 were viewport counts.
+
+| Check | Expected |
+| --- | --- |
+| `/api/map` with the list filters | `selected` equals the list total |
+| Overview, Waiting 60+ days, Newcastle upon Tyne | ZF-2025-0031 reachable in 5 clicks or fewer through the picker for homes that share a marker position |
+| Read saved document dialog | Closes on a route change |
+
+`scripts/demo/check_demo_baseline.py` reports these in the `map` area.
+
 ## Time values (option b)
 
 | Value | Rule | On `D` = 2026-12-14 |

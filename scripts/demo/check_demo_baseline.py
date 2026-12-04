@@ -41,6 +41,7 @@ AREAS = (
     "AI",
     "wow figure",
     "time-dependent values",
+    "map",
 )
 FLAGSHIP, RESIDENT_HOME, FRESH_HOME, QUALITY_HOME = (
     "ZF-2025-0031",
@@ -93,6 +94,14 @@ GAP_PRESENT, GAP_MISSING = ("EPC", "Survey"), ("Design", "Consent")
 
 Getter = Callable[[str], Any]
 
+# Issue 2831: the Overview map route to the flagship flat and the map/list count rule.
+MAP_AREA = "Newcastle upon Tyne"
+MAP_FILTER = "flag=long&area=Newcastle%20upon%20Tyne"
+MAX_MAP_CLICKS = 5
+READER_SOURCE = (
+    Path(__file__).resolve().parents[2] / "src/api/src/zava_forward/api/web/grounding-reader.js"
+)
+
 
 @dataclass
 class Check:
@@ -110,8 +119,8 @@ class ReadOnlyViolation(Exception):
 class StaffReader:
     """GET-only wrapper: any other HTTP verb is refused before it reaches the network."""
 
-    def __init__(self, request_context: Any, base_url: str) -> None:
-        self._ctx, self._base = request_context, base_url.rstrip("/")
+    def __init__(self, request_context: Any, base_url: str, page: Any = None) -> None:
+        self._ctx, self._base, self.page = request_context, base_url.rstrip("/"), page
 
     def request(self, method: str, path: str) -> Any:
         if method.upper() != "GET":
@@ -567,7 +576,133 @@ def collect(
     unaccepted = need("wow figure", "handoffs", "/api/handoffs/unaccepted")
     if unaccepted is not None and me is not None:
         checks += check_wow(unaccepted, (me.get("user") or {}).get("code"))
+    checks += collect_map(get)
     return checks
+
+
+def check_map_count(map_view: dict[str, Any], list_total: int) -> list[Check]:
+    """The map count follows the viewport; it must equal the list count or say what differs."""
+    in_view, selected = map_view.get("total"), map_view.get("selected")
+    if selected is None:
+        return [
+            _c(
+                "map",
+                "map and list count",
+                in_view == list_total,
+                f"map in view {in_view}, list {list_total}; the map does not report the selected count",
+            )
+        ]
+    return [
+        _c(
+            "map",
+            "map and list count",
+            selected == list_total,
+            f"map selected {selected} (in view {in_view}), list {list_total}",
+        )
+    ]
+
+
+def check_shared_coordinates(items: list[dict[str, Any]]) -> list[Check]:
+    """Report how many homes share a marker position; the route check proves they stay reachable."""
+    places = Counter((i.get("lat"), i.get("lon")) for i in items)
+    shared = sorted((n for n in places.values() if n > 1), reverse=True)
+    own = [i for i in items if i.get("id") == FLAGSHIP]
+    where = (own[0].get("lat"), own[0].get("lon")) if own else None
+    group = places[where] if where else 0
+    return [
+        _c(
+            "map",
+            "flagship shares a marker position",
+            bool(own),
+            f"{FLAGSHIP} {'in the filtered map' if own else 'missing from the filtered map'}; "
+            f"{group} homes at its position; shared positions {shared[:3]}",
+        )
+    ]
+
+
+def check_dialog_source(text: str) -> list[Check]:
+    ok = "hashchange" in text and ".close()" in text
+    return [
+        _c(
+            "map",
+            "saved document dialog closes on navigation (checkout source)",
+            ok,
+            "grounding reader listens for hashchange"
+            if ok
+            else "no hashchange close in the reader",
+        )
+    ]
+
+
+def collect_map(get: Getter) -> list[Check]:
+    checks: list[Check] = []
+    listing, blocked = _read("map", "list count", get, f"/api/cases?view=all&{MAP_FILTER}&limit=1")
+    if blocked:
+        return [blocked]
+    full, blocked = _read("map", "map read", get, f"/api/map?{MAP_FILTER}&zoom=9")
+    if blocked:
+        return [blocked]
+    checks += check_map_count(full, int(listing["total"]))
+    # A one-flat-wide viewport at full zoom, as the rehearsal saw (14 then 12 against 46).
+    flat = next((i for i in full["items"] if i["id"] == FLAGSHIP), None)
+    if flat:
+        pad = 0.0005
+        box = f"{flat['lat'] - pad},{flat['lon'] - pad},{flat['lat'] + pad},{flat['lon'] + pad}"
+        view, blocked = _read(
+            "map", "map viewport read", get, f"/api/map?{MAP_FILTER}&zoom=18&bbox={box}"
+        )
+        if blocked:
+            checks.append(blocked)
+        else:
+            checks += check_map_count(view, int(listing["total"]))
+    checks += check_shared_coordinates(full["items"])
+    try:
+        checks += check_dialog_source(READER_SOURCE.read_text(encoding="utf-8"))
+    except OSError as exc:
+        checks.append(
+            Check(
+                "map",
+                "saved document dialog closes on navigation (checkout source)",
+                BLOCKED,
+                type(exc).__name__,
+            )
+        )
+    return checks
+
+
+def map_route(page: Any, base_url: str) -> Check:
+    """Overview to ZF-2025-0031 using only user clicks: tile, area, marker, flat, Open home."""
+    name = f"reach {FLAGSHIP} from the map in {MAX_MAP_CLICKS} clicks or fewer"
+    clicks = 0
+    try:
+        page.goto(base_url.rstrip("/") + "/app#/overview", wait_until="load")
+        page.get_by_role("button", name="Waiting 60+ days").first.click(timeout=60000)
+        clicks += 1
+        page.select_option("#mapArea", MAP_AREA)
+        clicks += 1
+        page.wait_for_timeout(2500)
+        groups = page.locator(".map-group")
+        if groups.count() == 0:
+            return Check(
+                "map", name, FAIL, "no grouped marker: shared-position homes cannot be picked"
+            )
+        found = False
+        for index in range(groups.count()):
+            groups.nth(index).locator("xpath=..").dispatch_event("click")
+            if page.locator(".map-picker-list button", has_text=FLAGSHIP).count():
+                found = True
+                break
+        if not found:
+            return Check("map", name, FAIL, f"no picker lists {FLAGSHIP}")
+        clicks += 1
+        page.locator(".map-picker-list button", has_text=FLAGSHIP).first.click()
+        clicks += 1
+        page.get_by_role("link", name="Open home").first.click()
+        clicks += 1
+        page.wait_for_url(f"**#/case/{FLAGSHIP}", timeout=15000)
+    except Exception as exc:  # noqa: BLE001 - a page that cannot be driven is a fail, never a pass
+        return Check("map", name, FAIL, f"after {clicks} clicks: {type(exc).__name__}"[:160])
+    return _c("map", name, clicks <= MAX_MAP_CLICKS, f"{clicks} clicks")
 
 
 def deployment_checks(group: str) -> list[Check]:
@@ -634,6 +769,7 @@ def staff_session(base_url: str) -> Iterator[StaffReader]:
         browser = pw.chromium.launch()
         try:
             ctx = browser.new_context()
+            ctx.set_default_timeout(120000)
             page = ctx.new_page()
             page.goto(base_url.rstrip("/") + "/sign-in")
             for _ in range(4):
@@ -655,7 +791,7 @@ def staff_session(base_url: str) -> Iterator[StaffReader]:
                 page.wait_for_load_state("load", timeout=15000)
             except Exception:  # noqa: BLE001, S110 - a polling page may never settle
                 pass
-            yield StaffReader(ctx.request, base_url)
+            yield StaffReader(ctx.request, base_url, page)
         finally:
             browser.close()
 
@@ -704,6 +840,8 @@ def main(argv: list[str] | None = None) -> int:
         base = args.base_url or discover_base_url(args.resource_group, args.api_app)
         with staff_session(base) as reader:
             checks += collect(reader.get, now, args.with_model_call, reader.run_gap_check)
+            if reader.page is not None:
+                checks.append(map_route(reader.page, base))
     except Exception as exc:  # noqa: BLE001 - an unreachable API blocks every data area
         checks += [
             Check(area, "staff API", BLOCKED, f"{type(exc).__name__}: {exc}"[:160])
