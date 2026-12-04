@@ -16679,3 +16679,7 @@ the dated findings already recorded in this log.
 
 * Added [issue 2768 r10 note](./research/2026-12-04-issue-2768-live-r10.md): a read-only live re-measure on revision 0000347, a log-only fix that records why a model reply was rejected, and a per-criterion table.
 * Updated the index.
+
+## [2026-12-04] add | Issue 2784 demo check live proof
+
+* Added [2026-12-04-issue-2784-demo-check-live.md](./research/2026-12-04-issue-2784-demo-check-live.md): two live runs of `make demo-check`, the drift it reports, a per-criterion table and the gap-check fix for a record with no stored bytes. Updated the index.

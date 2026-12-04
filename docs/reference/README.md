@@ -128,6 +128,8 @@ The [issue 2784 note](./research/issue-2784-live-2026-12-04.md) records the live
 
 The [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md) records the live dry run, two idempotent applies, the refusal checks, the idle-revision guard fix and a per-criterion table (#2783).
 
+The [issue 2784 live proof](./research/2026-12-04-issue-2784-demo-check-live.md) records two live runs of `make demo-check` (one with `--with-model-call`), the real drift it reports, a per-criterion table and the gap-check fix for a document record with no stored bytes.
+
 The [issue 2830 evidence note](./research/2026-12-04-issue-2830-gap-check-and-drift-evidence.md) records the live gap-check and ZF-2025-0031 drift evidence, the failing-then-passing checks and a per-criterion table (#2830).
 
 The runbook Reset and check section (issue 2786) has its own

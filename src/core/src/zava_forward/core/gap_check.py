@@ -217,7 +217,11 @@ def run(
             store.ensure_scanned(case_id, doc, user["email"])
             if not is_available_case_document(doc):
                 continue
-            candidates.append((deepcopy(doc), store.docstore.get(case_id, doc["id"])))
+            try:
+                data = store.docstore.get(case_id, doc["id"])
+            except KeyError:
+                continue  # record without stored bytes: nothing to read, and not a missing case
+            candidates.append((deepcopy(doc), data))
     store.audit(user["email"], "ai_run_start", case_id, "gap_check")
     result = _run(store, case_id, candidates, consent, env, now, bound or _DEFAULT_BOUND)
     store.audit(
