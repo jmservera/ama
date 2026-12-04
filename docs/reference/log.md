@@ -16576,3 +16576,8 @@ the dated findings already recorded in this log.
   findings; its frontmatter and other instructions are unchanged. This is not
   independent review. No commit, staging, push or hosted rerun was performed;
   broader cleanup publication gates remain pending.
+
+## [2026-12-04] add | Issue 2781 second live pass
+
+* Added `research/issue-2781-live-2026-12-04-r2.md` with its evidence folder: live re-read of the demo baseline criteria, a partial-read defect in the gap check (fixed in `gap_check.py`), and a per-criterion table.
+* Updated the gap-check section of `capstone/demo/demo-baseline.md` and the index entry.

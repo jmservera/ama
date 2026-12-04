@@ -1,7 +1,7 @@
 ---
 title: Capstone demo baseline specification
 description: Single-source list of the entities, fields and values the synthetic capstone demo must hold on the panel date, with the demo beat each value serves and the current live drift
-ms.date: 2026-12-03
+ms.date: 2026-12-04
 ---
 
 Refs #2781. Scope is the synthetic desktop demo for the panel on Mon 14 Dec 2026 10:30 CET (09:30 UTC). All people, homes and readings are fictional. Owner decisions of 2026-11-18 apply: live Azure is authorised in resource group `ama`, with no drills, no Key Vault rotation and no production change.
@@ -57,6 +57,8 @@ Reference home for the missing-evidence story. Generator source: seed 20260901, 
 ### Gap check expected output
 
 On ZF-2025-0031, Check Documents for Gaps must list Design and Consent as likely missing and EPC and Survey as likely present. It states a probability and a source for each item and changes nothing on the case. If the model call is not admitted, use the prepared result and say it is recorded evidence with its date. Abstain fallback: when the documents cannot be read or the call is refused, the answer must say it cannot tell and point to the manual checklist; it must not guess a finding.
+
+Live reading of 2026-12-04 (see the [second live note](../../reference/research/issue-2781-live-2026-12-04-r2.md)): the Decision model is non-deterministic in practice and often returns 429. A full read of the two seeded files gave EPC uncertain, Survey and Design not above "likely present". The abstain path was seen live three times (`abstained`, `rate-limited`, all four items not checked, manual route). A partial read, where one readable file got a 429, used to report Survey and Consent "likely missing" from the EPC file alone; the check now reports `incomplete` and never calls an item missing when a readable file went unanswered. Do not promise the Design and Consent result live. Run the gap check at preflight, and if the answer is partial or abstained, show the dated prepared result and say so.
 
 ## ZF-2025-0029 resident choices
 

@@ -1,0 +1,8 @@
+{
+ "login_status": 200,
+ "home_text": "",
+ "sensor_sharing_checked": false,
+ "sensor_status": "Staff cannot see your readings. New readings are not stored for your home.",
+ "ai_summary_checkbox_present": true,
+ "ai_summary_checked": false
+}

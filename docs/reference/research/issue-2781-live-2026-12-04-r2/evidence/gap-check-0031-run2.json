@@ -1,0 +1,22 @@
+{
+ "case": "ZF-2025-0031",
+ "methods": [
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "GET",
+  "POST"
+ ],
+ "authenticated": true,
+ "button_found": true,
+ "result_text": "Source: no model answer (rate-limited). Model calls: 1. The case and its documents are unchanged. Use the document checklist and read the filed documents.\n\nEPC: not checked. No source document. A person checks.\n\nOfficial references for EPC:\n\nSocial rented sector MEES government response 2026. Read saved document Official source\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.\n\nSurvey: not checked. No source document. A person checks.\n\nOfficial references for Survey:\n\nPAS 2035:2023 BSI overview. Read saved document Official source\nSafety and Quality Standard (RSH). Read saved document Official source\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.\n\nDesign: not checked. No source document. A person checks.\n\nOfficial references for Design:\n\nPAS 2035:2023 BSI overview. Read saved document Official source\nSafety and Quality Standard (RSH). Read saved document Official source\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner m",
+ "requests_after_click": [
+  "POST"
+ ]
+}
