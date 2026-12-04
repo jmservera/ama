@@ -296,14 +296,19 @@ def check_ai(
             Check("AI", "release expiry covers the demo", BLOCKED, "no dated release version")
         )
     else:
-        warn = "; WARN: bound is before the demo" if bound < DEMO_TIME else ""
+        note = (
+            "; the issuance cap alone would end before the demo, so confirm the stored expiry"
+            if bound < DEMO_TIME
+            else ""
+        )
         out.append(
             Check(
                 "AI",
                 "release expiry covers the demo",
                 BLOCKED,
-                f"expiry is not exposed by any GET; upper bound {bound.date()} (version date plus "
-                f"{RELEASE_MAX_DAYS} days){warn}",
+                f"expiry is not exposed by any GET; issuance cap {bound.date()} (version date plus "
+                f"{RELEASE_MAX_DAYS} days) is not the stored expiry, which the 2026-12-03 owner "
+                f"extension moved and only a private SQL read shows{note}",
             )
         )
     detail = (

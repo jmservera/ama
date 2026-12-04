@@ -126,7 +126,9 @@ class OutcomeTests(unittest.TestCase):
         count, bound = cdb.release_expiry_bound(tasks)
         self.assertEqual((count, bound.date().isoformat()), (1, "2026-12-14"))
         out = cdb.check_ai({"sources": []}, 0, tasks, False)
-        self.assertIn("WARN", out[2].detail)
+        self.assertEqual(out[2].status, cdb.BLOCKED)
+        self.assertNotIn("WARN", out[2].detail)
+        self.assertIn("not the stored expiry", out[2].detail)
 
     def test_wow_requires_flagship(self) -> None:
         row = {"case_id": "ZF-2025-0031", "needs_escalation": True, "chase_owner_code": "A"}
