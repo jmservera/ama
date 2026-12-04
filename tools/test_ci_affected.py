@@ -72,7 +72,7 @@ class SelectTests(unittest.TestCase):
             "docs/reference/research/chat-memory-dpia.md",
             "docs/reference/research/ux/customer-journeys/residents.md",
             "docs/presentations/deck.pptx",
-            "support/synthetic-data/a.md",
+            "tools/synthetic-data/a.md",
             "unknown/file.txt",
         ]:
             with self.subTest(path=path):
@@ -100,7 +100,7 @@ class SelectTests(unittest.TestCase):
         self.assertFalse(s["mssql"])
 
     def test_unknown_path_selects_all(self) -> None:
-        self.assertEqual(ci.select(["support/synthetic-data/a.json"])["projects"], ALL)
+        self.assertEqual(ci.select(["tools/synthetic-data/a.json"])["projects"], ALL)
 
     def test_none_selects_all(self) -> None:
         s = ci.select(None)

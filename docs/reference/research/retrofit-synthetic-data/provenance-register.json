@@ -20,7 +20,7 @@
       "licence": "ODbL 1.0",
       "retrieval_date": "2026-09-30",
       "attribution": "Contains OpenStreetMap data (c) OpenStreetMap contributors",
-      "verification": "recorded in support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt",
+      "verification": "recorded in tools/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt",
       "permitted_use": "Private map anchors for synthetic stock geography under ODbL attribution and share-alike; no resident attributes taken from it",
       "contains_real_resident_data": false
     },
@@ -215,7 +215,7 @@
         "evidence-gap-register.csv"
       ],
       "sources": [],
-      "generator": "support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/generate_pack.py",
+      "generator": "tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/generate_pack.py",
       "data_dictionary": "data-dictionary.md",
       "personal_data": "none; fictional names, staff codes and addresses"
     },
@@ -247,7 +247,7 @@
       "id": "DS-STOCK-REGISTER",
       "name": "60,000-home North East synthetic stock register and map overlay",
       "visibility": "private",
-      "location": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/",
+      "location": "tools/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/",
       "label_field": "is_synthetic",
       "sources": [
         "SRC-OSM",
@@ -256,7 +256,7 @@
         "SRC-ONS-BOUNDARIES",
         "SRC-OWNER-MODEL"
       ],
-      "generator": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt",
+      "generator": "tools/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt",
       "data_dictionary": "data-dictionary.md#private-stock-geography-register",
       "personal_data": "No resident records; real map addresses are anchors only and carry invented tenure and condition. Per-home/map payloads are private, ignored inputs, not public checkout contents since 2026-12-04; aggregate summaries remain public."
     },
@@ -269,7 +269,7 @@
       "sources": [
         "SRC-OSM"
       ],
-      "generator": "support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py",
+      "generator": "tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py",
       "data_dictionary": "data-dictionary.md#separate-private-mvp-json-extension",
       "personal_data": "none; invented residents on real map anchors"
     },
@@ -372,12 +372,12 @@
       "id": "DS-STOCK-EPC",
       "name": "Stock EPC, survey, seeded-conflict manifest and summary",
       "visibility": "private",
-      "location": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/",
+      "location": "tools/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/",
       "sources": [
         "SRC-OSM",
         "SRC-OWNER-MODEL"
       ],
-      "generator": "support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/zf_stock_epc.py",
+      "generator": "tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/zf_stock_epc.py",
       "data_dictionary": "data-dictionary.md#stock-epc-surveys-and-conflicts",
       "personal_data": "Synthetic stock attributes/conflict diagnostics on private source anchors; not lodged certificates or company evidence. Per-home EPC/conflict files are private, ignored inputs, not public checkout contents since 2026-12-04; aggregate summaries remain public."
     },

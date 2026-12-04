@@ -6,7 +6,7 @@ __pycache__/
 *.pyo
 *.pyd
 # Synthetic-data answer keys stay local so analysis can remain blind
-support/synthetic-data/**/answer-key/
+tools/synthetic-data/**/answer-key/
 
 # MVP working data holds real map addresses and must never be committed
 /mvp/data/

@@ -20,7 +20,7 @@ from zava_forward.core.synthetic import provenance
 from zava_forward.core.synthetic import stock_fabric as fabric
 
 ROOT = Path(__file__).resolve().parents[3]
-GENERATOR = ROOT / "support/synthetic-data/retrofit-flow/zava-forward-year-one/generator"
+GENERATOR = ROOT / "tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator"
 
 
 def register(n: int = 60000) -> list[dict[str, object]]:

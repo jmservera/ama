@@ -37,7 +37,7 @@ SEEDS = {"public-pack": 1341953496}
 # Core generators record the full digest; the support generators record a 16 digit prefix.
 CORE_REVISION = re.compile(r"^sha256:[0-9a-f]{64}$")
 SUPPORT_REVISION = re.compile(r"^sha256:[0-9a-f]{16}$")
-SUPPORT_RELATIVE = Path("support/synthetic-data/retrofit-flow/zava-forward-year-one/generator")
+SUPPORT_RELATIVE = Path("tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator")
 SUPPORT_ENV = "ZF_SUPPORT_GENERATOR"
 KEY_MANIFESTS = {"public-pack": "key/ground-truth-summary.json"}
 

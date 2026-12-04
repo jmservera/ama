@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 REPO = Path.cwd().parents[1]
-sys.path.insert(0, str(REPO / "support/synthetic-data/retrofit-flow/zava-forward-year-one/generator"))
+sys.path.insert(0, str(REPO / "tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator"))
 sys.path.insert(0, str(REPO / "src/core/tests"))
 builder = importlib.import_module("build_mvp_dataset")
 import test_generated_dataset as tg

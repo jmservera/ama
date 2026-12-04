@@ -11,7 +11,7 @@ from typing import Any
 from zava_forward.core.synthetic import provenance
 
 ROOT = Path(__file__).resolve().parents[3]
-GENERATOR = ROOT / "support/synthetic-data/retrofit-flow/zava-forward-year-one/generator"
+GENERATOR = ROOT / "tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator"
 sys.path.insert(0, str(GENERATOR))
 gen = importlib.import_module("zf_documents")
 controls = importlib.import_module("zf_document_controls")

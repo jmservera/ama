@@ -58,7 +58,7 @@ with all 11 original tenant staff bindings retained privately. This does not
 make synthetic records real resident, approval or business-outcome evidence.
 
 ```bash
-python3 support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py \
+python3 tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py \
   --seed 20260901 --as-of 2026-10-13 --out /private/path/zavaforward.json
 ```
 
@@ -116,7 +116,7 @@ issues #90, #94, #95, #85 and #86 that may own those states.
 ### Determinism, manifests and refresh policy (2026-10-15)
 
 Reproducibility (issue #176, parent #165). Historical pack generators are in
-`support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/`;
+`tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/`;
 migrated scale and sensor tools are in `src/core/src/zava_forward/core/synthetic/`
 under accepted ADR 0006. New executable work belongs in `src/`, not the retired `mvp/` (archive `v0.21.0`).
 
@@ -257,7 +257,7 @@ records `version`. Test: `src/core/tests/test_determinism_audit.py`.
 
 The audit also replays the public pack generator (`generate_pack.py`, seed
 1341953496) and the stock EPC generator (`zf_stock_epc.py`) from
-`support/synthetic-data/retrofit-flow/zava-forward-year-one/generator`, using a
+`tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator`, using a
 fictional eight-home register in a temporary directory. Their manifests carry
 16 hex character source-hash revisions, which the audit accepts alongside the
 64 character form. When the support directory is absent they are listed as
@@ -495,7 +495,7 @@ Suggested discovery questions:
 ## Document and form fixtures (2026-10-15)
 
 Issue #171 adds `generator/zf_documents.py` (under
-`support/synthetic-data/retrofit-flow/zava-forward-year-one/`) and the committed
+`tools/synthetic-data/retrofit-flow/zava-forward-year-one/`) and the committed
 output `src/importer/evals/document_form_fixtures.json`, tested by
 `src/importer/tests/test_document_form_fixtures.py`.
 
@@ -822,7 +822,7 @@ values are labelled synthetic fixtures under the owner decision in ADR 0005
   EPC value and surveyed value: band, heating, construction or age band
   differs. `private-stock-epc-summary.json` holds counts and assumptions.
   The full EPC CSV is git-untracked; rebuild with
-  `python3 support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/zf_stock_epc.py`.
+  `python3 tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/zf_stock_epc.py`.
 * Each case in the private MVP JSON gains a `stock_epc` block from its linked
   stock home, and `stock_epc_seed` is recorded.
 * Open: the band, SAP and conflict rates are generator-author assumptions, not

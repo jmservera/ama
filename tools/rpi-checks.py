@@ -29,9 +29,21 @@ from urllib.request import urlopen
 PROJECTS = ("core", "agents", "api", "orchestrator", "importer")
 IMAGE_CONCURRENCY = 4
 IMAGES = ("api", "agents", "orchestrator", "importer")
-INERT_PREFIXES = ("docs/", ".copilot-tracking/", "support/")
+INERT_PREFIXES = (
+    "docs/",
+    ".copilot-tracking/",
+    "support/",
+    "tools/synthetic-data/",
+    "tools/cohort.md",
+)
 # Paths no test reads (the link test skips both); markdown elsewhere, docs/ included, is test input.
-RECEIPT_INERT_PREFIXES = (".copilot-tracking/", "support/", ".github/rubric/scores/")
+RECEIPT_INERT_PREFIXES = (
+    ".copilot-tracking/",
+    "support/",
+    "tools/synthetic-data/",
+    "tools/cohort.md",
+    ".github/rubric/scores/",
+)
 # Projects whose unit suite may be split across worker processes, with the maximum shard count.
 SHARDED_PROJECTS = {"api": 3}
 # Unit suite ceiling in seconds; core ran 1535 s on a loaded host (issue #470), so it gets double.
@@ -80,7 +92,7 @@ WORKFLOWS = (
 )
 # Explicitly updated with the matrix whenever native workflow commands change.
 WORKFLOW_HASHES = {
-    "src-ci.yml": "948395c9b4c5784cb6d84cc2b0381c645771b94f97b544c6ddf7febab36f4680",
+    "src-ci.yml": "48f029da9e2e78bee12979677f3e2684f3731c9176948611e2d93ffc0f3f47ef",
     "src-deploy.yml": "bd0b6277ce104b698110cd88a63846c36ec7be463164db327f00dd5d32489623",
     "infra-plan.yml": "4240d803e33e68e63e03d201f241fa21101e2e260848c276b32817624cca6056",
     "infra-image-build.yml": "71b87637f524ac394e77d0b2619f4ccc5aaa299a539b5f0d8ff104904755c3ee",
