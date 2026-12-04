@@ -96,7 +96,7 @@ raising any assistant's autonomy.
 | Answers to the likely questions, with evidence | [Question bank](./questions-and-answers.md) |
 | How the demo runs and what to do if it breaks | [Demo runbook](../demo/runbook.md) |
 | What changed in this version, the evidence checks and the open decisions | [3 December review](../source/review-2026-12-03.md) |
-| The published study | [Everything but the Software, arXiv:2611.38898v1](https://arxiv.org/abs/2611.38898v1), also on [alphaXiv](https://www.alphaxiv.org/abs/2611.38898) |
+| The published study | [Everything but the Software, arXiv:2611.38898v1](https://arxiv.org/abs/2611.38898v1), also on [alphaXiv](https://www.alphaxiv.org/abs/2611.38898) and in a [LinkedIn post](https://www.linkedin.com/posts/jmservera_githubcopilot-hvecore-aiagents-share-7534417682377367553-sFMK/) |
 | How to rebuild the deck and check it | [Source guide](../source/README.md) |
 
 ## How I would like to use the time
