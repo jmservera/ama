@@ -1687,6 +1687,7 @@ class ChatPanel:
         guard_violations: tuple[str, ...] = ()
         reply_chars = 0
         unanswered: list[str] = []
+        consulted_unusable = False
         law_question = law_requirements_question(masked)
         rules_first = bool(
             case_id
@@ -1968,6 +1969,7 @@ class ChatPanel:
                         )
                         kind, text = "withheld", REFERENCE_CONTRACT_WITHHELD
                         receipt["withhold_reason"] = "reference-contract"
+                        consulted_unusable = True
                     if reference_bundle:
                         partial_ids = {
                             f"reference/{source['id']}"
@@ -2100,6 +2102,7 @@ class ChatPanel:
             text == UNGROUNDED
             or receipt.get("withhold_reason") in {"regulatory-output-guard"}
             or (receipt.get("withhold_reason") == "reference-contract" and output_capped)
+            or consulted_unusable
         )
         law_handled = False
         law_bundle = None

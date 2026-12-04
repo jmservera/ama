@@ -1,0 +1,1 @@
+# Details: edit chat_panel.py only. Add a local `consulted_unusable` flag set where `consulted and not sections` withholds; include it in `ungrounded`. No change to isolation, action-claim, guard, unsupported gates, ledger or telemetry. Deploy is not authorised, so the fix is unit-proven only.

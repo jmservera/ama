@@ -16671,4 +16671,7 @@ the dated findings already recorded in this log.
 ## [2026-12-04] add | Issue 2736 withheld over-fire
 
 * Added [issue 2736 note](./research/2026-12-04-issue-2736-withheld-overfire.md): cause, matcher fix, refusal wording and a per-criterion table with unproven items.
+## [2026-12-04] add | Issue 2737 live r346 and empty sub-agent fallback
+
+* Added [issue 2737 live r346 note](./research/2026-12-04-issue-2737-live-r346.md) with its evidence folder: 0122 withhold reproduced 2 of 4, local fix in `src/core` chat_panel, 20-question live thread, App Insights counts and a per-criterion table.
 * Updated the index.
