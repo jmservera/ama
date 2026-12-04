@@ -647,9 +647,14 @@ def run_browser(base: str) -> None:
                     "queue case overview, blockers and history context agree",
                     page.locator(".work-context").count() == 3
                     and all(
-                        text == queue_context
+                        text.replace("Record details (source, version, dates)", "") == queue_context
                         for text in page.locator(".work-context").all_text_contents()
                     ),
+                )
+                check(
+                    "case tab record details are closed by default",
+                    page.locator(".work-context details.work-record[open]").count() == 0
+                    and page.locator(".work-context details.work-record").count() == 3,
                 )
                 page.get_by_text("Blocked steps and prerequisites", exact=True).click()
                 check(
