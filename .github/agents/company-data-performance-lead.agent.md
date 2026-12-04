@@ -110,7 +110,7 @@ Keep the ground-truth file separate from the analytical input. This permits
 blind testing of whether an analysis discovers the generated constraints.
 
 Store generated packages under
-`support/synthetic-data/retrofit-flow/{scenario-slug}/` unless the user
+`tools/synthetic-data/retrofit-flow/{scenario-slug}/` unless the user
 provides another approved repository location. Do not overwrite an existing
 package. Add a version or timestamp to the scenario folder when necessary.
 

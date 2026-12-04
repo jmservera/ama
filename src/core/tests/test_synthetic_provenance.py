@@ -144,14 +144,14 @@ class ProvenanceRegisterTests(unittest.TestCase):
         for dataset in REGISTER["datasets"]:
             location = dataset["location"]
             if dataset["visibility"] == "private":
-                self.assertTrue(location.startswith(("support/", "ZF_DATA", "serving database")))
+                self.assertTrue(location.startswith(("tools/", "ZF_DATA", "serving database")))
             else:
                 self.assertTrue(
                     location.startswith("docs/") or re.match(r"src/[^/]+/evals/", location)
                 )
         for path in (
             "src/core/data/synthetic-probe.json",
-            "support/synthetic-data/probe/answer-key/probe.json",
+            "tools/synthetic-data/probe/answer-key/probe.json",
         ):
             result = subprocess.run(
                 ["git", "check-ignore", "--no-index", "-q", path], cwd=ROOT, check=False

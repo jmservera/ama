@@ -22,7 +22,7 @@ these commands from the repository root:
 
 ```bash
 python3 -m pip install -e src/core -e src/agents -e src/api
-python3 support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py --seed 20260901
+python3 tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py --seed 20260901
 python3 -m zava_forward.api
 ```
 

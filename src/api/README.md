@@ -5395,12 +5395,12 @@ The local working JSON uses real OpenStreetMap addresses with invented
 residents, contractors and staff. Keep it git-ignored; do not commit, deploy or
 share that working file, and bind the local API to loopback only. Its
 stock-geography source inputs remain tracked under the
-[geography input disclaimer](../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md)
+[geography input disclaimer](../../tools/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md)
 for synthetic demos in this repository only, not production or use outside it.
 
 ```bash
 python3 -m pip install --no-deps -e src/core -e src/agents -e src/api   # modules moved in M1 to M5 (ADR 0006)
-python3 support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py --seed 20260901   # writes to ZF_DATA, default ~/.zava-forward/data/zavaforward.json
+python3 tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py --seed 20260901   # writes to ZF_DATA, default ~/.zava-forward/data/zavaforward.json
 ZF_PASSWORD=choose-a-password python3 -m zava_forward.api
 ```
 

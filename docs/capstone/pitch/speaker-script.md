@@ -844,7 +844,7 @@ chosen build, and follow the preflight below first.
 Provenance and limits:
 
 * The ids come from a local read-only replay of the committed simulation in
-  `support/synthetic-data/retrofit-flow/zava-forward-year-one/generator`, run
+  `tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator`, run
   with the documented exercise baseline inputs, seed 20260901 and as-of
   2026-10-13 (see the
   [data pack README](../../reference/research/retrofit-synthetic-data/README.md#mvp-operational-coverage-2026-10-13)).

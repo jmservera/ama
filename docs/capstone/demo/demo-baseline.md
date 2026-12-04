@@ -11,7 +11,7 @@ This page is a specification, not a reset. It states the required value for each
 ## How to read this page
 
 * Demo date `D` is 2026-12-14. Option (b) for time-dependent values: seed dates relative to `D`, never to the day the seed runs. Each time rule below states its offset.
-* The generator is `support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py` with seed 20260901 and as-of 2026-10-13. Its output was regenerated on 2026-12-03 and matches the live store for the fields marked Generator.
+* The generator is `tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py` with seed 20260901 and as-of 2026-10-13. Its output was regenerated on 2026-12-03 and matches the live store for the fields marked Generator.
 * The live column is the read-only reading of 2026-12-03 around 11:30 UTC through the signed-in staff API. A difference is drift that a reset must correct by a compensating versioned change.
 * Log case ids only. Do not copy resident names, phone numbers or addresses into logs or chat.
 

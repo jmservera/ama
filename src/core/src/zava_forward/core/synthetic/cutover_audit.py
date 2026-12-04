@@ -55,7 +55,7 @@ def eligible(name: str) -> bool:
         return False
     if "properwarm.json" in path.parts or name.startswith(".copilot-tracking/github-issues/"):
         return False
-    if name.startswith("support/") and not ("/generator/" in name and path.suffix == ".py"):
+    if name.startswith(("support/", "tools/synthetic-data/")) and not ("/generator/" in name and path.suffix == ".py"):
         return False
     return path.suffix in SUFFIXES or path.name in {".gitignore", ".dockerignore", "Dockerfile"}
 

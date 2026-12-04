@@ -16659,3 +16659,8 @@ the dated findings already recorded in this log.
 
 * Added [issue-2786-live-2026-12-04-r2.md](./research/issue-2786-live-2026-12-04-r2.md): live check and reset dry run on API revision 0000346, the preflight tag pattern now accepts the `r<N>-<hash>` image tag, a per-criterion table, and the open build-commit FAIL (image rebuilt without `ZF_BUILD_COMMIT`).
 * Added an evening section to the [baseline cycle report](../capstone/demo/baseline-cycle-2026-12-04.md) and updated the index.
+## [2026-12-04] move | support folder moved into tools
+
+* Moved `support/synthetic-data/` to `tools/synthetic-data/` and `support/cohort.md` to `tools/cohort.md`; the `support/` folder no longer exists in the repository.
+* Updated every live reference: generator paths in code, tests, docs and the provenance register, the `.gitignore` answer-key pattern, the `src-ci.yml` path filter (and its pinned digest in `tools/rpi-checks.py`), the rubric artifact include, the inert-path prefixes in the gate tools, the cutover audit filter and the repository instructions.
+* Earlier log entries and dated evidence reports keep the old paths as historical record.

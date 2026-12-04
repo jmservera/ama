@@ -262,7 +262,7 @@ remain a gap before operational reliance.
 The address-bearing and per-home source inputs remain tracked for synthetic
 demonstrations in this repository only, not production or use outside it.
 Their historical `private-*` filenames do not describe current Git visibility.
-The [input README](../../../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md)
+The [input README](../../../../tools/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md)
 records source provenance and synthetic-data limits.
 
 `private-north-east-stock-register.csv` holds one row per synthetic home

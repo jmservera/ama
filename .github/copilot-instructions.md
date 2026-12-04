@@ -44,7 +44,7 @@ Zava Forward demonstrator, infrastructure and supporting tools.
   `ama-mentor-deck` skill in `.github/skills/ama-mentor-deck/` to create,
   update, review or republish the mentor progress review deck.
 * `support/` is the owner's private working area and is not part of the
-  knowledge base. `support/cohort.md` identifies colleagues who may be able
+  knowledge base. `tools/cohort.md` identifies colleagues who may be able
   to help with particular technical areas.
 * `.github/agents/company-*` are the role agents for interrogating the
   problem from different Zava North Homes perspectives.
@@ -313,7 +313,7 @@ source of legal truth.
 
 ## Cohort Reference Conventions
 
-Use `support/cohort.md` only when the owner asks who could answer questions or
+Use `tools/cohort.md` only when the owner asks who could answer questions or
 contribute expertise. It is private owner material outside the knowledge base:
 
 * Separate suggested subject-matter areas from the evidence used to infer them.

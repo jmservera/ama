@@ -26,7 +26,7 @@ from the discovery brief and September research's public derivative, replaces
 the Industry Hub note with public comparator sources, and removes internal
 provenance from the Tokenomics note. The owner subsequently confirmed that
 per-home geography inputs intentionally remain tracked under the
-[synthetic-demo disclaimer](../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md):
+[synthetic-demo disclaimer](../../tools/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md):
 they are for this repository only, not production or use outside it. Fictional
 property attributes remain distinct from real OpenStreetMap map anchors.
 The [data dictionary](./research/retrofit-synthetic-data/data-dictionary.md#private-stock-geography-register)
@@ -2491,7 +2491,7 @@ Record the result as a `lint` entry in the log.
 | Internal or external resource pointers and their retrieved findings | `resources/` |
 | Owner notes and preferences | `memory.md`, only when the owner asks |
 | Problem specification, BRDs, ideas and presentations | Existing folders under `docs/` |
-| Private owner material, such as the cohort map | `support/`, outside the knowledge base |
+| Private owner material, such as the cohort map | `tools/cohort.md`, outside the knowledge base |
 
 ## Prospective Progress Capture Routing (2026-10-17, #102)
 

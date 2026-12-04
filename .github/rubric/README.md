@@ -593,7 +593,7 @@ regression. The gate stamps the version into `latest.json`.
 On 2026-10-08 the owner directed that the MVP replaces the earlier prototype as
 the scored solution code. `solution-code` now includes `mvp/zavaforward_mvp/`,
 `mvp/web/` (without `vendor/`), `mvp/tests/`, `mvp/Dockerfile`, `mvp/README.md`
-and the data generator scripts under `support/synthetic-data/`. The private
+and the data generator scripts under `tools/synthetic-data/`. The private
 `mvp/data/` is excluded. The registry no longer reads `prototype/`. The retired `mvp/` and
 `prototype/` paths named in these dated entries are preserved in archive
 `v0.21.0`. The prototype
