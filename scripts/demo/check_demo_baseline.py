@@ -129,6 +129,8 @@ LAW_QUESTION = "What does Awaab's Law require for damp and mould?"
 LAW_TIMESCALES = ("24 hours", "10 working days", "5 working days")
 LAW_ENTRIES = (("case page", FLAGSHIP), ("home page", ""))
 LAW_RUNS = 3
+# Issue 2839: the longest wait the rehearsal accepts for one answer (live runs took 14 to 32 s).
+CHAT_WAIT_BUDGET_S = 20.0
 Asker = Callable[[str, str], tuple[dict[str, Any], float]]
 
 # Issue 2831: the Overview map route to the flagship flat and the map/list count rule.
@@ -138,6 +140,9 @@ MAX_MAP_CLICKS = 5
 READER_SOURCE = (
     Path(__file__).resolve().parents[2] / "src/api/src/zava_forward/api/web/grounding-reader.js"
 )
+
+
+CHAT_SOURCE = Path(__file__).resolve().parents[2] / "src/api/src/zava_forward/api/web/chat.js"
 
 
 @dataclass
@@ -599,6 +604,8 @@ def check_law_answer(entry: str, run: int, answer: dict[str, Any], seconds: floa
         problems.append("no Awaab's Law provision cited")
     if not conversation.startswith("CT-"):
         problems.append("no conversation id")
+    if seconds > CHAT_WAIT_BUDGET_S:
+        problems.append(f"wait {seconds:.0f} s over the {CHAT_WAIT_BUDGET_S:.0f} s budget")
     detail = f"{seconds:.0f} s, conversation {conversation or 'none'}" + (
         "; " + "; ".join(problems) if problems else f"; cited {', '.join(sorted(set(cited)))}"
     )
@@ -890,6 +897,18 @@ def check_dialog_source(text: str) -> list[Check]:
     ]
 
 
+def check_chat_source(text: str) -> list[Check]:
+    ok = "Conversation id:" in text
+    return [
+        _c(
+            "AI",
+            "chat shows the conversation id for the Foundry trace lookup (checkout source)",
+            ok,
+            "usage line shows 'Conversation id: CT-...'" if ok else "no conversation id in chat.js",
+        )
+    ]
+
+
 def collect_map(get: Getter) -> list[Check]:
     checks: list[Check] = []
     listing, blocked = _read("map", "list count", get, f"/api/cases?view=all&{MAP_FILTER}&limit=1")
@@ -919,6 +938,17 @@ def collect_map(get: Getter) -> list[Check]:
             Check(
                 "map",
                 "saved document dialog closes on navigation (checkout source)",
+                BLOCKED,
+                type(exc).__name__,
+            )
+        )
+    try:
+        checks += check_chat_source(CHAT_SOURCE.read_text(encoding="utf-8"))
+    except OSError as exc:
+        checks.append(
+            Check(
+                "AI",
+                "chat shows the conversation id for the Foundry trace lookup (checkout source)",
                 BLOCKED,
                 type(exc).__name__,
             )

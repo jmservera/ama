@@ -473,6 +473,14 @@ class LawStore:
             )
             return out
 
+    def provisions(self, pids):
+        """Many provisions in one read, in the order asked; a missing id raises KeyError."""
+        pids = list(pids)
+        with telemetry.operation("reference.read") as observation:
+            found = self._provisions(pids)
+            observation.reference("provision", results=len(pids))
+            return [found[pid] for pid in pids]
+
     def _provision(self, pid):
         found = self.sql.all("SELECT p.*, v.status, v.effective, v.retrieved, v.review_status, v.completeness, v.completeness_note, s.title, s.official_url, s.authority_type FROM reg_provision p JOIN reg_version v ON v.source_id=p.source_id AND v.version=p.version JOIN reg_source s ON s.id=p.source_id WHERE p.id=?", (pid,))
         if not found:

@@ -16623,3 +16623,7 @@ the dated findings already recorded in this log.
 
 * Added [the revision 338 note](research/2026-12-04-issue-2828-live-338-evidence.md): why the small model omitted 24 hours and every answer fell back to decision_rule, the user-turn timescale request, the 46 alert rows traced to spend-held and financial-held bursts, and a per-criterion table.
 * Updated the index.
+## [2026-12-04] add | Issue 2839 live note
+
+* Added [issue 2839 live note](./research/issue-2839-live-2026-12-04.md): live before waits, trace evidence, local scan and read reductions, a wait-budget check and a per-criterion table.
+* Updated the demo runbook, the baseline spec and the index.

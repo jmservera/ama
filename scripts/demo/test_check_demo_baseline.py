@@ -429,11 +429,23 @@ class LawAnswerTests(unittest.TestCase):
     )
 
     def test_good_answer_passes(self) -> None:
-        self.assertEqual(cdb.check_law_answer("home page", 1, self.GOOD, 40).status, cdb.PASS)
+        self.assertEqual(cdb.check_law_answer("home page", 1, self.GOOD, 12).status, cdb.PASS)
+
+    def test_live_before_waits_fail_the_budget(self) -> None:
+        for seconds in (21.2, 14.4 + 6, 31.6):
+            with self.subTest(seconds):
+                check = cdb.check_law_answer("home page", 1, self.GOOD, seconds)
+                self.assertEqual(check.status, cdb.FAIL)
+                self.assertIn("budget", check.detail)
+
+    def test_chat_source_must_show_the_conversation_id(self) -> None:
+        self.assertEqual(statuses(cdb.check_chat_source("renderUsage(x)")), [cdb.FAIL])
+        source = cdb.CHAT_SOURCE.read_text(encoding="utf-8")
+        self.assertEqual(statuses(cdb.check_chat_source(source)), [cdb.PASS])
 
     def test_pre_fix_answers_fail(self) -> None:
         for answer in (self.CASE_CARD, self.REFUSAL):
-            self.assertEqual(cdb.check_law_answer("case page", 1, answer, 40).status, cdb.FAIL)
+            self.assertEqual(cdb.check_law_answer("case page", 1, answer, 5).status, cdb.FAIL)
 
     def test_each_requirement_is_checked(self) -> None:
         cases = {

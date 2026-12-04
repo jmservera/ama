@@ -42,6 +42,7 @@ from zava_forward.core import (
     agent_diagnostics,
     chat_demo_meter,
     gap_check,
+    projection,
     task_contracts,
     telemetry,
 )
@@ -1404,7 +1405,7 @@ class ChatPanel:
         _annotate_user(user)
         _annotate_conversation(tid)
         try:
-            with ExitStack() as trace_scope:
+            with ExitStack() as trace_scope, projection.out_of_scope_memo():
                 reply = self._ask(
                     user, tid, question, receipt, skill=skill, trace_scope=trace_scope
                 )
@@ -1889,6 +1890,8 @@ class ChatPanel:
                 receipt["provider_outcome"] = "provider-unavailable"
                 replies = [(None, "", system)]
                 kind, text = "fallback", FALLBACK
+            # The recheck reads current data, so the screening shared before the call is dropped.
+            projection.reset_out_of_scope_memo()
             current = iso.current_user(user)
             store.chat_resume(current, tid)
             current_ctx = iso.case_context(current, case_id) if case_id else None

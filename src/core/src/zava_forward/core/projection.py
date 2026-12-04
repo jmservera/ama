@@ -21,7 +21,9 @@ need see a "held" marker in place of staff-written notes and contact outcomes.
 import os
 import re
 import unicodedata
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
+from contextlib import contextmanager
+from contextvars import ContextVar
 from copy import deepcopy
 from typing import Any
 
@@ -533,9 +535,41 @@ def project_case_visibility(
     return None
 
 
-def out_of_scope_values(
-    store: Any, user: Mapping[str, Any] | None
-) -> dict[str, frozenset[str]]:
+_OUT_OF_SCOPE_MEMO: ContextVar[dict[tuple[int, str, str], dict[str, frozenset[str]]] | None] = (
+    ContextVar("out_of_scope_memo", default=None)
+)
+
+
+@contextmanager
+def out_of_scope_memo() -> Iterator[None]:
+    """Share one all-case screening between the checks of a single request phase.
+
+    The memo is bound to the calling context and keyed by store, email and role. Call
+    `reset_out_of_scope_memo` where fresh data must be read, such as after a model call."""
+    token = _OUT_OF_SCOPE_MEMO.set({})
+    try:
+        yield
+    finally:
+        _OUT_OF_SCOPE_MEMO.reset(token)
+
+
+def reset_out_of_scope_memo() -> None:
+    memo = _OUT_OF_SCOPE_MEMO.get()
+    if memo is not None:
+        memo.clear()
+
+
+def out_of_scope_values(store: Any, user: Mapping[str, Any] | None) -> dict[str, frozenset[str]]:
+    memo = _OUT_OF_SCOPE_MEMO.get()
+    if memo is None or user is None:
+        return _out_of_scope_values(store, user)
+    key = (id(store), str(user.get("email") or "").lower(), str(user.get("role") or ""))
+    if key not in memo:
+        memo[key] = _out_of_scope_values(store, user)
+    return memo[key]
+
+
+def _out_of_scope_values(store: Any, user: Mapping[str, Any] | None) -> dict[str, frozenset[str]]:
     """Normalized sensitive values of every case, by case id, as `withheld_scope_values` screens them.
 
     The values depend on the user and the stored cases, not on the scope, so a caller that checks

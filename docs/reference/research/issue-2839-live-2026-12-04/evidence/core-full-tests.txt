@@ -1,0 +1,4 @@
+Ran 4648 tests in 1441.113s
+FAILED (failures=47, errors=22, skipped=433, expected failures=1)
+Failing groups, all outside this change: test_device_registry_azure and test_telemetry (missing opentelemetry exporter package in this environment), test_discovery_assistant_demo (fails identically at HEAD). Two groups in test_reference_grounding failed on the first run because they patched the single-provision read; they were updated to patch the batched read and pass (43 tests OK).
+Targeted after fix: api test_chat_panel, test_reference_read_telemetry, test_chat_isolation: 125 tests OK (1 skipped). core test_awaabs_law_answer_2828 + test_reference_grounding: 55 tests OK. scripts/demo test_check_demo_baseline: 33 tests OK. mypy src/core: 3 errors, all in untouched files or missing packages.
