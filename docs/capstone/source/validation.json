@@ -1,16 +1,16 @@
 {
-  "source_as_of": "2026-12-03",
-  "status": "local-package-and-native-render-verified",
+  "source_as_of": "2026-12-04",
+  "status": "local-package-verified-prior-native-render-retained",
   "revision": "Pages in speaking order: pages 1 to 30 are the pitch (context and stakes, options to recommendation, demo, risks, cost and close), pages 31 to 33 are additional content, then the question index and appendix; 40-minute interview plan with about 21:30 of content, a 0:30 buffer and 18:00 for questions; objective, forecast and target path labelled; deployed models named; earned autonomy; cost by service; a pilot proposal for the panel to confirm; 65 pages",
-  "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements.",
+  "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements. Collaboration metadata removed on 4 December. The native-render block below is historical evidence for the pre-cleanup package, not a fresh render of the sanitized delivery. All slide, note and media bytes remain unchanged.",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
     "slides": 65,
     "nonempty_notes": 65,
     "navigation_actions": 120,
-    "package_members": 353,
-    "baseline_members": 293,
+    "package_members": 352,
+    "baseline_members": 292,
     "added_media_parts": [
       "ppt/media/icon-assessment.png",
       "ppt/media/icon-building-bank.png",
@@ -509,10 +509,10 @@
       43
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40",
-    "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
+    "candidate_sha256": "f1c69da390da5d7f245400bf0281df8a32718fbf8fb5716960c4daf084899663",
+    "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "30acb917f13cde5e06950e0e2bb57d39b9e44f86a4ef42b84de300ea21534cff",
+    "manifest_sha256": "1a5f97bc878e0bde93d9e63ef8c8d8c424ecfc2b9240fab6ef304f95a0f97f47",
     "asset_catalog_sha256": "5538cabb09b5b973551d1e28dada85d624bd4f2cf918da0ae9649b3f9f51d253",
     "builder_sha256": "bec2c2275d0863ed6138c99e2bc574320c5a4f5997acd8bf9cc63ed9a3a3c5fd",
     "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
@@ -533,12 +533,13 @@
     "visual_review": "The reordered deck was rendered natively; pages 1 to 34 were listed in order and the changed and moved pages were inspected individually after the final build, and the native audit found no new text-fit flag. Not projector, keyboard, screen-reader or accessibility acceptance.",
     "internal_pdf_jumps": 120,
     "all_pdf_jump_destinations_match_pptx": true,
-    "human_acceptance": false
+    "human_acceptance": false,
+    "scope": "Historical 3 December render of candidate_sha256; unchanged PDF retained. No new native-render or accessibility acceptance on 4 December."
   },
   "pitch": {
     "runbook_sha256": "14a18b1c95b8958d6029f497b239c0e8a3c742708c52b50cab3db26321e27305",
-    "script_sha256": "72f80114e0c2c2c8cb5ab82024ef45c032abe6fcbb99dc8badcf7f4f6583bf50",
-    "question_bank_sha256": "6758aae082f5e58694715d3226de979202b88b64426814c5293f54089bcc84da",
+    "script_sha256": "0add00528fcaab8c33c1b24e1d2e31dc5cfae562aeb681e659074de488e14f2d",
+    "question_bank_sha256": "03b93fa0a535f2fede8eea6535a4cbaa30fbff8827843b0be13a18630cfd0801",
     "route_name": "Pitch",
     "physical_pages": [
       1,
@@ -580,12 +581,20 @@
   },
   "checks": {
     "python_presentation_regressions": {
-      "passed": 33,
-      "subtests_passed": 157,
+      "passed": 34,
       "failures": 0,
+      "errors": 0,
       "skipped": 0
     },
     "powershell_guards": "Build/Verify; Test-DeckInsertion (route/GBP/navigation/mutation); Test-CostStatus; Test-NativeShapes (32); Test-SourceHashes",
-    "documentation": "Relative-link and diff review; no repository-wide documentation build exists."
-  }
+    "documentation": "Changed JSON parsed; 30 relative paths/anchors checked; staged and unstaged diff --check passed. No repository-wide documentation build exists.",
+    "collaboration_metadata": {
+      "packages_checked": 5,
+      "history_parts_or_references": 0,
+      "unchanged_slides_notes_media": true,
+      "sanitizer_tests_passed": 2
+    },
+    "lint": "Both new helpers pass ruff check and format. The existing presentation test module retains four identical baseline lint findings; no introduced findings."
+  },
+  "privacy_cleanup_receipt": "../../reference/resources/disclosure-cleanup-2026-12-04.json"
 }

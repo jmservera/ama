@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-12-02
+ms.date: 2026-12-04
 ms.topic: overview
 ---
 
@@ -20,6 +20,19 @@ Topic hubs work like the Maps of Content used in personal knowledge
 management: short pages that point to clusters of related material.
 
 ## How to Use This Knowledge Base
+
+The 4 December owner-approved disclosure cleanup removes personal SME routing
+from the discovery brief and September research's public derivative, replaces
+the Industry Hub note with public comparator sources, and removes internal
+provenance from the Tokenomics note. Per-home geography inputs are no longer
+tracked publicly; their aggregate summaries and attribution remain. Selected
+PPTX packages have sanitized collaboration metadata, and the 28 November
+deployment export is now a labelled public configuration projection.
+Original research and selected inputs were verified against the owner's
+private backup. This changes current files, not Git history or published
+`main` before review and merge.
+The [cleanup receipt](./resources/disclosure-cleanup-2026-12-04.json) records
+original hashes, private restore readback and package-content comparisons.
 
 The [1 December staff-grounding follow-up](research/company/agent-request-challenge.md#staff-reference-grounding-follow-up-2026-12-01)
 connects staff prompts to bounded versioned LawStore references and the
@@ -1835,7 +1848,7 @@ or infra acceptance claimed.
 | Trace the paper's table-flow and exploratory first-pass revision | [Table flow and developmental revision](../capstone/thought-leadership/everything-but-the-software/README.md#table-flow-and-developmental-revision-25-october) | Unchanged title/subtitle; nearby table placement, operational-failure bridge, unresolved H4/H7 definitions and owner-selected exploratory framing; no private-tag amendment or new empirical evidence |
 | Trace the broader motivation for the paper's steering hypothesis | [Repository-context revision](../capstone/thought-leadership/everything-but-the-software/README.md#repository-context-and-hypothesis-revision-25-october) | Pinned Aithena, Squad and PhotoCraft observations, dated tracker counts, menu-versus-behaviour distinction and retained counter-evidence; purposive context, not comparative framework results, measured decay or proof of human necessity |
 | [Loop Goal Designer Prompt](./method/loop-goal-designer-prompt.md) | [Project Memory](./memory.md) |
-| Find proven use cases, customer evidence or reusable solutions | [Microsoft Industry Hub](./resources/microsoft-industry-hub.md) | [Case Study 48 Addendum](../case_study_48_addendum.md) |
+| Find public comparator evidence and its limits | [Public housing and nonprofit customer stories](./resources/microsoft-industry-hub.md) | [Case Study 48 Addendum](../case_study_48_addendum.md) |
 | Prepare for questions on AI cost, Tokenomics or cost per outcome | [AI Tokenomics](./resources/ai-tokenomics.md) | [Tokenomics pitch brief](../capstone/history/tokenomics-pitch-brief.md), [BRD AI economics](../brds/agentic-retrofit-programme-brd.md#ai-consumption-economics-tokenomics) (NFR-012, FR-052, OD-51), PRD NFR-017 and FR-061, [ADR 0001 cost model](../adrs/0001-azure-architecture.md#operational-targets-and-cost-model) and the [Capstone Assessment Guide](./method/ama-capstone-assessment-guide.md) criteria A5, A6, B7 |
 
 ## Catalog
@@ -2330,8 +2343,8 @@ official links for every snapshot. Check it before relying on any file below.
 
 | Document | Summary | Updated |
 | --- | --- | --- |
-| [Microsoft Industry Hub](./resources/microsoft-industry-hub.md) | Internal hub entry points, nonprofit hero use cases, patterns mapped to each Zava Forward agent, customer evidence and lessons | 2026-09-25 |
-| [AI Tokenomics](./resources/ai-tokenomics.md) | Public Tokenomics framing, dated model/metering observations and accepted-outcome gaps. Includes [27 November full Azure planning and protected AI pools](./resources/ai-tokenomics.md#full-azure-planning-and-protected-ai-pools-2026-11-27): persistent charges, explicit platform assumptions/allowances, nano/global versus mini/regional prices, proposed isolated class budgets and source-versus-live limits. The 18 November synthetic batch supersedes the dated 17 November "not run" state; actual billing, accepted-outcome cost and operational acceptance remain unproved. No internal Microsoft material is quoted | 2026-11-27 |
+| [Public comparator evidence](./resources/microsoft-industry-hub.md) | Public Microsoft customer stories for housing and nonprofits, retrieved 4 December, with applicability limits; replaces internal preparation material | 2026-12-04 |
+| [AI Tokenomics](./resources/ai-tokenomics.md) | Public Tokenomics framing, dated model/metering observations and accepted-outcome gaps. Includes [27 November full Azure planning and protected AI pools](./resources/ai-tokenomics.md#full-azure-planning-and-protected-ai-pools-2026-11-27): persistent charges, explicit platform assumptions/allowances, nano/global versus mini/regional prices, proposed isolated class budgets and source-versus-live limits. The 18 November synthetic batch supersedes the dated 17 November "not run" state; actual billing, accepted-outcome cost and operational acceptance remain unproved. Internal-source and meeting provenance removed on 4 December | 2026-12-04 |
 
 ### Method and Memory
 

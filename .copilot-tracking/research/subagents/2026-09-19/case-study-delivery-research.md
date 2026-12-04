@@ -9,6 +9,10 @@ inputs still explicitly unknown.
 
 Research date: 2026-09-19.
 
+Public derivative, 2026-12-04: personal SME-routing details were removed.
+The original is retained in the owner-approved private backup; the research
+findings and original planning status are otherwise unchanged.
+
 Scope: 2026-09-19 is planning day zero. A fixed 85-calendar-day engagement
 runs from 2026-09-20 through 2026-12-13 inclusive. Substantive delivery uses
 11 focused weekly sessions ending 2026-12-05. The final 2026-12-06 through
@@ -248,13 +252,10 @@ requires explicit synthetic identifiers, no real names or addresses,
 `is_synthetic=true`, separate ground truth and no mixing with real data
 (`.github/agents/data-performance-lead.agent.md:60-79`).
 
-SME routing should remain small and opt-in. The cohort map suggests Martin
-Pockl for Data/Fabric, Graham Hosking for Copilot Studio/multi-agent boundaries,
-Niels Roos for applied AI prototyping, and Dominik Zemp or Michal Furmankiewicz
-for architecture/security or AI application review
-(`support/cohort.md:13-22`, `support/cohort.md:44-51`). Confidence describes
-evidence strength, not proficiency, and every entry requires human confirmation
-(`support/cohort.md:64-79`).
+SME routing should remain small and opt-in. Seek data-platform, integration,
+applied-AI and architecture/security reviewers through the accountable roles.
+Confirm each reviewer's scope and availability; no appointment or endorsement
+is established by this research.
 
 ## Recommended architecture package
 

@@ -1,7 +1,7 @@
 ---
 title: Data Dictionary - Retrofit Synthetic Evidence Pack
 description: Field definitions, keys, allowed values and record-keeping notes for the Zava Forward year-one synthetic evidence pack
-ms.date: 2026-11-03
+ms.date: 2026-12-04
 ms.topic: reference
 ---
 
@@ -258,6 +258,10 @@ Juan Manuel Servera retains interpretation/approval; real owners and sources
 remain a gap before operational reliance.
 
 ### Private stock geography register
+
+The address-bearing and per-home payloads are not distributed in the public
+checkout as of 2026-12-04. The [input README](../../../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt)
+records private restoration and the aggregate files retained publicly.
 
 `private-north-east-stock-register.csv` holds one row per synthetic home
 (`SYN-NE-nnnnnn`). `map_address`, `postcode`, `latitude`, `longitude`,

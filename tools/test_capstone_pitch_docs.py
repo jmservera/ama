@@ -35,6 +35,26 @@ def pitch_documents() -> list[Path]:
 
 
 class CapstonePitchDocsTest(unittest.TestCase):
+    def test_public_decks_have_no_collaboration_history(self) -> None:
+        import zipfile
+
+        retained = ROOT / ".copilot-tracking/ppt/2026-10-24/cowork-cost-recovery/slide-deck"
+        paths = [
+            CAPSTONE / "deck/zava-forward.pptx",
+            CAPSTONE / "source/baseline.pptx",
+            CAPSTONE / "history/cowork-main-presentation/native-recovery/baseline/original.pptx",
+            retained / "original.pptx",
+            retained / "zava-forward-cowork-v2-draft.pptx",
+        ]
+        for path in paths:
+            with self.subTest(path=path), zipfile.ZipFile(path) as archive:
+                self.assertFalse(
+                    any(n.startswith("ppt/changesInfos/") for n in archive.namelist())
+                )
+                for name in archive.namelist():
+                    if name.endswith(".rels") or name == "[Content_Types].xml":
+                        self.assertNotIn(b"changesInfo", archive.read(name))
+
     def test_persona_page_uses_pictures_and_stays_light(self) -> None:
         from pptx import Presentation
 

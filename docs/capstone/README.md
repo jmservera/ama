@@ -1,7 +1,7 @@
 ---
 title: Capstone Working Set
 description: Current presentation, reproducible sources, pitch, demo and rubric inputs
-ms.date: 2026-12-03
+ms.date: 2026-12-04
 ms.topic: how-to
 ---
 
@@ -89,6 +89,11 @@ breadth, trigger mode and accepted live behaviour remain distinct.
 No faster retrofit, grant award or resident saving is claimed.
 
 ## What To Keep
+
+The [4 December metadata cleanup](./source/README.md#public-package-metadata-cleanup-4-december-2026)
+repins a sanitized baseline and removes collaborator-history metadata from
+the delivery and selected retained packages. Presentation content is unchanged;
+the original inputs remain in the verified private backup.
 
 Keep the complete source package and its builder dependencies. The JSON covers
 all 65 slide records and notes; the pinned 54-slide native baseline owns unchanged

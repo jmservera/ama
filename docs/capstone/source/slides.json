@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "baseline": "baseline.pptx",
-  "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
+  "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
   "assets": "assets/catalog.json",
   "slide_count": 65,
   "insertion": {

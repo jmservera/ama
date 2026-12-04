@@ -1,17 +1,11 @@
 ---
 title: AI Tokenomics (Total Cost of AI and Value Realised)
-description: What the mentor clue on Tokenomics points to, the public Tokenomics Foundation framing, how it maps to the capstone rubric and the Zava Forward evidence, and what remains unmeasured
-ms.date: 2026-11-27
+description: Public Tokenomics framing, its capstone and Zava Forward evidence mapping, and the remaining measurement gaps
+ms.date: 2026-12-04
 ms.topic: reference
 ---
 
 ## Purpose
-
-On 2026-10-22 a mentor mentioned Tokenomics during the mentor progress review.
-The owner reported this as a clue about what the capstone panel will probe. The
-mentor's exact words are not in the repository, so the link between the remark
-and the sources below is an owner-reported inference, not a recorded finding.
-Ask the mentor to confirm what they meant before the final deck is frozen.
 
 This page records the retrieved external framing, maps it to the
 [Capstone Assessment Guide](../method/ama-capstone-assessment-guide.md) and to
@@ -19,15 +13,15 @@ what Zava Forward can already show, and names the gaps. It is a resource
 pointer with retrieved findings, not regulatory evidence, a company fact or a
 validated benefit.
 
+The 4 December public revision removes internal-source and meeting provenance.
+Public-source findings, dated measurements and financial caveats remain.
+
 ## Access and Retrieval
 
 | Item | Detail |
 | --- | --- |
 | Public source | [Tokenomics Foundation](https://www.tokeneconomics.com/), pages on the definition, Total Cost of AI and projects; retrieved 2026-10-22 |
 | Source status | Draft working-group output. The definition is labelled draft v0.5.2, dated 2026-09-01. The Foundation runs alongside the FinOps Foundation. Treat every item as an emerging practice, not an accepted standard |
-| Internal pointer | A Microsoft internal slide deck, "FinOps for AI & Tokenomics on Microsoft" (Ali Mazaheri and Patrick Vangoedsenhoven, modified 2026-10-22), found through WorkIQ. Internal Microsoft material: paraphrase, do not quote or show it to a customer or panel |
-| Not confirmed | That this deck, or any named speaker, is the source of the mentor's remark. A WorkIQ check found no evidence that the deck itself was presented on 2026-10-22, only a same-day team meeting that discussed AI spend, model selection and prompt return on investment |
-| Foundation events | The site lists a Tokenomics event on 22 to 23 October 2026; the relationship to the mentor's remark is unknown |
 
 ## What Tokenomics Says (Public Framing)
 
@@ -44,15 +38,6 @@ Evidence class: community and practitioner framing, draft.
 | Big-T notation | Big-O for AI consumption: T(1) cache or precompute, T(log n) filter before inference, T(n) one call per request, T(n.k) k hidden calls per request, T(n.k.a) agent depth multiplies calls, T(infinity) loops with no termination. Remedies: cache, filter, trim, bound depth, add budgets, hard termination | Projects page, release due December 2026 |
 | Seven-layer stack | What AI costs is decided in the lower layers; how much is spent is decided in the upper ones | Projects page |
 | Gateway and routing | A gateway holds policy, observability and failover; routing is one decision inside it | Episode 17 |
-
-The internal Microsoft deck, paraphrased, adds three practical points. First,
-choose the denominator deliberately: cost per token suits infrastructure, cost
-per agent run suits workflows and cost per business outcome is the finance
-metric. Second, time saved is not value until it is booked somewhere. Third,
-change one lever (routing, caching, context), measure again and keep or revert,
-so that cost per acceptable outcome improves, not only the average token price.
-Also treat gateway token limits as operational guardrails and billing records as
-the financial source of truth.
 
 ## Why It Matters for the Capstone
 
@@ -550,6 +535,5 @@ preserves earlier options, not the current deck or a rehearsed script.
 
 * Tokenomics definition moves beyond draft v0.5.2, or the Big-T notation
   release (December 2026) changes the notation.
-* The mentor clarifies what they meant.
 * A deployed run produces a measured token total tied to accepted outcomes.
 * A regional price for the deployed model is retrieved and dated.

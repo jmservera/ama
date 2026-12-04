@@ -2,7 +2,7 @@
 title: Retrofit Flow and Constraint Discovery Brief
 description: Proposed evidence, team and bounded assistant requirements for identifying retrofit delivery constraints
 author: AMA Research Team
-ms.date: 2026-11-15
+ms.date: 2026-12-04
 ms.topic: concept
 ---
 
@@ -184,22 +184,14 @@ decision.
 
 ## Technical SME Routing
 
-The cohort map can help route technical questions, but it does not establish
-availability, project ownership or endorsement.
+Technical questions need data-platform, integration and bounded-agent
+expertise. The relevant control owners should nominate reviewers and confirm
+their scope and availability before involving them. No individual appointment
+or endorsement is implied.
 
-| Person | Suggested contribution | Evidence basis | Evidence confidence |
-| --- | --- | --- | --- |
-| Martin Pöckl | Data and AI platform options, including Microsoft Fabric for governed event data and reporting | Self-described Data and AI and Microsoft Fabric expertise in the cohort Loop | High |
-| Graham Hosking | Copilot Studio, Microsoft 365 integration and multi-agent architecture boundaries | Profile and work evidence recorded in the cohort map | High |
-| Niels Roos | Applied AI prototyping and comparison of bounded agent patterns | Customer and work evidence recorded in the cohort map | High |
-
-Confidence describes the strength of the routing evidence, not proficiency or
-performance. Ask each person to confirm or narrow the suggested contribution
-before involving them.
-
-The current cohort evidence does not identify a confirmed housing-retrofit,
-PAS 2035, resident-research or housing-contract specialist. Zava North Homes
-should nominate those experts from its own competent and accountable roles.
+Zava North Homes should also nominate housing-retrofit, PAS 2035,
+resident-research and housing-contract specialists from its competent and
+accountable roles.
 
 ## Proposed Assistant Concept
 

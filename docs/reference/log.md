@@ -16334,3 +16334,13 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue 2781 cohort note](./research/2026-12-03-issue-2781-cohort-live.md): store probe, three causes of the misread, the 0355 control apply and a per-criterion table.
 * Updated the index.
+
+## [2026-12-04] restructure | Owner-approved disclosure cleanup D01-D08
+
+* Removed personal SME-routing details from the [discovery brief](../../docs/brds/retrofit-flow-discovery-brief.md) and labelled the September research's public derivative. Role responsibilities, original outcomes and case evidence remain.
+* Replaced the [Industry Hub note](./resources/microsoft-industry-hub.md) with public-source-only comparator evidence. Removed internal-source and meeting provenance from [AI Tokenomics](./resources/ai-tokenomics.md), retaining public economics and measurement caveats.
+* Stopped public tracking of five address-bearing/per-home geography inputs. Existing working copies remain ignored; the [input README](../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt) explains private restoration. Reviewed and retained the two aggregate CSVs, three aggregate JSON files and source attribution.
+* Sanitized collaboration-history metadata in five PPTX packages and repinned the current baseline. The [source guide](../capstone/source/README.md#public-package-metadata-cleanup-4-december-2026) distinguishes sanitized inputs from original hashes and the historical native render.
+* Labelled the [28 November deployment configuration projection](./research/issue-108-live-20261128-2026-11-28/deployments.json) and removed account attribution and unrelated resource fields without changing the observation or prior criterion results.
+* Verified original-byte custody and temporary restore readback against the owner-confirmed private backup. No additional backup, Git-history rewrite or visibility change was made. The cohort deletion is already on this branch; published-main removal remains pending owner review. The owner requested no commit, push or PR yet.
+* Recorded the [value-free cleanup receipt](./resources/disclosure-cleanup-2026-12-04.json). It identifies the current delivery's separate pre-cleanup Git revision rather than claiming that newer package is an exact match to the private backup.

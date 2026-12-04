@@ -1,8 +1,8 @@
-PRIVATE REPOSITORY DATA - DO NOT PUBLISH OR MAKE THE REPOSITORY PUBLIC
+# DISCLAIMER - FICTIONAL DATA WITH ACTUAL ADDRESSES
 
 This dataset contains real OpenStreetMap address details combined with
-fictional property, tenure and condition attributes. Keep it only in the
-private repository; do not publish or expose it externally.
+fictional property, tenure and condition attributes. These homes are synthetic
+and they exist for demo purposes solely.
 
 Purpose
 This folder extends the Zava Forward synthetic example with a 60,000-row full-stock scenario and a map-ready address overlay. The existing one-year operational CSVs in the repository were not changed and are intentionally not joined to real addresses in this file.
