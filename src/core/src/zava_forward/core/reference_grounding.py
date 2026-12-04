@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections.abc import Callable, Mapping
 from datetime import UTC, date, datetime
 from typing import Any, Protocol
@@ -15,6 +16,20 @@ VERSION = "reference-grounding-2026-12-01.1"
 MAX_REFERENCES = 3
 MAX_CONTEXT_CHARS = 6000
 MAX_EXCERPT_CHARS = 700
+LAW_EXCERPT_CHARS = 1200
+LAW_SOURCES = ("awaabs-law-regulations-2025", "awaabs-law-phase-1-guidance-2025")
+# Added to the search text of an Awaab's Law requirements question so the passages that state
+# the timescales rank first; it only widens retrieval and adds no wording to any answer.
+LAW_QUERY_TERMS = (
+    "investigate significant hazard emergency hazard working days 24 hours safety work"
+)
+TIMESCALE = re.compile(r"\b\d+\s+(?:working\s+)?(?:days?|hours?)\b", re.I)
+_LAW_NAME = re.compile(r"awaab|hazards? in social housing|damp\s+(?:and|&)\s+mou?ld", re.I)
+_LAW_ASK = re.compile(
+    r"\b(?:requires?|required|requirements?|timescales?|time\s*frames?|deadlines?|how\s+long|"
+    r"how\s+quickly|within\s+how\s+many)\b",
+    re.I,
+)
 NOTICE = (
     "Reference copies only; current legal applicability is not verified. "
     "A named legal, compliance or professional owner must review consequential use."
@@ -112,6 +127,35 @@ def source_text(source: Mapping[str, Any]) -> str:
     return canonical(source)
 
 
+def law_requirements_question(question: str) -> bool:
+    """A question asking what Awaab's Law (or its damp and mould duties) requires or by when."""
+    return bool(_LAW_NAME.search(question) and _LAW_ASK.search(question))
+
+
+def timescale_markers(text: str) -> set[str]:
+    return {re.sub(r"\s+", " ", m.group(0).lower()) for m in TIMESCALE.finditer(text)}
+
+
+def excerpt_window(text: str, width: int) -> str:
+    """The width-character window of text that states the most distinct timescales.
+
+    Starts at a line boundary so a sentence is not cut at its front; text with no timescale
+    keeps its opening.
+    """
+    if len(text) <= width:
+        return text
+    hits = [(m.start(), re.sub(r"\s+", " ", m.group(0).lower())) for m in TIMESCALE.finditer(text)]
+    if not hits:
+        return text[:width]
+    best, best_count = 0, -1
+    for start, _ in hits:
+        begin = text.rfind("\n", 0, start) + 1
+        count = len({m for pos, m in hits if begin <= pos < begin + width})
+        if count > best_count:
+            best, best_count = begin, count
+    return text[best : best + width]
+
+
 def citation_sources(bundle: Mapping[str, Any]) -> dict[str, str]:
     return {
         "reference/status": canonical({k: v for k, v in bundle.items() if k != "sources"}),
@@ -162,13 +206,18 @@ class ReferenceGrounding:
             return bundle
         topic, allowed = TOPICS[capability]
         # Queries remain inside the law-store index; no remote search or case data is used.
-        found = self.law.search(
-            question[:500] if question.strip() else topic, limit=30, source_ids=allowed
-        )
+        law_intent = law_requirements_question(question)
+        text_query = question[:500] if question.strip() else topic
+        if law_intent:
+            text_query = f"{question[:400]} {LAW_QUERY_TERMS}"
+            # The duties live in the regulations and Phase 1 guidance whichever specialist is asked.
+            allowed = LAW_SOURCES
+        found = self.law.search(text_query, limit=30, source_ids=allowed)
         bundle["gaps"] = [str(g["reason"])[:240] for g in found["no_source_held"][:4]]
         today = self.clock().date().isoformat()
         seen: set[str] = set()
         excluded = 0
+        width = LAW_EXCERPT_CHARS if law_intent else MAX_EXCERPT_CHARS
         for result in found["results"]:
             if len(bundle["sources"]) >= MAX_REFERENCES:
                 break
@@ -209,8 +258,8 @@ class ReferenceGrounding:
                 official_url=url,
                 link="/api/law/provisions/" + quote(source["id"], safe=""),
                 content_hash=source["hash"],
-                text=text[:MAX_EXCERPT_CHARS],
-                excerpt_truncated=len(text) > MAX_EXCERPT_CHARS,
+                text=excerpt_window(text, width) if law_intent else text[:width],
+                excerpt_truncated=len(text) > width,
                 currentness="Dated reference; live amendments and applicability not verified.",
             )
             # Public documents may themselves contain contact details; these do not widen a task.

@@ -1,0 +1,61 @@
+[
+ {
+  "entry": "case",
+  "tid": "CT-ff9799051018452c",
+  "status": 200,
+  "secs": 88.0,
+  "kind": "answer",
+  "origin": "decision_rule",
+  "calls": 1,
+  "tokens": 3338,
+  "cites": [
+   "ZF-2025-0031/owner",
+   "reference/awaabs-law-phase-1-guidance-2025@v1#0061",
+   "reference/awaabs-law-regulations-2025@v2#0018",
+   "reference/safety-and-quality-standard-2024@v1#0005"
+  ],
+  "reply": "No missing item is recorded on this case card.\nItems not shown on the card are not known to this chat. Ask Aadi Kapoor, who owns this case.\nThis answer comes from the recorded case rules because the generative draft included wording that no cited source supports. No record was changed. A person decides next steps.\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.",
+  "keys": [
+   "answer_origin",
+   "answer_source",
+   "answer_source_label",
+   "citations",
+   "consumption",
+   "context",
+   "kind",
+   "label",
+   "model",
+   "reply",
+   "routing",
+   "skill",
+   "workflow_only"
+  ]
+ },
+ {
+  "entry": "home",
+  "tid": "CT-f0e2bba1daba48f3",
+  "status": 200,
+  "secs": 20.1,
+  "kind": "fallback",
+  "origin": "workflow_message",
+  "calls": 1,
+  "tokens": null,
+  "cites": [],
+  "reply": "The assistant is not available right now. Continue with the ordinary case workflow; nothing is lost and nothing has been changed.",
+  "keys": [
+   "answer_origin",
+   "answer_source",
+   "answer_source_label",
+   "citations",
+   "consumption",
+   "context",
+   "kind",
+   "label",
+   "model",
+   "reply",
+   "routing",
+   "skill",
+   "workflow_only"
+  ]
+ }
+]

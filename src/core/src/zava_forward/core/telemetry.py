@@ -479,7 +479,7 @@ def _raising_frame(exc: BaseException) -> str:
 
 _GENERATIVE = {"ai", "generative-grounded", "generative_model"}
 _DECISION_MODEL = {"decision-gap-check", "decision_model"}
-_DECISION_RULE = {"decision-rules", "decision-rules-fallback", "decision_rule"}
+_DECISION_RULE = {"decision-rules", "decision-rules-fallback", "reference-rules", "decision_rule"}
 
 
 def model_kind(source: object) -> str:

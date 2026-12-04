@@ -68,6 +68,10 @@ If the model call is not admitted, use the prepared result and say it is recorde
 
 Live reading of 2026-12-04 (see the [second live note](../../reference/research/issue-2781-live-2026-12-04-r2.md)): the Decision model is non-deterministic in practice and often returns 429. A full read of the two seeded files gave EPC uncertain, Survey and Design not above "likely present". The abstain path was seen live three times (`abstained`, `rate-limited`, all four items not checked, manual route). A partial read, where one readable file got a 429, used to report Survey and Consent "likely missing" from the EPC file alone; the check now reports `incomplete` and never calls an item missing when a readable file went unanswered. Do not promise the Design and Consent result live. Run the gap check at preflight, and if the answer is partial or abstained, show the dated prepared result and say so.
 
+### Awaab's Law answer expected output
+
+Asked as `What does Awaab's Law require for damp and mould?` with skill quality-evidence, on the ZF-2025-0031 case page and on the home page, the answer must state 24 hours, 10 working days and 5 working days, cite an Awaab's Law provision, make one model call and pass the source check. Each answer shows its conversation id (`CT-` and hex) in the usage line, so the Foundry conversation can be found by id. `python3 scripts/demo/check_demo_baseline.py --with-model-call` asks the question 3 times from each entry and reports FAIL for any run that misses a requirement. Fallback: when the model is held or its draft fails the source check, the answer is quoted from the saved provisions with `Model calls: 0`; it is a rules answer, not a pass of this check. Evidence is in the [2828 research note](../../reference/research/issue-2828-live-2026-12-04.md).
+
 ## ZF-2025-0029 resident choices
 
 The adjacent Flat 1, not Kevin Bell's flat. Resident showcase, Resident choices panel.

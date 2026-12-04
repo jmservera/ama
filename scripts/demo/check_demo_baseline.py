@@ -5,7 +5,8 @@ ZF-2025-0029, sensors, AI, the wow figure and displayed time-dependent values. E
 every required check passes. FAIL means a value was read and differs from the baseline; BLOCKED means
 the value cannot be read from here; NOT RUN means the check was switched off.
 
-Reads only: az show/list calls (through tools/demo_preflight.py) and HTTP GET on the staff API after a
+Reads only, except under --with-model-call, which also asks the Awaab's Law question on the case
+page and the home page (3 runs each, one model call per run; issue 2828). Reads: az show/list calls (through tools/demo_preflight.py) and HTTP GET on the staff API after a
 sign-in with the owner's test user. Sign-in values are read from the home files at run time and never
 printed. Output carries case ids, counts and states only.
 
@@ -22,6 +23,7 @@ import importlib.util
 import json
 import subprocess
 import sys
+import time
 from collections import Counter
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -93,6 +95,13 @@ WEB = Path(__file__).resolve().parents[2] / "src/api/src/zava_forward/api/web"
 GAP_PRESENT, GAP_MISSING = ("EPC", "Survey"), ("Design", "Consent")
 
 Getter = Callable[[str], Any]
+# Issue 2828: the question the demo asks on the case page and on the home page, and the three
+# timescales its answer must state, each next to a cited Awaab's Law provision.
+LAW_QUESTION = "What does Awaab's Law require for damp and mould?"
+LAW_TIMESCALES = ("24 hours", "10 working days", "5 working days")
+LAW_ENTRIES = (("case page", FLAGSHIP), ("home page", ""))
+LAW_RUNS = 3
+Asker = Callable[[str, str], tuple[dict[str, Any], float]]
 
 # Issue 2831: the Overview map route to the flagship flat and the map/list count rule.
 MAP_AREA = "Newcastle upon Tyne"
@@ -122,6 +131,10 @@ class StaffReader:
     def __init__(self, request_context: Any, base_url: str, page: Any = None) -> None:
         self._ctx, self._base, self.page = request_context, base_url.rstrip("/"), page
 
+    @property
+    def context(self) -> Any:
+        return self._ctx
+
     def request(self, method: str, path: str) -> Any:
         if method.upper() != "GET":
             raise ReadOnlyViolation(method)
@@ -150,6 +163,42 @@ class StaffReader:
         if not resp.ok:
             raise RuntimeError(f"HTTP {resp.status} for {path.split('?')[0]}")
         return resp.json()
+
+
+class ModelAsker:
+    """Opt-in chat caller for --with-model-call: creates a thread and asks one question.
+
+    The only POST in this script. StaffReader stays GET-only; this class runs only when the
+    operator passes --with-model-call, because each ask spends one model call.
+    """
+
+    def __init__(self, request_context: Any, base_url: str) -> None:
+        self._ctx, self._base = request_context, base_url.rstrip("/")
+
+    def _post(self, path: str, body: dict[str, Any]) -> Any:
+        resp = self._ctx.post(
+            self._base + path,
+            data=json.dumps(body),
+            timeout=180_000,
+            headers={
+                "Content-Type": "application/json",
+                "Origin": self._base,
+                "Referer": self._base + "/app",
+                "X-ZF-CSRF": "1",
+            },
+        )
+        if not resp.ok:
+            raise RuntimeError(f"HTTP {resp.status} for {path.split('?')[0]}")
+        return resp.json()
+
+    def ask(self, case_id: str, question: str) -> tuple[dict[str, Any], float]:
+        thread = self._post("/api/chat/threads", {"case_id": case_id})
+        started = time.monotonic()
+        answer = self._post(
+            f"/api/chat/threads/{thread['id']}/ask",
+            {"content": question, "skill": "quality-evidence"},
+        )
+        return answer, time.monotonic() - started
 
 
 def _c(area: str, name: str, ok: bool, detail: str, required: bool = True) -> Check:
@@ -484,6 +533,58 @@ def check_ai(
     return out
 
 
+def check_law_answer(entry: str, run: int, answer: dict[str, Any], seconds: float) -> Check:
+    """One live Awaab's Law answer: one model call, a source-checked answer, three cited timescales."""
+    name = f"Awaab's Law answer, {entry}, run {run}"
+    consumption = answer.get("consumption") or {}
+    text = str(answer.get("reply") or "").lower()
+    cited = [
+        cid
+        for cid in (
+            str(c.get("id") or "").removeprefix("reference/") for c in answer.get("citations") or []
+        )
+        if cid.startswith("awaabs-law")
+    ]
+    conversation = str(consumption.get("thread_id") or "")
+    problems = []
+    if consumption.get("model_calls") != 1:
+        problems.append(f"model calls {consumption.get('model_calls')} (want 1)")
+    if answer.get("kind") != "answer" or answer.get("answer_origin") != "generative_model":
+        problems.append(
+            f"kind {answer.get('kind')}, origin {answer.get('answer_origin')} "
+            "(want an answer from the generative model that passed the source check)"
+        )
+    problems += [f"missing {t}" for t in LAW_TIMESCALES if t not in text]
+    if not cited:
+        problems.append("no Awaab's Law provision cited")
+    if not conversation.startswith("CT-"):
+        problems.append("no conversation id")
+    detail = f"{seconds:.0f} s, conversation {conversation or 'none'}" + (
+        "; " + "; ".join(problems) if problems else f"; cited {', '.join(sorted(set(cited)))}"
+    )
+    return _c("AI", name, not problems, detail)
+
+
+def run_law_checks(ask: Asker, runs: int = LAW_RUNS) -> list[Check]:
+    checks: list[Check] = []
+    for entry, case_id in LAW_ENTRIES:
+        for run in range(1, runs + 1):
+            try:
+                answer, seconds = ask(case_id, LAW_QUESTION)
+            except Exception as exc:  # noqa: BLE001 - an unanswered ask is BLOCKED, never a pass
+                checks.append(
+                    Check(
+                        "AI",
+                        f"Awaab's Law answer, {entry}, run {run}",
+                        BLOCKED,
+                        f"{type(exc).__name__}: {exc}"[:160],
+                    )
+                )
+                continue
+            checks.append(check_law_answer(entry, run, answer, seconds))
+    return checks
+
+
 def check_wow(unaccepted: list[dict[str, Any]], aadi_code: str | None) -> list[Check]:
     overdue = sorted(h["case_id"] for h in unaccepted if h.get("needs_escalation"))
     mine = sorted(
@@ -528,6 +629,7 @@ def collect(
     now: datetime,
     with_model_call: bool = False,
     run_gap: Callable[[], Any] | None = None,
+    ask: Asker | None = None,
 ) -> list[Check]:
     checks: list[Check] = []
 
@@ -573,6 +675,8 @@ def collect(
                 break
             total += len(detail.get("provisions") or [])
         checks += [broken] if broken else check_ai(sources, total, assistants, with_model_call)
+        if with_model_call and ask is not None and not broken:
+            checks += run_law_checks(ask)
     unaccepted = need("wow figure", "handoffs", "/api/handoffs/unaccepted")
     if unaccepted is not None and me is not None:
         checks += check_wow(unaccepted, (me.get("user") or {}).get("code"))
@@ -839,7 +943,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         base = args.base_url or discover_base_url(args.resource_group, args.api_app)
         with staff_session(base) as reader:
-            checks += collect(reader.get, now, args.with_model_call, reader.run_gap_check)
+            asker = ModelAsker(reader.context, base) if args.with_model_call else None
+            checks += collect(
+                reader.get,
+                now,
+                args.with_model_call,
+                reader.run_gap_check,
+                asker.ask if asker else None,
+            )
             if reader.page is not None:
                 checks.append(map_route(reader.page, base))
     except Exception as exc:  # noqa: BLE001 - an unreachable API blocks every data area

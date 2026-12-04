@@ -85,6 +85,9 @@ const employeeChat = (() => {
     if (source === "decision-rules-fallback") return {
       label: RULE_LABEL,
       detail: "Source: deterministic decision rules from recorded case facts. The generative draft did not pass the source check and was not shown." + check };
+    if (source === "reference-rules") return {
+      label: ORIGIN + "Deterministic answer quoted from stored reference provisions (not generative AI; no record changed)",
+      detail: "Source: the saved copies of the law, quoted unchanged (0 generative calls). The generative model was held or its draft did not pass the source check. Check the sources." };
     if (source === "decision-rules") return {
       label: RULE_LABEL,
       detail: "Source: deterministic decision rules from recorded case facts (0 generative calls)." + check };
@@ -110,7 +113,7 @@ const employeeChat = (() => {
   function usageNote(receipt) {
     if (!receipt) return "";
     const tokens = receipt.tokens && Number.isInteger(receipt.tokens.total_tokens) ? receipt.tokens.total_tokens : "Unknown";
-    return `Model calls: ${receipt.model_calls}. Tokens: ${tokens}. Outcome: ${receipt.outcome}. Cost: ${receipt.cost}. `
+    return `${conversationNote(receipt)}Model calls: ${receipt.model_calls}. Tokens: ${tokens}. Outcome: ${receipt.outcome}. Cost: ${receipt.cost}. `
       + (Number.isInteger(receipt.thread_turns_used) ? `Questions in this conversation: ${receipt.thread_turns_used} of ${receipt.thread_turn_limit}. ` : "")
       + groundingNote(receipt);
   }
@@ -119,6 +122,10 @@ const employeeChat = (() => {
     if (!ids.length) return "";
     const store = receipt.grounding_store || {};
     return `Grounded on reference documents: ${ids.join(", ")}. Content hashes: ${ids.map(id => String(store[id] || "unknown").slice(0, 12)).join(", ")}. `;
+  }
+  function conversationNote(receipt) {
+    const id = receipt && typeof receipt.thread_id === "string" ? receipt.thread_id : "";
+    return /^CT-[0-9a-f]+$/.test(id) ? `Conversation id: ${id}. ` : "";
   }
   async function open() {
     if (widget) { widget.open(); return; }

@@ -6,6 +6,7 @@ import sys
 import unittest
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import ClassVar
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -326,6 +327,77 @@ class MapTests(unittest.TestCase):
         )
         source = cdb.READER_SOURCE.read_text(encoding="utf-8")
         self.assertEqual(statuses(cdb.check_dialog_source(source)), [cdb.PASS])
+
+
+class LawAnswerTests(unittest.TestCase):
+    """Issue 2828: the answer must state the three timescales from grounded provisions."""
+
+    GOOD: ClassVar[dict] = {
+        "kind": "answer",
+        "answer_origin": "generative_model",
+        "reply": "Emergency hazards: 24 hours. Significant hazards: investigate within 10 working "
+        "days, then complete safety work within 5 working days.",
+        "citations": [{"id": "reference/awaabs-law-phase-1-guidance-2025@v1#0006"}],
+        "consumption": {"model_calls": 1, "thread_id": "CT-a91bdac3ae14459b"},
+    }
+    # Shapes recorded live on 2026-12-04 before the fix (case page, home page).
+    CASE_CARD: ClassVar[dict] = dict(
+        GOOD,
+        answer_origin="decision_rule",
+        reply="No missing item is recorded on this case card.",
+        citations=[{"id": "reference/awaabs-law-regulations-2025@v2#0061"}],
+    )
+    REFUSAL: ClassVar[dict] = dict(
+        GOOD,
+        reply="The provided sources do not specify detailed requirements for damp and mould "
+        "under Awaab's Law.",
+    )
+
+    def test_good_answer_passes(self) -> None:
+        self.assertEqual(cdb.check_law_answer("home page", 1, self.GOOD, 40).status, cdb.PASS)
+
+    def test_pre_fix_answers_fail(self) -> None:
+        for answer in (self.CASE_CARD, self.REFUSAL):
+            self.assertEqual(cdb.check_law_answer("case page", 1, answer, 40).status, cdb.FAIL)
+
+    def test_each_requirement_is_checked(self) -> None:
+        cases = {
+            "model calls": dict(self.GOOD, consumption={"model_calls": 0, "thread_id": "CT-1"}),
+            "missing 5 working days": dict(self.GOOD, reply="24 hours and 10 working days."),
+            "no Awaab's Law provision": dict(
+                self.GOOD, citations=[{"id": "reference/uk-gdpr@v1#1"}]
+            ),
+            "no conversation id": dict(self.GOOD, consumption={"model_calls": 1}),
+            "kind withheld": dict(self.GOOD, kind="withheld"),
+        }
+        for expect, answer in cases.items():
+            with self.subTest(expect):
+                check = cdb.check_law_answer("home page", 1, answer, 5)
+                self.assertEqual(check.status, cdb.FAIL)
+                self.assertIn(expect.split()[0], check.detail)
+
+    def test_runs_cover_both_entries_three_times_and_block_on_error(self) -> None:
+        asked: list[str] = []
+
+        def ask(case_id: str, question: str) -> tuple[dict, float]:
+            asked.append(case_id)
+            if len(asked) == 6:
+                raise RuntimeError("HTTP 500")
+            return self.GOOD, 1.0
+
+        checks = cdb.run_law_checks(ask)
+        self.assertEqual(asked, ["ZF-2025-0031"] * 3 + [""] * 3)
+        self.assertEqual([c.status for c in checks].count(cdb.PASS), 5)
+        self.assertEqual(checks[-1].status, cdb.BLOCKED)
+
+    def test_default_run_never_asks(self) -> None:
+        def get(path: str):
+            raise RuntimeError("offline")
+
+        def ask(case_id: str, question: str):
+            raise AssertionError("asked without the flag")
+
+        cdb.collect(get, NOW, with_model_call=False, ask=ask)
 
 
 class ReadOnlyTests(unittest.TestCase):

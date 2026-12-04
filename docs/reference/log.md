@@ -16594,3 +16594,7 @@ the dated findings already recorded in this log.
 ## [2026-12-04] add | Issue 2831 demo map evidence
 
 * Added [the issue 2831 note](research/2026-12-04-issue-2831-demo-map-live.md) with live reads, local browser proof and a per-criterion table. Updated the demo runbook and baseline spec (map route, count rule, funding-annex SAY line) and indexed the note.
+## [2026-12-04] add | Issue 2828 live note
+
+* Added [issue 2828 live note](./research/issue-2828-live-2026-12-04.md): six failing live runs of the Awaab's Law question, causes, local fixes and a per-criterion table.
+* Updated the index.
