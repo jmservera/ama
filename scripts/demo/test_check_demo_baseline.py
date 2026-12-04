@@ -525,8 +525,10 @@ class MeterHeadroomTests(unittest.TestCase):
         self.assertEqual((out[1].status, out[2].status), (cdb.PASS, cdb.FAIL))
 
     def test_alert_flood_in_recent_hours_fails(self) -> None:
-        flood = meter(recent={"hours": 3, "rows_by_kind": {"alert": 173}})
+        flood = meter(recent={"hours": 3, "rows_by_kind": {"alert": 201}})
         self.assertEqual(cdb.check_meter(flood, NOW)[3].status, cdb.FAIL)
+        edge = meter(recent={"hours": 3, "rows_by_kind": {"alert": 200}})
+        self.assertEqual(cdb.check_meter(edge, NOW)[3].status, cdb.PASS)
 
     def test_missing_endpoint_blocks_not_passes(self) -> None:
         def get(path: str) -> dict:
