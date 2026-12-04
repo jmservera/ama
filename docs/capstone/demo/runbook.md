@@ -684,6 +684,15 @@ the GBP 3,041 benchmark. Test duplicate grants, overlapping blockers, missing
 amounts and forbidden cases before a browser rehearsal.
 
 This task specifies that addition; it does not implement, deploy or approve it.
+
+Update 2026-12-04 (issue 2785): a smaller indicative version is built and
+deployed. The `grant_blocked` field of `/api/stats` and the Overview card read
+"GBP 636,300 of grant blocked by 140 homes waiting on consent or design
+evidence" on image `185285d3a`, labelled synthetic. It uses a fixed demo
+schedule, not deduplicated award or claim amounts, so it is not the Finance
+approved figure above and the schedule needs owner approval. Read the rendered
+amount again before the panel; see the
+[2785 live note](../../reference/research/2026-12-04-issue-2785-live-research.md).
 The primary monetary headline and click-through are Not run, not demo-ready.
 If later implemented and preflighted, read the exact rendered GBP amount and
 distinct-home count with their synthetic and conditional labels; do not put a

@@ -16642,3 +16642,7 @@ the dated findings already recorded in this log.
 
 * Added [issue 2784 note](./research/issue-2784-live-2026-12-04.md) with live checker output (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the original RPI records and a per-criterion table; fixed a stale alert-limit unit test.
 * Updated the index.
+## [2026-12-04] add | Issue 2785 live proof of the grant-blocked figure
+
+* Added [issue 2785 live note](./research/2026-12-04-issue-2785-live-research.md) with its evidence folder: live API read, screenshot, per-criterion table.
+* Corrected the demo runbook wow-figure section, which still said no figure existed. Updated the index.
