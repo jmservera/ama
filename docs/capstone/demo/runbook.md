@@ -498,9 +498,9 @@ official source. I can open the saved document at the passage it quoted. The
 language answer says which law it relied on. I still check that the passage
 supports the claim."
 
-Say for the evaluation: "We tested whether the agents stay grounded and answer
-correctly. After seven tuning runs on one corpus we reached 21 of 30, our 70
-percent target. That tests rubric fit, not legal correctness."
+Say for the evaluation: "We checked answers to six baseline questions.
+Depending on the run, zero to three passed all seven checks. That's why I'm
+not asking to give the assistant more authority."
 
 ### Decisions for the customer after the demo
 
@@ -527,18 +527,20 @@ freshness checks stay on in the demo profile.
 
 ## Executive Hook
 
-These five beats form the complete 1:50 panel cut. Pre-open the views,
-including a matched Foundry conversation and the official Phase 2 source.
+These five beats form the complete 1:50 panel cut. Pre-open the map or
+list, the manual checklist and the official Phase 2 source. Keep a law-chat
+answer and its Foundry conversation only if both match the same verified turn.
+Set the Foundry time filter to include that turn in UTC.
 Only SAY lines are spoken. State route E or L before starting the clock;
 put the selected route label visibly beside any recorded output.
 Do not wait for uploading, scanning, inference or trace ingestion on stage.
 
 | Clock | Show | Spoken line |
 | --- | --- | --- |
-| 00:00-00:20 | Portfolio-to-home zoom. Show the synthetic programme date/filter, then the existing map/list and ZF-2025-0031's owned next action. Show the blocked-grant amount only if the prerequisite below passes; otherwise use the count-free fallback | SAY: The sponsor asks, "Which homes block 88 a week?" This is synthetic programme data. From the portfolio bottleneck, we reach one home missing design and consent evidence, with a person accountable for the next action. |
-| 00:20-00:45 | Preflighted Documents result: gap check with actual model/probability/source receipt; otherwise the deterministic checklist, explicitly labelled | SAY: The case owner, Aadi Kapoor, asks, "What is missing, and is it mine?" Here is the evidence check and its source. A person checks each gap. Missing consent evidence does not mean the resident refused, and a model cannot approve the case. |
-| 00:45-01:10 | In Employee chat, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 16. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks the law question in chat. The answer cites official provisions and he can open the saved document. Significant hazards have a ten-working-day investigation clock, then five working days for safety work if confirmed. Emergencies keep the twenty-four-hour rule; the safety service never waits for retrofit. |
-| 01:10-01:25 | Brief matched Foundry receipt and evaluation cue; no portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. Foundry traces the assistance; grounding reached up to 21 of 30 on one tuned corpus, one run unverified. Missing usage is unknown, not zero. Neither proves legal accuracy. |
+| 00:00-00:20 | Use the existing map or list to open ZF-2025-0031. Show no portfolio count or grant amount | SAY: The sponsor asks, "Which homes block 88 a week?" Here's one home in the synthetic programme. The checklist is missing design and consent evidence. Aadi owns the next action. |
+| 00:20-00:45 | Show the manual checklist. Do not run Check Documents for Gaps or show its result as successful in this cut | SAY: Aadi asks, "What is missing, and is it mine?" The model and the checklist disagreed in preflight, so I'm using the checklist. Missing consent evidence doesn't mean the resident refused. |
+| 00:45-01:10 | If preflight matched a checked Employee chat answer to a Foundry turn, show that prepared answer and open one cited document. Label recorded evidence with its date. Otherwise open the official Phase 2 source directly. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks, "What does Awaab's Law require for damp and mould?" Here's the official source. Investigate potential significant hazards within ten working days and make safe within five working days of the investigation ending if confirmed. Emergencies have a twenty-four-hour deadline. |
+| 01:10-01:25 | Show the pre-opened matching Foundry receipt only if verified. Otherwise go straight back to the case. No portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. In our baseline runs, zero to three of six answers passed all seven checks. |
 | 01:25-01:50 | Return to ZF-2025-0031: accountable role, Design/Consent gap and actual next-action deadline. If no deadline is recorded, display Unknown and identify it as the next task, not a supplied date | SAY: A Tebay Drive household asks, "What happens next? Can I change my mind?" They can: phone, letters and officer visits stay. This home has an owner and an evidence gap. Check the recorded deadline; if it is missing, that is the next task. The target is 88 accepted homes per week. This owned action is one input; quality acceptance and resident handover still have to follow. |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
@@ -566,11 +568,10 @@ and the demo share one cast.
 Page 23 answers "how do you know the agents are right?" in 30 seconds. It is
 spoken after the controls pages and before the published-learning page.
 
-SAY: How do we know an answer is right? We ask a fixed set of thirty synthetic
-questions. A separate judge model, GPT-6.2, used only for evaluation, scores each
-answer on seven yes-or-no checks, and all must pass. On the six baseline
-questions, zero to three pass, depending on the run. So the measured results do
-not yet support raising autonomy. People decide what a score means.
+SAY: We checked answers to six baseline questions. A separate model, GPT-6.2,
+scores each answer against seven checks. An answer only counts if it passes
+all seven. Depending on the run, zero to three passed. That's why I'm not asking
+to give the assistant more authority.
 
 Fallback if asked to run an evaluation live: "Evaluations run offline against a
 reference set, and hosted judging is opt-in. I will not run one now; page 65
@@ -629,7 +630,8 @@ SAY: This step is unavailable on the selected build. The evidence gap remains; t
 
 Include this beat only if it passes preflight on the day; otherwise skip it
 without comment. It replaces the 01:10-01:25 Foundry receipt and may use up to
-20 seconds of the 50-second delivery buffer. Drop it if the pitch is behind.
+20 seconds of the 30-second delivery buffer. Leave it out of the default panel
+cut and drop it if the pitch is behind.
 
 Preflight, same build and signed-in resident view, with no new accounts, role
 changes or panellist devices: use ZF-2025-0029, the agreed synthetic test home,
@@ -1151,8 +1153,15 @@ The planned timings have not been validated by a rehearsal.
 
 ## Reset and check
 
-Use this before every rehearsal and again at 09:00 UTC on 14 December 2026 (the
-panel is 10:30 CET). Required values are in the [demo baseline](demo-baseline.md).
+Before presenting on 4 December, time the short route on the signed-in build
+you will show. Check the case and views without changing the environment.
+The [4 December live check](../../reference/research/issue-2781-live-2026-12-04.md)
+found a mismatch in the AI gap check. Use the manual checklist and count-free
+route even if the remaining views pass. No timed panel rehearsal is recorded.
+
+The reset below is for the 14 December 2026 fixture plan (09:00 UTC check).
+Do not apply it for the 4 December cut. Required values are in the
+[demo baseline](demo-baseline.md).
 Synthetic data and the demo profile only; log case ids and counts, never names,
 documents or credentials.
 

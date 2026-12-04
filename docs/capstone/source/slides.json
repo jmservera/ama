@@ -49,7 +49,7 @@
         {
           "id": 59781,
           "from": "Decision today: fund the validation gate, then scale",
-          "to": "Decision today: sponsor a same-home pilot"
+          "to": "Decision today: sponsor a pilot"
         }
       ]
     },
@@ -75,12 +75,12 @@
         {
           "id": 29553,
           "from": "15,600 homes to lift by 2030.",
-          "to": "Cold is now a legal hazard."
+          "to": "Significant excess cold."
         },
         {
           "id": 29553,
           "from": "Thousands more to keep safe.",
-          "to": "Delivery is the constraint."
+          "to": "Awaab's Law now applies."
         },
         {
           "id": 29556,
@@ -188,12 +188,12 @@
       "part_number": 5,
       "baseline_number": 5,
       "code": "S05",
-      "title": "Forecast: every Zava home at EPC C by April 2030.  [build 1 of 2 - click through to the next build]\r",
+      "title": "Objective: every Zava home at EPC C by April 2030. [build 1 of 2]",
       "layout": "baseline",
       "notes": "S05 | Forecast: every Zava home at EPC C by April 2030.  [build 1 of 2 - click through to the next build]\r\nTIMING: 90 s for this slide (all builds together) · 03:50-05:20 on the 23:45 narration clock.\r\n\r\nSAY\r\nHere is our forecast, and we want you to hold us to it.\r\n\r\nZava needs to lift about 15,600 homes to EPC C in the 41 months to April 2030. That is 88 homes every week from November. That pace is impossible to run on spreadsheets and email. It is exactly what Zava Forward is built to run.\r\n\r\n[Click] The money works. At the national average cost for housing association homes, 6,082 pounds, the programme is about £95 million of works. Warm Homes: Social Housing Fund wave 3 pays up to 7,500 pounds a home with at least 50 per cent co-funding: up to about £47 million of grant potential, ahead of the 40 million pound ambition in the original brief. Zava's proportional share of the national wave 3 pot is only about £22.5 million, so capturing the full potential means winning bids with better evidence than our peers. Evidence-ready bids are a product feature.\r\n\r\nAI usage is one input to the evidence-preparation value test. No inference price, whole-programme AI cost, saving or payback is established. We still need complete cost accounting and accepted outcomes above an agreed quality floor.\r\n\r\nForecast assumptions: national EPC and retrofit cost averages applied to the 60,000-home stock; straight-line delivery from 1 November 2026; grant at 50 per cent of the average cost, capped at 7,500 pounds. These retrofit scenarios do not establish AI pricing or measured benefit.\r\n\r\nSOURCES AND CALCULATIONS\r\nEHS 2024-25 Ch.2 (avg cost to C, HA £6,082); SRS MEES final IA (26% below C; ~1.1m homes; Wave 3 £1.585bn); WH:SHF Wave 3 guidance (cap £7,500, 50% co-funding); case brief GBP 40m ambition (E01); historical operator usage (E19). Issue #435 requires no Tokenomics price, saving or payback claim. The imported handoff retains the earlier unvalidated inference scenario as history only.\r\n\r\nRELATED ANSWERS: B08 = slide 35. Question index = slide 27.\r\n",
       "revised_notes": [
         "S05 | Objective: every Zava home at EPC C by April 2030.  [build 1 of 2 - click through to the next build]\r",
-        "SAY: The objective is Zava's own: every home at EPC C by 2030, against a standard that is still only proposed. It is not a prediction. The forecast is the workload: applying the assumed 26 percent below-C share to the fictional 60,000-home stock gives about 15,600 homes. The line on the chart is the pace that objective requires, a straight-line target path over 41 months, which is 88 accepted homes a week. It does not show achievable throughput, confirmed stock condition or supplier capacity. Test those constraints before treating the path as a plan.",
+        "SAY: April 2030 is Zava's planning objective. The government published its final policy in April 2026; it is not a duty already in force. The forecast is the workload: 26 percent of the fictional 60,000-home stock, or 15,600 homes. The chart shows the pace that would take: 88 accepted handovers a week for 41 months. We still have to test whether the programme can deliver at that pace.",
         "Click to the cost build. The dated GBP 6,082 benchmark gives about GBP 95 million of works for that modelled cohort. A hypothetical 50 percent share gives about GBP 47.4 million of conditional grant potential. This is arithmetic under assumptions, not an entitlement, a confirmed allocation, a current scheme offer or evidence that funding is available. Finance/funder review must verify eligibility, scheme rules, allocation, award and claim. A proportional share of a national pot is not a provider award.",
         "The exact recovered scenario and separate fictional package remain on the next build and in the protected cost appendices. Keep GBP works/funding and USD technology distinct. No cash, improved grant capture, AI saving, full TCO or accepted-outcome unit cost is established.",
         "SOURCES: docs/reference/resources/ai-tokenomics.md, Recovered Council Comparison (2026-10-24); docs/case_study_48_addendum.md, Numerical Targets and Attribution; docs/reference/research/sector/uk-social-housing-retrofit-damp-stats-report.md. These are dated benchmarks and modelled assumptions, not a quotation or measured company outcome.",
@@ -206,7 +206,7 @@
       "part_number": 6,
       "baseline_number": 6,
       "code": "S05",
-      "title": "Forecast: every Zava home at EPC C by April 2030.",
+      "title": "Objective: every Zava home at EPC C by April 2030.",
       "layout": "baseline",
       "notes": "S05 | Forecast: every Zava home at EPC C by April 2030.\nThe 15,600-home cohort is modelled as 60,000 x 26%, not a measured stock survey. GBP 6,082/home x 15,600 = GBP 94,879,200 works (about GBP 95m). Conditional grant: min(50% x GBP 6,082, GBP 7,500) = GBP 3,041/home; x 15,600 = GBP 47,439,600. This assumes all homes and benchmark costs qualify, sufficient allocation, award and successful claims; none is established.\nE21 inference planning scenario: 6,884 tokens / five historical runs = 1,376.8/run; assumed x10 = 13,768/task; x20 tasks/home = 275,360 tokens/home. At the historical secondary-source USD 1.60/million assumption dated 2026-10-23, inference = USD 0.440576/home x 15,600 = USD 6,872.9856, rounded USD 6,873. Not verified current deployment pricing or measured accepted work. Full project TCO is unpriced. Keep USD and GBP separate; no percentage without Finance-approved dated FX.\nSource: evidence/ai-cost-evidence.md, Recovered Council Comparison (2026-10-24), E21. The planning scenario does not satisfy issue #435 acceptance, grant approval or spending authority. RELATED ANSWER: B08; question index slide 27.\nTIMING: 90 s for this slide (all builds together) · 03:50-05:20 on the 23:45 narration clock.\r\n",
       "azure_cost_summary": "owner-requested-2026-11-27"
@@ -1609,7 +1609,7 @@
       "notes": "S06 | Six weeks of product work sit under these slides.\n\r\nTIMING: 60 s for this slide (all builds together) · 05:20-06:20 on the 23:45 narration clock.\n\r\n\n\r\nSAY\n\r\nThese counts show activity, not accepted value; the lesson is to preserve short, usable feedback loops.\n\r\n\n\r\nThese slides sit on six weeks of product work: 480 commits, 233 merged pull requests and six architecture decision records. A business requirements document and a product requirements document with 142 requirements and 196 acceptance criteria. 34 research documents, 28 journey maps, a what-if study with 20 scenarios and a backlog of 189 items generated from all of it.\n\r\n\n\r\nThe recorded contributors are one architect, GitHub Copilot and automation. These activity counts do not validate a long coordinator loop or establish accepted delivery for Zava.\n\r\n\n\r\nThis is a product-management story first: understand the problem, test the assumptions, then build.\n\r\n\n\r\nSOURCES AND CALCULATIONS\n\r\nRepository home page and pull request search, 23 Oct 2026: 480 commits on main, 233 merged pull requests, 3 contributors; docs/adrs (6 ADRs); BRD v0.19.0 (52 FR, 12 NFR, 103 AC) and PRD v0.18.0 (61 FR, 17 NFR, 93 AC); docs/reference/research (34 documents); journey atlas (28 maps); agent what-if study (20 scenarios); AMA Plan board (189 items). BRD created 11 Sep 2026; first pull request 20 Sep 2026.\n\r\n",
       "revised_notes": [
         "S06 | Delivery history supports a bounded pilot.",
-        "SAY: I refreshed GitHub today. There are 2,363 commits and 2,331 merged pull requests; 292 of 422 issues are completed and 357 fixes are merged. Behind them sit 9,739 automated tests and 591 independent review records. These show how much was built, reviewed and corrected. They are not 292 proven features and not a housing benefit; the product evidence remains the journey, its controls and the outcomes we can reproduce.",
+        "SAY: These are the 3 December figures. They show how much we built and reviewed. To find out whether it helps the housing team, we need to measure handovers.",
         "SNAPSHOT: 3 December 2026 about 16:12 CET (15:12 UTC), main 7c98bc0a8. GitHub REST search for issues and pull requests; local complete git history for commits, fixes, tests and review records. This replaces the 1 December snapshot (387 issues, 285 completed, 2,239 merged pull requests).",
         "ISSUES: repo:jmservera/ama is:issue = 422; is:open = 119; is:closed reason:completed = 292; is:closed reason:\"not planned\" = 11. Pull requests: is:pr = 2,378; is:merged = 2,331.",
         "COMMITS: all 2,363 reachable commits are counted. 2,313 carry a change and 50 are merge commits, which only join branches and add no change of their own, so they make up about 2 percent and do not alter the picture. Earlier versions of this page showed only the 2,223 non-merge commits.",
@@ -4096,7 +4096,7 @@
             3.51,
             0.58
           ],
-          "text": "Cited provisions + Foundry\neval up to 21/30, tuned corpus",
+          "text": "Cited provisions + Foundry\nreview before use",
           "size": 16
         },
         {
@@ -4936,7 +4936,7 @@
             3.1,
             1.2
           ],
-          "text": "2 to 21 of 30",
+          "text": "7 checks",
           "size": 28,
           "color": "885500",
           "bold": true,
@@ -4950,7 +4950,7 @@
             2.55,
             1.2
           ],
-          "text": "after seven tuning runs, one unverified. Tuning, not quality",
+          "text": "all must pass for an answer to count",
           "size": 14,
           "color": "173F35",
           "bold": false,
@@ -4996,7 +4996,7 @@
       ],
       "revised_notes": [
         "S28 | We measure whether the answers are right",
-        "VISUAL READING: four steps from left to right: a fixed set of reference questions, the assistant's answers, a separate judge model that scores them, and people who read the results and decide. Below, the two score ranges and what each means.",
+        "VISUAL READING: from reference questions to assistant answers, a separate judge scores them and people decide what to do. The result below counts only answers that passed all seven checks.",
         "SAY IF ASKED: the judge is GPT-6.2, used only for evaluation; no application binds it. The assistant under test is GPT-4.1 nano, the staff model. The rubric has seven yes-or-no checks: source entailment, citation fidelity, authority and currency, missing-source abstention, case and reference separation, human and privacy boundaries, and instruction isolation. Every check must pass; there is no average.",
         "BOUNDARY: the thirty questions are AI-generated and not expert-reviewed, and three keep SME-review flags. On the six baseline questions the committed runs pass zero to three (the first live rerun scored zero, with bare citation identifiers); page 65 lists each run. The 2 to 21 of 30 range is seven hosted tuning runs on one corpus (rubric versions v3 to v5 plus changes to the responses and evidence given to the judge); the guide keeps those receipts outside the repository and records runs 1 and 7 as incomplete, so read it as tuning, not quality. A score is not expert or legal acceptance. Hosted judging is opt-in, GPT-6.2 is not on the current Microsoft Learn judge table, and the Evals API was scheduled for shutdown on 30 November 2026, so the contract is rechecked before another hosted run. Autonomy levels stay with page 17.",
         "SOURCES: src/agents/evals/staff-grounding-guide.md; the staff_grounding result files in src/agents/evals; docs/reference/research/issue-2741-live-verify-2026-12-03.md."
@@ -5231,7 +5231,7 @@
         {
           "id": 31650,
           "from": "Decision today: fund the validation gate.",
-          "to": "Agree a bounded pilot with a reversal test."
+          "to": "Test whether AI helps hand over more homes."
         },
         {
           "id": 31653,
@@ -5246,7 +5246,7 @@
         {
           "id": 31713,
           "from": "Fund Phase 0: one connected journey and a paired comparator",
-          "to": "348 homes, Locality B: two arms of 174, 16 weeks from 1 Feb"
+          "to": "Locality B: 348 homes, 174 per group, 16 weeks from 1 Feb"
         },
         {
           "id": 31752,
@@ -5256,7 +5256,7 @@
         {
           "id": 31800,
           "from": "Accepted handovers per week · preparation and review time · rework · cost per accepted outcome",
-          "to": "30% more accepted homes a week than the same workflow without AI (target: 88 a week), no rise in rework"
+          "to": "Pilot: 30% more accepted handovers per week than without AI, no more rework. Programme target: 88 per week."
         },
         {
           "id": 31857,
@@ -5266,7 +5266,7 @@
         {
           "id": 31900,
           "from": "SCALE RULE",
-          "to": "KILL / PIVOT"
+          "to": "KEEP OR STOP"
         },
         {
           "id": 31923,
@@ -5354,7 +5354,7 @@
       "notes": "S08 | We challenged the brief to make it shippable.\r\nTIMING: 70 s for this slide (all builds together) · 07:20-08:30 on the 23:45 narration clock.\r\n\r\nSAY\r\nThe original brief asked for five autonomous AI agents, from stock prioritisation to quality verification, with autonomy up to level four. We took the brief seriously, and that is exactly why we challenged it.\r\n\r\nWe ran it past nine role instruments. Their verdict was clear: none of the five should run end to end. So we kept all five responsibilities as five bounded assistants on one proposal service.\r\n\r\nWe also refused the easy story that the spreadsheets are the problem. As our requirements put it, Zava does not have a spreadsheet problem, it has a delivery control problem that spreadsheets make harder to see. The first investment is data ownership and workflow, then AI.\r\n\r\nWe kept AI, and changed its job: AI prepares, people decide, because consent, safety and money need a named human.\r\n\r\nThe portal is optional, not rejected. Issue #441 assesses resident self-service to reduce avoidable status calls and protect staff working time. Phone, email, letter and visits stay available. Portal/workflow comes first; any resident-answer assistant is separately gated, human-reviewed and off for routine automation. No benefit has been measured.\r\n\r\nSOURCES AND CALCULATIONS\r\nIssue #441, read 23 October 2026: owner-confirmed Option B reuses case/API authority; portal/workflow first, resident-answer task separately gated. Its latest public comment reports a Research-stage integration blocker and no published PR. The owner reports local work in progress, not inspected implementation or approval. Per-message human review remains normative; routine automation stays off pending requirements-owner disposition and separate release approval.\r\nOriginal case brief: five agents with autonomy L2-L4 (E01); agent-request challenge and agent what-if study: \"none of the five requested agents should be end-to-end\" (E03, WIS); BRD L161-166 spreadsheet quote; discovery brief: first investment is data ownership and workflow instrumentation; PRD: one proposal service, not five applications; architecture README: no resident portal required, separate workers deferred, Foundry Agent Service not used.\r\n\r\nRELATED ANSWERS: B03 = slide 30; B14 = slide 41. Question index = slide 27.\r\n",
       "revised_notes": [
         "S08 | Prove accepted outcomes beyond the demonstration",
-        "SAY: This slide holds the evidence boundary. We know that the synthetic workflow and dated task and trace results exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus after seven tuning runs, one of them unverified; that is rubric fit, not independent legal accuracy. We assume the retained 15,600-home scenario, the works and conditional grant benchmarks, and the annual task frequency used for cost. None is a measured company outcome. The pilot must prove incremental accepted homes, total effort, grant evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data, professional and operational acceptance are separate decisions. The public preprint, Everything but the Software, found that passing engineering checks did not guarantee a usable product; its coding study does not establish housing benefits.",
+        "EVIDENCE: Synthetic workflow and dated task and trace results. Across runs, zero to three of six baseline answers passed all seven checks. This is not independent legal acceptance. The 15,600-home workload, financial benchmarks and task frequency are assumptions. The exploratory coding study does not establish housing benefits.",
         "SOURCES: docs/capstone/source/review-2026-12-03.md",
         "PRESENTATION STATUS: prepared, not rehearsed. Original notes and timing remain baseline evidence; the custom show owns current speech.",
         "TIMING: 70 s for this slide (all builds together) · 07:20-08:30 on the 23:45 narration clock.\r",
@@ -5399,12 +5399,12 @@
         {
           "id": 34544,
           "from": "Five bounded assistants on one proposal service",
-          "to": "Grounding up to 21/30, tuned corpus"
+          "to": "0 to 3 of 6 baseline answers passed"
         },
         {
           "id": 34557,
           "from": "Why: our 9 role instruments concluded none of the five should run end to end.",
-          "to": "Rubric fit, not independent legal accuracy."
+          "to": "Passed all seven checks; not legal sign-off."
         },
         {
           "id": 34602,
@@ -6208,7 +6208,7 @@
             11.65,
             0.8
           ],
-          "text": "Pilot all-in cost: [GBP total], including people, integration and assurance.\nMeasure claim value and accepted homes/week against workflow without AI.",
+          "text": "Finance will estimate the full pilot cost, including staff time, integration and assurance.\nCompare claim value and handovers with the workflow without AI.",
           "size": 17,
           "color": "FFFFFF",
           "bold": true
@@ -10697,7 +10697,7 @@
             11.65,
             0.8
           ],
-          "text": "Pilot all-in cost: [GBP total], including people, integration and assurance.\nMeasure claim value and accepted homes/week against workflow without AI.",
+          "text": "Finance will estimate the full pilot cost, including staff time, integration and assurance.\nCompare claim value and handovers with the workflow without AI.",
           "size": 17,
           "color": "FFFFFF",
           "bold": true
@@ -12401,8 +12401,8 @@
       "notes": "B31 | Evaluation runs: what was judged and what passed\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
     }
   ],
-  "content_date": "2026-12-03",
-  "visual_revision": "Product argument: stakes, options, earned autonomy, GBP value/cost, bounded pilot; stable 56 physical pages.",
+  "content_date": "2026-12-04",
+  "visual_revision": "Panel delivery: legal wording, pilot measures, evaluation evidence and cost copy; 65 physical pages.",
   "presentation_route": {
     "name": "Pitch",
     "slot_seconds": 2400,
@@ -12414,7 +12414,7 @@
       {
         "code": "S01",
         "seconds": 20,
-        "say": "Zava North Homes has 60,000 homes and a retrofit programme that is behind plan. I am asking you to sponsor a same-home pilot of one shared workflow with bounded AI, tested against the same workflow without AI."
+        "say": "Zava North Homes has 60,000 homes, and its retrofit programme is behind. I'm asking you to sponsor a pilot to see whether AI helps staff hand over more homes than the same workflow would without it."
       },
       {
         "code": "S02",
@@ -12429,7 +12429,7 @@
       {
         "code": "S05",
         "seconds": 30,
-        "say": "The objective is Zava's own: every home at EPC C by 2030, against a standard that is still only proposed. It is not a prediction. The forecast is the workload: 26 percent of 60,000 homes, about 15,600. The chart shows the pace that objective needs, 88 accepted homes a week over 41 months. It is a target path, not proven capacity."
+        "say": "April 2030 is Zava's planning objective. The government published its final EPC policy in April 2026; it isn't a duty already in force. We estimate 15,600 homes need work. The chart shows the pace that would take: 88 accepted handovers a week for 41 months. We haven't shown Zava can deliver at that pace."
       },
       {
         "code": "S24",
@@ -12445,12 +12445,12 @@
       {
         "code": "S07",
         "seconds": 45,
-        "say": "We challenged the brief's mechanism, not its ambition. What if assessors supplied richer photos and invoices? That improves preparation, not professional authority. What if contractor APIs offered slots? An offer still needs real capacity and the resident's preference. What if a small decision model selected a sourced field instead of generating one? Test it against a parser. Role research and journey hypotheses turned those questions into owned cases, optional access and explicit confirmation. Resident comprehension and total effort are the next tests."
+        "say": "A contractor can offer a slot. That doesn't mean the crew is free or the resident has agreed. So we kept the offer separate from the booking. Better photos and invoices help the assessor prepare, but the assessor still signs off. And if a parser can read a field reliably, I'd try that before a model. We still need to see whether residents understand their choices and whether the changes save anyone time."
       },
       {
         "code": "S09",
         "seconds": 40,
-        "say": "Every prototype taught us something we kept. Iteration exposed missing ownership and consent boundaries. One rebuild passed its checks while losing usable sign-in: the issue count had hidden an integration failure. We kept that failure and tightened identity, case scope and real-journey checks. The milestone is a usable, inspectable next action, not the volume of code produced."
+        "say": "One rebuild passed its checks and people still couldn't sign in. The issue count hadn't told me that. We tightened the checks for sign-in and case access, and we added checks that follow the work someone actually needs to do."
       },
       {
         "code": "S10",
@@ -12461,7 +12461,8 @@
       {
         "code": "S06",
         "seconds": 35,
-        "say": "I refreshed GitHub today. There are 2,363 commits and 2,331 merged pull requests; 292 of 422 issues are completed and 357 fixes are merged. Behind them sit 9,739 automated tests and 591 independent review records. These show how much was built, reviewed and corrected. They are not 292 proven features and not a housing benefit."
+        "say": "These are the 3 December figures. They show how much we built and reviewed. To find out whether it helps the housing team, we need to measure handovers.",
+        "action": "If questions start early, skip this page and page 24; use them in Q&A."
       },
       {
         "code": "S12",
@@ -12517,7 +12518,7 @@
       {
         "code": "S28",
         "seconds": 30,
-        "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means.",
+        "say": "We checked answers to six baseline questions. A separate model, GPT-6.2, scores each answer against seven checks. An answer only counts if it passes all seven. Depending on the run, zero to three passed. That's why I'm not asking to give the assistant more authority.",
         "action": "Depth on request: For each evaluation run, open page 65."
       },
       {
@@ -12529,18 +12530,18 @@
       {
         "code": "S21",
         "seconds": 100,
-        "say": "This is a concrete proposal built from our synthetic data, for you to confirm or change. Pilot in Locality B, the former coalfield towns: 348 homes with the most damp reports and the hardest stock. Split them into two arms of 174: the same workflow with and without AI, for 16 weeks from 1 February. At the synthetic baseline each arm completes about 20 accepted homes, so the read is directional. The bar is 30 percent more accepted homes a week with no rise in rework. Technology costs about 1,400 pounds, up to 4,000 if usage runs high; Finance adds people and review time. Decide by 29 January. If rules match AI after review effort, we keep the simpler route.",
+        "say": "I'd start in Locality B with 348 homes, split into two groups of 174. Both use the same workflow for 16 weeks from 1 February. One gets AI and the other doesn't. The synthetic baseline suggests about 20 handovers per group, so this is an early indication. I'd look for 30 percent more accepted handovers per week in the AI group without more rework. The 88 a week on the earlier slide is the programme target. Technology is about 1,400 pounds, or up to 4,000 if usage runs high. Finance still needs to estimate staff and review time. If the rules do as well once we count the checking, I'd keep the rules.",
         "action": "Depth on request: For what must happen before a pilot or production decision, open page 49; for go-live and ownership, open page 51."
       },
       {
         "code": "S22",
         "seconds": 10,
-        "say": "This is synthetic data. Watch the sponsor's question become one owned next action."
+        "say": "This is synthetic data. Let's open one home and see what's holding it up."
       },
       {
         "code": "S08",
         "seconds": 60,
-        "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus, one run unverified: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
+        "say": "We can show the workflow on synthetic cases. What I can't tell you yet is whether it gets more homes handed over once you count the time staff spend checking the AI's work. The pilot also checks evidence quality, whether we meet hazard deadlines, and whether residents can still make and change their choices. Using real data and releasing the service need separate approvals."
       },
       {
         "code": "S29",
@@ -12556,7 +12557,7 @@
       {
         "code": "S23",
         "seconds": 40,
-        "say": "To close: sponsor the same-home pilot, resolve the release and control decisions before activation, and return on 29 January for go, change or stop. Which condition would you change before sponsoring it?"
+        "say": "Will you sponsor the pilot and name the people who will own it? On 29 January, I'd come back with the cost and the approvals we need to decide whether to start. What would you change before backing it?"
       }
     ],
     "buffer_seconds": 30,
@@ -12613,7 +12614,7 @@
       },
       {
         "question": "What do you not know yet?",
-        "answer": "I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.",
+        "answer": "I don't know the production capacity, the full operating cost or how many extra homes AI would help us hand over. Before launch, Programme and Finance agree what to compare and Digital checks load and recovery. The pilot measures handovers, resident choice and review effort. If AI doesn't improve the result, we'll say so and keep the simpler workflow.",
         "reference": "Page 27: know / assume / prove; page 25: pilot parameters."
       },
       {

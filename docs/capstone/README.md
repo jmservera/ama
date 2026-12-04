@@ -56,8 +56,11 @@ the refreshed 1 December repository snapshot. Page 15 explains the five
 business responsibilities, channels and task specialists, with rules,
 Decision 1.1 and generative models separated. Both demo cuts use Foundry
 briefly as a receipt, then finish back on the home's owner, evidence and
-next-action deadline. The blocked-grant headline is conditional on a verified
-read model; otherwise use the count-free route. No aggregate has been invented.
+next-action deadline. the blocked-grant headline is conditional on a verified
+read model. For 4 December, use the map or list without a portfolio count or
+grant amount, and show the manual checklist. The
+[live check](../reference/research/issue-2781-live-2026-12-04.md) found that the
+model and checklist disagreed about the missing documents.
 
 | Work | Current material |
 | --- | --- |

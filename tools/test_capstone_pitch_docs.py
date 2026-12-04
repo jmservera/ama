@@ -353,7 +353,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         for phrase in (
             "348 homes", "Locality B", "16 weeks", "GBP 1.4k", "29 JAN 2027",
             "Finance", "Quality", "Resident Engagement",
-            "Digital", "KILL / PIVOT", "simpler route", "target: 88",
+            "Digital", "KEEP OR STOP", "simpler route", "Programme target: 88",
         ):
             self.assertIn(phrase, ask)
         private_code = re.compile(
@@ -549,8 +549,14 @@ class CapstonePitchDocsTest(unittest.TestCase):
             [Decimal("0.61"), Decimal("1.15")],
             [(n / 15600).quantize(Decimal("0.01")) for n in annual],
         )
-        for phrase in ("20 tasks/home/year", "15,600 homes", "[GBP total]", "No causal grant gain"):
+        for phrase in (
+            "20 tasks/home/year",
+            "15,600 homes",
+            "Finance will estimate the full pilot cost",
+            "No causal grant gain",
+        ):
             self.assertIn(phrase, copy)
+        self.assertNotIn("[GBP total]", copy)
         self.assertEqual(
             Decimal(model["ai_policy"]["aggregate_monthly_usd"]),
             Decimal(
@@ -871,7 +877,10 @@ class CapstonePitchDocsTest(unittest.TestCase):
             self.assertIn(phrase, architecture)
         self.assertIn("One case service keeps state", spoken["S13"])
         self.assertIn("do not give a model authority", spoken["S13"])
-        self.assertIn("does not establish housing benefits", spoken["S08"])
+        self.assertIn(
+            "does not establish housing benefits",
+            "\n".join(slides["S08"]["revised_notes"]),
+        )
         self.assertIn(
             "https://arxiv.org/abs/2611.38898v1",
             "\n".join(slides["S19"]["revised_notes"]),
@@ -893,6 +902,11 @@ class CapstonePitchDocsTest(unittest.TestCase):
             if re.match(r"\| \d{2}:\d{2}-\d{2}:\d{2} \|", row)
         ]
         self.assertEqual(5, len(beats))
+        self.assertIn("Show no portfolio count or grant amount", beats[0])
+        self.assertIn("Show the manual checklist", beats[1])
+        self.assertIn("Do not run Check Documents for Gaps", beats[1])
+        self.assertIn("only if verified", beats[3])
+        self.assertNotIn("21 of 30", "\n".join(beats))
         self.assertIn("01:25-01:50", beats[-1])
         for phrase in ("owner", "evidence", "deadline"):
             self.assertIn(phrase, beats[-1])
@@ -911,7 +925,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         ):
             self.assertIn(phrase.casefold(), finale.casefold())
         self.assertIn("By 11:25, leave Foundry", finale)
-        for phrase in ("count-free fallback", "deduplicated", "dry run", "Not run"):
+        for phrase in ("deduplicated", "dry run", "Not run"):
             self.assertIn(phrase.casefold(), hook.casefold())
 
     def test_revised_appendix_navigation_matches_physical_pages(self) -> None:
