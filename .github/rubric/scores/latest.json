@@ -2,10 +2,10 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-04T22:43:23+00:00",
-  "commit": "746b581a4382f24724aeb91e87124531aaef3edf",
+  "scored_at": "2026-12-04T23:09:38+00:00",
+  "commit": "a570d5a0e30932851e904c995dbb33978e35d444",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47439846236",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47443479554",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
@@ -13,7 +13,7 @@
     "solution-code": "66bcf3081261054e771b849d1be146a26002c15c49f3b6c6304412b27cbc50c2",
     "infrastructure": "478c4302aa915d269bd2060bba45577e7c5e0e40a72549ad5ea2eae59b1cbd59",
     "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
-    "pitch": "16d41f1878ec822af446077ffac90551792c2b38667a3189ea9b72901abe18a1",
+    "pitch": "9d0ed0c7ec3de3f8b8f3f0f09ac45c1a8e47de5cdc4106b97637177576186c04",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
   },
   "total": 86,
