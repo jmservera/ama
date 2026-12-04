@@ -120,6 +120,8 @@ The [issue 2831 map evidence](./research/2026-12-04-issue-2831-demo-map-live.md)
 
 The [issue 2768 r5 note](./research/2026-12-04-issue-2768-live-r5.md) records the live proposals queue order, the finance-hold retry fix and a per-criterion table (#2768).
 
+The [issue 2784 note](./research/issue-2784-live-2026-12-04.md) records the live demo baseline check (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the unproven items and a per-criterion table (#2784).
+
 The [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md) records the live dry run, two idempotent applies, the refusal checks, the idle-revision guard fix and a per-criterion table (#2783).
 
 The [issue 2830 evidence note](./research/2026-12-04-issue-2830-gap-check-and-drift-evidence.md) records the live gap-check and ZF-2025-0031 drift evidence, the failing-then-passing checks and a per-criterion table (#2830).
@@ -2129,6 +2131,7 @@ or infra acceptance claimed.
 | [Issue 2782 live baseline apply (#2782)](./research/issue-2782-live-apply-2026-12-03.md) | Live demo SQL fix of 0031, 0029 and the sensor cohort, before and after, per-criterion proof (synthetic) |
 | [Issue 2782 final live baseline cycle (#2782)](./research/issue-2782-final-live-2026-12-03.md) | Check, reset dry run, apply and re-check on revision 0000331, receiver failure diagnosis, per-criterion proof (synthetic) |
 | [Issue 2785 grant-blocked figure (#2785)](./research/issue-2785-grant-blocked-figure-2026-12-03.md) | Definition, local evidence and per-criterion table for the "GBP X of grant blocked by N homes" tile (synthetic) |
+| [Issue 2785 live proof (#2785)](./research/2026-12-04-issue-2785-live-research.md) | Live read and screenshot of the grant-blocked tile, with proven and unproven criteria |
 | [Issue 2770 demo regulatory alerts (#2770)](./research/issue-2770-live-2026-12-03.md) | Live evidence that no alert shows, the four gates behind it, the plain panel proof and a per-criterion table (synthetic demo) |
 | [Issue 2770 alerts live recheck on revision 329 (#2770)](./research/issue-2770-live-r2-2026-12-03.md) | Read-only live recheck of the alert gates, plain panel proof and per-criterion table (synthetic demo) |
 | [Issue 2600 priority validation class and live re-check, round 2 (#2600)](./research/issue-2600-live-round2-2026-12-01.md) | Revision 0000284 re-check, priority rejection has no content-free cause, new `validation_failure` code, per-criterion table |

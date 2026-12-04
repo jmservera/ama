@@ -1,0 +1,66 @@
+python3 scripts/demo/check_demo_baseline.py --skip-deployment
+Demo baseline check, 2026-12-04T21:22:11Z, read-only
+
+| Area | Status |
+| --- | --- |
+| deployment | NOT RUN |
+| Aadi | PASS |
+| ZF-2025-0031 | PASS |
+| ZF-2025-0029 | PASS |
+| sensors | BLOCKED |
+| AI | BLOCKED |
+| wow figure | PASS |
+| time-dependent values | PASS |
+| map | PASS |
+| briefing and second opinion | PASS |
+| runbook and script | PASS |
+
+| Area | Check | Status | Required | Detail |
+| --- | --- | --- | --- | --- |
+| deployment | preflight | NOT RUN | yes | --skip-deployment |
+| Aadi | identity | PASS | yes | Aadi Kapoor / Retrofit Programme Manager |
+| Aadi | assigned open cases | PASS | yes | mine 133, want 133 |
+| ZF-2025-0031 | EPC and Survey present, Design and Consent absent | PASS | yes | checklist EPC=True, Survey=True, Design=False, Consent=False |
+| ZF-2025-0031 | gap check reads only the seeded EPC and Survey files | PASS | yes | 0 readable files outside the seed |
+| ZF-2025-0031 | Assessment not done | PASS | yes | survey_status Not surveyed (assumed proxy) |
+| ZF-2025-0031 | Funding and resident agreement blocked | PASS | yes | funding_ok False, resident decision Not yet asked |
+| ZF-2025-0031 | owner and accountable owner are Aadi Kapoor | PASS | yes | owner Aadi Kapoor, handoff accountable Aadi Kapoor |
+| ZF-2025-0031 | handoff to Miguel Garcia overdue and unconfirmed | PASS | yes | status Sent, overdue True, confirmed False |
+| ZF-2025-0031 | 0 AI suggestions | PASS | yes | 0 unreviewed AI proposals for the case |
+| time-dependent values | handoff due date precedes the demo date | PASS | yes | due 2026-10-16, overdue_hours 1189.37 |
+| time-dependent values | days in stage is a number | PASS | yes | days_in_stage 212, read 2026-12-04 |
+| ZF-2025-0031 | only the baseline documents on file | PASS | yes | 0 files outside the baseline |
+| ZF-2025-0031 | Assessment step is not Done | PASS | yes | strip shows Earlier step not confirmed |
+| ZF-2025-0031 | next action wording | PASS | yes | Chase or escalate the overdue handoff to Miguel Garcia. Aadi Kapoor remains accountable. |
+| ZF-2025-0029 | ZF-2025-0029 next action wording | PASS | yes | Chase or escalate the overdue handoff to Miguel Garcia. Daisy Phillips remains accountable. Escalation goes to Aadi Kapoor. |
+| ZF-2025-0029 | sensor sharing unchecked (employee readings withheld) | PASS | yes | employee view state consent-withheld, readings 0 |
+| ZF-2025-0029 | staff see no 'Reading out of date' alert while sharing is off | PASS | yes | state consent-withheld, freshness unknown |
+| ZF-2025-0029 | AI summary permission unchecked | BLOCKED | no | visible only in the resident app; no staff read path and no resident sign-in supplied |
+| sensors | cohort size and consent mix | PASS | yes | cohort 20 (want 20), granted 10 (want 10), declined 10; states {'consent-withheld': 10, 'fresh': 7, 'offline': 3} |
+| sensors | consent expiry after 14 December | BLOCKED | yes | control expiry is stored in private SQL; no staff API exposes it |
+| sensors | ZF-2025-0030 fresh | PASS | yes | state ok, freshness fresh, latest 2026-12-04T21:15:00Z |
+| sensors | ZF-2025-0355 readings present | PASS | yes | state ok, readings 12 |
+| sensors | ZF-2025-0355 reading within 900 seconds | PASS | yes | freshness fresh |
+| briefing and second opinion | second opinion order and fixed ranks | PASS | yes | (('ZF-2025-0331', 7), ('ZF-2025-0031', 27), ('ZF-2025-0032', 28), ('ZF-2025-0148', 4), ('ZF-2025-0150', 5)) |
+| briefing and second opinion | rules fallback carries its validation failure code | PASS | yes | source template, validated False, code no_cited_items |
+| briefing and second opinion | briefing | NOT RUN | no | opt in with --with-model-call (the GET may call the model and records a briefing) |
+| AI | law store sources and provisions | PASS | yes | 16 sources, 1313 provisions (want 16/1313) |
+| AI | demo releases in force | PASS | yes | 7 registered tasks carry a release |
+| AI | release expiry covers the demo | BLOCKED | yes | expiry is not exposed by any GET; issuance cap 2026-12-14 (version date plus 14 days) is not the stored expiry, which the 2026-12-03 owner extension moved and only a private SQL read shows; the issuance cap alone would end before the demo, so confirm the stored expiry |
+| AI | model call | NOT RUN | no | opt in with --with-model-call |
+| AI | meter headroom: window calls | PASS | yes | 999978 calls left in this 15-minute window (want at least 20) |
+| AI | meter headroom: ledger rows | PASS | yes | 36741 of 50000 ledger rows left, hold none (want at least 100 and no hold) |
+| AI | meter headroom: rows to the panel | PASS | yes | 36741 rows left; 9.5 days to the panel at 3000 rows a day needs 28642 |
+| AI | meter background alerts | PASS | yes | 38 alert rows in the last 3 hours (want at most 200); calls by capability {'chat-case-conversation': 198, 'briefing': 63, 'read-document': 1, 'funding-evidence': 1, 'assessment-preparation': 1} |
+| wow figure | N overdue unconfirmed handoffs, X chased by Aadi, includes ZF-2025-0031 | PASS | yes | N 4, X 3; ids ZF-2025-0029,ZF-2025-0030,ZF-2025-0031,ZF-2025-0032 |
+| map | map and list count | PASS | yes | map selected 46 (in view 46), list 46 |
+| map | map and list count | PASS | yes | map selected 46 (in view 5), list 46 |
+| map | flagship shares a marker position | PASS | yes | ZF-2025-0031 in the filtered map; 4 homes at its position; shared positions [7, 7, 6] |
+| map | saved document dialog closes on navigation (checkout source) | PASS | yes | grounding reader listens for hashchange |
+| AI | chat shows the conversation id for the Foundry trace lookup (checkout source) | PASS | yes | usage line shows 'Conversation id: CT-...' |
+| map | reach ZF-2025-0031 from the map in 5 clicks or fewer | PASS | yes | 5 clicks |
+| runbook and script | runbook matches the 4 December build | PASS | yes | missing [], stale [] |
+| runbook and script | script matches the 4 December build | PASS | yes | missing [], stale [] |
+
+Summary: 38 PASS, 0 FAIL, 3 BLOCKED, 3 NOT RUN
+make: *** [Makefile:11: demo-check] Error 1

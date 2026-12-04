@@ -16637,3 +16637,12 @@ the dated findings already recorded in this log.
 
 * Added [issue 2773 r4 note](./research/2026-12-04-issue-2773-live-r4.md) with its evidence folder: two further live evaluations (35% and 38% on 26 items, no answer passing), the remaining invoice status and route isolation withholds, a local closed workflow label fix and a per-criterion table.
 * Updated the index.
+
+## [2026-12-04] add | Issue 2784 live re-run of the demo baseline check
+
+* Added [issue 2784 note](./research/issue-2784-live-2026-12-04.md) with live checker output (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the original RPI records and a per-criterion table; fixed a stale alert-limit unit test.
+* Updated the index.
+## [2026-12-04] add | Issue 2785 live proof of the grant-blocked figure
+
+* Added [issue 2785 live note](./research/2026-12-04-issue-2785-live-research.md) with its evidence folder: live API read, screenshot, per-criterion table.
+* Corrected the demo runbook wow-figure section, which still said no figure existed. Updated the index.
