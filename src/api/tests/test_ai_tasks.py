@@ -1278,6 +1278,14 @@ class Endpoints(unittest.TestCase):
         self.assertTrue(any(c["kind"] == "actual" for c in body["classes"]))
         self.assertEqual(self.call("sam@example.test", "/api/data-protection", {})[0], 404)
 
+    def test_meter_route_is_manager_only_read_only_and_cheap(self):
+        self.assertEqual(self.call("sam@example.test", "/api/ai/meter")[0], 403)
+        code, body = self.call("pam@example.test", "/api/ai/meter")
+        self.assertEqual(code, 200)
+        self.assertFalse(body["available"])
+        self.assertEqual(self.call("pam@example.test", "/api/ai/meter?x=1")[0], 400)
+        self.assertEqual(self.call("pam@example.test", "/api/ai/meter", {})[0], 404)
+
     def test_report_is_manager_only(self):
         self.assertEqual(self.call("sam@example.test", "/api/ai/report")[0], 403)
         code, body = self.call("pam@example.test", "/api/ai/report")

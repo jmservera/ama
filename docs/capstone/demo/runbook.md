@@ -1197,6 +1197,7 @@ Reading the report:
 * Each check is PASS, FAIL, BLOCKED or NOT RUN. FAIL means a value was read and differs from the baseline; BLOCKED means it cannot be read from here (for example the sensor control expiry and the release expiry, which no staff read exposes); NOT RUN means it was switched off.
 * The check exits 0 only when every required check passes. The reset exits 0 when the baseline is met, 1 on drift in a dry run or check, 2 when it refuses to run and 3 when an apply left manual items.
 * The reset itself rejects unreviewed AI proposals on ZF-2025-0031 and ZF-2025-0029 with the reason `demo reset`. Everything else in its Manual rows needs the repository tools with the SQL principal: `demo_document_seed`, `demo_consent_mix` and `demo_handoff_due_seed`.
+* The four `AI meter` rows read `GET /api/ai/meter`. They are BLOCKED on an api image built before issue 2829, which has no such route; that is not a pass. A FAIL on `ledger rows` or `rows to the panel` means AI answers will stop with `meter-capacity-reached`: stop the proactive scanner traffic or ask the owner for a ledger change, do not wait for it to clear. The window calls row resets every UTC quarter hour.
 * Do not present while any required check is FAIL or BLOCKED without saying so. A busy message during a deploy is the fail-closed answer; wait rather than retry.
 
 The dated result of the first full cycle is in the

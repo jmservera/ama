@@ -93,6 +93,13 @@ NEXT_ACTION_LEAD = "Chase or escalate the overdue handoff to "
 VOLATILE = {"elapsed_hours", "overdue_hours"}
 WEB = Path(__file__).resolve().parents[2] / "src/api/src/zava_forward/api/web"
 GAP_PRESENT, GAP_MISSING = ("EPC", "Survey"), ("Design", "Consent")
+# Meter headroom (issue 2829). The rehearsal hold was the ledger row cap, not a window call limit:
+# one call writes up to five rows (reserved, completed, output, plus authority and price when a new
+# slot starts), and 3 Dec 2026 wrote 2,862 rows at its worst.
+MIN_WINDOW_CALLS = 20
+MIN_LEDGER_ROWS = 20 * 5
+PEAK_ROWS_PER_DAY = 3000
+MAX_RECENT_ALERTS = 10
 
 Getter = Callable[[str], Any]
 # Issue 2828: the question the demo asks on the case page and on the home page, and the three
@@ -585,6 +592,48 @@ def run_law_checks(ask: Asker, runs: int = LAW_RUNS) -> list[Check]:
     return checks
 
 
+def check_meter(meter: dict[str, Any], now: datetime) -> list[Check]:
+    window, ledger = meter.get("window") or {}, meter.get("ledger") or {}
+    recent = meter.get("recent") or {}
+    left, rows_left = window.get("calls_left"), ledger.get("rows_left")
+    held = ledger.get("held")
+    days = max(0.0, (DEMO_TIME - now).total_seconds() / 86400)
+    need_rows = int(days * PEAK_ROWS_PER_DAY) + 1
+    alerts = int((recent.get("rows_by_kind") or {}).get("alert", 0))
+    ok_rows = held is None and isinstance(rows_left, int) and rows_left >= MIN_LEDGER_ROWS
+    ok_horizon = held is None and isinstance(rows_left, int) and rows_left >= need_rows
+    return [
+        _c(
+            "AI",
+            "meter headroom: window calls",
+            isinstance(left, int) and left >= MIN_WINDOW_CALLS,
+            f"{left} calls left in this 15-minute window (want at least {MIN_WINDOW_CALLS})",
+        ),
+        _c(
+            "AI",
+            "meter headroom: ledger rows",
+            ok_rows,
+            f"{rows_left} of {ledger.get('capacity')} ledger rows left, hold {held or 'none'} "
+            f"(want at least {MIN_LEDGER_ROWS} and no hold)",
+        ),
+        _c(
+            "AI",
+            "meter headroom: rows to the panel",
+            ok_horizon,
+            f"{rows_left} rows left; {days:.1f} days to the panel at {PEAK_ROWS_PER_DAY} rows a "
+            f"day needs {need_rows}",
+        ),
+        _c(
+            "AI",
+            "meter background alerts",
+            alerts <= MAX_RECENT_ALERTS,
+            f"{alerts} alert rows in the last {recent.get('hours')} hours "
+            f"(want at most {MAX_RECENT_ALERTS}); calls by capability "
+            f"{recent.get('calls_by_capability')}",
+        ),
+    ]
+
+
 def check_wow(unaccepted: list[dict[str, Any]], aadi_code: str | None) -> list[Check]:
     overdue = sorted(h["case_id"] for h in unaccepted if h.get("needs_escalation"))
     mine = sorted(
@@ -677,6 +726,9 @@ def collect(
         checks += [broken] if broken else check_ai(sources, total, assistants, with_model_call)
         if with_model_call and ask is not None and not broken:
             checks += run_law_checks(ask)
+    meter = need("AI", "meter headroom", "/api/ai/meter")
+    if meter is not None:
+        checks += check_meter(meter, now)
     unaccepted = need("wow figure", "handoffs", "/api/handoffs/unaccepted")
     if unaccepted is not None and me is not None:
         checks += check_wow(unaccepted, (me.get("user") or {}).get("code"))

@@ -108,6 +108,7 @@ The planner in `tools/demo_consent_mix.py` fixes the window at 13 days from the 
 | Demo release | Validity | Covers 2026-12-14 09:00 to 11:00 UTC; the module caps a release at 14 days, so a record issued before 2026-11-30 does not cover `D` | AI beats |
 | Demo release | Re-issue | Never automatic. A person issues a new record, with a named approver, through `assistant_release.record`; the old record is superseded, not edited | AI beats |
 | `assistant_events` | Checkpoint decision | Append-only. Record the row count and the newest event id before a reset and compare after; the count may only grow. No delete, update or truncate | Execution evidence |
+| AI meter | Headroom (issue 2829) | At least 20 calls left in the current UTC quarter-hour window, at least 100 ledger rows left, rows left for the days to the panel at 3,000 rows a day (50,000 row cap), and at most 10 alert rows in the last 3 hours. Read from `GET /api/ai/meter` (manager only). The hold seen in rehearsal was the row cap, not a call limit | Any live AI beat |
 | Foundry traces | Retention | Never deleted. A missing trace is explained, not recreated | 01:20 Foundry conversation |
 | Staff ledger and telemetry | Change method | Compensating versioned record only | All |
 

@@ -16598,3 +16598,6 @@ the dated findings already recorded in this log.
 
 * Added [issue 2828 live note](./research/issue-2828-live-2026-12-04.md): six failing live runs of the Awaab's Law question, causes, local fixes and a per-criterion table.
 * Updated the index.
+## 2026-12-04 - Issue 2829 demo AI meter isolation
+
+* Added the [issue 2829 research note](./research/issue-2829-meter-isolation-2026-12-04.md) with its evidence folder and unapplied owner change requests; indexed it in the README. Updated the demo baseline and runbook with the meter headroom rule.

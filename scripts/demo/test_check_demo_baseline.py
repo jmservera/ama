@@ -400,6 +400,57 @@ class LawAnswerTests(unittest.TestCase):
         cdb.collect(get, NOW, with_model_call=False, ask=ask)
 
 
+def meter(**override: object) -> dict:
+    body = {
+        "window": {"calls_limit": 1_000_000, "calls_left": 999_950},
+        "ledger": {"rows": 10_278, "capacity": 50_000, "rows_left": 39_722, "held": None},
+        "recent": {"hours": 3, "rows_by_kind": {"reserved": 20, "completed": 20, "output": 18}},
+    }
+    body.update(override)
+    return body
+
+
+class MeterHeadroomTests(unittest.TestCase):
+    def test_healthy_meter_passes_every_row(self) -> None:
+        out = cdb.check_meter(meter(), NOW)
+        self.assertEqual(len(out), 4)
+        self.assertEqual(set(statuses(out)), {cdb.PASS})
+
+    def test_fewer_than_twenty_window_calls_fails(self) -> None:
+        low = meter(window={"calls_limit": 100, "calls_left": 19})
+        self.assertEqual(cdb.check_meter(low, NOW)[0].status, cdb.FAIL)
+        edge = meter(window={"calls_limit": 100, "calls_left": 20})
+        self.assertEqual(cdb.check_meter(edge, NOW)[0].status, cdb.PASS)
+
+    def test_ledger_full_or_held_fails_the_rehearsal_cause(self) -> None:
+        held = {
+            "rows": 10_001,
+            "capacity": 10_000,
+            "rows_left": 0,
+            "held": "meter-capacity-reached",
+        }
+        out = cdb.check_meter(meter(ledger=held), NOW)
+        self.assertEqual([c.status for c in out[1:3]], [cdb.FAIL, cdb.FAIL])
+
+    def test_rows_must_cover_the_days_to_the_panel(self) -> None:
+        thin = {"rows": 30_000, "capacity": 50_000, "rows_left": 20_000, "held": None}
+        out = cdb.check_meter(meter(ledger=thin), NOW)
+        self.assertEqual((out[1].status, out[2].status), (cdb.PASS, cdb.FAIL))
+
+    def test_alert_flood_in_recent_hours_fails(self) -> None:
+        flood = meter(recent={"hours": 3, "rows_by_kind": {"alert": 173}})
+        self.assertEqual(cdb.check_meter(flood, NOW)[3].status, cdb.FAIL)
+
+    def test_missing_endpoint_blocks_not_passes(self) -> None:
+        def get(path: str) -> dict:
+            if path == "/api/ai/meter":
+                raise RuntimeError("HTTP 404 for /api/ai/meter")
+            raise RuntimeError("HTTP 503")
+
+        rows = [c for c in cdb.collect(get, NOW) if "headroom" in c.name]
+        self.assertEqual([c.status for c in rows], [cdb.BLOCKED])
+
+
 class ReadOnlyTests(unittest.TestCase):
     def test_only_get_reaches_the_network(self) -> None:
         class Ctx:

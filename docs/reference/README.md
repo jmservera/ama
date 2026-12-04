@@ -2136,6 +2136,7 @@ or infra acceptance claimed.
 | [Issue 2618 gap check with Microsoft-Decision-1.1 (#2618)](./research/issue-2618-gap-check-2026-11-30.md) | Decision deployment, `gap_check` task, live client call, incident disclosure, per-criterion table |
 | [Issue 2311 live-run evidence (#2311)](./research/issue-2311-live-evidence-2026-11-30.md) | Contract required for registration; criteria re-proven for the demo |
 | [Issue 2619 live chat spend-held (#2619)](./research/issue-2619-live-chat-spend-held-2026-11-30.md) | Real hold reason read from live SQL, validator fix, deployment and live chat proof |
+| [Issue 2829 demo AI meter (#2829)](./research/issue-2829-meter-isolation-2026-12-04.md) | What filled the meter, the headroom check and unapplied owner change requests |
 | [Issue 2618 gap check (#2618)](./research/issue-2618-gap-check-2026-11-30.md) | Decision 1.1 gap_check design, live probe tokens and per-criterion result (PR #2622) |
 | [Decision 1.1 in the capstone deck (#2623)](./research/issue-2623-decision-deck-2026-11-30.md) | Right-model-for-the-task point on B27, B26 and the pitch pages; per-criterion proof |
 | [Issue 2304 assistants forecast did not answer on live data (#2304)](./research/issue-2304-forecast-live-2026-11-23.md) | Live 200 s hang reproduced, statement-count profile, bulk-read fix with a 10 s named state; live re-check blocked by the private registry; per-criterion table |
