@@ -85,7 +85,7 @@ class ChatDemoMeterTests(unittest.TestCase):
         )
         (budget,) = authority["budgets"]
         self.assertEqual(
-            (budget["calls"], budget["tokens"], budget["amount"]), (1000, 10000000, "100")
+            (budget["calls"], budget["tokens"], budget["amount"]), (1000000, 100000000000, "100000")
         )
         self.assertIn(chat_demo_meter.TASK, target.ai.synthetic_price_capabilities)
         self.assertIn("other", target.ai.synthetic_price_capabilities)
@@ -108,12 +108,13 @@ class ChatDemoMeterTests(unittest.TestCase):
         ledger = FakeLedger()
         target = store(ledger)
         chat_demo_meter.ensure(target, 600, DEMO_ENV, NOON)
-        ledger.window_use = lambda start, end: (199, 999999)  # type: ignore[attr-defined]
+        below = (chat_demo_meter.WARN_CALLS - 1, chat_demo_meter.WARN_TOKENS - 1)
+        ledger.window_use = lambda start, end: below  # type: ignore[attr-defined]
         self.assertIsNone(chat_demo_meter.usage_warning(target, NOON))
-        ledger.window_use = lambda start, end: (200, 10)  # type: ignore[attr-defined]
+        ledger.window_use = lambda start, end: (chat_demo_meter.WARN_CALLS, 10)  # type: ignore[attr-defined]
         self.assertIn("Warning", chat_demo_meter.usage_warning(target, NOON) or "")
-        ledger.window_use = lambda start, end: (1, 1000000)  # type: ignore[attr-defined]
-        self.assertIn("1000 calls", chat_demo_meter.usage_warning(target, NOON) or "")
+        ledger.window_use = lambda start, end: (1, chat_demo_meter.WARN_TOKENS)  # type: ignore[attr-defined]
+        self.assertIn("1000000 calls", chat_demo_meter.usage_warning(target, NOON) or "")
 
     def test_same_slot_is_idempotent_and_the_next_slot_renews_the_authority(self) -> None:
         ledger = FakeLedger()
