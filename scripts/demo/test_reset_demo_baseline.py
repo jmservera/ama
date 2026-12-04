@@ -126,6 +126,14 @@ class Guards(unittest.TestCase):
             self.assertEqual(2, code, err)
         self.assertEqual([], api.writes)
 
+    def test_an_idle_scaled_to_zero_revision_is_not_a_rollout(self) -> None:
+        idle = revisions().replace('"Running"', '"ScaledToZero"')
+        self.assertIsNone(reset.rollout_in_progress(lambda argv: idle))
+        busy = revisions().replace('"Running"', '"Activating"')
+        self.assertEqual(
+            "revision Healthy/Activating", reset.rollout_in_progress(lambda argv: busy)
+        )
+
     def test_apply_cannot_skip_the_rollout_check(self) -> None:
         self.assertEqual(
             2, run(["--target", "demo", "--apply", "--skip-rollout-check"], FakeApi())[0]

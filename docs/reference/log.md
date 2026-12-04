@@ -16339,3 +16339,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue 2201 receiver note](./research/2026-12-04-issue-2201-live-receiver-hang.md): run history, three root causes and a per-criterion table.
 * Updated the index.
+
+## [2026-12-04] add | Issue 2783 live apply proof
+
+* Added [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md): live dry run, two idempotent applies, refusals, an idle-revision guard fix and a per-criterion table.
