@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-04T05:36:27+00:00",
-  "commit": "a6f4629891dfe80b49a41e08fb598d74f156a7fa",
+  "scored_at": "2026-12-04T08:44:35+00:00",
+  "commit": "25c9c5d6512ed7f6637aa9296ca96b488cb02cb0",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47274180399",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47299008465",
   "fingerprints": {
     "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
     "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "8467be64bdb6f4272e757439bbe84e30c579f1e55e5e1f5d80684ec15d59c9e0",
+    "solution-code": "1c05d43254435d51db7bb9046629d568d64f55b26fc79c1b4f66c9d6adfe8d0e",
     "infrastructure": "c26b214b178d04740069a278a7c262ce37aa1d3ef87aa6ab7d9357cced9c52f9",
     "capstone-deck": "250390c9b7f74aaca75c2a9921137c941cadc9fe8f655b81de5f4e2d072ac254",
     "pitch": "86168bf344be151fbba6b72979d7d4fbe0df0424254501330d529339a15ecb21",
@@ -53,9 +53,9 @@
       "score": 5,
       "evidence": [
         "src/core/src/zava_forward/core/ai_tasks.py:208-275",
-        "docs/reference/research/issue-2741-briefing-live-2026-12-02.md:9-21"
+        "docs/reference/research/issue-2741-live-r7-2026-12-04.md:9-21"
       ],
-      "rationale": "briefing_items/briefing_facts close a real gap with server-side verification, backed by new tests and an evidence doc disclosing what is unproven live. This push's receiver fixes (issue 2201) are consistent, disclosed, tested hardening but do not raise the ceiling further."
+      "rationale": "briefing_items/briefing_facts close a real gap with server-side verification, backed by new tests and an evidence doc disclosing what is unproven live. This push adds two small, tested fixes (negated-safety regex, split_case_markers) with a round-7 live re-probe showing the rules path proven and..."
     },
     "A5": {
       "score": 5,
@@ -126,7 +126,7 @@
         "docs/capstone/deck/zava-forward.pptx",
         "docs/capstone/pitch/README.md:14-18"
       ],
-      "rationale": "Deck exists and capstone documentation is substantive and cross-linked, including the new panel orientation page; thought-leadership framing present but live delivery unproven. This push adds an operational evidence doc (2026-12-04-issue-2201-live-receiver-hang.md) consistent with the existing do..."
+      "rationale": "Deck exists and capstone documentation is substantive and cross-linked, including the new panel orientation page; thought-leadership framing present but live delivery unproven. This push adds an operational evidence doc (2026-12-04-issue-2201-live-receiver-hang.md) consistent with the existing d..."
     },
     "B7": {
       "score": 5,
