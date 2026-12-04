@@ -253,7 +253,7 @@ function Update-AudienceCopy {
         $Value = $Value -replace '^ACT 1 \u00b7 THE FORECAST', 'ACT 1 · THE OBJECTIVE'
         $Value = $Value -replace '^Forecast: every Zava home at EPC C by April 2030\.?', 'Objective: every Zava home at EPC C by April 2030.'
         $Value = $Value -replace '^FORECAST\s*$', 'TARGET'
-        $Value = $Value -replace '^Forecast \u00b7 EHS 2024-25 .*$', "Zava's objective, standard proposed. Forecast: 15,600 homes. EHS 2024-25 · SRS MEES · Warm Homes SHF 3 · see notes"
+        $Value = $Value -replace '^Forecast \u00b7 EHS 2024-25 .*$', "Zava's planning objective. Final EPC policy, not yet in force. Workload forecast: 15,600 homes."
         $Value = $Value -replace '^Forecast: 15,600 homes; assumed workload \+ secondary price', 'Workload forecast: 15,600 homes below EPC C; assumed price'
         if ($HadUsd -and $Value -match '^(?:Sources?\b|E\d+:|Forecast:)') {
             $Value = 'Historical scenario; GBP at USD 1.3028/GBP, 1 Dec 2026. Assumptions in notes.'
@@ -1295,7 +1295,7 @@ function Export-PitchMaterials {
                     "Candidate SHA-256: ``$($Report.candidate_sha256)``. No performed rehearsal or current live acceptance is claimed.", ''
                     '## Audience and decision', ''
                     'Lead with the legal trigger and money at stake, show who the product serves, compare options, then design, evidence and a recommendation, demonstrate the owned next action, and close on risks, cost and the decision.'
-                    'Ask for the same-home pilot. The proposed scope, duration, GBP cost, threshold and date are an example for the panel to confirm or change.', ''
+                    'Ask for two groups using the same workflow, one with AI and one without. The proposed scope, duration, GBP cost, threshold and date are for the panel to confirm or change.', ''
                     '## Timed speaking script', ''
                 )
                 $Runbook = [IO.File]::ReadAllText((Resolve-LocalInput $RepoRoot $Route.demo_source)).Replace("`r", '')

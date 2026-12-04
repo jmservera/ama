@@ -1,8 +1,8 @@
 {
   "source_as_of": "2026-12-04",
-  "status": "local-package-verified-prior-native-render-retained",
-  "revision": "Pages in speaking order: pages 1 to 30 are the pitch (context and stakes, options to recommendation, demo, risks, cost and close), pages 31 to 33 are additional content, then the question index and appendix; 40-minute interview plan with about 21:30 of content, a 0:30 buffer and 18:00 for questions; objective, forecast and target path labelled; deployed models named; earned autonomy; cost by service; a pilot proposal for the panel to confirm; 65 pages",
-  "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements. Collaboration metadata removed on 4 December without changing slide, note or media bytes. The native-render block below is historical evidence for the pre-cleanup package, not a fresh render of the sanitized delivery. History retired on 4 December: only the cost-source citation in notesSlide5.xml changed. A subsequent tracking-retirement rebuild repaired three required source paths and citations in notesSlide23.xml and notesSlide54.xml; all visible slide, media, navigation and timing bytes remain unchanged. The retained native-render candidate hash remains historical.",
+  "status": "local-package-and-native-pdf-verified",
+  "revision": "4 December panel delivery: legal wording, two-group pilot measures, baseline evaluation evidence, cost clarification, presenter copy and count-free manual demo route; 65 pages.",
+  "status_limit": "Prepared, not rehearsed or human-accepted. Native PDF, changed-page text measurements and internal destinations verified. No new live model call, deployment or environment change. The demo uses the manual checklist after the 4 December gap-check mismatch. Confirm a matched law-chat/Foundry turn before including it. Slot and pilot approval remain open.",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
@@ -272,7 +272,7 @@
         {
           "code": "S01",
           "seconds": 20,
-          "say": "Zava North Homes has 60,000 homes and a retrofit programme that is behind plan. I am asking you to sponsor a same-home pilot of one shared workflow with bounded AI, tested against the same workflow without AI."
+          "say": "Zava North Homes has 60,000 homes, and its retrofit programme is behind. I'm asking you to sponsor a pilot to see whether AI helps staff hand over more homes than the same workflow would without it."
         },
         {
           "code": "S02",
@@ -287,7 +287,7 @@
         {
           "code": "S05",
           "seconds": 30,
-          "say": "The objective is Zava's own: every home at EPC C by 2030, against a standard that is still only proposed. It is not a prediction. The forecast is the workload: 26 percent of 60,000 homes, about 15,600. The chart shows the pace that objective needs, 88 accepted homes a week over 41 months. It is a target path, not proven capacity."
+          "say": "April 2030 is Zava's planning objective. The government published its final EPC policy in April 2026; it isn't a duty already in force. We estimate 15,600 homes need work. The chart shows the pace that would take: 88 accepted handovers a week for 41 months. We haven't shown Zava can deliver at that pace."
         },
         {
           "code": "S24",
@@ -303,12 +303,12 @@
         {
           "code": "S07",
           "seconds": 45,
-          "say": "We challenged the brief's mechanism, not its ambition. What if assessors supplied richer photos and invoices? That improves preparation, not professional authority. What if contractor APIs offered slots? An offer still needs real capacity and the resident's preference. What if a small decision model selected a sourced field instead of generating one? Test it against a parser. Role research and journey hypotheses turned those questions into owned cases, optional access and explicit confirmation. Resident comprehension and total effort are the next tests."
+          "say": "A contractor can offer a slot. That doesn't mean the crew is free or the resident has agreed. So we kept the offer separate from the booking. Better photos and invoices help the assessor prepare, but the assessor still signs off. And if a parser can read a field reliably, I'd try that before a model. We still need to see whether residents understand their choices and whether the changes save anyone time."
         },
         {
           "code": "S09",
           "seconds": 40,
-          "say": "Every prototype taught us something we kept. Iteration exposed missing ownership and consent boundaries. One rebuild passed its checks while losing usable sign-in: the issue count had hidden an integration failure. We kept that failure and tightened identity, case scope and real-journey checks. The milestone is a usable, inspectable next action, not the volume of code produced."
+          "say": "One rebuild passed its checks and people still couldn't sign in. The issue count hadn't told me that. We tightened the checks for sign-in and case access, and we added checks that follow the work someone actually needs to do."
         },
         {
           "code": "S10",
@@ -319,7 +319,8 @@
         {
           "code": "S06",
           "seconds": 35,
-          "say": "I refreshed GitHub today. There are 2,363 commits and 2,331 merged pull requests; 292 of 422 issues are completed and 357 fixes are merged. Behind them sit 9,739 automated tests and 591 independent review records. These show how much was built, reviewed and corrected. They are not 292 proven features and not a housing benefit."
+          "say": "These are the 3 December figures. They show how much we built and reviewed. To find out whether it helps the housing team, we need to measure handovers.",
+          "action": "If questions start early, skip this page and page 24; use them in Q&A."
         },
         {
           "code": "S12",
@@ -375,7 +376,7 @@
         {
           "code": "S28",
           "seconds": 30,
-          "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means.",
+          "say": "We checked answers to six baseline questions. A separate model, GPT-6.2, scores each answer against seven checks. An answer only counts if it passes all seven. Depending on the run, zero to three passed. That's why I'm not asking to give the assistant more authority.",
           "action": "Depth on request: For each evaluation run, open page 65."
         },
         {
@@ -387,18 +388,18 @@
         {
           "code": "S21",
           "seconds": 100,
-          "say": "This is a concrete proposal built from our synthetic data, for you to confirm or change. Pilot in Locality B, the former coalfield towns: 348 homes with the most damp reports and the hardest stock. Split them into two arms of 174: the same workflow with and without AI, for 16 weeks from 1 February. At the synthetic baseline each arm completes about 20 accepted homes, so the read is directional. The bar is 30 percent more accepted homes a week with no rise in rework. Technology costs about 1,400 pounds, up to 4,000 if usage runs high; Finance adds people and review time. Decide by 29 January. If rules match AI after review effort, we keep the simpler route.",
+          "say": "I'd start in Locality B with 348 homes, split into two groups of 174. Both use the same workflow for 16 weeks from 1 February. One gets AI and the other doesn't. The synthetic baseline suggests about 20 handovers per group, so this is an early indication. I'd look for 30 percent more accepted handovers per week in the AI group without more rework. The 88 a week on the earlier slide is the programme target. Technology is about 1,400 pounds, or up to 4,000 if usage runs high. Finance still needs to estimate staff and review time. If the rules do as well once we count the checking, I'd keep the rules.",
           "action": "Depth on request: For what must happen before a pilot or production decision, open page 49; for go-live and ownership, open page 51."
         },
         {
           "code": "S22",
           "seconds": 10,
-          "say": "This is synthetic data. Watch the sponsor's question become one owned next action."
+          "say": "This is synthetic data. Let's open one home and see what's holding it up."
         },
         {
           "code": "S08",
           "seconds": 60,
-          "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus, one run unverified: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
+          "say": "We can show the workflow on synthetic cases. What I can't tell you yet is whether it gets more homes handed over once you count the time staff spend checking the AI's work. The pilot also checks evidence quality, whether we meet hazard deadlines, and whether residents can still make and change their choices. Using real data and releasing the service need separate approvals."
         },
         {
           "code": "S29",
@@ -414,7 +415,7 @@
         {
           "code": "S23",
           "seconds": 40,
-          "say": "To close: sponsor the same-home pilot, resolve the release and control decisions before activation, and return on 29 January for go, change or stop. Which condition would you change before sponsoring it?"
+          "say": "Will you sponsor the pilot and name the people who will own it? On 29 January, I'd come back with the cost and the approvals we need to decide whether to start. What would you change before backing it?"
         }
       ],
       "buffer_seconds": 30,
@@ -471,7 +472,7 @@
         },
         {
           "question": "What do you not know yet?",
-          "answer": "I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.",
+          "answer": "I don't know the production capacity, the full operating cost or how many extra homes AI would help us hand over. Before launch, Programme and Finance agree what to compare and Digital checks load and recovery. The pilot measures handovers, resident choice and review effort. If AI doesn't improve the result, we'll say so and keep the simpler workflow.",
           "reference": "Page 27: know / assume / prove; page 25: pilot parameters."
         },
         {
@@ -509,12 +510,12 @@
       43
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "f01ee4ef1a8fb5856efb74916372a06c4caddaf380ff02ecdb3518a9938242af",
+    "candidate_sha256": "dbab10ec0ce4b7b89b8b819fb06b846e7d29b468e0e90487215a6cf31df71996",
     "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "80b5bd10037506eee47216e3e84c6dbf8fbefbdc6cad1b983c11f9fd796d0245",
+    "manifest_sha256": "ffa6f8493cb888c672c841276ac983976fcdc5912f05a22b1c3fb06f426e880e",
     "asset_catalog_sha256": "5538cabb09b5b973551d1e28dada85d624bd4f2cf918da0ae9649b3f9f51d253",
-    "builder_sha256": "bec2c2275d0863ed6138c99e2bc574320c5a4f5997acd8bf9cc63ed9a3a3c5fd",
+    "builder_sha256": "c87be8e669db0f5eea0cfa0fe2e458b2e309f8795772bdb8e4f73a466b7f4d8b",
     "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
   },
   "source_verification": {
@@ -523,23 +524,32 @@
   },
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
-    "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40",
-    "pdf_sha256": "9d8c69fc91f2901cef5541fe9a00ed663b82b7f37d1ed851897ab54a4ea1358f",
+    "candidate_sha256": "dbab10ec0ce4b7b89b8b819fb06b846e7d29b468e0e90487215a6cf31df71996",
+    "pdf_sha256": "fa7c4c90757c9ae8e6e825c46163be7b2dc3d50f9c51d9a5eb719793e5afae2a",
     "pages": 65,
-    "new_or_revised_text_fit_flags_on_changed_pages": 0,
-    "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
-    "retained_text_bounds_warnings_elsewhere": 50,
-    "visual_review": "The reordered deck was rendered natively; pages 1 to 34 were listed in order and the changed and moved pages were inspected individually after the final build, and the native audit found no new text-fit flag. Not projector, keyboard, screen-reader or accessibility acceptance.",
     "internal_pdf_jumps": 120,
     "all_pdf_jump_destinations_match_pptx": true,
+    "measured_pages": [
+      1,
+      2,
+      4,
+      5,
+      17,
+      23,
+      25,
+      27,
+      29,
+      62
+    ],
+    "new_or_revised_text_fit_flags_on_changed_pages": 0,
+    "inherited_text_fit_flags_on_measured_pages": 11,
     "human_acceptance": false,
-    "scope": "Historical 3 December render of candidate_sha256; unchanged PDF retained. No new native-render or accessibility acceptance on 4 December."
+    "scope": "PDF text extraction and link comparison, plus native measurements of changed slides. No projector, accessibility or live-demo acceptance."
   },
   "pitch": {
-    "runbook_sha256": "14a18b1c95b8958d6029f497b239c0e8a3c742708c52b50cab3db26321e27305",
-    "script_sha256": "0214eeb2fb9cc89284a4724f2c8df1af4eaf1001427c2ce7b63be4da2ebb3ce6",
-    "question_bank_sha256": "4846866be750f025218df639edc42057077a1227c7ef68c662ac1951a5c841b1",
+    "runbook_sha256": "58d5ee7c83b6c05c814992385a73351aedf995ef723859ddce8d462a78c526eb",
+    "script_sha256": "42f61b55ee12f6d6fa9d50a1503702d104a13d1dc2123e74b27e00fbb989996c",
+    "question_bank_sha256": "90b0e37ece4f16c5d5a4db95756b10a6e71c9d4f96342ed6f7c531922f4344e2",
     "route_name": "Pitch",
     "physical_pages": [
       1,
@@ -619,5 +629,20 @@
     "visible_slide_and_media_changes": 0,
     "native_render": "Not repeated; historical native-render identity above is unchanged.",
     "publication": "Local owner-review copy only; not staged, committed or pushed."
+  },
+  "prior_native_render": {
+    "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
+    "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
+    "candidate_sha256": "8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40",
+    "pdf_sha256": "9d8c69fc91f2901cef5541fe9a00ed663b82b7f37d1ed851897ab54a4ea1358f",
+    "pages": 65,
+    "new_or_revised_text_fit_flags_on_changed_pages": 0,
+    "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
+    "retained_text_bounds_warnings_elsewhere": 50,
+    "visual_review": "The reordered deck was rendered natively; pages 1 to 34 were listed in order and the changed and moved pages were inspected individually after the final build, and the native audit found no new text-fit flag. Not projector, keyboard, screen-reader or accessibility acceptance.",
+    "internal_pdf_jumps": 120,
+    "all_pdf_jump_destinations_match_pptx": true,
+    "human_acceptance": false,
+    "scope": "Historical 3 December render of candidate_sha256; unchanged PDF retained. No new native-render or accessibility acceptance on 4 December."
   }
 }
