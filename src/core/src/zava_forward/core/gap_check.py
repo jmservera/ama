@@ -330,7 +330,7 @@ def _run(
         model=model,
         model_calls=calls,
         reason=reason,
-        incomplete=incomplete,
+        incomplete=False,
         items=items,
         documents=documents,
         manual_route=MANUAL,
