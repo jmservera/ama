@@ -29,3 +29,16 @@ so test discovery and browsers do not execute them as current project code.
 Screenshots are retained records, not a fresh
 visual, privacy or accessibility acceptance. Use maintained project
 documentation for current commands, product state and approval boundaries.
+
+## Incoming Merge Evidence, 2026-12-04
+
+The [supplemental manifest](../merge-preservation-manifest.json) records 24
+incoming RPI documents and four session-state records preserved while resolving
+the merge after tracking retirement. These additions are separate from the
+original retirement selection and do not change its manifest or receipts.
+
+Original bytes and outcomes are preserved. One relocated research document
+has a corrected relative link; its byte-preserved original is stored as inert
+text under `originals/`, with both hashes in the supplemental manifest.
+State records retain their original paths as historical text; use the manifest
+to locate their retained files rather than treating them as active sessions.

@@ -63,6 +63,9 @@ its plan and changes record also remain byte-preserved under reports.
 The [local rebuild and redeployment-input check](./research/reports/2026-12-04/tracking-retirement/rebuild-and-redeployment-safety.json)
 records a repaired deck-source reference, unchanged executable/data inputs and
 the remaining private-data recovery and publication limits.
+The [merge evidence supplement](./research/reports/2026-12-04/tracking-retirement/merge-preservation-manifest.json)
+maps 28 additional incoming RPI/state records to retained files, preserving
+original bytes and identifying the one navigation derivative.
 
 The [1 December staff-grounding follow-up](research/company/agent-request-challenge.md#staff-reference-grounding-follow-up-2026-12-01)
 connects staff prompts to bounded versioned LawStore references and the
@@ -91,9 +94,15 @@ amount. The pilot page proposes 348 homes in Locality B for 16 weeks from 1 Febr
 
 The [demo baseline specification](../capstone/demo/demo-baseline.md) (issue 2781)
 lists every entity, field and value the demo must hold on 14 December, with
-its [evidence note](./research/issue-2781-live-2026-12-03.md). The
+its [evidence note](./research/issue-2781-live-2026-12-03.md) and the
+[4 December live re-proof](./research/issue-2781-live-2026-12-04.md). The
 [live cohort read note](./research/2026-12-03-issue-2781-cohort-live.md)
 records the sensor cohort misread and fix.
+
+The [live receiver hang note](./research/2026-12-04-issue-2201-live-receiver-hang.md)
+(issue 2201) records the receiver hang, lock and collation causes and fixes.
+
+The [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md) records the live dry run, two idempotent applies, the refusal checks, the idle-revision guard fix and a per-criterion table (#2783).
 
 The runbook Reset and check section (issue 2786) has its own
 [evidence note](./research/issue-2786-live-2026-12-03.md): the live check, the
@@ -2825,3 +2834,5 @@ The [issue 2736 revision 0000315 note](./research/issue-2736-live-verify3-2026-1
 The [issue 2771 email draft note](./research/issue-2771-email-draft-2026-12-03.md) records the case-grounded Draft with AI on the Resident tab, the Send Email Outlook compose link (client-side, no auto-send), local Playwright proof, the live demo baseline and its per-criterion table.
 
 The [issue 2771 live verification note](./research/issue-2771-live-verify-2026-12-03.md) records the live Playwright check of Draft with AI and Send Email on revision 0000331, one chat round, App Insights spans and the staff grounding eval (2 of 6), with a per-criterion table.
+
+The [issue 2741 live round 7 note](./research/issue-2741-live-r7-2026-12-04.md) records a live re-probe of the My Cases briefing on revision 0000332 (rules path; model dispatch held), two briefing fixes with tests and a per-criterion table.

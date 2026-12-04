@@ -16515,3 +16515,36 @@ the dated findings already recorded in this log.
   distinguishes fictional attributes from real OpenStreetMap map anchors.
   No payload, code, deck or staging change was made. Existing recovery limits
   and unrun publication checks remain unchanged.
+## [2026-12-04] add | Issue 2201 live receiver hang
+
+* Added [issue 2201 receiver note](./research/2026-12-04-issue-2201-live-receiver-hang.md): run history, three root causes and a per-criterion table.
+* Updated the index.
+
+## [2026-12-04] add | Issue 2783 live apply proof
+
+* Added [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md): live dry run, two idempotent applies, refusals, an idle-revision guard fix and a per-criterion table.
+## [2026-12-04] add | Issue 2781 live re-proof
+
+* Added [issue 2781 live note](./research/issue-2781-live-2026-12-04.md): per-criterion table, live gap check finding on ZF-2025-0031 and the check row that detects it.
+## [2026-12-04] add | Issue 2741 live round 7
+
+* Added [issue 2741 round 7 note](./research/issue-2741-live-r7-2026-12-04.md): live re-probe, two briefing fixes and a per-criterion table.
+* Updated the index.
+
+## 2026-12-04 - Resolve incoming evidence relocation conflicts
+
+* Resolved 24 incoming-only evidence location conflicts caused by retiring
+  tracking. Kept the incoming RPI documents in the retained evidence folder
+  and moved four incoming session-state records out of tracked scratch.
+* The [supplemental manifest](./research/reports/2026-12-04/tracking-retirement/merge-preservation-manifest.json)
+  records original paths and source/stored hashes for all 28 records. One
+  relative link needed correction after relocation; its original bytes are
+  also preserved as inert text. Original findings and outcomes are unchanged.
+* Application code, synthetic payloads and the deck were not edited by this
+  resolution. Cleanly merged upstream source changes remain intact. The
+  original retirement receipts and geography-retention decision are unchanged.
+  Conflict resolution does not establish a new full publication gate, hosted
+  CI result or independent review, and does not authorize a commit or push.
+* Validation: 13 link-checker regression tests passed, with no unresolved link
+  in 33 changed documents. All 1,565 protected code, data, tooling and capstone
+  files match the start of this conflict resolution.

@@ -1,0 +1,54 @@
+[
+ {
+  "source": "template",
+  "model": null,
+  "reason": "model unavailable (DispatchHeld)",
+  "error": "DispatchHeld",
+  "mode": "ai",
+  "label": "Summary by rules",
+  "verified": true,
+  "unresolved": [],
+  "dropped_uncited": 0,
+  "latency_ms": 413.1,
+  "n": 3
+ },
+ {
+  "source": "template",
+  "model": null,
+  "reason": "model unavailable (DispatchHeld)",
+  "error": "DispatchHeld",
+  "mode": "ai",
+  "label": "Summary by rules",
+  "verified": true,
+  "unresolved": [],
+  "dropped_uncited": 0,
+  "latency_ms": 413.1,
+  "n": 3
+ },
+ {
+  "source": "template",
+  "model": null,
+  "reason": "model unavailable (DispatchHeld)",
+  "error": "DispatchHeld",
+  "mode": "ai",
+  "label": "Summary by rules",
+  "verified": true,
+  "unresolved": [],
+  "dropped_uncited": 0,
+  "latency_ms": 413.1,
+  "n": 3
+ },
+ {
+  "source": "template",
+  "model": null,
+  "reason": "model unavailable (DispatchHeld)",
+  "error": "DispatchHeld",
+  "mode": "ai",
+  "label": "Summary by rules",
+  "verified": true,
+  "unresolved": [],
+  "dropped_uncited": 0,
+  "latency_ms": 413.1,
+  "n": 3
+ }
+]

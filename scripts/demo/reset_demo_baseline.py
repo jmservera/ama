@@ -412,6 +412,7 @@ def rollout_in_progress(
     if state.get("healthState") != "Healthy" or state.get("runningState") not in (
         "Running",
         "RunningAtMaxScale",
+        "ScaledToZero",  # idle, not a rollout; the first API call wakes it
     ):
         return f"revision {state.get('healthState')}/{state.get('runningState')}"
     return None

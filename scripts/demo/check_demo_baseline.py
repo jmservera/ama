@@ -158,12 +158,25 @@ def check_flagship(case: dict[str, Any], proposals: list[dict[str, Any]]) -> lis
     decision = (case.get("decision") or {}).get("status")
     survey = (case.get("stock_epc") or {}).get("survey_status")
     owners = {"owner": case.get("owner"), "handoff accountable": handoff.get("accountable_owner")}
+    # The gap check reads every model-readable file; a file the seed did not store skews its answer.
+    stray = [
+        str(d.get("id"))
+        for d in case.get("documents") or []
+        if d.get("ai_derivative") and not d.get("demo_document_seed")
+    ]
     return [
         _c(
             a,
             "EPC and Survey present, Design and Consent absent",
             not wrong,
             "checklist " + ", ".join(f"{k}={kinds.get(k)}" for k in CHECKLIST_EXPECTED),
+        ),
+        _c(
+            a,
+            "gap check reads only the seeded EPC and Survey files",
+            not stray,
+            f"{len(stray)} readable files outside the seed"
+            + (f": {', '.join(stray)}" if stray else ""),
         ),
         _c(
             a,
@@ -296,14 +309,19 @@ def check_ai(
             Check("AI", "release expiry covers the demo", BLOCKED, "no dated release version")
         )
     else:
-        warn = "; WARN: bound is before the demo" if bound < DEMO_TIME else ""
+        note = (
+            "; the issuance cap alone would end before the demo, so confirm the stored expiry"
+            if bound < DEMO_TIME
+            else ""
+        )
         out.append(
             Check(
                 "AI",
                 "release expiry covers the demo",
                 BLOCKED,
-                f"expiry is not exposed by any GET; upper bound {bound.date()} (version date plus "
-                f"{RELEASE_MAX_DAYS} days){warn}",
+                f"expiry is not exposed by any GET; issuance cap {bound.date()} (version date plus "
+                f"{RELEASE_MAX_DAYS} days) is not the stored expiry, which the 2026-12-03 owner "
+                f"extension moved and only a private SQL read shows{note}",
             )
         )
     detail = (
