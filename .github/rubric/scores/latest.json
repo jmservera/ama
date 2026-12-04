@@ -2,18 +2,18 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-04T14:38:43+00:00",
-  "commit": "f8b1043bad1a8240948e0ab213292cc68a5bc2f0",
+  "scored_at": "2026-12-04T15:17:43+00:00",
+  "commit": "f655c9cde08d59ccc0811f299a5fb56ead7c2b7c",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47354865116",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47361518029",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "a53eb69a9f1e972120b7cdebd4ddc5889b2b84576b2cf0d35c22ab816e91249d",
+    "solution-code": "73d4674d031f06757491b271b92acbb99bbd31305b1cbb375bf079c4586970aa",
     "infrastructure": "53899ce4b3483aff665fb5e5f2458d2c2b0640cb060283ff5e1ce734d1e4a52b",
     "capstone-deck": "a51d266c85bc695c8268a204e93af25c0e7bbc7e95ec4d93f3a2d45659ff86bc",
-    "pitch": "afeeb12530cfdf573f3b4671fad6d1e54f297e12c6fa896390f993e70a7fea5d",
+    "pitch": "14c4c9dff3018bccd71615308460dae07d6feed8cd9a678b51a9b86cc5391088",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
   },
   "total": 86,
@@ -60,10 +60,11 @@
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_panel.py:830-851",
-        "docs/reference/research/issue-2736-withhold-diag-2026-12-03.md:9-16"
+        "src/core/src/zava_forward/core/projection.py:538-568",
+        "src/core/src/zava_forward/core/lawstore.py:476-483",
+        "src/core/tests/test_awaabs_law_answer_2828.py:237-295"
       ],
-      "rationale": "withhold_diagnostic adds content-free observability on withheld replies, fixing a documented live bug, with new tests asserting no leakage. Ceiling (5) unchanged."
+      "rationale": "Issue 2839: a per-request memo cuts out-of-scope scans 6 to 2 per turn and LawStore.provisions batches provision reads 4 to 1, both measured locally and covered by new tests. Reinforces, does not exceed, ceiling (5)."
     },
     "A6": {
       "score": 5,
