@@ -120,7 +120,7 @@ GAP_PRESENT, GAP_MISSING = ("EPC", "Survey"), ("Design", "Consent")
 MIN_WINDOW_CALLS = 20
 MIN_LEDGER_ROWS = 20 * 5
 PEAK_ROWS_PER_DAY = 3000
-MAX_RECENT_ALERTS = 10
+MAX_RECENT_ALERTS = 200  # owner 2026-12-04: allowances far exceed demand
 
 Getter = Callable[[str], Any]
 # Issue 2828: the question the demo asks on the case page and on the home page, and the three
