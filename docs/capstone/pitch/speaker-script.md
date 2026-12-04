@@ -132,7 +132,7 @@ Secure by design: every home record sits inside three boundaries.  [build 1 of 3
 
 SAY: Entra checks identity, then the case service checks which records and fields that person can access. The model gets only permitted evidence and can only propose. Sensor alerts go to staff for review; a resident report does not wait for sensor evidence. This diagram shows the designed controls. End-to-end live acceptance still needs separate evidence.
 
-ACTION: Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53.
+ACTION: Advance from page 18 to page 19 for the Entra and case access boundary, then page 20 for the sensor-to-review path, all within these 40 seconds. Continue to page 21. Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53.
 
 ### 10:10-10:45 | page 21 / S17
 
@@ -1637,8 +1637,11 @@ The planned timings have not been validated by a rehearsal.
 Before presenting on 4 December, time the short route on the signed-in build
 you will show. Check the case and views without changing the environment.
 The [4 December live check](../../reference/research/issue-2781-live-2026-12-04.md)
-found a mismatch in the AI gap check. Use the manual checklist and count-free
-route even if the remaining views pass. No timed panel rehearsal is recorded.
+found a mismatch in Check Documents for Gaps. Keep that tool out of the panel
+cut and keep the route count-free. Use the separate assessment-preparation
+answer only if it passes the [Executive Hook](#executive-hook) checks; follow
+that section's dated-capture or manual-checklist fallback otherwise.
+No timed panel rehearsal is recorded.
 
 The reset below is for the 14 December 2026 fixture plan (09:00 UTC check).
 Do not apply it for the 4 December cut. Required values are in the

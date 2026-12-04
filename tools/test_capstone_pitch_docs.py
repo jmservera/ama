@@ -407,6 +407,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual("S23", route["steps"][-1]["code"])
         for step in route["steps"]:
             self.assertIn("SAY: " + step["say"], script)
+        security = next(step for step in route["steps"] if step["code"] == "S16")
+        self.assertIn("ACTION: " + security["action"], script)
+        self.assertRegex(security["action"], r"page 18 to page 19.*then page 20.*page 21")
         # Rebase relative demo links before comparing the entire embedded text.
         body = re.sub(r"\A---\n.*?\n---\n", "", runbook, count=1, flags=re.DOTALL)
 
@@ -924,6 +927,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertIn("01:30-01:50", beats[-1])
         self.assertIn("Nothing was approved or changed", beats[2])
         self.assertIn("deadline", beats[2])
+        reset = runbook.split("## Reset and check\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("Keep that tool out of the panel", reset)
+        self.assertIn("[Executive Hook](#executive-hook) checks", reset)
         finale = runbook.split(
             "### 10:20-12:00 | Inspect the receipt, then return to the owned action",
             1,

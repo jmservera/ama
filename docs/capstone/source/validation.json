@@ -363,7 +363,7 @@
           "code": "S16",
           "seconds": 40,
           "say": "Entra checks identity, then the case service checks which records and fields that person can access. The model gets only permitted evidence and can only propose. Sensor alerts go to staff for review; a resident report does not wait for sensor evidence. This diagram shows the designed controls. End-to-end live acceptance still needs separate evidence.",
-          "action": "Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53."
+          "action": "Advance from page 18 to page 19 for the Entra and case access boundary, then page 20 for the sensor-to-review path, all within these 40 seconds. Continue to page 21. Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53."
         },
         {
           "code": "S17",
@@ -520,7 +520,7 @@
     "candidate_sha256": "368de3e1b34792159cf4c11b34e6b4eabe0dd7670861b7b39b7e0758725a80eb",
     "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "e812b60ab40cb698104f6da6a55f6c3e22ea758e1ee29c355fe9630b47021f8d",
+    "manifest_sha256": "7a099e0a390379c4ab6793cdaf99e025645f88fff3139f5569c7fa394614b974",
     "asset_catalog_sha256": "1597ad43c645a7dbab14a29e7115ada07792e465a79e29933905809398244241",
     "builder_sha256": "9afc93c909ebddc7c2d3c448929615cf1c8519d3cd2bb0f3704bf3c8ba1700d0",
     "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
@@ -624,8 +624,8 @@
     "verification": "66 pages; every prior internal jump preserved by slide identity plus the new Q&A-to-delivery-history link."
   },
   "pitch": {
-    "runbook_sha256": "32caaddb4280ca31c3508680714b01d337e2b49c428b08c5ecf3b0a8e62c4824",
-    "script_sha256": "e0bd3605f3bbad9e5e5b4c2997b7c8c96d008f9e9b1f1d94e416954aa5f9fdb1",
+    "runbook_sha256": "7a709153ca751fd32a3726c37f932ba65ac97eea4da475fe99ac40ea3c587250",
+    "script_sha256": "f6a993289df515975932431c7a296991542e59f7fffe808e4a862f4684ba339a",
     "question_bank_sha256": "7bc3d00a2700eab69779e002b0643a4fc33d518801ae4f9070737e7b9ac2ec79",
     "route_name": "Pitch",
     "physical_pages": [
@@ -672,7 +672,8 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0
-    }
+    },
+    "presenter_cue_follow_up": "Authoring rebuild produced a byte-identical PPTX and unchanged question bank. The unchanged native PDF receipt remains valid."
   },
   "privacy_cleanup_receipt": "../../reference/resources/disclosure-cleanup-2026-12-04.json",
   "tracking_retirement_rebuild": {

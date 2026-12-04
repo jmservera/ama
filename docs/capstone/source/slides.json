@@ -12582,7 +12582,7 @@
         "code": "S16",
         "seconds": 40,
         "say": "Entra checks identity, then the case service checks which records and fields that person can access. The model gets only permitted evidence and can only propose. Sensor alerts go to staff for review; a resident report does not wait for sensor evidence. This diagram shows the designed controls. End-to-end live acceptance still needs separate evidence.",
-        "action": "Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53."
+        "action": "Advance from page 18 to page 19 for the Entra and case access boundary, then page 20 for the sensor-to-review path, all within these 40 seconds. Continue to page 21. Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53."
       },
       {
         "code": "S17",
