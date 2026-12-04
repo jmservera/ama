@@ -16649,4 +16649,8 @@ the dated findings already recorded in this log.
 ## [2026-12-04] add | Issue 2739 live re-check and settlement retry
 
 * Added [2026-12-04-issue-2739-live-recheck.md](./research/2026-12-04-issue-2739-live-recheck.md) with its evidence folder: App Insights queries on revision 0000345, a per-criterion table, and the SQL write-lock settlement defect fixed locally in `src/core`.
+
+## [2026-12-04] add | Issue 2769 case tab text evidence
+
+* Added [issue 2769 evidence note](./research/2026-12-04-issue-2769-case-tab-text-evidence.md): word counts per case tab on the live demo, the folded record details change, and unproven items.
 * Updated the index.

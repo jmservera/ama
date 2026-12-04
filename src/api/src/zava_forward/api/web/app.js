@@ -907,12 +907,16 @@ function pendingHandoffs() {
 }
 
 let briefingBox = null;
-function workSummary(work) {
+// On a case tab the source and routing lines sit in a closed details element; owner, reason, next action and clocks stay visible.
+function workSummary(work, { fold = false } = {}) {
+  const record = [
+    h("p", { class: "muted" }, `Source: ${work.source}; evidence: ${work.evidence}; version: ${work.version}; recorded: ${work.recorded_at}; recorded as of: ${work.as_of}.`),
+    work.handoff && h("p", {}, `Destination: ${work.handoff.destination}; proposed receiver: ${work.handoff.proposed_receiver}; confirmed receiver: ${work.handoff.confirmed_receiver}; chase owner: ${work.handoff.chase_owner}; resident-update owner: ${work.handoff.resident_update_owner}.`),
+  ];
   return h("div", { class: "work-context" },
     h("p", {}, `Current owner: ${work.owner}. Reason: ${String(work.reason).replace(/\.$/, "")}.`),
     h("p", { class: "next-action" }, `Next action: ${work.next_action}`),
-    h("p", { class: "muted" }, `Source: ${work.source}; evidence: ${work.evidence}; version: ${work.version}; recorded: ${work.recorded_at}; recorded as of: ${work.as_of}.`),
-    work.handoff && h("p", {}, `Destination: ${work.handoff.destination}; proposed receiver: ${work.handoff.proposed_receiver}; confirmed receiver: ${work.handoff.confirmed_receiver}; chase owner: ${work.handoff.chase_owner}; resident-update owner: ${work.handoff.resident_update_owner}.`),
+    fold ? h("details", { class: "work-record" }, h("summary", {}, "Record details (source, version, dates)"), record) : record,
     (work.hazard_clocks || []).map((clock) => {
       const clockSummary = clockStatusText(clock);
       const ownerSummary = clock.named_owner
@@ -941,7 +945,7 @@ function clockStatusText(clock) {
 
 function workSteps(work) {
   return h("section", { class: "card", "aria-label": "Recorded task context" },
-    h("h2", {}, "Recorded task context"), workSummary(work),
+    h("h2", {}, "Recorded task context"), workSummary(work, { fold: true }),
     work.blockers.length ? h("details", {}, h("summary", {}, "Blocked steps and prerequisites"),
       h("ul", {}, work.blockers.map((step) => h("li", {},
         `${step.step} (${step.current_stop ? "current stop" : "final-check prerequisite"}): ${step.reason} Named owner: ${step.owner}. Responsible role: ${step.responsible_role}. Next action: ${step.next_action}`,
@@ -1272,7 +1276,7 @@ async function caseView(id) {
         h("button", { class: "alt", onclick: () => kind("update") }, "Plain update template")), draftBox);
   const historyPanel = h("section", { class: "card" }, h("h2", {}, "History"),
       h("p", {}, "Current task context below; event-time owners and reasons in the history remain unchanged."),
-      workSummary(c.work),
+      workSummary(c.work, { fold: true }),
       c.contacts.length ? h("ul", { class: "tl" }, c.contacts.slice(0, 15).map((k) => h("li", {},
         h("strong", {}, `${fmtDate(k.at)} ${k.channel}: ${k.outcome}`), h("div", { class: "muted" }, `${k.by}${k.note ? `. ${k.note}` : ""}`)))) : h("p", {}, "No contact recorded yet."));
   const safety = safetyPanel(c, id, refresh);
@@ -1289,7 +1293,7 @@ async function caseView(id) {
   ].filter(([present]) => present).map(([, label]) => label);
   const chatPanel = session.chatPanel ||= chatCasePanel(id);
   const definitions = [
-    ["overview", "Overview", [c.closed && returned, workSummary(c.work), progress, contact, cost, finalChecks]],
+    ["overview", "Overview", [c.closed && returned, workSummary(c.work, { fold: true }), progress, contact, cost, finalChecks]],
     ["blockers", `Blockers and safety (${c.work.blockers.length})`, [
       h("section", { class: "card" }, h("h2", {}, "Review signals"),
         h("p", {}, "These signals do not stop unrelated work or make an approval."),

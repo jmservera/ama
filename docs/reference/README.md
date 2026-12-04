@@ -118,6 +118,8 @@ The [live receiver hang note](./research/2026-12-04-issue-2201-live-receiver-han
 
 The [issue 2831 map evidence](./research/2026-12-04-issue-2831-demo-map-live.md) records the marker picker, map/list count label, saved-document dialog fix and a per-criterion table (#2831).
 
+The [issue 2769 case tab text evidence](./research/2026-12-04-issue-2769-case-tab-text-evidence.md) records live word counts per case tab before and after folding record details, with unproven items (#2769).
+
 The [issue 2768 r5 note](./research/2026-12-04-issue-2768-live-r5.md) records the live proposals queue order, the finance-hold retry fix and a per-criterion table (#2768).
 
 The [issue 2784 note](./research/issue-2784-live-2026-12-04.md) records the live demo baseline check (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the unproven items and a per-criterion table (#2784).
