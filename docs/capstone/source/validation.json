@@ -550,6 +550,14 @@
     "human_acceptance": false,
     "scope": "Native PDF text, prior link destinations shifted by physical order, and the new index link. No projector, accessibility or live-demo acceptance."
   },
+  "pdf_delivery": {
+    "native_input_sha256": "10adca4f57d92a81e2b0971e988e84a8e3b76cef4a0dc9a2b18388ba7ae22277",
+    "pdf_sha256": "ca5d48b1f18f8eeeec448527b88e2613fb1a8a2371e3f035a5dc55c3ad5b1909",
+    "native_input_bytes": 6043003,
+    "pdf_bytes": 3054146,
+    "method": "pikepdf 10.18.3 replaced 1,174 image resources whose 8-bit soft masks contained only zero samples with one shared transparent image. Visible images were not resampled or recompressed.",
+    "verification": "PDF syntax check passed. All 66 pages matched the native export pixel for pixel at 144 dpi in PyMuPDF. Extracted text, page content streams, outline, 121 internal links, and metadata were unchanged."
+  },
   "pitch": {
     "runbook_sha256": "4a87e97a05e1979a7596828e917123b252a485f7197767f51538b32753116322",
     "script_sha256": "98ccd39efd614e52192687af142ccc2d13d1cf0404c8717deaefc3dafaf12129",
