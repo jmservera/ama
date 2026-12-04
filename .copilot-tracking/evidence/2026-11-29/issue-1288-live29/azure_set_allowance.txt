@@ -1,6 +1,0 @@
-expiry 2026-11-29T14:48:12Z
-WARNING: The behavior of this command has been altered by the following extension: containerapp
-/ Running ..| Running ..\ Running ..- Running ../ Running ..| Running ..[Kca-cutover-test-demo-api--0000196
-/ Running ..| Running ..\ Running ..- Running ../ Running ..| Running ..[Kca-cutover-test-demo-api--0000198
-second allowance expiry 2026-11-29T15:40:49Z
-/ Running ..| Running ..\ Running ..- Running ../ Running ..| Running ..[Kca-cutover-test-demo-api--0000199

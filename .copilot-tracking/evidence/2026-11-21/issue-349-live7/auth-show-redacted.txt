@@ -1,8 +1,0 @@
-{
-  "aud": [
-    "api://<guid>"
-  ],
-  "client": "<guid>",
-  "enabled": true,
-  "unauth": "RedirectToLoginPage"
-}

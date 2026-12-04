@@ -1,2 +1,0 @@
-src/core/tests/test_funding_automation_boundary.py
-exit=0

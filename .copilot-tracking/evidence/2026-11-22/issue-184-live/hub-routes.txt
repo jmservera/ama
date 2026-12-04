@@ -1,1 +1,0 @@
-[('all-device-messages', 'DeviceMessages', ['api-telemetry'], True)]
