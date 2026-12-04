@@ -160,6 +160,9 @@ param modelDeployments array = [
 ]
 @description('Region for the Azure SQL server when the primary region is not accepting new SQL servers. The private endpoint stays in the primary VNet.')
 param sqlLocation string = location
+@description('Retrieval embedding deployment text-embedding-3-small (GlobalStandard), in thousands of tokens per minute; 1500 is 1.5M TPM. 0 creates none. It is not a chat tier and is outside modelCapacityBudget.')
+@minValue(0)
+param embeddingModelCapacity int = 1500
 @description('Region for the model account and deployments. Model SKU availability and quota differ by region, so it is selectable independently of the primary region.')
 param aiModelLocation string = location
 @description('Optional recorded fallback model region, used only after a new dated region and quota check; it is never deployed automatically. Empty means none is recorded. Must differ from aiModelLocation.')
@@ -426,6 +429,7 @@ module foundry 'modules/foundry.bicep' = {
       ? [identity.outputs.principalIds.agents, identity.outputs.principalIds.api]
       : [identity.outputs.principalIds.agents]
     deployments: modelDeployments
+    embeddingCapacity: embeddingModelCapacity
   }
 }
 
