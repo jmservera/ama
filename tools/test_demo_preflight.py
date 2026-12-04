@@ -158,6 +158,19 @@ class Preflight(unittest.TestCase):
             (result.status, result.detail),
         )
 
+    def test_deployment_accepts_a_rebuild_prefixed_commit_tag_only(self) -> None:
+        ok = {"image": "reg.azurecr.io/zava:r6-a4b3d4c02", "hardening": "enforced"}
+        result = pf.check_deployment(FakeAz(deployment=ok), "ama", "app", "a")
+        self.assertEqual(
+            ("PASS", "commit tag a4b3d4c02; ZF_CONTAINER_HARDENING=enforced"),
+            (result.status, result.detail),
+        )
+        for image in ("reg/zava:r6-abc123", "reg/zava:rc-a4b3d4c02", "reg/zava:r6-latest"):
+            body = {"image": image, "hardening": "enforced"}
+            self.assertEqual(
+                "FAIL", pf.check_deployment(FakeAz(deployment=body), "ama", "app", "a").status
+            )
+
     def test_deployment_query_selects_only_the_hardening_value(self) -> None:
         az = FakeAz()
         pf.check_deployment(az, "ama", "job", "j")

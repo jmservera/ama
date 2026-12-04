@@ -132,6 +132,8 @@ The runbook Reset and check section (issue 2786) has its own
 [evidence note](./research/issue-2786-live-2026-12-03.md): the live check, the
 reset dry run and the owner decisions of 3 December.
 
+The [evening rerun of 4 December](./research/issue-2786-live-2026-12-04-r2.md) records the live check on revision 0000346, the image-tag check fix in `tools/demo_preflight.py` and a per-criterion table (#2786).
+
 The 2 December AI grounding update to the capstone pitch and demo adds the
 [AI-forward runbook flow](../capstone/demo/runbook.md#ai-forward-flow-on-zf-2025-0031-2-december)
 (law store questions, opening the cited document, the Decision 1.1 gap check,

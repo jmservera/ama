@@ -35,7 +35,7 @@ AGENTS_APP = "ca-cutover-test-demo-agents"
 SQL_SERVER = "sql-cutover-test-rzsrg.database.windows.net"
 SQL_DATABASE = "retrofit"
 BUILD_COMMIT_LINE = re.compile(r"build: commit=([0-9a-f]{7,40}|unknown)")
-COMMIT_TAG = re.compile(r":([0-9a-f]{7,40})$")
+COMMIT_TAG = re.compile(r":(?:r\d+-)?([0-9a-f]{7,40})$")
 READ_ONLY_VERBS = {"list", "show", "get-access-token"}
 
 Runner = Callable[[list[str]], str]
