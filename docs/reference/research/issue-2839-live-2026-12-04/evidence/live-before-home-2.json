@@ -1,0 +1,74 @@
+[
+ {
+  "entry": "home",
+  "tid": "CT-4a26e2e01b7940ad",
+  "status": 200,
+  "secs": 14.4,
+  "kind": "answer",
+  "origin": "generative_model",
+  "calls": 1,
+  "tokens": 2638,
+  "cites": [
+   "reference/awaabs-law-phase-1-guidance-2025@v1#0006",
+   "reference/awaabs-law-regulations-2025@v2#0018",
+   "reference/status",
+   "workflow/boundaries",
+   "workflow/quality-evidence",
+   "workflow/visibility"
+  ],
+  "reply": "Awaab's Law requires social landlords to investigate potential hazards related to damp and mould within specified timescales. Specifically, investigations into hazards must be conducted within 10 working days of becoming aware of them. If a significant hazard such as damp or mould is identified, relevant safety work must be undertaken within 5 working days of the investigation's conclusion. Additionally, the law emphasizes prompt investigation and action to prevent hazards from recurring, with supplementary preventative work to be initiated within 5 working days, or as soon as possible if that timeframe cannot be met, with work starting within 12 weeks. These requirements aim to ensure timely responses to damp and mould issues to [special_category removed] residents' health and safety.\n\nNo case or home record is visible in this chat. Open a case for record questions.\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.\nReference availability: reference-only.\n\nReview the specific legal and guidance requirements for investigation and remedial action timescales related to damp and mould in Awaab's Law. A legal or compliance review is recommended.",
+  "cons": {
+   "thread_id": "CT-4a26e2e01b7940ad",
+   "task": "chat-case-conversation",
+   "model_calls": 1,
+   "tokens": {
+    "prompt_tokens": 2324,
+    "completion_tokens": 314,
+    "total_tokens": 2638,
+    "cached_tokens": 2176
+   },
+   "provider_outcome": "returned",
+   "outcome": "answer",
+   "cost": "Unknown",
+   "missing_cost_inputs": [
+    "dated model price",
+    "complete review effort"
+   ],
+   "context_limit_chars": 16000,
+   "history_limit_chars": 4000,
+   "memory_used": false,
+   "calls_per_request": 6,
+   "role_limits": {
+    "access": true,
+    "calls_per_request": 6,
+    "turns_per_thread": 100,
+    "output_tokens": 600
+   },
+   "thread_turns_used": 1,
+   "thread_turn_limit": 100,
+   "context_chars": 10740,
+   "history_chars": 0,
+   "meter_id": "de73bb85e34ec21ff93647eff1e21b8f7b42eb44a8241b0b590ffd0f6e89ee5d",
+   "meter_root": "28f7399f5b78ebbcb51d7e49ddf486db0a1ae7fe2d3b85741e7b63f1b91c7ad9",
+   "grounding_sources": [
+    "awaabs-law-phase-1-guidance-2025@v1#0006",
+    "awaabs-law-regulations-2025@v2#0018"
+   ]
+  },
+  "keys": [
+   "answer_origin",
+   "answer_source",
+   "answer_source_label",
+   "citations",
+   "consumption",
+   "context",
+   "kind",
+   "label",
+   "model",
+   "reply",
+   "routing",
+   "skill",
+   "workflow_only"
+  ]
+ }
+]

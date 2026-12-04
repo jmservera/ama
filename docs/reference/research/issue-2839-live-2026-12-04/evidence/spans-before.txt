@@ -1,0 +1,52 @@
+operation 45ae4e72
++  0.00s  14.34s POST POST
++  0.59s  13.75s invoke_agent employee-assistant
++  1.44s  12.87s invoke_agent quality-evidence
++  2.60s   0.15s reference.read
++  2.60s   0.10s reference.read
++  2.70s   0.03s reference.read
++  2.73s   0.01s reference.read
++  2.74s   0.08s db.transaction
++  2.82s   0.09s db.transaction
++  3.04s   2.57s chat
++  3.04s   0.23s db.transaction
++  3.27s   0.15s db.transaction
++  5.47s   0.14s db.transaction
++  6.26s   0.03s reference.read
++  6.26s   0.02s reference.read
++  6.28s   0.00s reference.read
++  6.29s   0.00s reference.read
+operation de4733a9
++  0.00s  31.58s POST POST
++  0.65s  30.92s invoke_agent employee-assistant
++  1.32s  28.01s invoke_agent quality-evidence
++  3.04s   0.06s reference.read
++  3.04s   0.02s reference.read
++  3.06s   0.01s reference.read
++  3.07s   0.02s reference.read
++  3.11s   4.97s chat
++  3.11s   0.79s db.transaction
++  3.90s   0.70s db.transaction
++  6.61s   1.47s db.transaction
++  8.95s   0.04s reference.read
++  8.95s   0.02s reference.read
++  8.97s   0.01s reference.read
++  8.98s   0.01s reference.read
+operation 3595ba1c
++  0.00s  21.18s POST POST
++  1.25s  19.93s invoke_agent employee-assistant
++  1.94s  19.22s invoke_agent quality-evidence
++  3.51s   0.06s reference.read
++  3.51s   0.03s reference.read
++  3.54s   0.02s reference.read
++  3.56s   0.01s reference.read
++  3.57s   0.58s db.transaction
++  4.16s   0.64s db.transaction
++  4.80s   3.13s chat
++  4.80s   0.54s db.transaction
++  5.34s   0.53s db.transaction
++  7.82s   0.12s db.transaction
++  8.66s   0.05s reference.read
++  8.66s   0.03s reference.read
++  8.69s   0.01s reference.read
++  8.70s   0.01s reference.read

@@ -109,6 +109,10 @@ The [issue 2828 live note](./research/issue-2828-live-2026-12-04.md) records
 the failing Awaab's Law answer, the retrieval and fallback fixes, and a
 per-criterion proven or unproven table.
 
+The [issue 2839 live note](./research/issue-2839-live-2026-12-04.md) records
+the chat wait measurements, the unspanned time found, the screening and read
+reductions, the wait-budget check and a per-criterion proven or unproven table.
+
 The [live receiver hang note](./research/2026-12-04-issue-2201-live-receiver-hang.md)
 (issue 2201) records the receiver hang, lock and collation causes and fixes.
 

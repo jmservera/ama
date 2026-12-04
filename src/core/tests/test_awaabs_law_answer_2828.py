@@ -234,6 +234,65 @@ class AwaabsLawAnswerTests(unittest.TestCase):
         self.assertIn("reference-rules", telemetry._DECISION_RULE)
         self.assertIn("reference-rules", chat_panel.ANSWER_ORIGINS)
 
+    def test_grounding_reads_provisions_once_per_bundle(self) -> None:
+        reads: list[str] = []
+        real = telemetry.operation
+
+        def counting(name: str, *args: Any, **kwargs: Any) -> Any:
+            reads.append(name)
+            return real(name, *args, **kwargs)  # type: ignore[arg-type]
+
+        telemetry.operation = counting
+        self.addCleanup(setattr, telemetry, "operation", real)
+        bundle = self.f.references("quality-evidence", QUESTION)
+        self.assertGreaterEqual(len(bundle["sources"]), 2)
+        self.assertEqual(reads.count("reference.read"), 3, reads)
+
+    def test_out_of_scope_screening_is_shared_within_a_phase_only(self) -> None:
+        from zava_forward.core import projection
+
+        calls = 0
+        real = projection._out_of_scope_values
+
+        def counting(store: Any, user: Any) -> Any:
+            nonlocal calls
+            calls += 1
+            return real(store, user)
+
+        projection._out_of_scope_values = counting
+        self.addCleanup(setattr, projection, "_out_of_scope_values", real)
+        user = dict(self.f.user)
+        other = dict(user, email="other@example.test")
+        projection.out_of_scope_values(self.f.store, user)
+        projection.out_of_scope_values(self.f.store, user)
+        self.assertEqual(calls, 2, "no memo outside a request")
+        calls = 0
+        with projection.out_of_scope_memo():
+            projection.out_of_scope_values(self.f.store, user)
+            projection.out_of_scope_values(self.f.store, user)
+            projection.out_of_scope_values(self.f.store, other)
+            self.assertEqual(calls, 2, "one scan per user")
+            projection.reset_out_of_scope_memo()
+            projection.out_of_scope_values(self.f.store, user)
+            self.assertEqual(calls, 3, "a reset reads current data")
+
+    def test_one_turn_screens_all_cases_twice(self) -> None:
+        from zava_forward.core import projection
+
+        calls = 0
+        real = projection._out_of_scope_values
+
+        def counting(store: Any, user: Any) -> Any:
+            nonlocal calls
+            calls += 1
+            return real(store, user)
+
+        projection._out_of_scope_values = counting
+        self.addCleanup(setattr, projection, "_out_of_scope_values", real)
+        reply = self.ask(held, "ZF-1")
+        self.assertEqual(reply["kind"], "answer")
+        self.assertLessEqual(calls, 2, calls)
+
     def test_provision_reads_are_batched(self) -> None:
         count = 0
         real = self.f.law.sql.all

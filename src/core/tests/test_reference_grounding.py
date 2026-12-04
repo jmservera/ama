@@ -176,7 +176,13 @@ class ReferenceGroundingTests(unittest.TestCase):
         ):
             with (
                 self.subTest(change=change),
-                patch.object(self.f.law, "provision", return_value=dict(original, **change)),
+                patch.object(
+                    self.f.law,
+                    "provisions",
+                    side_effect=lambda pids, change=change: [
+                        dict(original, **change) for _ in pids
+                    ],
+                ),
             ):
                 bundle = self.f.references("quality-evidence", "synthetic safety")
                 self.assertEqual(bundle["sources"], [])
@@ -187,14 +193,17 @@ class ReferenceGroundingTests(unittest.TestCase):
         text = QUOTE * 100
         with patch.object(
             self.f.law,
-            "provision",
-            side_effect=lambda _pid: dict(
-                original,
-                text=text,
-                hash=hashlib.sha256(text.encode()).hexdigest(),
-                completeness="partial",
-                caveats=["Synthetic incomplete reference."],
-            ),
+            "provisions",
+            side_effect=lambda pids: [
+                dict(
+                    original,
+                    text=text,
+                    hash=hashlib.sha256(text.encode()).hexdigest(),
+                    completeness="partial",
+                    caveats=["Synthetic incomplete reference."],
+                )
+                for _ in pids
+            ],
         ):
             item = self.f.references("quality-evidence", "synthetic safety")["sources"][0]
         self.assertTrue(item["excerpt_truncated"])

@@ -126,6 +126,8 @@ class LawReader(Protocol):
 
     def provision(self, pid: str) -> dict[str, Any]: ...
 
+    def provisions(self, pids: list[str]) -> list[dict[str, Any]]: ...
+
 
 def canonical(value: object) -> str:
     return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":"))
@@ -253,13 +255,15 @@ class ReferenceGrounding:
         seen: set[str] = set()
         excluded = 0
         width = LAW_EXCERPT_CHARS if law_intent else MAX_EXCERPT_CHARS
-        for result in found["results"]:
+        candidates = [r for r in found["results"] if r["source_id"] in allowed]
+        provisions = {p["id"]: p for p in self.law.provisions([r["id"] for r in candidates])}
+        for result in candidates:
             if len(bundle["sources"]) >= MAX_REFERENCES:
                 break
             sid = result["source_id"]
-            if sid not in allowed or sid in seen:
+            if sid in seen:
                 continue
-            source = self.law.provision(result["id"])
+            source = provisions[result["id"]]
             effective = source.get("effective")
             url = source.get("official_url") or ""
             if (
