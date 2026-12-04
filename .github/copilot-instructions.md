@@ -35,7 +35,9 @@ Zava Forward demonstrator, infrastructure and supporting tools.
     base.
 * `docs/presentations/` holds the final, validated presentation decks. Deck
   working files (content YAML, research, validation images and change logs)
-  stay under `.copilot-tracking/ppt/{YYYY-MM-DD}/{deck-name}/`. After a deck
+  use ignored scratch under `.copilot-tracking/ppt/{YYYY-MM-DD}/{deck-name}/`.
+  Preserve required original authoring/review records under `docs/reference/research/reports/`
+  before publication, following the tracking retention policy below. After a deck
   passes validation, copy the generated PPTX from its `slide-deck/` folder to
   `docs/presentations/{deck-name}.pptx` as the delivery copy, replacing the
   previous version of the same deck, and list it in the index. Use the
@@ -126,6 +128,10 @@ skip token, fabricated status or protection change.
 
 For generated-output storage and any cleanup, follow the
 [tracking retention policy](../docs/reference/method/tracking-retention-policy.md).
+`.copilot-tracking/` is ignored scratch, not the published evidence store.
+Preserve publication-critical original RPI records under
+`docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/` before committing,
+including adverse findings and source-to-copy hashes; summaries do not replace them.
 It requires explicit archive/restore-backed selection and preserves original
 RPI evidence and all publication/review gates above; it grants no automatic
 historical deletion authority.

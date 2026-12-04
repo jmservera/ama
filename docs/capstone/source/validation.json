@@ -2,7 +2,7 @@
   "source_as_of": "2026-12-04",
   "status": "local-package-verified-prior-native-render-retained",
   "revision": "Pages in speaking order: pages 1 to 30 are the pitch (context and stakes, options to recommendation, demo, risks, cost and close), pages 31 to 33 are additional content, then the question index and appendix; 40-minute interview plan with about 21:30 of content, a 0:30 buffer and 18:00 for questions; objective, forecast and target path labelled; deployed models named; earned autonomy; cost by service; a pilot proposal for the panel to confirm; 65 pages",
-  "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements. Collaboration metadata removed on 4 December. The native-render block below is historical evidence for the pre-cleanup package, not a fresh render of the sanitized delivery. All slide, note and media bytes remain unchanged. History retired on 4 December: only the cost-source citation in notesSlide5.xml changed; all slide, media, navigation, timing and other note bytes remain unchanged. The retained native-render candidate hash remains historical.",
+  "status_limit": "Prepared, not rehearsed or human-accepted. No live model call or environment change. Slot, pilot choices, wow read model, casting and fresh preflight remain open. Independent exact-head review and hosted checks are separate publication requirements. Collaboration metadata removed on 4 December without changing slide, note or media bytes. The native-render block below is historical evidence for the pre-cleanup package, not a fresh render of the sanitized delivery. History retired on 4 December: only the cost-source citation in notesSlide5.xml changed. A subsequent tracking-retirement rebuild repaired three required source paths and citations in notesSlide23.xml and notesSlide54.xml; all visible slide, media, navigation and timing bytes remain unchanged. The retained native-render candidate hash remains historical.",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
@@ -509,10 +509,10 @@
       43
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "3db33acef889a9db4cab8231aa66350264f157ef88c3e06aa0c7400090cc77fa",
+    "candidate_sha256": "f01ee4ef1a8fb5856efb74916372a06c4caddaf380ff02ecdb3518a9938242af",
     "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "1d466c1626fbaf954d75ea1a3acc48424ca1ad724176bb3bedc1667c4789b49d",
+    "manifest_sha256": "80b5bd10037506eee47216e3e84c6dbf8fbefbdc6cad1b983c11f9fd796d0245",
     "asset_catalog_sha256": "5538cabb09b5b973551d1e28dada85d624bd4f2cf918da0ae9649b3f9f51d253",
     "builder_sha256": "bec2c2275d0863ed6138c99e2bc574320c5a4f5997acd8bf9cc63ed9a3a3c5fd",
     "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
@@ -538,8 +538,8 @@
   },
   "pitch": {
     "runbook_sha256": "14a18b1c95b8958d6029f497b239c0e8a3c742708c52b50cab3db26321e27305",
-    "script_sha256": "d632e4a7db10418b1758302e7ede7e4ef47748bbe0d45f189f8ad95229e44307",
-    "question_bank_sha256": "dc3a61037d77e9649079f5ba53a4bc09b19bc26c82603c07070acfb7fe8c3ebd",
+    "script_sha256": "0214eeb2fb9cc89284a4724f2c8df1af4eaf1001427c2ce7b63be4da2ebb3ce6",
+    "question_bank_sha256": "4846866be750f025218df639edc42057077a1227c7ef68c662ac1951a5c841b1",
     "route_name": "Pitch",
     "physical_pages": [
       1,
@@ -606,5 +606,18 @@
       "focused_python_tests_passed": 133
     }
   },
-  "privacy_cleanup_receipt": "../../reference/resources/disclosure-cleanup-2026-12-04.json"
+  "privacy_cleanup_receipt": "../../reference/resources/disclosure-cleanup-2026-12-04.json",
+  "tracking_retirement_rebuild": {
+    "verification": "../../reference/research/reports/2026-12-04/tracking-retirement/deck-rebuild-verification.json",
+    "safety_record": "../../reference/research/reports/2026-12-04/tracking-retirement/rebuild-and-redeployment-safety.json",
+    "repaired_source_entries": 3,
+    "changed_note_parts": [
+      "ppt/notesSlides/notesSlide23.xml",
+      "ppt/notesSlides/notesSlide54.xml"
+    ],
+    "unchanged_package_members": 350,
+    "visible_slide_and_media_changes": 0,
+    "native_render": "Not repeated; historical native-render identity above is unchanged.",
+    "publication": "Local owner-review copy only; not staged, committed or pushed."
+  }
 }

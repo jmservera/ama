@@ -193,7 +193,7 @@ passed 18 finance cases plus that added case, including early/persistent recover
 failure, reopen/rollback, no false success, lock release, subsequent healthy
 approval and ledger validity. No new full Review ran; external independent
 closure remains pending, not Pass. See the
-[separate coordinator disposition](../../../../../.copilot-tracking/changes/2026-10-17/finance-match-controls-94-changes.md#coord-002-resolving-evidence).
+[separate coordinator disposition](../../reports/2026-12-04/tracking-retirement/evidence/changes/2026-10-17/finance-match-controls-94-changes.md#coord-002-resolving-evidence).
 
 #93 is hierarchy, not a dependency. #90 procurement/capacity and #84 technical
 signoffs remain separate. Shared SQL touchpoints now include the finance

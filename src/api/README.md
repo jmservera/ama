@@ -4632,7 +4632,7 @@ Procurement and Auditor have no login; the first listed home stands in for all
 homes. It records no acceptance criterion as met and no human or assistive
 technology approval. Dated notes on how the check was built and verified, including
 earlier failed steps, are in the
-[validation record](../../.copilot-tracking/research/2026-11-10-keyboard-c4-134-1110-research.md).
+[validation record](../../docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-10-keyboard-c4-134-1110-research.md).
 
 This is a bounded offline extension of the existing role workbench, not a new
 identity provider, role simulator, permission policy or operational acceptance.

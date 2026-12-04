@@ -4,7 +4,7 @@ description: Live check of the isolation-reason fix (#2774) as the test user, th
 ms.date: 2026-12-03
 ---
 
-Refs #2737. Synthetic demo, desktop only, resource group `ama`, owner decisions of 2026-11-18. Credentials were read at runtime and never printed. Nothing was deployed or changed in Azure; the throwaway Foundry evaluations and evaluator version created for judging were deleted. No source file changed. Working record: [research](../../../.copilot-tracking/research/2026-12-03-issue-2737-live-r324-verify-research.md). Issue 2737 has no tick boxes, so the criteria C1 to C7 come from [the first 2737 note](./issue-2737-chat-limits-2026-12-02.md).
+Refs #2737. Synthetic demo, desktop only, resource group `ama`, owner decisions of 2026-11-18. Credentials were read at runtime and never printed. Nothing was deployed or changed in Azure; the throwaway Foundry evaluations and evaluator version created for judging were deleted. No source file changed. Working record: [research](reports/2026-12-04/tracking-retirement/evidence/research/2026-12-03-issue-2737-live-r324-verify-research.md). Issue 2737 has no tick boxes, so the criteria C1 to C7 come from [the first 2737 note](./issue-2737-chat-limits-2026-12-02.md).
 
 ## Deployment
 

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "local-owner-review-only",
+  "scope": "Rebuild the current capstone PPTX, explain prior debt and inspect cleanup effects on redeployment source and synthetic inputs. No deployment, seeding or cloud data inspection.",
+  "publication_tier": "Full for the combined cleanup because coordinator publication evidence-path acceptance changed. The focused deck/input checks below do not satisfy that gate.",
+  "deck": {
+    "delivery": "../../../../../capstone/deck/zava-forward.pptx",
+    "original_build_verification": "deck-rebuild-verification.json",
+    "candidate_sha256": "f01ee4ef1a8fb5856efb74916372a06c4caddaf380ff02ecdb3518a9938242af",
+    "first_build": "Failed: three slide source entries required an Agent 365 research file under the deleted tracking folder.",
+    "correction": "Point the three consumed source entries and two current note citations to the retained local research file. Preserve captured original notes and the historical review-count snapshot.",
+    "regression_guard": "test_declared_slide_sources_resolve_after_evidence_retirement failed for pages 25, 33 and 61 before correction.",
+    "changed_package_members": [
+      "ppt/notesSlides/notesSlide23.xml",
+      "ppt/notesSlides/notesSlide54.xml"
+    ],
+    "unchanged_package_members": 350,
+    "visible_slide_and_media_changes": 0,
+    "matching_pitch_outputs_refreshed": true,
+    "historical_native_render_regraded": false
+  },
+  "redeployment_safety": {
+    "protected_source_infra_scripts_and_synthetic_paths": 1251,
+    "missing_since_tracking_retirement": [],
+    "changed_since_tracking_retirement": [
+      "infra/README.md",
+      "src/api/README.md"
+    ],
+    "changes_are_readme_citation_updates_only": true,
+    "changed_or_missing_since_rebuild_started": [],
+    "application_code_dockerfiles_dependency_manifests_and_synthetic_payloads_unchanged": true,
+    "tooling_and_workflow_paths_checked": 112,
+    "missing_tooling_or_workflow_paths": [],
+    "changed_tooling_paths": [
+      "tools/coordinator/brief-common.md",
+      "tools/test_capstone_pitch_docs.py"
+    ],
+    "tooling_change_scope": "The already-authorized evidence-storage worker guidance and the presentation regression test only; no deployment or generator helper changed.",
+    "current_docker_inputs_depend_on_retired_folders": false,
+    "retained_evidence_files_hash_verified": 513,
+    "retained_evidence_hash_failures": 0,
+    "private_geography": {
+      "address_bearing_payloads_checked": 5,
+      "present_and_nonempty": 5,
+      "tracked": 5,
+      "ignored": 0,
+      "contents_displayed_or_interpreted": false,
+      "files_deleted_untracked_or_regenerated": false,
+      "owner_clarification_date": "2026-12-04",
+      "retention_decision": "The owner intentionally retains these payloads in Git under the synthetic-demo disclaimer. This supersedes the earlier withdrawal recommendation; tracked retention is not outstanding cleanup.",
+      "usage_boundary": "Synthetic demonstration data for this repository only; not for production or use outside this repository.",
+      "disclaimer_repository_path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md",
+      "source_boundary": "Property, tenure and condition attributes are fictional. Real OpenStreetMap addresses and coordinates are map anchors, not evidence about actual homes or residents.",
+      "recovery_limit": "The original 60000-home register generator is not in this repository. Preserve the register and owner-controlled backups; public fixtures cannot reconstruct its map anchors."
+    },
+    "default_local_working_json_exists": false,
+    "working_data_limit": "A JSON-backed restart needs its working dataset restored or regenerated from retained inputs and mounted. Live SQL, Blob data, private identity bindings, secrets and backup restore were not inspected or changed.",
+    "fresh_cloud_redeployment_proven": false
+  },
+  "completed_validation": {
+    "powershell": [
+      "Build",
+      "Verify",
+      "Test-DeckInsertion",
+      "Test-CostStatus",
+      "Test-NativeShapes: 32 checks",
+      "Test-SourceHashes"
+    ],
+    "presentation_sanitizer_and_link_checker_tests_passed": 51,
+    "synthetic_tests": {
+      "modules": [
+        "test_generated_dataset",
+        "test_synthetic_determinism",
+        "test_scenario_manifest",
+        "test_needs_inventory"
+      ],
+      "passed": 46,
+      "private_register_replaced_with_fictional_fixture": true,
+      "live_seeding_performed": false
+    },
+    "importer_tests_passed": 125,
+    "resident_deployment_tests_passed": 18,
+    "python_tests_passed_total": 240,
+    "changed_documents_checked": 444,
+    "introduced_document_reference_failures": 0,
+    "whitespace_check": "Pass",
+    "offline_bicep_inventory": "Pass: 29 architecture rows, 20 Bicep modules and 12 from-empty steps.",
+    "offline_reproducibility": "Pass: all six canonical steps, development and production dry-runs.",
+    "lint_baseline": "Four findings remain identical by code/message to the pre-cleanup tracked version; the added regression introduces none.",
+    "runtime": "Python 3.14.4 and task-local Linux PowerShell 7.7.0. These focused results are not the Python 3.12 full publication gate."
+  },
+  "existing_debt": {
+    "tracked_broken_links": [
+      "The scientific-paper agent points to the owner-deleted paper review.md.",
+      "The synthetic data dictionary points to the renamed README-private.txt.",
+      "The API README points to the renamed README-private.txt."
+    ],
+    "ignored_or_untracked_catalogue_links": 32,
+    "presentation_test_lint_findings": [
+      "FURB167: re.I",
+      "FURB167: re.M",
+      "F841: unused slides local",
+      "FLY002: string join"
+    ],
+    "previously_unavailable_historical_dependencies": 54,
+    "dependency_limit": "These are missing historical review/source snapshots and retired pre-migration paths, not a finding of missing current application source. The evidence manifest keeps them explicitly unavailable."
+  },
+  "unrun_publication_checks": [
+    "Complete external local gate and final receipt verification after an authorized committed candidate.",
+    "Applicable hosted CI for that exact committed head; absent or skipped jobs are not successful checks.",
+    "Independent exact-head publication review and owner approval.",
+    "Fresh native PowerPoint rendering, visual review, accessibility acceptance and rehearsal."
+  ],
+  "other_unrun_checks": [
+    "Fresh container image builds and a real Azure redeployment.",
+    "Live SQL or Blob backup/restore and post-deployment smoke."
+  ],
+  "git": {
+    "index_sha256_before": "3244e4345a94f0e70b467c1c9ebfb420be863e3822f27f8ee32a9ee2d7b5b085",
+    "preexisting_staged_tracking_deletions": 24028,
+    "index_unchanged": true,
+    "new_staging_authorized": false,
+    "commit_or_push_authorized": false
+  }
+}

@@ -11,7 +11,7 @@ Scope: synthetic demo, desktop only, head `2c06796f5f5d097d214e22d630ce5f638f2b2
 
 * Sub-issue state, read through REST on 2026-11-23: every child of Epics #73 (6), #81 (9), #89 (5), #93 (4), #100 (4), #109 (3), #149 (16), #157 (7) and #208 (9) is closed as completed.
 * Azure (`az`, resource group `ama`): `ca-cutover-test-demo-api` active revision `ca-cutover-test-demo-api--0000057`, `Healthy`, traffic 100; `/healthz` returns 200.
-* Signed-in Playwright probe (GET only): [live_probe.py](../../../.copilot-tracking/evidence/2026-11-23/issue-2301-live/live_probe.py), output [live_probe.json](../../../.copilot-tracking/evidence/2026-11-23/issue-2301-live/live_probe.json), screenshot [workbench-home.png](../../../.copilot-tracking/evidence/2026-11-23/issue-2301-live/workbench-home.png). Fifteen of sixteen endpoints return 200; `/api/coordinator` returns 400 because it needs query parameters.
+* Signed-in Playwright probe (GET only): [live_probe.py](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-23/issue-2301-live/live_probe.py.txt), output [live_probe.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-23/issue-2301-live/live_probe.json), screenshot [workbench-home.png](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-23/issue-2301-live/workbench-home.png). Fifteen of sixteen endpoints return 200; `/api/coordinator` returns 400 because it needs query parameters.
 * Local: seven `tools/test_epic_*` audits pass (4, 4, 4, 5, 7, 6, 8 tests); 464 focused core and api tests pass with 26 skipped and 1 expected failure.
 
 ## Criterion verdicts

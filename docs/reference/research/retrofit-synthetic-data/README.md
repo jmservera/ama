@@ -527,7 +527,7 @@ output `src/core/evals/document_control_fixtures.json`, tested by
   unavailable, so regeneration is not possible and whole #176 remains open.
   Bounded validation covered only fresh constructed output and the 8 importer
   tests; see the
-  [validation record](../../../../.copilot-tracking/evidence/2026-11-13-provenance-validation-176-0702/validation-record.md).
+  [validation record](../reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-13-provenance-validation-176-0702/validation-record.md).
   The support generators have no configured lint, and one ad hoc long-line
   finding on the added controls line is unassessed. Human refresh approval is
   unchanged.

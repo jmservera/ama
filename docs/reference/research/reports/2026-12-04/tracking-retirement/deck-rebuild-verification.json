@@ -1,0 +1,513 @@
+{
+  "status": "pass",
+  "slides": 65,
+  "nonempty_notes": 65,
+  "navigation_actions": 120,
+  "package_members": 352,
+  "baseline_members": 292,
+  "added_media_parts": [
+    "ppt/media/icon-assessment.png",
+    "ppt/media/icon-building-bank.png",
+    "ppt/media/icon-coordination.png",
+    "ppt/media/icon-funding.png",
+    "ppt/media/icon-home.png",
+    "ppt/media/icon-quality.png",
+    "ppt/media/icon-shield-checkmark.png",
+    "ppt/media/icon-stock.png",
+    "ppt/media/icon-wrench.png",
+    "ppt/media/journey-resident.png",
+    "ppt/media/persona-aadi-kapoor.png",
+    "ppt/media/roadmap-azure-architecture.png",
+    "ppt/media/roadmap-azure-deployment.png",
+    "ppt/media/roadmap-cxo-architecture.png",
+    "ppt/media/roadmap-fabric.png",
+    "ppt/media/roadmap-power-bi.png"
+  ],
+  "added_slide_parts": [
+    "ppt/notesSlides/_rels/notesSlide55.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide56.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide57.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide58.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide59.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide60.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide61.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide62.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide63.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide64.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide65.xml.rels",
+    "ppt/notesSlides/notesSlide55.xml",
+    "ppt/notesSlides/notesSlide56.xml",
+    "ppt/notesSlides/notesSlide57.xml",
+    "ppt/notesSlides/notesSlide58.xml",
+    "ppt/notesSlides/notesSlide59.xml",
+    "ppt/notesSlides/notesSlide60.xml",
+    "ppt/notesSlides/notesSlide61.xml",
+    "ppt/notesSlides/notesSlide62.xml",
+    "ppt/notesSlides/notesSlide63.xml",
+    "ppt/notesSlides/notesSlide64.xml",
+    "ppt/notesSlides/notesSlide65.xml",
+    "ppt/slides/_rels/slide55.xml.rels",
+    "ppt/slides/_rels/slide56.xml.rels",
+    "ppt/slides/_rels/slide57.xml.rels",
+    "ppt/slides/_rels/slide58.xml.rels",
+    "ppt/slides/_rels/slide59.xml.rels",
+    "ppt/slides/_rels/slide60.xml.rels",
+    "ppt/slides/_rels/slide61.xml.rels",
+    "ppt/slides/_rels/slide62.xml.rels",
+    "ppt/slides/_rels/slide63.xml.rels",
+    "ppt/slides/_rels/slide64.xml.rels",
+    "ppt/slides/_rels/slide65.xml.rels",
+    "ppt/slides/slide55.xml",
+    "ppt/slides/slide56.xml",
+    "ppt/slides/slide57.xml",
+    "ppt/slides/slide58.xml",
+    "ppt/slides/slide59.xml",
+    "ppt/slides/slide60.xml",
+    "ppt/slides/slide61.xml",
+    "ppt/slides/slide62.xml",
+    "ppt/slides/slide63.xml",
+    "ppt/slides/slide64.xml",
+    "ppt/slides/slide65.xml"
+  ],
+  "changed_members": [
+    "[Content_Types].xml",
+    "docProps/app.xml",
+    "ppt/_rels/presentation.xml.rels",
+    "ppt/media/icon-assessment.png",
+    "ppt/media/icon-building-bank.png",
+    "ppt/media/icon-coordination.png",
+    "ppt/media/icon-funding.png",
+    "ppt/media/icon-home.png",
+    "ppt/media/icon-quality.png",
+    "ppt/media/icon-shield-checkmark.png",
+    "ppt/media/icon-stock.png",
+    "ppt/media/icon-wrench.png",
+    "ppt/media/journey-resident.png",
+    "ppt/media/persona-aadi-kapoor.png",
+    "ppt/media/roadmap-azure-architecture.png",
+    "ppt/media/roadmap-azure-deployment.png",
+    "ppt/media/roadmap-cxo-architecture.png",
+    "ppt/media/roadmap-fabric.png",
+    "ppt/media/roadmap-power-bi.png",
+    "ppt/notesSlides/_rels/notesSlide55.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide56.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide57.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide58.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide59.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide60.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide61.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide62.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide63.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide64.xml.rels",
+    "ppt/notesSlides/_rels/notesSlide65.xml.rels",
+    "ppt/notesSlides/notesSlide1.xml",
+    "ppt/notesSlides/notesSlide10.xml",
+    "ppt/notesSlides/notesSlide11.xml",
+    "ppt/notesSlides/notesSlide12.xml",
+    "ppt/notesSlides/notesSlide13.xml",
+    "ppt/notesSlides/notesSlide14.xml",
+    "ppt/notesSlides/notesSlide15.xml",
+    "ppt/notesSlides/notesSlide16.xml",
+    "ppt/notesSlides/notesSlide17.xml",
+    "ppt/notesSlides/notesSlide18.xml",
+    "ppt/notesSlides/notesSlide19.xml",
+    "ppt/notesSlides/notesSlide2.xml",
+    "ppt/notesSlides/notesSlide20.xml",
+    "ppt/notesSlides/notesSlide21.xml",
+    "ppt/notesSlides/notesSlide22.xml",
+    "ppt/notesSlides/notesSlide23.xml",
+    "ppt/notesSlides/notesSlide24.xml",
+    "ppt/notesSlides/notesSlide25.xml",
+    "ppt/notesSlides/notesSlide26.xml",
+    "ppt/notesSlides/notesSlide27.xml",
+    "ppt/notesSlides/notesSlide28.xml",
+    "ppt/notesSlides/notesSlide29.xml",
+    "ppt/notesSlides/notesSlide3.xml",
+    "ppt/notesSlides/notesSlide30.xml",
+    "ppt/notesSlides/notesSlide31.xml",
+    "ppt/notesSlides/notesSlide32.xml",
+    "ppt/notesSlides/notesSlide33.xml",
+    "ppt/notesSlides/notesSlide34.xml",
+    "ppt/notesSlides/notesSlide35.xml",
+    "ppt/notesSlides/notesSlide36.xml",
+    "ppt/notesSlides/notesSlide37.xml",
+    "ppt/notesSlides/notesSlide38.xml",
+    "ppt/notesSlides/notesSlide39.xml",
+    "ppt/notesSlides/notesSlide4.xml",
+    "ppt/notesSlides/notesSlide40.xml",
+    "ppt/notesSlides/notesSlide41.xml",
+    "ppt/notesSlides/notesSlide42.xml",
+    "ppt/notesSlides/notesSlide43.xml",
+    "ppt/notesSlides/notesSlide44.xml",
+    "ppt/notesSlides/notesSlide45.xml",
+    "ppt/notesSlides/notesSlide46.xml",
+    "ppt/notesSlides/notesSlide47.xml",
+    "ppt/notesSlides/notesSlide48.xml",
+    "ppt/notesSlides/notesSlide49.xml",
+    "ppt/notesSlides/notesSlide5.xml",
+    "ppt/notesSlides/notesSlide50.xml",
+    "ppt/notesSlides/notesSlide51.xml",
+    "ppt/notesSlides/notesSlide52.xml",
+    "ppt/notesSlides/notesSlide53.xml",
+    "ppt/notesSlides/notesSlide54.xml",
+    "ppt/notesSlides/notesSlide55.xml",
+    "ppt/notesSlides/notesSlide56.xml",
+    "ppt/notesSlides/notesSlide57.xml",
+    "ppt/notesSlides/notesSlide58.xml",
+    "ppt/notesSlides/notesSlide59.xml",
+    "ppt/notesSlides/notesSlide6.xml",
+    "ppt/notesSlides/notesSlide60.xml",
+    "ppt/notesSlides/notesSlide61.xml",
+    "ppt/notesSlides/notesSlide62.xml",
+    "ppt/notesSlides/notesSlide63.xml",
+    "ppt/notesSlides/notesSlide64.xml",
+    "ppt/notesSlides/notesSlide65.xml",
+    "ppt/notesSlides/notesSlide7.xml",
+    "ppt/notesSlides/notesSlide8.xml",
+    "ppt/notesSlides/notesSlide9.xml",
+    "ppt/presentation.xml",
+    "ppt/slides/_rels/slide12.xml.rels",
+    "ppt/slides/_rels/slide13.xml.rels",
+    "ppt/slides/_rels/slide16.xml.rels",
+    "ppt/slides/_rels/slide23.xml.rels",
+    "ppt/slides/_rels/slide27.xml.rels",
+    "ppt/slides/_rels/slide37.xml.rels",
+    "ppt/slides/_rels/slide55.xml.rels",
+    "ppt/slides/_rels/slide56.xml.rels",
+    "ppt/slides/_rels/slide57.xml.rels",
+    "ppt/slides/_rels/slide58.xml.rels",
+    "ppt/slides/_rels/slide59.xml.rels",
+    "ppt/slides/_rels/slide60.xml.rels",
+    "ppt/slides/_rels/slide61.xml.rels",
+    "ppt/slides/_rels/slide62.xml.rels",
+    "ppt/slides/_rels/slide63.xml.rels",
+    "ppt/slides/_rels/slide64.xml.rels",
+    "ppt/slides/_rels/slide65.xml.rels",
+    "ppt/slides/slide1.xml",
+    "ppt/slides/slide10.xml",
+    "ppt/slides/slide11.xml",
+    "ppt/slides/slide12.xml",
+    "ppt/slides/slide13.xml",
+    "ppt/slides/slide14.xml",
+    "ppt/slides/slide15.xml",
+    "ppt/slides/slide16.xml",
+    "ppt/slides/slide17.xml",
+    "ppt/slides/slide18.xml",
+    "ppt/slides/slide19.xml",
+    "ppt/slides/slide2.xml",
+    "ppt/slides/slide20.xml",
+    "ppt/slides/slide21.xml",
+    "ppt/slides/slide22.xml",
+    "ppt/slides/slide23.xml",
+    "ppt/slides/slide24.xml",
+    "ppt/slides/slide25.xml",
+    "ppt/slides/slide26.xml",
+    "ppt/slides/slide27.xml",
+    "ppt/slides/slide28.xml",
+    "ppt/slides/slide29.xml",
+    "ppt/slides/slide3.xml",
+    "ppt/slides/slide30.xml",
+    "ppt/slides/slide31.xml",
+    "ppt/slides/slide32.xml",
+    "ppt/slides/slide33.xml",
+    "ppt/slides/slide34.xml",
+    "ppt/slides/slide35.xml",
+    "ppt/slides/slide36.xml",
+    "ppt/slides/slide37.xml",
+    "ppt/slides/slide38.xml",
+    "ppt/slides/slide39.xml",
+    "ppt/slides/slide4.xml",
+    "ppt/slides/slide40.xml",
+    "ppt/slides/slide41.xml",
+    "ppt/slides/slide42.xml",
+    "ppt/slides/slide43.xml",
+    "ppt/slides/slide44.xml",
+    "ppt/slides/slide45.xml",
+    "ppt/slides/slide46.xml",
+    "ppt/slides/slide47.xml",
+    "ppt/slides/slide48.xml",
+    "ppt/slides/slide49.xml",
+    "ppt/slides/slide5.xml",
+    "ppt/slides/slide50.xml",
+    "ppt/slides/slide51.xml",
+    "ppt/slides/slide52.xml",
+    "ppt/slides/slide53.xml",
+    "ppt/slides/slide54.xml",
+    "ppt/slides/slide55.xml",
+    "ppt/slides/slide56.xml",
+    "ppt/slides/slide57.xml",
+    "ppt/slides/slide58.xml",
+    "ppt/slides/slide59.xml",
+    "ppt/slides/slide6.xml",
+    "ppt/slides/slide60.xml",
+    "ppt/slides/slide61.xml",
+    "ppt/slides/slide62.xml",
+    "ppt/slides/slide63.xml",
+    "ppt/slides/slide64.xml",
+    "ppt/slides/slide65.xml",
+    "ppt/slides/slide7.xml",
+    "ppt/slides/slide8.xml",
+    "ppt/slides/slide9.xml"
+  ],
+  "timing_preserved": false,
+  "single_pitch_clock": true,
+  "baseline_mapping_preserved": true,
+  "physical_slide_order_verified": true,
+  "inserted_main_slide": 13,
+  "narration_seconds": 1320,
+  "presentation_route": {
+    "name": "Pitch",
+    "slot_seconds": 2400,
+    "reserve_seconds": 1080,
+    "demo_after": "S22",
+    "demo_seconds": 110,
+    "demo_source": "docs/capstone/demo/runbook.md",
+    "steps": [
+      {
+        "code": "S01",
+        "seconds": 20,
+        "say": "Zava North Homes has 60,000 homes and a retrofit programme that is behind plan. I am asking you to sponsor a same-home pilot of one shared workflow with bounded AI, tested against the same workflow without AI."
+      },
+      {
+        "code": "S02",
+        "seconds": 50,
+        "say": "On 30 November, Awaab's Law expanded in England to significant excess cold and other hazards. Investigate within ten working days of awareness; if a significant hazard is confirmed, safety work is due within five working days of investigation end. Emergencies keep the twenty-four-hour rule. The retained scenario has 15,600 homes below EPC C and needs 88 accepted homes a week over 41 months. It puts a 95-million-pound works benchmark beside 47.4 million pounds of conditional grant potential. The brief says missed EPC deadlines risk borrowing capacity of hundreds of millions. Those are stakes, not benefits already delivered. Retrofit and hazard response share evidence, but an EPC rating never proves a hazard is safe."
+      },
+      {
+        "code": "S04",
+        "seconds": 35,
+        "say": "Homes stall when evidence and responsibility move between teams. A survey, a funding check, a resident's answer and a contractor's handover each wait on someone else, and a dashboard still shows starts rising. So we count accepted homes per week: quality accepted and handed over to the resident. The programme target is 88. The pilot has to set the baseline and show what the software adds."
+      },
+      {
+        "code": "S05",
+        "seconds": 30,
+        "say": "The objective is Zava's own: every home at EPC C by 2030, against a standard that is still only proposed. It is not a prediction. The forecast is the workload: 26 percent of 60,000 homes, about 15,600. The chart shows the pace that objective needs, 88 accepted homes a week over 41 months. It is a target path, not proven capacity."
+      },
+      {
+        "code": "S24",
+        "seconds": 40,
+        "say": "Five people use this. The sponsor asks which homes block 88 a week. Aadi Kapoor, the case owner, asks what is missing and whether it is his, and sees a ranked queue of 133 open cases. A Tebay Drive household asks what happens next and can change its mind; phone and letters stay. The contractor asks what to bring before a visit. Reviewers ask whether the evidence is good enough. AI helps the case owner and, with permission, the resident. People keep every decision."
+      },
+      {
+        "code": "S26",
+        "seconds": 60,
+        "say": "Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. Staffing alone may remove the bottleneck more directly, so we test that comparison first. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place.",
+        "action": "Depth on request: If a technical panellist wants the alternatives, open page 35 (bounded AI against workflow and rules) or page 36 (integrate or replace the housing system), then return to this page."
+      },
+      {
+        "code": "S07",
+        "seconds": 45,
+        "say": "We challenged the brief's mechanism, not its ambition. What if assessors supplied richer photos and invoices? That improves preparation, not professional authority. What if contractor APIs offered slots? An offer still needs real capacity and the resident's preference. What if a small decision model selected a sourced field instead of generating one? Test it against a parser. Role research and journey hypotheses turned those questions into owned cases, optional access and explicit confirmation. Resident comprehension and total effort are the next tests."
+      },
+      {
+        "code": "S09",
+        "seconds": 40,
+        "say": "Every prototype taught us something we kept. Iteration exposed missing ownership and consent boundaries. One rebuild passed its checks while losing usable sign-in: the issue count had hidden an integration failure. We kept that failure and tightened identity, case scope and real-journey checks. The milestone is a usable, inspectable next action, not the volume of code produced."
+      },
+      {
+        "code": "S10",
+        "seconds": 45,
+        "say": "Before building, we stress-tested the economics with twenty what-if scenarios. A historical housing-association benchmark of 6,082 pounds a home puts works for 15,600 homes at about 95 million pounds. The conditional grant, half the benchmark per home, is about 47 million. That assumes every home and cost is eligible and every claim succeeds. An award is not cash, and the fictional 20,000-pound package stays separate.",
+        "action": "Depth on request: For the per-home case and cash exposure, open page 43; for whether delivery doubles, open page 42."
+      },
+      {
+        "code": "S06",
+        "seconds": 35,
+        "say": "I refreshed GitHub today. There are 2,363 commits and 2,331 merged pull requests; 292 of 422 issues are completed and 357 fixes are merged. Behind them sit 9,739 automated tests and 591 independent review records. These show how much was built, reviewed and corrected. They are not 292 proven features and not a housing benefit."
+      },
+      {
+        "code": "S12",
+        "seconds": 40,
+        "say": "Residents need a clear next step and a choice they can change. Optional digital access sits beside phone, letters and officer help. AI record use, sensor sharing and consent to particular works are separate choices. Desk research and role-agent exercises shaped this design; they were not resident interviews, so comprehension and effort are still to test with people using the service."
+      },
+      {
+        "code": "S11",
+        "seconds": 70,
+        "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. We chose Container Apps over AKS: it runs the HTTP service and bounded workers without operating Kubernetes, and AKS needs a measured networking or scheduling reason. SQL keeps case state transactional and auditable; Fabric and Power BI are a later comparison. Sixty thousand homes is the case scale, not a concurrency result, so load testing is still to do. If a home's sensor data is too thin, too old or declined, we ignore it and staff review by hand.",
+        "action": "Depth on request: For the full application architecture, open page 44; for why Container Apps and SQL rather than AKS or a data platform, stay here and use the notes."
+      },
+      {
+        "code": "S11A",
+        "seconds": 35,
+        "say": "Sensors enter validated SQL history through the receiving chain. For real data our proposed boundary is UK application, storage and Standard-model inference. This drawing also includes Global and Sweden options, so it does not prove a UK-only deployment. Identity, provider access and backups need separate review, and Legal and the Data Protection Officer must approve real-data processing.",
+        "action": "Depth on request: For the UK data boundary and migration options, open page 56."
+      },
+      {
+        "code": "S13",
+        "seconds": 55,
+        "say": "Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works.",
+        "action": "Depth on request: For where rules, the decision model and generation each fit, open page 38; for whether this is really agentic, open page 48."
+      },
+      {
+        "code": "S25",
+        "seconds": 40,
+        "say": "Here is the question Aadi asks in the demo, traced end to end. He signs in with Microsoft Entra, and the API checks his role and case scope. He chooses the Quality evidence agent. The law store supplies provisions, 1,313 from 16 sources, and a model drafts the answer. A schema, citation and freshness check runs; a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed.",
+        "action": "Depth on request: For hallucination and prompt injection, open page 55; for what proves the AI is real, open page 45."
+      },
+      {
+        "code": "S15",
+        "seconds": 50,
+        "say": "Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work.",
+        "action": "Depth on request: For the full autonomy matrix, open page 37; for what stops a person rubber-stamping, open page 41."
+      },
+      {
+        "code": "S14",
+        "seconds": 30,
+        "say": "Now: keep the shared workflow and reconcile one scheme. Next: integrate housing and repairs systems, then raise autonomy one task at a time on evidence. Later: compare SQL views with Fabric and Power BI. Each step earns its operating cost."
+      },
+      {
+        "code": "S16",
+        "seconds": 70,
+        "say": "This is the source architecture, not proof that the complete route is accepted live. Every home record sits inside three boundaries. One Container Apps API owns workflow and scoped help; Entra authenticates and the API rechecks role, case and field. SQL holds cases and audit, Blob holds evidence, and model outputs remain proposals. Private endpoints, managed identities, edge and monitoring settings are authored controls, not acceptance by diagram. Sensors ask for human review; resident reports bypass telemetry. Current end-to-end staff, role, SQL and AI acceptance still needs its own evidence.",
+        "action": "Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53."
+      },
+      {
+        "code": "S17",
+        "seconds": 35,
+        "say": "People keep the decision. Identity and role checks set what each person can see or change. Models get only permitted evidence under finite limits, and documents are evidence, never instructions. A competent reviewer can check the source and correct or reject before anything reaches a resident. UK GDPR applies; Legal and the Data Protection Officer approve real-data use. Works consent is separate. UK processing is a proposed boundary, not yet attested."
+      },
+      {
+        "code": "S28",
+        "seconds": 30,
+        "say": "How do we know an answer is right? We ask a fixed set of thirty synthetic questions. A separate judge model, GPT-6.2, used only for evaluation, scores each answer on seven yes-or-no checks, and all must pass. On the six baseline questions, zero to three pass, depending on the run. So the measured results do not yet support raising autonomy. People decide what a score means.",
+        "action": "Depth on request: For each evaluation run, open page 65."
+      },
+      {
+        "code": "S19",
+        "seconds": 35,
+        "say": "The sign-in failure in our build history led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: not a universal productivity result. For this product, we test the journey people actually use.",
+        "action": "Depth on request: For the full study, open page 47."
+      },
+      {
+        "code": "S21",
+        "seconds": 100,
+        "say": "This is a concrete proposal built from our synthetic data, for you to confirm or change. Pilot in Locality B, the former coalfield towns: 348 homes with the most damp reports and the hardest stock. Split them into two arms of 174: the same workflow with and without AI, for 16 weeks from 1 February. At the synthetic baseline each arm completes about 20 accepted homes, so the read is directional. The bar is 30 percent more accepted homes a week with no rise in rework. Technology costs about 1,400 pounds, up to 4,000 if usage runs high; Finance adds people and review time. Decide by 29 January. If rules match AI after review effort, we keep the simpler route.",
+        "action": "Depth on request: For what must happen before a pilot or production decision, open page 49; for go-live and ownership, open page 51."
+      },
+      {
+        "code": "S22",
+        "seconds": 10,
+        "say": "This is synthetic data. Watch the sponsor's question become one owned next action."
+      },
+      {
+        "code": "S08",
+        "seconds": 60,
+        "say": "This is the evidence boundary. We know the synthetic workflow and its traces exist. The grounding evaluation reached up to 21 of 30 on one tuned corpus, one run unverified: rubric fit, not legal accuracy. We assume the 15,600-home scenario, the works and grant benchmarks and the annual task frequency; none is a measured outcome. The pilot must prove extra accepted homes, total effort, evidence quality, statutory timeliness and resident choice against the non-AI workflow. Real-data and operational acceptance are separate decisions. The public preprint's coding study does not establish housing benefits."
+      },
+      {
+        "code": "S29",
+        "seconds": 50,
+        "say": "What does it cost? The platform runs for about 357 pounds a month: the database and evidence store, secure networking, three small applications, monitoring and sensor intake. The pilot, 16 weeks over 348 homes, is about 1,400 pounds of technology, up to 4,000 if usage runs high. For all 15,600 homes it is about 9,600 pounds a year, up to 17,900: roughly a pound a home. People, integration and assurance come on top; the pilot sizes them and Finance sets the all-in figure.",
+        "action": "Depth on request: For the technology cost today, open page 39; for the Tokenomics unit and runaway use, open pages 59 to 61."
+      },
+      {
+        "code": "S27",
+        "seconds": 30,
+        "say": "Is that worth it? At about a pound a home a year, four to six extra successful claims at the conditional 3,041-pound grant benchmark would cover the technology cost. We have not shown the software creates those claims; the pilot tests it. A UK-only model needs repricing."
+      },
+      {
+        "code": "S23",
+        "seconds": 40,
+        "say": "To close: sponsor the same-home pilot, resolve the release and control decisions before activation, and return on 29 January for go, change or stop. Which condition would you change before sponsoring it?"
+      }
+    ],
+    "buffer_seconds": 30,
+    "qa_prep": [
+      {
+        "question": "Why not hire more people?",
+        "answer": "Your challenge is whether staffing would remove the bottleneck more directly. It may: physical delivery and review capacity remain constraints. Test process improvement first and price extra capacity alongside the workflow. Keep AI only if it improves accepted outcomes after review effort.",
+        "reference": "Page 35: three options."
+      },
+      {
+        "question": "Why not Copilot Studio, Dynamics or a housing product?",
+        "answer": "You are asking why custom software is justified. This demonstrator tests case authority, evidence and resident-choice contracts; it is not a procurement result. Compare configuration in the existing housing system, Dynamics or Copilot Studio on those same contracts, integration, recovery, licensing and whole-service cost. Buy or configure if that meets them more cheaply. Digital and Procurement own that fit-gap appraisal.",
+        "reference": "Pages 35-36: options and integration. No vendor bake-off performed."
+      },
+      {
+        "question": "Does it replace the housing system?",
+        "answer": "You want to avoid another system of record. Integrate first: agree authoritative fields, identities and reconciliation with housing and repairs. A connector or replacement needs discovery and approval; this demo proves neither.",
+        "reference": "Page 36."
+      },
+      {
+        "question": "Will it double delivery and capture GBP 40m?",
+        "answer": "You are asking whether the brief's ambition is proven. It is not. Accepted handovers depend on surveys, contractors, consent, quality and cash as well as administration. Finance must verify eligible claims and measure incremental grant capture; 47.4 million pounds is a conditional scenario, not an award.",
+        "reference": "Pages 42-43."
+      },
+      {
+        "question": "Can it scale beyond 60,000 homes?",
+        "answer": "You are asking about concurrency and throughput, not stored-home count. Sixty thousand is the case scale. I do not have a production capacity result. Digital must load-test peak users, evidence volumes, SQL contention and worker queues, then split workers or resize the bottleneck against measured latency and recovery targets.",
+        "reference": "Page 44: architecture; performance remains unmeasured."
+      },
+      {
+        "question": "What fails and how does it recover?",
+        "answer": "Your concern is service continuity when AI or Azure fails. A failed or withheld answer cannot approve a case; the owned manual and independent safety routes remain. Use correlated traces to diagnose task failure and a controlled rollback for a bad image. Restart evidence is narrower than a tested restore: a full recovery drill remains a release requirement.",
+        "reference": "Page 50."
+      },
+      {
+        "question": "Why Container Apps rather than AKS?",
+        "answer": "You are asking what cluster control would buy us. Container Apps fits the current HTTP service and bounded workers without operating Kubernetes. Choose AKS if a measured networking, scheduling or runtime requirement needs that control and justifies its operating cost. Home count alone does not establish that need.",
+        "reference": "Pages 13 and 44."
+      },
+      {
+        "question": "Can data leave the UK?",
+        "answer": "You want the actual processing boundary, not the endpoint address. The demo retains Global and Sweden options. The proposed real-data target is UK application, storage and Standard-model inference, with identity, provider access, monitoring and backups checked separately. Legal and the DPO must approve the data map and terms.",
+        "reference": "Page 56."
+      },
+      {
+        "question": "What happens to a prompt-injection document?",
+        "answer": "Your concern is that an evidence file could instruct the model to approve funding. Documents are untrusted data; model output has no grant-approval authority and still faces source and human checks. I would only show the planted-instruction example after a passing scoped dry run. That dry run has not been performed for this revision.",
+        "reference": "Page 55; runbook conditional backup."
+      },
+      {
+        "question": "Is it really agentic?",
+        "answer": "You are challenging the gap between automatic preparation and autonomous action. That distinction is fair. Specialists prepare bounded proposals; deterministic workflow owns state and people own consequential decisions. Some requested level three task breadth is incomplete; Quality has a source-coded proactive flag contract, not demonstrated autonomous acceptance. The ladder names the evidence needed to expand authority.",
+        "reference": "Pages 37 and 48."
+      },
+      {
+        "question": "What do you not know yet?",
+        "answer": "I do not know the production capacity, the all-in operating cost or the incremental accepted-home gain. Programme and Finance must freeze the comparator and denominators; Digital must measure load and recovery; Resident Engagement and Quality must test choice, comprehension and acceptance. We return on the agreed date with those results, including a negative AI result if that is what we find.",
+        "reference": "Page 27: know / assume / prove; page 25: pilot parameters."
+      },
+      {
+        "question": "What happens when a service fails?",
+        "answer": "Each service has a failure mode, an effect on the case and a recovery the repository supports. Models and stale readings fall back to rules and the manual route; SQL, storage and Key Vault have backup and soft-delete settings, some of them options that are off by default. We have not run a full restore drill, and we claim no recovery objective.",
+        "reference": "Page 63 and page 50"
+      },
+      {
+        "question": "How was this built, and can you trust it?",
+        "answer": "The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.",
+        "reference": "Page 64, page 11 and page 9"
+      }
+    ]
+  },
+  "native_navigation_preserved": true,
+  "six_cost_slide_bytes_preserved": false,
+  "approved_additive_azure_summary_pages": [
+    5
+  ],
+  "cost_financial_evidence_preserved": true,
+  "approved_cost_status_updates": [
+    32,
+    59
+  ],
+  "cost_navigation_label_updates": [
+    39,
+    43,
+    59
+  ],
+  "cost_note_calculations_preserved": true,
+  "cost_note_navigation_and_route_updates": [
+    5,
+    10,
+    39,
+    43
+  ],
+  "full_manifest_and_media_verified": true,
+  "candidate_sha256": "f01ee4ef1a8fb5856efb74916372a06c4caddaf380ff02ecdb3518a9938242af",
+  "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
+  "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
+  "manifest_sha256": "80b5bd10037506eee47216e3e84c6dbf8fbefbdc6cad1b983c11f9fd796d0245",
+  "asset_catalog_sha256": "5538cabb09b5b973551d1e28dada85d624bd4f2cf918da0ae9649b3f9f51d253",
+  "builder_sha256": "bec2c2275d0863ed6138c99e2bc574320c5a4f5997acd8bf9cc63ed9a3a3c5fd",
+  "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
+}

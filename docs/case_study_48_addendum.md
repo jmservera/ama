@@ -89,7 +89,7 @@ statistics, validated forecasts, observed benefits, cash or headcount claims.
 Owner selected Option B with rationale: "Reuse existing case authority to avoid
 duplicate platforms; deliver the portal/workflow first and independently gate
 the bounded resident-answer task." The linked
-[UNREGISTERED architecture proposal](../.copilot-tracking/changes/2026-10-23/resident-portal-requirements-441/resident-service-unregistered-proposal.md)
+[UNREGISTERED architecture proposal](reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-10-23/resident-portal-requirements-441/resident-service-unregistered-proposal.md)
 has id null, editable Excalidraw and linked same-model SVG/Chrome PNG plus text
 equivalent; it is not a numbered/finalized ADR or native Excalidraw PNG export.
 The owner deferred registration after the actual allocator/bootstrap blocker.

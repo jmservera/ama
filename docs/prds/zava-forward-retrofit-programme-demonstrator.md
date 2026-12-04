@@ -118,7 +118,7 @@ Add a contained synthetic resident increment on the continuing generated
 60,000-home stock/980-case lineage. Do not delay independent staff landing/auth
 unless a verified dependency is recorded. Staff ADR 0004 acceptance and
 regulatory assistant no-send authority do not extend to this service. ADR
-selection is recorded in the [unregistered architecture proposal](../../.copilot-tracking/changes/2026-10-23/resident-portal-requirements-441/resident-service-unregistered-proposal.md):
+selection is recorded in the [unregistered architecture proposal](../reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-10-23/resident-portal-requirements-441/resident-service-unregistered-proposal.md):
 Option B, portal/workflow first with separately gated answer task. Its ID is
 null and full registration acceptance remains UNMET. Managed external identity
 is the selected provider-neutral proposal shape, not a vendor or new send
@@ -1281,7 +1281,7 @@ resident-answer task and any real account, message, deployment or paid call.
 The delivery date is not yet estimable: no engineering sizing exists, and
 this PRD proposes none. A date may be proposed only after sizing with stated
 assumptions and is owner-accepted separately. The draft backlog is in the
-[#441 readiness changes record](../../.copilot-tracking/changes/2026-10-25/resident-prd-backlog-readiness-441-draft-backlog.md)
+[#441 readiness changes record](../reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-10-25/resident-prd-backlog-readiness-441-draft-backlog.md)
 and needs explicit owner acceptance before any implementation or issue creation.
 
 #### Proposed validation and release sequence

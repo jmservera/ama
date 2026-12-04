@@ -31,7 +31,7 @@ jurisdictional applicability, not simply on being not-for-profit.
 Source and retrieval dates are distinct. Dynamic consolidated legislation and
 provider pages do not establish the publication date of every displayed change.
 The original checks and table-context evidence are retained in the
-[research record](../../../../.copilot-tracking/research/2026-11-28/capstone-privacy-residency-rai-research.md).
+[research record](../../research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-28/capstone-privacy-residency-rai-research.md).
 
 ## Presentation interpretation
 

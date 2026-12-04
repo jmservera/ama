@@ -15,6 +15,6 @@ Scope: synthetic demo, desktop only, FOCUSED tier, no `src` change. Owner decisi
 
 ## Evidence
 
-* Live, read-only: `az containerapp revision list` shows one active, Healthy revision `ca-cutover-test-demo-api--0000058` (created 2026-11-23T19:20:29Z) on image digest `sha256:4121f3b9...dcdea8`. Unauthenticated `GET /api/assistants/releases` and `GET /api/health` return 401. See [live-probe-20261123T202647Z.txt](../../../.copilot-tracking/evidence/107-live/live-probe-20261123T202647Z.txt).
-* Tests, from `src/api`: `python3 -m unittest tests.test_assistant_release tests.test_assistant_restart_non_replenishment` gave `Ran 99 tests ... OK (skipped=24)`. See [sqlite-tests-20261123T202647Z.txt](../../../.copilot-tracking/evidence/107-live/sqlite-tests-20261123T202647Z.txt).
+* Live, read-only: `az containerapp revision list` shows one active, Healthy revision `ca-cutover-test-demo-api--0000058` (created 2026-11-23T19:20:29Z) on image digest `sha256:4121f3b9...dcdea8`. Unauthenticated `GET /api/assistants/releases` and `GET /api/health` return 401. See [live-probe-20261123T202647Z.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/107-live/live-probe-20261123T202647Z.txt).
+* Tests, from `src/api`: `python3 -m unittest tests.test_assistant_release tests.test_assistant_restart_non_replenishment` gave `Ran 99 tests ... OK (skipped=24)`. See [sqlite-tests-20261123T202647Z.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/107-live/sqlite-tests-20261123T202647Z.txt).
 * No defect was found, no sign-in or write was made, and no Azure resource was created, so nothing needed deletion.

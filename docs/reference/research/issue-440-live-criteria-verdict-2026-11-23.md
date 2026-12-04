@@ -11,7 +11,7 @@ Scope: synthetic demo, desktop only, head `6815bc595dbae39bcd4647067ed61acd3df9d
 
 | Item | Observation | Class |
 | --- | --- | --- |
-| D1 `/api/time/status` | Signed in as the employee account on `ca-cutover-test-demo-api` with Playwright: `/api/me` 200, `/api/time/status` 200 (`enabled: false`, "Time capture is switched off."), `/api/continuity` 200, `#/time` renders. Probe, redacted output and screenshot in [the evidence folder](../../../.copilot-tracking/evidence/2026-11-23/issue-440-live-20261123T205011Z/live_findings_probe.json). | Azure observed |
+| D1 `/api/time/status` | Signed in as the employee account on `ca-cutover-test-demo-api` with Playwright: `/api/me` 200, `/api/time/status` 200 (`enabled: false`, "Time capture is switched off."), `/api/continuity` 200, `#/time` renders. Probe, redacted output and screenshot in [the evidence folder](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-23/issue-440-live-20261123T205011Z/live_findings_probe.json). | Azure observed |
 | D1 local | `test_timecapture` and `test_timecapture_copy`: 41 tests OK, 5 skipped. | Local observed |
 | `/api/law` | 404 `{"error": "Not found."}` (503 on 2026-11-21). The route answer changed; not a #440 finding and not investigated further. | Azure observed |
 | Legacy-reference guard | 1 violation at this head: `.github/rubric/scripts/test_prepare.py:335`, introduced by #2329. `tools/test_check_legacy_references.py::test_repository_has_no_violations` failed. | Local observed (defect) |

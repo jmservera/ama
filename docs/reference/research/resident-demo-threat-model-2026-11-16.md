@@ -8,7 +8,7 @@ ms.date: 2026-11-16
 
 Design-time threat assessment of the synthetic resident showcase as implemented on `main` at `5e0c7f74432ffce73cfeaa672e4e40a605ca6274`. It is demonstration-only: the sign-in uses one shared password and does not prove who anyone is. It is not a penetration test, security acceptance, production resident identity assessment, accessibility acceptance, or Legal or Data Protection Officer approval, and it authorises no deployment or Azure spend. No real resident data is in scope. Live Azure resources, role assignments and the live SQL view were not inspected.
 
-Evidence: the [prospective research](../../../.copilot-tracking/research/2026-11-16/resident-demo-local-gate-462-research.md) holds the full control references. Run results are in the [changes record](../../../.copilot-tracking/changes/2026-11-16/resident-demo-local-gate-462-changes.md). Implementation guide: [showcase runtime and access controls](../../../src/api/README.md#synthetic-resident-showcase-462).
+Evidence: the [prospective research](reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/resident-demo-local-gate-462-research.md) holds the full control references. Run results are in the [changes record](reports/2026-12-04/tracking-retirement/evidence/changes/2026-11-16/resident-demo-local-gate-462-changes.md). Implementation guide: [showcase runtime and access controls](../../../src/api/README.md#synthetic-resident-showcase-462).
 
 ## Assets and trust boundaries
 

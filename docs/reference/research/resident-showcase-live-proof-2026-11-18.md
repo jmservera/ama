@@ -10,7 +10,7 @@ This note records a live check of the synthetic resident showcase `ca-resident-d
 
 It is not a penetration test, a security acceptance, a production identity assessment or an accessibility acceptance. No source, infrastructure or Azure resource was changed, and no throwaway resource was created. Builds on the [2026-11-16 threat model](./resident-demo-threat-model-2026-11-16.md) and its [2026-11-17 update](./resident-demo-threat-model-update-2026-11-17.md), which stay unchanged.
 
-Evidence: [live-checks.json](../../../.copilot-tracking/evidence/2026-11-18-resident-showcase-live/live-checks.json) (statuses and key names only) and four desktop (1280x900) screenshots in the same folder. The sign-in credentials were read at runtime by the script, which asserts they appear in no output; the filled-form screenshot masks both fields. Chromium via Playwright 1.x ran against the public HTTPS URL.
+Evidence: [live-checks.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-resident-showcase-live/live-checks.json) (statuses and key names only) and four desktop (1280x900) screenshots in the same folder. The sign-in credentials were read at runtime by the script, which asserts they appear in no output; the filled-form screenshot masks both fields. Chromium via Playwright 1.x ran against the public HTTPS URL.
 
 Disclosure: while inspecting the credential file's shape, one diagnostic command printed its two values into this session's terminal. They were not written to any artifact, commit or log in the repository. The password is a shared synthetic demo credential; the owner may choose to rotate it, which this session did not do.
 

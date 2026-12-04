@@ -258,7 +258,7 @@ so the multi-receipt criterion of issue #1830 stays open.
 
 No optimization is implemented here, so there is no before and after
 measurement. The scheduling hypotheses in the
-[research record](../../../.copilot-tracking/research/2026-11-16/issue-1830-gate-audit-research.md)
+[research record](../research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/issue-1830-gate-audit-research.md)
 (queue wait for the browser group, late API start, the setup prelude and shard
 balance) are unproven upper bounds from one receipt. A runner change needs its
 own reviewed, owner-approved full RPI.

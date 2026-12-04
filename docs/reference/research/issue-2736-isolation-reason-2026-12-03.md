@@ -4,7 +4,7 @@ description: Live regression on revisions 0000322 and 0000323 where chat withhel
 ms.date: 2026-12-03
 ---
 
-Refs #2736. Synthetic demo, desktop only, resource group `ama`, owner decisions of 2026-11-18. Credentials were read at runtime by scripts kept outside the repository; none was printed. No Azure resource was created or changed, and no deploy was made by this worker. Working records: [research](../../../.copilot-tracking/research/2026-12-03-issue-2736-live-isolation-reason-research.md), [changes](../../../.copilot-tracking/changes/2026-12-03-issue-2736-live-isolation-reason-changes.md).
+Refs #2736. Synthetic demo, desktop only, resource group `ama`, owner decisions of 2026-11-18. Credentials were read at runtime by scripts kept outside the repository; none was printed. No Azure resource was created or changed, and no deploy was made by this worker. Working records: [research](reports/2026-12-04/tracking-retirement/evidence/research/2026-12-03-issue-2736-live-isolation-reason-research.md), [changes](reports/2026-12-04/tracking-retirement/evidence/changes/2026-12-03-issue-2736-live-isolation-reason-changes.md).
 
 ## Cause
 

@@ -4,7 +4,7 @@ description: Live check of the alert 503 fix as the test user, chat, briefing an
 ms.date: 2026-12-03
 ---
 
-Refs #2736. Synthetic demo, desktop only, resource group `ama`, owner decisions of 2026-11-18. Credentials were read at runtime and never printed. No Azure resource was created or changed. Working record: [research](../../../.copilot-tracking/research/2026-12-03-issue-2736-live-verify8-research.md).
+Refs #2736. Synthetic demo, desktop only, resource group `ama`, owner decisions of 2026-11-18. Credentials were read at runtime and never printed. No Azure resource was created or changed. Working record: [research](reports/2026-12-04/tracking-retirement/evidence/research/2026-12-03-issue-2736-live-verify8-research.md).
 
 ## Live result
 

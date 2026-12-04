@@ -12,7 +12,7 @@ Synthetic demo, desktop only. Owner decisions of 2026-11-18 apply. Head `f0b278d
 
 ## Live observations
 
-Probe: [live_probe.py](../../../.copilot-tracking/evidence/2026-11-21/issue-157-live-20261121T074915Z/live_probe.py), output [live_probe.json](../../../.copilot-tracking/evidence/2026-11-21/issue-157-live-20261121T074915Z/live_probe.json) (owner pseudonym redacted), screenshot [app-signed-in.png](../../../.copilot-tracking/evidence/2026-11-21/issue-157-live-20261121T074915Z/app-signed-in.png). Employee test user signed in through Entra on `ca-cutover-test-demo-api` at 1440 by 900.
+Probe: [live_probe.py](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-21/issue-157-live-20261121T074915Z/live_probe.py.txt), output [live_probe.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-21/issue-157-live-20261121T074915Z/live_probe.json) (owner pseudonym redacted), screenshot [app-signed-in.png](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-21/issue-157-live-20261121T074915Z/app-signed-in.png). Employee test user signed in through Entra on `ca-cutover-test-demo-api` at 1440 by 900.
 
 | Request | Result |
 | --- | --- |

@@ -35,15 +35,23 @@ def pitch_documents() -> list[Path]:
 
 
 class CapstonePitchDocsTest(unittest.TestCase):
+    def test_declared_slide_sources_resolve_after_evidence_retirement(self) -> None:
+        manifest = json.loads((CAPSTONE / "source/slides.json").read_text(encoding="utf-8"))
+        for slide in manifest["slides"]:
+            for source in slide.get("sources", []):
+                with self.subTest(page=slide["number"], source=source):
+                    self.assertTrue((ROOT / source).is_file(), "Required slide source is missing")
+
     def test_public_decks_have_no_collaboration_history(self) -> None:
         import zipfile
 
-        retained = ROOT / ".copilot-tracking/ppt/2026-10-24/cowork-cost-recovery/slide-deck"
         paths = [
             CAPSTONE / "deck/zava-forward.pptx",
             CAPSTONE / "source/baseline.pptx",
-            retained / "original.pptx",
-            retained / "zava-forward-cowork-v2-draft.pptx",
+            ROOT
+            / "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence"
+            / "ppt/2026-10-14/zava-forward-capstone-rebuild/slide-deck"
+            / "zava-forward-executive-draft.pptx",
         ]
         for path in paths:
             with self.subTest(path=path), zipfile.ZipFile(path) as archive:

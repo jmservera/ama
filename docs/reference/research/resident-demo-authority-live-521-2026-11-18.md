@@ -10,7 +10,7 @@ Issue #521 asked to extend the resident demo authority to the end of January 202
 
 No source, infrastructure or Azure resource was changed and no throwaway resource was created. Only read-only Azure commands ran. The sign-in credentials were read at runtime by the script and never printed; the filled-form screenshot hides both fields.
 
-Evidence: [live_check.py](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live/live_check.py), [live-checks.json](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live/live-checks.json) and two desktop (1280x900) screenshots in the same folder.
+Evidence: [live_check.py](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live/live_check.py.txt), [live-checks.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live/live-checks.json) and two desktop (1280x900) screenshots in the same folder.
 
 ## Findings
 

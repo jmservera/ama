@@ -838,7 +838,7 @@ reported impressions of a later application without inspecting its code or
 independently reproducing its behavior. Proposed checks are not passed tests.
 
 All nine repository `company-*` profiles were launched in parallel to review
-the current [constructed-data prototype](../../../../.copilot-tracking/prototypes/2026-10-06/proper-warm-retrofit-workbench.html).
+the current [constructed-data prototype](../reports/2026-12-04/tracking-retirement/evidence/prototypes/2026-10-06/proper-warm-retrofit-workbench.html.txt).
 Their own-role findings were collected, then the UX/UI Designer synthesized
 all eleven [PRD profiles](../../../prds/zava-forward-retrofit-programme-demonstrator.md#users-and-personas).
 Four focused proposal discussions with Procurement, Resident Engagement,
@@ -954,9 +954,9 @@ remain unknown; do not invent performance metrics or emotional observations.
 
 Detailed agent IDs, own-role findings, discussion questions and correction
 history are in the
-[review working record](../../../../.copilot-tracking/research/2026-10-06/proper-warm-profile-journey-critique-research.md#fresh-parallel-company-review---2026-10-06).
+[review working record](../reports/2026-12-04/tracking-retirement/evidence/research/2026-10-06/proper-warm-profile-journey-critique-research.md#fresh-parallel-company-review---2026-10-06).
 The earlier eight-role feedback predates the timeline and is kept separate in
-the [prototype change record](../../../../.copilot-tracking/changes/2026-10-06/prd-prototype-changes.md).
+the [prototype change record](../reports/2026-12-04/tracking-retirement/evidence/changes/2026-10-06/prd-prototype-changes.md).
 Earlier claims that dispatch was unavailable and workflow cards only showed
 text are superseded by the fresh review and verified source behavior.
 
