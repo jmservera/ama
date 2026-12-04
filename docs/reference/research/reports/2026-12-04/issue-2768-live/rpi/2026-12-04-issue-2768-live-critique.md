@@ -1,0 +1,2 @@
+# Critique (one pass, final candidate plan)
+Verdict: proceed. Risks: (1) the unsent-hold retry could loop; attempts ceiling bounds it and a test proves failure after attempts run out. (2) Cherry-picked fix duplicates a sibling local commit 171607a38f (r4); acceptable because it is not on main and the live data still shows holds. (3) Ranking by display state (release-denied) needs Python-side state; out of scope, recorded as follow-up. Disposition: applied directly, no user decision needed.

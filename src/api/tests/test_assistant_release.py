@@ -596,7 +596,7 @@ class Release(Base):
                 "SELECT used_calls,reserved_tokens FROM assistant_allowance"
             ).fetchone()
         self.assertEqual((row[0], row[1]), (0, 0))
-        self.assertEqual(self.service.detail(self.pm, p["id"])["state"], "failed")
+        self.assertEqual(self.service.detail(self.pm, p["id"])["state"], "pending")
 
     def test_revocation_between_claim_and_completion_quarantines(self):
         p = self.service.invoke(self.pm, CAP, "ZF-1")
