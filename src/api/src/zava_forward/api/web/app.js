@@ -2528,8 +2528,8 @@ function documentsPanel(c, id, refresh) {
     try {
       const r = await api(`/api/cases/${encodeURIComponent(id)}/gap-check`, {});
       const rows = r.items.map((i) => h("li", {},
-        `${i.kind}: ${i.status}${i.probability === null ? "" : `, probability ${i.probability.toFixed(2)}`}. `,
-        i.source ? h("a", { href: i.source.url }, `Source: ${i.source.name}`) : "No source document. A person checks.",
+        `${i.kind}: ${i.status}${i.probability === null ? "" : ` (chance present ${Math.round(i.probability * 100)}%)`}. `,
+        i.source ? h("a", { href: i.source.url }, `Source: ${i.source.name}`) : `${i.note || "No source document."} A person checks.`,
         referenceLinks(i.references, i.kind)));
       gapOut.replaceChildren(
         h("p", { class: "muted" }, r.source === "decision"
@@ -2552,7 +2552,7 @@ function documentsPanel(c, id, refresh) {
     }
     const gap = r.gap;
     const items = gap && gap.outcome === "proposed"
-      ? h("ul", { class: "list" }, gap.items.map((i) => h("li", {}, `${i.kind}: ${i.status}${i.probability === null ? "" : `, probability ${i.probability.toFixed(2)}`}`)))
+      ? h("ul", { class: "list" }, gap.items.map((i) => h("li", {}, `${i.kind}: ${i.status}${i.probability === null ? "" : ` (chance present ${Math.round(i.probability * 100)}%)`}`)))
       : h("p", { class: "muted" }, "No gap result from the model. Use the checklist above and read the documents.");
     return h("li", { "data-analysis-state": "done" }, h("strong", {}, name),
       h("p", {}, r.summary ? `Summary: ${r.summary}` : "No summary was produced. Read the document."),

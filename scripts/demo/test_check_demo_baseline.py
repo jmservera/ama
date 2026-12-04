@@ -34,6 +34,7 @@ def good_case() -> dict:
             "overdue": True,
             "due_at": "2026-10-16T08:00+00:00",
             "status": "Sent",
+            "escalation_next_action": FIXED_NEXT,
         },
     }
 
@@ -89,6 +90,150 @@ class FlagshipTests(unittest.TestCase):
         case = good_case()
         case["handoff"]["confirmed_receiver"] = "Miguel Garcia"
         self.assertIn(cdb.FAIL, statuses(cdb.check_flagship(case, [])))
+
+
+LIVE_BEFORE_NEXT = (
+    "Escalate overdue handoff to Aadi Kapoor; Aadi Kapoor remains accountable owner and must "
+    "keep chasing Miguel Garcia."
+)
+FIXED_NEXT = (
+    "Chase or escalate the overdue handoff to Miguel Garcia. Aadi Kapoor remains accountable."
+)
+
+
+def drift_case(fixed: bool) -> dict:
+    """Documents and next action of ZF-2025-0031: the 4 December live state, or the fixed state."""
+    docs = [
+        {"name": "EPC certificate.pdf", "generated": True},
+        {"name": "epic113-probe-clean.txt"},
+        {"name": "demo-assessment-ZF-2025-0031.txt"},
+        {"name": "epc-certificate.txt", "demo_document_seed": {}},
+    ]
+    if not fixed:
+        docs += [{"name": "epc-43-twyford-close.txt"}, {"name": "epic113-probe-pending.txt"}]
+    case = good_case()
+    case["documents"] = docs
+    case["handoff"]["escalation_next_action"] = FIXED_NEXT if fixed else LIVE_BEFORE_NEXT
+    return case
+
+
+def gap_result(**over: object) -> dict:
+    items = [
+        {"kind": "EPC", "status": "likely present", "probability": 0.9, "source": {"id": "e"}},
+        {"kind": "Survey", "status": "likely present", "probability": 0.99, "source": {"id": "s"}},
+        {
+            "kind": "Design",
+            "status": "likely missing",
+            "probability": 0.02,
+            "source": None,
+            "note": "No Design document on file.",
+        },
+        {
+            "kind": "Consent",
+            "status": "likely missing",
+            "probability": 0.01,
+            "source": None,
+            "note": "No Consent document on file.",
+        },
+    ]
+    result = {"outcome": "proposed", "model_calls": 1, "items": items, "reason": None}
+    result.update(over)
+    return result
+
+
+class DriftTests(unittest.TestCase):
+    def failed(self, checks: list[cdb.Check]) -> list[str]:
+        return [c.name for c in checks if c.status == cdb.FAIL]
+
+    def test_live_before_state_fails_each_drift_row(self) -> None:
+        checks = cdb.check_drift(drift_case(False), "Done", drift_case(False))
+        self.assertEqual(
+            self.failed(checks),
+            [
+                "only the baseline documents on file",
+                "Assessment step is not Done",
+                "next action wording",
+                "ZF-2025-0029 next action wording",
+            ],
+        )
+        self.assertIn("epc-43-twyford-close.txt", checks[0].detail)
+
+    def test_fixed_state_passes(self) -> None:
+        other = drift_case(True)
+        checks = cdb.check_drift(drift_case(True), "Earlier step not confirmed", other)
+        self.assertEqual(set(statuses(checks)), {cdb.PASS})
+
+    def test_unreadable_strip_is_blocked_not_pass(self) -> None:
+        checks = cdb.check_drift(drift_case(True), None, None)
+        self.assertEqual(
+            [c.status for c in checks if "Assessment" in c.name or "0029" in c.name],
+            [cdb.BLOCKED, cdb.BLOCKED],
+        )
+
+    def test_assessment_text_comes_from_the_shipped_journey(self) -> None:
+        case = {"stage": "Waiting for block programme", "closed": False, "work": {"blockers": []}}
+        case["checklist"] = good_case()["checklist"]
+        self.assertEqual(cdb.assessment_step_text(case), "Earlier step not confirmed")
+        case["checklist"] = [{"kind": "Design", "present": True}]
+        self.assertEqual(cdb.assessment_step_text(case), "Done")
+
+
+class GapCheckTests(unittest.TestCase):
+    def failed(self, checks: list[cdb.Check]) -> list[str]:
+        return [c.name for c in checks if c.status == cdb.FAIL]
+
+    def test_baseline_pattern_passes(self) -> None:
+        case = good_case()
+        self.assertEqual(set(statuses(cdb.check_gap(gap_result(), case, dict(case)))), {cdb.PASS})
+
+    def test_live_before_result_fails(self) -> None:
+        items = gap_result()["items"]
+        items[0].update(status="uncertain", probability=0.708)
+        items[2].update(status="uncertain", probability=0.579, source={"id": "e", "name": "epc"})
+        items[3].update(source={"id": "e", "name": "epc"})
+        checks = cdb.check_gap(gap_result(items=items, model_calls=2), good_case(), good_case())
+        self.assertEqual(
+            self.failed(checks),
+            [
+                "EPC and Survey likely present, Design and Consent likely missing",
+                "each item carries a real source",
+                "1 model call",
+            ],
+        )
+
+    def test_changed_case_fails_but_clock_fields_do_not(self) -> None:
+        before, after = good_case(), good_case()
+        after["handoff"]["elapsed_hours"] = 5.5
+        self.assertEqual(self.failed(cdb.check_gap(gap_result(), before, after)), [])
+        after["checklist"][2]["present"] = True
+        self.assertEqual(
+            self.failed(cdb.check_gap(gap_result(), before, after)), ["case unchanged"]
+        )
+
+    def test_abstained_run_is_not_a_pass(self) -> None:
+        checks = cdb.check_gap(
+            {"outcome": "abstained", "reason": "rate-limited", "model_calls": 1},
+            good_case(),
+            good_case(),
+        )
+        self.assertEqual(statuses(checks), [cdb.BLOCKED])
+        self.assertIn("rate-limited", checks[0].detail)
+
+    def test_gap_post_is_the_only_write_the_reader_allows(self) -> None:
+        class Ctx:
+            def __init__(self) -> None:
+                self.calls: list[tuple[str, str]] = []
+
+            def post(self, url: str, **kw: object) -> object:
+                self.calls.append(("POST", url))
+                return type("R", (), {"ok": True, "json": lambda self: {}})()
+
+        ctx = Ctx()
+        reader = cdb.StaffReader(ctx, "https://x.test")
+        with self.assertRaises(cdb.ReadOnlyViolation):
+            reader.request("POST", "/api/cases/ZF-2025-0031/gap-check")
+        reader.run_gap_check()
+        self.assertEqual(ctx.calls, [("POST", "https://x.test/api/cases/ZF-2025-0031/gap-check")])
 
 
 class SensorTests(unittest.TestCase):

@@ -81,7 +81,36 @@ class GapCheckTests(GapCheckBase):
         self.assertEqual(by["EPC"]["status"], gap_check.STATUS_MISSING)
         self.assertEqual(by["Design"]["status"], gap_check.STATUS_UNCERTAIN)
         self.assertEqual(by["Survey"]["source"]["url"], f"/api/docs/ZF-1/{self.doc['id']}")
+        self.assertIsNone(by["EPC"]["source"])
         self.assertEqual(result["review_needed"], ["EPC", "Design", "Consent"])
+
+    def test_two_documents_make_one_call_and_sources_follow_the_item_kind(self):
+        epc = self.add("epc-certificate.txt", b"Energy Performance Certificate, rating D.")
+        with self.store.lock:
+            for d in self.store._case("ZF-1")["documents"]:
+                if d["id"] == epc["id"]:
+                    d["kind"] = "EPC"
+        self.reply = answers(EPC=0.9, Survey=0.93, Design=0.05, Consent=0.01)
+        result = self.store.gap_check(self.sam, "ZF-1")
+        self.assertEqual((result["model_calls"], len(self.calls)), (1, 1))
+        state = self.calls[0][0]
+        self.assertIn("Moisture survey", state)
+        self.assertIn("Energy Performance Certificate", state)
+        self.assertNotIn("epc-certificate.txt", state)
+        by = {i["kind"]: i for i in result["items"]}
+        self.assertEqual(by["EPC"]["source"]["id"], epc["id"])
+        self.assertEqual(by["Survey"]["source"]["id"], self.doc["id"])
+        for kind in ("Design", "Consent"):
+            self.assertIsNone(by[kind]["source"])
+            self.assertEqual(by[kind]["note"], f"No {kind} document on file.")
+        self.assertEqual(result["review_needed"], ["Design", "Consent"])
+
+    def test_chat_answer_labels_the_chance_present_and_cites_only_real_sources(self):
+        self.reply = answers(EPC=0.01, Survey=0.93, Design=0.01, Consent=0.01)
+        text, cites, _ = gap_check.chat_answer(self.store.gap_check(self.sam, "ZF-1"))
+        self.assertIn("EPC: likely missing (chance present 1%), No EPC document on file.", text)
+        self.assertNotIn("probability", text)
+        self.assertEqual(cites, [f"documents/{self.doc['id']}"])
 
     def test_read_only(self):
         before = deepcopy(self.store._case("ZF-1"))

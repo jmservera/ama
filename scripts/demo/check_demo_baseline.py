@@ -85,6 +85,12 @@ GRANTED_STATES = {"fresh", "stale", "offline", "future-dated", "no-readings"}
 DECLINED_STATE = "consent-withheld"
 CHECKLIST_EXPECTED = {"EPC": True, "Survey": True, "Design": False, "Consent": False}
 
+BASELINE_DOCUMENTS = ("epic113-probe-clean.txt", "demo-assessment-ZF-2025-0031.txt")
+NEXT_ACTION_LEAD = "Chase or escalate the overdue handoff to "
+VOLATILE = {"elapsed_hours", "overdue_hours"}
+WEB = Path(__file__).resolve().parents[2] / "src/api/src/zava_forward/api/web"
+GAP_PRESENT, GAP_MISSING = ("EPC", "Survey"), ("Design", "Consent")
+
 Getter = Callable[[str], Any]
 
 
@@ -111,6 +117,24 @@ class StaffReader:
         if method.upper() != "GET":
             raise ReadOnlyViolation(method)
         return self._ctx.get(self._base + path)
+
+    def run_gap_check(self) -> Any:
+        """The one allowed write-shaped call: the gap check, which the API documents as read-only."""
+        base = self._base
+        resp = self._ctx.post(
+            f"{base}/api/cases/{FLAGSHIP}/gap-check",
+            data="{}",
+            headers={
+                "Content-Type": "application/json",
+                "X-ZF-CSRF": "1",
+                "Origin": base,
+                "Referer": f"{base}/app",
+            },
+            timeout=120000,
+        )
+        if not resp.ok:
+            raise RuntimeError(f"HTTP {resp.status} for gap-check")
+        return resp.json()
 
     def get(self, path: str) -> Any:
         resp = self.request("GET", path)
@@ -206,6 +230,128 @@ def check_flagship(case: dict[str, Any], proposals: list[dict[str, Any]]) -> lis
             f"confirmed {bool(handoff.get('confirmed_receiver'))}",
         ),
         _c(a, "0 AI suggestions", not ai, f"{len(ai)} unreviewed AI proposals for the case"),
+    ]
+
+
+def assessment_step_text(case: dict[str, Any]) -> str | None:
+    """The Assessment step text the shipped case journey shows for this case; None if unreadable."""
+    script = (
+        "const vm=require('vm'),fs=require('fs');"
+        "const c=JSON.parse(fs.readFileSync(0,'utf8'));"
+        f"const src=fs.readFileSync({json.dumps(str(WEB / 'case-workspace.js'))},'utf8');"
+        "console.log(vm.runInNewContext(src+';JSON.stringify(CaseWorkspace.journey('"
+        "+JSON.stringify(c)+')[1].text)',{}))"
+    )
+    try:
+        done = subprocess.run(
+            ["node", "-e", script],
+            input=json.dumps(case),
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=True,
+        )
+        return str(json.loads(done.stdout))
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def _next_action_ok(case: dict[str, Any]) -> tuple[bool, str]:
+    handoff = case.get("handoff") or {}
+    text = str(handoff.get("escalation_next_action") or "")
+    owner, receiver = handoff.get("accountable_owner"), handoff.get("proposed_receiver")
+    want = f"{NEXT_ACTION_LEAD}{receiver}. {owner} remains accountable."
+    return text.startswith(want) and "must keep chasing" not in text, text[:140]
+
+
+def check_drift(
+    case: dict[str, Any], strip: str | None, case_0029: dict[str, Any] | None
+) -> list[Check]:
+    """Data drift rows of the 4 December rehearsal (issue 2830)."""
+    a = FLAGSHIP
+    stray = sorted(
+        str(d.get("name"))
+        for d in case.get("documents") or []
+        if not d.get("generated")
+        and "demo_document_seed" not in d
+        and d.get("name") not in BASELINE_DOCUMENTS
+    )
+    out = [
+        _c(
+            a,
+            "only the baseline documents on file",
+            not stray,
+            f"{len(stray)} files outside the baseline" + (f": {', '.join(stray)}" if stray else ""),
+        )
+    ]
+    if strip is None:
+        out.append(Check(a, "Assessment step is not Done", BLOCKED, "case journey not readable"))
+    else:
+        out.append(_c(a, "Assessment step is not Done", strip != "Done", f"strip shows {strip}"))
+    ok, text = _next_action_ok(case)
+    out.append(_c(a, "next action wording", ok, text))
+    if case_0029 is None:
+        out.append(Check(RESIDENT_HOME, "ZF-2025-0029 next action wording", BLOCKED, "not read"))
+    else:
+        ok, text = _next_action_ok(case_0029)
+        out.append(_c(RESIDENT_HOME, "ZF-2025-0029 next action wording", ok, text))
+    return out
+
+
+def _stable(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: _stable(v) for k, v in value.items() if k not in VOLATILE}
+    if isinstance(value, list):
+        return [_stable(v) for v in value]
+    return value
+
+
+def check_gap(result: dict[str, Any], before: dict[str, Any], after: dict[str, Any]) -> list[Check]:
+    """One gap-check run on the baseline case (issue 2830)."""
+    a = FLAGSHIP
+    if result.get("outcome") != "proposed":
+        return [
+            Check(
+                a,
+                "gap check answered",
+                BLOCKED,
+                f"{result.get('outcome')}: {result.get('reason')}, {result.get('model_calls')} calls"
+                "; wait a minute and run once more",
+            )
+        ]
+    items = {i["kind"]: i for i in result.get("items") or []}
+    pattern = all(items.get(k, {}).get("status") == "likely present" for k in GAP_PRESENT) and all(
+        items.get(k, {}).get("status") == "likely missing" for k in GAP_MISSING
+    )
+    unsourced = [
+        k
+        for k, i in items.items()
+        if not (i.get("source") or {}).get("id") and not str(i.get("note") or "").startswith("No ")
+    ]
+    wrong_kind = [k for k in GAP_MISSING if (items.get(k) or {}).get("source")]
+    return [
+        _c(
+            a,
+            "EPC and Survey likely present, Design and Consent likely missing",
+            pattern,
+            ", ".join(f"{k} {i.get('status')} {i.get('probability')}" for k, i in items.items()),
+        ),
+        _c(
+            a,
+            "each item carries a real source",
+            not unsourced and not wrong_kind,
+            "no source and no 'No X document on file' note: "
+            + (", ".join(unsourced) or "none")
+            + "; a source cited for an absent kind: "
+            + (", ".join(wrong_kind) or "none"),
+        ),
+        _c(a, "1 model call", result.get("model_calls") == 1, f"{result.get('model_calls')} calls"),
+        _c(
+            a,
+            "case unchanged",
+            _stable(before) == _stable(after),
+            "case record compared before and after, clock fields ignored",
+        ),
     ]
 
 
@@ -324,10 +470,8 @@ def check_ai(
                 f"extension moved and only a private SQL read shows{note}",
             )
         )
-    detail = (
-        "no GET-only model probe exists" if with_model_call else "opt in with --with-model-call"
-    )
-    out.append(Check("AI", "model call", NOT_RUN, detail, required=False))
+    if not with_model_call:
+        out.append(Check("AI", "model call", NOT_RUN, "opt in with --with-model-call", False))
     return out
 
 
@@ -370,7 +514,12 @@ def check_time(case: dict[str, Any], now: datetime) -> list[Check]:
     ]
 
 
-def collect(get: Getter, now: datetime, with_model_call: bool = False) -> list[Check]:
+def collect(
+    get: Getter,
+    now: datetime,
+    with_model_call: bool = False,
+    run_gap: Callable[[], Any] | None = None,
+) -> list[Check]:
     checks: list[Check] = []
 
     def need(area: str, name: str, path: str) -> Any:
@@ -388,6 +537,15 @@ def collect(get: Getter, now: datetime, with_model_call: bool = False) -> list[C
         checks += check_flagship(case, props.get("proposals", []))
     if case is not None:
         checks += check_time(case, now)
+        case29, _ = _read(RESIDENT_HOME, "case record", get, f"/api/cases/{RESIDENT_HOME}")
+        checks += check_drift(case, assessment_step_text(case), case29)
+        if with_model_call and run_gap is not None:
+            try:
+                result = run_gap()
+                after = get(f"/api/cases/{FLAGSHIP}")
+                checks += check_gap(result, case, after)
+            except Exception as exc:  # noqa: BLE001 - an unreadable run is BLOCKED, never a pass
+                checks.append(Check(FLAGSHIP, "gap check answered", BLOCKED, str(exc)[:160]))
     s29 = need(RESIDENT_HOME, "employee sensor view", f"/api/cases/{RESIDENT_HOME}/sensors")
     if s29 is not None:
         checks += check_resident_home(s29)
@@ -545,7 +703,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         base = args.base_url or discover_base_url(args.resource_group, args.api_app)
         with staff_session(base) as reader:
-            checks += collect(reader.get, now, args.with_model_call)
+            checks += collect(reader.get, now, args.with_model_call, reader.run_gap_check)
     except Exception as exc:  # noqa: BLE001 - an unreachable API blocks every data area
         checks += [
             Check(area, "staff API", BLOCKED, f"{type(exc).__name__}: {exc}"[:160])

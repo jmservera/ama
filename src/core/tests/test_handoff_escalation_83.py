@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 import dataset as _dataset
 from zava_forward.core import change_provenance, projection
@@ -89,6 +90,31 @@ class HandoffSlaHelpersTests(unittest.TestCase):
                 self.assertFalse(ageing["needs_escalation"])
                 self.assertIsNone(ageing["approved_limit_hours"])
                 self.assertEqual(ageing["limit_note"], "Approved escalation time not set (OD-09)")
+
+    def test_overdue_next_action_leads_with_receiver_and_names_a_distinct_target(self) -> None:
+        as_of = "2026-10-18T00:00:00+00:00"
+        case = self._case_with_handoff(to_name="Miguel Garcia")
+        case["owner"] = "Aadi Kapoor"
+        resolved = ("Pam Lead", "PL-01", "Retrofit Programme Manager", None)
+        with mock.patch.object(WORKFLOWS, "_resolve_escalation_target", return_value=resolved):
+            text = WORKFLOWS.handoff_view(case, as_of=as_of, policy=APPROVED_POLICY)[
+                "escalation_next_action"
+            ]
+        self.assertEqual(
+            text,
+            "Chase or escalate the overdue handoff to Miguel Garcia. Aadi Kapoor remains "
+            "accountable. Escalation goes to Pam Lead.",
+        )
+        same = ("Aadi Kapoor", "PM-01", "Retrofit Programme Manager", None)
+        with mock.patch.object(WORKFLOWS, "_resolve_escalation_target", return_value=same):
+            text = WORKFLOWS.handoff_view(case, as_of=as_of, policy=APPROVED_POLICY)[
+                "escalation_next_action"
+            ]
+        self.assertEqual(
+            text,
+            "Chase or escalate the overdue handoff to Miguel Garcia. "
+            "Aadi Kapoor remains accountable.",
+        )
 
     def test_routine_and_urgent_exact_second_boundaries_and_earlier_effective_due_at(self) -> None:
         routine = self._case_with_handoff(offered_at="2026-10-15T00:00:00+00:00", urgency="Routine")

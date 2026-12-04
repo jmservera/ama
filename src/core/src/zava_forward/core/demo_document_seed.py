@@ -40,7 +40,7 @@ MARK = "demo_document_seed"
 ACTION = "demo_document_seeded"
 DEFAULT_OWNER = "Aadi Kapoor"
 SOURCE = "SYN demo document seed"
-SOURCE_VERSION = "2026-12-03"
+SOURCE_VERSION = "2026-12-04"
 REASON = "Synthetic demo documents so the AI summary and gap check have files to read"
 KINDS = ("EPC", "Survey", "Design", "Consent")
 GAP_POSITIONS = {1: "no-consent-file", 3: "blank-design-unsigned-consent"}
@@ -48,6 +48,8 @@ BASELINE_CASE = "ZF-2025-0031"
 BASELINE_STYLE = "baseline-no-design-no-consent"
 BASELINE_MISSING = ("Design", "Consent")
 PIN_MARK = "demo_baseline_pin"
+# Unmarked test and wrong-address uploads that `revert` cannot find; the runbook uses neither.
+BASELINE_STRAY_FILES = ("epc-43-twyford-close.txt", "epic113-probe-pending.txt")
 
 
 def gap_style(position: int) -> str | None:
@@ -66,9 +68,11 @@ def build_text(case: dict[str, Any], kind: str, style: str | None) -> tuple[str,
     head = _header(case)
     if kind == "EPC":
         body = (
-            "Energy Performance Certificate for the property.\n"
-            "Current energy rating: D. Potential energy rating after works: B.\n"
-            "Recommended measures: loft insulation, cavity wall insulation, air source heat pump.\n"
+            "Energy Performance Certificate (EPC) for the property.\n"
+            "Certificate reference: SYN-EPC-0031 (synthetic, not a real certificate).\n"
+            "Current energy efficiency rating: D (62). Potential rating: B (84).\n"
+            "The certificate lists general energy saving recommendations for information.\n"
+            "It is not a retrofit design or a specification of works.\n"
         )
         return "epc-certificate.txt", head + body
     if kind == "Survey":
@@ -131,6 +135,35 @@ def _owned(store: Any, owner: str) -> list[dict[str, Any]]:
     ]
 
 
+def _put(store: Any, case: dict[str, Any], kind: str, style: str | None, position: int) -> None:
+    cid = case["id"]
+    name, text = build_text(case, kind, style)
+    data = text.encode("utf-8")
+    did = uuid.uuid4().hex[:12]
+    store.docstore.put(cid, did, data, "text/plain")
+    scan = store.scan_new_document(cid, did, name, data, "text/plain")
+    store._case(cid)["documents"].append(
+        dict(
+            id=did,
+            name=name,
+            kind=kind,
+            at=datetime.now().date().isoformat(),
+            by="Demo document seed",
+            generated=False,
+            mime="text/plain",
+            summary="",
+            content_sha256=hashlib.sha256(data).hexdigest(),
+            version=1,
+            scan=scan,
+            source=SOURCE,
+            source_version=SOURCE_VERSION,
+            reason=REASON,
+            ai_derivative=CONSTRUCTED_DERIVATIVE,
+            **{MARK: {"synthetic": True, "gap": style, "position": position}},
+        )
+    )
+
+
 def run(store: Any, *, apply: bool, owner: str = DEFAULT_OWNER) -> dict[str, Any]:
     with store.lock:
         cases = _owned(store, owner)
@@ -150,31 +183,7 @@ def run(store: Any, *, apply: bool, owner: str = DEFAULT_OWNER) -> dict[str, Any
         for case, style, kinds in todo:
             cid = case["id"]
             for kind in kinds:
-                name, text = build_text(case, kind, style)
-                data = text.encode("utf-8")
-                did = uuid.uuid4().hex[:12]
-                store.docstore.put(cid, did, data, "text/plain")
-                scan = store.scan_new_document(cid, did, name, data, "text/plain")
-                store._case(cid)["documents"].append(
-                    dict(
-                        id=did,
-                        name=name,
-                        kind=kind,
-                        at=datetime.now().date().isoformat(),
-                        by="Demo document seed",
-                        generated=False,
-                        mime="text/plain",
-                        summary="",
-                        content_sha256=hashlib.sha256(data).hexdigest(),
-                        version=1,
-                        scan=scan,
-                        source=SOURCE,
-                        source_version=SOURCE_VERSION,
-                        reason=REASON,
-                        ai_derivative=CONSTRUCTED_DERIVATIVE,
-                        **{MARK: {"synthetic": True, "gap": style, "position": positions[cid]}},
-                    )
-                )
+                _put(store, case, kind, style, positions[cid])
                 written += 1
         store.audit(
             "demo-document-seed",
@@ -213,9 +222,10 @@ def revert(store: Any) -> dict[str, Any]:
 def repair_baseline(store: Any) -> dict[str, Any]:
     """Remove seeded Design and Consent records from the baseline case and pin the next action.
 
-    Other documents stay. `waiting_on` is set to the case owner (the demo overlay owner) when it
-    names someone else; the earlier value is kept under `demo_baseline_pin` and the change is
-    audited with the reason `demo baseline reset`.
+    Also retires the unmarked stray uploads in BASELINE_STRAY_FILES and replaces a seeded EPC file
+    whose text is older than the current seed text. Other documents stay. `waiting_on` is set to
+    the case owner (the demo overlay owner) when it names someone else; the earlier value is kept
+    under `demo_baseline_pin` and the change is audited with the reason `demo baseline reset`.
     """
     removed = 0
     pinned = False
@@ -228,10 +238,29 @@ def repair_baseline(store: Any) -> dict[str, Any]:
                 for d in docs
                 if isinstance(d, dict) and MARK in d and d.get("kind") in BASELINE_MISSING
             ]
-            for doc in marked:
+            stray = [
+                d
+                for d in docs
+                if isinstance(d, dict) and MARK not in d and d.get("name") in BASELINE_STRAY_FILES
+            ]
+            _, current = build_text(store._case(BASELINE_CASE), "EPC", BASELINE_STYLE)
+            current_sha = hashlib.sha256(current.encode("utf-8")).hexdigest()
+            outdated = [
+                d
+                for d in docs
+                if isinstance(d, dict)
+                and MARK in d
+                and d.get("kind") == "EPC"
+                and d.get("content_sha256") != current_sha
+            ]
+            for doc in marked + stray + outdated:
                 docs.remove(doc)
                 store.docstore.delete(BASELINE_CASE, doc["id"])
                 removed += 1
+            for doc in outdated:
+                _put(
+                    store, store._case(BASELINE_CASE), "EPC", BASELINE_STYLE, doc[MARK]["position"]
+                )
             owner = case.get("owner")
             if owner and case.get("waiting_on") != owner:
                 live = store._case(BASELINE_CASE)
