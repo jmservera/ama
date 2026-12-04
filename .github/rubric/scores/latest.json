@@ -2,18 +2,18 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-04T10:58:59+00:00",
-  "commit": "96ddf2a9bc4a2ba49f3df04d6224a8fa4de925a1",
+  "scored_at": "2026-12-04T12:00:29+00:00",
+  "commit": "ef5a47e5ab7bb62e5e44bf8da2cdc1170369771a",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47319061213",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47328473562",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "111b275e66c72157accf90ab4625684ed66313f3b13c7ffe2d64d569024ec2d5",
+    "solution-code": "367786be47d8c6691fbe7b927e54937558b06ba847b673acfa99452b6850fd2b",
     "infrastructure": "53899ce4b3483aff665fb5e5f2458d2c2b0640cb060283ff5e1ce734d1e4a52b",
-    "capstone-deck": "1e6f36fe6917bfc5a99fdfc359f9cbc7ab516f1e77dd9d2db4dbd5e5631d278f",
-    "pitch": "136e638c26159ea01493bfbc7f49d3e8822707bfc6f0e7edc71b4940f43feaf0",
+    "capstone-deck": "a51d266c85bc695c8268a204e93af25c0e7bbc7e95ec4d93f3a2d45659ff86bc",
+    "pitch": "39bf6da5067dd37665884e1b9c82aa3dc08cba34b7a1ac6581daccef5cae1406",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
   },
   "total": 86,
@@ -52,10 +52,10 @@
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/ai_tasks.py:208-275",
-        "docs/reference/research/issue-2741-live-r7-2026-12-04.md:9-21"
+        "src/core/src/zava_forward/core/gap_check.py:313-322",
+        "src/api/tests/test_gap_check.py:121-144"
       ],
-      "rationale": "briefing_items/briefing_facts close a real gap with server-side verification, backed by new tests and an evidence doc disclosing what is unproven live. This push adds two small, tested fixes (negated-safety regex, split_case_markers) with a round-7 live re-probe showing the rules path proven and..."
+      "rationale": "This push fixes a real completeness gap: a partially-read document set no longer mislabels an item 'missing'; new tests cover both the partial-read and complete-read paths. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
@@ -68,10 +68,10 @@
     "A6": {
       "score": 5,
       "evidence": [
-        "src/core/tests/test_chat_demo_meter.py:93-104",
-        "docs/reference/research/issue-2737-chat-limits-2026-12-02.md:9-18"
+        "docs/capstone/pitch/speaker-script.md:116-122",
+        "src/agents/evals/staff-grounding-guide.md"
       ],
-      "rationale": "ensure_assistant seeds per-capability demo spend authority, fixing a measured live failure documented with a before/after table. Ceiling (5) unchanged."
+      "rationale": "Evaluation honesty improved: the 21/30 tuning figure is no longer quoted as a verified score; the guide's incomplete-run marking is surfaced in the pitch script. Already at ceiling for sound harness/metrics; unchanged at 5."
     },
     "A7": {
       "score": 5,
@@ -95,15 +95,15 @@
         "docs/capstone/demo/runbook.md:409-465",
         "docs/capstone/pitch/panel-orientation.md:49-60"
       ],
-      "rationale": "New depth-on-request structure and a 'where to go for more depth' table show deliberate register calibration (executive route vs appendix depth), but this remains written preparation; no live register-switching evidence this run. Baseline unchanged at 4."
+      "rationale": "New depth-on-request structure and a 'where to go for more depth' table show deliberate register calibration, but this remains written preparation; no live register-switching evidence this run. Baseline unchanged at 4."
     },
     "B3": {
       "score": 3,
       "evidence": [
         "docs/capstone/pitch/speaker-script.md:62-70",
-        "docs/capstone/demo/baseline-cycle-2026-12-03.md:1-20"
+        "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "Demo hook timing is tightened (16:40-18:30, 1:50) and a fresh 3 December baseline check/fix cycle improves demo readiness evidence, but live delivery and recovery from a break are still undemonstrated. Baseline unchanged at 3."
+      "rationale": "Demo hook timing tightened and a fresh 4 December live check (gap-check mismatch) prompted a safer count-free/manual-checklist route for this cut, but live delivery and recovery from a break are still undemonstrated. Baseline unchanged at 3."
     },
     "B4": {
       "score": 3,
@@ -111,29 +111,29 @@
         "docs/capstone/pitch/panel-orientation.md:92-98",
         "docs/capstone/demo/runbook.md:86-88"
       ],
-      "rationale": "New panel-conversation guidance adds concrete Q&A composure scripts (one-sentence answer then bridge back, 'I have not implemented or tested that...'), which is useful written preparation for depth under challenge, but no live Q&A evidence exists this run. Baseline unchanged at 3."
+      "rationale": "New panel-conversation guidance adds concrete Q&A composure scripts, useful written preparation for depth under challenge, but no live Q&A evidence exists this run. Baseline unchanged at 3."
     },
     "B5": {
       "score": 3,
       "evidence": [
         "docs/capstone/pitch/speaker-script.md:9-12"
       ],
-      "rationale": "Timing was reworked for a 40-minute slot (22:00 content, 18:00 Q&A) replacing an inconsistent 15-minute plan, improving time-discipline planning, but delivery craft still requires a live rehearsal/performance that is not present. Baseline unchanged at 3."
+      "rationale": "Timing reworked for a 40-minute slot, improving time-discipline planning, but delivery craft still requires a live rehearsal/performance that is not present. Baseline unchanged at 3."
     },
     "B6": {
       "score": 4,
       "evidence": [
-        "docs/capstone/deck/zava-forward.pptx",
-        "docs/capstone/pitch/README.md:14-18"
+        "docs/capstone/pitch/questions-and-answers.md:1-20",
+        "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "Deck exists and capstone documentation is substantive and cross-linked, including the new panel orientation page; thought-leadership framing present but live delivery unproven. This push adds an operational evidence doc consistent with the existing docs trend; link-path cleanup only."
+      "rationale": "Deck/documentation renumbered consistently (new Q&A holding slide, page/SHA updates) and cross-links remain navigable; thought-leadership framing present but live delivery unproven. Baseline unchanged at 4."
     },
     "B7": {
       "score": 5,
       "evidence": [
-        "docs/capstone/deck/zava-forward.pptx:slide5"
+        "docs/capstone/pitch/speaker-script.md:110-122"
       ],
-      "rationale": "Deck narrative and visual quality strong, with labelled scenario figures and explicit caveats (e.g. Slide 5/6 cost figures marked as planning scenarios, not entitlements). Baseline unchanged."
+      "rationale": "Data storytelling honesty improved further (21/30 tuning figure no longer presented as a verified result; zero-to-three-of-six baseline restated plainly), reinforcing rather than exceeding the existing ceiling. Baseline unchanged at 5."
     },
     "C1": {
       "score": 5,
@@ -148,7 +148,7 @@
         "docs/capstone/pitch/panel-orientation.md:84-90",
         "docs/capstone/demo/runbook.md:86-88"
       ],
-      "rationale": "New panel-conversation guidance scripts clarifying questions, bridging and honest validated/unvalidated framing, directly addressing C2. Prepared, not demonstrated live. Raised from baseline 2 to 3 in a prior run; unchanged this run."
+      "rationale": "New panel-conversation guidance scripts clarifying questions, bridging and honest validated/unvalidated framing, directly addressing C2. Prepared, not demonstrated live this run. Unchanged at 3."
     },
     "C3": {
       "score": 5,
