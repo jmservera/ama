@@ -214,6 +214,11 @@ request. Do not commit or push directly to `main`.
   child as needed; never silently rebase, force-push, rewrite or merge work
   merely to manage branch lineage. Describe the change, the evidence or
   sources used and the validation performed.
+* The repository default branch is now `release` (owner, 2026-12-04), but
+  every pull request still targets `main` or a stacked branch descended from
+  `main`. Never target `release`. Pass the base explicitly (`gh pr create
+  --base main`, or `base=main` in the REST call), because tools default to the
+  default branch.
 * Let the pull request checks run before merge (`Source projects CI` runs on
   pull requests to any branch, whereas the rubric scoring workflow runs only on
   pull requests and pushes targeting `main`, so stacked child pull requests
