@@ -1,0 +1,45 @@
+Demo baseline check, 2026-12-04T12:33:32Z, read-only
+
+| Area | Status |
+| --- | --- |
+| deployment | NOT RUN |
+| Aadi | PASS |
+| ZF-2025-0031 | PASS |
+| ZF-2025-0029 | PASS |
+| sensors | BLOCKED |
+| AI | FAIL |
+| wow figure | PASS |
+| time-dependent values | PASS |
+
+| Area | Check | Status | Required | Detail |
+| --- | --- | --- | --- | --- |
+| deployment | preflight | NOT RUN | yes | --skip-deployment |
+| Aadi | identity | PASS | yes | Aadi Kapoor / Retrofit Programme Manager |
+| Aadi | assigned open cases | PASS | yes | mine 133, want 133 |
+| ZF-2025-0031 | EPC and Survey present, Design and Consent absent | PASS | yes | checklist EPC=True, Survey=True, Design=False, Consent=False |
+| ZF-2025-0031 | gap check reads only the seeded EPC and Survey files | PASS | yes | 0 readable files outside the seed |
+| ZF-2025-0031 | Assessment not done | PASS | yes | survey_status Not surveyed (assumed proxy) |
+| ZF-2025-0031 | Funding and resident agreement blocked | PASS | yes | funding_ok False, resident decision Not yet asked |
+| ZF-2025-0031 | owner and accountable owner are Aadi Kapoor | PASS | yes | owner Aadi Kapoor, handoff accountable Aadi Kapoor |
+| ZF-2025-0031 | handoff to Miguel Garcia overdue and unconfirmed | PASS | yes | status Sent, overdue True, confirmed False |
+| ZF-2025-0031 | 0 AI suggestions | PASS | yes | 0 unreviewed AI proposals for the case |
+| time-dependent values | handoff due date precedes the demo date | PASS | yes | due 2026-10-16, overdue_hours 1180.57 |
+| time-dependent values | days in stage is a number | PASS | yes | days_in_stage 212, read 2026-12-04 |
+| ZF-2025-0029 | sensor sharing unchecked (employee readings withheld) | PASS | yes | employee view state consent-withheld, readings 0 |
+| ZF-2025-0029 | AI summary permission unchecked | BLOCKED | no | visible only in the resident app; no staff read path and no resident sign-in supplied |
+| sensors | cohort size and consent mix | PASS | yes | cohort 20 (want 20), granted 10 (want 10), declined 10; states {'consent-withheld': 10, 'fresh': 7, 'offline': 3} |
+| sensors | consent expiry after 14 December | BLOCKED | yes | control expiry is stored in private SQL; no staff API exposes it |
+| sensors | ZF-2025-0030 fresh | PASS | yes | state ok, freshness fresh, latest 2026-12-04T12:30:00Z |
+| sensors | ZF-2025-0355 readings present | PASS | yes | state ok, readings 12 |
+| AI | law store sources and provisions | PASS | yes | 16 sources, 1313 provisions (want 16/1313) |
+| AI | demo releases in force | PASS | yes | 7 registered tasks carry a release |
+| AI | release expiry covers the demo | BLOCKED | yes | expiry is not exposed by any GET; issuance cap 2026-12-14 (version date plus 14 days) is not the stored expiry, which the 2026-12-03 owner extension moved and only a private SQL read shows; the issuance cap alone would end before the demo, so confirm the stored expiry |
+| AI | Awaab's Law answer, case page, run 1 | FAIL | yes | 25 s, conversation CT-9e5a08d2fdbb4cee; kind answer, origin decision_rule (want an answer from the generative model that passed the source check); missing 24 hours; missing 10 working days; missing 5 working days |
+| AI | Awaab's Law answer, case page, run 2 | FAIL | yes | 27 s, conversation CT-77e657db51524709; kind answer, origin decision_rule (want an answer from the generative model that passed the source check); missing 24 hours; missing 10 working days; missing 5 working days |
+| AI | Awaab's Law answer, case page, run 3 | FAIL | yes | 39 s, conversation CT-881ad8c3fc554e6a; kind answer, origin decision_rule (want an answer from the generative model that passed the source check); missing 24 hours; missing 10 working days; missing 5 working days |
+| AI | Awaab's Law answer, home page, run 1 | FAIL | yes | 28 s, conversation CT-170eb64058564665; missing 24 hours; missing 10 working days; missing 5 working days |
+| AI | Awaab's Law answer, home page, run 2 | FAIL | yes | 28 s, conversation CT-68398d4f7cfa44a9; missing 24 hours; missing 10 working days; missing 5 working days |
+| AI | Awaab's Law answer, home page, run 3 | FAIL | yes | 17 s, conversation CT-dfc0488d6d5840b3; missing 24 hours; missing 10 working days; missing 5 working days |
+| wow figure | N overdue unconfirmed handoffs, X chased by Aadi, includes ZF-2025-0031 | PASS | yes | N 4, X 3; ids ZF-2025-0029,ZF-2025-0030,ZF-2025-0031,ZF-2025-0032 |
+
+Summary: 18 PASS, 6 FAIL, 3 BLOCKED, 1 NOT RUN

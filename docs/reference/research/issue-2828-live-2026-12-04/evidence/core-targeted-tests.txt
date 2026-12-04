@@ -1,0 +1,166 @@
+AI_LIMIT_BREACH reason=call-budget-limit route=workflow-only
+AI_LIMIT_BREACH reason=duplicate-attempt route=workflow-only
+AI_LIMIT_BREACH reason=money-budget-limit route=workflow-only
+AI_LIMIT_BREACH reason=price-unknown route=workflow-only
+AI_LIMIT_BREACH reason=price-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=authority-expired route=workflow-only
+AI_LIMIT_BREACH reason=call-budget-limit route=workflow-only
+AI_LIMIT_BREACH reason=call-budget-limit route=workflow-only
+AI_LIMIT_BREACH reason=call-budget-limit route=workflow-only
+AI_LIMIT_BREACH reason=authority-expiring route=workflow-only
+AI_LIMIT_BREACH reason=liability-overrun route=workflow-only
+AI_LIMIT_BREACH reason=request-call-limit route=workflow-only
+AI_LIMIT_BREACH reason=request-depth-limit route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=price-unknown route=workflow-only
+AI_LIMIT_BREACH reason=authority-expired route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=token-budget-limit route=workflow-only
+AI_LIMIT_BREACH reason=authority-unknown route=workflow-only
+AI_LIMIT_BREACH reason=authority-unknown route=workflow-only
+AI_LIMIT_BREACH reason=x route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=authority-unknown route=workflow-only
+AI_LIMIT_BREACH reason=request-call-limit route=workflow-only
+AI_LIMIT_BREACH reason=authority-unknown route=workflow-only
+AI_LIMIT_BREACH reason=request-call-limit route=workflow-only
+AI_LIMIT_BREACH reason=authority-unknown route=workflow-only
+AI_LIMIT_BREACH reason=request-call-limit route=workflow-only
+AI_LIMIT_BREACH reason=authority-unknown route=workflow-only
+AI_LIMIT_BREACH reason=request-call-limit route=workflow-only
+AI_LIMIT_BREACH reason=authority-unknown route=workflow-only
+AI_LIMIT_BREACH reason=request-call-limit route=workflow-only
+AI_LIMIT_BREACH reason=authority-unknown route=workflow-only
+AI_LIMIT_BREACH reason=request-call-limit route=workflow-only
+AI_LIMIT_BREACH reason=authority-unknown route=workflow-only
+AI_LIMIT_BREACH reason=request-call-limit route=workflow-only
+AI_LIMIT_BREACH reason=liability-unknown route=workflow-only
+AI_LIMIT_BREACH reason=request-call-limit route=workflow-only
+chat-withheld skill=None reason=unsupported-number-and-status gate=none scope=none match_len=None field=none unsupported=3 classes=number/status guard=none reply_chars=51 out_tokens=0
+chat-withheld skill=None reason=action-claim gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=57 out_tokens=0
+chat-withheld skill=None reason=unsupported-number-and-status gate=none scope=none match_len=None field=none unsupported=3 classes=number/status guard=none reply_chars=51 out_tokens=0
+chat-withheld skill=None reason=action-claim gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=57 out_tokens=0
+chat-withheld skill=None reason=action-claim gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=57 out_tokens=0
+chat-withheld skill=None reason=action-claim gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=64 out_tokens=0
+chat-withheld skill=None reason=unsupported-number-and-status gate=none scope=none match_len=None field=none unsupported=3 classes=number/status guard=none reply_chars=51 out_tokens=0
+chat-withheld skill=None reason=action-claim gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=57 out_tokens=0
+chat-withheld skill=None reason=unsupported-number-and-status gate=none scope=none match_len=None field=none unsupported=3 classes=number/status guard=none reply_chars=51 out_tokens=0
+chat-withheld skill=general reason=unsupported-number gate=none scope=none match_len=None field=none unsupported=1 classes=number guard=none reply_chars=428 out_tokens=0
+Chat answer save waited for the SQL write lock; retry 1
+Chat answer save waited for the SQL write lock; retry 2
+Chat answer save waited for the SQL write lock; retry 1
+Chat answer save waited for the SQL write lock; retry 2
+Chat answer audit save waited for the SQL write lock; retry 1
+Chat answer audit save waited for the SQL write lock; retry 2
+Chat answer audit save waited for the SQL write lock; retry 1
+Chat answer audit save waited for the SQL write lock; retry 2
+Chat turn audit save waited for the SQL write lock; retry 1
+Chat turn audit save waited for the SQL write lock; retry 2
+Chat turn audit save waited for the SQL write lock; retry 1
+Chat turn audit save waited for the SQL write lock; retry 2
+chat-withheld skill=funding-evidence reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=2 classes=status guard=none reply_chars=30 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=2 classes=status guard=none reply_chars=30 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=2 classes=status guard=none reply_chars=30 out_tokens=0
+chat-withheld skill=general reason=action-claim gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=19 out_tokens=0
+chat-withheld skill=general reason=unsupported-number gate=none scope=none match_len=None field=none unsupported=1 classes=number guard=none reply_chars=31 out_tokens=0
+Chat question save waited for the SQL write lock; retry 1
+Chat question save waited for the SQL write lock; retry 2
+Chat question save waited for the SQL write lock; retry 1
+Chat question save waited for the SQL write lock; retry 2
+chat-withheld skill=quality-evidence reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=2 classes=status guard=none reply_chars=30 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=2 classes=status guard=none reply_chars=30 out_tokens=0
+chat-withheld skill=general reason=unsupported-number-and-status gate=none scope=none match_len=None field=none unsupported=2 classes=number/status guard=none reply_chars=28 out_tokens=0
+chat-withheld skill=quality-evidence reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=2 classes=status guard=none reply_chars=30 out_tokens=0
+chat-withheld skill=general reason=action-claim gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=19 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=23 out_tokens=0
+chat-withheld skill=None reason=scope-changed gate=none scope=none match_len=None field=none unsupported=0 classes=none guard=none reply_chars=0 out_tokens=0
+Employee chat model unavailable (RuntimeError)
+Employee chat model unavailable (RuntimeError)
+chat-withheld skill=general reason=isolation-withheld gate=reply scope=other-case match_len=21 field=documents.n.reason unsupported=0 classes=none guard=none reply_chars=473 out_tokens=0
+chat-withheld skill=general reason=reference-contract gate=none scope=none match_len=None field=none unsupported=0 classes=none guard=none reply_chars=0 out_tokens=1200
+chat-withheld skill=general reason=reference-contract gate=none scope=none match_len=None field=none unsupported=0 classes=none guard=none reply_chars=0 out_tokens=1200
+chat-withheld skill=general reason=reference-contract gate=none scope=none match_len=None field=none unsupported=0 classes=none guard=none reply_chars=0 out_tokens=0
+chat-withheld skill=funding-evidence reason=reference-contract gate=none scope=none match_len=None field=none unsupported=0 classes=none guard=none reply_chars=0 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=491 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=422 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=393 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=398 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=374 out_tokens=0
+chat-withheld skill=general reason=scope-changed gate=none scope=none match_len=None field=none unsupported=0 classes=none guard=none reply_chars=0 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=411 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=411 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=411 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=429 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=374 out_tokens=0
+chat-withheld skill=general reason=unsupported-number gate=none scope=none match_len=None field=none unsupported=1 classes=number guard=none reply_chars=428 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=393 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=402 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=402 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=402 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=420 out_tokens=0
+chat-withheld skill=general reason=unsupported-number gate=none scope=none match_len=None field=none unsupported=1 classes=number guard=none reply_chars=419 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=398 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=422 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=422 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=440 out_tokens=0
+chat-withheld skill=general reason=unsupported-number gate=none scope=none match_len=None field=none unsupported=1 classes=number guard=none reply_chars=439 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=408 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=473 out_tokens=0
+chat-withheld skill=quality-evidence reason=unsupported-number-and-status gate=none scope=none match_len=None field=none unsupported=2 classes=number/status guard=none reply_chars=569 out_tokens=0
+chat-withheld skill=general reason=action-claim gate=none scope=none match_len=None field=none unsupported=0 classes=none guard=none reply_chars=484 out_tokens=0
+chat-withheld skill=general reason=regulatory-output-guard gate=none scope=none match_len=None field=none unsupported=0 classes=none guard=duty-satisfied reply_chars=491 out_tokens=0
+chat-withheld skill=general reason=unsupported-status gate=none scope=none match_len=None field=none unsupported=1 classes=status guard=none reply_chars=374 out_tokens=0
+chat-withheld skill=general reason=unsupported-number gate=none scope=none match_len=None field=none unsupported=1 classes=number guard=none reply_chars=370 out_tokens=0
+chat-withheld skill=funding-evidence reason=unsupported-number-and-status gate=none scope=none match_len=None field=none unsupported=2 classes=number/status guard=none reply_chars=569 out_tokens=0
+chat-withheld skill=general reason=regulatory-output-guard gate=none scope=none match_len=None field=none unsupported=0 classes=none guard=duty-satisfied reply_chars=41 out_tokens=0
+Invalid trace context ignored.
+Invalid trace context ignored.
+Invalid trace context ignored.
+Invalid trace context ignored.
+======================================================================
+ERROR: test_blocked_export_does_not_block_controlled_work (test_telemetry.TelemetryTests.test_blocked_export_does_not_block_controlled_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/azureuser/source/ama-wt/issue-2828-live-20261204T114027Z/src/core/tests/test_telemetry.py", line 118, in test_blocked_export_does_not_block_controlled_work
+    with (
+  File "/usr/lib/python3.12/unittest/mock.py", line 1442, in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pkgutil.py", line 528, in resolve_name
+    result = getattr(result, p)
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'opentelemetry' has no attribute 'exporter'
+
+======================================================================
+ERROR: test_initialize_is_idempotent_minimal_and_rejects_conflict (test_telemetry.TelemetryTests.test_initialize_is_idempotent_minimal_and_rejects_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/azureuser/source/ama-wt/issue-2828-live-20261204T114027Z/src/core/tests/test_telemetry.py", line 61, in test_initialize_is_idempotent_minimal_and_rejects_conflict
+    with (
+  File "/usr/lib/python3.12/unittest/mock.py", line 1442, in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pkgutil.py", line 528, in resolve_name
+    result = getattr(result, p)
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'opentelemetry' has no attribute 'exporter'
+
+----------------------------------------------------------------------
+Ran 535 tests in 255.955s
+
+FAILED (errors=2)

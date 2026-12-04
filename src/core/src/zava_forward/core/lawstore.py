@@ -479,6 +479,18 @@ class LawStore:
             raise KeyError(pid)
         return self._source(found[0])
 
+    def _provisions(self, pids):
+        """One query for many provisions (same columns as _provision), keyed by id."""
+        if not pids:
+            return {}
+        marks = ",".join("?" * len(pids))
+        rows = self.sql.all("SELECT p.*, v.status, v.effective, v.retrieved, v.review_status, v.completeness, v.completeness_note, s.title, s.official_url, s.authority_type FROM reg_provision p JOIN reg_version v ON v.source_id=p.source_id AND v.version=p.version JOIN reg_source s ON s.id=p.source_id WHERE p.id IN (" + marks + ")", tuple(pids))
+        found = {row["id"]: self._source(row) for row in rows}
+        for pid in pids:
+            if pid not in found:
+                raise KeyError(pid)
+        return found
+
     def document(self, pid):
         """Whole saved document behind one provision id, verified against its recorded hash.
 
@@ -572,8 +584,10 @@ class LawStore:
             if source_ids is not None:
                 scope = " AND provision_id IN (SELECT id FROM reg_provision WHERE source_id IN (" + ",".join("?" * len(source_ids)) + "))"
                 params = [*words, *source_ids]
-            for r in self.sql.all(self.sql.limited(f"SELECT provision_id, SUM(hits) score FROM reg_index WHERE term IN ({marks}){scope} GROUP BY provision_id ORDER BY score DESC, provision_id"), (*params, limit)):
-                p = self._provision(r["provision_id"])
+            ranked = self.sql.all(self.sql.limited(f"SELECT provision_id, SUM(hits) score FROM reg_index WHERE term IN ({marks}){scope} GROUP BY provision_id ORDER BY score DESC, provision_id"), (*params, limit))
+            by_id = self._provisions([r["provision_id"] for r in ranked])
+            for r in ranked:
+                p = dict(by_id[r["provision_id"]])
                 p["text"] = p["text"][:400]
                 p["score"] = r["score"]
                 results.append(p)

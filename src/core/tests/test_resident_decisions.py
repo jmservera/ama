@@ -36,6 +36,14 @@ from zava_forward.core.store import ConflictError, GateError, Store
 MEASURES = ("Loft insulation", "Cavity wall")
 
 
+class ResidentDecisionLineOnce(unittest.TestCase):
+    def test_many_unanswered_measures_give_one_line(self) -> None:
+        case = dict(measures=["Loft insulation", "Heat pump", "Windows"])
+        why = resident_decisions._resident_decision_gate(case, now="2026-12-04T10:00:00+00:00")
+        self.assertEqual(len(why), 1, why)
+        self.assertTrue(why[0].startswith("Resident decision or authority needs confirmation"))
+
+
 class PriorityCorrectionQuery(unittest.TestCase):
     def test_writer_decodes_only_corrections_from_60000_generated_case_bodies(self) -> None:
         with sqlite3.connect(":memory:") as db:

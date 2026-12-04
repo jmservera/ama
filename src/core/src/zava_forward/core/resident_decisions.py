@@ -1559,8 +1559,11 @@ def _resident_decision_gate(c, bindings=None, *, now=None):
                 if not exc_check["permitted"]:
                     raise ValueError("A current supplied resident acceptance is needed.")
         except ValueError:
-            why.append("Resident decision or authority needs confirmation. Owner: Resident Liaison Officer. "
-                       "Next action: review the affected measure's current scope, supplied answer and authority.")
+            # One line per case: every affected measure shares the same owner and next action.
+            line = ("Resident decision or authority needs confirmation. Owner: Resident Liaison Officer. "
+                    "Next action: review the affected measure's current scope, supplied answer and authority.")
+            if line not in why:
+                why.append(line)
     return why
 
 

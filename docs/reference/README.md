@@ -103,6 +103,10 @@ its [evidence note](./research/issue-2781-live-2026-12-03.md) and the
 [live cohort read note](./research/2026-12-03-issue-2781-cohort-live.md)
 records the sensor cohort misread and fix.
 
+The [issue 2828 live note](./research/issue-2828-live-2026-12-04.md) records
+the failing Awaab's Law answer, the retrieval and fallback fixes, and a
+per-criterion proven or unproven table.
+
 The [live receiver hang note](./research/2026-12-04-issue-2201-live-receiver-hang.md)
 (issue 2201) records the receiver hang, lock and collation causes and fixes.
 

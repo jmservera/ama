@@ -67,6 +67,7 @@ from zava_forward.core.chat_isolation import (
 from zava_forward.core.chat_privacy import MEMORY_LIMIT, MEMORY_MAX, redact
 from zava_forward.core.chat_routing import AGENT_NAMES, route_question
 from zava_forward.core.chatthreads import MAX_CONTENT, MAX_EVIDENCE, ChatNotFound, user_key
+from zava_forward.core.law_answer import HELD_LAW_ANSWER, law_rules_answer
 from zava_forward.core.mssqlstore import is_write_lock_busy
 from zava_forward.core.reference_grounding import (
     INSTRUCTIONS as REFERENCE_INSTRUCTIONS,
@@ -78,6 +79,7 @@ from zava_forward.core.reference_grounding import (
     ReferenceProvider,
     attach_snapshot,
     citation_sources,
+    law_requirements_question,
     visible_notice,
 )
 from zava_forward.core.regulatory_output_guard import GuardTelemetry, inspect_regulatory_output
@@ -200,6 +202,17 @@ REFERENCE_REPLY_INSTRUCTIONS = (
     "Return only the JSON object, with no code fence or text around it. "
     'For abstention return only {"answer":"","citations":[]}.'
 )
+LAW_INSTRUCTION = (
+    " The question asks what a law requires. State every timescale that the supplied "
+    "excerpts give (hours or working days), each with the citation of the excerpt that "
+    "states it, using the number and unit exactly as written. Do not say the sources are "
+    "silent on a timescale that an excerpt states."
+)
+LAW_RULES_NOTE = (
+    "This answer quotes the stored provisions only. No generative AI model wrote it and "
+    "the generative draft, if any, was not shown. No record was changed. A person decides "
+    "next steps."
+)
 SOURCES_UNCHECKED_NOTE = (
     "Sources could not be fully checked. Treat this as a draft and confirm it against the "
     "case record. No record was changed. A person decides next steps."
@@ -247,6 +260,10 @@ SOURCE_LABELS = {
     "withheld-unsupported": (
         "Withheld: cited sources did not support a stated status or figure (no record changed)"
     ),
+    "reference-rules": (
+        "Deterministic answer quoted from stored reference provisions (not generative AI; "
+        "no record changed)"
+    ),
     "decision-gap-check": (
         "Microsoft Decision model gap check (unapproved; probabilities are proposals for a person; "
         "check the linked documents; no record changed)"
@@ -258,6 +275,7 @@ SOURCE_LABELS = {
 ANSWER_ORIGINS = {
     "decision-rules": "decision_rule",
     "decision-rules-fallback": "decision_rule",
+    "reference-rules": "decision_rule",
     "generative-grounded": "generative_model",
     "decision-gap-check": "decision_model",
     "withheld": "withheld",
@@ -1649,6 +1667,7 @@ class ChatPanel:
         guard_violations: tuple[str, ...] = ()
         reply_chars = 0
         unanswered: list[str] = []
+        law_question = law_requirements_question(masked)
         rules_first = bool(
             case_id
             and sources
@@ -1723,6 +1742,8 @@ class ChatPanel:
             case_system = SYSTEM
             if reference_bundle is not None:
                 system += " " + REFERENCE_INSTRUCTIONS
+                if law_question:
+                    system += LAW_INSTRUCTION
                 if isinstance(skill, str):
                     system += REFERENCE_REPLY_INSTRUCTIONS
             if isinstance(skill, str):
@@ -1756,6 +1777,8 @@ class ChatPanel:
                 base = SYSTEM
                 if reference_bundle is not None:
                     base += " " + REFERENCE_INSTRUCTIONS + REFERENCE_REPLY_INSTRUCTIONS
+                    if law_question:
+                        base += LAW_INSTRUCTION
                 return (
                     f"{base} Selected advisory skill: {agent}. "
                     f"Purpose: {REGISTRY[agent]['purpose']}. {BOUNDARY} {SUB_AGENT_NOTE}"
@@ -2047,14 +2070,56 @@ class ChatPanel:
             or receipt.get("withhold_reason") in {"regulatory-output-guard"}
             or (receipt.get("withhold_reason") == "reference-contract" and output_capped)
         )
-        if case_id and receipt["model_calls"] and (kind == "abstain" or ungrounded):
+        law_handled = False
+        if (
+            law_question
+            and not over_limit
+            and len(masked) <= MAX_QUESTION_CHARS
+            and (kind in ("fallback", "abstain") or ungrounded)
+        ):
+            # A law question is answered from the stored provisions, never from case-card text.
+            law_skill = skill if isinstance(skill, str) and skill in REFERENCE_TOPICS else GENERAL
+            law_bundle = None
+            if self.references is not None:
+                try:
+                    law_bundle = self.references(law_skill, masked)
+                except Exception:  # noqa: BLE001 - any read failure takes the unavailable answer
+                    logging.getLogger(__name__).warning("Law answer reference read failed")
+            built = law_rules_answer(law_bundle) if law_bundle else None
+            law_outcome = str(receipt.get("provider_outcome"))
+            held_note = {
+                "ai-suspended": SUSPENDED_NOTE,
+                "allowance-used": ALLOWANCE_NOTE,
+                "spend-held": SPEND_HELD_NOTE + hold_note,
+            }.get(law_outcome)
+            if built and law_bundle:
+                body, cites = built
+                texts = citation_sources(law_bundle)
+                sources = {k: texts[k] for k in [*cites, "reference/status"] if k in texts}
+                ref_hashes.update(
+                    {f"reference/{s['id']}": s["content_hash"] for s in law_bundle["sources"]}
+                )
+                text = visible_notice(f"{body}\n{held_note or LAW_RULES_NOTE}", cites)
+                kind, model_name, source = "answer", "workflow-only", "reference-rules"
+                cites = [*cites, "reference/status"]
+            else:
+                kind, cites = "fallback", []
+                text = HELD_LAW_ANSWER + (f" {held_note}" if held_note else "")
+            law_handled = True
+        if (
+            not law_handled
+            and case_id
+            and receipt["model_calls"]
+            and (kind == "abstain" or ungrounded)
+        ):
             rules = self._rules_answer(user, case_id, masked, skill)
             if rules:
                 body, cites, sources = rules
                 kind, text = "answer", body + "\n" + FALLBACK_NOTE
                 model_name, source = "workflow-only", "decision-rules-fallback"
         if (
-            kind == "fallback"
+            not law_handled
+            and kind == "fallback"
             and text.removesuffix(hold_note)
             in (FALLBACK, SUSPENDED_FALLBACK, ALLOWANCE_FALLBACK, SPEND_HELD_FALLBACK)
             and case_id
@@ -2077,7 +2142,13 @@ class ChatPanel:
                     for key, value in {**grounded, **WORKFLOW_RULES}.items()
                     if key in cites
                 }
-        if kind == "answer" and model_name == "workflow-only" and case_id and cites:
+        if (
+            not law_handled
+            and kind == "answer"
+            and model_name == "workflow-only"
+            and case_id
+            and cites
+        ):
             text, cites, sources, grounded = self._ground_rules(skill, text, cites, sources)
             ref_hashes.update(grounded)
         if kind == "answer" and references_omitted:
