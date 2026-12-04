@@ -1,0 +1,182 @@
+[
+ {
+  "round": 0,
+  "case": "ZF-2025-0331",
+  "status": 200,
+  "seconds": 0.25
+ },
+ {
+  "round": 0,
+  "case": "ZF-2025-0150",
+  "status": 200,
+  "seconds": 0.15
+ },
+ {
+  "round": 0,
+  "case": "ZF-2025-0032",
+  "status": 200,
+  "seconds": 0.23
+ },
+ {
+  "round": 0,
+  "case": "ZF-2025-0389",
+  "status": 200,
+  "seconds": 0.16
+ },
+ {
+  "round": 0,
+  "case": "ZF-2025-0340",
+  "status": 200,
+  "seconds": 0.21
+ },
+ {
+  "round": 1,
+  "case": "ZF-2025-0331",
+  "status": 200,
+  "seconds": 0.13
+ },
+ {
+  "round": 1,
+  "case": "ZF-2025-0150",
+  "status": 200,
+  "seconds": 0.13
+ },
+ {
+  "round": 1,
+  "case": "ZF-2025-0032",
+  "status": 200,
+  "seconds": 0.16
+ },
+ {
+  "round": 1,
+  "case": "ZF-2025-0389",
+  "status": 200,
+  "seconds": 0.2
+ },
+ {
+  "round": 1,
+  "case": "ZF-2025-0340",
+  "status": 200,
+  "seconds": 0.17
+ },
+ {
+  "round": 2,
+  "case": "ZF-2025-0331",
+  "status": 200,
+  "seconds": 0.13
+ },
+ {
+  "round": 2,
+  "case": "ZF-2025-0150",
+  "status": 200,
+  "seconds": 0.21
+ },
+ {
+  "round": 2,
+  "case": "ZF-2025-0032",
+  "status": 200,
+  "seconds": 0.18
+ },
+ {
+  "round": 2,
+  "case": "ZF-2025-0389",
+  "status": 200,
+  "seconds": 0.21
+ },
+ {
+  "round": 2,
+  "case": "ZF-2025-0340",
+  "status": 200,
+  "seconds": 0.17
+ },
+ {
+  "round": 3,
+  "case": "ZF-2025-0331",
+  "status": 200,
+  "seconds": 0.13
+ },
+ {
+  "round": 3,
+  "case": "ZF-2025-0150",
+  "status": 200,
+  "seconds": 0.18
+ },
+ {
+  "round": 3,
+  "case": "ZF-2025-0032",
+  "status": 200,
+  "seconds": 0.16
+ },
+ {
+  "round": 3,
+  "case": "ZF-2025-0389",
+  "status": 200,
+  "seconds": 0.18
+ },
+ {
+  "round": 3,
+  "case": "ZF-2025-0340",
+  "status": 200,
+  "seconds": 0.15
+ },
+ {
+  "round": 4,
+  "case": "ZF-2025-0331",
+  "status": 200,
+  "seconds": 0.15
+ },
+ {
+  "round": 4,
+  "case": "ZF-2025-0150",
+  "status": 200,
+  "seconds": 0.15
+ },
+ {
+  "round": 4,
+  "case": "ZF-2025-0032",
+  "status": 200,
+  "seconds": 0.22
+ },
+ {
+  "round": 4,
+  "case": "ZF-2025-0389",
+  "status": 200,
+  "seconds": 0.15
+ },
+ {
+  "round": 4,
+  "case": "ZF-2025-0340",
+  "status": 200,
+  "seconds": 0.18
+ },
+ {
+  "round": 5,
+  "case": "ZF-2025-0331",
+  "status": 200,
+  "seconds": 0.15
+ },
+ {
+  "round": 5,
+  "case": "ZF-2025-0150",
+  "status": 200,
+  "seconds": 0.18
+ },
+ {
+  "round": 5,
+  "case": "ZF-2025-0032",
+  "status": 200,
+  "seconds": 0.24
+ },
+ {
+  "round": 5,
+  "case": "ZF-2025-0389",
+  "status": 200,
+  "seconds": 0.18
+ },
+ {
+  "round": 5,
+  "case": "ZF-2025-0340",
+  "status": 200,
+  "seconds": 0.27
+ }
+]

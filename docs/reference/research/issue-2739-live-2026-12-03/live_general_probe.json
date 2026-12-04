@@ -1,0 +1,61 @@
+{
+ "questions": [
+  {
+   "key": "general-1",
+   "question": "Tell me what you can help with",
+   "routing_line": "Handled by the General agent. No specialist agent matches this question, so the general agent answers it.",
+   "attempts": 1
+  },
+  {
+   "key": "general-2",
+   "question": "How should I word a polite reminder about a missed appointment?",
+   "routing_line": "Routed to the Works and resident coordination agent. The question is about appointments and updates for residents.",
+   "attempts": 1
+  }
+ ],
+ "chat_http": [
+  {
+   "path": "api/chat/threads",
+   "status": 200,
+   "error_body": ""
+  },
+  {
+   "path": "api/chat/threads/<id>/ask",
+   "status": 200,
+   "error_body": ""
+  },
+  {
+   "path": "api/chat/threads/<id>/ask",
+   "status": 200,
+   "error_body": ""
+  }
+ ],
+ "start_utc": "2026-12-03T09:49:46.829614",
+ "title": "My cases today | Zava Forward",
+ "selects": [
+  {
+   "label": "Agent skill",
+   "options": [
+    "General work help"
+   ]
+  }
+ ],
+ "api_chat_skills": {
+  "status": 200,
+  "ids": [
+   "stock-prioritisation",
+   "assessment-preparation",
+   "funding-evidence",
+   "works-resident-coordination",
+   "quality-evidence"
+  ]
+ },
+ "api_assistants_status": 200,
+ "retries_after_500": 0,
+ "send_wait_s": {
+  "general-1": 0.0,
+  "general-2": 0.0
+ },
+ "log_text": "You\n\nTell me what you can help with\n\nAssistant\nOutcome: answer\nHandled by the General agent. No specialist agent matches this question, so the general agent answers it.\nAnswer origin: Generative model suggestion (unapproved; check cited sources; no record changed)\n\nI can assist with explaining and drafting guidance related to legal regulations, government policies, data protection, assessment preparation, funding and evidence gathering, quality review, stock prioritisation, record visibility, and resident coordination. However, I cannot approve, decide, or make changes to records or resident consent.\n\nNo case or home record is visible in this chat. Open a case for record questions.\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.\nReference availability: reference-only.\nMissing reference evidence: Some reference matches were excluded by source or size controls.\n\nOpen a case for record questions to access specific case or home records.\n\nSkill: general. Model calls: 1. Tokens: 2851. Outcome: answer. Cost: Unknown. Questions in this conversation: 1 of 100. Grounded on reference documents: [email]#0019, [email]#0027, [email]#0180. Content hashes: 2d3297e34e93, 934438096ae6, bccee3cdb693. Source: generative AI model (azure-openai) grounded on case rules and records. AI-generated content may be incorrect. Check the sources.\nSources (9)\nYou\n\nHow should I word a polite reminder about a missed appointment?\n\nAssistant\nOutcome: answer\nRouted to the Works and resident coordination agent. The question is about appointments and updates for residents.\nAnswer origin: Generative model suggestion (unapproved; check cited sources; no record changed)\n\nA polite reminder about a missed appointment can be worded as follows: \"Dear [Resident's Name], we noticed that you were unable to attend your scheduled appointment on [date]. Please let us know if you would like to reschedule or if there is any way we can assist you. We look forward to hearing from you. Kind regards, [Your Name/Team].\" Ensure the tone remains courteous and supportive, emphasizing availability to assist and reschedule if needed.\n\nNo case or home record is visible in this chat. Open a case for record questions.\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.\nReference availability: reference-only.\n\nReview the resident's preferred contact method and reschedule options, and send the reminder accordingly.\n\nSkill: works-resident-coordination. Model calls: 1. Tokens: 1728. Outcome: answer. Cost: Unknown. Questions in this conversation: 2 of 100. Source: generative AI model (azure-openai) grounded on case rules and records. AI-generated content may be incorrect. Check the sources.\nSources (4)",
+ "end_utc": "2026-12-03T09:51:10.228102"
+}

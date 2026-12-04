@@ -1,0 +1,12 @@
+Name                                      TableName      Failed    N
+----------------------------------------  -------------  --------  ---
+invoke_agent employee-assistant           PrimaryResult  0         103
+invoke_agent general                      PrimaryResult  0         94
+chat                                      PrimaryResult  0         26
+invoke_agent briefing                     PrimaryResult  0         13
+invoke_agent funding-evidence             PrimaryResult  0         5
+invoke_agent quality-evidence             PrimaryResult  0         2
+invoke_agent message                      PrimaryResult  0         2
+invoke_agent works-resident-coordination  PrimaryResult  0         2
+invoke_agent assessment-preparation       PrimaryResult  0         1
+invoke_agent stock-prioritisation         PrimaryResult  0         1

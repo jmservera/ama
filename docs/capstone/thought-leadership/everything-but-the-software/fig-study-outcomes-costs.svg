@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="980" viewBox="0 0 960 980" data-source-sha256="98c1ddcc3f9f52928c7227689bb25c2083dd142aa6d95375e24a5e6f04cabc91" data-final-width-cm="16" data-min-font-size="16" style="font-family: Georgia, 'Times New Roman', serif; background: #ffffff;">
+<rect width="960" height="980" fill="#ffffff"/>
+<text x="230" y="25" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">(a) P10 coverage contrasts (95% CI)</text>
+<rect x="215" y="54" width="215" height="340" fill="#fafafa" stroke="#d0d7de"/>
+<line x1="226.94444444444443" y1="54" x2="226.94444444444443" y2="394" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="226.94444444444443" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">-3</text>
+<line x1="271.7361111111111" y1="54" x2="271.7361111111111" y2="394" stroke="#333333" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="271.7361111111111" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">0</text>
+<line x1="316.52777777777777" y1="54" x2="316.52777777777777" y2="394" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="316.52777777777777" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">+3</text>
+<line x1="361.31944444444446" y1="54" x2="361.31944444444446" y2="394" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="361.31944444444446" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">+6</text>
+<line x1="421.0416666666667" y1="54" x2="421.0416666666667" y2="394" stroke="#b8332a" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="421.0416666666667" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">+10</text>
+<text x="416.0416666666667" y="73" text-anchor="end" font-size="16" font-weight="bold" fill="#b8332a">Target +10 pp</text>
+<text x="207" y="99" text-anchor="end" font-size="16" font-weight="bold" fill="#222222">Pooled B - D (primary)</text>
+<g data-model="pooled" data-contrast="B-D">
+<line x1="273.2291666666667" y1="94" x2="304.95211805555556" y2="94" stroke="#1b5e20" stroke-width="2.2"/>
+<line x1="273.2291666666667" y1="90" x2="273.2291666666667" y2="98" stroke="#1b5e20" stroke-width="1.4"/>
+<line x1="304.95211805555556" y1="90" x2="304.95211805555556" y2="98" stroke="#1b5e20" stroke-width="1.4"/>
+<circle cx="289.46465277777776" cy="94" r="3.5" fill="#1b5e20"/></g>
+<text x="207" y="126" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Pooled B - A</text>
+<g data-model="pooled" data-contrast="B-A">
+<line x1="276.5885416666667" y1="121" x2="308.31149305555556" y2="121" stroke="#1b5e20" stroke-width="1.6"/>
+<line x1="276.5885416666667" y1="117" x2="276.5885416666667" y2="125" stroke="#1b5e20" stroke-width="1.4"/>
+<line x1="308.31149305555556" y1="117" x2="308.31149305555556" y2="125" stroke="#1b5e20" stroke-width="1.4"/>
+<circle cx="292.8225347222222" cy="121" r="2.8" fill="#1b5e20"/></g>
+<text x="207" y="153" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Pooled B - C</text>
+<g data-model="pooled" data-contrast="B-C">
+<line x1="265.01885416666664" y1="148" x2="297.8615972222222" y2="148" stroke="#5c2d91" stroke-width="1.6"/>
+<line x1="265.01885416666664" y1="144" x2="265.01885416666664" y2="152" stroke="#5c2d91" stroke-width="1.4"/>
+<line x1="297.8615972222222" y1="144" x2="297.8615972222222" y2="152" stroke="#5c2d91" stroke-width="1.4"/>
+<circle cx="281.62611111111113" cy="148" r="2.8" fill="#5c2d91"/></g>
+<text x="207" y="180" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Pooled E - B</text>
+<g data-model="pooled" data-contrast="E-B">
+<line x1="255.68725694444444" y1="175" x2="288.718125" y2="175" stroke="#00695c" stroke-width="1.6"/>
+<line x1="255.68725694444444" y1="171" x2="255.68725694444444" y2="179" stroke="#00695c" stroke-width="1.4"/>
+<line x1="288.718125" y1="171" x2="288.718125" y2="179" stroke="#00695c" stroke-width="1.4"/>
+<circle cx="272.29600694444446" cy="175" r="2.8" fill="#00695c"/></g>
+<line x1="215" y1="188" x2="430" y2="188" stroke="#d0d7de" stroke-width="0.8"/>
+<text x="207" y="207" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Sonnet B - D</text>
+<g data-model="claude-sonnet-5.5" data-contrast="B-D">
+<line x1="269.49652777777777" y1="202" x2="282.9325347222222" y2="202" stroke="#1f4e79" stroke-width="1.6"/>
+<line x1="269.49652777777777" y1="198" x2="269.49652777777777" y2="206" stroke="#1f4e79" stroke-width="1.4"/>
+<line x1="282.9325347222222" y1="198" x2="282.9325347222222" y2="206" stroke="#1f4e79" stroke-width="1.4"/>
+<circle cx="275.65538194444446" cy="202" r="2.8" fill="#1f4e79"/></g>
+<text x="207" y="234" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Sonnet B - A</text>
+<g data-model="claude-sonnet-5.5" data-contrast="B-A">
+<line x1="268.93663194444446" y1="229" x2="282.3726388888889" y2="229" stroke="#1f4e79" stroke-width="1.6"/>
+<line x1="268.93663194444446" y1="225" x2="268.93663194444446" y2="233" stroke="#1f4e79" stroke-width="1.4"/>
+<line x1="282.3726388888889" y1="225" x2="282.3726388888889" y2="233" stroke="#1f4e79" stroke-width="1.4"/>
+<circle cx="275.0954861111111" cy="229" r="2.8" fill="#1f4e79"/></g>
+<line x1="215" y1="242" x2="430" y2="242" stroke="#d0d7de" stroke-width="0.8"/>
+<text x="207" y="261" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Gemini B - D</text>
+<g data-model="gemini-4-argon" data-contrast="B-D">
+<line x1="269.49652777777777" y1="256" x2="279.5731597222222" y2="256" stroke="#8a5a00" stroke-width="1.6"/>
+<line x1="269.49652777777777" y1="252" x2="269.49652777777777" y2="260" stroke="#8a5a00" stroke-width="1.4"/>
+<line x1="279.5731597222222" y1="252" x2="279.5731597222222" y2="260" stroke="#8a5a00" stroke-width="1.4"/>
+<circle cx="273.97569444444446" cy="256" r="2.8" fill="#8a5a00"/></g>
+<text x="207" y="288" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Gemini B - A</text>
+<g data-model="gemini-4-argon" data-contrast="B-A">
+<line x1="270.61631944444446" y1="283" x2="284.0523263888889" y2="283" stroke="#8a5a00" stroke-width="1.6"/>
+<line x1="270.61631944444446" y1="279" x2="270.61631944444446" y2="287" stroke="#8a5a00" stroke-width="1.4"/>
+<line x1="284.0523263888889" y1="279" x2="284.0523263888889" y2="287" stroke="#8a5a00" stroke-width="1.4"/>
+<circle cx="276.7751736111111" cy="283" r="2.8" fill="#8a5a00"/></g>
+<line x1="215" y1="296" x2="430" y2="296" stroke="#d0d7de" stroke-width="0.8"/>
+<text x="207" y="315" text-anchor="end" font-size="16" font-weight="bold" fill="#222222">GPT 6.1 B - D</text>
+<g data-model="gpt-6.1-sol" data-contrast="B-D">
+<line x1="271.7361111111111" y1="310" x2="365.78666666666663" y2="310" stroke="#b8332a" stroke-width="2.2"/>
+<line x1="271.7361111111111" y1="306" x2="271.7361111111111" y2="314" stroke="#b8332a" stroke-width="1.4"/>
+<line x1="365.78666666666663" y1="306" x2="365.78666666666663" y2="314" stroke="#b8332a" stroke-width="1.4"/>
+<circle cx="318.76138888888886" cy="310" r="3.5" fill="#b8332a"/></g>
+<text x="207" y="342" text-anchor="end" font-size="16" font-weight="bold" fill="#222222">GPT 6.1 B - A</text>
+<g data-model="gpt-6.1-sol" data-contrast="B-A">
+<line x1="279.5731597222222" y1="337" x2="373.62371527777776" y2="337" stroke="#b8332a" stroke-width="2.2"/>
+<line x1="279.5731597222222" y1="333" x2="279.5731597222222" y2="341" stroke="#b8332a" stroke-width="1.4"/>
+<line x1="373.62371527777776" y1="333" x2="373.62371527777776" y2="341" stroke="#b8332a" stroke-width="1.4"/>
+<circle cx="326.5984375" cy="337" r="3.5" fill="#b8332a"/></g>
+<text x="207" y="369" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">GPT 6.1 B - C</text>
+<g data-model="gpt-6.1-sol" data-contrast="B-C">
+<line x1="256.0605208333333" y1="364" x2="350.1110763888889" y2="364" stroke="#b8332a" stroke-width="1.6"/>
+<line x1="256.0605208333333" y1="360" x2="256.0605208333333" y2="368" stroke="#b8332a" stroke-width="1.4"/>
+<line x1="350.1110763888889" y1="360" x2="350.1110763888889" y2="368" stroke="#b8332a" stroke-width="1.4"/>
+<circle cx="303.0857986111111" cy="364" r="2.8" fill="#b8332a"/></g>
+<text x="230" y="444" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">Difference in P10 pass rate</text>
+<text x="230" y="466" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">(percentage points)</text>
+<text x="230" y="488" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">Right of 0 favors first arm; +10 is the target</text>
+<text x="230" y="510" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">CI includes 0: direction uncertain</text>
+<text x="745" y="25" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">(b) CR1 adaptation outcomes (21/cell)</text>
+<rect x="590" y="54" width="340" height="340" fill="#fafafa" stroke="#d0d7de"/>
+<line x1="590" y1="54" x2="590" y2="394" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="590" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">0</text>
+<line x1="670.952380952381" y1="54" x2="670.952380952381" y2="394" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="670.952380952381" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">5</text>
+<line x1="751.9047619047619" y1="54" x2="751.9047619047619" y2="394" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="751.9047619047619" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">10</text>
+<line x1="832.8571428571429" y1="54" x2="832.8571428571429" y2="394" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="832.8571428571429" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">15</text>
+<line x1="930" y1="54" x2="930" y2="394" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="930" y="418" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">21</text>
+<text x="582" y="74" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Sonnet A</text>
+<g data-model="claude-sonnet-5.5" data-arm="A" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="60.5" width="340" height="17" fill="#2e7d32"/>
+<text x="760" y="74" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">21</text>
+</g>
+<text x="582" y="96.5" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Sonnet B</text>
+<g data-model="claude-sonnet-5.5" data-arm="B" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="83" width="340" height="17" fill="#2e7d32"/>
+<text x="760" y="96.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">21</text>
+</g>
+<text x="582" y="119" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Sonnet C</text>
+<g data-model="claude-sonnet-5.5" data-arm="C" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="105.5" width="340" height="17" fill="#2e7d32"/>
+<text x="760" y="119" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">21</text>
+</g>
+<text x="582" y="141.5" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Sonnet D</text>
+<g data-model="claude-sonnet-5.5" data-arm="D" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="128" width="323.8095238095238" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="913.8095238095239" y="128" width="16.19047619047619" height="17" fill="#d9534f"/>
+<text x="751.9047619047619" y="141.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">20</text>
+</g>
+<text x="582" y="164" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Sonnet E</text>
+<g data-model="claude-sonnet-5.5" data-arm="E" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="150.5" width="323.8095238095238" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="913.8095238095239" y="150.5" width="16.19047619047619" height="17" fill="#d9534f"/>
+<text x="751.9047619047619" y="164" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">20</text>
+</g>
+<line x1="505" y1="170.5" x2="930" y2="170.5" stroke="#c8d1d9" stroke-width="0.8"/>
+<text x="582" y="186.5" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Gemini A</text>
+<g data-model="gemini-4-argon" data-arm="A" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="173" width="97.14285714285714" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="687.1428571428571" y="173" width="242.85714285714286" height="17" fill="#d9534f"/>
+<text x="638.5714285714286" y="186.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">6</text>
+</g>
+<text x="582" y="209" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Gemini B</text>
+<g data-model="gemini-4-argon" data-arm="B" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="195.5" width="129.52380952380952" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="719.5238095238095" y="195.5" width="210.47619047619048" height="17" fill="#d9534f"/>
+<text x="654.7619047619048" y="209" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">8</text>
+</g>
+<text x="582" y="231.5" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Gemini C</text>
+<g data-model="gemini-4-argon" data-arm="C" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="218" width="259.04761904761904" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="849.047619047619" y="218" width="80.95238095238095" height="17" fill="#d9534f"/>
+<text x="719.5238095238095" y="231.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">16</text>
+</g>
+<text x="582" y="254" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Gemini D</text>
+<g data-model="gemini-4-argon" data-arm="D" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="240.5" width="113.33333333333333" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="703.3333333333334" y="240.5" width="226.66666666666666" height="17" fill="#d9534f"/>
+<text x="646.6666666666666" y="254" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">7</text>
+</g>
+<text x="582" y="276.5" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">Gemini E</text>
+<g data-model="gemini-4-argon" data-arm="E" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="263" width="178.0952380952381" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="768.0952380952381" y="263" width="161.9047619047619" height="17" fill="#d9534f"/>
+<text x="679.047619047619" y="276.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">11</text>
+</g>
+<line x1="505" y1="283" x2="930" y2="283" stroke="#c8d1d9" stroke-width="0.8"/>
+<text x="582" y="299" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">GPT 6.1 A</text>
+<g data-model="gpt-6.1-sol" data-arm="A" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="285.5" width="307.61904761904765" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="897.6190476190477" y="285.5" width="32.38095238095238" height="17" fill="#d9534f"/>
+<text x="743.8095238095239" y="299" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">19</text>
+</g>
+<text x="582" y="321.5" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">GPT 6.1 B</text>
+<g data-model="gpt-6.1-sol" data-arm="B" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="308" width="275.23809523809524" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="865.2380952380952" y="308" width="48.57142857142857" height="17" fill="#d9534f"/>
+<rect data-outcome="cr1_missing" x="913.8095238095239" y="308" width="16.19047619047619" height="17" fill="#7f8c8d"/>
+<text x="727.6190476190476" y="321.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">17</text>
+</g>
+<text x="582" y="344" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">GPT 6.1 C</text>
+<g data-model="gpt-6.1-sol" data-arm="C" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="330.5" width="275.23809523809524" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="865.2380952380952" y="330.5" width="48.57142857142857" height="17" fill="#d9534f"/>
+<rect data-outcome="cr1_missing" x="913.8095238095239" y="330.5" width="16.19047619047619" height="17" fill="#7f8c8d"/>
+<text x="727.6190476190476" y="344" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">17</text>
+</g>
+<text x="582" y="366.5" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">GPT 6.1 D</text>
+<g data-model="gpt-6.1-sol" data-arm="D" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="353" width="307.61904761904765" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="897.6190476190477" y="353" width="32.38095238095238" height="17" fill="#d9534f"/>
+<text x="743.8095238095239" y="366.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">19</text>
+</g>
+<text x="582" y="389" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">GPT 6.1 E</text>
+<g data-model="gpt-6.1-sol" data-arm="E" data-metric="cr1">
+<rect data-outcome="cr1_pass" x="590" y="375.5" width="323.8095238095238" height="17" fill="#2e7d32"/>
+<rect data-outcome="cr1_fail" x="913.8095238095239" y="375.5" width="16.19047619047619" height="17" fill="#d9534f"/>
+<text x="751.9047619047619" y="389" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">20</text>
+</g>
+<rect x="590" y="432" width="17" height="17" fill="#2e7d32"/>
+<text x="614" y="446" text-anchor="start" font-size="16" font-weight="normal" fill="#222222">Pass</text>
+<rect x="690" y="432" width="17" height="17" fill="#d9534f"/>
+<text x="714" y="446" text-anchor="start" font-size="16" font-weight="normal" fill="#222222">Fail</text>
+<rect x="780" y="432" width="17" height="17" fill="#7f8c8d"/>
+<text x="804" y="446" text-anchor="start" font-size="16" font-weight="normal" fill="#222222">Unknown</text>
+<text x="745" y="468" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">More passes is better; grey is unknown</text>
+<text x="745" y="490" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">Read alongside P10 feature completeness</text>
+<text x="480" y="540" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">(c) P10 coverage vs settled delivery credits</text>
+<text x="210" y="570" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">Claude Sonnet 5.5</text>
+<rect x="85" y="600" width="250" height="200" fill="#fafafa" stroke="#d0d7de"/>
+<line x1="97.93103448275862" y1="600" x2="97.93103448275862" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="97.93103448275862" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">50</text>
+<line x1="141.0344827586207" y1="600" x2="141.0344827586207" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="141.0344827586207" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">100</text>
+<line x1="184.13793103448276" y1="600" x2="184.13793103448276" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="184.13793103448276" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">150</text>
+<line x1="227.24137931034483" y1="600" x2="227.24137931034483" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="227.24137931034483" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">200</text>
+<line x1="270.3448275862069" y1="600" x2="270.3448275862069" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="270.3448275862069" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">250</text>
+<line x1="313.44827586206895" y1="600" x2="313.44827586206895" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="313.44827586206895" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">300</text>
+<line x1="85" y1="789.89898989899" x2="335" y2="789.89898989899" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="77" y="794.89898989899" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">91%</text>
+<line x1="85" y1="749.4949494949495" x2="335" y2="749.4949494949495" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="77" y="754.4949494949495" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">93%</text>
+<line x1="85" y1="709.0909090909091" x2="335" y2="709.0909090909091" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="77" y="714.0909090909091" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">95%</text>
+<line x1="85" y1="668.6868686868687" x2="335" y2="668.6868686868687" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="77" y="673.6868686868687" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">97%</text>
+<line x1="85" y1="628.2828282828283" x2="335" y2="628.2828282828283" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="77" y="633.2828282828283" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">99%</text>
+<line x1="85" y1="608.0808080808081" x2="335" y2="608.0808080808081" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="77" y="613.0808080808081" text-anchor="end" font-size="16" font-weight="normal" fill="#222222">100%</text>
+<text x="19" y="700" text-anchor="middle" font-size="17" font-weight="bold" fill="#222222" transform="rotate(-90 19 700)">P10 hidden pass rate (%)</text>
+<line x1="101.82758620689656" y1="619.3939393939395" x2="95.82758620689656" y2="646.3939393939395" stroke="#b8332a" stroke-width="0.8"/>
+<circle data-model="claude-sonnet-5.5" data-arm="A" data-metric="cost-coverage" cx="101.82758620689656" cy="619.3939393939395" r="4" fill="#b8332a" stroke="#ffffff"/>
+<text x="93.82758620689656" y="651.3939393939395" text-anchor="end" font-size="18" font-weight="bold" fill="#b8332a">A</text>
+<line x1="153.98275862068965" y1="614.949494949495" x2="177.98275862068965" y2="592.949494949495" stroke="#1b5e20" stroke-width="0.8"/>
+<circle data-model="claude-sonnet-5.5" data-arm="B" data-metric="cost-coverage" cx="153.98275862068965" cy="614.949494949495" r="4" fill="#1b5e20" stroke="#ffffff"/>
+<text x="179.98275862068965" y="597.949494949495" text-anchor="start" font-size="18" font-weight="bold" fill="#1b5e20">B</text>
+<line x1="150.42241379310343" y1="616.3636363636363" x2="166.42241379310343" y2="641.3636363636363" stroke="#5c2d91" stroke-width="0.8"/>
+<circle data-model="claude-sonnet-5.5" data-arm="C" data-metric="cost-coverage" cx="150.42241379310343" cy="616.3636363636363" r="4" fill="#5c2d91" stroke="#ffffff"/>
+<text x="168.42241379310343" y="646.3636363636363" text-anchor="start" font-size="18" font-weight="bold" fill="#5c2d91">C</text>
+<line x1="101.12068965517241" y1="620.2020202020201" x2="121.12068965517241" y2="669.2020202020201" stroke="#b26a00" stroke-width="0.8"/>
+<circle data-model="claude-sonnet-5.5" data-arm="D" data-metric="cost-coverage" cx="101.12068965517241" cy="620.2020202020201" r="4" fill="#b26a00" stroke="#ffffff"/>
+<text x="123.12068965517241" y="674.2020202020201" text-anchor="start" font-size="18" font-weight="bold" fill="#b26a00">D</text>
+<line x1="144.56896551724137" y1="613.3333333333335" x2="126.56896551724137" y2="593.3333333333335" stroke="#00695c" stroke-width="0.8"/>
+<circle data-model="claude-sonnet-5.5" data-arm="E" data-metric="cost-coverage" cx="144.56896551724137" cy="613.3333333333335" r="4" fill="#00695c" stroke="#ffffff"/>
+<text x="124.56896551724137" y="598.3333333333335" text-anchor="end" font-size="18" font-weight="bold" fill="#00695c">E</text>
+<text x="85" y="882" text-anchor="start" font-size="16" font-weight="normal" fill="#222222">n: A[21] B[21] C[21] D[21] E[20]</text>
+<text x="510" y="570" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">Gemini 4 Argon</text>
+<rect x="385" y="600" width="250" height="200" fill="#fafafa" stroke="#d0d7de"/>
+<line x1="397.9310344827586" y1="600" x2="397.9310344827586" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="397.9310344827586" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">50</text>
+<line x1="441.0344827586207" y1="600" x2="441.0344827586207" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="441.0344827586207" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">100</text>
+<line x1="484.1379310344828" y1="600" x2="484.1379310344828" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="484.1379310344828" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">150</text>
+<line x1="527.2413793103449" y1="600" x2="527.2413793103449" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="527.2413793103449" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">200</text>
+<line x1="570.344827586207" y1="600" x2="570.344827586207" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="570.344827586207" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">250</text>
+<line x1="613.448275862069" y1="600" x2="613.448275862069" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="613.448275862069" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">300</text>
+<line x1="385" y1="789.89898989899" x2="635" y2="789.89898989899" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="385" y1="749.4949494949495" x2="635" y2="749.4949494949495" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="385" y1="709.0909090909091" x2="635" y2="709.0909090909091" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="385" y1="668.6868686868687" x2="635" y2="668.6868686868687" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="385" y1="628.2828282828283" x2="635" y2="628.2828282828283" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="385" y1="608.0808080808081" x2="635" y2="608.0808080808081" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="451.94827586206895" y1="624.6464646464646" x2="443.94827586206895" y2="651.6464646464646" stroke="#b8332a" stroke-width="0.8"/>
+<circle data-model="gemini-4-argon" data-arm="A" data-metric="cost-coverage" cx="451.94827586206895" cy="624.6464646464646" r="4" fill="#b8332a" stroke="#ffffff"/>
+<text x="441.94827586206895" y="656.6464646464646" text-anchor="end" font-size="18" font-weight="bold" fill="#b8332a">A</text>
+<line x1="572.9568965517242" y1="617.9797979797979" x2="596.9568965517242" y2="597.9797979797979" stroke="#1b5e20" stroke-width="0.8"/>
+<circle data-model="gemini-4-argon" data-arm="B" data-metric="cost-coverage" cx="572.9568965517242" cy="617.9797979797979" r="4" fill="#1b5e20" stroke="#ffffff"/>
+<text x="598.9568965517242" y="602.9797979797979" text-anchor="start" font-size="18" font-weight="bold" fill="#1b5e20">B</text>
+<line x1="561.3362068965517" y1="614.1414141414141" x2="551.3362068965517" y2="592.1414141414141" stroke="#5c2d91" stroke-width="0.8"/>
+<circle data-model="gemini-4-argon" data-arm="C" data-metric="cost-coverage" cx="561.3362068965517" cy="614.1414141414141" r="4" fill="#5c2d91" stroke="#ffffff"/>
+<text x="549.3362068965517" y="597.1414141414141" text-anchor="end" font-size="18" font-weight="bold" fill="#5c2d91">C</text>
+<line x1="455.07758620689657" y1="621.010101010101" x2="477.07758620689657" y2="670.010101010101" stroke="#b26a00" stroke-width="0.8"/>
+<circle data-model="gemini-4-argon" data-arm="D" data-metric="cost-coverage" cx="455.07758620689657" cy="621.010101010101" r="4" fill="#b26a00" stroke="#ffffff"/>
+<text x="479.07758620689657" y="675.010101010101" text-anchor="start" font-size="18" font-weight="bold" fill="#b26a00">D</text>
+<line x1="559.7068965517242" y1="617.1717171717172" x2="544.7068965517242" y2="652.1717171717172" stroke="#00695c" stroke-width="0.8"/>
+<circle data-model="gemini-4-argon" data-arm="E" data-metric="cost-coverage" cx="559.7068965517242" cy="617.1717171717172" r="4" fill="#00695c" stroke="#ffffff"/>
+<text x="542.7068965517242" y="657.1717171717172" text-anchor="end" font-size="18" font-weight="bold" fill="#00695c">E</text>
+<text x="385" y="882" text-anchor="start" font-size="16" font-weight="normal" fill="#222222">n: A[20] B[17] C[18] D[17] E[17]</text>
+<text x="810" y="570" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">GPT 6.1 Sol</text>
+<rect x="685" y="600" width="250" height="200" fill="#fafafa" stroke="#d0d7de"/>
+<line x1="697.9310344827586" y1="600" x2="697.9310344827586" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="697.9310344827586" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">50</text>
+<line x1="741.0344827586207" y1="600" x2="741.0344827586207" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="741.0344827586207" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">100</text>
+<line x1="784.1379310344828" y1="600" x2="784.1379310344828" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="784.1379310344828" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">150</text>
+<line x1="827.2413793103449" y1="600" x2="827.2413793103449" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="827.2413793103449" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">200</text>
+<line x1="870.344827586207" y1="600" x2="870.344827586207" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="870.344827586207" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">250</text>
+<line x1="913.448275862069" y1="600" x2="913.448275862069" y2="800" stroke="#e6ebf1" stroke-width="0.8"/>
+<text x="913.448275862069" y="824" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">300</text>
+<line x1="685" y1="789.89898989899" x2="935" y2="789.89898989899" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="685" y1="749.4949494949495" x2="935" y2="749.4949494949495" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="685" y1="709.0909090909091" x2="935" y2="709.0909090909091" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="685" y1="668.6868686868687" x2="935" y2="668.6868686868687" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="685" y1="628.2828282828283" x2="935" y2="628.2828282828283" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="685" y1="608.0808080808081" x2="935" y2="608.0808080808081" stroke="#e6ebf1" stroke-width="0.8"/>
+<line x1="789.25" y1="777.7777777777779" x2="783.25" y2="794.7777777777779" stroke="#b8332a" stroke-width="0.8"/>
+<circle data-model="gpt-6.1-sol" data-arm="A" data-metric="cost-coverage" cx="789.25" cy="777.7777777777779" r="4" fill="#b8332a" stroke="#ffffff"/>
+<text x="781.25" y="799.7777777777779" text-anchor="end" font-size="18" font-weight="bold" fill="#b8332a">A</text>
+<line x1="902.0517241379309" y1="703.4343434343434" x2="891.0517241379309" y2="685.4343434343434" stroke="#1b5e20" stroke-width="0.8"/>
+<circle data-model="gpt-6.1-sol" data-arm="B" data-metric="cost-coverage" cx="902.0517241379309" cy="703.4343434343434" r="4" fill="#1b5e20" stroke="#ffffff"/>
+<text x="889.0517241379309" y="690.4343434343434" text-anchor="end" font-size="18" font-weight="bold" fill="#1b5e20">B</text>
+<line x1="894.6034482758621" y1="745.8585858585857" x2="884.6034482758621" y2="762.8585858585857" stroke="#5c2d91" stroke-width="0.8"/>
+<circle data-model="gpt-6.1-sol" data-arm="C" data-metric="cost-coverage" cx="894.6034482758621" cy="745.8585858585857" r="4" fill="#5c2d91" stroke="#ffffff"/>
+<text x="882.6034482758621" y="767.8585858585857" text-anchor="end" font-size="18" font-weight="bold" fill="#5c2d91">C</text>
+<line x1="793.8620689655172" y1="767.0707070707072" x2="805.8620689655172" y2="750.0707070707072" stroke="#b26a00" stroke-width="0.8"/>
+<circle data-model="gpt-6.1-sol" data-arm="D" data-metric="cost-coverage" cx="793.8620689655172" cy="767.0707070707072" r="4" fill="#b26a00" stroke="#ffffff"/>
+<text x="807.8620689655172" y="755.0707070707072" text-anchor="start" font-size="18" font-weight="bold" fill="#b26a00">D</text>
+<line x1="913.6034482758621" y1="703.4343434343434" x2="926.6034482758621" y2="718.4343434343434" stroke="#00695c" stroke-width="0.8"/>
+<circle data-model="gpt-6.1-sol" data-arm="E" data-metric="cost-coverage" cx="913.6034482758621" cy="703.4343434343434" r="4" fill="#00695c" stroke="#ffffff"/>
+<text x="928.6034482758621" y="723.4343434343434" text-anchor="start" font-size="18" font-weight="bold" fill="#00695c">E</text>
+<text x="685" y="882" text-anchor="start" font-size="16" font-weight="normal" fill="#222222">n: A[18] B[16] C[13] D[17] E[15]</text>
+<text x="480" y="852" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">Mean settled delivery AI credits</text>
+<text x="480" y="908" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">Coverage uses all 21; brackets show completely billed n for delivery credits.</text>
+<text x="480" y="934" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">Up = more coverage; left = fewer credits. Prefer upper-left at comparable outcomes</text>
+<text x="480" y="960" text-anchor="middle" font-size="16" font-weight="normal" fill="#222222">Similar A/D means do not establish equivalence.</text>
+</svg>

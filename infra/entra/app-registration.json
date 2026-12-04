@@ -1,0 +1,40 @@
+{
+  "displayName": "zava-forward-api",
+  "signInAudience": "AzureADMyOrg",
+  "owner": "Juan Manuel Servera (subscription owner and Legal/Compliance/DPO owner per the 2026-10-15 owner decisions; tenant ownership unconfirmed)",
+  "enforcement": "setup-entra.py reads appRoles and callbackPath, discovers deployed API/edge hosts and reconciles additive registration settings. Other identity controls are implemented by the script and verified by offline tests, not a full declarative deployment. Live tenant authority and browser acceptance remain separate gates. The older shell helper is retained for historical procedures.",
+  "appRoleAssignmentRequired": true,
+  "callbackPath": "/.auth/login/aad/callback",
+  "idTokenIssuance": true,
+  "requestedAccessTokenVersion": 2,
+  "appRoles": [
+    {"key": "Coordinator", "label": "Retrofit Coordinator"},
+    {"key": "LiaisonOfficer", "label": "Resident Liaison Officer"},
+    {"key": "SafetyLiaison", "label": "Building Safety Liaison"},
+    {"key": "GrantsOfficer", "label": "Grants and Evidence Officer"},
+    {"key": "QualityInspector", "label": "Quality Inspector"},
+    {"key": "ProgrammeManager", "label": "Retrofit Programme Manager"},
+    {"key": "SupportOfficer", "label": "Programme Support Officer"},
+    {"key": "Contractor", "label": "Contractor"}
+  ],
+  "capabilityRoles": [
+    {"key": "RuleAuthor", "label": "Regulatory rule author", "capability": "rule_author"},
+    {"key": "RuleOwner", "label": "Regulatory named owner", "capability": "rule_owner"},
+    {"key": "RegulatoryChat", "label": "Regulatory chat user", "capability": "regulatory_chat"},
+    {"key": "AIRestart", "label": "Constructed AI restart capability", "capability": "ai_restart"},
+    {"key": "ApplicationAdmin", "label": "Application administrator", "capability": "application_admin"}
+  ],
+  "contractorIdentity": {
+  "status": "Proposed in ADR 0002, owner confirmation open (#116)",
+  "model": "Entra B2B guest users assigned only the ZavaForward.Contractor app role; appRoleAssignmentRequired blocks every other guest",
+  "guestAssignableRoles": ["Contractor"],
+  "memberOnlyInitializers": ["setup-entra.py", "staff_roster.py", "grant-application-admin.py"],
+  "decisionOwner": "Tenant owner (not yet confirmed as Juan Manuel Servera)",
+  "requires": "Tenant owner confirms guest invitation, access reviews and cross-tenant settings"
+ },
+ "manualSteps": [
+    {"step": "Run python3 infra/scripts/setup-entra.py as an authorized application owner or administrator; missing/exact-template rosters are generated only for verified demo development profiles using SQL positions and eligible Graph members, with a private seeded plan and confirmation", "owner": "Juan Manuel Servera"},
+    {"step": "Complete any human admin consent; setup checks SQL bindings, requests one confirmation and restarts, or prints the exact authorized-private-host command when blocked", "owner": "Juan Manuel Servera"},
+    {"step": "Tenant-level B2B guest and cross-tenant policy", "owner": "Juan Manuel Servera, open"}
+  ]
+}

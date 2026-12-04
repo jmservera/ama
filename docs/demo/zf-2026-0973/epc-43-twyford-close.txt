@@ -1,0 +1,40 @@
+ENERGY PERFORMANCE CERTIFICATE (SYNTHETIC DEMO DOCUMENT)
+Certificate reference: EPC-NE231PH-0043
+Date of assessment: 2026-08-18
+Valid until: 2036-08-17
+
+PROPERTY
+Address: 43 Twyford Close, Cramlington, NE23 1PH
+Property type: Mid terrace house
+Year built: 1957 (approximate)
+Tenure: Social rent
+Total floor area: 71 square metres
+
+ENERGY RATING
+Current energy efficiency rating: E (score 44)
+Potential energy efficiency rating: C (score 73)
+Current environmental impact rating: E (score 41)
+Estimated annual energy cost: 1,860 GBP
+
+BUILDING FABRIC
+Walls: Cavity wall, as built, no insulation (assumed)
+Roof: Pitched, 100 mm loft insulation
+Floor: Solid, no insulation (assumed)
+Windows: Double glazed, installed before 2002
+
+HEATING
+Main heating: Gas boiler, radiators, boiler about 19 years old
+Heating controls: Programmer and room thermostat, no thermostatic radiator valves
+Hot water: From main system, 110 litre cylinder, 25 mm jacket
+Lighting: 80 percent low energy
+
+RECOMMENDED IMPROVEMENTS (indicative cost, typical saving per year)
+1. Increase loft insulation to 270 mm (about 900 GBP, 95 GBP)
+2. Cavity wall insulation (about 1,500 GBP, 190 GBP)
+3. Replace boiler and upgrade heating controls (about 3,800 GBP, 210 GBP)
+
+ASSESSOR
+Assessor name: R. Whitfield
+Accreditation scheme: Elmhurst Energy
+Assessor accreditation number: (left blank on this copy)
+Assessor declaration signed: Yes

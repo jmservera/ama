@@ -1,0 +1,232 @@
+[
+ {
+  "state": "stale",
+  "display_state": "stale",
+  "reason": "Permitted source changed; request a new proposal or work manually.",
+  "attempts": 1,
+  "role_withheld": null,
+  "id8": "08e14811",
+  "trigger": "requested",
+  "created": 1795953906.716
+ },
+ {
+  "state": "disabled",
+  "display_state": "stale",
+  "reason": "Shared durable allowance exhausted/expired; use the manual owner route.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "1979cf7e",
+  "trigger": null,
+  "created": 1795676160.796
+ },
+ {
+  "state": "ready",
+  "display_state": "stale",
+  "reason": null,
+  "attempts": 2,
+  "role_withheld": true,
+  "id8": "1df2bcb7",
+  "trigger": "requested",
+  "created": 1795958800.647
+ },
+ {
+  "state": "disabled",
+  "display_state": "stale",
+  "reason": "Operator authority, finite allowance and expiry are required.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "1f7d22f7",
+  "trigger": null,
+  "created": 1795650802.526
+ },
+ {
+  "state": "disabled",
+  "display_state": "release-denied",
+  "reason": "Suspended (SUS-1): use the manual route. Manual case work, resident challenge and hazard response continue outside any suspension; emergency and statutory hazard duties are never paused.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "206288b0",
+  "trigger": null,
+  "created": 1795527648.323
+ },
+ {
+  "state": "failed",
+  "display_state": "failed",
+  "reason": "Failed or malformed evidence proposal; human/manual work required.",
+  "attempts": 1,
+  "role_withheld": null,
+  "id8": "259b6d57",
+  "trigger": "proactive",
+  "created": 1795671609.81
+ },
+ {
+  "state": "stale",
+  "display_state": "stale",
+  "reason": "Permitted source changed; request a new proposal or work manually.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "377473e2",
+  "trigger": null,
+  "created": 1795970849.131
+ },
+ {
+  "state": "failed",
+  "display_state": "stale",
+  "reason": "Failed or malformed evidence proposal; human/manual work required.",
+  "attempts": 1,
+  "role_withheld": null,
+  "id8": "480d9b88",
+  "trigger": "proactive",
+  "created": 1795874993.744
+ },
+ {
+  "state": "disabled",
+  "display_state": "release-denied",
+  "reason": "Operator authority, finite allowance and expiry are required.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "50ba3374",
+  "trigger": null,
+  "created": 1795310869.287
+ },
+ {
+  "state": "failed",
+  "display_state": "stale",
+  "reason": "Captured sensor readings cannot be sent to a real AI model in this release; they were not sent. Use the manual route.",
+  "attempts": 1,
+  "role_withheld": null,
+  "id8": "5447b0c8",
+  "trigger": "proactive",
+  "created": 1795957074.404
+ },
+ {
+  "state": "disabled",
+  "display_state": "stale",
+  "reason": "Shared durable allowance exhausted/expired; use the manual owner route.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "58a2770b",
+  "trigger": null,
+  "created": 1795672820.514
+ },
+ {
+  "state": "disabled",
+  "display_state": "stale",
+  "reason": "Shared durable allowance exhausted/expired; use the manual owner route.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "64a0de63",
+  "trigger": null,
+  "created": 1795721378.209
+ },
+ {
+  "state": "disabled",
+  "display_state": "stale",
+  "reason": "Shared durable allowance exhausted/expired; use the manual owner route.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "652b2dc1",
+  "trigger": null,
+  "created": 1795920446.955
+ },
+ {
+  "state": "disabled",
+  "display_state": "stale",
+  "reason": "Shared durable allowance exhausted/expired; use the manual owner route.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "71c77dab",
+  "trigger": null,
+  "created": 1795933721.536
+ },
+ {
+  "state": "failed",
+  "display_state": "stale",
+  "reason": "Captured sensor readings cannot be sent to a real AI model in this release; they were not sent. Use the manual route.",
+  "attempts": 2,
+  "role_withheld": null,
+  "id8": "7ba628c8",
+  "trigger": "requested",
+  "created": 1795957678.876
+ },
+ {
+  "state": "pending",
+  "display_state": "pending",
+  "reason": null,
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "8f3b068b",
+  "trigger": null,
+  "created": 1795971656.643
+ },
+ {
+  "state": "disabled",
+  "display_state": "stale",
+  "reason": "Shared durable allowance exhausted/expired; use the manual owner route.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "9751802c",
+  "trigger": null,
+  "created": 1795731456.309
+ },
+ {
+  "state": "failed",
+  "display_state": "failed",
+  "reason": "Failed or malformed evidence proposal; human/manual work required.",
+  "attempts": 1,
+  "role_withheld": null,
+  "id8": "9c822c01",
+  "trigger": "proactive",
+  "created": 1795671609.632
+ },
+ {
+  "state": "disabled",
+  "display_state": "stale",
+  "reason": "Shared durable allowance exhausted/expired; use the manual owner route.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "c3cf9490",
+  "trigger": null,
+  "created": 1795820536.295
+ },
+ {
+  "state": "failed",
+  "display_state": "failed",
+  "reason": "Failed or malformed evidence proposal; human/manual work required.",
+  "attempts": 1,
+  "role_withheld": null,
+  "id8": "cda84876",
+  "trigger": "proactive",
+  "created": 1795671610.026
+ },
+ {
+  "state": "disabled",
+  "display_state": "stale",
+  "reason": "Shared durable allowance exhausted/expired; use the manual owner route.",
+  "attempts": 0,
+  "role_withheld": null,
+  "id8": "d49156fb",
+  "trigger": null,
+  "created": 1795876807.267
+ },
+ {
+  "state": "failed",
+  "display_state": "stale",
+  "reason": "Captured sensor readings cannot be sent to a real AI model in this release; they were not sent. Use the manual route.",
+  "attempts": 1,
+  "role_withheld": null,
+  "id8": "d7b18920",
+  "trigger": "proactive",
+  "created": 1795917750.801
+ },
+ {
+  "state": "failed",
+  "display_state": "stale",
+  "reason": "Failed or malformed evidence proposal; human/manual work required.",
+  "attempts": 2,
+  "role_withheld": null,
+  "id8": "ff30e27b",
+  "trigger": "requested",
+  "created": 1795967338.909
+ }
+]

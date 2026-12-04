@@ -1,0 +1,543 @@
+"""Read-only demo baseline check (issue 2784).
+
+Reports PASS, FAIL, BLOCKED or NOT RUN for each demo area: deployment, Aadi, ZF-2025-0031,
+ZF-2025-0029, sensors, AI, the wow figure and displayed time-dependent values. Exit code 0 only when
+every required check passes. FAIL means a value was read and differs from the baseline; BLOCKED means
+the value cannot be read from here; NOT RUN means the check was switched off.
+
+Reads only: az show/list calls (through tools/demo_preflight.py) and HTTP GET on the staff API after a
+sign-in with the owner's test user. Sign-in values are read from the home files at run time and never
+printed. Output carries case ids, counts and states only.
+
+The baseline spec (docs/capstone/demo/demo-baseline.md, issue 2781) was absent when this was written,
+so every expected value below is an ASSUMED constant taken from the issue text and the runbook.
+
+Usage: python3 scripts/demo/check_demo_baseline.py [--skip-deployment] [--with-model-call]
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import subprocess
+import sys
+from collections import Counter
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+PASS, FAIL, BLOCKED, NOT_RUN = "PASS", "FAIL", "BLOCKED", "NOT RUN"
+AREAS = (
+    "deployment",
+    "Aadi",
+    "ZF-2025-0031",
+    "ZF-2025-0029",
+    "sensors",
+    "AI",
+    "wow figure",
+    "time-dependent values",
+)
+FLAGSHIP, RESIDENT_HOME, FRESH_HOME, QUALITY_HOME = (
+    "ZF-2025-0031",
+    "ZF-2025-0029",
+    "ZF-2025-0030",
+    "ZF-2025-0355",
+)
+HANDOFF_RECEIVER = "Miguel Garcia"
+# ASSUMED values (spec 2781 absent): from the issue text and the runbook.
+EXPECT_MINE = 133
+EXPECT_COHORT, EXPECT_GRANTED = 20, 10
+# The 20-home sensor cohort of docs/capstone/demo/demo-baseline.md; the map lists up to 100 homes.
+COHORT_HOMES = tuple(
+    f"ZF-2025-{n}"
+    for n in [
+        "0029",
+        "0030",
+        "0031",
+        "0032",
+        "0041",
+        "0054",
+        "0090",
+        "0098",
+        "0101",
+        "0111",
+        "0113",
+        "0119",
+        "0122",
+        "0123",
+        "0141",
+        "0148",
+        "0150",
+        "0151",
+        "0152",
+        "0153",
+    ]
+)
+EXPECT_SOURCES, EXPECT_PROVISIONS = 16, 1313
+RELEASE_MAX_DAYS = 14
+DEMO_TIME = datetime(2026, 12, 14, 11, 30, tzinfo=ZoneInfo("Europe/Paris"))
+GRANTED_STATES = {"fresh", "stale", "offline", "future-dated", "no-readings"}
+DECLINED_STATE = "consent-withheld"
+CHECKLIST_EXPECTED = {"EPC": True, "Survey": True, "Design": False, "Consent": False}
+
+Getter = Callable[[str], Any]
+
+
+@dataclass
+class Check:
+    area: str
+    name: str
+    status: str
+    detail: str
+    required: bool = True
+
+
+class ReadOnlyViolation(Exception):
+    pass
+
+
+class StaffReader:
+    """GET-only wrapper: any other HTTP verb is refused before it reaches the network."""
+
+    def __init__(self, request_context: Any, base_url: str) -> None:
+        self._ctx, self._base = request_context, base_url.rstrip("/")
+
+    def request(self, method: str, path: str) -> Any:
+        if method.upper() != "GET":
+            raise ReadOnlyViolation(method)
+        return self._ctx.get(self._base + path)
+
+    def get(self, path: str) -> Any:
+        resp = self.request("GET", path)
+        if not resp.ok:
+            raise RuntimeError(f"HTTP {resp.status} for {path.split('?')[0]}")
+        return resp.json()
+
+
+def _c(area: str, name: str, ok: bool, detail: str, required: bool = True) -> Check:
+    return Check(area, name, PASS if ok else FAIL, detail, required)
+
+
+def _read(area: str, name: str, get: Getter, path: str) -> tuple[Any, Check | None]:
+    try:
+        return get(path), None
+    except Exception as exc:  # noqa: BLE001 - an unreadable source is BLOCKED, never a pass
+        return None, Check(area, name, BLOCKED, f"{type(exc).__name__}: {exc}"[:160])
+
+
+def check_aadi(me: dict[str, Any], expect_mine: int = EXPECT_MINE) -> list[Check]:
+    user = me.get("user") or {}
+    mine = (me.get("counts") or {}).get("mine")
+    return [
+        _c(
+            "Aadi",
+            "identity",
+            user.get("name") == "Aadi Kapoor" and user.get("role") == "Retrofit Programme Manager",
+            f"{user.get('name')} / {user.get('role')}",
+        ),
+        _c("Aadi", "assigned open cases", mine == expect_mine, f"mine {mine}, want {expect_mine}"),
+    ]
+
+
+def check_flagship(case: dict[str, Any], proposals: list[dict[str, Any]]) -> list[Check]:
+    a = FLAGSHIP
+    kinds = {c.get("kind"): bool(c.get("present")) for c in case.get("checklist") or []}
+    wrong = [k for k, want in CHECKLIST_EXPECTED.items() if kinds.get(k) is not want]
+    handoff = case.get("handoff") or {}
+    # Disabled, failed and reviewed rows are append-only ledger history, not suggestions to the user.
+    ai = [
+        p
+        for p in proposals
+        if p.get("case_id") == FLAGSHIP and p.get("state") == "ready" and not p.get("review")
+    ]
+    decision = (case.get("decision") or {}).get("status")
+    survey = (case.get("stock_epc") or {}).get("survey_status")
+    owners = {"owner": case.get("owner"), "handoff accountable": handoff.get("accountable_owner")}
+    return [
+        _c(
+            a,
+            "EPC and Survey present, Design and Consent absent",
+            not wrong,
+            "checklist " + ", ".join(f"{k}={kinds.get(k)}" for k in CHECKLIST_EXPECTED),
+        ),
+        _c(
+            a,
+            "Assessment not done",
+            survey == "Not surveyed",
+            f"survey_status {survey} (assumed proxy)",
+        ),
+        _c(
+            a,
+            "Funding and resident agreement blocked",
+            case.get("funding_ok") is False and decision == "Not yet asked",
+            f"funding_ok {case.get('funding_ok')}, resident decision {decision}",
+        ),
+        _c(
+            a,
+            "owner and accountable owner are Aadi Kapoor",
+            all(v == "Aadi Kapoor" for v in owners.values()),
+            ", ".join(f"{k} {v}" for k, v in owners.items()),
+        ),
+        _c(
+            a,
+            "handoff to Miguel Garcia overdue and unconfirmed",
+            handoff.get("proposed_receiver") == HANDOFF_RECEIVER
+            and handoff.get("overdue") is True
+            and not handoff.get("confirmed_receiver"),
+            f"status {handoff.get('status')}, overdue {handoff.get('overdue')}, "
+            f"confirmed {bool(handoff.get('confirmed_receiver'))}",
+        ),
+        _c(a, "0 AI suggestions", not ai, f"{len(ai)} unreviewed AI proposals for the case"),
+    ]
+
+
+def check_resident_home(sensors: dict[str, Any]) -> list[Check]:
+    withheld = sensors.get("state") == DECLINED_STATE and not sensors.get("readings")
+    return [
+        _c(
+            RESIDENT_HOME,
+            "sensor sharing unchecked (employee readings withheld)",
+            withheld,
+            f"employee view state {sensors.get('state')}, readings {len(sensors.get('readings') or [])}",
+        ),
+        Check(
+            RESIDENT_HOME,
+            "AI summary permission unchecked",
+            BLOCKED,
+            "visible only in the resident app; no staff read path and no resident sign-in supplied",
+            required=False,
+        ),
+    ]
+
+
+def check_sensors(
+    items: list[dict[str, Any]],
+    fresh_home: dict[str, Any],
+    quality_home: dict[str, Any],
+    cohort: int = EXPECT_COHORT,
+    granted: int = EXPECT_GRANTED,
+) -> list[Check]:
+    states = Counter(
+        (i.get("sensor") or {}).get("state", "not-loaded")
+        for i in items
+        if i.get("sensor") and i.get("id") in COHORT_HOMES
+    )
+    in_cohort = {k: v for k, v in states.items() if k != "not-loaded"}
+    size = sum(in_cohort.values())
+    grant = sum(v for k, v in in_cohort.items() if k in GRANTED_STATES)
+    declined = in_cohort.get(DECLINED_STATE, 0)
+    latest = (fresh_home.get("latest") or {}).get("observed_at")
+    return [
+        _c(
+            "sensors",
+            "cohort size and consent mix",
+            size == cohort and grant == granted and declined == cohort - granted,
+            f"cohort {size} (want {cohort}), granted {grant} (want {granted}), declined {declined}; "
+            f"states {dict(sorted(in_cohort.items()))}",
+        ),
+        Check(
+            "sensors",
+            "consent expiry after 14 December",
+            BLOCKED,
+            "control expiry is stored in private SQL; no staff API exposes it",
+        ),
+        _c(
+            "sensors",
+            f"{FRESH_HOME} fresh",
+            fresh_home.get("state") == "ok" and fresh_home.get("freshness") == "fresh",
+            f"state {fresh_home.get('state')}, freshness {fresh_home.get('freshness')}, latest {latest}",
+        ),
+        _c(
+            "sensors",
+            f"{QUALITY_HOME} readings present",
+            quality_home.get("state") == "ok" and bool(quality_home.get("readings")),
+            f"state {quality_home.get('state')}, readings {len(quality_home.get('readings') or [])}",
+        ),
+    ]
+
+
+def release_expiry_bound(assistants: dict[str, Any]) -> tuple[int, datetime | None]:
+    versions = [
+        str(t["release"].get("version", ""))
+        for t in assistants.get("registered_tasks") or []
+        if isinstance(t.get("release"), dict)
+    ]
+    bounds = []
+    for version in versions:
+        try:
+            y, m, d = (int(x) for x in version.rsplit("-", 3)[-3:])
+            bounds.append(datetime(y, m, d, tzinfo=UTC) + timedelta(days=RELEASE_MAX_DAYS))
+        except ValueError:
+            continue
+    return len(versions), min(bounds) if bounds else None
+
+
+def check_ai(
+    sources: dict[str, Any], provisions: int, assistants: dict[str, Any], with_model_call: bool
+) -> list[Check]:
+    n = len(sources.get("sources") or [])
+    count, bound = release_expiry_bound(assistants)
+    out = [
+        _c(
+            "AI",
+            "law store sources and provisions",
+            n == EXPECT_SOURCES and provisions == EXPECT_PROVISIONS,
+            f"{n} sources, {provisions} provisions (want {EXPECT_SOURCES}/{EXPECT_PROVISIONS})",
+        ),
+        _c("AI", "demo releases in force", count > 0, f"{count} registered tasks carry a release"),
+    ]
+    if bound is None:
+        out.append(
+            Check("AI", "release expiry covers the demo", BLOCKED, "no dated release version")
+        )
+    else:
+        warn = "; WARN: bound is before the demo" if bound < DEMO_TIME else ""
+        out.append(
+            Check(
+                "AI",
+                "release expiry covers the demo",
+                BLOCKED,
+                f"expiry is not exposed by any GET; upper bound {bound.date()} (version date plus "
+                f"{RELEASE_MAX_DAYS} days){warn}",
+            )
+        )
+    detail = (
+        "no GET-only model probe exists" if with_model_call else "opt in with --with-model-call"
+    )
+    out.append(Check("AI", "model call", NOT_RUN, detail, required=False))
+    return out
+
+
+def check_wow(unaccepted: list[dict[str, Any]], aadi_code: str | None) -> list[Check]:
+    overdue = sorted(h["case_id"] for h in unaccepted if h.get("needs_escalation"))
+    mine = sorted(
+        h["case_id"]
+        for h in unaccepted
+        if h.get("needs_escalation") and h.get("chase_owner_code") == aadi_code
+    )
+    return [
+        _c(
+            "wow figure",
+            "N overdue unconfirmed handoffs, X chased by Aadi, includes ZF-2025-0031",
+            FLAGSHIP in mine,
+            f"N {len(overdue)}, X {len(mine)}; ids {','.join(overdue[:12])}",
+        )
+    ]
+
+
+def check_time(case: dict[str, Any], now: datetime) -> list[Check]:
+    handoff = case.get("handoff") or {}
+    try:
+        due = datetime.fromisoformat(str(handoff.get("due_at")))
+    except ValueError:
+        return [Check("time-dependent values", "handoff due date", BLOCKED, "due_at unreadable")]
+    return [
+        _c(
+            "time-dependent values",
+            "handoff due date precedes the demo date",
+            due < DEMO_TIME,
+            f"due {due.date()}, overdue_hours {handoff.get('overdue_hours')}",
+        ),
+        _c(
+            "time-dependent values",
+            "days in stage is a number",
+            isinstance(case.get("days_in_stage"), int),
+            f"days_in_stage {case.get('days_in_stage')}, read {now.date()}",
+        ),
+    ]
+
+
+def collect(get: Getter, now: datetime, with_model_call: bool = False) -> list[Check]:
+    checks: list[Check] = []
+
+    def need(area: str, name: str, path: str) -> Any:
+        data, blocked = _read(area, name, get, path)
+        if blocked:
+            checks.append(blocked)
+        return data
+
+    me = need("Aadi", "identity", "/api/me")
+    if me is not None:
+        checks += check_aadi(me)
+    case = need(FLAGSHIP, "case record", f"/api/cases/{FLAGSHIP}")
+    props = need(FLAGSHIP, "AI proposals", "/api/assistants/proposals")
+    if case is not None and props is not None:
+        checks += check_flagship(case, props.get("proposals", []))
+    if case is not None:
+        checks += check_time(case, now)
+    s29 = need(RESIDENT_HOME, "employee sensor view", f"/api/cases/{RESIDENT_HOME}/sensors")
+    if s29 is not None:
+        checks += check_resident_home(s29)
+    smap = need("sensors", "map sensor states", "/api/map?sensors=1")
+    fresh = need("sensors", FRESH_HOME, f"/api/cases/{FRESH_HOME}/sensors")
+    quality = need("sensors", QUALITY_HOME, f"/api/cases/{QUALITY_HOME}/sensors")
+    if smap is not None and fresh is not None and quality is not None:
+        checks += check_sensors(smap.get("items", []), fresh, quality)
+    sources = need("AI", "law sources", "/api/law/sources")
+    assistants = need("AI", "assistants", "/api/assistants")
+    if sources is not None and assistants is not None:
+        total, broken = 0, None
+        for src in sources.get("sources", []):
+            detail, broken = _read("AI", "law source", get, f"/api/law/sources/{src['id']}")
+            if broken:
+                break
+            total += len(detail.get("provisions") or [])
+        checks += [broken] if broken else check_ai(sources, total, assistants, with_model_call)
+    unaccepted = need("wow figure", "handoffs", "/api/handoffs/unaccepted")
+    if unaccepted is not None and me is not None:
+        checks += check_wow(unaccepted, (me.get("user") or {}).get("code"))
+    return checks
+
+
+def deployment_checks(group: str) -> list[Check]:
+    path = Path(__file__).resolve().parents[2] / "tools" / "demo_preflight.py"
+    spec = importlib.util.spec_from_file_location("demo_preflight", path)
+    if spec is None or spec.loader is None:
+        return [Check("deployment", "preflight module", BLOCKED, "tools/demo_preflight.py missing")]
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    out = []
+    for r in mod.collect(mod.run_az, mod.http_get, None, group):
+        if r.status == "UNAVAILABLE":
+            out.append(Check("deployment", r.name, BLOCKED, r.detail, required=False))
+        else:
+            out.append(Check("deployment", r.name, r.status, r.detail))
+    return out
+
+
+def exit_code(checks: list[Check]) -> int:
+    return 0 if all(c.status == PASS for c in checks if c.required) else 1
+
+
+def area_status(checks: list[Check], area: str) -> str:
+    seen = [c.status for c in checks if c.area == area and c.required]
+    for worst in (FAIL, BLOCKED, NOT_RUN):
+        if worst in seen:
+            return worst
+    return PASS if seen else NOT_RUN
+
+
+def render(checks: list[Check], now: datetime) -> str:
+    lines = [
+        f"Demo baseline check, {now.strftime('%Y-%m-%dT%H:%M:%SZ')}, read-only",
+        "",
+        "| Area | Status |",
+        "| --- | --- |",
+    ]
+    lines += [f"| {a} | {area_status(checks, a)} |" for a in AREAS]
+    lines += [
+        "",
+        "| Area | Check | Status | Required | Detail |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for c in checks:
+        req = "yes" if c.required else "no"
+        lines.append(f"| {c.area} | {c.name} | {c.status} | {req} | {c.detail.replace('|', '/')} |")
+    tally = Counter(c.status for c in checks)
+    lines += [
+        "",
+        "Summary: " + ", ".join(f"{tally[s]} {s}" for s in (PASS, FAIL, BLOCKED, NOT_RUN)),
+    ]
+    return "\n".join(lines)
+
+
+@contextmanager
+def staff_session(base_url: str) -> Iterator[StaffReader]:
+    """Sign in with the owner's test user (files read at run time) and yield a GET-only reader."""
+    from playwright.sync_api import sync_playwright
+
+    home = Path.home()
+    user = (home / ".ama-test-user-id").read_text().strip()
+    secret = (home / ".ama-test-user").read_text().strip()
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            ctx = browser.new_context()
+            page = ctx.new_page()
+            page.goto(base_url.rstrip("/") + "/sign-in")
+            for _ in range(4):
+                try:
+                    if page.locator("input[name=loginfmt]").is_visible(timeout=3000):
+                        page.fill("input[name=loginfmt]", user)
+                        page.click("input[type=submit]")
+                        page.wait_for_timeout(1500)
+                    if page.locator("input[name=passwd]").is_visible(timeout=3000):
+                        page.fill("input[name=passwd]", secret)
+                        page.click("input[type=submit]")
+                        page.wait_for_timeout(2000)
+                    if page.locator("#idBtn_Back").is_visible(timeout=2000):
+                        page.click("#idBtn_Back")
+                        page.wait_for_timeout(2000)
+                except Exception:  # noqa: BLE001, S110 - the sign-in page differs per step
+                    pass
+            try:
+                page.wait_for_load_state("load", timeout=15000)
+            except Exception:  # noqa: BLE001, S110 - a polling page may never settle
+                pass
+            yield StaffReader(ctx.request, base_url)
+        finally:
+            browser.close()
+
+
+def discover_base_url(group: str, app: str) -> str:
+    done = subprocess.run(
+        [
+            "az",
+            "containerapp",
+            "show",
+            "-g",
+            group,
+            "-n",
+            app,
+            "--query",
+            "properties.configuration.ingress.fqdn",
+            "-o",
+            "tsv",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    if done.returncode or not done.stdout.strip():
+        raise RuntimeError("fqdn lookup failed")
+    return "https://" + done.stdout.strip()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    parser.add_argument("--resource-group", default="ama")
+    parser.add_argument("--api-app", default="ca-cutover-test-demo-api")
+    parser.add_argument("--base-url", help="staff API base URL (default: read from az)")
+    parser.add_argument("--skip-deployment", action="store_true")
+    parser.add_argument("--with-model-call", action="store_true")
+    parser.add_argument("--json", action="store_true", help="also print the checks as JSON")
+    args = parser.parse_args(argv)
+    now = datetime.now(UTC)
+    checks: list[Check] = []
+    if args.skip_deployment:
+        checks.append(Check("deployment", "preflight", NOT_RUN, "--skip-deployment"))
+    else:
+        checks += deployment_checks(args.resource_group)
+    try:
+        base = args.base_url or discover_base_url(args.resource_group, args.api_app)
+        with staff_session(base) as reader:
+            checks += collect(reader.get, now, args.with_model_call)
+    except Exception as exc:  # noqa: BLE001 - an unreachable API blocks every data area
+        checks += [
+            Check(area, "staff API", BLOCKED, f"{type(exc).__name__}: {exc}"[:160])
+            for area in AREAS[1:]
+        ]
+    print(render(checks, now))
+    if args.json:
+        print(json.dumps([asdict(c) for c in checks], indent=1))
+    return exit_code(checks)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

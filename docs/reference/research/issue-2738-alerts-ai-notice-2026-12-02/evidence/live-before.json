@@ -1,0 +1,11 @@
+{
+ "checkbox_count": 1,
+ "plain_toggle_label": 2,
+ "in_plain_words_count": 1,
+ "guidance_block_count": 1,
+ "dpo_note_present": true,
+ "ai_notice_count": 0,
+ "visible_explanations": 1,
+ "alert_count": 0,
+ "text_sample": "Regulatory alerts for this home\n\nPossible emergency or hazard? Use the existing human emergency or hazard service now. Do not wait for alerts, chat or this application. No resident message is sent.\n\nPlain-language explanations\nPlain-language explanations are shown.\nShow or hide extra notes that explain this panel. Safety warnings, summaries and recorded details stay visible. This does not run or change any checks.\n\nProgramme: distinguish policy targets from duties in force. Check source status and dependencies before planning; a target or allocation is not an approved commitment or award.\n\nFor everyone handling data: use only the necessary resident information. Health and vulnerability infor"
+}

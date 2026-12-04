@@ -1,0 +1,16 @@
+{
+  "default_cap": 12,
+  "min_free_gb": 60,
+  "project_owner": "jmservera",
+  "project_number": 7,
+  "priority": [],
+  "skip": [
+    2061,
+    2128,
+    2189
+  ],
+  "relaunch_cooldown_hours": 3,
+  "project_id": "PVT_kwHOAHqgCM4BnJ3N",
+  "status_field_id": "PVTSSF_lAHOAHqgCM4BnJ3Nzhlvxx8",
+  "in_progress_option_id": "47fc9ee4"
+}

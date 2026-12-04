@@ -1,0 +1,54 @@
+{
+  "task_id": "2026-11-30-issue-2202-live-r2",
+  "task_slug": "issue-2202-live-r2",
+  "parent_task": null,
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-11-30/issue-2202-live-r2-research.md",
+    "plan": ".copilot-tracking/plans/2026-11-30/issue-2202-live-r2-plan.md",
+    "details": ".copilot-tracking/details/2026-11-30/issue-2202-live-r2-details.md",
+    "critique": ".copilot-tracking/plans/2026-11-30/issue-2202-live-r2-critique.md",
+    "changes": ".copilot-tracking/changes/2026-11-30/issue-2202-live-r2-changes.md",
+    "review": ".copilot-tracking/reviews/2026-11-30/issue-2202-live-r2-review.md"
+  },
+  "confirmed_decisions": [
+    {
+      "decision": "Research executed; critique executed once, verdict Proceed, C1-C3 applied directly",
+      "status": "recorded",
+      "evidence": ".copilot-tracking/plans/2026-11-30/issue-2202-live-r2-critique.md"
+    },
+    {
+      "decision": "Review executed once, Conformant, no open material findings",
+      "status": "recorded",
+      "evidence": ".copilot-tracking/reviews/2026-11-30/issue-2202-live-r2-review.md"
+    }
+  ],
+  "blockers": [],
+  "next_action": {
+    "phase": "Follow-up",
+    "action": "Owner selects follow-up; #2202 stays open for rollback drill and provenance"
+  },
+  "prioritized_follow_ups": [
+    {
+      "rank": 1,
+      "task": "Redeploy simulator job with #2636 image",
+      "rationale": "Readings stale, job Failed since 21:52",
+      "evidence": "sim-executions.txt"
+    },
+    {
+      "rank": 2,
+      "task": "Mitigate SQL write-lock stalls (issue 2627)",
+      "rationale": "healthz 15 s, chat 170 s",
+      "evidence": "note observations"
+    },
+    {
+      "rank": 3,
+      "task": "Rollback drill if authorised",
+      "rationale": "Only noted",
+      "evidence": "per-criterion table"
+    }
+  ]
+}

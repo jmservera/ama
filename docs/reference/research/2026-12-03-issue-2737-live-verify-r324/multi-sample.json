@@ -1,0 +1,121 @@
+[
+ {
+  "case": "ZF-2025-0122",
+  "n": 1,
+  "utc": "09:49:29",
+  "status": 200,
+  "kind": "answer",
+  "agents": [
+   "quality-evidence",
+   "funding-evidence"
+  ],
+  "calls": 0,
+  "tokens": null,
+  "withhold_reason": null,
+  "sub_agent_failures": null,
+  "citations": 5,
+  "reply_start": "Recorded funding status: Confirmed. Route: WH:SHF Wave 3. Reference: none recorded.\nA pers"
+ },
+ {
+  "case": "ZF-2025-0122",
+  "n": 2,
+  "utc": "09:49:40",
+  "status": 200,
+  "kind": "answer",
+  "agents": [
+   "quality-evidence",
+   "funding-evidence"
+  ],
+  "calls": 0,
+  "tokens": null,
+  "withhold_reason": null,
+  "sub_agent_failures": null,
+  "citations": 5,
+  "reply_start": "Recorded funding status: Confirmed. Route: WH:SHF Wave 3. Reference: none recorded.\nA pers"
+ },
+ {
+  "case": "ZF-2025-0122",
+  "n": 3,
+  "utc": "09:49:59",
+  "status": 200,
+  "kind": "answer",
+  "agents": [
+   "quality-evidence",
+   "funding-evidence"
+  ],
+  "calls": 0,
+  "tokens": null,
+  "withhold_reason": null,
+  "sub_agent_failures": null,
+  "citations": 5,
+  "reply_start": "Recorded funding status: Confirmed. Route: WH:SHF Wave 3. Reference: none recorded.\nA pers"
+ },
+ {
+  "case": "ZF-2025-0148",
+  "n": 1,
+  "utc": "09:51:01",
+  "status": 200,
+  "kind": "answer",
+  "agents": [
+   "quality-evidence",
+   "funding-evidence"
+  ],
+  "calls": 2,
+  "tokens": {
+   "prompt_tokens": 8068,
+   "completion_tokens": 665,
+   "total_tokens": 8733,
+   "cached_tokens": 6400
+  },
+  "withhold_reason": null,
+  "sub_agent_failures": null,
+  "citations": 13,
+  "reply_start": "Quality evidence agent: The missing funding claim evidence is related to the confirmation "
+ },
+ {
+  "case": "ZF-2025-0148",
+  "n": 2,
+  "utc": "09:51:33",
+  "status": 200,
+  "kind": "answer",
+  "agents": [
+   "quality-evidence",
+   "funding-evidence"
+  ],
+  "calls": 2,
+  "tokens": {
+   "prompt_tokens": 8068,
+   "completion_tokens": 620,
+   "total_tokens": 8688,
+   "cached_tokens": 7680
+  },
+  "withhold_reason": null,
+  "sub_agent_failures": null,
+  "citations": 13,
+  "reply_start": "Quality evidence agent: The funding claim evidence is missing because the funding route is"
+ },
+ {
+  "case": "ZF-2025-0148",
+  "n": 3,
+  "utc": "09:52:14",
+  "status": 200,
+  "kind": "answer",
+  "agents": [
+   "quality-evidence",
+   "funding-evidence"
+  ],
+  "calls": 2,
+  "tokens": {
+   "prompt_tokens": 4038,
+   "completion_tokens": 369,
+   "total_tokens": 4407,
+   "cached_tokens": 3840
+  },
+  "withhold_reason": null,
+  "sub_agent_failures": [
+   "funding-evidence"
+  ],
+  "citations": 10,
+  "reply_start": "Quality evidence agent: The funding claim evidence is missing because the funding route is"
+ }
+]

@@ -1,0 +1,53 @@
+{
+  "task_id": "grounding-answer-quality",
+  "task_slug": "grounding-answer-quality",
+  "session_name": "Agent reference grounding",
+  "parent_task": {
+    "task_id": "grounding-contract-reassessment",
+    "task_slug": "grounding-contract-reassessment",
+    "state_path": ".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/grounding-contract-reassessment-state.json"
+  },
+  "child_tasks": [
+    {"task_id":"grounding-typed-evidence","task_slug":"grounding-typed-evidence","state_path":".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/grounding-typed-evidence-state.json"}
+  ],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-01/grounding-answer-quality-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-01/grounding-answer-quality-plan.md",
+    "critique": null,
+    "changes": ".copilot-tracking/changes/2026-12-01/grounding-answer-quality-changes.md",
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-01/grounding-answer-quality-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-01/grounding-answer-quality-plan.md"],
+    "critique": [],
+    "changes": [".copilot-tracking/changes/2026-12-01/grounding-answer-quality-changes.md"],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {"decision":"Automatic session scope","status":"current","evidence":"Owner selected remaining answer-quality fixes first and authorized up to six new serving-model calls using the existing judge budget. Correct generic evidence scope, missing-record disclosure and citation coverage for Employee advisory answers; preserve sources, seven-dimension v3 criteria, earlier outcomes and human/role/privacy rights. No reader, private data, model upgrades or silent approval renewals."},
+    {"decision":"Automatic progression boundary","status":"through-review","evidence":"Inherited end-to-end authorization."},
+    {"decision":"Research decision participation","status":"agent-owned","evidence":"Inherited."},
+    {"decision":"Planning decision participation","status":"agent-owned","evidence":"Inherited."},
+    {"decision":"Review decision participation","status":"agent-owned","evidence":"Inherited."},
+    {"decision":"Follow-up decision participation","status":"agent-owned","evidence":"Inherited within the finite serving and judge boundaries."},
+    {"decision":"Planning critique","status":"skip","evidence":"Child-loop default; no new critique requested."},
+    {"decision":"Review step","status":"skip","evidence":"Child-loop default; independent publication assessment remains required."},
+    {"decision":"Subagent use","status":"auto","evidence":"Direct bounded trace; no research helper needed."},
+    {"decision":"Serving-call extension","status":"six-of-six-spent","evidence":"All six fresh nano calls returned once each, 9629 prompt plus 468 completion tokens, 10097 total. Original six calls remain separately spent. Captured fixed user/context inputs with only the Employee system prefix changed; five answers and one unsupported-status withhold. No serving retries or further allowance."},
+    {"decision":"Judge-run extension","status":"four-of-ten-spent","evidence":"This child's original fresh-output result remains 3/6. Descendant typed capture and distinct corrected-runtime replay each completed 2/6 with zero errors, consuming extension runs three and four. Six judge runs remain; no unchanged score-seeking repetitions."},
+    {"decision":"Full local gate","status":"stopped-owner-direction","evidence":"Retain explicit CI/CD substitution; targeted safety/type/lint checks and independent publication assessment remain."},
+    {"decision":"Publication","status":"pushed-independently-attested","evidence":"Published c92e09dbe08d0dd6b5d6fb33218e90fc359232cf to existing PR 2682. Reviewer verified AQ-P01 corrected, 16/16 unchanged hashes matched and all 19 changed files accounted for. Attestation persisted before push at issuecomment-7329208210. No merge or broad acceptance. Post-publication state observations are not part of that attested commit."},
+    {"decision":"Published-head CI","status":"passed","evidence":"Source projects CI 46768737071 completed successfully on exact c92e09dbe08d0dd6b5d6fb33218e90fc359232cf, all 18 jobs passed. This does not cover later typed source changes or establish full-gate/human/mergeability acceptance."},
+    {"decision":"Typed-evidence continuation","status":"six-of-six-spent","evidence":"Owner-authorized descendant grounding-typed-evidence made six physical nano attempts, no retries, 11818 tokens. Initial and corrected-runtime native results are both 2/6; raw outputs and zero-inference replay remain. Earlier twelve serving calls remain spent; six judge runs remain. Typed delta still needs its own publication assessment and exact-head CI."}
+  ],
+  "blockers": [
+    {"id":"fresh-quality","summary":"This child's historical 3/6 remains unchanged. Typed descendant still passes only 2/6 after bounded contract correction; semantic quality is unresolved and all serving allowances are spent.","resolution":"Finish bounded typed publication, then obtain a distinct evidence-backed continuation decision or further explicit serving allowance; do not regenerate answers using judge budget."}
+  ],
+  "next_action": {"phase":"Implement","action":"Continue descendant grounding-typed-evidence publication. Parent c92e09dbe is attested/pushed with all 18 exact-head CI jobs passed; new typed delta needs independent assessment and its own CI. All eighteen serving calls are spent; six judge runs remain. Preserve historical 3/6 and typed 2/6; reader remains queued."},
+  "prioritized_follow_ups": []
+}

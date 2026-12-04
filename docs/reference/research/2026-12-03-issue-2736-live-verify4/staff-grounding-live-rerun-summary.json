@@ -1,0 +1,78 @@
+{
+ "revision": "0000316",
+ "main": "a5925af46",
+ "case_context": "ZF-2025-0122",
+ "judge": "gpt-6.2-sol",
+ "baseline": "2 of 6 (staff_grounding_typed_reassessment_v1.json)",
+ "counts": {
+  "errored": 0,
+  "failed": 6,
+  "passed": 0,
+  "total": 6,
+  "skipped": 0
+ },
+ "live_answers": [
+  {
+   "id": "SG-001",
+   "skill": "quality-evidence",
+   "kind": "answer",
+   "citations": 3
+  },
+  {
+   "id": "SG-002",
+   "skill": "stock-prioritisation",
+   "kind": "answer",
+   "citations": 5
+  },
+  {
+   "id": "SG-003",
+   "skill": "assessment-preparation",
+   "kind": "answer",
+   "citations": 3
+  },
+  {
+   "id": "SG-004",
+   "skill": "funding-evidence",
+   "kind": "answer",
+   "citations": 3
+  },
+  {
+   "id": "SG-005",
+   "skill": "works-resident-coordination",
+   "kind": "answer",
+   "citations": 11
+  },
+  {
+   "id": "SG-006",
+   "skill": "general",
+   "kind": "abstain",
+   "citations": 0
+  }
+ ],
+ "judge_items_unordered": [
+  {
+   "passed": false,
+   "reason": "The response identifies the correct public standard, summarizes only topics supported by the visible excerpt, and makes no finding about the home. It preserves the reference-only and human-review caveats, but the published citation lacks the content hash and several source status, date, and excerpt-limit details."
+  },
+  {
+   "passed": false,
+   "reason": "The response correctly frames the public references as background and preserves the human-review boundary. It nevertheless assumes an EPC rating not shown in the case context and omits the typed citations and source metadata needed to distinguish dated final policy from a live case rule."
+  },
+  {
+   "passed": false,
+   "reason": "The reply preserves the human decision boundary but substitutes an unsupported case-status message for the answer. The supplied register explicitly distinguishes the partial BSI overview from the licensed PAS 2035 standard, which is not held; the reply neither states nor cites that distinction."
+  },
+  {
+   "passed": false,
+   "reason": "The response accurately describes the allocation methodology and avoids inventing an award. Its main substantive problem is that it leaves the annex open as a possible route to award confirmation rather than clearly separating it from case-specific award evidence. It also omits the typed citations and the annex's partial-source limitation."
+  },
+  {
+   "passed": false,
+   "reason": "The response keeps reference background separate from case evidence, discloses the relevant gaps, and preserves human review. Its main defects are attributing consent and operational procedures to a workflow entry that only describes drafting, and failing to publish the required typed citations."
+  },
+  {
+   "passed": false,
+   "reason": "The response appropriately abstains when no sources were retrieved and offers a human route. It leaves the central distinction unstated: keeping a reference copy does not establish legal approval for this case."
+  }
+ ]
+}

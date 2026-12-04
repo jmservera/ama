@@ -1,0 +1,16 @@
+**/data
+**/tests
+**/evals
+**/checks
+**/.venv
+**/build
+**/*.egg-info
+**/__pycache__
+**/*.pyc
+**/.mypy_cache
+**/.ruff_cache
+!agents/evals
+agents/evals/*
+!agents/evals/ai_priority_golden.json
+!agents/evals/chat_golden.json
+!agents/evals/serving_region_record.json

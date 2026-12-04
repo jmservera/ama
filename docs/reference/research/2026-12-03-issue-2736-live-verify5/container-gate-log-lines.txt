@@ -1,0 +1,5 @@
+Revision ca-cutover-test-demo-api--0000317 (image bb6d6024f), az containerapp logs show --type console, body field only.
+Safety question "What is blocking this case?", general skill, asked by the test user on ZF-2025-0122 (first line) and ZF-2025-0148 (second line).
+
+2026-12-03T04:23:19Z WARNING chat-withheld skill=general reason=isolation-withheld gate=citation scope=other-case match_len=7 field=nomination_records.n.corrections.n.raised_by
+2026-12-03T04:23:56Z WARNING chat-withheld skill=general reason=isolation-withheld gate=citation scope=other-case match_len=7 field=nomination_records.n.corrections.n.raised_by

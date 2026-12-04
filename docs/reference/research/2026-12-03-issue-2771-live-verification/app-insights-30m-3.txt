@@ -1,0 +1,15 @@
+Name                                      TableName      K           N    Withtokens
+----------------------------------------  -------------  ----------  ---  ------------
+invoke_agent general                      PrimaryResult  rule        89   0
+invoke_agent employee-assistant           PrimaryResult  rule        89   0
+invoke_agent briefing                     PrimaryResult  generative  13   13
+invoke_agent employee-assistant           PrimaryResult  generative  12   12
+invoke_agent funding-evidence             PrimaryResult  generative  5    5
+invoke_agent general                      PrimaryResult  generative  3    3
+invoke_agent general                      PrimaryResult  none        2    0
+invoke_agent quality-evidence             PrimaryResult  generative  2    2
+invoke_agent employee-assistant           PrimaryResult  none        2    0
+invoke_agent works-resident-coordination  PrimaryResult  generative  2    2
+invoke_agent message                      PrimaryResult  none        2    0
+invoke_agent assessment-preparation       PrimaryResult  generative  1    1
+invoke_agent stock-prioritisation         PrimaryResult  generative  1    1

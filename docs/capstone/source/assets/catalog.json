@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "additional_media": [
+    {
+      "id": "cxo-architecture",
+      "part": "ppt/media/roadmap-cxo-architecture.png",
+      "path": "diagrams/architecture/cxo-architecture.png",
+      "sha256": "48de7ca560c4d7b33d0497224e8f2ea05ba7fd00f34b9934a876052b4bb2c356",
+      "pixel_width": 2640,
+      "pixel_height": 1275,
+      "source_svg": "diagrams/architecture/cxo-architecture.svg",
+      "source_sha256": "c7dc69d5f5232db9222f065228ed2a261d9467c796c2866a7f3592f0196966d2",
+      "source_native": "diagrams/architecture/cxo-architecture.excalidraw",
+      "source_native_sha256": "7d2aae927ed5067af95cde0f1b1d72e795482bba9e9dc9b662e2eba4d7d35328",
+      "slides": [
+        13
+      ],
+      "derivation": "Original application concept and receiving chain; headless Chromium screenshot of the SVG, scale 1.5 (Excalidraw CLI unavailable on this host), no account/upload.",
+      "provenance": "Source-backed logical application/data scope, not network or live deployment; separate resident/OneDrive/device/AI acceptance and human decision boundaries remain explicit."
+    },
+    {
+      "id": "azure-architecture",
+      "part": "ppt/media/roadmap-azure-architecture.png",
+      "path": "diagrams/architecture/azure-core.png",
+      "sha256": "75f6b25a5d456e62234dbc0fb792d5177c94735fab3f13f74984ee28944c2e80",
+      "pixel_width": 3600,
+      "pixel_height": 1215,
+      "source_svg": "diagrams/architecture/azure-core.svg",
+      "source_sha256": "745f8d41122eaf0e16ec683e94f2abecf440a79ae088142c6876edc7da02d835",
+      "source_native": "diagrams/architecture/azure-architecture.excalidraw",
+      "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
+      "source_frame": "core",
+      "slides": [
+        44
+      ],
+      "derivation": "Local Excalidraw CLI 0.3.0 native core-frame PNG, existing Chromium, scale 1.5, no account/upload. Selected core with directions to main13 deployment and full-size editable detail.",
+      "provenance": "Original reference-style drawing grounded in Bicep and a bounded architecture review. PaaS/private-endpoint boundaries, conditional paths, separate resident processing and unproved live/compliance acceptance remain distinct."
+    },
+    {
+      "id": "architecture-azure-deployment",
+      "part": "ppt/media/roadmap-azure-deployment.png",
+      "path": "diagrams/architecture/azure-deployment.png",
+      "sha256": "b88da1217e3db7cb0be4edb88c502de2aa35fd1c992bd25d807de927d0c3cee6",
+      "pixel_width": 3600,
+      "pixel_height": 1755,
+      "source_svg": "diagrams/architecture/azure-deployment.svg",
+      "source_sha256": "e616562a60c9f363a3f08fc9808fbf3c90d31fd836988e6ff28044923837cef5",
+      "source_native": "diagrams/architecture/azure-architecture.excalidraw",
+      "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
+      "source_frame": "deployment",
+      "slides": [
+        14
+      ],
+      "derivation": "Local Excalidraw CLI 0.3.0 native deployment-frame PNG, existing Chromium, scale 1.5, no account/upload. Same source model, 2400x1170 wide frame; all projection text is 34 native pixels.",
+      "provenance": "Full source-backed Azure responsibility view, including home receiving chain, retained SQL telemetry/history and on-read averages, separate resident target, supporting services and gated options. Materialization, sensor-to-Quality linkage, shared managed identity/live resident/device and compliance acceptance remain unproved. No new Azure service adoption or runtime behavior."
+    },
+    {
+      "id": "fabric",
+      "part": "ppt/media/roadmap-fabric.png",
+      "path": "assets/official/fabric.png",
+      "sha256": "ed3e3ce3b4d1f45f16e281620e259ddbc6880d55a9686a5a0a89dd6b63285df0",
+      "source_svg": "assets/official/fabric.svg",
+      "source_sha256": "ef80d2edbfc1b045241d2e9550b7930b648d8018e0274116a3df6d6ccf3adbf9",
+      "pixel_width": 512,
+      "pixel_height": 512,
+      "slides": [
+        33
+      ],
+      "source_page": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons",
+      "download_url": "https://raw.githubusercontent.com/microsoft/fabric-samples/main/docs-samples/Icons.zip",
+      "archive_sha256": "fc22e71b0545ed15e22c53f16bf4fb06ffe72daabd3c90a947a6e481c9675e6b",
+      "archive_member": "v6.1.0/package/dist/svg/fabric_48_color.svg",
+      "retrieved": "2026-10-30",
+      "terms": "Microsoft permits architectural diagrams, training, slide decks and documentation; retain labels and unchanged icon appearance. Other rights reserved.",
+      "derivation": "Official SVG rasterized by native PowerPoint Shape.Export; no crop, recolour, flip or rotation."
+    },
+    {
+      "id": "power-bi",
+      "part": "ppt/media/roadmap-power-bi.png",
+      "path": "assets/official/power-bi.png",
+      "sha256": "619caa7a146b2e6d9d65586b23aa7af29de7597d1721250fa89b6c557763dd8e",
+      "source_svg": "assets/official/power-bi.svg",
+      "source_sha256": "264abad01f50acaffb697b3ede22215b7d87f387c1af92f0a0b14117d2c2e4f1",
+      "pixel_width": 512,
+      "pixel_height": 512,
+      "slides": [
+        33
+      ],
+      "source_page": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons",
+      "download_url": "https://raw.githubusercontent.com/microsoft/fabric-samples/main/docs-samples/Icons.zip",
+      "archive_sha256": "fc22e71b0545ed15e22c53f16bf4fb06ffe72daabd3c90a947a6e481c9675e6b",
+      "archive_member": "v6.1.0/package/dist/svg/power_bi_48_color.svg",
+      "retrieved": "2026-10-30",
+      "terms": "Microsoft permits architectural diagrams, training, slide decks and documentation; retain labels and unchanged icon appearance. Other rights reserved.",
+      "derivation": "Official SVG rasterized by native PowerPoint Shape.Export; no crop, recolour, flip or rotation."
+    },
+    {
+      "path": "diagrams/discovery-journey/resident-journey.png",
+      "sha256": "300656fc36b48bedd7bc3d888af1b6b5367f3426800ebb63dbbd91843fe4e913",
+      "pixel_width": 2400,
+      "pixel_height": 840,
+      "source_svg": "diagrams/discovery-journey/resident-journey.svg",
+      "source_sha256": "f2b9c48b0c5c15a67b1e6078099fad35cd0132083bdfbff7e9d04258ac70ea7a",
+      "source_native": "diagrams/discovery-journey/resident-journey.excalidraw",
+      "source_native_sha256": "741c6eaa45b8f6e91115323e2c4f0fa3cca565f749faf06d299885ad3d5b5578",
+      "derivation": "Local @excalidraw/cli 0.2.0 native PNG export with existing Chromium, padding 0 and scale 1.5. No account, upload or remote image generation.",
+      "id": "resident-journey",
+      "part": "ppt/media/journey-resident.png",
+      "slides": [
+        12
+      ],
+      "provenance": "DT Coach bounded synthesis from retained public repository evidence; pain/gain hypotheses, not direct resident research. Editable Excalidraw, SVG, PNG, generator and text equivalent retained together."
+    },
+    {
+      "path": "assets/personas/persona-aadi-kapoor.png",
+      "sha256": "d7f90965e2ba58ea56925e8a14a98c4971f829c8f44031599008f6b39cb2ac3e",
+      "pixel_width": 240,
+      "pixel_height": 240,
+      "source_jpg": "assets/personas/aadi-kapoor-source.jpg",
+      "source_jpg_sha256": "1db5071eca152df358d3f99811ee8783bb4e096dcff89d64edc67b624cc4ad16",
+      "derivation": "Microsoft Graph users/{id}/photos/240x240/$value for the tenant demo account named Aadi Kapoor, retrieved 2026-12-03 with az rest; converted to PNG with Pillow, no edits. No sign-in address or object ID is stored.",
+      "id": "persona-aadi-kapoor",
+      "part": "ppt/media/persona-aadi-kapoor.png",
+      "slides": [
+        6
+      ],
+      "provenance": "Profile photo of the Entra demo account named Aadi Kapoor, part of the synthetic demo data; the persona is not a real person. Its use on the persona page was directed by the owner on 2026-12-03."
+    },
+    {
+      "path": "assets/personas/icon-building-bank.png",
+      "sha256": "7996f06cb6774c3dfb8a451f37db500b2432a6ccac060ff66bd9ace7492b5182",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/personas/icon-building-bank.svg",
+      "source_sha256": "be8bb2c05da95acb0f6426458f956ef2746e28b622d73ae4c797c83bfa6cdccf",
+      "derivation": "Fluent UI System Icons 'Building Bank' 24 regular SVG, fill recoloured to 173F35, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-building-bank",
+      "part": "ppt/media/icon-building-bank.png",
+      "slides": [
+        6
+      ],
+      "provenance": "Persona icon for the sponsor. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/personas/icon-home.png",
+      "sha256": "14e9c9e4fd5cde12874f634f841d398304706827cbccb5989b44fb6c99f869c6",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/personas/icon-home.svg",
+      "source_sha256": "4b877e1cc1d902bc605d9b628fd1494554e2afedf984523ff7b2eb35af1097c0",
+      "derivation": "Fluent UI System Icons 'Home' 24 regular SVG, fill recoloured to 173F35, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-home",
+      "part": "ppt/media/icon-home.png",
+      "slides": [
+        6
+      ],
+      "provenance": "Persona icon for the resident. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/personas/icon-wrench.png",
+      "sha256": "d1a35d7d9e3277a72e5f8689ae48ecd7e393dc0c24ad49ae1defbae81efc5edf",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/personas/icon-wrench.svg",
+      "source_sha256": "6ffd950801330303932e48bc4c4a746c6653c59f06c32ca2a5878d9db26f527e",
+      "derivation": "Fluent UI System Icons 'Wrench' 24 regular SVG, fill recoloured to 173F35, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-wrench",
+      "part": "ppt/media/icon-wrench.png",
+      "slides": [
+        6
+      ],
+      "provenance": "Persona icon for the contractor. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/personas/icon-shield-checkmark.png",
+      "sha256": "edbd7321fe1684b35df744b35a995e269c05ae00986a6ac7af499225acee67f1",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/personas/icon-shield-checkmark.svg",
+      "source_sha256": "9189561f626fb3a865f0027533dcf7c3d655ecd95b61090d0f81a34abcf0a797",
+      "derivation": "Fluent UI System Icons 'Shield Checkmark' 24 regular SVG, fill recoloured to 173F35, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-shield-checkmark",
+      "part": "ppt/media/icon-shield-checkmark.png",
+      "slides": [
+        6
+      ],
+      "provenance": "Persona icon for the reviewers. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-stock.png",
+      "sha256": "5aa3f782d35cf410a5bf85d3d073adf8dcbd062d2ed809026fba34ed93db5ff6",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-stock.svg",
+      "source_sha256": "4a8ad3ac28a38ab63576994c832548b1a236251e8fead52727e97f1dc5b8bf22",
+      "derivation": "Fluent UI System Icons 'Building Multiple' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-stock",
+      "part": "ppt/media/icon-stock.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Stock autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-assessment.png",
+      "sha256": "cd05d7887110e9646ff09a6b89bcc82afe110a1240b7ad13025df1f6f72ffd9d",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-assessment.svg",
+      "source_sha256": "87e812613418af3645581c362931de351492b8f2fa0051f360b6d24a5788b7b1",
+      "derivation": "Fluent UI System Icons 'Clipboard Checkmark' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-assessment",
+      "part": "ppt/media/icon-assessment.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Assessment autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-funding.png",
+      "sha256": "0b2933c5eb99a1026283bc712f59f742a6f19e313fce6c3fd845bdfeb8e848cd",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-funding.svg",
+      "source_sha256": "e3141eeb8f4f2b615027e04228ff07945d40966286efe27b70d2dfcf65d40db1",
+      "derivation": "Fluent UI System Icons 'Money' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-funding",
+      "part": "ppt/media/icon-funding.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Funding autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-coordination.png",
+      "sha256": "293406a64bd48330cf14702dcc786ceb271328e5750010232999af87d2d03b25",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-coordination.svg",
+      "source_sha256": "27e8166160fd0aa1b075f665d5408773919f7262c0faa0bf895fdfcd8f0f6e55",
+      "derivation": "Fluent UI System Icons 'Calendar Checkmark' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-coordination",
+      "part": "ppt/media/icon-coordination.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Coordination autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    },
+    {
+      "path": "assets/autonomy/icon-quality.png",
+      "sha256": "4d828726fba162e1bfe3d186137d1135d0b9a2bce6995e015dc8b4070bec7ba6",
+      "pixel_width": 256,
+      "pixel_height": 256,
+      "source_svg": "assets/autonomy/icon-quality.svg",
+      "source_sha256": "6c795b09c47be44654e52acf6f5bb4488049ac774007dc0586bbfdaeb591a7e5",
+      "derivation": "Fluent UI System Icons 'Shield Checkmark' 24 regular SVG, fill recoloured to 59428C, rendered by headless Chromium at 256 by 256 with a transparent background. No account, upload or remote generation.",
+      "id": "icon-quality",
+      "part": "ppt/media/icon-quality.png",
+      "slides": [
+        17
+      ],
+      "provenance": "Icon for the Quality autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
+      "licence_source": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+        "retrieved": "2026-12-03",
+        "path": "assets/personas/fluent-LICENSE.txt",
+        "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+        "spdx": "MIT"
+      }
+    }
+  ],
+  "media": [
+    {
+      "part": "ppt/media/image24.png",
+      "path": "assets/media/image24.png",
+      "sha256": "5dadd74a601a0df2ba4382c48f4bfdb6c60e2d4107d8459f817d1e9396a41af0",
+      "slides": [
+        14,
+        20
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image3.png",
+      "path": "assets/media/image3.png",
+      "sha256": "d95ca8edffdf15d873894273fd23221e4b64db7b0bd2d1116ac2bba6c9ec13ee",
+      "slides": [
+        2,
+        3
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image1.jpeg",
+      "path": "assets/media/image1.jpeg",
+      "sha256": "6366cbdd650b1111490ccce4bd91e7c62c254e64ced46e2c1813a6a178002f30",
+      "slides": [
+        1
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image2.jpeg",
+      "path": "assets/media/image2.jpeg",
+      "sha256": "3b8bb9ba6d85267d9b30bf66609f9cb391528f55581c11f63dc0685fd6298f1f",
+      "slides": [
+        2
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image4.png",
+      "path": "assets/media/image4.png",
+      "sha256": "e3e4d8f8a30e1b12051907eccaeefdd870d6dc797dcf8cda21e4cbda392fc087",
+      "slides": [
+        2,
+        3,
+        14
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image5.png",
+      "path": "assets/media/image5.png",
+      "sha256": "27a40fa88c31e01c0463d44b75524495d5d06087ac16ce79c534e493d1c3f0a4",
+      "slides": [
+        2,
+        14
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image6.png",
+      "path": "assets/media/image6.png",
+      "sha256": "cbecff037664e043a446729b1a992dddbce5991faf1cce3f3553cd718c122172",
+      "slides": [
+        2,
+        4,
+        12,
+        14,
+        25
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image7.png",
+      "path": "assets/media/image7.png",
+      "sha256": "d8f4e36552d64749eba01f9ab42d5eba861a3f5ff35857688b34e8cf453112d3",
+      "slides": [
+        3,
+        14
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image8.png",
+      "path": "assets/media/image8.png",
+      "sha256": "0921c048b6e26b48df72211e4ead064fd6d11eb985841c2026ea294f1534421b",
+      "slides": [
+        3,
+        25
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image9.png",
+      "path": "assets/media/image9.png",
+      "sha256": "f837d8412ff5db2480c42003dd1e8b2d91d64fd1251cd74d7a127f31bfe05e2a",
+      "slides": [
+        3,
+        4,
+        9,
+        14,
+        15,
+        23
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image10.png",
+      "path": "assets/media/image10.png",
+      "sha256": "978cc6759f06276619d3122f47119298cc546f6f224b39b276c8b5c67af37eb6",
+      "slides": [
+        3,
+        10
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image11.png",
+      "path": "assets/media/image11.png",
+      "sha256": "691d12c8568fa7cff1e4233fb6a2091a794b71e65f18e8f515f6fa0efc2a15e2",
+      "slides": [
+        4
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image12.png",
+      "path": "assets/media/image12.png",
+      "sha256": "4c7fde72fef9bd8261a31cacea3b82499b853546e6c0196a8e5796ba7eb2592a",
+      "slides": [
+        4,
+        10,
+        14,
+        21
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image13.png",
+      "path": "assets/media/image13.png",
+      "sha256": "5e5cb76dbec297b3b7313f5aabacfb37cba179ef941705077071199f0e3b209b",
+      "slides": [
+        4,
+        15
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image14.png",
+      "path": "assets/media/image14.png",
+      "sha256": "3be0d5dda089346613a7b8d4484d6ed26f88d276f08fc36189d854982b4cdf04",
+      "slides": [
+        4,
+        14
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image15.png",
+      "path": "assets/media/image15.png",
+      "sha256": "f4be1e6c6f532148eb6524330337905b9642bdfbbcee0c39544801957ce6029f",
+      "slides": [
+        4,
+        10,
+        12,
+        14,
+        16,
+        20,
+        23
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image16.png",
+      "path": "assets/media/image16.png",
+      "sha256": "820cb545d3b9bc45586fb17b55fa7d26d57845eb62b684f17871df3196073a8e",
+      "slides": [
+        6,
+        9,
+        10,
+        12,
+        14,
+        21,
+        25
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image17.jpeg",
+      "path": "assets/media/image17.jpeg",
+      "sha256": "c62033ff4e502bf98d5caeedc00ed02a8c59564becd47d3229529f919b1d74a8",
+      "slides": [
+        7
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image18.png",
+      "path": "assets/media/image18.png",
+      "sha256": "f21a36def20b4c56fe326e3ab978fc47812eeb4bf2783dae0e032cabb0c67cc8",
+      "slides": [
+        9,
+        14,
+        15,
+        19
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image19.png",
+      "path": "assets/media/image19.png",
+      "sha256": "466804586e17270c33fc4166b91cdfbb6cc9bd7c7eff1959dde181c16f21f234",
+      "slides": [
+        9,
+        24
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image20.png",
+      "path": "assets/media/image20.png",
+      "sha256": "67150ff376e070366e80f86c6a957ac8ec4a6be84134e44a41cd78e5116d4280",
+      "slides": [
+        10,
+        11,
+        14,
+        15
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image21.png",
+      "path": "assets/media/image21.png",
+      "sha256": "d2aa1d175862272ec09f0290b016a49828a72be91dc854dcf91b2836d3b5fd08",
+      "slides": [
+        10,
+        14
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image22.png",
+      "path": "assets/media/image22.png",
+      "sha256": "3cd719fa3276ef4afc628e2db8ee3f3516a1d8a93ef29c3c24af6fde73e8b10f",
+      "slides": [
+        10,
+        12,
+        14,
+        25
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image23.png",
+      "path": "assets/media/image23.png",
+      "sha256": "0e4231fd8ab05f89816ea9d2734f343aaf96628e4c60b08eefaec65faeb99ab3",
+      "slides": [
+        14,
+        21,
+        23
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image25.png",
+      "path": "assets/media/image25.png",
+      "sha256": "d1cdb27d97b240ec9d5f8019956fe41d10007b1694d0de418307dab0c619865d",
+      "slides": [
+        14
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image26.png",
+      "path": "assets/media/image26.png",
+      "sha256": "cca715f0f049f88ee7882c64606e3c7ce12b23cd87fb07d0d5989ad15dd3e98f",
+      "slides": [
+        16,
+        17,
+        18,
+        19,
+        52
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image27.png",
+      "path": "assets/media/image27.png",
+      "sha256": "6a20d62e592f1d4db3238d855206a55b84e671f85dbae23237ef3b6ad6be7b03",
+      "slides": [
+        17,
+        18,
+        19,
+        43
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image28.png",
+      "path": "assets/media/image28.png",
+      "sha256": "e8575262cc18b899520be492c4d9917dc40bbdd3535fa2f11c0429a04d0e3105",
+      "slides": [
+        17,
+        18,
+        19,
+        46
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image29.png",
+      "path": "assets/media/image29.png",
+      "sha256": "43f4d575312397cb2313fe600418c2a4fd1c68b50f3b4d055861009dcee8cd0c",
+      "slides": [
+        17,
+        18,
+        19
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image30.png",
+      "path": "assets/media/image30.png",
+      "sha256": "2fc2bb2c0d60f603a34094320e16abd22842e3dbe015c8b62f37a8edf38c0634",
+      "slides": [
+        18,
+        19
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image31.png",
+      "path": "assets/media/image31.png",
+      "sha256": "dba7bc0927ea2a28f2b5b15c5474f39ac52d645c3d4e10c1329ec6864880f117",
+      "slides": [
+        18,
+        19,
+        43
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image32.png",
+      "path": "assets/media/image32.png",
+      "sha256": "7865d31d71a1872ae721fa11e3ddb3a647a4502cea4610f4867eeddf8729b820",
+      "slides": [
+        18,
+        19,
+        43
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image33.jpeg",
+      "path": "assets/media/image33.jpeg",
+      "sha256": "9d16c323216e0833ea5b6a91ab6f7b19dcefcff192897e2cf61b5b8826c58820",
+      "slides": [
+        20
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image34.jpeg",
+      "path": "assets/media/image34.jpeg",
+      "sha256": "d603fadeb3f4afc81cd849ef2acc974dadaf6ca95b805cb2f95d129c449f69c6",
+      "slides": [
+        26
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image36.png",
+      "path": "assets/media/image36.png",
+      "sha256": "7a767d390d4a42574ed28830638a5c6efc65e98147b632fb86f58f5cadba19aa",
+      "slides": [
+        52
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    },
+    {
+      "part": "ppt/media/image35.png",
+      "path": "assets/media/image35.png",
+      "sha256": "56ceb10da5366826ba75dcbca82799a52d9d860f4945077861d102447279f27a",
+      "slides": [
+        46
+      ],
+      "provenance": "Owner-supplied native Cowork deck. Embedded source bytes retained; individual original URL, prompt and licence are not established by extraction.",
+      "clearance": "Repository clearance was recorded for the supplied Cowork outputs; no new external-publication clearance is inferred."
+    }
+  ]
+}

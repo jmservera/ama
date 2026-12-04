@@ -1,0 +1,206 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "name": "status-and-boundary",
+      "content": {
+        "json": "# Zava Forward operations\nSource-only candidate, not operational acceptance. Select a window below. No telemetry, missing approvals or query/access errors mean **Insufficient / Blocked**, never healthy or zero cost. Application Insights instrumentation and availability tests are not provisioned by this workbook. Request success is not availability. Proposed ADR 0001 targets are unmeasured, not approved SLO attainment.\n\n[Operator runbooks and acceptance gaps](https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md). New job/IoT alert candidates are disabled by default; check actual deployed rule status separately. Disabled agent-tasks poison-queue and AI-limit alert candidates require separate activation switches and approval; import-jobs poison queue and RAI-harm aggregate alerts remain explicit source gaps with no live alert installed."
+      }
+    },
+    {
+      "type": 9,
+      "name": "window",
+      "content": {
+        "version": "KqlParameterItem/1.0",
+        "parameters": [
+          {
+            "id": "window",
+            "name": "TimeRange",
+            "type": 4,
+            "isRequired": true,
+            "value": { "durationMs": 86400000 },
+            "typeSettings": { "selectableValues": [ { "durationMs": 3600000 }, { "durationMs": 86400000 }, { "durationMs": 2592000000 } ] }
+          }
+        ]
+      }
+    },
+    {
+      "type": 1,
+      "name": "sample-caveat",
+      "content": {
+        "json": "## Requests, errors and latency\nCounts use Application Insights ItemCount sampling weights; p95 is weighted request DurationMs, not average platform latency or end-to-end scenario completion. Invalid/missing fields are excluded and counted. The result names the selected window and as-of UTC. Empty/absent tables return Insufficient; permission, schema or query failures remain **Blocked** even if a panel shows an error. Query source validation is not service execution."
+      }
+    },
+    {
+      "type": 3,
+      "name": "requests",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Sample-weighted requests, failures and p95 (ms)",
+        "query": "let samples = union isfuzzy=true (datatable(TimeGenerated:datetime, _ResourceId:string, ItemCount:int, Success:bool, DurationMs:real)[]), AppRequests | project TimeGenerated, _ResourceId, ItemCount, Success, DurationMs; samples | where _ResourceId =~ '__APP_INSIGHTS_ID__' and TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) | extend Valid = isnotnull(ItemCount) and ItemCount > 0 and isnotnull(Success) and isnotnull(DurationMs) and DurationMs >= 0 | summarize ObservedRows=count(), InvalidRows=countif(not(Valid)), WeightedRequests=sumif(ItemCount, Valid), WeightedFailures=sumif(ItemCount, Valid and Success == false), P95Ms=percentilew(iff(Valid, DurationMs, real(null)), iff(Valid, ItemCount, 0), 95) | extend Status=iff(WeightedRequests > 0 and InvalidRows == 0, 'Observed samples; not SLO acceptance', 'Insufficient'), FailurePercent=iff(WeightedRequests > 0, 100.0 * WeightedFailures / WeightedRequests, real(null)), P95Ms=iff(WeightedRequests > 0, P95Ms, real(null)), WeightedRequests=iff(WeightedRequests > 0, WeightedRequests, long(null)), WeightedFailures=iff(WeightedRequests > 0, WeightedFailures, long(null)), WindowStart={TimeRange:start}, WindowEnd={TimeRange:end}, AsOfUtc=now() | project Status, WindowStart, WindowEnd, AsOfUtc, ObservedRows, InvalidRows, WeightedRequests, WeightedFailures, FailurePercent, P95Ms",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 3,
+      "name": "availability",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Availability-test samples (not request success or a production SLO)",
+        "query": "let samples = union isfuzzy=true (datatable(TimeGenerated:datetime, _ResourceId:string, ItemCount:int, Success:bool)[]), AppAvailabilityResults | project TimeGenerated, _ResourceId, ItemCount, Success; samples | where _ResourceId =~ '__APP_INSIGHTS_ID__' and TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) | extend Valid = isnotnull(ItemCount) and ItemCount > 0 and isnotnull(Success) | summarize ObservedRows=count(), InvalidRows=countif(not(Valid)), WeightedTests=sumif(ItemCount, Valid), WeightedSuccessfulTests=sumif(ItemCount, Valid and Success == true) | extend Status=iff(WeightedTests > 0 and InvalidRows == 0, 'Observed tests; not SLO acceptance', 'Insufficient'), TestSuccessPercent=iff(WeightedTests > 0, 100.0 * WeightedSuccessfulTests / WeightedTests, real(null)), WeightedTests=iff(WeightedTests > 0, WeightedTests, long(null)), WeightedSuccessfulTests=iff(WeightedTests > 0, WeightedSuccessfulTests, long(null)), WindowStart={TimeRange:start}, WindowEnd={TimeRange:end}, AsOfUtc=now() | project Status, WindowStart, WindowEnd, AsOfUtc, ObservedRows, InvalidRows, WeightedTests, WeightedSuccessfulTests, TestSuccessPercent",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 1,
+      "name": "edge-caveat",
+      "content": {
+        "json": "## Ingress requests, errors and latency (Container Apps)\nCounts come from Container Apps ingress logs, which exist without Application Insights instrumentation. Server errors are responses with status 500 or above; status 0 rows are connections the client closed before a response and are shown separately. Latency is the p95 of RequestDuration in milliseconds. Only time, app name, status and duration are read; no path, user agent or client address. This is ingress outcome, not an availability test, an end-to-end scenario result or a production SLO. An empty table returns Insufficient; permission or query failures remain **Blocked**."
+      }
+    },
+    {
+      "type": 3,
+      "name": "edge-requests",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Ingress requests, server errors and p95 (ms), not an SLO",
+        "query": "let samples = union isfuzzy=true (datatable(TimeGenerated:datetime, ContainerAppName:string, StatusCode:int, RequestDuration:long)[]), ContainerAppHTTPLogs | project TimeGenerated, ContainerAppName, StatusCode, RequestDuration; samples | where TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) | extend Valid = isnotnull(StatusCode) and StatusCode >= 0 and isnotnull(RequestDuration) and RequestDuration >= 0 | summarize ObservedRows=count(), InvalidRows=countif(not(Valid)), Apps=dcount(ContainerAppName), Requests=countif(Valid and StatusCode > 0), ClientAborted=countif(Valid and StatusCode == 0), ServerErrors=countif(Valid and StatusCode >= 500), P95Ms=todouble(percentile(iff(Valid, RequestDuration, long(null)), 95)) | extend Status=iff(Requests > 0 and InvalidRows == 0, 'Observed ingress rows; not SLO acceptance', 'Insufficient'), NonServerErrorPercent=iff(Requests > 0, 100.0 * (Requests - ServerErrors) / Requests, real(null)), ServerErrorPercent=iff(Requests > 0, 100.0 * ServerErrors / Requests, real(null)), P95Ms=iff(Requests > 0, P95Ms, real(null)), AsOfUtc=now() | project Status, AsOfUtc, ObservedRows, InvalidRows, ClientAborted, Apps, Requests, ServerErrors, ServerErrorPercent, NonServerErrorPercent, P95Ms",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 1,
+      "name": "cost-and-budget",
+      "content": {
+        "json": "## Cost against budget: Unknown / unreconciled\nConfigured resource-group monthly budget: **__MONTHLY_BUDGET__ in the billing currency**, resource `__BUDGET_NAME__`. This is a template setting, not an observed bill, approved new allocation or remaining headroom. The table below reconciles ingested Azure Cost Management export rows (`AzureCostExport_CL` or `FocusCost_CL`) for the same billing month and currency. When those rows are absent or do not match, actual spend and forecast are **Unknown** and variance is **Unreconciled**, never zero. Open the resource group's Cost Management > Cost analysis and Budgets in the Azure portal; record the exact same calendar month, scope, billing currency, retrieval date and billing record before any comparison.\n\nThe existing budget sends notifications above **80% actual** and **100% forecast**. Notification is **not a hard cap** and does not stop workloads, dispatch or billing. Delayed cost records do not establish headroom. [Budget response](https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md#budget-actual80)."
+      }
+    },
+    {
+      "type": 3,
+      "name": "cost-vs-budget",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Azure cost record against the configured budget",
+        "query": "let ConfiguredMonthlyBudget=__MONTHLY_BUDGET__; let ExpectedCurrency='USD'; let PeriodStart=startofmonth({TimeRange:end}); let SinglePeriod=startofmonth({TimeRange:start}) == startofmonth({TimeRange:end}); let exportRows = union isfuzzy=true (datatable(BillingPeriodStart_t:datetime, BillingCurrency_s:string, ActualCost_d:real, ForecastCost_d:real)[]), AzureCostExport_CL | project BillingPeriodStart=startofmonth(BillingPeriodStart_t), Currency=BillingCurrency_s, ActualCost=ActualCost_d, ForecastCost=ForecastCost_d; let focusRows = union isfuzzy=true (datatable(BillingPeriodStart_t:datetime, BillingCurrency_s:string, BilledCost_d:real)[]), FocusCost_CL | project BillingPeriodStart=startofmonth(BillingPeriodStart_t), Currency=BillingCurrency_s, ActualCost=BilledCost_d, ForecastCost=real(null); union exportRows, focusRows | extend Matched = SinglePeriod and BillingPeriodStart == PeriodStart and isnotempty(Currency) and Currency =~ ExpectedCurrency and isnotnull(ActualCost) | summarize ExportRows=count(), MatchedRows=countif(Matched), Actual=sumif(ActualCost, Matched), Forecast=maxif(ForecastCost, Matched and isnotnull(ForecastCost)) | extend ConfiguredMonthlyBudget=ConfiguredMonthlyBudget, BudgetResource='__BUDGET_NAME__', AzureActualCost='Unknown', AzureForecast='Unknown', VarianceAgainstBudget='Unreconciled', PercentOfBudget=real(null) | extend AzureActualCost=iff(MatchedRows > 0 and ConfiguredMonthlyBudget > 0, tostring(round(Actual, 2)), AzureActualCost), AzureForecast=iff(MatchedRows > 0 and isnotnull(Forecast) and ConfiguredMonthlyBudget > 0, tostring(round(Forecast, 2)), AzureForecast), PercentOfBudget=iff(MatchedRows > 0 and ConfiguredMonthlyBudget > 0, round(100.0 * Actual / ConfiguredMonthlyBudget, 1), PercentOfBudget), VarianceAgainstBudget=iff(MatchedRows > 0 and ConfiguredMonthlyBudget > 0, tostring(round(Actual - ConfiguredMonthlyBudget, 2)), VarianceAgainstBudget), Basis=iff(MatchedRows > 0, 'Ingested Azure Cost Management export rows for the same billing month and currency; a notification threshold, not a hard cap; delayed rows do not establish headroom', 'Unreconciled: no Azure Cost Management export rows for the same billing month and currency (or the window spans months); this is not zero spend'), WindowStart={TimeRange:start}, WindowEnd={TimeRange:end}, AsOfUtc=now() | project ConfiguredMonthlyBudget, BudgetResource, AzureActualCost, AzureForecast, PercentOfBudget, VarianceAgainstBudget, ExportRows, MatchedRows, Basis, WindowStart, WindowEnd, AsOfUtc",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 3,
+      "name": "ai-usage-by-capability",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Metered AI usage by capability and month beside the Azure cost record",
+        "query": "ContainerAppConsoleLogs | where TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) and Log has 'AI_USAGE' | parse Log with * 'AI_USAGE capability=' Capability ' period=' Period ' calls=' Calls:long ' tokens=' Tokens:long ' usage=' UsageState ' outcome=' Outcome | where isnotempty(Capability) and isnotempty(Period) | summarize MeteredCalls=sum(Calls), MeteredTokens=sumif(Tokens, UsageState == 'known'), CallsWithUnknownUsage=sumif(Calls, UsageState != 'known'), NonReturnedCalls=sumif(Calls, Outcome != 'returned') by Capability, Period | extend MeteredCharge='Unknown (no dated price in the console signal)', AzureCostRecord='Unknown (billing record not connected)', UnreconciledVariance='Unreconciled, not zero', ConfiguredMonthlyBudget=__MONTHLY_BUDGET__, Basis='Non-authoritative console aggregate; may include work later rolled back; the assistant ledger and Azure billing record are the sources', AsOfUtc=now() | order by Period asc, Capability asc",
+        "noDataMessage": "Insufficient: no AI_USAGE telemetry in the selected window. This is not zero usage or zero cost.",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 3,
+      "name": "ai-variance-by-period",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Unreconciled AI cost variance by period (metered minus billed)",
+        "query": "ContainerAppConsoleLogs | where TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) and Log has 'AI_USAGE' | parse Log with * 'AI_USAGE capability=' Capability ' period=' Period ' calls=' Calls:long ' tokens=' Tokens:long ' usage=' UsageState ' outcome=' Outcome | extend Attributed = isnotempty(Capability) and isnotempty(Period) | summarize CapabilitiesSeen=dcountif(Capability, Attributed), AttributedCalls=sumif(Calls, Attributed), UnattributedUsageRows=countif(not(Attributed)), CallsWithUnknownUsage=sumif(Calls, Attributed and UsageState != 'known') by Period | extend AzureCostRows=long(0), MeteredCost=real(null), BilledCost=real(null), Variance=real(null) | extend UnreconciledVariance=iff(UnattributedUsageRows > 0 or AzureCostRows == 0, 'Unreconciled, not zero', 'Compare metered and billed cost'), Basis='Metered minus billed is unknown until a dated price and the Azure billing record for the same scope, month and currency are connected; missing cost rows are shown, not zero', AsOfUtc=now() | order by Period asc",
+        "noDataMessage": "Insufficient: no AI_USAGE telemetry in the selected window. This is not zero usage, zero cost or reconciled variance.",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 3,
+      "name": "operation-errors-latency",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "HTTP and job operation errors and p95 latency (ms) by operation",
+        "query": "let samples = union isfuzzy=true (datatable(TimeGenerated:datetime, _ResourceId:string, ItemCount:int, Success:bool, DurationMs:real, OperationName:string)[]), AppRequests | project TimeGenerated, _ResourceId, ItemCount, Success, DurationMs, OperationName; samples | where _ResourceId =~ '__APP_INSIGHTS_ID__' and TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) | where isnotnull(ItemCount) and ItemCount > 0 and isnotnull(Success) and isnotnull(DurationMs) and DurationMs >= 0 | summarize WeightedOperations=sum(ItemCount), WeightedErrors=sumif(ItemCount, Success == false), P95Ms=percentilew(DurationMs, ItemCount, 95) by OperationName | extend ErrorPercent=100.0 * WeightedErrors / WeightedOperations, Status='Observed samples; not SLO acceptance', AsOfUtc=now() | order by ErrorPercent desc",
+        "noDataMessage": "Insufficient: no request telemetry in the selected window. This is not zero errors.",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 3,
+      "name": "job-execution-health",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Container Apps job execution health by job (events, not an SLO)",
+        "query": "let events = union isfuzzy=true (datatable(TimeGenerated:datetime, JobName:string, Reason:string, Log:string)[]), ContainerAppSystemLogs | project TimeGenerated, JobName, Reason, Log; events | where TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) and isnotempty(JobName) | summarize Starts=countif(Reason == 'SuccessfulCreate'), CompletedRuns=countif(Reason == 'Completed'), FailureEvents=countif(Reason == 'BackoffLimitExceeded' or Log has 'has a failed container'), LastEventUtc=max(TimeGenerated) by JobName | extend Status=case(Starts == 0 and FailureEvents == 0, 'Insufficient: no executions observed', FailureEvents > 0, 'Failures observed', 'No failure events in window'), Note='Failure events can exceed failed executions; not zero when absent', Owner='Digital service owner, appointment pending', Runbook='infra/monitoring-runbooks.md#job-execution-health', AsOfUtc=now() | order by FailureEvents desc, JobName asc",
+        "noDataMessage": "Insufficient: no job system telemetry in the selected window. This is not proof that jobs ran or succeeded.",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 3,
+      "name": "app-replica-health",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Container Apps replica health by app (events, not availability tests or an SLO)",
+        "query": "let events = union isfuzzy=true (datatable(TimeGenerated:datetime, ContainerAppName:string, JobName:string, Reason:string)[]), ContainerAppSystemLogs | project TimeGenerated, ContainerAppName, JobName, Reason; events | where TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) and isempty(JobName) and isnotempty(ContainerAppName) | summarize Starts=countif(Reason == 'ContainerStarted'), ProbeFailures=countif(Reason == 'ProbeFailed'), Terminations=countif(Reason == 'ContainerTerminated'), LastEventUtc=max(TimeGenerated) by ContainerAppName | extend Status=case(Starts == 0 and ProbeFailures == 0 and Terminations == 0, 'Insufficient: no replica events observed', ProbeFailures > 0, 'Probe failures observed', 'No probe failures in window'), Note='Replica event proxy while no availability tests exist; not zero when absent', Owner='Digital service owner, appointment pending', Runbook='infra/monitoring-runbooks.md#app-replica-health', AsOfUtc=now() | order by ProbeFailures desc, ContainerAppName asc",
+        "noDataMessage": "Insufficient: no app system telemetry in the selected window. This is not proof that apps were available.",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 3,
+      "name": "ai-limit-breaches",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "AI limit holds by reason and month",
+        "query": "ContainerAppConsoleLogs | where TimeGenerated between ({TimeRange:start} .. {TimeRange:end}) and Log has 'AI_LIMIT_BREACH' | parse Log with * 'AI_LIMIT_BREACH reason=' Reason ' route=' Route | where isnotempty(Reason) | summarize Holds=count() by Reason, Period=format_datetime(TimeGenerated, 'yyyy-MM') | extend Owner='Competent task owner and Digital service owner, appointment pending', Runbook='infra/monitoring-runbooks.md#ai-limits', AsOfUtc=now() | order by Period asc, Reason asc",
+        "noDataMessage": "Insufficient: no AI_LIMIT_BREACH telemetry in the selected window. This is not proof that limits held.",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "resourceIds": ["__WORKSPACE_ID__"],
+        "timeContextFromParameter": "TimeRange",
+        "visualization": "table"
+      }
+    },
+    {
+      "type": 1,
+      "name": "ai-usage-and-harm",
+      "content": {
+        "json": "## AI consumption and harm: Blocked / insufficient\n| Surface | Capability and period | Current evidence |\n| --- | --- | --- |\n| Calls and tokens by capability and month | Panel above, from the console `AI_USAGE` marker | Insufficient when absent; a non-authoritative aggregate, not the ledger |\n| Azure cost record / dated versioned price | Not connected | Unknown; no consumption-to-currency conversion |\n| Metered-to-billing variance | Same scope/month/currency not established | Unknown / unreconciled, not zero |\n| Calls/tokens/budget/expiry alerts | Candidate rule and holds panel above | Blocked until owner, limits and signal are approved; the rule is disabled by default |\n| Harm/quality/disparity/review burden | Source declarations recorded per task/release; live telemetry and OD-51 threshold approvals not connected | Insufficient; approval rate is not safety evidence |\n| Disabled task monitoring | Named owner/manual route not verified | Blocked; inspect existing audit/continuity surfaces |\n\nUse the existing protected SQL audit/report and incident-control paths, not a new telemetry store. Do not copy prompts, source text, sensitive reasons, tokens, identities, readings or chat here. Human threshold/owner approval, repeat-event/window reconciliation and an owned suspension drill remain required. Constructed fixtures are synthetic, not actual approval. [AI limit gap](https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md#ai-limits) and [incident response](https://github.com/jmservera/ama/blob/main/infra/monitoring-runbooks.md#rai-harm)."
+      }
+    }
+  ],
+  "isLocked": false,
+  "fallbackResourceIds": ["__WORKSPACE_ID__"],
+  "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}

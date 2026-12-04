@@ -1,0 +1,18 @@
+# Build context is src/ (docker build -f src/api/Dockerfile src). Allow only what the image copies.
+*
+!build-requirements.txt
+!core/pyproject.toml
+!core/src
+!agents/pyproject.toml
+!agents/src
+!agents/evals/ai_priority_golden.json
+!agents/evals/chat_golden.json
+!agents/evals/serving_region_record.json
+!orchestrator/pyproject.toml
+!orchestrator/src
+!api/requirements.txt
+!api/pyproject.toml
+!api/src
+**/__pycache__
+**/*.pyc
+**/data

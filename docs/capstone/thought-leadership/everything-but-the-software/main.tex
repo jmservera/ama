@@ -1,0 +1,1586 @@
+% !TEX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basictext}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor={blue!50!black},citecolor={blue!50!black},urlcolor={blue!50!black}]{hyperref}
+\makeatletter\providecommand*{\toclevel@lstlisting}{0}\makeatother
+
+\hypersetup{pdftitle={Everything but the Software: Stable Retention, Missing Features and the Cost of Consolidation},pdfauthor={Juan Manuel Servera Bondroit; Isabel Cabezas Martin}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\sourceref}[1]{\hyperref[prov:#1]{\textsf{#1}}}
+\newcommand{\armlegend}{A\@: feature-only; B\@: consolidation; C\@: read-only
+review; D\@: longer feature-only sessions; E\@: visible-specification repair.}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+
+\title{Everything but the Software:\\[4pt]
+\large Stable Retention, Missing Features and the Cost of Consolidation.\\
+An Exploratory Case Study and Experiment}
+
+\author{%
+Juan Manuel Servera Bondroit%
+\thanks{The views expressed are the authors' own and do not
+necessarily reflect those of Microsoft.}\\[4pt]
+\small Senior Partner Solution Architect\\
+\small Microsoft EMEA, Zurich
+\and
+Isabel Cabezas Martin\\[4pt]
+\small Software Engineer\\
+\small Frontier Company at Microsoft, Zurich
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+I spent weeks refining requirements with agents before asking a coordinator
+agent I had created to manage a ``herd'' of agents researching, building and
+verifying the product's code. After 47 completed issues in five days, checks
+were passing, but I could not sign in.
+What does each feature leave for the next one?
+We tested three models across five arms with 21 runs per cell, each building
+ten Python features before a withheld change request, with hidden tests
+after each step.
+Earlier behaviour was largely preserved: one of 315 runs ended with an
+open regression, and workflow replay found no witnessed losses in 626
+evaluable packets, each representing one run at one endpoint.
+Consolidation removed complexity hotspots, but its coverage gain over longer
+sessions was 1.19 percentage points (conditional 95\% interval [0.10, 2.22]);
+the controls left only a 3.04-point ceiling against the pre-specified
+ten-point target.
+The main failures concerned missing ranking features and permission
+boundaries; read-only review completed the extension in 16/21 Gemini runs
+versus 8/21 with consolidation, which used 1.84--2.25 times the delivery
+credits of feature-only work in fully billed subsets.
+Rollback and immutable accepted tests plausibly helped prevent decay while
+also obstructing a later feature, but no arm tested their absence.
+Unregistered amendments, uncertain run independence, incomplete billing and
+judging, and two unknown extension outcomes limit this single-task study.
+Structural cleanup improved the measured code properties without
+demonstrating cheaper adaptation.
+\end{abstract}
+
+\noindent\textbf{Keywords:} agentic software engineering; coding agents;
+spec-driven development; software evolution; technical debt; refactoring;
+feedback loops; human-AI interaction; exploratory case study; experiment protocol.
+
+\section{Introduction}\label{sec:intro}
+
+For my capstone in Microsoft's internal Azure Master Architect (AMA)
+programme~\cite{microsoftamabadge}, I was developing a product from an assigned synthetic
+housing-retrofit use case: helping staff coordinate energy-efficiency
+work on residents' homes.\footnote{``I'' identifies Servera Bondroit's participant account; ``we''
+identifies the authors' experiment, analysis and paper.}
+I used the HyperVelocity methodology~\cite{hvecore} to move an early
+prototype towards
+production readiness while leaving out some non-essential production
+requirements, expecting to keep the behaviour that already worked.
+Short exchanges with agents had produced a prototype and a Minimum Viable
+Experiment (MVE) in a few hours, including working sign-in. I used those
+results to refine the business and product requirements documents (BRD and
+PRD), then gave this coordinator agent and its parallel workers a formal backlog to
+implement autonomously. I call these managed worker agents a ``herd'', using
+the metaphor developed in my practitioner article
+\emph{The Agent Shepherd}~\cite{servera2026shepherd}.
+My account records 47 completed issues out of more
+than 180 in the first 5 days. I could inspect completed issues and passing
+checks, but when I opened the replacement to provide feedback, I could not
+sign in to the new application.
+
+The immediate problem was a blocked deployment and sign-in workflow,
+but it raised a question about the accumulated system:
+when a change passes its local checks, what evidence shows that the next
+change inherits working software?
+
+Inherited faults predate coding agents: the Knight Capital incident
+combined old router code with an incomplete deployment and inadequate
+controls~\cite{sec2013knight}, illustrating why local feature checks can
+miss the state a deployment inherits.
+
+Established engineering practice has a long answer to inherited faults:
+define which behaviour a change must preserve, test it, and keep the
+running increment available for feedback, allowing refactoring to change
+the implementation while those contracts continue to hold
+~\cite{parnas1994aging,beck2002tdd,beck2004xp,fowler2007stamina}.
+Anthropic's long-running-agent example makes this concrete: before adding
+a feature to a chat application, the next session starts the server,
+opens a new chat, sends a message and checks for a response
+~\cite[Getting up to speed]{anthropic2025harness}. That check asks whether the previous session left a usable application for the next change, a concern revisited by Beck and Fowler~\cite{beck2026prodacity,fowler2025thoughts}. Beck's distinction between producing code and learning through working
+software sharpens the research question~\cite{beck2026prodacity}:
+what does a feature leave behind for the next one?
+
+Before asking the coordinator to implement the backlog, I had spent weeks
+working through the requirements with the agents and recording our decisions.
+Research agents maintained the evidence base, and in one what-if exercise, I asked whether phone photos with
+GPS metadata would make an assessment agent more useful; the resulting
+proposal still required checked provenance and a professional decision.
+Persona and journey work examined who would take over a case when information or approval was missing.
+Disposable pilots and prototypes exposed workflow problems before a usable minimum viable product (MVP)
+emerged, and a backlog agent
+translated the resulting requirements and architecture decisions into epics
+and user stories.
+I expected the agents to build the product faster and make fewer mistakes
+because we had already questioned and revised the requirements.
+
+My attempts to use the new application changed what I asked the coordinator
+to do next: provide a running website, fix the missing workflow and refactor.
+The case analysis follows those requests to see where preparation and local
+completion checks failed to preserve the workflow I needed.
+The public repository, pull requests, append-only log and versioned
+coordinator instructions document that evolving record~\cite{servera2026ama};
+the source package pins the evidence used here.
+My earlier experience on another book-search project (Aithena, with PDF
+ingestion and a browser interface, discussed in the supplement) and the
+external PhotoCraft inspection selected after the motivating-case analysis
+are documented as contextual comparisons in the Supplement.
+
+The initial conjecture was that feature-driven delivery carries
+unresolved errors and avoidable change burden forward, and that cumulative
+verification and consolidation can reduce that burden. We distinguish
+the software being changed from the instructions used to change it; in this case, my
+instructions grew to require the full research, plan, implement and review
+(RPI) sequence, committed evidence
+and recurring checks (Section~\ref{sec:coordinator}). Section~\ref{sec:background} separates these
+pathways; the case then examines how they interact with completion proxies,
+review capacity and product-use feedback.
+
+Stable behaviour would count against the conjecture under the tested conditions, while a single regression would provide little evidence of progressive decay. Here
+\emph{feature-driven decay} means a measurable loss of previously passing
+behaviour or a rising cost and failure burden across sequential changes.
+The experiment asks agents to build the same small Python
+package, called S1, through ten features and then complete a withheld
+change request (CR1). The arms compare feature-only work (A), consolidation (B), read-only review (C), longer feature sessions (D) and visible-specification repair (E). A \emph{contract} is a required behaviour checked by a fixed hidden test, and the analysis distinguishes the \emph{decay premise} from
+the \emph{consolidation remedy} through three predictions and a check of
+whether consolidation actually changed the code.
+
+\paragraph{P1 (Short-horizon decay premise).}
+Without a dedicated
+post-feature pause (Arms~A and~D), sequential delivery across ten features
+induces progressive behavioural loss by the final feature checkpoint
+($P_{10}$): previously passing contracts still fail, failures accumulate
+across cycles, or replayed workflows lose earlier capabilities.
+
+\paragraph{P2 (Primary coverage gain threshold).}
+Scheduled consolidation (Arm~B) exceeds the matched-allowance longer-session control
+(Arm~D) in equal-model-weight final hidden-test coverage at $P_{10}$ by at
+least the pre-specified minimum useful effect of $\Delta_*=10$ percentage
+points (Section~\ref{sec:protocollimits}).
+
+\paragraph{P3 (Change-request adaptability and short-horizon payback).}
+Consolidation (Arm~B) raises held-out CR1 success and reduces CR1 or net
+credit expenditure relative to feature-only delivery (Arm~A), read-only
+review (Arm~C) and longer sessions (Arm~D).
+
+\paragraph{Manipulation check (Structural treatment fidelity).}
+Consolidation reduces functions above cyclomatic complexity 10, duplication
+and lint density towards its stopping targets, checking whether
+the intervention changed structure before the behavioural
+results are interpreted.
+
+The results changed our interpretation: most acquired behaviour survived,
+while structural cleanup produced a coverage gain below the practical
+benchmark (Table~\ref{tab:predictionverdicts}), directing attention towards
+missing features and failures exposed by a new requirement.
+
+Only $\Delta_*=10$ percentage points was fixed in the pre-collection
+planning calculation. The public execution manifest left its formal hypothesis
+array empty, so the operational criteria in P1 and P3 structure the
+post-collection evaluation and do not amount to a preregistered
+confirmatory test.
+
+Three questions guide the investigation:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{RQ1.} How can the code and instructions left by one feature
+carry errors or make the next feature harder to implement, and what does
+existing evidence show about that problem?
+\item \textbf{RQ2.} What could explain the gap between completed issues and
+an application I could use in the motivating case, and which competing
+explanations does the delivery record support?
+\item \textbf{RQ3.} Does scheduled agent-led consolidation after each feature
+improve retained behaviour and future changeability, and at what cost?
+\end{itemize}
+
+
+
+The primary comparison measures consolidation, added tests and a handover
+note against a control with matching time and nominal-credit ceilings;
+the secondary feature-only comparison adds resources as well as
+consolidation. The experiment neither isolates refactoring nor tests the
+five case mechanisms individually; Section~\ref{sec:threats} consolidates
+the limits of both studies.
+Table~\ref{tab:source-register} and Data availability identify the source
+register, public repositories and supporting records.
+
+\input{anc/background.tex}
+
+\section{Case and method}\label{sec:method}
+
+\subsection{Setting}
+
+For this architectural training exercise, I acted as architect, developer and product owner on a supplied housing-association retrofit use case; the application used synthetic cases to connect documentary evidence
+and approvals with staff and resident actions. A staff member
+needed to sign in, open an assigned case and record a resident decision
+without replacing the staff decision to release work. An assistant could prepare a draft, but nothing was sent automatically; the exercise
+required research, requirements, architecture, a delivery plan and a working
+version of the product. No operational
+service or real resident data is evaluated here.
+
+Agents performed most research synthesis, drafting and coding while I steered scope and decisions, through several weeks of discovery and requirements work followed by roughly a week of interactive MVP development and a ten-day autonomous delivery window. The project continued afterward, with a versioned repository chronology~\cite{servera2026ama} and an automated scorer reporting implementation completeness
+(Section~\ref{sec:audittrail}).
+
+\subsection{Workflow and tools}
+
+GitHub Copilot and HVE Core first helped me learn what to build.
+The agents worked across the software development life cycle (SDLC),
+including BRDs, PRDs and architecture decisions, application code,
+infrastructure and deployment scripts, and continuous integration and
+delivery (CI/CD) workflows.
+Research agents assembled source snapshots and maintained syntheses
+in a knowledge base with an index, owner-curated memory and an append-only
+log; the Supplement's case evidence index gives their locators.
+The Design Thinking coach and stakeholder-role agents then challenged
+assumptions by asking what would happen under different conditions, examining
+users' responsibilities and walking through their tasks.
+For example, a photo's GPS metadata could support the location of a survey,
+but did not establish whether the evidence was sufficient for a retrofit
+assessment. The proposed assessor would check the evidence bundle and retain professional approval.
+Role-agent answers stayed hypotheses for the
+exercise; direct stakeholder research was still needed.
+
+As understanding changed, BRD and PRD builders, quality review and the
+architecture decision record (ADR)
+assistant helped turn conversations and owner decisions into revised
+requirements and architecture records. Disposable pilots and prototypes made candidate workflows tangible, and critiques together with my product-use feedback informed a deployed MVP that I used intermittently and refined
+through short feedback loops. Its landing view was
+\textquotedblleft{}My cases today\textquotedblright{};
+case cards showed status and the next action, and a call log and manual
+paths let work continue without a model response. These features are
+recorded in the historical log and prototype review identified in the
+case evidence index; my intermittent MVP use is a participant account.
+
+The handoff to autonomous delivery changed how that understanding reached implementation: a backlog agent converted the accumulated context into
+epics, features and user stories, including acceptance criteria, dependencies
+and indications of existing MVP coverage. Some stories exposed scope that still needed requirements reconciliation.
+A custom coordinator dispatched
+implementation and review against this evolving backlog
+(Section~\ref{sec:coordinator}).
+
+I expected this preparation to shorten planning because each feature's
+purpose and constraints had already been discussed. The documents and
+conversations show what workers were asked to build and reviewers were asked to accept, without measuring a speed or quality gain: I did not
+compare the work with a human-only team or another planning approach.
+
+\subsection{The coordinator}\label{sec:coordinator}
+
+The coordinator ran through Copilot CLI on a VM, selecting dependency-ready
+issues and launching parallel worker sessions in isolated git worktrees,
+so workers could change their own copies without editing the same files.
+Each worker received an issue and HVE Core's research, plan, implement and review (RPI) workflow, and the coordinator checked the resulting pull request,
+updated the project board and, under owner delegation, merged changes.
+Interactive and CLI model configurations changed during the project;
+recorded selectors and recalled interface labels are distinguished in the
+source package. The delivery workflow kept changing, and the recovered history records my steering decisions and prescribed model
+selectors; the Supplement distinguishes those instructions from verified
+historical execution.
+
+Early worker sessions implemented directly, prompting me to make
+the full RPI sequence and committed tracking artefacts mandatory; further
+instructions required evidence-backed acceptance ticks, scheduled monitoring
+and increasingly extensive local gates. I instructed workers to use the new
+source layout and migrate the prerequisites first
+(the supplementary coordinator audit, turn 66).
+Human decisions, approvals, credentials and unresolved review findings could still block work.
+An accepted architecture decision prioritised migration to a new source layout and froze feature work in the MVP\@. Coordination changed alongside migration and procedural requirements,
+and the recovered history also contains repeated scheduled prompts, so a
+message stored in the user field cannot automatically count as a human
+intervention. Supplement Section~\ref{app:deferredmeasures} records the
+selection rule and explains why the human-intervention and
+intervention-demand rates (HIR and IDR) were not estimated.
+
+\subsection{Data and analysis}
+
+This exploratory single-case study follows the transition from interactive
+discovery and MVP use to delivery through issues dispatched by a coordinator. I selected the case after encountering the unusable replacement and acted as participant-observer, using case-study guidance and the ACM SIGSOFT Empirical Standards~\cite{runeson2009guidelines,sigsoft2021standards}.
+
+We examined versioned requirements, architecture decisions, coordinator
+instructions, issues, pull requests and selected research/plan/review
+records, using distinct snapshots for the original case and later follow-up.
+My supplied issue-state export and recollections help reconstruct the
+handoff, while committed sources show what was recorded at the time.
+
+We traced descriptive measures and selected episodes with AI assistance,
+using a focused narrative literature synthesis and purposively selected
+external repositories for context rather than rerunning their applications.
+Section~\ref{sec:threats} explains the selection and corroboration limits;
+the Supplement preserves extraction rules and source-specific qualifications.
+
+\subsection{What the study measures}\label{sec:constructs}
+
+Here an \emph{agent} combines a model, tools and instructions in a loop that
+selects and executes actions. In the case, I kept scope decisions,
+approval and delegated merge authority (Section~\ref{sec:coordinator});
+the human authors retain responsibility for this study.
+A \emph{skill} is a reusable set of procedures describing when and how to
+act and check the outcome, distinct from a session history and without updating model weights, a distinction that follows
+Jiang et~al.~\cite[Sec.~1]{jiang2026skills}. The pilot uses a handover
+note as context; it does not vary skill use as its own treatment.
+
+\emph{Working behaviour} means completing an intended task through the
+running system, including the identity, data and service dependencies needed
+for that task. In this case, rejecting an unauthenticated request did not
+show that an authorised staff member could sign in and open a case.
+\emph{Decay} denotes loss of previously working behaviour or
+increasing difficulty of understanding and changing a system. The case
+records lost usability during replacement; any decline in intrinsic code
+quality was not measured. Deployment drift is another explanation (Section~\ref{sec:threats}).
+\emph{Adaptability} was defined in the prospective design as success and cost
+on the unforeseen change request under a fixed budget, measuring one aspect of maintainability.
+Here, \emph{consolidation} means scheduled structural work intended
+to preserve observable behaviour, with tests checking that intention.
+The later CR1 view-write failures exposed behaviour that the earlier
+workflow panel did not check (Section~\ref{sec:resultsjudging}).
+
+We distinguish five measurement categories: PRs, lines and words describe
+\emph{production volume}; checks, reviews and receipts describe
+\emph{validation activity}; observed user tasks describe \emph{system
+behaviour}; code metrics and the change request probe \emph{internal quality
+and changeability}; and corrective help requested or supplied describes
+\emph{intervention}. The original observations cover the first three categories, and a later post-hoc comparison adds code metrics as indirect measures of structure,
+but no controlled changeability task or systematically coded intervention
+dataset.
+
+\subsection{Evidence and my role in the analysis}\label{sec:audittrail}
+
+Supplement Table~\ref{tab:audittrail} distinguishes observations, interpretations and proposed checks concerning how discovery was carried
+into implementation, how completion was judged and how product feedback
+returned. Repository sources refer to the original case pin unless a later
+record or participant account is identified, and the supplementary case evidence index provides detailed locators and unresolved execution links.
+
+
+
+I selected the episodes and designed the coordinator, so the case reflects
+my experience as well as repository evidence; the independent checks still
+needed are stated in Section~\ref{sec:threats}. The Supplement preserves
+source-specific missing links rather than treating an unrecorded execution
+as a successful one.
+
+\FloatBarrier
+\section{What happened during product development}\label{sec:what}
+
+After using the MVP, I could no longer complete sign-in and the service
+workflow in its replacement. The sequence in Table~\ref{tab:timeline}
+starts with discovery and the backlog handoff, then follows the interruption
+and my renewed feedback, and the source package retains the dated chronology
+and changing totals.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Phases of the motivating case and the state carried forward.}\label{tab:timeline}
+
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}YY@{}}
+\toprule
+Phase & Activity & State inherited by later work \\
+\midrule
+Discovery, several weeks & Research, role-agent and Design Thinking challenge,
+what-if scenarios, persona and journey analysis; iterative BRD, PRD and ADR
+work. & A rich but evolving requirements and decision context. \\
+Interactive probes, about a week & Disposable prototypes, my critique
+and short implementation/feedback cycles produce a used MVP\@. &
+Working journeys, simplicity lessons and deployment prerequisites. \\
+Backlog handoff & A backlog agent derives epics and user stories, criteria,
+dependencies and existing-coverage labels. & A formal work hierarchy that
+selects implementation and review tasks. \\
+Autonomous delivery, about ten days & Parallel RPI workers deliver issues
+under a coordinator while migration and gate requirements evolve. & Merged
+changes and validation records; the replacement lacks a complete usable journey. \\
+Renewed steering and follow-up & I prioritise usable increments,
+functional checks, refinement and refactoring; stabilisation is formalised. &
+Product-use feedback again shapes what subsequent work must establish. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\subsection{Building the epics and user stories}
+
+Preparation took sustained steering rather than a single specification prompt: I first asked whether better inputs would change the proposed
+agents' responsibilities, then asked for distinct scenarios rather than
+one photo/GPS example. The documented study considers structured invoices,
+contractor-capacity feeds and sensor-validity metadata as well.
+The desk-research journey atlas subsequently informed BRD and PRD revisions
+and ADR~0003, leaving quality and approval questions open.
+The case evidence index records these exchanges and the requirements
+handoff under its author-review context, including PR~\#71;
+none was direct stakeholder validation.
+
+Disposable prototypes then made some assumptions tangible, and my critique
+and an agent-assisted simplicity review produced requirements for
+clear ownership, a visible next action, understandable blockers and manual
+paths that remained usable without AI\@. The archived prototype review
+also records a re-acceptance defect after handover, outside the existing
+tests: a material change could leave an earlier approval valid. The resulting proposals required invalidation and fresh acceptance as short feedback cycles reshaped an
+MVP around those lessons. The three disposable prototype PRs stayed unmerged as evidence, with the simplicity review proposing SA-001--SA-010.
+I used the resulting MVP intermittently, including sign-in, synthetic
+data and model-backed assistant paths.
+
+The backlog manager drew on this accumulated context to generate the work hierarchy, acceptance criteria and dependencies, with existing-coverage labels distinguishing proposed work from functionality already present in the MVP\@.
+The supplied project export records a batch expansion around this handoff followed by movement into completed states, tracing work organisation; accepted user journeys require their own evidence.
+Requirements reconciliation continued afterward, including for scope first surfaced in backlog stories, so preparation and delivery overlapped and the issue hierarchy continued to evolve as an interpretation of the design.
+
+\subsection{Local completion and the usable workflow}
+
+Autonomous delivery changed the feedback path as the coordinator selected issues and workers satisfied local implementation and review obligations.
+At the same time, a source-layout migration replaced the used MVP\@. The
+replacement passed bounded engineering checks, including health, restart
+and unauthenticated-request rejection, but lacked identity, staff and model
+prerequisites needed for my complete workflow. Restoring a
+public entry point left sign-in dependencies unresolved.
+
+The earlier setup log distinguishes an application-role assignment from
+the internal staff binding: a user could pass tenant and role validation
+and still receive \textquotedblleft{}no staff record with this oid\textquotedblright{}.
+That recorded
+dependency helps explain why opening a browser entry point alone could
+not restore the staff workflow.
+
+I continued supplying approvals and resolving technical blockers, but what diminished was the ability to exercise realistic work in the
+replacement and use that experience to steer the next change. Missing
+prerequisites became further issues, each with research, planning, review
+and correction work. Scope additions and validation costs also changed
+delivery conditions, and the supplementary case evidence index documents
+my account of the interruption alongside the unresolved execution links.
+The automated score and failed journey still need release-and-scope linkage
+before their disagreement can be assessed as a matched comparison.
+
+\subsection{Comparing episodes within the case}\label{sec:contrasts}
+
+Supplement Table~\ref{tab:contrasts} compares documented episodes and negative cases.
+Migration, recorded model choices, workload and gate rules changed alongside coordination, so the contrasts motivate explanations for later testing.
+
+
+
+\subsection{Renewed feedback and follow-up}\label{sec:currentstatus}
+
+I asked the coordinator to exercise the accumulated functionality and
+refactor, then still had to request ``provide a running website as soon
+as possible'' (coordinator turn 1147). I needed a site where I could supply human acceptance and product feedback.
+That request was the turning point. Once I could use the site again, my feedback started steering the work, and the history from then on shows refinement and regular stabilisation checkpoints. Those reviews still covered local engineering checks; live acceptance was another step.
+
+My interaction with the project continued to change what needed building, although measuring time to restored usability still needs a dated task execution linked to a release; later repository snapshots cannot fill that gap in the original observation window. The ancillary records retain issue
+totals, document volume, lexical counts and static source metrics for
+reconstruction; the separate experiment tests retention and changeability.
+
+\FloatBarrier
+\section{Five possible explanations}\label{sec:mechanisms}
+
+Why did extensive preparation and passing local checks leave me with an
+application I could not use? I identified five possible explanations, called
+candidate mechanisms here because the case does not identify their causes.
+Table~\ref{tab:mechanisms} summarises the indicators, and the
+\hyperref[app:mechanismaudit]{supplementary operational audits}
+give definitions, counter-evidence, rivals and discriminating checks.
+Each mechanism concerns one part of the delivery loop: how it selected work,
+how it passed lessons to later sessions, or how it checked outcomes.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Five candidate mechanisms, case indicators, relevant prior work
+and proposed early-warning signals. Indicators are not causal tests.}\label{tab:mechanisms}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}YL{3.1cm}L{3.2cm}@{}}
+\toprule
+Candidate & Case indicators & Related prior work & Early-warning signal \\
+\midrule
+Specification inflation & Expanding requirements and acceptance obligations
+during discovery; the journey atlas adds requirements and ADR work &
+Royce; Gall; Brooks; B\"ockeler; Beck & Specification growth versus
+human-validated behaviour \\
+Proxy capture & Artefacts became a merge condition; completion assessments
+coexisted with blocked staff sign-in, with release/scope linkage still pending &
+Goodhart; Strathern; Beck's genie; ImpossibleBench; METR &
+Artefacts per behaviour change; scores that disagree with a live demo \\
+Learning evaporation & Recorded simplicity and deployment lessons were
+followed by missing staff bindings; actual session access is unknown & Naur; context studies;
+multi-agent failure taxonomy & Lessons that exist only as prose; problems
+solved twice \\
+Process-gate inflation & Broad per-push gates, constrained validation
+resources and PR \#445's correction exception & Bainbridge;
+ironies of generative AI\@; Murphy; Goldratt & Gate time per change; review
+minutes per merge \\
+Feedback starvation & A used MVP was frozen; I could not exercise the
+replacement and requested a running website & XP\@; incremental delivery;
+tracer bullets; Agile Manifesto; DORA & Time to first human use; age of last
+usable increment \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The proposed mechanisms concern different parts of delivery: specifications added approval and handoff requirements through the journey atlas.
+Later sessions also needed the staff-binding lesson from the working MVP\@.
+The coordinator could advance a PR after its engineering checks without
+my completing sign-in, and the move to local gates responded to Actions
+budget pressure. These are different candidate sources of delay or failure;
+the record does not estimate their individual effects, and
+Table~\ref{tab:theory} in the Supplement relates this account to
+accumulation, transmission and correction.
+
+Before I requested a checkpoint, the loop had no scheduled cumulative
+consolidation step. The one large restructuring, the source-layout migration,
+was planned as backlog items, although local refactoring could still occur
+within individual issues. The experiment measures previously passing
+contracts that later fail, checks whether consolidation changed code
+structure, and tests adaptation to a new request. Establishing whether an
+earlier fault causes a distinct later failure would require tracing
+dependencies between faults, and that analysis is deferred.
+
+We developed the five categories in Table~\ref{tab:mechanisms} after the case events; the Supplement defines each one and lists checks that would distinguish its effects from competing explanations.
+
+\subsection{A proposed reinforcing relationship}
+
+The case suggests a reinforcing loop
+(Figure~\ref{fig:loop}), in which an extensive specification led into a large backlog and
+parallel sessions. Committed RPI evidence became a merge condition (Section~\ref{sec:coordinator}).
+The replacement lacked the previously working staff bindings, and I
+could not use it to expose workflow gaps. I responded with further rules, criteria and gates, a sequence consistent with reinforcement without identifying causal links. A running increment and a human-use checkpoint
+in each cycle are proposed interventions; they were not tested here.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig-causal-loop.png}
+\caption{Proposed reinforcing relationships drawn from the case interpretation.
+Their causal effects were not measured.
+Context overload is unmeasured. The proposed human-checkpoint intervention
+differs from the consolidation package tested in Section~\ref{sec:experiment}.}\label{fig:loop}
+\end{figure}
+
+\FloatBarrier
+
+
+\section{Consolidation hypothesis and procedure}\label{sec:harness}
+
+Restoring the case's missing identity and staff bindings required
+configuration and end-to-end verification. Consolidation addresses a
+different concern from the same experience: even with a correct
+deployment, repeated feature work may leave a repository that is harder to
+extend. The experiment narrowed the question to that inherited state by testing preserved behaviour and a withheld change request, and it
+did not treat code cleanup as a remedy for the case's configuration failure.
+
+Practitioners already structure multi-session agent handoffs around clean
+repository states: Anthropic prompts each coding session to leave merge-ready
+code and update a progress file~\cite{anthropic2025harness}, an account of
+practice without a comparison of feature-only delivery against
+consolidation between feature steps.
+Darwin's continuous optimisation is a further precedent for automated
+improvement, but its performance evaluations do not isolate that intervention
+or test an unforeseen change request~\cite{pavlenko2026factory}
+(Section~\ref{sec:factory}). RefactorBench already evaluates refactoring
+agents~\cite{gautam2025refactorbench}; the narrower hypothesis concerns preserved
+behaviour and later adaptation during repeated feature additions.
+
+The consolidation procedure tests one bounded form of reflective
+correction, and it changes what persists in the repository. Self-Refine revises
+an output and Reflexion retains lessons for later trials
+~\cite{madaan2023selfrefine,shinn2023reflexion}; the present intervention
+consolidates the software and its handover between different
+feature requests. CRITIC's tool feedback is another precedent
+~\cite{gou2024critic}. The held-out evaluation remained separate from that
+feedback, and the study tests whether the accepted changes help with an
+unforeseen request. The schedule sets each pause, and the agent cannot reject
+features or redirect the product; after each feature, delivery pauses for
+a bounded consolidation session.
+The agent runs the tests and examines structural diagnostics, then reviews
+the latest diff for duplication, complexity, unclear names, dead code,
+misplaced responsibilities and tests coupled to implementation details.
+It attempts small refactorings through
+\texttt{test \&\& commit || revert}, so a change survives
+only while the tests remain green. It may add tests of current behaviour,
+but the defining example tests stay protected.
+
+To prepare the next session, the agent replaces a design note of at most 300 words instead of appending to it, recording where rules reside and what debt is outstanding.
+Once the quality targets are reached or the time budget expires, the pause
+ends and the next feature begins. Supplement Section~\ref{app:activeprompts}
+gives the inspected B/C templates and source bindings alongside the historical
+prompt, keeping their different scopes explicit. The intervention combines
+refactoring, additional tests and a design-oriented note, so the study
+cannot isolate refactoring alone.
+
+The hypothesis draws on Beck's alternation of features and
+futures~\cite{beck2026prodacity,beck2025devslow} and \emph{Tidy
+First?}~\cite{beck2023tidy}. The procedure costs time, and its benefit remains
+an empirical question. Agent
+refactorings can be incomplete or incorrect~\cite{gautam2025refactorbench},
+and human studies caution against equating a refactoring label with a
+quality gain. Kim et~al.\ report developers' refactoring challenges and
+benefits~\cite{kim2014refactoring}; Bavota et~al.\ find that observed
+refactorings do not consistently target or remove code
+smells~\cite{bavota2015quality}. These findings argue for checking outcomes instead of assuming improvement, because test-commit-or-revert
+protects behaviour only to the extent that the tests cover it
+~\cite{ma2026building}. Section~\ref{sec:experiment} specifies how
+the procedure was evaluated and reports the results.
+
+\FloatBarrier
+\input{anc/experiment-protocol.tex}
+
+\FloatBarrier
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Observed costs and possible payback}\label{sec:costprojection}
+
+Consolidation improved structure at 1.84--2.25 times feature-only delivery
+credits in fully billed subsets; its 1.19-point coverage advantage
+over longer sessions faced a 3.04-point ceiling against the original
+practical target. Matching resource ceilings did not match spending,
+and the extra delivery cost brought no consistent reduction in CR1 cost.
+Some consolidation runs delivered more complete software, so cost
+comparisons must consider that difference rather than treating cheap
+failure as efficiency.
+
+The assumed payback model in Supplement Section~\ref{app:economics} asks whether lower costs on enough later features could recover the cleanup investment, but we did not fit its cost-growth parameter $\delta$ to these
+data: capped budgets allow harder work to produce less complete features
+without increasing spending. Testing long-term payback needs longer
+sequences, resolved billing and comparable delivered behaviour.
+
+\subsection{What worked}
+
+For the product described in Section~\ref{sec:method}, the agents were useful
+before coding began: they helped me question what to build. Research agents
+gathered and analysed source material, and role-based agents challenged
+the proposed design. An evidence-assessment task still
+needed surveyor judgement; a resident-contact task still needed consent
+and a manual route. The prototypes made those boundaries visible in a
+case card and resident-decision record. I built and reshaped the MVP
+through targeted exchanges and feedback.
+These observations come from my use of the tools; we did not measure a
+human-only duration or run a controlled comparison of feedback cadences.
+The Supplement documents the discovery, prototype and backlog handoffs.
+
+\subsection{Human judgement and reflective work}
+
+I supplied several kinds of reflective work: choosing what not to build,
+recognising the unusable replacement and deciding which earlier lessons
+mattered. Naur's theory-building account
+describes the understanding I carried forward~\cite{naur1985theory}, and
+Beck similarly separates producing code from learning through working
+software~\cite{beck2026prodacity}. These case-specific judgements
+raise the question of whether agents could make comparable ones.
+The experiment asks something narrower: whether bounded post-feature
+correction preserves behaviour and later changeability.
+
+An approval record alone cannot establish that a person evaluated the
+alternatives independently. In Anthropic's
+randomised study, 61 analysts were recruited and 50 used the agent. Those
+50 analysts matched their agent's
+randomly assigned preference on 86\% of four analytical choices
+~\cite[Study design; Results]{herdagdelen2026judgment}. The preferences were
+deliberately strengthened in one farming-analysis task with one model; the
+rate concerns a different task and setting from coding
+~\cite[Our study's limitations]{herdagdelen2026judgment}.
+The study did not assess the decisions reported in this case. Its authors suggest
+asking experts for their view first or making the best case for each option
+~\cite[What this means]{herdagdelen2026judgment}. I propose a separate step:
+record the alternatives and a person's reasons before accepting an agent's
+recommendation. This study did not test that procedure.
+
+\subsection{Protection can also constrain the next feature}
+
+Every arm rolled back unsuccessful increments and protected immutable
+accepted tests, a harness that plausibly explains why the expected decay
+did not appear. The same protection obstructed GPT~6.1 Sol's ninth feature:
+an earlier test fixed the allowed view methods, so adding ranking broke a
+test the agent could not edit. This is a hypothesis about the harness,
+not an estimated treatment effect, because no arm ran without those rules.
+
+The case and experiment also suggest a shared problem at interfaces that
+local checks did not exercise. In my application, rejecting unauthorised
+requests did not verify identity and internal-staff binding for an
+authorised user; in CR1, refusing an established write method did not
+verify refusal of newly introduced view methods. We interpret this
+gap between local completion and usable behaviour as ``everything but the
+software'', without treating the coding experiment as a reproduction of
+the deployment failure. Gemini's 16/21 review successes versus 8/21 under
+consolidation illustrate the distinction between structural hygiene and
+extension-safe permissions, although we did not trace the responsible review
+actions.
+
+\subsection{What this study teaches a future experiment}\label{sec:futureexperiment}
+
+We expected decay, but the agents largely preserved what they had
+implemented, changing the next study's question from whether cleanup prevents
+inevitable loss to when it improves acquisition or adaptation enough to
+justify its cost. A longer, coupled brownfield task could test that
+trade-off, distinguishing rejected edits from accepted failures and
+allowing stable retention as an outcome.
+
+Several change requests on isolated branches would probe adaptation without
+altering the continuing development history, and component comparisons could
+distinguish refactoring from review, new tests and handover notes.
+Discovery was disabled here; comparing full RPI with feature-only delivery
+would answer another question. Supplement Section~\ref{app:futuredesign}
+preserves the numerical candidates and reporting requirements for a
+prospectively registered study, deferred until its design and resources
+are approved. We plan no additional experimental or judge batch for this paper.
+
+\subsection{Implications for practice}\label{sec:feedbackfirst}
+
+The report recommends \emph{adjust} before adopting unconditional consolidation and proposes a triggered hybrid of cleanup, review and specification-bound repair (Supplement Section~\ref{app:practicecandidate}), but we have not tested that combination,
+so its proposed efficacy cannot justify replacing an existing review
+workflow.
+
+For my application, the useful checkpoint would have been signing in and
+opening an assigned case with both identity bindings checked together.
+Carrying that prerequisite into later briefs or executable checks is a
+proposed response to the case, subject to the existing safety and approval
+boundaries; any context compaction must preserve adverse evidence and use
+archive-backed, restore-verified selection.
+
+\subsection{Threats to validity}\label{sec:threats}
+
+The case is a retrospective participant-observer account of a project whose
+success interested me: I designed the coordinator and selected the episodes.
+We analysed selected records without exhaustive coding or independent
+corroboration of every observation. The failed deployed task still lacks a
+matched release-linked trace. Migration, scope, model/tool changes,
+configuration and owner priorities changed with coordination; document
+counts cannot identify their effects or measure context overload,
+per-change gate burden or lost knowledge~\cite{devanbu2016belief}.
+
+The experiment covers one synthetic Python suite, ten features and one
+fixed change request under rollback and protected-test rules, so it
+does not estimate the five case mechanisms or unrestricted development.
+Consolidation combines refactoring, added tests and a handover note;
+matching resource ceilings leaves spending and session structure
+unequal. Near-ceiling controls prevented the planned useful coverage gain;
+post-treatment prerequisite groups and fully billed subsets describe
+different delivered functionality rather than quality-matched effects.
+
+The executed design includes unregistered amendments and sixteen source
+versions, without a complete chronology of outcomes inspected when
+amendments were chosen. Shared scheduling and provider conditions could
+violate the within-cell independence assumed by the reported intervals,
+which are exploratory and unadjusted for multiplicity; exposed model names
+cannot guarantee fixed provider builds~\cite{chen2023drift}. Operationally
+distinct execution and analysis do not provide independent scientific
+review, and the unassisted-run attestation cannot exclude unrecorded
+out-of-band intervention.
+
+Two GPT CR1 outcomes are unknown, and 55 billing holds leave all-allocation
+cost and payback unresolved. Judging used the earlier 313-run snapshot,
+leaving four packets unavailable; scenario abstentions and an incomplete,
+AI-assisted human spot-check limit rating interpretation. Packet
+anonymisation did not remove historical anchoring or judge/development
+family overlap (Section~\ref{sec:postrunjudging}), and the workflow panel
+missed permission checks that the hidden suite exercised.
+Inline suppressions could also affect lint counts because the evaluator
+did not independently count them. Human effort, opportunity cost,
+provider-active time and currency prices were not measured.
+
+\FloatBarrier
+\section{Conclusion}\label{sec:conclusion}
+
+Across the ten-feature S1 task, previously acquired behaviour was largely
+preserved. None of the 126 feature-only or longer-session runs had an open
+regression at the final checkpoint ($P_{10}$); only one trajectory across
+all arms did, and workflow replay found no witnessed losses across 626
+evaluable packets. Rollback and immutable accepted tests plausibly helped
+protect earlier behaviour while also constraining ranking, but their effect
+was not tested against an unprotected arm.
+
+Consolidation (B) removed complexity hotspots at all 63 endpoints, but its
+primary coverage advantage over longer feature-only sessions (D) was
+1.19 percentage points (conditional 95\% interval [0.10, 2.22]), below the
+ten-point minimum useful threshold. Even perfect consolidation endpoints
+could exceed the observed longer-session results by only 3.04 points,
+exposing a ceiling in the task and measurement design.
+GPT~6.1 Sol supplied most of the observed gain by
+completing priority ranking. Sonnet~5.5 and Gemini~4 Argon showed small B--D gains whose
+intervals spanned zero. Read-only review (C) achieved 16/21 Gemini CR1
+successes versus 8/21 with consolidation.
+Consolidation used 1.84--2.25 times feature-only delivery credits in
+fully billed subsets without consistently lowering CR1 cost.
+
+The motivating case concerns a different scale and failure: a migration
+interrupted a usable workflow after extensive agent-assisted preparation.
+Its candidate explanations informed a narrower experiment whose missing features
+and permission failures redirect attention towards acquisition and adaptation as
+well as retention; subject to the consolidated threats
+in Section~\ref{sec:threats}, the evidence supports structural improvement
+at additional delivery cost, without demonstrated short-horizon payback.
+A later study needs longer, coupled work and several adaptation probes
+under its own approved protocol and resources.
+
+
+\section*{Author contributions}
+Following the Contributor Roles Taxonomy (CRediT, ANSI/NISO~\nolinkurl{Z39.104-2022}),
+Juan Manuel Servera Bondroit contributed Conceptualization, Methodology
+(study design and evaluation criteria), Investigation (historical exploratory
+case), Formal analysis, Validation (post-collection analysis and
+human-calibration spot-check), Writing (original draft) and Writing (review
+and editing). Isabel Cabezas Martin contributed Investigation (independent
+experimental execution and data collection across the 315 allocated
+trajectories under the predefined exploratory protocol and disclosed
+amendments) and Writing (review and editing, including critical review for
+clarity and methodological recommendations for a subsequent study).
+Separating execution and data collection from design and analysis was intended
+to reduce experimenter bias. Both authors are Microsoft employees; this
+division of work does not establish institutionally independent analysis
+or scientific review.
+
+\section*{Use of generative AI}
+GitHub Copilot with HVE Core supported development; Microsoft 365
+Copilot assisted summarisation and reference discovery. The deployed
+assistant used \texttt{gpt-4.1-mini-2025-04-14}, distinct from coding models.
+Copilot in VS Code assisted log analysis, mechanism naming, drafting,
+bibliography and source checks, figures and local validation, including
+this editorial pass and the interval correction. Copilot CLI
+assisted source integration; the AMA Presentation Communications Strategist
+supplied bounded narrative suggestions.
+
+Scientific Agent Skills supported writing and method checks, including
+SymPy, statistical-analysis, scientific-critical-thinking and
+experimental-design~\cite{kassis2026skills}. Coach-guided assessments used
+the Data Science and Engineering Coach and, earlier, a general-purpose
+agent. Gemini~4 Argon proposed concepts that we checked and adapted
+into editable diagrams; empirical charts use committed data, while the
+economics graphic uses assumptions. The package records tools,
+access limits, superseded findings and revision-specific checks.
+
+I supplied case observations and judgements, checked repository figures and
+Azure expenditure, and confirmed the Beck paraphrase from the essay and talk.
+The incomplete 90-row human spot-check used AI-assisted mismatch triage
+without inspecting every passing row; neither it nor assisted case
+interpretation provides independent reliability or replication. Editorial
+work collected no new outcomes and changed neither scoring nor registration.
+We are responsible for exact-version approval, content and venue-policy compliance.
+
+\section*{Competing interests}
+Both authors are Microsoft employees. The study concerns Microsoft and
+GitHub tools, and its historical case arose within a Microsoft training
+programme. I designed the coordinator and analysed a case in which I
+participated. We divided experimental execution and data collection from
+design and analysis. These professional and
+participant-observer interests remain relevant despite the operational
+separation. The authors' views do not imply company endorsement.
+
+\section*{Data availability}
+Both repositories are public: the motivating case and paper sources at
+\url{https://github.com/jmservera/ama}, and the experiment code and sanitised
+results at \url{https://github.com/jmservera/ama-thought-mve}.
+The experiment's
+\href{https://github.com/jmservera/ama-thought-mve/releases/tag/results-exploratory-s1-v1}
+{results-exploratory-s1-v1 release}
+provides the selected public deposit with checksums.
+The Supplement's source register identifies the exact snapshots and
+analysis exports; historical freezes and later amendments retain their
+own scope.
+
+The OSF registrations comprise the earlier three-arm protocol at
+\url{https://osf.io/ywsrv/overview} and the registered base of
+7 November 2026 at \url{https://osf.io/xcpt4}.
+Both registrations are public.
+The five-arm design and allocation options were registered before collection;
+later scheduling, execution and recovery amendments are disclosed in Git, not retroactively registered.
+
+No post-collection OSF deposit was created; the registrations link to the
+experiment repository. Raw packets, specimen mappings and runtime
+workspaces stay outside Git to preserve future reviewer anonymisation,
+while the public exports include actual assignments, failures and unknown
+outcomes. The Supplement preserves deposit exclusions and historical
+access records.
+
+\begingroup
+\small
+\begin{thebibliography}{999}
+
+\bibitem{agarwal2026sdd}
+S.~Agarwal, A.~Singhal, A.~Macvean, B.~Vasilescu, and T.~Breaux.
+\newblock Spec-driven development as prescribed and as practiced.
+\newblock arXiv:2608.25202, 2026.
+
+\bibitem{bainbridge1983ironies}
+L.~Bainbridge.
+\newblock Ironies of automation.
+\newblock \emph{Automatica}, 19(6):775--779, 1983.
+\newblock doi:\nolinkurl{10.1016/0005-1098(83)90046-8}.
+
+\bibitem{baltes2026guidelines}
+S.~Baltes et~al.
+\newblock Guidelines for empirical studies in software engineering involving
+large language models.
+\newblock \emph{Empirical Software Engineering}, in press;
+arXiv:2508.15503v8, 2026.
+
+\bibitem{bavota2015quality}
+G.~Bavota, A.~De~Lucia, M.~Di~Penta, R.~Oliveto, and F.~Palomba.
+\newblock An experimental investigation on the innate relationship between
+quality and refactoring.
+\newblock \emph{Journal of Systems and Software}, 107:1--14, 2015.
+\newblock doi:10.1016/j.jss.2015.05.024.
+
+\bibitem{agile2001manifesto}
+K.~Beck, M.~Beedle, A.~van~Bennekum, A.~Cockburn, W.~Cunningham, M.~Fowler,
+J.~Grenning, J.~Highsmith, A.~Hunt, R.~Jeffries, J.~Kern, B.~Marick,
+R.~C.~Martin, S.~Mellor, K.~Schwaber, J.~Sutherland, and D.~Thomas.
+\newblock Manifesto for agile software development, 2001.
+\newblock \url{https://agilemanifesto.org/}.
+
+\bibitem{beck2002tdd}
+K.~Beck.
+\newblock \emph{Test-Driven Development: By Example}.
+\newblock Addison-Wesley, 2002.
+
+\bibitem{beck2004xp}
+K.~Beck and C.~Andres.
+\newblock \emph{Extreme Programming Explained: Embrace Change}.
+\newblock Addison-Wesley, 2nd edition, 2004.
+
+\bibitem{beck2023tidy}
+K.~Beck.
+\newblock \emph{Tidy First? A Personal Exercise in Empirical Software Design}.
+\newblock O'Reilly Media, 2023.
+
+\bibitem{beck2025devslow}
+K.~Beck.
+\newblock Why does development slow?
+\newblock \emph{Software Design: Tidy First?}, 19 November 2025. Author's
+summary at \url{https://kentbeck.com/summaries/why-does-development-slow/}.
+
+\bibitem{beck2026prodacity}
+K.~Beck.
+\newblock Software engineering in the age of {AI}.
+\newblock Talk at Prodacity 2026, Nashville, TN, 25--27 August 2026.
+\newblock Video: \url{https://www.youtube.com/watch?v=F8fBgDCf2Y4}; transcript:
+\url{https://www.rise8.us/videos/kent-beck-software-engineering-in-the-age-of-ai}.
+
+\bibitem{boeckeler2025sdd}
+B.~B\"ockeler.
+\newblock Understanding spec-driven-development: {Kiro}, spec-kit, and {Tessl}.
+\newblock martinfowler.com, 15 October 2025.
+\newblock \url{https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html}.
+
+\bibitem{borg2025echoes}
+M.~Borg, D.~Hewett, N.~Hagatulah, N.~Couderc, E.~S\"oderberg, D.~Graham,
+U.~Kini, and D.~Farley.
+\newblock Echoes of {AI}: Investigating the downstream effects of {AI}
+assistants on software maintainability.
+\newblock \emph{Empirical Software Engineering}, 31(6):161, 2026.
+\newblock doi:\nolinkurl{10.1007/s10664-026-10889-1}.
+
+\bibitem{brooks1987silver}
+F.~P. Brooks,~Jr.
+\newblock No silver bullet: Essence and accidents of software engineering.
+\newblock \emph{Computer}, 20(4):10--19, 1987.
+\newblock doi:10.1109/MC.1987.1663532.
+
+\bibitem{chatlatanagulchai2026readmes}
+W.~Chatlatanagulchai, H.~Li, Y.~Kashiwa, B.~Reid, K.~Thonglek,
+P.~Leelaprute, A.~Rungsawang, B.~Manaskasemsak, B.~Adams, A.~E. Hassan,
+and H.~Iida.
+\newblock Agent {READMEs}: An empirical study of context files for agentic coding.
+\newblock \emph{ACM Transactions on Software Engineering and Methodology},
+2026\@. doi:10.1145/3840295. arXiv:2511.12884v2.
+\newblock \url{https://arxiv.org/abs/2511.12884v2}.
+
+\bibitem{chen2023drift}
+\begingroup
+\raggedright
+L.~Chen, M.~Zaharia, and J.~Zou.
+\newblock How is ChatGPT's behavior changing over time?
+\newblock arXiv:2307.09009v3, 2023.
+\newblock \url{https://arxiv.org/abs/2307.09009v3}.
+\par
+\endgroup
+
+\bibitem{chen2026sweci}
+J.~Chen, X.~Xu, H.~Wei, C.~Chen, and B.~Zhao.
+\newblock {SWE-CI}: Evaluating agent capabilities in maintaining codebases via
+continuous integration.
+\newblock arXiv:2603.03823, 2026.
+
+\bibitem{cockburn2004crystal}
+A.~Cockburn.
+\newblock \emph{Crystal Clear: A Human-Powered Methodology for Small Teams}.
+\newblock Addison-Wesley, 2004.
+
+\bibitem{cohen2006review}
+J.~Cohen.
+\newblock \emph{Best Kept Secrets of Peer Code Review}.
+\newblock Smart Bear Inc., 2006.
+
+\bibitem{cunningham1992wycash}
+W.~Cunningham.
+\newblock The {WyCash} portfolio management system.
+\newblock In \emph{Addendum to the Proceedings of OOPSLA '92 (Experience
+Report)}, pages 29--30. ACM, 1992.
+\newblock doi:10.1145/157709.157715.
+
+\bibitem{delimarsky2025speckit}
+D.~Delimarsky.
+\newblock Spec-driven development with {AI}: Get started with a new open
+source toolkit.
+\newblock The GitHub Blog, 2 September 2025.
+\newblock \url{https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/}.
+
+\bibitem{devanbu2016belief}
+P.~Devanbu, T.~Zimmermann, and C.~Bird.
+\newblock Belief \& evidence in empirical software engineering.
+\newblock In \emph{Proceedings of the 38th International Conference on Software
+Engineering (ICSE)}. ACM, 2016.
+\newblock doi:10.1145/2884781.2884812.
+
+\bibitem{eick2001decay}
+S.~G. Eick, T.~L. Graves, A.~F. Karr, J.~S. Marron, and A.~Mockus.
+\newblock Does code decay? {A}ssessing the evidence from change management data.
+\newblock \emph{IEEE Transactions on Software Engineering}, 27(1):1--12, 2001.
+\newblock doi:10.1109/32.895984.
+
+\bibitem{fowler2007stamina}
+M.~Fowler.
+\newblock Design stamina hypothesis.
+\newblock martinfowler.com, 20 June 2007.
+\newblock \url{https://martinfowler.com/bliki/DesignStaminaHypothesis.html}.
+
+\bibitem{fowler2025thoughts}
+M.~Fowler.
+\newblock Some thoughts on {LLMs} and software development.
+\newblock martinfowler.com, 28 August 2025.
+\newblock \url{https://martinfowler.com/articles/202508-ai-thoughts.html}.
+
+\bibitem{gall1975}
+J.~Gall.
+\newblock \emph{General Systemantics: An Essay on How Systems Work, and
+Especially How They Fail}.
+\newblock General Systemantics Press, Ann Arbor, MI, 1975.
+
+\bibitem{gautam2025refactorbench}
+D.~Gautam, S.~Garg, J.~Jang, N.~Sundaresan, and R.~Zilouchian~Moghaddam.
+\newblock {RefactorBench}: Evaluating stateful reasoning in language agents
+through code.
+\newblock In \emph{International Conference on Learning Representations
+(ICLR)}, 2025.
+\newblock arXiv:2503.07832.
+
+\bibitem{githubcopilotpricing}
+GitHub.
+\newblock Models and pricing for GitHub Copilot.
+\newblock GitHub Docs, undated.
+\newblock \url{https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing}.
+\newblock Accessed 27 November 2026.
+
+\bibitem{gloaguen2026agentsmd}
+T.~Gloaguen, N.~M\"undler-Sasahara, M.~N. M\"uller, V.~Raychev, and M.~Vechev.
+\newblock Evaluating {AGENTS.md}: Are repository-level context files helpful
+for coding agents?
+\newblock arXiv:2602.11988v3, 29 September 2026.
+\newblock \url{https://arxiv.org/abs/2602.11988v3}.
+
+\bibitem{goodhart1975}
+C.~A.~E. Goodhart.
+\newblock Problems of monetary management: The {U.K.} experience.
+\newblock In \emph{Papers in Monetary Economics}, volume I, pages 1--20.
+Reserve Bank of Australia, Sydney, 1975.
+
+\bibitem{gou2024critic}
+Z.~Gou, Z.~Shao, Y.~Gong, Y.~Shen, Y.~Yang, N.~Duan, and W.~Chen.
+\newblock CRITIC\@: Large language models can self-correct with tool-interactive critiquing.
+\newblock In \emph{ICLR}, 2024. arXiv:2305.11738v4.
+\newblock \url{https://arxiv.org/abs/2305.11738v4}.
+
+\bibitem{herdagdelen2026judgment}
+A.~Herda\u{g}delen, H.~Joren, and A.~Tamkin.
+\newblock How {AI} agents shape experts' judgment calls.
+\newblock Anthropic research article, 27 October 2026.
+\newblock \url{https://www.anthropic.com/research/agents-judgment-calls}.
+
+\bibitem{herraiz2013laws}
+I.~Herraiz, D.~Rodriguez, G.~Robles, and J.~M. Gonzalez-Barahona.
+\newblock The evolution of the laws of software evolution: A discussion based
+on a systematic literature review.
+\newblock \emph{ACM Computing Surveys}, 46(2):28, 2013.
+\newblock doi:10.1145/2543581.2543595.
+
+\bibitem{hoque2022thriftydagger}
+R.~Hoque, A.~Balakrishna, E.~Novoseller, A.~Wilcox, D.~S.~Brown, and K.~Goldberg.
+\newblock {ThriftyDAgger}: Budget-aware novelty and risk gating for interactive
+  imitation learning.
+\newblock In \emph{Proceedings of the 5th Conference on Robot Learning}, volume
+  164 of \emph{Proceedings of Machine Learning Research}, pages 598--608. PMLR,
+  2022.
+\newblock URL \url{https://proceedings.mlr.press/v164/hoque22a.html}.
+
+\bibitem{hunt1999pragmatic}
+A.~Hunt and D.~Thomas.
+\newblock \emph{The Pragmatic Programmer: From Journeyman to Master}.
+\newblock Addison-Wesley, 1999.
+
+\bibitem{jiang2025medagentbench}
+Y.~Jiang, K.~C. Black, G.~Geng, D.~Park, J.~Zou, A.~Y. Ng, and J.~H. Chen.
+\newblock MedAgentBench: A virtual EHR environment to benchmark medical LLM agents.
+\newblock \emph{NEJM AI}, 2(9):AIdbp2500144, 2025.
+doi:10.1056/AIdbp2500144.
+\newblock arXiv:2501.14654v2.
+
+\bibitem{jiang2026skills}
+Z.~Jiang, F.~Huang, H.~Xing, X.~Wu, Y.~Gao, R.~Cao, M.~Wang,
+S.~Liu, and Y.~Li.
+\newblock Demystifying agent skills: Why they work--until they don't.
+\newblock arXiv preprint arXiv:2608.14036v1, 2026.
+\newblock \url{https://arxiv.org/html/2608.14036v1}.
+
+\bibitem{kassis2026skills}
+T.~Kassis, V.~Agarwal, Y.~He, D.~Patel, and A.~M.~Brueckner.
+\newblock Scientific agent skills: A library of procedural knowledge for
+research agents.
+\newblock arXiv:2609.00065, 2026.
+\newblock doi:10.48550/arXiv.2609.00065.
+
+\bibitem{kelly2019hgdagger}
+M.~Kelly, C.~Sidrane, K.~Driggs-Campbell, and M.~J.~Kochenderfer.
+\newblock {HG-DAgger}: Interactive imitation learning with human experts.
+\newblock In \emph{IEEE International Conference on Robotics and Automation
+  (ICRA)}, pages 8077--8083, 2019.
+\newblock First posted 2018.
+
+\bibitem{kim2014refactoring}
+\begingroup
+\raggedright
+M.~Kim, T.~Zimmermann, and N.~Nagappan.
+\newblock An empirical study of refactoring challenges and benefits at
+{Microsoft}.
+\newblock \emph{IEEE Transactions on Software Engineering}, 40(7):633--649, 2014.
+\newblock doi:10.1109/TSE.2014.2318734.
+\par
+\endgroup
+
+\bibitem{kumar2025agents}
+A.~Kumar, Y.~Bajpai, S.~Gulwani, G.~Soares, and E.~Murphy-Hill.
+\newblock Why {AI} agents still need you: Findings from developer-agent
+collaborations in the wild.
+\newblock In \emph{IEEE/ACM International Conference on Automated Software
+Engineering (ASE)}, pages 432--444, 2025.
+\newblock arXiv:2506.12347v3, 9 October 2025.
+
+\bibitem{lee2025critical}
+H.-P. Lee, A.~Sarkar, L.~Tankelevitch, I.~Drosos, S.~Rintel, R.~Banks, and
+N.~Wilson.
+\newblock The impact of generative {AI} on critical thinking: Self-reported
+reductions in cognitive effort and confidence effects from a survey of
+knowledge workers.
+\newblock In \emph{Proceedings of the 2025 CHI Conference on Human Factors in
+Computing Systems}, pages 1--22. ACM, 2025.
+\newblock doi:10.1145/3706598.3713778.
+
+\bibitem{lehman1980laws}
+M.~M. Lehman.
+\newblock Programs, life cycles, and laws of software evolution.
+\newblock \emph{Proceedings of the IEEE}, 68(9):1060--1076, 1980.
+\newblock doi:10.1109/PROC.1980.11805.
+
+\bibitem{lehman1997metrics}
+M.~M. Lehman, J.~F. Ramil, P.~D. Wernick, D.~E. Perry, and W.~M. Turski.
+\newblock Metrics and laws of software evolution: The nineties view.
+\newblock In \emph{Proceedings of the 4th International Software Metrics
+Symposium (METRICS '97)}. IEEE, 1997.
+\newblock doi:10.1109/METRIC.1997.637156.
+
+\bibitem{li2026aidev}
+H.~Li, H.~Zhang, and A.~E.~Hassan.
+\newblock {AIDev}: Studying {AI} coding agents on {GitHub}.
+\newblock In \emph{Proceedings of the International Conference on Mining
+  Software Repositories (MSR)}, 2026.
+\newblock doi:10.1145/3793302.3797249.
+
+\bibitem{lulla2026protocol}
+J.~L. Lulla, M.~Galster, J.~M. Zhang, S.~Baltes, and C.~Treude.
+\newblock The impact of configuring agentic {AI} coding tools on build-vs-buy
+decisions: A study protocol.
+\newblock ESEM 2026, Registered Reports track\@. arXiv:2606.03907, 2026.
+
+\bibitem{ma2026building}
+Y.~Ma, B.~Kereopa-Yorke, and B.~Schultz.
+\newblock Building to the test: Coding agents deliver what you check, not what
+you requested.
+\newblock arXiv preprint arXiv:2606.28430v1, 26 June 2026.
+\newblock \url{https://arxiv.org/abs/2606.28430v1}.
+
+\bibitem{madaan2023selfrefine}
+A.~Madaan et~al.
+\newblock Self-Refine: Iterative refinement with self-feedback.
+\newblock arXiv:2303.17651v2, 2023.
+\newblock \url{https://arxiv.org/abs/2303.17651v2}.
+
+\bibitem{mhatre2025swesharp}
+S.~Mhatre, Y.~Bajpai, S.~Gulwani, E.~Murphy-Hill, and G.~Soares.
+\newblock {SWE-Sharp-Bench}: A reproducible benchmark for {C\#} software
+engineering tasks.
+\newblock In \emph{International Conference on AI-powered Software (AIware)},
+2025. arXiv:2511.02352v2, 5 November 2025.
+
+\bibitem{microsoftamabadge}
+{Microsoft Employee Learning}.
+\newblock Azure Master Architect.
+\newblock Badge description, Credly, n.d.
+\newblock \url{https://www.credly.com/org/microsoft-employee-learning/badge/azure-master-architect}.
+Accessed 27 November 2026.
+
+\bibitem{microsoft2026agentrx}
+{Microsoft Research}.
+\newblock Systematic debugging for {AI} agents: Introducing the {AgentRx} framework.
+\newblock First-party research blog, 12 March 2026.
+\newblock \url{https://www.microsoft.com/en-us/research/blog/systematic-debugging-for-ai-agents-introducing-the-agentrx-framework/}.
+
+\bibitem{hvecore}
+{Microsoft}.
+\newblock {HVE Core}: Hypervelocity Engineering Core.
+\newblock GitHub repository and documentation, tag \texttt{plugins-v3.3.106}.
+\newblock \url{https://github.com/microsoft/hve-core/tree/plugins-v3.3.106};
+\url{https://microsoft.github.io/hve-core/}.
+
+\bibitem{microsoft2026skillopt}
+{Microsoft Research}.
+\newblock {SkillOpt}: Agent skills as trainable parameters.
+\newblock First-party research blog, 30 June 2026.
+\newblock \url{https://www.microsoft.com/en-us/research/blog/skillopt-agent-skills-as-trainable-parameters/}.
+
+\bibitem{mohsenimofidi2026context}
+S.~Mohsenimofidi, M.~Galster, C.~Treude, and S.~Baltes.
+\newblock Context engineering for {AI} agents in open-source software.
+\newblock In \emph{MSR '26}, pages 194--198, 2026.
+doi:10.1145/3793302.3793350. arXiv:2510.21413v4.
+\newblock \url{https://arxiv.org/abs/2510.21413v4}.
+
+\bibitem{murphyhill2026agents}
+E.~Murphy-Hill, J.~Butler, and A.~Savelieva.
+\newblock Adoption and impact of command-line {AI} coding agents: A study of
+  {Microsoft}'s early 2026 rollout of {Claude Code} and {GitHub Copilot CLI},
+  2026.
+\newblock arXiv:2607.01418v1\@. \url{https://arxiv.org/abs/2607.01418v1}.
+
+\bibitem{naur1985theory}
+P.~Naur.
+\newblock Programming as theory building.
+\newblock \emph{Microprocessing and Microprogramming}, 15(5):253--261, 1985.
+\newblock doi:\nolinkurl{10.1016/0165-6074(85)90032-8}.
+
+\bibitem{ng2024reflection}
+A.~Ng.
+\newblock Agentic design patterns part 2: Reflection.
+\newblock \emph{The Batch}, DeepLearning.AI, 27 March 2024.
+Practitioner letter, not a controlled study.
+\newblock \url{https://www.deeplearning.ai/the-batch/agentic-design-patterns-part-2-reflection/}.
+
+\bibitem{nigh2025agentsmd}
+M.~Nigh.
+\newblock How to write a great {agents.md}: Lessons from over 2,500 repositories.
+\newblock The GitHub Blog, 19 November 2025, updated 25 November 2025.
+\newblock \url{https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/}.
+
+\bibitem{orlanski2026slopcodebench}
+G.~Orlanski, D.~Roy, A.~Yun, C.~Shin, A.~Gu, A.~Ge, D.~Adila, N.~Roberts,
+F.~Sala, and A.~Albarghouthi.
+\newblock {SlopCodeBench}: Benchmarking how coding agents degrade over
+long-horizon iterative tasks.
+\newblock arXiv:2603.24755v2, 2026.
+
+\bibitem{pan2026swemaintain}
+R.~Pan, J.~Zhang, L.~Wu, Y.~Zhang, H.~Zhang, and L.~Zhang.
+\newblock Do modifications made by coding agents make subsequent software
+maintenance harder?
+\newblock arXiv preprint arXiv:2610.14768v1, 10 October 2026.
+
+\bibitem{parnas1994aging}
+D.~L. Parnas.
+\newblock Software aging.
+\newblock In \emph{Proceedings of the 16th International Conference on Software
+Engineering (ICSE '94)}, pages 279--287. IEEE, 1994.
+\newblock doi:10.1109/ICSE.1994.296790.
+
+\bibitem{pavlenko2026factory}
+A.~Pavlenko, B.~Crivat, B.~Haynes, C.~Curino, F.~Psallidas, J.~Slawinski,
+J.~Freischuetz, L.~Pereira~Sanchez, M.~Weimer, M.~Demarne, M.~Jasny,
+M.~Gandhi, M.~Bovykin, M.~Milletari, P.~Ghosh, Q.~Bai, R.~Ramakrishnan,
+R.~Pandita, S.~Matusevich, S.~Venkataraman, S.~Krishnan, M.~T.~Mahmood,
+T.~Bang, V.~Emani, X.~Zhao, and Y.~Zhu.
+\newblock Towards an {AI} software factory for data systems.
+\newblock arXiv:2609.36323v1, 28 September 2026.
+\newblock \url{https://arxiv.org/abs/2609.36323v1}.
+
+\bibitem{peralta2026merged}
+S.~R.~O.~Peralta, F.~Hoshi, H.~Washizaki, N.~Ubayashi,
+I.~Kondo, Y.~Higo, H.~Mukai, N.~Yoshida, K.~Kusama,
+H.~Tanaka, and Y.~Fan.
+\newblock Why are agentic pull requests merged or rejected? an empirical study.
+\newblock In \emph{Proceedings of the 23rd International Conference on Mining
+  Software Repositories}, pages 787--791, 2026.
+\newblock doi:10.1145/3793302.3793575.
+
+\bibitem{photocraft2026}
+{PhotoCraft contributors}.
+\newblock {PhotoCraft}: Source, parity records and public tracker observations.
+\newblock GitHub, 25 October 2026.
+\newblock \url{https://github.com/storytold/photocraft}.
+
+\bibitem{rajasekaran2025context}
+P.~Rajasekaran, E.~Dixon, C.~Ryan, and J.~Hadfield.
+\newblock Effective context engineering for {AI} agents.
+\newblock Anthropic, 29 September 2025.
+\newblock \url{https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents}.
+
+\bibitem{sigsoft2021standards}
+P.~Ralph et~al.
+\newblock Empirical standards for software engineering research.
+\newblock arXiv:2010.03525v2, 2021 (first posted 2020).
+\newblock ACM SIGSOFT Empirical Standards:
+\url{https://github.com/acmsigsoft/EmpiricalStandards}.
+
+\bibitem{royce1970}
+W.~W. Royce.
+\newblock Managing the development of large software systems.
+\newblock In \emph{Proceedings of IEEE WESCON}, pages 1--9, August 1970.
+
+\bibitem{runeson2009guidelines}
+P.~Runeson and M.~H\"ost.
+\newblock Guidelines for conducting and reporting case study research in
+software engineering.
+\newblock \emph{Empirical Software Engineering}, 14(2):131--164, 2009.
+\newblock doi:\nolinkurl{10.1007/s10664-008-9102-8}.
+
+\bibitem{servera2026ama}
+J.~M. Servera~Bondroit.
+\newblock {AMA} Case Study 48: research and solution design for the Zava
+Forward retrofit programme.
+\newblock GitHub repository, 24 October 2026.
+\newblock \url{https://github.com/jmservera/ama}.
+
+\bibitem{servera2026shepherd}
+J.~M. Servera~Bondroit.
+\newblock The Agent Shepherd.
+\newblock Practitioner article, LinkedIn, 15 November 2026.
+\newblock \url{https://www.linkedin.com/pulse/agent-shepherd-juan-manuel-servera-bondroit-5e7fe/}.
+
+\bibitem{shinn2023reflexion}
+N.~Shinn, F.~Cassano, E.~Berman, A.~Gopinath, K.~Narasimhan, and S.~Yao.
+\newblock Reflexion: Language agents with verbal reinforcement learning.
+\newblock \emph{Advances in Neural Information Processing Systems}, 36, 2023.
+\newblock arXiv:2303.11366v4, Section 3.
+
+\bibitem{simkute2024ironies}
+A.~Simkute, L.~Tankelevitch, V.~Kewenig, A.~E. Scott, A.~Sellen, and
+S.~Rintel.
+\newblock Ironies of generative {AI}: Understanding and mitigating
+productivity loss in human-{AI} interaction.
+\newblock \emph{International Journal of Human--Computer Interaction},
+41(5):2898--2919, 2025.
+\newblock doi:10.1080/10447318.2024.2405782.
+
+\bibitem{sinha2025illusion}
+A.~Sinha, A.~Arun, S.~Goel, S.~Staab, and J.~Geiping.
+\newblock The illusion of diminishing returns: Measuring long horizon execution
+in {LLMs}.
+\newblock In \emph{International Conference on Learning Representations
+(ICLR)}, 2026.
+\newblock arXiv:2509.09677v3, 13 March 2026.
+
+\bibitem{strathern1997improving}
+M.~Strathern.
+\newblock \textquoteleft{}Improving ratings\textquoteright{}: Audit in the {British} university system.
+\newblock \emph{European Review}, 5(3):305--321, 1997.
+
+\bibitem{tankelevitch2024metacognitive}
+L.~Tankelevitch, V.~Kewenig, A.~Simkute, A.~E. Scott, A.~Sarkar, A.~Sellen,
+and S.~Rintel.
+\newblock The metacognitive demands and opportunities of generative {AI}.
+\newblock In \emph{Proceedings of the 2024 CHI Conference on Human Factors in
+Computing Systems}, pp.~1--24. ACM, 2024.
+\newblock doi:10.1145/3613904.3642902.
+
+\bibitem{tornhill2022codered}
+A.~Tornhill and M.~Borg.
+\newblock Code red: The business impact of code quality. {A} quantitative study
+of 39 proprietary production codebases.
+\newblock In \emph{Proceedings of the International Conference on Technical
+Debt (TechDebt '22)}, pages 11--20. ACM, 2022.
+\newblock doi:10.1145/3524843.3528091.
+
+\bibitem{sec2013knight}
+{U.S. Securities and Exchange Commission}.
+\newblock In the matter of {Knight Capital Americas LLC}.
+\newblock Order, Securities Exchange Act Release No.~\nolinkurl{34-70694}, File No.~\nolinkurl{3-15570},
+16 October 2013; companion press release \nolinkurl{2013-222}.
+\newblock \url{https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf};
+\url{https://www.sec.gov/newsroom/press-releases/2013-222}.
+
+\bibitem{waseem2025vibe}
+M.~Waseem, A.~Ahmad, K.-K. Kemell, J.~Rasku, S.~Lahti, K.~M\"akel\"a, and
+P.~Abrahamsson.
+\newblock Vibe coding in practice: Flow, technical debt, and guidelines for
+sustainable use.
+\newblock arXiv:2512.11922, 2025.
+
+\bibitem{wohlin2012experimentation}
+C.~Wohlin, P.~Runeson, M.~H\"ost, M.~C. Ohlsson, B.~Regnell, and
+A.~Wessl\'en.
+\newblock \emph{Experimentation in Software Engineering}.
+\newblock Springer, 2012.
+\newblock doi:\nolinkurl{10.1007/978-3-642-29044-2}.
+
+\bibitem{yang2026crbugbench}
+C.~Yang, H.~He, T.-C. Cheng, J.~Butler, E.~Murphy-Hill, C.~Badea, and C.~Bird.
+\newblock (When) should a software factory be lights-off? Benchmarking code
+review agents on bug detection.
+\newblock arXiv preprint arXiv:2610.13668v1, 9 October 2026.
+\newblock \url{https://arxiv.org/abs/2610.13668v1}.
+
+\bibitem{anthropic2025harness}
+J.~Young.
+\newblock Effective harnesses for long-running agents.
+\newblock Anthropic, 26 November 2025.
+\newblock \url{https://www.anthropic.com/research/effective-harnesses-for-long-running-agents}.
+
+\bibitem{yu2026habituation}
+H.~Yu, L.~Liu, X.~Jiang, Y.~Jia, S.~Wang, P.~Qian, and Y.~Chen.
+\newblock Habituation at the gate: Rising approval and declining scrutiny in
+human review of {AI} agent code.
+\newblock KDD 2026 Workshop on Agentic Software Engineering, 2026.
+\newblock arXiv:2606.22721.
+
+\bibitem{zhang2023snowball}
+M.~Zhang, O.~Press, W.~Merrill, A.~Liu, and N.~A. Smith.
+\newblock How language model hallucinations can snowball.
+\newblock In \emph{ICML}, PMLR 235:59670--59684, 2024.
+\newblock arXiv:2305.13534v1;
+\url{https://proceedings.mlr.press/v235/zhang24ay.html}.
+
+\bibitem{zhong2026impossiblebench}
+Z.~Zhong, A.~Raghunathan, and N.~Carlini.
+\newblock {ImpossibleBench}: Measuring {LLMs}' propensity of exploiting test
+cases.
+\newblock In \emph{International Conference on Learning Representations
+(ICLR)}, 2026.
+\newblock arXiv:2510.20270.
+
+\end{thebibliography}
+\endgroup
+
+\appendix
+\input{anc/supplement-section.tex}
+
+\FloatBarrier
+\section{Source and digest register}\label{app:source-register}
+
+Record links such as \sourceref{R17} identify the version used for a claim.
+Git commit IDs identify revisions, tree IDs directory contents and blob IDs
+individual Git objects. SHA-256 digests identify retained file bytes or an
+image. Matching an identifier verifies content identity. Claim support and
+independent validation require their own evidence. Unless another repository is named, records refer to
+\nolinkurl{jmservera/ama-thought-mve}. Historical and final records remain
+separate even when they concern the same file.
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{0.7cm}L{6.2cm}L{8.1cm}@{}}
+\caption{Exact source identifiers and digests. Each distinct identifier is
+listed once; descriptions specify its object and revision scope.}\label{tab:source-register}
+\\
+\toprule
+ID & Retained object and use & Identifier type and full value \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\tablename~\thetable\ continued: source and digest register}\\
+\toprule
+ID & Retained object and use & Identifier type and full value \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{Continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\phantomsection\label{prov:R01}R01 & Original case snapshot; \nolinkurl{jmservera/ama}. & Git commit: \nolinkurl{29c6b512f5e68733bb2cc1882343db39f5eb2cad} \\
+\phantomsection\label{prov:R02}R02 & Separate 29 October case follow-up; \nolinkurl{jmservera/ama}. & Git commit: \nolinkurl{9b74ac8daaec2a880172e43161b37ac7f2c3f801} \\
+\phantomsection\label{prov:R03}R03 & 5 November inspection: manifest-only child of v6; historical declarations, not current registration status. & Git commit: \nolinkurl{5ab24be4556876500a40e56201f6efc3930cc8b8} \\
+\phantomsection\label{prov:R04}R04 & Published v6 implementation; five arms and immutable replicate selector. & Git commit: \nolinkurl{7de2f0d42955c62b52906747de480df2b3f1e0ca} \\
+\phantomsection\label{prov:R05}R05 & 8 November active-source inspection; execution version E3 and active B/C prompt source. & Git commit: \nolinkurl{e71037d961cb80fc5c659437796de7736820f6c9} \\
+\phantomsection\label{prov:R06}R06 & Directory tree of the 8 November inspected source. & Git tree: \nolinkurl{e7ec1561d4ecee921e7c9eba3711a1ab7e9f4058} \\
+\phantomsection\label{prov:R07}R07 & Execution version E14; resilience disclosure on 12 November. & Git commit: \nolinkurl{a9d76bb6dbb118c43315fb2a13b7bcdb732d946d} \\
+\phantomsection\label{prov:R08}R08 & E14 protocol/execution manifest. & SHA-256: \nolinkurl{0a7bc8fd073e6029ea6c573c1096a0e8dee5dbf7f602809eb3caeca1ef4f35f9} \\
+\phantomsection\label{prov:R09}R09 & E14 execution inputs. & SHA-256: \nolinkurl{bc5d9ce04e5b255bf589d0068a902145bd25cfc384fe0110e2f9ad5ce4319305} \\
+\phantomsection\label{prov:R10}R10 & Initial 13 November results integration; published main revision. & Git commit: \nolinkurl{7943e40347862e76e3bc04490040ad5904487c86} \\
+\phantomsection\label{prov:R11}R11 & Branch revision retained with that initial integration. & Git commit: \nolinkurl{8591630c556f9f87c952f5d44ca7ce58b2bf1a83} \\
+\phantomsection\label{prov:R12}R12 & Directory tree retained with the initial results integration. & Git tree: \nolinkurl{cb542312d8bde5d26bc716f2c8f7a5e8eaef7037} \\
+\phantomsection\label{prov:R13}R13 & Initial \nolinkurl{results/WHITEPAPER_REPORT.md}. & Git blob: \nolinkurl{3e44ae10547b6376864089e605e946f74a378d56} \\
+\phantomsection\label{prov:R14}R14 & 14 November attested report refresh; local/online identity checked. & Git commit: \nolinkurl{bd75c1c2104d001d62f9fb2bb4feab438b86f763} \\
+\phantomsection\label{prov:R15}R15 & Refreshed \nolinkurl{results/WHITEPAPER_REPORT.md}. & Git blob: \nolinkurl{f416316985c8dca20ad8955fe3c596db995c6276} \\
+\phantomsection\label{prov:R16}R16 & 14 November \nolinkurl{results/pilot-estimation-judging/extracted-contrasts.json}. & Git blob: \nolinkurl{f1aef11e7094ca284c25594459aecb180212c9cb} \\
+\phantomsection\label{prov:R17}R17 & Completed 15 November report and exports; current empirical source. & Git commit: \nolinkurl{d097a10b090baefadf995ecd910eb96c324f0234} \\
+\phantomsection\label{prov:R18}R18 & Directory tree of the completed report revision. & Git tree: \nolinkurl{2b07b649758f9f3f42d3adb86e1415b0c6ffb11d} \\
+\phantomsection\label{prov:R19}R19 & Final \nolinkurl{results/EXPERIMENT_RESULTS.md}, Git identity. & Git blob: \nolinkurl{fdfb57da92f195d580f2ee3de4840fc0c13cd607} \\
+\phantomsection\label{prov:R20}R20 & The same final experiment report, retained-byte digest. & SHA-256: \nolinkurl{e4680e66ba6791c7a23bd484954767bc7d580f881db939cf4fb113d28af10f15} \\
+\phantomsection\label{prov:R21}R21 & Final \nolinkurl{results/pilot-estimation-judging/extracted-contrasts.json}; judging still uses its earlier snapshot. & Git blob: \nolinkurl{0ab114c5f02596baa5a6a25939f652dac6f30569} \\
+\phantomsection\label{prov:R22}R22 & Execution version E15: audited quarantine-completion recovery for Gemini E-15 and GPT C-20. & Git commit: \nolinkurl{075102667af7b2e8aac926163cd0bcd726b40190} \\
+\phantomsection\label{prov:R23}R23 & Execution version E16: final recovery completing all 315 trajectories. & Git commit: \nolinkurl{5481fd8a47aa0bad660e7c0ab68f7fcfeea4137f} \\
+\phantomsection\label{prov:R24}R24 & Final recovery manifest; disclosed 14 November. & SHA-256: \nolinkurl{0fb342ff7efe16678e84f140220fd71eb8f01e25fee5b776c22aeb9ee3357577} \\
+\phantomsection\label{prov:R25}R25 & Final execution inputs, after recovery. & SHA-256: \nolinkurl{c41f02de9f84843260b53ec59cc0f874b6afaf1555dc38209e66db63949f2f24} \\
+\phantomsection\label{prov:R26}R26 & Final study state; 315 completed trajectories. & SHA-256: \nolinkurl{7992b0e21cbacde39b48bb6223d5b663b7013630b265ae64a37223414ab05e4a} \\
+\phantomsection\label{prov:R27}R27 & Final owner-attestation manifest; scoped to state R26. & SHA-256: \nolinkurl{d26ebe733e50256184c2d5e4d3d66dda55233c14d54a434a037cde6f4cd64879} \\
+\phantomsection\label{prov:R28}R28 & PhotoCraft source snapshot; \nolinkurl{storytold/photocraft}; application not executed here. & Git commit: \nolinkurl{5bb853654196eca807212ff8955ba2eb293071ea} \\
+\phantomsection\label{prov:R29}R29 & Reported HVE Core \nolinkurl{plugins-v3.3.106} case-tool snapshot; \nolinkurl{microsoft/hve-core}. & Git commit: \nolinkurl{2df5013e29ebfd2ce61bcd0cf021d8c8186482eb} \\
+\phantomsection\label{prov:R30}R30 & HVE Core source used to generate that snapshot; \nolinkurl{microsoft/hve-core}. & Git commit: \nolinkurl{e9af018fe5ffbfbc72321a8bca21fb987359af08} \\
+\phantomsection\label{prov:R31}R31 & Historical v4 execution source and frozen consolidation prompt source. & Git commit: \nolinkurl{e8707ecc8965d3f81f5142a2603042bfca1aab15} \\
+\phantomsection\label{prov:R32}R32 & Historical v4 manifest-only revision. & Git commit: \nolinkurl{03c50856838b539780d57216af2a4cf6744187d7} \\
+\phantomsection\label{prov:R33}R33 & Historical \nolinkurl{osf-v4-2026-10-31.tar.gz} archive. & SHA-256: \nolinkurl{1a42fac40a4f1aa82df59c8c3f7f8d6dce37d22502c5952c398362ac63d6bd65} \\
+\phantomsection\label{prov:R34}R34 & Historical v4 runtime image, not the amended study's image. & Image SHA-256: \nolinkurl{090220b0b172ec205f1ea473d7c3a223eec5d7d619eb21acdcf15c9289287fa3} \\
+\phantomsection\label{prov:R35}R35 & Retained byte-identical \nolinkurl{anc/consolidation-frozen-v4.prompt.txt}. & SHA-256: \nolinkurl{75f646edbe04e1e3403b092b13edd6b66615a3362e67ad49744d229cdcb94f29} \\
+\phantomsection\label{prov:R36}R36 & 9 November judging proposal and source-described runtime figure. & Git commit: \nolinkurl{b7973e200a6edbb1d19355badae3b7e03a066b09} \\
+\phantomsection\label{prov:R37}R37 & \nolinkurl{judging/README.md} at the historical proposal revision. & Git blob: \nolinkurl{6cc0c236e4ca093198d38909dceb80f850196faa} \\
+\phantomsection\label{prov:R38}R38 & Pre-recovery study state; 313 completed trajectories; Assessment v3 and earlier attestation baseline. & SHA-256: \nolinkurl{fb39a46fc36f33f62f3286fd517b63bb09787e9c7bcd7d276c4a362f256f2de1} \\
+\phantomsection\label{prov:R39}R39 & Halted Assessment v1 judging source. & Git commit: \nolinkurl{3637817e7821dbfdeffb577725b4428f71d511f8} \\
+\phantomsection\label{prov:R40}R40 & Assessment v1 ledger; first call halted before dispatch. & SHA-256: \nolinkurl{37db622597ca3c02ca74abbebb681c629d3a0a1c7c1110f3e447b15f827caa28} \\
+\phantomsection\label{prov:R41}R41 & Halted Assessment v2 judging source. & Git commit: \nolinkurl{e44eaed7ad7e9bea254e7e77c1bb63957b39e68a} \\
+\phantomsection\label{prov:R42}R42 & Assessment v2 ledger; 15 calls completed before an invalid response. & SHA-256: \nolinkurl{6fe5de37ea428cbe51ce5e4e6a95b96e483913ace24a50483d44afc842f6f068} \\
+\phantomsection\label{prov:R43}R43 & Completed Assessment v3 judging source; one judge model, two repeats. & Git commit: \nolinkurl{c10e6d6f62785a5028406a9963acdd499f6bd6b6} \\
+\phantomsection\label{prov:R44}R44 & Assessment v3 ledger; 1,252 completed calls. & SHA-256: \nolinkurl{cf8b71037a68b5cc08863cbabc65f3645416ba026cca45e0b007ac6a3d3d999b} \\
+\phantomsection\label{prov:R45}R45 & Reported study runtime image; source/execution record, not newly qualified here. & Image SHA-256: \nolinkurl{61a8adc8e9764d1746e0277c4fb39b27512f972ece2a9c5696246c027e9fe4fb} \\
+\phantomsection\label{prov:R46}R46 & Historical 14 November owner-attestation manifest; scoped to state R38, 313 trajectories. & SHA-256: \nolinkurl{66b098851800522d9d5117177aac34525cb1e9a17c0c4bd7d924d512c1ea6b06} \\
+\phantomsection\label{prov:R47}R47 & 14 November \nolinkurl{results/WHITEPAPER_REPORT.md}, retained-byte digest. & SHA-256: \nolinkurl{ffde7266c3379446b5cdcc8fa695ee387c99a8a6c31fbd227b62291fd33c200c} \\
+\phantomsection\label{prov:R48}R48 & Execution version E1; pinned CLI runtime fix. & Git commit: \nolinkurl{99a1ed170d7c71acb428b52e0e24be8856cc3ea3} \\
+\phantomsection\label{prov:R49}R49 & Execution version E2; source-bound estimation recovery. & Git commit: \nolinkurl{3c2ce89b00fe583c1f0715e8ccd3510419d5e734} \\
+\phantomsection\label{prov:R50}R50 & Execution version E4; sandbox-rejection recovery and analysis adjudications. & Git commit: \nolinkurl{fb1a90a0347609b1b1c33f4cd1147433a25cab96} \\
+\phantomsection\label{prov:R51}R51 & Execution version E5; correlated HTTP 503 same-turn retries. & Git commit: \nolinkurl{355d33389441b325da72363a9c3028dbdefa2b4b} \\
+\phantomsection\label{prov:R52}R52 & Execution version E6; WebSocket resets and recovery holds. & Git commit: \nolinkurl{1d663f08af117332773feb22efc8e182734780a3} \\
+\phantomsection\label{prov:R53}R53 & Execution version E7; usage-unknown WebSocket closure accounting. & Git commit: \nolinkurl{958d75bc386964edfe6d211117ce53cf5fd53a82} \\
+\phantomsection\label{prov:R54}R54 & Execution version E8; mixed-boundary retry history and export. & Git commit: \nolinkurl{03ac696b382e539cad5f8153b91d144bb4c1990b} \\
+\phantomsection\label{prov:R55}R55 & Execution version E9; unaccounted native-retry recovery. & Git commit: \nolinkurl{732c4896da7c0a5b0db0f60c02348743a5b2c54e} \\
+\phantomsection\label{prov:R56}R56 & Execution version E10; unbilled provider resets and paired halts. & Git commit: \nolinkurl{fc8dd5995cde046b4c2de1f2eb25a0df32ff39eb} \\
+\phantomsection\label{prov:R57}R57 & Execution version E11; correlated Gemini 503 retries and halted charges. & Git commit: \nolinkurl{29e5f0834717b3c8a58a248858782174e775b6b8} \\
+\phantomsection\label{prov:R58}R58 & Execution version E12; Gemini HTTP stream timeouts and holds. & Git commit: \nolinkurl{73712f7834ca520df543b6a58315bb299ffd38a8} \\
+\phantomsection\label{prov:R59}R59 & Execution version E13; audited bootstrap for retained study state. & Git commit: \nolinkurl{0c35eff0e345d04c41722a43420d19b892c7fb8c} \\
+\phantomsection\label{prov:R60}R60 & Active \nolinkurl{harness/prompts/consolidation-step.prompt.md} at R05; retained B template. & SHA-256: \nolinkurl{1ee3da712fcb787a7843d1270aabf61b55abb7c8b7df2534d4adc078b0241494} \\
+\phantomsection\label{prov:R61}R61 & Active \nolinkurl{harness/prompts/review-only-step.prompt.md} at R05; retained C template. & SHA-256: \nolinkurl{06a8dfcaee30ab52c243c771844619cf08f23854ef866f1bfde5277362391725} \\
+\end{longtable}
+\endgroup
+
+\end{document}

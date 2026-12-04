@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0",
+  "created": "2026-10-27",
+  "updated": "2026-11-24",
+  "scope": "Index of O1-O5 source locators reported in the manuscript, not a new independent source audit or execution record.",
+  "case_repository": "https://github.com/jmservera/ama",
+  "reported_case_commit": "29c6b512f5e68733bb2cc1882343db39f5eb2cad",
+  "case_period": {
+    "start": "2026-09-11",
+    "end": "2026-10-24"
+  },
+  "locator_policy": "Reported file/version/date locators are distinguished from inspected execution evidence. Null identifiers and unverified links must not be interpreted as completed checks.",
+  "original_experiment_status": "Planned twelve-trajectory pilot; not started; no experimental results. Historical 27 October statement.",
+  "historical_experiment_status_2026_11_01": "Prospective five-arm, three-model v5 candidate, 33 trajectories per arm/model under a stated variance assumption; no collection, new freeze or prospective OSF amendment completed.",
+  "experiment_status": "Completed exploratory five-arm, three-model study: 21 trajectories per model/arm, 315/315 completed; final public results at d097a10b090baefadf995ecd910eb96c324f0234. Registered base is author-confirmed; five-arm execution and recoveries remain unregistered. See study-results-2026-11-15.json; no new experimental round in this publication revision.",
+  "publication_case_disposition_2026_11_24": "O1-O5 remain participant-observer observations with the source-specific limits below. Recovered history corroborates recorded steering and committed launch prescriptions. Missing release/journey correspondence, actual historical runtime identities and null execution locators remain unavailable. The five case mechanisms remain hypotheses; no deployment rerun or independently verified release/journey pair is claimed.",
+  "historical_coordinator_recovery_2026_11_24": {
+    "scope": "Owner-authorized read-only inspection of retained coordinator/backlog SQLite history and directly relevant Git sources. No resumed agent, live tmux inspection, candidate/evaluator/judge execution or deployment. Raw transcripts and operational host details are excluded.",
+    "record_interpretation": "Stored user text supports recorded instructions or reported experience. Assistant summaries support what was reported, not independent verification of the reported execution. A committed launch prescription does not establish worker adherence or backend identity.",
+    "coordinator_session": "b9cc4727-b806-4e0f-a2cf-c5010d92428c",
+    "selection": "turns WHERE session_id='b9cc4727-b806-4e0f-a2cf-c5010d92428c' AND substr(timestamp,1,10) BETWEEN '2026-10-15' AND '2026-10-24'",
+    "retained_rows": 1198,
+    "first_timestamp_UTC": "2026-10-15T08:02:42.168Z",
+    "last_timestamp_UTC": "2026-10-24T12:50:14.228Z",
+    "scheduled_rule": "(user_message or '').startswith('[Scheduled prompt #')",
+    "scheduled_rows": 1066,
+    "distinct_scheduled_strings": 68,
+    "other_rows": 132,
+    "other_rows_adjudicated_as_human": false,
+    "HIR_IDR_computed": false,
+    "rate_limit": "No complete corrective-help/request annotation or attempted-cycle/opportunity denominator. Repeated scheduled records, routine launch instructions, approvals and safety stops cannot be counted indiscriminately as rescue.",
+    "backlog_session": {
+      "id": "7d9b025c-b0a6-4767-8e15-330fd3b0aa40",
+      "date_selection": ["2026-10-14", "2026-10-15"],
+      "retained_rows": 10,
+      "distinct_assistant_responses": 2,
+      "limit": "One response string is empty; retained outcome coverage is sparse."
+    },
+    "instruction_versions": [
+      {
+        "commit": "69f355d269f50eea9d38c05d7b67f27c945c33bc",
+        "path": ".github/agents/ama-backlog-delivery-coordinator.agent.md",
+        "lines": ["137-142", "154-159", "167-173"],
+        "finding": "Prescribes one tmux session/worktree per issue, temporary briefs/logs, the qualified RPI agent and recurrent checks. Source also warns that preloading an agent does not prove loop adherence."
+      },
+      {
+        "commit": "ca4baf75837de57c99718f7423716d5dc0b0e244",
+        "path": ".github/agents/ama-backlog-delivery-coordinator.agent.md",
+        "lines": ["165-174"],
+        "finding": "Prescribes --model claude-sonnet-5.5 for RPI workers, retries/corrections and continuations. Coordinator remains Automatic; independent reviewer selection unchanged. Actual launches, historical CLI version and backend builds unverified."
+      },
+      {
+        "commit": "0696d9446412707d3b972f3278abc99586f7e528",
+        "date": "2026-11-22",
+        "paths": ["tools/coordinator/launch.sh", "tools/coordinator/refill.py", "tools/coordinator/mk-live.sh"],
+        "finding": "First additions visible per path in inspected repository history. These later scripts are excluded as evidence of October execution; earlier unretained scratch scripts remain possible."
+      }
+    ],
+    "selected_steering_records": [
+      {"turns": [8, 11, 15], "date": "2026-10-15", "field": "user_message", "finding": "Requests RPI tracking artifacts, CLI/tmux workers and recurring /every checks."},
+      {"turns": [66], "timestamp_UTC": "2026-10-15T16:05:57.585Z", "field": "user_message", "quote": "build all new in src, but migrate what's needed first", "finding": "Redirects delivery to migration and src layout."},
+      {"turns": [249], "timestamp_UTC": "2026-10-16T19:53:24.888Z", "field": "user_message", "quote": "simple browser-accessible entry point", "finding": "Requests a usable demo entry while retaining private services, behavior and approval boundaries."},
+      {"turns": [400], "timestamp_UTC": "2026-10-18T13:50:24.142Z", "field": "user_message", "finding": "Reports Actions budget pressure and requests local RPI checks. Related commit fa659cfd021100f7c64f8ec73bbff76c03adf234, PR #414, records the gate change; execution was not audited."},
+      {"turns": [530, 548], "date": "2026-10-20", "field": "user_message", "finding": "Selects Sonnet 5.5, requests earlier deployment for product testing and approximately five dependency-independent issues with continued monitoring. Intended speed and concurrency are not measured outcomes."},
+      {"turns": [1048, 1145], "date": "2026-10-23", "field": "user_message", "finding": "Requests functional integration, testing/refactoring checkpoints and assessment against requirements/architecture. Assistant turn 1145 reports incomplete checkpoint work."}
+    ],
+    "adverse_outcome_summaries": [
+      {"turn": 1022, "timestamp_UTC": "2026-10-23T10:17:33.053Z", "field": "assistant_response", "finding": "Reports healthy revision alongside external 403, separate TLS failure and unresolved sign-in/readiness gates. Raw command/browser logs were not recovered."},
+      {"turn": 1145, "timestamp_UTC": "2026-10-23T22:46:44.630Z", "field": "assistant_response", "finding": "Reports unmerged checkpoint work, partial functional validation and an unresolved performance failure. Reported passing repeats did not clear the failed run."},
+      {"turn": 1147, "timestamp_UTC": "2026-10-23T22:50:07.112Z", "field": "user_message", "quote": "provide a running website as soon as possible", "finding": "Still requests a site for human gates and feedback; does not establish that no partial functionality existed."}
+    ],
+    "remaining_gaps": ["Paired release-linked sign-in/journey traces", "Raw historical launch/version and browser/command receipts", "Historical CLI/reviewer/backend identities", "Complete HIR/IDR annotation and denominators"],
+    "experiment_separation": "This VM's inspected thought-MVE checkout is an older kit copy without the final pilot-estimation state at the expected location. Original-case steering does not alter the separate experiment's 315-trajectory attestation, two CR1 unknowns or 55 billing holds."
+  },
+  "revision_evidence": {
+    "posthoc_static_and_metadata": "revision-metrics-2026-11-01.json",
+    "source_access_and_limits": "citation-access-2026-11-01.json",
+    "scope": "Three static source snapshots, targeted committed research/plan tracing and named GitHub metadata; not new historical deployment execution or independent human corroboration.",
+    "first_failed_sign_in_timestamp": null,
+    "score_release_journey_correspondence": null,
+    "historical_cloud_export_status": "Owner explicitly deferred; repository evidence only.",
+    "same_release_contradiction_established": false
+  },
+  "author_review_context": {
+    "date": "2026-11-01",
+    "scope": "Process clarification from the participant, targeted local log/history checks and fetched PR bodies; supplements the historical observations without supplying new deployed-journey acceptance.",
+    "discovery_and_handoffs": [
+      {
+        "kind": "repository_log",
+        "path": "docs/reference/log.md",
+        "entry_topics": [
+          "What-if session on the Agent Request Challenge",
+          "What-if study extended to multiple scenarios per agent",
+          "Re-run all what-if role answers against the current proposal",
+          "Per-user agent chat and memory proposal",
+          "Approved RAI issue updates applied"
+        ],
+        "finding": "Discovery included repeated challenge and owner-directed revision. Requirements reconciliation continued after backlog generation. Role-agent answers remain exercise hypotheses."
+      },
+      {
+        "kind": "pull_request_body_and_local_history",
+        "url": "https://github.com/jmservera/ama/pull/32",
+        "commit_abbreviation": "e60adcd7",
+        "finding": "Critiques of disposable prototype PRs 19, 24 and 27 informed simplicity requirements; direct staff usability research remained absent."
+      },
+      {
+        "kind": "pull_request_body_and_local_history",
+        "url": "https://github.com/jmservera/ama/pull/71",
+        "commit_abbreviation": "9ef7e40f",
+        "finding": "The desk-research journey atlas informed revised BRD/PRD requirements and ADR 0003, with unresolved quality and approval gates."
+      },
+      {
+        "kind": "later_pull_request_body_and_local_history",
+        "url": "https://github.com/jmservera/ama/pull/461",
+        "commit_abbreviation": "d783b63a",
+        "finding": "Later source history formalised recurring stabilization and a qualified local checkpoint. This is outside the original case window and does not establish a date of restored deployed usability."
+      }
+    ],
+    "project_insights_export": {
+      "path": "project-insights-2026-11-01.csv",
+      "sha256": "dfb9fe875bda546f545b625a594d2ce4a04ca2586f7140f285fd9b76de558489",
+      "provenance": "Owner-supplied chart.csv text associated with GitHub project 7; all supplied rows and column names preserved with LF line endings. The checksum binds this repository copy, not unavailable original-download bytes.",
+      "columns": ["Category", "Open", "Completed", "Not planned"],
+      "daily_rows": 32,
+      "label_range": ["Oct 1", "Nov 1"],
+      "year": "2026 inferred from the owner discussion; absent from CSV labels",
+      "export_timestamp": null,
+      "timezone": null,
+      "filters_and_status_definitions": null,
+      "handoff_landmark": {
+        "earlier_label": "Oct 13",
+        "later_label": "Oct 14",
+        "open": [12, 143],
+        "completed": [1, 1]
+      },
+      "latest_supplied_row": {"Open": 129, "Completed": 86, "Not planned": 7},
+      "interpretation": "Supports a batch backlog expansion and later issue-state movement. It does not identify PR throughput, accepted features, issue-reopening history or deployed usability.",
+      "insights_page_retrieval": "HTTP 404; the supplied export is the available chart evidence."
+    }
+  },
+  "observations": [
+    {
+      "id": "O1",
+      "manuscript_anchor": "tab:audittrail",
+      "reported_observation": "An MVP with sign-in and realistic synthetic data was used during 8-14 October; the replacement was reported on 16 October as having one case, no staff and no model.",
+      "evidence_state": "Partial: reported log provenance plus author account; no new execution corroboration.",
+      "sources": [
+        {
+          "kind": "repository_log",
+          "reported_path": "docs/reference/log.md",
+          "reported_commit": "29c6b512f5e68733bb2cc1882343db39f5eb2cad",
+          "reported_date_range": ["2026-10-08", "2026-10-14"],
+          "reported_later_entry_date": "2026-10-16",
+          "exact_entry_anchor": null,
+          "exact_lines": null,
+          "locator_independently_rechecked_in_this_revision": false
+        },
+        {
+          "kind": "author_report",
+          "reported_activity": "Intermittent use of the MVP",
+          "retained_execution_record": null
+        }
+      ],
+      "deployment_revision": null,
+      "before_after_journey_record": null,
+      "interpretation": "A usability discontinuity motivates checking migration, configuration and retained behaviour separately.",
+      "required_corroboration": [
+        "Recover dated before/after journey records and deployment revisions.",
+        "Execute the same journey against identified configurations before calling the observation a code regression."
+      ]
+    },
+    {
+      "id": "O2",
+      "manuscript_anchor": "tab:audittrail",
+      "reported_observation": "183 pull requests were merged during 15-24 October; the scorer recorded 5/5 completeness; the author could not sign in to the replacement.",
+      "evidence_state": "Partial: chronology and author report; release/scope correspondence and retained source captures remain unverified.",
+      "sources": [
+        {
+          "kind": "reported_github_api_metadata",
+          "reported_retrieval_date": "2026-10-24",
+          "reported_period": ["2026-10-15", "2026-10-24"],
+          "retained_response_path": null,
+          "response_checksum": null
+        },
+        {
+          "kind": "reported_rubric_score",
+          "score": "5/5 implementation completeness",
+          "score_capture_path": null,
+          "assessed_commit": null,
+          "assessed_capability_scope": null
+        },
+        {
+          "kind": "author_report",
+          "reported_activity": "Failed sign-in to the replacement",
+          "retained_execution_record": null
+        }
+      ],
+      "deployment_revision": null,
+      "same_release_contradiction_established": false,
+      "interpretation": "Completion and usability differed in the chronology; this is not yet a verified same-release contradiction.",
+      "required_corroboration": [
+        "Retain the dated API and score captures.",
+        "Link assessed commit, capability scope, deployment/configuration and failed journey before testing score/behaviour agreement."
+      ]
+    },
+    {
+      "id": "O3",
+      "manuscript_anchor": "tab:audittrail",
+      "reported_observation": "Requirements and log records grew; PR445 is reported as a two-line change accompanied by a 78-line evidence record.",
+      "evidence_state": "Reported repository/version locators; the index adds no new review-effort measurement.",
+      "sources": [
+        {
+          "kind": "requirements",
+          "reported_path": "docs/brds/agentic-retrofit-programme-brd.md",
+          "reported_version": "0.19",
+          "reported_commit": "29c6b512f5e68733bb2cc1882343db39f5eb2cad",
+          "locator_independently_rechecked_in_this_revision": false
+        },
+        {
+          "kind": "requirements",
+          "reported_path": "docs/prds/zava-forward-retrofit-programme-demonstrator.md",
+          "reported_version": "0.18",
+          "reported_commit": "29c6b512f5e68733bb2cc1882343db39f5eb2cad",
+          "locator_independently_rechecked_in_this_revision": false
+        },
+        {
+          "kind": "pull_request",
+          "url": "https://github.com/jmservera/ama/pull/445",
+          "reported_changed_lines": 2,
+          "reported_evidence_record_lines": 78,
+          "exact_pr_commit": null,
+          "retained_diff_or_record_path": null
+        }
+      ],
+      "measured_review_effort": null,
+      "interpretation": "Artefact volume motivates examining burden; it is not itself a measure of decay or wasted effort.",
+      "required_corroboration": [
+        "Recover exact PR/diff and evidence-record locators.",
+        "Measure effort, avoided defects and accepted behaviour before assigning a net process cost."
+      ]
+    },
+    {
+      "id": "O4",
+      "manuscript_anchor": "tab:audittrail",
+      "reported_observation": "Log tracing found the last simplicity citation on 13 October; the replacement lacked registration/staff bindings.",
+      "evidence_state": "Reported log tracing and deployment account; actual session context and fault transmission are unverified.",
+      "sources": [
+        {
+          "kind": "repository_log",
+          "reported_path": "docs/reference/log.md",
+          "reported_commit": "29c6b512f5e68733bb2cc1882343db39f5eb2cad",
+          "reported_entry_date": "2026-10-13",
+          "reported_entry_topic": "Simplicity",
+          "exact_entry_anchor": null,
+          "actual_later_session_input_record": null
+        },
+        {
+          "kind": "reported_deployment_configuration",
+          "reported_missing_dependencies": ["registration bindings", "staff bindings"],
+          "deployment_revision": null,
+          "retained_configuration_record": null
+        }
+      ],
+      "interpretation": "The effective read path is a candidate explanation, not a demonstrated loss of agent knowledge.",
+      "required_corroboration": [
+        "Recover the actual later session inputs and configuration evidence.",
+        "Check whether the lesson was available, understood and executable rather than inferring absence of knowledge from a missing citation."
+      ]
+    },
+    {
+      "id": "O5",
+      "manuscript_anchor": "tab:audittrail",
+      "reported_observation": "Coordinator instructions and ADR0006 describe RPI records, full gates, delegated merging and migration priority; the author continued resolving blockers.",
+      "evidence_state": "Reported instruction/decision locators plus author account; product-use cadence was not independently instrumented.",
+      "sources": [
+        {
+          "kind": "coordinator_definition",
+          "reported_path": ".github/agents/ama-backlog-delivery-coordinator.agent.md",
+          "reported_commit": "29c6b512f5e68733bb2cc1882343db39f5eb2cad",
+          "exact_lines": null,
+          "actual_session_trace": null
+        },
+        {
+          "kind": "architecture_decision",
+          "reported_path": "docs/adrs/0006-src-layout-and-cutover.md",
+          "reported_commit": "29c6b512f5e68733bb2cc1882343db39f5eb2cad",
+          "exact_section_anchor": null
+        },
+        {
+          "kind": "author_report",
+          "reported_activity": "Approvals and technical-blocker resolution",
+          "retained_event_log": null
+        }
+      ],
+      "measured_product_use_cadence": null,
+      "independent_mechanism_assignment_audit": null,
+      "interpretation": "Substantial oversight can coexist with weak outcome-level feedback; the case does not isolate an autonomy effect.",
+      "required_corroboration": [
+        "Recover session and approval/product-use events where retained.",
+        "Independently challenge the candidate-mechanism assignments.",
+        "Keep migration, workload, model and deployment rivals distinct from the separate consolidation pilot."
+      ]
+    }
+  ]
+}

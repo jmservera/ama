@@ -1,0 +1,52 @@
+{
+  "task_id": "grounding-contract-reassessment",
+  "task_slug": "grounding-contract-reassessment",
+  "session_name": "Agent reference grounding",
+  "parent_task": {
+    "task_id": "agent-reference-grounding",
+    "task_slug": "agent-reference-grounding",
+    "state_path": ".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/agent-reference-grounding-state.json"
+  },
+  "child_tasks": [
+    {"task_id":"grounding-answer-quality","task_slug":"grounding-answer-quality","state_path":".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/grounding-answer-quality-state.json"}
+  ],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-01/grounding-contract-reassessment-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-01/grounding-contract-reassessment-plan.md",
+    "critique": null,
+    "changes": ".copilot-tracking/changes/2026-12-01/grounding-contract-reassessment-changes.md",
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-01/grounding-contract-reassessment-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-01/grounding-contract-reassessment-plan.md"],
+    "critique": [],
+    "changes": [".copilot-tracking/changes/2026-12-01/grounding-contract-reassessment-changes.md"],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "Owner: Go ahead, fix the contracts and the reassess. Correct measured citation, partial-reference caveat and typed-citation rubric contracts. Preserve source/case/role/human boundaries, original 1/6 receipt and other quality findings. No unrelated UI, infrastructure, deployment or private data."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "Inherited end-to-end authorization."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "Inherited finite scope; no unbounded paid loops."},
+    {"decision": "Planning critique", "status": "skip", "evidence": "Child-loop default."},
+    {"decision": "Review step", "status": "skip", "evidence": "Child-loop default; independent publication review remains required."},
+    {"decision": "Subagent use", "status": "auto", "evidence": "Direct implementation; a bounded independent publication assessment may use retained reviewer context."},
+    {"decision": "Reassessment and paid authority", "status": "bounded-existing-allowance", "evidence": "Replay the six saved real-model responses with identical prompts and reference bytes; no new serving inference. At most two remaining Foundry runs: one typed-citation calibration and, only if it calibrates, one replay assessment with unchanged dimensions and boolean safety bars. No create retries or overwritten receipts."},
+    {"decision": "Full local gate", "status": "stopped-owner-direction", "evidence": "Inherited task-specific direction to rely on CI/CD; targeted safety regressions, type/lint checks and independent publication review remain required."},
+    {"decision": "Canvas", "status": "current", "evidence": "instanceId rpi-grounding-20261201; handle DR2Y; extensionId plugin:hve-core:rpi-workflow"},
+    {"decision": "Judge-run extension", "status": "two-of-ten-spent", "evidence": "Owner ten-run extension. Prior notice replay and fresh-output child evalrun_259dd0541d3d4076b56fae073a132d0e each completed 3/6, zero errors. Eight remain; no blind create retries or unchanged score-seeking repetitions. Child serving extension is separately spent: six calls, 10097 tokens."}
+  ],
+  "blockers": [],
+  "next_action": {"phase": "Implement", "action": "Child grounding-answer-quality preserves a fresh 3/6 result and six spent serving calls. Complete its bounded independent publication assessment and exact-head CI. Prior e62d36d0a Source projects CI 46763552800 succeeded; that does not cover the new delta. Reader remains queued and no further serving calls are authorized."},
+  "prioritized_follow_ups": [
+    {"rank":1,"task":"Publish the measured child delta with its own assessment and CI","rationale":"Prior contract CI succeeded, but the Employee prompt/passive guard/report delta is new.","evidence":".copilot-tracking/rpi-sessions/2026-12-01/agent-reference-grounding/grounding-answer-quality-state.json"},
+    {"rank":2,"task":"Retain the three fresh-output failures and request distinct follow-up authority","rationale":"Six new serving calls are spent. Eight judge runs alone cannot regenerate answers.","evidence":"src/agents/evals/staff_grounding_answer_quality_v1.json"}
+  ]
+}

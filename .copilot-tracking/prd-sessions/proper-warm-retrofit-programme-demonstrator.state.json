@@ -1,0 +1,422 @@
+{
+  "prdFile": "docs/prds/proper-warm-retrofit-programme-demonstrator.md",
+  "lastAccessed": "2026-10-10T13:01:07Z",
+  "prdVersion": "0.12.0",
+  "currentPhase": "validate",
+  "disclaimerShownAt": "2026-10-03T12:09:35+02:00",
+  "phaseSkillsLoaded": [
+    "prd-author#assess",
+    "prd-author#discover",
+    "prd-author#create",
+    "prd-author#build",
+    "prd-author#integrate",
+    "prd-author#validate"
+  ],
+  "questionsAsked": [
+    "prd-boundary-confirmation",
+    "role-profile-open-question-synthesis",
+    "rubric-aligned-review-pass",
+    "prd-brd-v0-12-alignment",
+    "whole-workbench-workflow-coverage-2026-10-05",
+    "rubric-regression-restoration-2026-10-06",
+    "prototype-review-integration-2026-10-06",
+    "system-one-form-integration-2026-10-10",
+    "exercise-owner-choices-2026-10-10",
+    "exercise-assumption-package-approval-2026-10-10",
+    "exercise-final-baseline-acceptance-2026-10-10"
+  ],
+  "answeredQuestions": {
+    "exercise-final-baseline-acceptance-2026-10-10": "Owner accepted reviewed v0.12.0 as the exercise baseline for implementation planning, with no changes, retaining real-world and unexecuted evidence gates. This is separate from formal governed/company approval; no application changes, purchases, deployments or inference are authorised by the documentation task.",
+    "exercise-owner-choices-2026-10-10": "Owner wants final exercise-baseline acceptance after review; approves assumptions before PRD edits. Four weeks from baseline acceptance; one-home connected demo with exception and financial closure; USD 450/month attributable external technology, lean nonproduction deployment, warn if more needed. Real Foundry inference is essential, not replay. Existing 20% cycle-time/25% net-effort targets remain scenario hypotheses. Engineering/accessibility checks and role-agent walkthroughs now; direct human testing later. Documentation and independent review only; implementation follows separately.",
+    "exercise-assumption-package-approval-2026-10-10": "Owner approved all sixteen consolidated EXA/OQ dispositions and numerical validation targets as falsifiable exercise targets, not measured results, with no changes. Approved documentation in addendum and PRD. Actual Foundry subscription/API/access/cost verification stays an explicit prerequisite; no new research phase. No purchase/deployment/inference permission or final reviewed PRD acceptance was granted by this approval.",
+    "system-one-form-integration-2026-10-10": "Owner requested research-based PRD integration of System One decision models wherever justified, especially source extraction and assisted filling of retrofit subsidy-award applications and other AI-assisted decisions. Draft v0.11.0 adds registered optional scoring, a truthful application-owned evidence envelope, versioned form schemas, candidate values/provenance, individual field review, deterministic financial validation, Finance-reviewed application/claim packs and dependency invalidation. No application implementation, Foundry deployment, personal-data inference, funding submission or operational approval requested or implied.",
+    "prototype-review-integration-2026-10-06": "Owner requested all fresh company/UX prototype learnings integrated into the existing PRD so a new prototype can later be generated, then independently challenged. Draft v0.7.0 adds eleven-profile paths, scoped read-only slices, ownership/rationale/filter/metric corrections, continuity and source evidence checks. No prototype generation, company process ratification or operational approval requested.",
+    "initiative-name": "Proper Warm Retrofit Programme Demonstrator and Platform Assessment",
+    "business-context": "Draft a product requirements document for a non-production retrofit programme demonstrator and platform comparison, derived from BRD-2026-AMA48-001 version 0.6.0.",
+    "option-set": "Compare full Azure custom development, business apps (Power Apps, Dataverse, Power Automate, Copilot Studio and SharePoint; Dynamics 365 only if present), and an Azure control plane with M365 collaboration/documents and optional Copilot Studio channels.",
+    "owner-platform-preference": "The owner prefers Azure for the AMA capstone and Solution Architect practice, but requested objective assessment of all options. This is not a customer platform decision.",
+    "role-profile-review": "All eight company-* role profiles were asked for a role-specific challenge on 2026-10-03. Their responses are sector-informed hypotheses and unknowns, not company facts, resident evidence or approvals.",
+    "mvp-boundary": "Proposed non-production demonstrator using constructed, non-identifying exercise records; compare all options consistently and build only the candidate authorized at a platform decision gate. No production integrations, live resident contact or operational authority.",
+    "case-presentation-framing-2026-10-06": "For the capstone presentation, Proper North Homes is treated as the real customer case and attendees are addressed as its stakeholders in their actual roles. Exercise records are constructed and do not establish company performance, resident outcomes, systems or operating decisions.",
+    "prd-boundary-confirmation": "Owner directed the PRD to use the Azure-led hybrid approach and confirmed current coordination uses Excel files only, with no Dataverse or Dynamics 365. Treat hybrid as the proposed demonstrator baseline; retain full Azure and greenfield business apps as comparators. M365/SharePoint tenancy, licences and governance remain unverified.",
+    "role-profile-open-question-synthesis": "Each of the eight company-* role profiles completed a second-pass review of the hybrid baseline on 2026-10-03 and raised one focused open question from its perspective (Asset Executive, Retrofit Programme Manager, Finance and Grants, Procurement and Contracts, Data and Performance, Building Safety, Neighbourhood Housing Officer, Resident Engagement). Synthesized into an eight-row Open Questions register (OQ-001 to OQ-008) in the PRD, labelled as role-profile discovery prompts/hypotheses, not company facts or approvals. Also corrected overstated 'Excel-only' language in four places to 'Excel-based current coordination; other systems and authority unknown'.",
+    "rubric-aligned-review-pass": "Reviewed the PRD against BRD v0.7.0 (including the new Owner-Provided Direction on Sponsor Discovery Questions subsection) and the AMA rubric/assessment guide. Added, for non-live repo-evidence criteria only: Component Contracts and Failure Domains (A1), an illustrative Threat Model (A3), a log-schema/correlation-ID/named-SLO-method observability design (A5), an AI Model Selection and Evaluation Harness section (A6), an Agent Orchestration Pattern section (A7), and an Options Gate Scoring Framework with DD-005/DD-006 (D1). Added candidate FR-014/AC-016 for a missed-appointment escalation route traced to owner direction, kept explicitly unratified. Added an Owner-direction cross-references subsection narrowing but not closing OQ-002/003/004/006, and a new Risk Register row warning that owner direction must not be mistaken for verified or ratified evidence. Did not attempt to move A4, D3, or any live (B1-B5, C2) criterion, since those require an actual working demonstrator or a live panel session, not PRD edits.",
+    "prd-brd-v0-12-alignment": "Compared the PRD with BRD v0.12.0 RULE-006/AC-025. Updated candidate exercise-only FR-014/AC-016 for configurable threshold, provisional default five, strict > comparator, verified resident no-access eligibility, separate excluded outcomes, active-case counting, human-closure reset with audit retention, no refusal inference and urgent-hazard bypass. Added OQ-009 for company appointment evidence, Housing/Repairs ratification, Resident Engagement review and configuration governance; preserved all open approval and handoff gates. The owner directed FR-014 to be tested on constructed exercise records only. Bumped PRD to v0.5.0. No signed BRD_TO_PRD_HANDOFF_V1 or valid v0.12.0 BRD quality report is available; PRD remains draft.",
+    "fr014-exercise-test-scope": "Exercise the provisional RULE-006 behavior using constructed exercise records only; do not enable operational use before company ratification under OD-40."
+  },
+  "referencesProcessed": [
+    {
+      "file": ".copilot-tracking/reviews/2026-10-10/proper-warm-prd-v0-11-0/challenge-disposition.md",
+      "status": "analyzed",
+      "timestamp": "2026-10-10T09:21:51Z",
+      "keyFindings": "Independent draft-stage challenge identified three amendment corrections: restrict funding-route prerequisites to funding forms; distinguish application and claim submission/disposition across FR-019/042 and AC-022/050; add extraction subchecks and exact fixture-owned transitive invalidation oracles. Author corrected all three and preserved original paired payloads unchanged. Original full-document FAIL/Validate BLOCKED reflects upstream/human/goal/NFR/taxonomy blockers; corrections are not a final independent regrade.",
+      "integratedSections": ["Form Extraction and Assisted Filling", "FR-019", "FR-038", "FR-042", "AC-022", "AC-046", "AC-047", "AC-050", "AC-051", "Independently reportable review checks", "Traceability Matrix"],
+      "conflicts": ["Reviewer could not obtain git diff; author checked scope against origin/main.", "Active source label v0.14.1 was stale; current BRD is draft v0.15.0, still unsigned."],
+      "pendingActions": ["Keep original quality report and full approval blockers; no final regrade or approval inferred.", "Reassess full PRD quality once current upstream and named human review prerequisites exist."]
+    },
+    {
+      "file": ".copilot-tracking/research/2026-10-10/system-one-decision-models-research.md",
+      "sourceCommit": "c9bada6417c05ae961b561078ef1a2b1faa9a17e",
+      "sourcePullRequest": "https://github.com/jmservera/ama/pull/54",
+      "status": "analyzed",
+      "timestamp": "2026-10-10T09:18:31Z",
+      "keyFindings": "Completed nine-workflow/fifteen-step reassessment recommends optional typed semantic scoring in the existing bounded task service. Decision 1 is text-only, has a dedicated Foundry API and no rationale. Availability and vendor metrics are not deployment, housing performance or UK-residency evidence. Reconciliation of PRs #54/#55 preserved this exact research artifact from sourceCommit in the PRD branch, without obsolete RPI session state. Durable findings, including pricing assumptions, serving unknowns, privacy checks and task-wide evaluation, are published in the canonical IDEA-001 synthesis; the PRD does not depend on tracking evidence.",
+      "integratedSections": ["Design Decisions", "AI-Assisted Decision Coverage", "Form Extraction and Assisted Filling", "Functional Requirements", "AI Model Selection and Evaluation Harness", "Bounded-Agent Orchestration Pattern", "Acceptance Criteria", "Traceability Matrix", "MVP and Release Framing", "Success Metrics", "Profile Journey Contract", "Risks and Assumptions", "Open Questions"],
+      "conflicts": ["Earlier Jev/Kev SDK shapes and automation examples do not specify the Foundry API or current PRD decision rights.", "A funding allocation, new application, award return and reimbursement claim require different evidenced routes and templates."],
+      "pendingActions": ["Resolve OQ-015 and OQ-016 with named owners before task activation.", "Do not infer deployment or full PRD approval from this draft amendment."]
+    },
+    {
+      "file": "docs/ideas/typesafe-system-one-agent-fit.md#microsoft-decision-1-reassessment-2026-10-10",
+      "status": "analyzed",
+      "timestamp": "2026-10-10T09:18:31Z",
+      "keyFindings": "Canonical dated reassessment with checked Microsoft announcement, catalog, API, deployment/region and Entra sources; preserves historical baseline. Proposed form pattern separates parsing/OCR, candidate selection, rules, cited narrative and Finance/human review.",
+      "integratedSections": ["DD-007", "DD-008", "FR-036 to FR-044", "AC-044 to AC-054", "NFR-009", "BRD and evidence trace"],
+      "conflicts": [],
+      "pendingActions": ["Recheck official product documentation at consequential design/deployment gates; actual response, serving and task performance remain unverified."]
+    },
+    {
+      "file": ".copilot-tracking/reviews/2026-10-06/proper-warm-prd-v0-7-0/challenge-disposition.md",
+      "status": "analyzed",
+      "timestamp": "2026-10-06T09:42:49Z",
+      "keyFindings": "Independent draft challenge addressed slice applicability, explicit conflict inputs, exhaustive reset defaults, exact reciprocal traceability, receipt/acceptance snapshots, independent subchecks, constraint classification and measurable proposed reflow checks. Six amendments covered in first bounded follow-up; defaults and reflow covered in final follow-up. Paired payloads preserved; final PASS is amendment-scoped only.",
+      "integratedSections": ["Prototype-review evidence and integration", "Functional Requirements", "Non-Functional Requirements", "Constraints", "Acceptance Criteria", "Traceability Matrix", "MVP and Release Framing"],
+      "conflicts": ["Earlier bounded payload incorrectly marked existing NFR categories absent; final reviewer corrected category presence. Empty SMART partition is not a pass for the four PRD goals."],
+      "pendingActions": ["Formal Validate remains BLOCKED by current signed upstream evidence, named owners and human review; Finalize NOT_EVALUATED.", "Resolve SMART timing, approved numeric thresholds and scalability/load scope in discovery/build without inventing company targets."]
+    },
+    {
+      "file": "docs/reference/research/ux/proper-warm-prototype-profile-review.md",
+      "status": "analyzed",
+      "timestamp": "2026-10-06T11:27:49+02:00",
+      "keyFindings": "Nine fresh company own-role critiques, eleven-profile UX synthesis and four relayed recommendation discussions. Correct current/receiver semantics and case rationale; expose filters and independent metric populations; deepen source conflict/draft package/invoice evidence; preserve resident update continuity, referral receipt versus acceptance and independent home gates. Reviews are not real-user/company validation.",
+      "integratedSections": [
+        "Prototype-review evidence and integration",
+        "Workflow Coverage",
+        "Functional Requirements",
+        "Non-Functional Requirements",
+        "Acceptance Criteria",
+        "Traceability Matrix",
+        "MVP and Release Framing",
+        "Profile Journey Contract for the Next Prototype",
+        "Risks and Assumptions",
+        "Open Questions"
+      ],
+      "conflicts": [
+        "Separate read-only prototype slice from full MVP acceptance; unavailable labels do not satisfy full nine-workflow coverage.",
+        "Update/chase continuity is an exercise assumption, not an approved company policy; OQ-008 remains open."
+      ],
+      "pendingActions": [
+        "Independent challenge and bounded amendment confirmations complete; preserve draft/build and formal approval blockers.",
+        "Generate a new prototype only in a subsequent requested implementation task.",
+        "Validate provider, quality, operator and resident assumptions directly; adjacent role reviews are not substitutes."
+      ]
+    },
+    {
+      "file": "docs/brds/agentic-retrofit-programme-brd.md#RULE-006",
+      "status": "analyzed",
+      "timestamp": "2026-10-04T23:37:37+02:00",
+      "keyFindings": "BRD v0.12.0 RULE-006/AC-025 specifies configurable threshold, provisional default five, strict greater-than trigger, only confirmed appointments with verified resident no-access counted while the case is active, separate excluded outcomes for provider/contractor no-shows, cancellations and reschedules, counter reset only on human closure with audit history retained, human investigation without assuming refusal, and no delay to urgent hazard response. Public evidence does not validate five; company ratification and configuration governance remain open under OD-40.",
+      "integratedSections": [
+        "Design Decisions",
+        "Functional Requirements",
+        "Acceptance Criteria",
+        "Requirement-to-source trace",
+        "Risks and Assumptions",
+        "Open Questions"
+      ],
+      "conflicts": [],
+      "pendingActions": [
+        "Obtain company appointment history and Housing/Repairs ratification; name the policy/configuration owner and approve change, audit and resident-review controls before operational use.",
+        "Do not infer operational authorization from the owner's exercise-test scope direction."
+      ]
+    },
+    {
+      "file": "docs/case_study_48_original.md",
+      "status": "analyzed",
+      "timestamp": "2026-10-03T12:09:35+02:00",
+      "keyFindings": "60,000-home housing association case study; retrofit coordination, grant, resident consent, assessment and quality aspirations. Initial autonomy statements are superseded by later critical assessment and the BRD.",
+      "integratedSections": [
+        "Product Context",
+        "Users and Personas",
+        "Risks and Assumptions"
+      ],
+      "conflicts": [
+        "Initial agent autonomy framing conflicts with later bounded-AI controls; the draft follows the current BRD and addendum."
+      ],
+      "pendingActions": []
+    },
+    {
+      "file": "docs/brds/agentic-retrofit-programme-brd.md",
+      "status": "analyzed",
+      "timestamp": "2026-10-03T12:09:35+02:00",
+      "keyFindings": "Draft v0.6.0 describes non-production demonstrator, deterministic gates, human authority, constructed exercise or approved de-identified cases, portable evidence, failure controls and option appraisal. No signed BRD_TO_PRD_HANDOFF_V1 payload was located; BRD remains draft.",
+      "integratedSections": [
+        "Product Context",
+        "Functional Requirements",
+        "Non-Functional Requirements",
+        "Constraints",
+        "Traceability Matrix"
+      ],
+      "conflicts": [],
+      "pendingActions": [
+        "Validate against latest BRD quality report and approved handoff before PRD validation."
+      ]
+    },
+    {
+      "file": "docs/case_study_48_addendum.md#implementation-options-and-provisional-platform-recommendation",
+      "status": "analyzed",
+      "timestamp": "2026-10-03T15:35:21+02:00",
+      "keyFindings": "Compares Azure custom, business-platform-led and Azure-led hybrid. Owner subsequently confirmed Excel-only coordination and no Dataverse/Dynamics 365; hybrid is the requested demonstrator baseline. M365/SharePoint tenant, licences, governance and whole-life costs remain unknown.",
+      "integratedSections": [
+        "Options presented to the Proper Warm role profiles",
+        "Proposed hybrid boundary",
+        "Design Decisions",
+        "MVP and Release Framing"
+      ],
+      "conflicts": [],
+      "pendingActions": []
+    },
+    {
+      "file": "docs/reference/research/company/company-profile-research.md",
+      "status": "analyzed",
+      "timestamp": "2026-10-03T12:09:35+02:00",
+      "keyFindings": "Used for company role and company-fact boundaries; platform estate details remain unknown.",
+      "integratedSections": [
+        "Evidence status and source readiness",
+        "Users and Personas",
+        "Risks and Assumptions"
+      ],
+      "conflicts": [],
+      "pendingActions": []
+    },
+    {
+      "file": "company-* role-profile challenge (Asset Executive, Retrofit Programme Manager, Finance and Grants, Procurement and Contracts, Resident Engagement, Data and Performance, Building Safety, Neighbourhood Housing Officer)",
+      "status": "analyzed",
+      "timestamp": "2026-10-03T12:09:35+02:00",
+      "keyFindings": "Role-profile hypotheses converge on an evidence-first comparison: no justified platform winner; mixed is a candidate to test, business apps could win if existing estate fits; require whole-life cost, support, authority, accessibility, source-of-truth and failure-recovery evidence. No direct resident research or company evidence resulted.",
+      "integratedSections": [
+        "Options presented to the Proper Warm role profiles",
+        "Functional Requirements",
+        "Success Metrics",
+        "Risks and Assumptions"
+      ],
+      "conflicts": [],
+      "pendingActions": [
+        "Validate role-profile hypotheses with actual company owners and residents where relevant.",
+        "Confirm M365 tenant, SharePoint availability, licences, governance and support before relying on the M365 document boundary."
+      ]
+    },
+    {
+      "file": "company-* role-profile second-pass review (Asset Executive, Retrofit Programme Manager, Finance and Grants, Procurement and Contracts, Data and Performance, Building Safety, Neighbourhood Housing Officer, Resident Engagement)",
+      "status": "analyzed",
+      "timestamp": "2026-10-03T18:30:00+02:00",
+      "keyFindings": "Each of the eight role profiles raised one cross-functional open question on the proposed hybrid baseline: separating demonstrator authorization from platform choice and cost authority (Asset); validated journey and stage/handoff/exception/accepted-handover definitions (Retrofit); comparable whole-life cost, affordability, grant evidence and decision owners (Finance); greenfield licensing, contract/API entitlements, procurement route, exit and support (Procurement); source-of-record inventory vs Excel, workbook profile, identifiers/conflicts, workload and retention (Data); named safety/hazard authority, exercise-data isolation, no-bypass gates and recovery evidence (Building Safety); validated frontline task/handoff/usability/fallback needs (Neighbourhood Housing); resident-service owner, accessibility research, choice, channels, redress and privacy readiness (Resident Engagement). Labelled throughout as role-profile discovery prompts/hypotheses, not company evidence.",
+      "integratedSections": [
+        "Open Questions",
+        "Traceability Matrix"
+      ],
+      "conflicts": [
+        "Four PRD passages overstated 'Excel-only' current coordination; corrected to 'Excel-based current coordination; other systems and authority unknown' per OQ-005."
+      ],
+      "pendingActions": [
+        "Obtain accountable-function evidence to close OQ-001 through OQ-008 before the options gate and build acceptance review."
+      ]
+    },
+    {
+      "file": "docs/brds/agentic-retrofit-programme-brd.md#owner-provided-direction-on-sponsor-discovery-questions-2026-10-03",
+      "status": "analyzed",
+      "timestamp": "2026-10-03T21:10:00+02:00",
+      "keyFindings": "BRD bumped to v0.7.0 with owner answers to 12 Sponsor Discovery Questions: 8 are owner-provided planning direction (mixed-cause elapsed time; a candidate >5-missed-appointment escalation threshold; PAS 2035 role model deferred to role-profile hypothesis; capacity, pilot-dependency, authoritative-system, tenure/lease and LA-coverage questions answered as 'run a statistical model/educated guess'; partial award on part of the GBP 40m grant; 'all' contracts/frameworks in scope); 4 are explicitly declined by the owner as having no evidence base (survey/install/quality capacity, pilot building dependencies, tenure/lease verified share, LA stock distribution) and must not be modelled. Used to cross-reference PRD FR-014/DD-005/DD-006/Options Gate Scoring Framework and the Owner-direction cross-references subsection in Open Questions, narrowing OQ-002/003/004/006 without closing them.",
+      "integratedSections": [
+        "Design Decisions",
+        "Functional Requirements",
+        "Acceptance Criteria",
+        "Traceability Matrix",
+        "Open Questions",
+        "Risks and Assumptions"
+      ],
+      "conflicts": [],
+      "pendingActions": [
+        "Ratify or withdraw FR-014/AC-016 once Retrofit and Building Safety confirm the escalation threshold and owning function.",
+        "Obtain the 4 explicitly-declined data points (survey/install capacity, pilot dependencies, tenure/lease share, LA stock distribution) from the accountable functions; do not model them from role-profile or statistical hypothesis."
+      ]
+    },
+    {
+      "file": "docs/brds/agentic-retrofit-programme-brd.md v0.14.0",
+      "status": "analyzed",
+      "timestamp": "2026-10-05T23:29:12+02:00",
+      "keyFindings": "Adds the home-centred workbench operating model and nine-workflow portfolio with problem hypotheses, accountable roles, bounded agent opportunities and proposed business-value evidence. No company operating process or benefit is validated.",
+      "integratedSections": [
+        "Executive Summary",
+        "Product Context",
+        "Users and Personas",
+        "Workflow Coverage",
+        "Functional Requirements",
+        "Traceability Matrix",
+        "MVP and Release Framing",
+        "Success Metrics",
+        "Risks and Assumptions",
+        "Open Questions"
+      ],
+      "conflicts": [],
+      "pendingActions": [
+        "Obtain a signed BRD handoff and current valid BRD quality report before PRD Validate.",
+        "Validate profile tasks, permissions, workflows, baselines and forecast assumptions with named company owners and representative users."
+      ]
+    },
+    {
+      "file": "Capstone Rubric Scorer run 37377066834 and PR #20 feedback",
+      "status": "analyzed",
+      "timestamp": "2026-10-06T00:01:40+02:00",
+      "keyFindings": "Identified PRD rewrite regression: prior component contracts/failure domains, threat model, observability/SLO method, AI evaluation harness and agent orchestration pattern had been deleted, lowering A1, A3, A5, A6 and A7. Restored and adapted these as unimplemented design proposals in PRD v0.6.1, plus proposed options gate and exercise-only missed-appointment scenario FR-031/AC-033.",
+      "integratedSections": [
+        "Proposed platform boundary",
+        "Component Contracts and Failure Domains",
+        "Threat Model",
+        "Design Decisions and Options Gate",
+        "Observability and SLO Measurement Method",
+        "AI Model Selection and Evaluation Harness",
+        "Bounded-Agent Orchestration Pattern",
+        "Functional Requirements",
+        "Acceptance Criteria",
+        "Traceability Matrix"
+      ],
+      "conflicts": [],
+      "pendingActions": [
+        "Rerun the Capstone Rubric Scorer after the PR update and confirm whether the cited design-evidence regression is resolved.",
+        "Do not treat restored design proposals as implementation, test results, approved targets or operational authority."
+      ]
+    }
+  ],
+  "historicalNextActionsThroughV0110": [
+    "Bounded v0.11.0 challenge and author corrections are recorded; retain draft/build until upstream and human approval gates are met. Original current full-document FAIL and historical v0.7.0 review do not authorize approval.",
+    "Finance approves evidenced application/allocation/award-return/claim routes, constructed form schemas, source authorities, critical fields, attachments and review/export criteria (OQ-015).",
+    "Register candidate AI tasks, adjudicate held-out evaluations and set probability/abstention/reviewer budgets; verify target response/serving/privacy gates before enabling any Decision 1 adapter (OQ-016).",
+    "For a subsequent prototype task, implement correctness/orientation Slice A, then exception-to-accountable-owner Slice B before connected lifecycle Slice C; visible manifest distinguishes deferred/full MVP requirements.",
+    "Validate pending-handoff chase and resident-update purpose/owner/safe-route/sent/reassignment rules with Housing/Programme before operational consideration (OQ-008).",
+    "Name the gate authority that may accept, revise or reject the proposed hybrid demonstrator baseline (OQ-001).",
+    "Name sponsor, product owner, technical lead and control reviewers.",
+    "Obtain the signed BRD_TO_PRD_HANDOFF_V1 payload and a valid current BRD quality report for BRD v0.15.0 before PRD Validate.",
+    "Inventory actual systems of record, M365/SharePoint entitlement and governance, Azure capability, APIs, supplier contracts and support capability; no Dataverse or Dynamics 365 is present per owner confirmation (OQ-004, OQ-005).",
+    "Agree the option evaluation criteria, scoring weights, cost categories, affordability ceiling and decision authority before scoring; treat business apps as greenfield adoption (OQ-003).",
+    "Confirm all nine exercise scenarios, representative profile tasks and shared evidence model with Retrofit, Safety, Finance, Resident Engagement, Procurement, Quality and Data owners (OQ-002, OQ-004).",
+    "Set calendar horizon, test workload, bulk-edit limits, performance targets, accessibility standard, usability protocol, dashboard definitions, forecast method and AI evaluation thresholds.",
+    "Validate resident-facing assumptions with direct research before including a live resident product journey (OQ-008).",
+    "Obtain accountable-function evidence to close each row in the Open Questions register (OQ-001 to OQ-016).",
+    "Obtain company appointment evidence, Housing/Repairs ratification, Resident Engagement review, and a named configuration/change owner before any operational consideration of exercise candidate FR-031 (AC-033).",
+    "Assign weights and run the Options Gate Scoring Framework once cost, support and evidence inputs are available; it is currently criteria-only (TBD weights).",
+    "Address the A4 (no working demonstrator evidence) and D3 (no publication path) floor-violation gaps separately; these cannot be closed by further PRD document edits.",
+    "Resolve discovery/build gaps, signed handoff and current upstream quality evidence before formal Validate; bounded follow-up PASS does not waive these prerequisites.",
+    "Rerun the Capstone Rubric Scorer after PR #20 receives the evidence-restoration update."
+  ],
+  "nextActions": [
+    "Publish owner-accepted v0.12.0 exercise baseline and review/validation evidence through a PR; do not merge unless requested.",
+    "A separate implementation task verifies real Foundry access/API/processing/cost prerequisites and executes the four-week evidence plan within USD 450/month.",
+    "Operational adoption separately requires current legal/professional/funding evidence, signed upstream handoff, company delegations and direct human user research."
+  ],
+  "qualityChecks": [
+    "v0.11.0-independent-challenge-original-paired-payloads-retained-author-dispositions-not-final-regrade",
+    "v0.11.0-funding-route-scoped-to-funding-forms-application-and-claim-events-distinct",
+    "v0.11.0-extraction-subchecks-and-exact-fixture-owned-invalidation-oracles-defined",
+    "v0.11.0-44-FRs-54-ACs-reciprocal-matrix-and-goal-links-verified",
+    "v0.11.0-primary-docs-markdownlint-pass-index-log-three-baseline-findings-preserved",
+    "independent-challenge-dispositions-and-paired-amendment-payloads-preserved",
+    "exhaustive-eleven-profile-default-fixture-oracle-defined",
+    "35-FRs-43-ACs-reciprocal-links-and-exact-matrix-verified",
+    "markdownlint-cli2-0.18.1-passed-with-existing-MD013-long-table-style-excluded",
+    "formal-validate-BLOCKED-finalize-NOT_EVALUATED-no-full-approval-inferred",
+    "review-lessons-linked-to-FR-032-through-FR-035-and-AC-034-through-AC-043",
+    "eleven-profile-journey-and-versioned-scenario-manifest-defined",
+    "read-only-slice-separated-from-full-MVP-and-operational-approval",
+    "receipt-acceptance-and-resident-sent-receipt-states-distinct",
+    "resident-update-continuity-kept-exercise-assumption-under-OQ-008",
+    "three-platform-options-explicit",
+    "role-profile-input-labelled-as-hypotheses",
+    "hybrid-set-as-proposed-demonstrator-baseline-by-owner",
+    "excel-based-coordination-recorded-as-owner-confirmed-other-systems-unknown",
+    "m365-availability-not-assumed",
+    "no-signed-brd-handoff-claimed",
+    "no-production-authority-or-live-resident-contact-in-mvp",
+    "functional-requirements-linked-to-acceptance-and-goals",
+    "traceability-coverage-computed",
+    "metrics-marked-provisional-where-baseline-unknown",
+    "disclaimer-displayed-and-included",
+    "open-questions-register-labelled-as-role-profile-hypotheses-not-company-fact",
+    "no-inferred-company-answers-in-open-questions-register",
+    "owner-direction-labelled-as-direction-not-verified-evidence-or-ratified-rule",
+    "candidate-missed-appointment-control-aligned-to-BRD-v0.12.0-and-kept-exercise-only",
+    "owner-confirmed-FR-014-exercise-record-tests-only",
+    "OQ-009-records-company-ratification-and-configuration-governance",
+    "new-rubric-targeted-content-is-methodology-or-candidate-not-fabricated-results",
+    "all-nine-BRD-workflows-have-screen-and-scenario-coverage",
+    "role-workspaces-share-common-data-and-server-enforced-permissions",
+    "individual-and-bulk-edit-controls-and-audit-defined",
+    "return-reopen-and-affected-approval-invalidation-defined",
+    "coordinator-heatmap-funnel-timeline-and-uncertainty-aware-forecast-defined",
+    "single-PRD-justified-by-shared-case-and-workflow-foundation",
+    "A1-component-contracts-and-failure-domains-retained-as-proposed",
+    "A3-illustrative-threat-model-and-mitigations-retained",
+    "A5-OpenTelemetry-aligned-telemetry-and-SLO-measurement-method-retained",
+    "A6-paired-model-selection-and-evaluation-method-retained",
+    "A7-deterministic-state-graph-and-bounded-tool-orchestration-retained",
+    "missed-appointment-rule-preserved-as-exercise-only-candidate"
+  ],
+  "userPreferences": {
+    "system-one-form-integration": "Apply decision models only where justified across application tasks, especially evidence extraction/selection and reviewed pre-fill of retrofit subsidy-award applications; preserve rules, resident choice and accountable human decisions.",
+    "prototype-review-integration": "Integrate all company/UX critique learnings into PRD and challenge with a separate agent; do not generate prototype in this request.",
+    "detail-level": "comprehensive",
+    "question-style": "agent-assisted",
+    "working-association-name": "Proper North Homes",
+    "working-programme-name": "Proper Warm",
+    "fr014-exercise-test-scope": "Owner confirms exercise of the provisional RULE-006 behavior using constructed exercise records only; this is not operational or company policy approval.",
+    "whole-workbench-workflow-coverage-2026-10-05": "Rewrite the existing PRD as one role-based retrofit workbench spanning all nine BRD workflows, with profile-specific screens over shared data, new/priority/stale/attention queues, individual and permitted multi-case edits, traceable handoffs and returns/reopens, coordinator heatmap/funnel/timeline/uncertainty-aware forecasts, and bounded source-linked next-step suggestions. One PRD is retained because workflows share case, authority, handoff and evidence foundations.",
+    "rubric-regression-restoration-2026-10-06": "The Capstone Rubric Scorer run 37377066834 and PR #20 feedback identified deleted design evidence for A1/A3/A5/A6/A7. Restored component contracts and failure domains, illustrative threat model, OpenTelemetry-aligned observability/SLO measurement method, AI model evaluation harness, bounded-agent orchestration and proposed options gate. Also restored the owner-directed missed-appointment behavior as candidate exercise-only FR-031/AC-033. These are design proposals, not implementation/results or operational approval.",
+    "platform-preference": "Owner requested the hybrid as PRD demonstrator baseline and confirmed Excel-based coordination with no Dataverse/Dynamics; other systems and authority unknown. Retain the other options as comparators. This is not production or procurement approval.",
+    "prd-scope": "One PRD for the role-based Proper Warm retrofit workbench; workflow areas are modules and release increments over shared cases, permissions, handoffs and evidence, not separate products.",
+    "rubric-regression-restoration": "Restore deleted A1/A3/A5/A6/A7 design evidence without reversing the expanded nine-workflow workbench or claiming implementation or validation results."
+  },
+  "historicalSystemOneAmendment": {
+    "version": "0.11.0",
+    "date": "2026-10-10",
+    "status": "draft-challenged-author-corrections-recorded",
+    "reviewFindings": ".copilot-tracking/reviews/2026-10-10/proper-warm-prd-v0-11-0/standard-findings.json",
+    "reviewReport": ".copilot-tracking/reviews/2026-10-10/proper-warm-prd-v0-11-0/quality-report.json",
+    "reviewDisposition": ".copilot-tracking/reviews/2026-10-10/proper-warm-prd-v0-11-0/challenge-disposition.md",
+    "reviewStatus": "Original full-document FAIL preserved; three amendment corrections author-verified, not independently regraded",
+    "requirements": 44,
+    "acceptanceCriteria": 54,
+    "nonFunctionalRequirements": 13,
+    "constraints": 8,
+    "openQuestions": 16,
+    "newRequirements": ["FR-036", "FR-037", "FR-038", "FR-039", "FR-040", "FR-041", "FR-042", "FR-043", "FR-044"],
+    "newCriteria": ["AC-044", "AC-045", "AC-046", "AC-047", "AC-048", "AC-049", "AC-050", "AC-051", "AC-052", "AC-053", "AC-054"],
+    "validateExit": "BLOCKED",
+    "finalizeExit": "NOT_EVALUATED",
+    "approvalBlockers": ["No current signed upstream BRD handoff and quality evidence", "Named product/control owners and human reviews outstanding", "OQ-015 scheme/schema/critical-field criteria unresolved", "OQ-016 task evaluation and serving/privacy gates unresolved"],
+    "historicalStateNotice": "Earlier answeredQuestions, referencesProcessed and qualityChecks retain their original version/date context; they are not evidence of acceptance of v0.11.0."
+  },
+  "currentAmendment": {
+    "version": "0.12.0",
+    "date": "2026-10-10",
+    "status": "owner-accepted-exercise-baseline-formal-governance-in-review",
+    "assumptionApproval": "Owner approved all sixteen consolidated assumptions and test targets through ask_user before PRD editing.",
+    "assumptionRegister": "docs/case_study_48_addendum.md#owner-approved-exercise-baseline-2026-10-10",
+    "requirements": 46,
+    "acceptanceCriteria": 56,
+    "nonFunctionalRequirements": 13,
+    "constraints": 8,
+    "openExerciseQuestions": 0,
+    "futureOperationalQuestions": 16,
+    "reviewStatus": "Original v0.12.0 full-document FAIL retained for unavailable formal upstream governance. Independent targeted closure found substantive source corrections adequate with two editorial residues; both were applied and mechanically verified. Exercise document ready for final owner acceptance, not governed approval.",
+    "reviewFindings": ".copilot-tracking/reviews/2026-10-10/proper-warm-prd-v0-12-0/standard-findings.json",
+    "reviewReport": ".copilot-tracking/reviews/2026-10-10/proper-warm-prd-v0-12-0/quality-report.json",
+    "reviewDisposition": ".copilot-tracking/reviews/2026-10-10/proper-warm-prd-v0-12-0/challenge-disposition.md",
+    "targetedClosure": ".copilot-tracking/reviews/2026-10-10/proper-warm-prd-v0-12-0/targeted-closure.md",
+    "localValidation": ".copilot-tracking/reviews/2026-10-10/proper-warm-prd-v0-12-0/local-validation.md",
+    "validateExit": "BLOCKED",
+    "finalizeExit": "NOT_EVALUATED",
+    "finalOwnerAcceptance": "Accepted by project owner on 2026-10-10 with no changes, for exercise implementation planning only",
+    "actualInferenceEvidence": "Not run; actual deployment/API/access/cost verification is required, not assumed",
+    "implementationEvidence": "Not run by this documentation task",
+    "historicalStateNotice": "Earlier question/reference/check/action/amendment records retain their version/date context and do not approve v0.12.0."
+  }
+}

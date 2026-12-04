@@ -1,0 +1,45 @@
+{
+  "task_id": "foundry-trace-access",
+  "task_slug": "foundry-trace-access",
+  "session_name": "Foundry trace access",
+  "parent_task": null,
+  "child_tasks": [
+    {"task_id": "agent-trace-ingestion", "task_slug": "agent-trace-ingestion", "state_path": ".copilot-tracking/rpi-sessions/2026-11-30/foundry-trace-access/agent-trace-ingestion-state.json"}
+  ],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-11-30/foundry-trace-access-research.md",
+    "plan": ".copilot-tracking/plans/2026-11-30/foundry-trace-access-plan.md", "critique": ".copilot-tracking/reviews/plans/2026-11-30/foundry-trace-access-plan-critique.md", "changes": ".copilot-tracking/changes/2026-11-30/foundry-trace-access-changes.md", "review": ".copilot-tracking/reviews/logs/2026-11-30/foundry-trace-access-review.md"
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-11-30/foundry-trace-access-research.md"],
+    "plan": [".copilot-tracking/plans/2026-11-30/foundry-trace-access-plan.md"], "critique": [".copilot-tracking/reviews/plans/2026-11-30/foundry-trace-access-plan-critique.md"], "changes": [".copilot-tracking/changes/2026-11-30/foundry-trace-access-changes.md"], "review": [".copilot-tracking/reviews/logs/2026-11-30/foundry-trace-access-review.md"]
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "User requests Azure CLI repair of Foundry Application Insights trace-query authorization and persistent Bicep configuration. Excludes unrelated Azure deployments and user prose files. Root: foundry-trace-access."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "User selected end-to-end on 2026-11-30."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "End-to-end selection."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "End-to-end selection."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "End-to-end selection."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "End-to-end selection."},
+    {"decision": "Planning critique", "status": "standard", "evidence": "First-task default."},
+    {"decision": "Review step", "status": "run", "evidence": "First-task default."},
+    {"decision": "Validation tier", "status": "full", "evidence": "Infrastructure RBAC/security-control change. Full external exact-head receipt required before publication."},
+    {"decision": "Push authority", "status": "approved", "evidence": "User requested push and generate a PR on 2026-11-30. Full gate, independent review and hosted checks remain required."},
+    {"decision": "Agent trace ingestion scope extension", "status": "approved", "evidence": "User: I cannot see any traces for the agents, make sure the agents are sending traces and are visible on foundry. Investigate real emission, delivery and Foundry rendering; preserve previous query-only network boundary until separately approved."},
+    {"decision": "Public monitoring query exception", "status": "approved", "evidence": "User selected query-only on 2026-11-30; private ingestion and other backing services remain unchanged."},
+    {"decision": "Canvas", "status": "current", "evidence": "instance rpi-foundry-trace-access, handle EM49, extensionId plugin:hve-core:rpi-workflow"}
+  ],
+  "blockers": [
+    {"id": "full-gate-receipt", "summary": "Gate tools restored in session storage; the combined final candidate still has no full receipt.", "resolution": "Use the restored tool PATH and rerun --all on a clean final exact head; preserve previous failed evidence and shared caches."},
+    {"id": "publication-evidence", "summary": "No independent exact-head review or hosted CI. Push permission is now approved.", "resolution": "After a valid full receipt and independent review, push the branch, create the origin PR and observe hosted checks."}
+  ],
+  "next_action": {"phase": "Implement", "action": "Active child completed P04 network access and is implementing authenticated collectors; publication remains pending combined validation."},
+  "prioritized_follow_ups": [
+    {"rank": 1, "task": "Complete full integration gate", "rationale": "Required infrastructure publication evidence; tools restored, final candidate pending", "evidence": "Review RD-004/RD-005, NFR-003"},
+    {"rank": 2, "task": "Independent exact-head review and authorized PR publication", "rationale": "Required after valid full receipt and explicit push approval", "evidence": "Repository branch and validation policy"}
+  ]
+}

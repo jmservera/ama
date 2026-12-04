@@ -1,0 +1,19 @@
+[
+ {
+  "step": "thread",
+  "status": 200
+ },
+ {
+  "step": "ask",
+  "status": 200,
+  "answer": {
+   "kind": "answer",
+   "reply": "Recorded status: Stopped until Karen Lawson obtains evidence and an independent decision to restart retrofit work.\nWhat is recorded as stopping this case now, most important first:\n1. Safety review: Retrofit work is stopped for safety review. Owner: Karen Lawson. Next step: Obtain external service evidence and an independent decision to restart retrofit work. Recorded source: case:ZF-2025-0218/hazards/0.\nStill needed before a later step, but not stopping the case now:\n1. Final checks: funding: Funding has not been confirmed. Owner: Daisy Phillips. Next step: Check funding evidence and record confirmation through the permitted review. Recorded source: case:ZF-2025-0218/funding.\n2. Final checks: resident decision: Resident decision or authority needs confirmation. Owner: Daisy Phillips. Next step: Obtain the resident's supplied decision and current scope evidence. Recorded source: case:ZF-2025-0218/measure_decisions.\nFurther recorded detail is not shown here. Open the case card to see all of it.\nThis answer comes from the recorded case rules because the generative draft included wording that no cited source supports. No record was changed. A person decides next steps.",
+   "model": "workflow-only",
+   "answer_origin": "decision_rule",
+   "workflow_only": false,
+   "provider_outcome": "returned",
+   "model_calls": 1
+  }
+ }
+]

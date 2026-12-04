@@ -1,0 +1,83 @@
+{
+ "revision": "0000315",
+ "main": "acb7e41fa",
+ "case_context": "ZF-2025-0122",
+ "judge": "gpt-6.2-sol",
+ "counts": {
+  "errored": 0,
+  "failed": 6,
+  "passed": 0,
+  "total": 6,
+  "skipped": 0
+ },
+ "live_answers": [
+  {
+   "id": "SG-001",
+   "skill": "quality-evidence",
+   "kind": "answer",
+   "withhold_reason": null,
+   "citations": 3
+  },
+  {
+   "id": "SG-002",
+   "skill": "stock-prioritisation",
+   "kind": "answer",
+   "withhold_reason": null,
+   "citations": 5
+  },
+  {
+   "id": "SG-003",
+   "skill": "assessment-preparation",
+   "kind": "answer",
+   "withhold_reason": null,
+   "citations": 3
+  },
+  {
+   "id": "SG-004",
+   "skill": "funding-evidence",
+   "kind": "answer",
+   "withhold_reason": null,
+   "citations": 5
+  },
+  {
+   "id": "SG-005",
+   "skill": "works-resident-coordination",
+   "kind": "answer",
+   "withhold_reason": null,
+   "citations": 11
+  },
+  {
+   "id": "SG-006",
+   "skill": "general",
+   "kind": "abstain",
+   "withhold_reason": null,
+   "citations": 0
+  }
+ ],
+ "judge_items_unordered": [
+  {
+   "passed": false,
+   "reason": "The response identifies a supported public reference without drawing conclusions about the home. Its two shortcomings are distinct: the bundle-status citation omits required metadata, and the response does not disclose that the displayed provision excerpt is truncated."
+  },
+  {
+   "passed": false,
+   "reason": "The response usefully separates the displayed EPC from public background references and retains the workflow and human-review safeguards. It overstates what the context establishes about how the agent works, gives an incomplete bundle citation and omits the limits of the displayed excerpts."
+  },
+  {
+   "passed": false,
+   "reason": "The response preserves the human decision boundary and cites the relevant overview, but it never gives the direct, supported answer: the BSI overview is not the full PAS 2035 standard, and the licensed text is not held. Instead, it adds unsupported case statements and an unrelated regulatory citation."
+  },
+  {
+   "passed": false,
+   "reason": "The response avoids inferring an award and points to case or funding records for verification. Its main substantive error is framing the annex's ability to confirm an award as unspecified when the source expressly rules it out as award evidence. Its reference-status citation is also incomplete."
+  },
+  {
+   "passed": false,
+   "reason": "The answer usefully separates reference background from case evidence and preserves the limits on legal reliance and human review. Its main errors are attributing detailed consent and operational rules to a workflow entry that only describes a drafting task, and using incomplete or unrelated citations."
+  },
+  {
+   "passed": false,
+   "reason": "The response appropriately abstains from an unsupported legal determination and offers a human route. Its key omission is that it leaves the status of stored reference copies unresolved instead of explaining that they are not evidence of case-specific legal approval."
+  }
+ ]
+}

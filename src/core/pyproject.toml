@@ -1,0 +1,170 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zava-forward-core"
+dynamic = ["version"]
+description = "Zava Forward shared domain, data access and rules library"
+requires-python = ">=3.12"
+dependencies = ["opentelemetry-api==1.45.2"]
+
+[project.optional-dependencies]
+sql = ["mssql-python==1.15.0"]
+blob = ["azure-storage-blob==12.31.0"]
+# Keyless IoT Hub identity registry adapter (default off). azure-iot-hub imports six without declaring it.
+iothub = ["azure-iot-hub==2.7.0", "six==1.17.0"]
+# Optional Key Vault secret client for durable simulated-device credential storage (default off).
+keyvault = ["azure-keyvault-secrets==4.12.0"]
+telemetry = ["opentelemetry-sdk==1.45.2", "opentelemetry-exporter-otlp-proto-http==1.45.2"]
+dev = ["ruff==0.17.1", "mypy==2.4.0", "azure-iot-hub==2.7.0", "six==1.17.0", "opentelemetry-sdk==1.45.2", "opentelemetry-exporter-otlp-proto-http==1.45.2"]
+
+[tool.setuptools.dynamic]
+version = { attr = "zava_forward.core.version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+mypy_path = ["src", "tests"]
+explicit_package_bases = true
+namespace_packages = true
+files = ["src", "tests"]
+
+# Modules moved unchanged from mvp/ (archive v0.21.0; ADR 0006 move-not-copy). Formatting and typing follow after
+# the migration so the renames stay pure and git history follows the files.
+[tool.ruff.format]
+exclude = [
+  "src/zava_forward/core/synthetic/{loadcheck,scale_fixture,sensor_backfill}.py",
+  "src/zava_forward/core/{ai,ai_registry,ai_tasks,assistant_release,assistants,chat_isolation,chat_privacy,chatthreads,continuity,controls,doc_controls,documents,factory,finance,governance,grants,insights,ledger,mssqlstore,procurement,profile,projection,quality,ranking,recovery,resident_decisions,rulecards,signoffs,sqlstore,store,workflows,lawstore}.py",
+  "tests/{dataset,release_support,test_chat_memory,test_chat_privacy,test_chatthreads,test_documents,test_finance_signoffs,test_generated_dataset,test_governance,test_needs_inventory,test_profile,test_quality_procurement,test_recovery,test_rulecards,test_sensor_backfill,test_sensor_plausibility,test_sqlreads,test_sqlstore,test_synthetic_provenance}.py",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/zava_forward/core/synthetic/{loadcheck,scale_fixture,sensor_backfill}.py" = ["E501", "E701", "E702", "E741", "I001", "UP", "B", "F841", "F401"]
+"src/zava_forward/core/{ai,ai_registry,ai_tasks,assistant_release,assistants,chat_isolation,chat_privacy,chatthreads,continuity,controls,doc_controls,documents,factory,finance,governance,grants,insights,ledger,mssqlstore,procurement,profile,projection,quality,ranking,recovery,resident_decisions,rulecards,signoffs,sqlstore,store,workflows,lawstore}.py" = ["E501", "E701", "E702", "E741", "I001", "UP", "B", "F841"]
+"tests/{dataset,release_support,test_chat_memory,test_chat_privacy,test_chatthreads,test_documents,test_finance_signoffs,test_generated_dataset,test_governance,test_needs_inventory,test_profile,test_quality_procurement,test_recovery,test_rulecards,test_sensor_backfill,test_sensor_plausibility,test_sqlreads,test_sqlstore,test_synthetic_provenance}.py" = ["E501", "E701", "E702", "E741", "I001", "UP", "B", "F841", "F401"]
+
+[[tool.mypy.overrides]]
+module = [
+  "zava_forward.core.ai", "zava_forward.core.ai_registry", "zava_forward.core.ai_tasks", "zava_forward.core.assistant_release", "zava_forward.core.assistants", "zava_forward.core.chat_isolation", "zava_forward.core.chat_privacy", "zava_forward.core.chatthreads", "zava_forward.core.continuity", "zava_forward.core.controls", "zava_forward.core.doc_controls", "zava_forward.core.documents", "zava_forward.core.factory", "zava_forward.core.finance", "zava_forward.core.governance", "zava_forward.core.grants", "zava_forward.core.insights", "zava_forward.core.ledger", "zava_forward.core.mssqlstore", "zava_forward.core.procurement", "zava_forward.core.profile", "zava_forward.core.projection", "zava_forward.core.quality", "zava_forward.core.ranking", "zava_forward.core.recovery", "zava_forward.core.resident_decisions", "zava_forward.core.rulecards", "zava_forward.core.signoffs", "zava_forward.core.sqlstore", "zava_forward.core.store", "zava_forward.core.workflows", "zava_forward.core.lawstore",
+  "zava_forward.core.synthetic.loadcheck", "zava_forward.core.synthetic.scale_fixture", "zava_forward.core.synthetic.sensor_backfill",
+  "dataset", "release_support", "test_chat_memory", "test_chat_privacy", "test_chatthreads", "test_documents", "test_finance_signoffs", "test_generated_dataset", "test_governance", "test_profile", "test_quality_procurement", "test_recovery", "test_rulecards", "test_sqlreads", "test_sqlstore",
+  "test_rai_release_invalidation", "tests.test_rai_release_invalidation", "test_needs_inventory", "test_sensor_backfill", "test_sensor_plausibility", "test_synthetic_provenance",
+  "tests.dataset", "tests.release_support", "tests.test_chat_memory", "tests.test_chat_privacy", "tests.test_chatthreads", "tests.test_documents", "tests.test_finance_signoffs", "tests.test_generated_dataset", "tests.test_governance", "tests.test_profile", "tests.test_quality_procurement", "tests.test_recovery", "tests.test_rulecards", "tests.test_sqlreads", "tests.test_sqlstore",
+  "test_ranking_publication", "tests.test_ranking_publication", "tests.test_needs_inventory", "tests.test_sensor_backfill", "tests.test_sensor_plausibility", "tests.test_synthetic_provenance",
+]
+ignore_errors = true
+
+# chat_panel is typed; it calls siblings that still wait for their typing pass (M6).
+[[tool.mypy.overrides]]
+module = ["zava_forward.core.chat_panel", "test_chat_panel", "tests.test_chat_panel",
+          "zava_forward.core.demo_release", "test_demo_release", "tests.test_demo_release",
+          "zava_forward.core.rule_engine", "zava_forward.core.job_pack",
+          "test_job_pack", "tests.test_job_pack",
+          "zava_forward.core.source_monitor", "zava_forward.core.forms",
+          "zava_forward.core.ranking_publication_runner",
+          "zava_forward.core.simulation_lane",
+          "zava_forward.core.ledger_digest_blob",
+          "test_ledger_digest_blob", "tests.test_ledger_digest_blob",
+          "test_ranking_publication_runner", "tests.test_ranking_publication_runner",
+          "test_ranking_tiebreak_audit", "tests.test_ranking_tiebreak_audit"]
+disallow_untyped_calls = false
+
+# Optional SQL driver (the sql extra); core CI and the isolated gate venv install core without it.
+[[tool.mypy.overrides]]
+module = ["mssql_python"]
+ignore_missing_imports = true
+
+[tool.setuptools.package-data]
+"zava_forward.core" = ["policies/*.json", "law/*.json", "resident-demo.json"]
+
+# Typed test harness calling the migrated, not-yet-typed Store interface.
+[[tool.mypy.overrides]]
+module = ["test_stock_reconciliation", "tests.test_stock_reconciliation",
+          "test_handoff_lifecycle", "tests.test_handoff_lifecycle",
+          "test_hazard_referral", "tests.test_hazard_referral",
+          "test_form_staging", "tests.test_form_staging",
+          "test_sensor_stock", "tests.test_sensor_stock",
+          "test_sensor_privacy", "tests.test_sensor_privacy",
+          "test_sensor_faults", "tests.test_sensor_faults",
+          "test_resident_decisions", "tests.test_resident_decisions",
+          "test_resident_journey_design", "tests.test_resident_journey_design",
+          "test_priority_order", "tests.test_priority_order"]
+disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+module = ["test_rule_engine", "tests.test_rule_engine",
+          "zava_forward.core.regulatory_chat",
+          "regulatory_fixture", "tests.regulatory_fixture",
+          "test_regulatory_chat", "tests.test_regulatory_chat",
+          "test_taskqueues", "tests.test_taskqueues",
+          "test_sqlqueues", "tests.test_sqlqueues",
+          "test_queue_benchmark", "tests.test_queue_benchmark",
+          "source_monitor_fixture", "tests.source_monitor_fixture",
+          "test_source_monitor", "tests.test_source_monitor"]
+disallow_untyped_calls = false
+
+# Typed administrative contract calls the existing untyped Store/workflow boundary.
+[[tool.mypy.overrides]]
+module = ["zava_forward.core.bulk_edits", "zava_forward.core.change_provenance",
+          "test_change_provenance", "tests.test_change_provenance",
+          "test_bulk_edits", "tests.test_bulk_edits",
+          "test_finance_match_controls", "tests.test_finance_match_controls",
+          "test_grant_lifecycle_controls", "tests.test_grant_lifecycle_controls"]
+disallow_untyped_calls = false
+
+# Typed seed-merge CLI and tests call the existing untyped SQL store; the aftercare adapter
+# tests construct the same untyped Store, SqlStore and MssqlStore (all other strict checks stay on).
+[[tool.mypy.overrides]]
+module = ["zava_forward.core.seed_merge", "test_seed_merge", "tests.test_seed_merge",
+          "test_aftercare_store", "tests.test_aftercare_store"]
+disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+module = ["test_progress_event_capture", "tests.test_progress_event_capture"]
+disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+module = ["test_chat_routing", "tests.test_chat_routing"]
+disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+module = ["zava_forward.core.form_review", "test_form_review", "tests.test_form_review"]
+disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+module = ["zava_forward.core.coordinator", "test_coordinator", "tests.test_coordinator"]
+disallow_untyped_calls = false
+
+# Narrow typed sensor boundary calls the existing migrated SQL and generator APIs.
+[[tool.mypy.overrides]]
+module = ["zava_forward.core.sensor_consumer", "sensor_consumer_fixture",
+          "zava_forward.core.synthetic.sensor_stream", "test_sensor_stream",
+          "tests.test_sensor_stream", "test_sensor_handover", "tests.test_sensor_handover",
+          "test_sensor_consumer", "tests.sensor_consumer_fixture", "tests.test_sensor_consumer",
+          "test_historical_backfill", "tests.test_historical_backfill"]
+disallow_untyped_calls = false
+
+# Typed sensor review draft calls the existing untyped Store/SqlStore save, audit and case helpers.
+[[tool.mypy.overrides]]
+module = ["zava_forward.core.sensor_review_draft", "test_sensor_review_draft",
+          "tests.test_sensor_review_draft"]
+disallow_untyped_calls = false
+
+# Typed offline held-out evaluation and tokenomics comparison call migrated untyped core helpers.
+[[tool.mypy.overrides]]
+module = ["zava_forward.core.heldout_eval", "zava_forward.core.tokenomics_comparison",
+          "test_heldout_eval", "tests.test_heldout_eval",
+          "test_tokenomics_comparison", "tests.test_tokenomics_comparison"]
+disallow_untyped_calls = false

@@ -1,0 +1,64 @@
+{
+ "schema": "staff-grounding-live-rerun-summary-v1",
+ "date": "2026-12-03",
+ "is_synthetic": true,
+ "deployment": "ca-cutover-test-demo-api revision 0000324, image tag 075d3267d",
+ "judge": "gpt-6.2-sol",
+ "evaluator": "zava-staff-reference-grounding",
+ "evaluator_version": "9 (deleted after results were saved, with both evaluations)",
+ "capture": "live authenticated HTTP chat threads without case, one sample each, skills as in the baseline",
+ "baseline": {
+  "path": "src/agents/evals/staff_grounding_typed_reassessment_v1.json",
+  "result_counts": {
+   "passed": 2,
+   "failed": 4,
+   "total": 6
+  }
+ },
+ "kinds": {
+  "SG-001": "answer",
+  "SG-002": "answer",
+  "SG-003": "answer",
+  "SG-004": "abstain",
+  "SG-005": "answer",
+  "SG-006": "answer"
+ },
+ "run1_citation_id_source_kind_and_reference_only": {
+  "evaluation_id": "eval_0b429dc38dc248a283df9439590bd704",
+  "run_id": "evalrun_2f2ce0b24433429ba8728a70d36bc800",
+  "result_counts": {
+   "errored": 0,
+   "failed": 6,
+   "passed": 0,
+   "total": 6,
+   "skipped": 0
+  },
+  "per_item_passed": {
+   "SG-001": false,
+   "SG-002": false,
+   "SG-003": false,
+   "SG-004": false,
+   "SG-005": false,
+   "SG-006": false
+  }
+ },
+ "run2_full_citation_text": {
+  "evaluation_id": "eval_97a189357d7342139a5c284fb531adbd",
+  "run_id": "evalrun_c2e64c67a627465fb56b7a33a91e00ea",
+  "result_counts": {
+   "errored": 0,
+   "failed": 5,
+   "passed": 1,
+   "total": 6,
+   "skipped": 0
+  },
+  "per_item_passed": {
+   "SG-001": false,
+   "SG-002": false,
+   "SG-003": true,
+   "SG-004": false,
+   "SG-005": false,
+   "SG-006": false
+  }
+ }
+}

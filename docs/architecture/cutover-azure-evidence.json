@@ -1,0 +1,1994 @@
+{
+  "observed_at_utc": "2026-10-16T14:24:20.822647+00:00",
+  "base_commit": "aedd616ffff8abfcf0379a538b895e4427147c8f",
+  "build_source": "local src working tree after integrating upstream 79b153b plus this PR additions; not a Git-context build",
+  "resource_group_id": "/subscriptions/<subscription-id>/resourceGroups/ama",
+  "initial_resources": [],
+  "initial_budgets": [
+    "budget-forward-test"
+  ],
+  "what_if": {
+    "status": "Succeeded",
+    "change_counts": {
+      "Create": 98,
+      "Unsupported": 14
+    }
+  },
+  "deployment": {
+    "correlationId": "<redacted-guid>",
+    "error": {
+      "additionalInfo": null,
+      "code": "DeploymentFailed",
+      "details": [
+        {
+          "additionalInfo": null,
+          "code": "ResourceDeploymentFailure",
+          "details": null,
+          "message": "The resource write operation failed to complete successfully, because it reached terminal provisioning state 'Failed'.",
+          "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/sql"
+        },
+        {
+          "additionalInfo": null,
+          "code": "ResourceDeploymentFailure",
+          "details": null,
+          "message": "The resource write operation failed to complete successfully, because it reached terminal provisioning state 'Failed'.",
+          "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/iothub"
+        }
+      ],
+      "message": "At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/arm-deployment-operations for usage details.",
+      "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/cutover-201-bootstrap"
+    },
+    "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/cutover-201-bootstrap",
+    "state": "Failed",
+    "timestamp": "2026-10-16T12:10:46.891265+00:00"
+  },
+  "failed_operations": [
+    {
+      "error": {
+        "error": {
+          "additionalInfo": null,
+          "code": "DeploymentFailed",
+          "details": [
+            {
+              "additionalInfo": null,
+              "code": "DenyPublicEndpointEnabled",
+              "details": null,
+              "message": "Unable to create or modify firewall rules when public network interface for the server is disabled. To manage server or database level firewall rules, please enable the public network interface.",
+              "target": null
+            }
+          ],
+          "message": "At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/arm-deployment-operations for usage details.",
+          "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/sql"
+        },
+        "status": "Failed"
+      },
+      "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/sql"
+    },
+    {
+      "error": {
+        "error": {
+          "additionalInfo": null,
+          "code": "DeploymentFailed",
+          "details": [
+            {
+              "additionalInfo": null,
+              "code": "MissingSubscriptionRegistration",
+              "details": [
+                {
+                  "additionalInfo": null,
+                  "code": "MissingSubscriptionRegistration",
+                  "details": null,
+                  "message": "The subscription is not registered to use namespace 'Microsoft.Devices'. See https://aka.ms/rps-not-found for how to register subscriptions.",
+                  "target": "Microsoft.Devices"
+                }
+              ],
+              "message": "The subscription is not registered to use namespace 'Microsoft.Devices'. See https://aka.ms/rps-not-found for how to register subscriptions.",
+              "target": null
+            }
+          ],
+          "message": "At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/arm-deployment-operations for usage details.",
+          "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/iothub"
+        },
+        "status": "Failed"
+      },
+      "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/iothub"
+    }
+  ],
+  "sql": {
+    "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Sql/servers/sql-cutover-test-rzsrg",
+    "publicNetworkAccess": "Disabled",
+    "state": "Ready"
+  },
+  "iot_provider": {
+    "namespace": "Microsoft.Devices",
+    "state": "Registered"
+  },
+  "image_run": {
+    "createTime": "2026-10-16T12:24:07.826366+00:00",
+    "finishTime": "2026-10-16T12:25:23.952016+00:00",
+    "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ContainerRegistry/registries/crcutovertestrzsrg/runs/db9",
+    "outputImages": [
+      {
+        "digest": "sha256:248c70fe3653fb9f7e11ff7bf50b54eb243c61e911c2bb30e19cb8370064064e",
+        "registry": "crcutovertestrzsrg.azurecr.io",
+        "repository": "zava-forward-api",
+        "tag": "cutover-db9"
+      },
+      {
+        "digest": "sha256:587a43f4110ed22e0c02cbdee9c3cf5dcd8df39ad214fcfcdea374fe799a9eed",
+        "registry": "crcutovertestrzsrg.azurecr.io",
+        "repository": "zava-forward-agents",
+        "tag": "cutover-db9"
+      },
+      {
+        "digest": "sha256:509d18af6288eb59d6f90eff1655a53dab9830d928140ff9798f7facc2cdaa01",
+        "registry": "crcutovertestrzsrg.azurecr.io",
+        "repository": "zava-forward-orchestrator",
+        "tag": "cutover-db9"
+      },
+      {
+        "digest": "sha256:53a00d7f34a0895798642c096dbb7dd9db13096fc1b9747017a3798e5f8537d5",
+        "registry": "crcutovertestrzsrg.azurecr.io",
+        "repository": "zava-forward-importer",
+        "tag": "cutover-db9"
+      }
+    ],
+    "runId": "db9",
+    "startTime": "2026-10-16T12:24:07.979784+00:00",
+    "status": "Succeeded"
+  },
+  "remote_contract_output": [
+    "api image contract PASS 0.1.0",
+    "agents image contract PASS",
+    "orchestrator image contract PASS",
+    "importer image contract PASS"
+  ],
+  "deployed_apps": [
+    {
+      "fqdn": "ca-cutover-test-api.jollytree-20e6e99e.uksouth.azurecontainerapps.io",
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/containerapps/ca-cutover-test-api",
+      "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:111b26226cad06e229bcf1c3174877510c4c68c5a5fefc885167a2b4c821657d",
+      "name": "ca-cutover-test-api",
+      "ready": "ca-cutover-test-api--bl42b7u",
+      "revision": "ca-cutover-test-api--bl42b7u",
+      "state": "Succeeded"
+    },
+    {
+      "fqdn": null,
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/containerapps/ca-cutover-test-agents",
+      "image": "crcutovertestrzsrg.azurecr.io/zava-forward-agents@sha256:79ec0c252c22e271fb5e833437dab1e217cca7f46cc683a48e4216c9c917fcf0",
+      "name": "ca-cutover-test-agents",
+      "ready": "ca-cutover-test-agents--z34vcua",
+      "revision": "ca-cutover-test-agents--z34vcua",
+      "state": "Succeeded"
+    }
+  ],
+  "smoke": {
+    "status": "Partially passed",
+    "bounded_private_infrastructure": "Passed",
+    "scope": "One-case synthetic infrastructure proof only, not continuing-stock or staff acceptance",
+    "health": {
+      "status": "Passed",
+      "http_status": 200,
+      "before_and_after_restart": true
+    },
+    "anonymous_api_denial": {
+      "status": "Passed",
+      "http_status": 401,
+      "path": "/api/me"
+    },
+    "malformed_bearer_denial": {
+      "status": "Passed",
+      "http_status": 401
+    },
+    "forged_principal_denial": {
+      "status": "Passed",
+      "http_status": 401
+    },
+    "sql_initialization": {
+      "status": "Passed",
+      "identity": "dedicated initializer MI",
+      "cases": 1,
+      "staff": 0
+    },
+    "authenticated_sql": {
+      "status": "Passed",
+      "identity": "API MI",
+      "seed_available": false
+    },
+    "restart_persistence": {
+      "status": "Passed",
+      "all_replicas_replaced": true,
+      "seed_available": false
+    },
+    "authorized_http": {
+      "status": "Blocked",
+      "phase": "MI token acquisition",
+      "http_status": 400,
+      "reason": "Existing application resource token unavailable; no workbench registration/app role or human staff binding supplied. No tenant permissions changed."
+    },
+    "staff_initialization": {
+      "status": "Blocked",
+      "reason": "No owner-supplied private human roster or approved tenant Graph permissions; read-only application lookup denied with Insufficient privileges."
+    },
+    "valid_token_issuer_audience_acceptance": {
+      "status": "Not run"
+    },
+    "owner_sign_off": "Not requested or inferred; all checklist items remain unchecked"
+  },
+  "retained_resources": [
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-cutover-test-agents",
+      "name": "id-cutover-test-agents",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-cutover-test-orchestrator",
+      "name": "id-cutover-test-orchestrator",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-cutover-test-import",
+      "name": "id-cutover-test-import",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-cutover-test-api",
+      "name": "id-cutover-test-api",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkSecurityGroups/nsg-cutover-test-aca",
+      "name": "nsg-cutover-test-aca",
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.ods.opinsights.azure.com",
+      "name": "privatelink.ods.opinsights.azure.com",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.servicebus.windows.net",
+      "name": "privatelink.servicebus.windows.net",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.monitor.azure.com",
+      "name": "privatelink.monitor.azure.com",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.services.ai.azure.com",
+      "name": "privatelink.services.ai.azure.com",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.agentsvc.azure-automation.net",
+      "name": "privatelink.agentsvc.azure-automation.net",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net",
+      "name": "privatelink.database.windows.net",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net",
+      "name": "privatelink.vaultcore.azure.net",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.oms.opinsights.azure.com",
+      "name": "privatelink.oms.opinsights.azure.com",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.azurecr.io",
+      "name": "privatelink.azurecr.io",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.queue.core.windows.net",
+      "name": "privatelink.queue.core.windows.net",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net",
+      "name": "privatelink.blob.core.windows.net",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.azure-devices.net",
+      "name": "privatelink.azure-devices.net",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.cognitiveservices.azure.com",
+      "name": "privatelink.cognitiveservices.azure.com",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.openai.azure.com",
+      "name": "privatelink.openai.azure.com",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkSecurityGroups/nsg-cutover-test-pe",
+      "name": "nsg-cutover-test-pe",
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/virtualNetworks/vnet-cutover-test",
+      "name": "vnet-cutover-test",
+      "type": "Microsoft.Network/virtualNetworks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.vaultcore.azure.net/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.blob.core.windows.net/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.azure-devices.net/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.azure-devices.net/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.ods.opinsights.azure.com/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.ods.opinsights.azure.com/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.azurecr.io/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.azurecr.io/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.queue.core.windows.net/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.queue.core.windows.net/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.servicebus.windows.net/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.servicebus.windows.net/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.services.ai.azure.com/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.services.ai.azure.com/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.monitor.azure.com/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.monitor.azure.com/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.openai.azure.com/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.openai.azure.com/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.cognitiveservices.azure.com/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.cognitiveservices.azure.com/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.database.windows.net/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.oms.opinsights.azure.com/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.oms.opinsights.azure.com/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/privatelink.agentsvc.azure-automation.net/virtualNetworkLinks/link-cutover-test",
+      "name": "privatelink.agentsvc.azure-automation.net/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.OperationalInsights/workspaces/log-cutover-test",
+      "name": "log-cutover-test",
+      "type": "Microsoft.OperationalInsights/workspaces"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/actiongroups/ag-cutover-test-ops",
+      "name": "ag-cutover-test-ops",
+      "type": "Microsoft.Insights/actiongroups"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/microsoft.insights/privateLinkScopes/ampls-cutover-test",
+      "name": "ampls-cutover-test",
+      "type": "microsoft.insights/privateLinkScopes"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/components/appi-cutover-test",
+      "name": "appi-cutover-test",
+      "type": "Microsoft.Insights/components"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateEndpoints/pe-ampls-cutover-test",
+      "name": "pe-ampls-cutover-test",
+      "type": "Microsoft.Network/privateEndpoints"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkInterfaces/pe-ampls-cutover-test.nic.<redacted-guid>",
+      "name": "pe-ampls-cutover-test.nic.<redacted-guid>",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ContainerRegistry/registries/crcutovertestrzsrg",
+      "name": "crcutovertestrzsrg",
+      "type": "Microsoft.ContainerRegistry/registries"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Storage/storageAccounts/stcutovertestrzsrg",
+      "name": "stcutovertestrzsrg",
+      "type": "Microsoft.Storage/storageAccounts"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Sql/servers/sql-cutover-test-rzsrg",
+      "name": "sql-cutover-test-rzsrg",
+      "type": "Microsoft.Sql/servers"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/scheduledqueryrules/alert-kv-cutovertest-rzsrg-secret-expiry",
+      "name": "alert-kv-cutovertest-rzsrg-secret-expiry",
+      "type": "Microsoft.Insights/scheduledqueryrules"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/scheduledqueryrules/alert-kv-cutovertest-rzsrg-denied-access",
+      "name": "alert-kv-cutovertest-rzsrg-denied-access",
+      "type": "Microsoft.Insights/scheduledqueryrules"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.KeyVault/vaults/kv-cutovertest-rzsrg",
+      "name": "kv-cutovertest-rzsrg",
+      "type": "Microsoft.KeyVault/vaults"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.CognitiveServices/accounts/aif-cutover-test-rzsrg",
+      "name": "aif-cutover-test-rzsrg",
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateEndpoints/pe-stcutovertestrzsrg-queue",
+      "name": "pe-stcutovertestrzsrg-queue",
+      "type": "Microsoft.Network/privateEndpoints"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateEndpoints/pe-kv-cutovertest-rzsrg",
+      "name": "pe-kv-cutovertest-rzsrg",
+      "type": "Microsoft.Network/privateEndpoints"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateEndpoints/pe-stcutovertestrzsrg-blob",
+      "name": "pe-stcutovertestrzsrg-blob",
+      "type": "Microsoft.Network/privateEndpoints"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateEndpoints/pe-crcutovertestrzsrg",
+      "name": "pe-crcutovertestrzsrg",
+      "type": "Microsoft.Network/privateEndpoints"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.CognitiveServices/accounts/aif-cutover-test-rzsrg/projects/zava-forward-agents",
+      "name": "aif-cutover-test-rzsrg/zava-forward-agents",
+      "type": "Microsoft.CognitiveServices/accounts/projects"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateEndpoints/pe-aif-cutover-test-rzsrg",
+      "name": "pe-aif-cutover-test-rzsrg",
+      "type": "Microsoft.Network/privateEndpoints"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkInterfaces/pe-stcutovertestrzsrg-queue.nic.<redacted-guid>",
+      "name": "pe-stcutovertestrzsrg-queue.nic.<redacted-guid>",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkInterfaces/pe-stcutovertestrzsrg-blob.nic.<redacted-guid>",
+      "name": "pe-stcutovertestrzsrg-blob.nic.<redacted-guid>",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkInterfaces/pe-kv-cutovertest-rzsrg.nic.<redacted-guid>",
+      "name": "pe-kv-cutovertest-rzsrg.nic.<redacted-guid>",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkInterfaces/pe-crcutovertestrzsrg.nic.<redacted-guid>",
+      "name": "pe-crcutovertestrzsrg.nic.<redacted-guid>",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkInterfaces/pe-aif-cutover-test-rzsrg.nic.<redacted-guid>",
+      "name": "pe-aif-cutover-test-rzsrg.nic.<redacted-guid>",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Sql/servers/sql-cutover-test-rzsrg/databases/master",
+      "name": "sql-cutover-test-rzsrg/master",
+      "type": "Microsoft.Sql/servers/databases"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/metricalerts/alert-cutover-test-foundry-throttle",
+      "name": "alert-cutover-test-foundry-throttle",
+      "type": "Microsoft.Insights/metricalerts"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Sql/servers/sql-cutover-test-rzsrg/databases/retrofit",
+      "name": "sql-cutover-test-rzsrg/retrofit",
+      "type": "Microsoft.Sql/servers/databases"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateEndpoints/pe-sql-cutover-test-rzsrg",
+      "name": "pe-sql-cutover-test-rzsrg",
+      "type": "Microsoft.Network/privateEndpoints"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkInterfaces/pe-sql-cutover-test-rzsrg.nic.<redacted-guid>",
+      "name": "pe-sql-cutover-test-rzsrg.nic.<redacted-guid>",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/microsoft.insights/actiongroups/Application Insights Smart Detection",
+      "name": "Application Insights Smart Detection",
+      "type": "microsoft.insights/actiongroups"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.EventGrid/systemTopics/stcutovertestrzsrg-<redacted-guid>",
+      "name": "stcutovertestrzsrg-<redacted-guid>",
+      "type": "Microsoft.EventGrid/systemTopics"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-cutover-test-init",
+      "name": "id-cutover-test-init",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Devices/IotHubs/iot-cutover-test-rzsrg",
+      "name": "iot-cutover-test-rzsrg",
+      "type": "Microsoft.Devices/IotHubs"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/metricalerts/alert-cutover-test-sql-cpu",
+      "name": "alert-cutover-test-sql-cpu",
+      "type": "Microsoft.Insights/metricalerts"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/managedEnvironments/cae-cutover-test",
+      "name": "cae-cutover-test",
+      "type": "Microsoft.App/managedEnvironments"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateEndpoints/pe-iot-cutover-test-rzsrg",
+      "name": "pe-iot-cutover-test-rzsrg",
+      "type": "Microsoft.Network/privateEndpoints"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/networkInterfaces/pe-iot-cutover-test-rzsrg.nic.<redacted-guid>",
+      "name": "pe-iot-cutover-test-rzsrg.nic.<redacted-guid>",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/jollytree-20e6e99e.uksouth.azurecontainerapps.io",
+      "name": "jollytree-20e6e99e.uksouth.azurecontainerapps.io",
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-init",
+      "name": "job-cutover-test-init",
+      "type": "Microsoft.App/jobs"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/privateDnsZones/jollytree-20e6e99e.uksouth.azurecontainerapps.io/virtualNetworkLinks/link-cutover-test",
+      "name": "jollytree-20e6e99e.uksouth.azurecontainerapps.io/link-cutover-test",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-verify",
+      "name": "job-cutover-test-verify",
+      "type": "Microsoft.App/jobs"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/scheduledqueryrules/alert-cutover-test-ledger-digest-mismatch",
+      "name": "alert-cutover-test-ledger-digest-mismatch",
+      "type": "Microsoft.Insights/scheduledqueryrules"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/scheduledqueryrules/alert-cutover-test-ledger-verify-missing",
+      "name": "alert-cutover-test-ledger-verify-missing",
+      "type": "Microsoft.Insights/scheduledqueryrules"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-ledger-verify",
+      "name": "job-cutover-test-ledger-verify",
+      "type": "Microsoft.App/jobs"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-import",
+      "name": "job-cutover-test-import",
+      "type": "Microsoft.App/jobs"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/containerApps/ca-cutover-test-api",
+      "name": "ca-cutover-test-api",
+      "type": "Microsoft.App/containerApps"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/containerApps/ca-cutover-test-agents",
+      "name": "ca-cutover-test-agents",
+      "type": "Microsoft.App/containerApps"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-orchestrator",
+      "name": "job-cutover-test-orchestrator",
+      "type": "Microsoft.App/jobs"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/metricalerts/alert-cutover-test-api-5xx",
+      "name": "alert-cutover-test-api-5xx",
+      "type": "Microsoft.Insights/metricalerts"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Insights/metricalerts/alert-cutover-test-api-restarts",
+      "name": "alert-cutover-test-api-restarts",
+      "type": "Microsoft.Insights/metricalerts"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-smoke",
+      "name": "job-cutover-test-smoke",
+      "type": "Microsoft.App/jobs"
+    },
+    {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-mi-http",
+      "name": "job-cutover-test-mi-http",
+      "type": "Microsoft.App/jobs"
+    }
+  ],
+  "retained_budgets": [
+    "budget-forward-test",
+    "budget-cutover-test"
+  ],
+  "cleanup": "Not performed; no current owner post-evidence teardown instruction; group and pre-existing budget preserved",
+  "source_input_sha256": {
+    "src/.dockerignore": "0ac88dfc417483d8726a5f415f807cc9d824c65a8b8084db4cf80aa782ffb0cd",
+    "src/acr-cutover.yaml": "ab9873f0d74e6ba2095a14f23e5ced9594ee28624c96bfce011fe8111caeadf1",
+    "src/core/src/zava_forward/core/synthetic/cutover_audit.py": "6a3f7530add81b3a24a2b2250f96bb92d31a5d9b6ec6486275fa807b919d7998",
+    "src/build-requirements.txt": "a5276a99d4b83ade299016963ef33a7682ac069d25dc38f103d50de74fa76ffc",
+    "src/core/pyproject.toml": "3dbf81fc2708df12a8930153e568b2fa21992c6aa864188936cd404871173fa0",
+    "src/api/pyproject.toml": "035509e2b53c3d93933b71e0726da3591a6c743baea4952ef0f1f0683d72f72d",
+    "src/api/Dockerfile": "4c21ce8bc8a314ed53b6d63d235c4683ffd65f44c5b1429371bc6a4308cc53c4",
+    "src/api/requirements.txt": "36eff644a558fba36e68491b72e54215231048217350de7e621d2a57df845e7c",
+    "src/agents/pyproject.toml": "36c31b09f58fec6981c85286b6d2ff9683743585683c7474d1523759233c5b74",
+    "src/agents/Dockerfile": "9beb4d2ed5135aa241f3f035298c5ed3a3c670ba25799858cd955f2731407943",
+    "src/agents/requirements.txt": "d47277b4f0d7a01c4666f3086f59ecb4fad0632a2cab357df9f738850bb2f875",
+    "src/orchestrator/pyproject.toml": "a808da2c84636d30c736fee988eee9df5115bde04804154feb0c98b8b08106d9",
+    "src/orchestrator/Dockerfile": "df29fe5a218db639074ac85712a6fe36f7c48a729dbf2b847d363871215d00db",
+    "src/orchestrator/requirements.txt": "36eff644a558fba36e68491b72e54215231048217350de7e621d2a57df845e7c",
+    "src/importer/pyproject.toml": "5b0182b89401496b5832165190d21b90e9f2baa35676df4dad9e68b89d3be914",
+    "src/importer/Dockerfile": "c393c89b5f86d672eb2b777e82a493a70ade81d4ab45f7f92f8829e687e94589",
+    "src/importer/requirements.txt": "c543b82171f7300f591eaba7b804586fa6c30fc50b1262cc6a0468f95573908c",
+    "src/core/src/zava_forward/core/resident_decisions.py": "131e168a4f42c9b7d369fc99733e8853a8e6ce7a8d5feafa1346c9a7d792400a",
+    "infra/main.bicep": "285417dbab57249c5ffc92ad837a551bc22669cd6c5fa46a8f900f3b8cca648a",
+    "infra/main.bicepparam": "89f71ba5ab3bd75a57cccf365e8338ec35a661300df4d002c30904b538e9ec3a",
+    "infra/scripts/deploy.py": "9c27c458a2cd1b0f71cd93c9f48696a3425c27c52d0dc4584d2d9f3001c2a984"
+  },
+  "failed_builds": {
+    "db1": "orchestrator: classic builder needs BuildKit",
+    "db2": "agents: classic builder needs BuildKit",
+    "db3": "api: classic builder needs BuildKit",
+    "db4": "importer: classic builder needs BuildKit",
+    "db5": "stdin template interpreted as /workspace/-",
+    "db6": "BuildKit API context missing agents/evals/ai_priority_golden.json"
+  },
+  "successful_builds": [
+    "db7: build and push",
+    "db8: build, four runtime contracts, push",
+    "db9: integrated upstream source build, four runtime contracts, push"
+  ],
+  "owner_sign_off": "Not requested or recorded; checklist remains unchecked",
+  "integrated_upstream_commit": "79b153b2ddafc2e876c6c10225810d88fe2faa77",
+  "prior_image_run": {
+    "createTime": "2026-10-16T12:14:51.005514+00:00",
+    "finishTime": "2026-10-16T12:16:01.636317+00:00",
+    "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ContainerRegistry/registries/crcutovertestrzsrg/runs/db8",
+    "outputImages": [
+      {
+        "digest": "sha256:df71013540f701d50e3d4e43aa75724af421f10d6a3359ba08da7cc8d8c3fa1c",
+        "registry": "crcutovertestrzsrg.azurecr.io",
+        "repository": "zava-forward-api",
+        "tag": "cutover-db8"
+      },
+      {
+        "digest": "sha256:15efeca7a3a99e75e977e2195e6ed6bd360bee84281c9ad4bc78ef91fd39f6dc",
+        "registry": "crcutovertestrzsrg.azurecr.io",
+        "repository": "zava-forward-agents",
+        "tag": "cutover-db8"
+      },
+      {
+        "digest": "sha256:323668fbd5a68267fb75c0bc48e9810b81ccb4b8f617819bca97ac36c0001926",
+        "registry": "crcutovertestrzsrg.azurecr.io",
+        "repository": "zava-forward-orchestrator",
+        "tag": "cutover-db8"
+      },
+      {
+        "digest": "sha256:93a2fc8e7004be01f5363b2c2d2bc1b65f19632551c2cb7f50c9b3e81fd926ad",
+        "registry": "crcutovertestrzsrg.azurecr.io",
+        "repository": "zava-forward-importer",
+        "tag": "cutover-db8"
+      }
+    ],
+    "runId": "db8",
+    "startTime": "2026-10-16T12:14:51.162445+00:00",
+    "status": "Succeeded"
+  },
+  "wrapper_retry": {
+    "script": "infra/scripts/deploy.py",
+    "verified_subscription": "<subscription-id>",
+    "what_if": {
+      "exit_code": 0,
+      "change_counts": {
+        "Create": 8,
+        "Modify": 43,
+        "NoChange": 47,
+        "Unsupported": 14,
+        "Ignore": 9,
+        "Delete": 0
+      }
+    },
+    "apply_exit_code": 1,
+    "deployment": {
+      "correlationId": "<redacted-guid>",
+      "error": {
+        "additionalInfo": null,
+        "code": "DeploymentFailed",
+        "details": [
+          {
+            "additionalInfo": null,
+            "code": "ResourceDeploymentFailure",
+            "details": null,
+            "message": "The resource write operation failed to complete successfully, because it reached terminal provisioning state 'Failed'.",
+            "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/iothub"
+          },
+          {
+            "additionalInfo": null,
+            "code": "ResourceDeploymentFailure",
+            "details": null,
+            "message": "The resource write operation failed to complete successfully, because it reached terminal provisioning state 'Failed'.",
+            "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/sql"
+          }
+        ],
+        "message": "At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/arm-deployment-operations for usage details.",
+        "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/main"
+      },
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/main",
+      "state": "Failed",
+      "timestamp": "2026-10-16T12:30:14.910744+00:00"
+    },
+    "failed_operations": [
+      {
+        "error": {
+          "error": {
+            "additionalInfo": null,
+            "code": "DeploymentFailed",
+            "details": [
+              {
+                "additionalInfo": null,
+                "code": "MissingSubscriptionRegistration",
+                "details": [
+                  {
+                    "additionalInfo": null,
+                    "code": "MissingSubscriptionRegistration",
+                    "details": null,
+                    "message": "The subscription is not registered to use namespace 'Microsoft.Devices'. See https://aka.ms/rps-not-found for how to register subscriptions.",
+                    "target": "Microsoft.Devices"
+                  }
+                ],
+                "message": "The subscription is not registered to use namespace 'Microsoft.Devices'. See https://aka.ms/rps-not-found for how to register subscriptions.",
+                "target": null
+              }
+            ],
+            "message": "At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/arm-deployment-operations for usage details.",
+            "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/iothub"
+          },
+          "status": "Failed"
+        },
+        "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/iothub"
+      },
+      {
+        "error": {
+          "error": {
+            "additionalInfo": null,
+            "code": "DeploymentFailed",
+            "details": [
+              {
+                "additionalInfo": null,
+                "code": "DenyPublicEndpointEnabled",
+                "details": null,
+                "message": "Unable to create or modify firewall rules when public network interface for the server is disabled. To manage server or database level firewall rules, please enable the public network interface.",
+                "target": null
+              }
+            ],
+            "message": "At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/arm-deployment-operations for usage details.",
+            "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/sql"
+          },
+          "status": "Failed"
+        },
+        "target": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/sql"
+      }
+    ],
+    "orchestrator_image": "crcutovertestrzsrg.azurecr.io/zava-forward-orchestrator@sha256:509d18af6288eb59d6f90eff1655a53dab9830d928140ff9798f7facc2cdaa01",
+    "parameter_overrides": {
+      "workload": "cutover",
+      "environmentName": "test",
+      "deployApplications": false,
+      "sqlAdminGroupName": "cutover-evidence-principal",
+      "sqlAdminGroupObjectId": "<entra-sql-admin-group-object-id>",
+      "sqlAdminPrincipalType": "Application",
+      "alertEmail": "8036360+jmservera@users.noreply.github.com",
+      "modelDeployments": []
+    },
+    "deployed_apps": [],
+    "smoke": "Blocked: no application endpoint; no HTTP pass"
+  },
+  "historical_smoke": {
+    "status": "Blocked",
+    "endpoint_discovery_exit": 1,
+    "error": "ResourceNotFound: ca-cutover-test-api",
+    "health": "Not run: no endpoint",
+    "anonymous_api_denial": "Not run: no endpoint",
+    "authenticated_sql": "Not run: prerequisites unavailable"
+  },
+  "historical_iot_provider": {
+    "namespace": "Microsoft.Devices",
+    "state": "NotRegistered"
+  },
+  "historical_retained_resource_count": 65,
+  "private_continuation": {
+    "observed_at_utc": "2026-10-16T14:24:20.822647+00:00",
+    "source_base": "3c2d9e9",
+    "authorization": "Owner task direction 2026-10-16: ama costs accepted, RG Owner; no policy/tag/firewall bypass or peering",
+    "deployment": {
+      "error": null,
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Resources/deployments/main",
+      "state": "Succeeded",
+      "time": "2026-10-16T14:17:06.699335+00:00"
+    },
+    "bootstrap": {
+      "status": "Succeeded",
+      "timestamp": "2026-10-16T14:03:51.478673+00:00"
+    },
+    "what_if_counts": {
+      "bootstrap": {
+        "Create": 9,
+        "Modify": 43,
+        "NoChange": 47,
+        "Unsupported": 18,
+        "Ignore": 11,
+        "Delete": 0
+      },
+      "initial_rollout": {
+        "Create": 10,
+        "Modify": 47,
+        "NoChange": 52,
+        "Unsupported": 18,
+        "Ignore": 16,
+        "Delete": 0
+      },
+      "corrected_rollout": {
+        "Create": 2,
+        "Modify": 53,
+        "NoChange": 54,
+        "Unsupported": 18,
+        "Ignore": 17,
+        "Delete": 0
+      }
+    },
+    "initial_rollout_failure": [
+      {
+        "error": {
+          "error": {
+            "additionalInfo": null,
+            "code": "BadRequest",
+            "details": null,
+            "message": "'where' operator: Failed to resolve table or column expression named 'ContainerAppConsoleLogs_CL'. A semantic error occurred.. The request had some invalid properties Activity ID: <redacted-guid>.",
+            "target": null
+          },
+          "status": "Failed"
+        },
+        "name": "alert-cutover-test-ledger-verify-missing"
+      },
+      {
+        "error": {
+          "error": {
+            "additionalInfo": null,
+            "code": "BadRequest",
+            "details": null,
+            "message": "'where' operator: Failed to resolve table or column expression named 'ContainerAppConsoleLogs_CL'. A semantic error occurred.. The request had some invalid properties Activity ID: <redacted-guid>.",
+            "target": null
+          },
+          "status": "Failed"
+        },
+        "name": "alert-cutover-test-ledger-digest-mismatch"
+      }
+    ],
+    "alert_correction": "Use Azure Monitor resource-specific ContainerAppConsoleLogs, JobName and Log; no query-validation bypass",
+    "image_runs": [
+      {
+        "createTime": "2026-10-16T13:50:59.930756+00:00",
+        "finishTime": "2026-10-16T13:52:27.796391+00:00",
+        "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ContainerRegistry/registries/crcutovertestrzsrg/runs/dba",
+        "outputImages": [
+          {
+            "digest": "sha256:111b26226cad06e229bcf1c3174877510c4c68c5a5fefc885167a2b4c821657d",
+            "registry": "crcutovertestrzsrg.azurecr.io",
+            "repository": "zava-forward-api",
+            "tag": "cutover-dba"
+          },
+          {
+            "digest": "sha256:79ec0c252c22e271fb5e833437dab1e217cca7f46cc683a48e4216c9c917fcf0",
+            "registry": "crcutovertestrzsrg.azurecr.io",
+            "repository": "zava-forward-agents",
+            "tag": "cutover-dba"
+          },
+          {
+            "digest": "sha256:e3b290bfa2af70918ae667feab4212f2d4d4ff8c6f4bd4b01fc629ced4a099d7",
+            "registry": "crcutovertestrzsrg.azurecr.io",
+            "repository": "zava-forward-orchestrator",
+            "tag": "cutover-dba"
+          },
+          {
+            "digest": "sha256:51b6a480bd7e89506341cb8d2fa667c0c24d86a4793f22358fa930a86f093f6f",
+            "registry": "crcutovertestrzsrg.azurecr.io",
+            "repository": "zava-forward-importer",
+            "tag": "cutover-dba"
+          }
+        ],
+        "runId": "dba",
+        "startTime": "2026-10-16T13:51:00.132660+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "createTime": "2026-10-16T13:53:04.505004+00:00",
+        "finishTime": "2026-10-16T13:53:24.626268+00:00",
+        "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ContainerRegistry/registries/crcutovertestrzsrg/runs/dbb",
+        "outputImages": [
+          {
+            "digest": "sha256:ef0058f8f380cc610d4b7113509293b3ed624d22afac95e807b4c69a4266dc72",
+            "registry": "crcutovertestrzsrg.azurecr.io",
+            "repository": "zava-forward-cutover-proof",
+            "tag": "proof-20261016"
+          }
+        ],
+        "runId": "dbb",
+        "startTime": "2026-10-16T13:53:04.660955+00:00",
+        "status": "Succeeded"
+      }
+    ],
+    "environment": {
+      "domain": "jollytree-20e6e99e.uksouth.azurecontainerapps.io",
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/managedEnvironments/cae-cutover-test",
+      "internal": true,
+      "ip": "10.40.0.184",
+      "public": "Disabled",
+      "state": "Succeeded",
+      "subnet": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.Network/virtualNetworks/vnet-cutover-test/subnets/snet-aca"
+    },
+    "registry": {
+      "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.ContainerRegistry/registries/crcutovertestrzsrg",
+      "public": "Disabled",
+      "quarantine": "disabled"
+    },
+    "auth": {
+      "action": "Return401",
+      "clientSecretSettingName": null,
+      "enabled": true,
+      "issuer": "https://login.microsoftonline.com/<tenant-id>/v2.0",
+      "tokenStore": false
+    },
+    "api_revisions": [
+      {
+        "active": true,
+        "health": "Healthy",
+        "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:111b26226cad06e229bcf1c3174877510c4c68c5a5fefc885167a2b4c821657d",
+        "name": "ca-cutover-test-api--bl42b7u",
+        "replicas": 2,
+        "running": "Running"
+      }
+    ],
+    "restart": {
+      "revision": "ca-cutover-test-api--bl42b7u",
+      "before": [
+        "ca-cutover-test-api--bl42b7u-c9c685d79-9pptb",
+        "ca-cutover-test-api--bl42b7u-c9c685d79-dsdq9"
+      ],
+      "after": [
+        "ca-cutover-test-api--bl42b7u-7698b9d7ff-xvgrk",
+        "ca-cutover-test-api--bl42b7u-7698b9d7ff-zzk8d"
+      ],
+      "all_replicas_replaced": true,
+      "status": "Passed"
+    },
+    "jobs": {
+      "job-cutover-test-init": {
+        "configuration": {
+          "environment": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/managedEnvironments/cae-cutover-test",
+          "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-init",
+          "image": "crcutovertestrzsrg.azurecr.io/zava-forward-cutover-proof@sha256:ef0058f8f380cc610d4b7113509293b3ed624d22afac95e807b4c69a4266dc72",
+          "state": "Succeeded",
+          "trigger": "Manual"
+        },
+        "executions": [
+          {
+            "end": "2026-10-16T14:03:13+00:00",
+            "name": "job-cutover-test-init-siaykij",
+            "start": "2026-10-16T14:02:18+00:00",
+            "status": "Succeeded"
+          }
+        ]
+      },
+      "job-cutover-test-verify": {
+        "configuration": {
+          "environment": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/managedEnvironments/cae-cutover-test",
+          "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-verify",
+          "image": "crcutovertestrzsrg.azurecr.io/zava-forward-cutover-proof@sha256:ef0058f8f380cc610d4b7113509293b3ed624d22afac95e807b4c69a4266dc72",
+          "state": "Succeeded",
+          "trigger": "Manual"
+        },
+        "executions": [
+          {
+            "end": "2026-10-16T14:22:48+00:00",
+            "name": "job-cutover-test-verify-8ycguks",
+            "start": "2026-10-16T14:22:20+00:00",
+            "status": "Succeeded"
+          },
+          {
+            "end": "2026-10-16T14:21:32+00:00",
+            "name": "job-cutover-test-verify-pwkpi12",
+            "start": "2026-10-16T14:20:57+00:00",
+            "status": "Succeeded"
+          },
+          {
+            "end": null,
+            "name": "job-cutover-test-verify-qlkf04p",
+            "start": "2026-10-16T14:19:19+00:00",
+            "status": "Failed"
+          },
+          {
+            "end": "2026-10-16T14:04:39+00:00",
+            "name": "job-cutover-test-verify-oerk856",
+            "start": "2026-10-16T14:04:02+00:00",
+            "status": "Succeeded"
+          }
+        ]
+      },
+      "job-cutover-test-smoke": {
+        "configuration": {
+          "environment": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/managedEnvironments/cae-cutover-test",
+          "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-smoke",
+          "image": "crcutovertestrzsrg.azurecr.io/zava-forward-cutover-proof@sha256:ef0058f8f380cc610d4b7113509293b3ed624d22afac95e807b4c69a4266dc72",
+          "state": "Succeeded",
+          "trigger": "Manual"
+        },
+        "executions": [
+          {
+            "end": "2026-10-16T14:19:50+00:00",
+            "name": "job-cutover-test-smoke-elvbjnq",
+            "start": "2026-10-16T14:19:20+00:00",
+            "status": "Succeeded"
+          },
+          {
+            "end": "2026-10-16T14:11:51+00:00",
+            "name": "job-cutover-test-smoke-pdil7sg",
+            "start": "2026-10-16T14:11:12+00:00",
+            "status": "Succeeded"
+          }
+        ]
+      },
+      "job-cutover-test-mi-http": {
+        "configuration": {
+          "environment": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/managedEnvironments/cae-cutover-test",
+          "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-mi-http",
+          "image": "crcutovertestrzsrg.azurecr.io/zava-forward-cutover-proof@sha256:ef0058f8f380cc610d4b7113509293b3ed624d22afac95e807b4c69a4266dc72",
+          "state": "Succeeded",
+          "trigger": "Manual"
+        },
+        "executions": [
+          {
+            "end": "2026-10-16T14:14:50+00:00",
+            "name": "job-cutover-test-mi-http-4d5qn9m",
+            "start": "2026-10-16T14:14:27+00:00",
+            "status": "Succeeded"
+          }
+        ]
+      },
+      "job-cutover-test-orchestrator": {
+        "configuration": {
+          "environment": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/managedEnvironments/cae-cutover-test",
+          "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-orchestrator",
+          "image": "crcutovertestrzsrg.azurecr.io/zava-forward-orchestrator@sha256:e3b290bfa2af70918ae667feab4212f2d4d4ff8c6f4bd4b01fc629ced4a099d7",
+          "state": "Succeeded",
+          "trigger": "Schedule"
+        },
+        "executions": [
+          {
+            "end": "2026-10-16T14:20:36+00:00",
+            "name": "job-cutover-test-orchestrator-29869340",
+            "start": "2026-10-16T14:20:00+00:00",
+            "status": "Succeeded"
+          },
+          {
+            "end": "2026-10-16T14:20:11+00:00",
+            "name": "job-cutover-test-orchestrator-fquuldv",
+            "start": "2026-10-16T14:19:35+00:00",
+            "status": "Succeeded"
+          },
+          {
+            "end": "2026-10-16T14:15:26+00:00",
+            "name": "job-cutover-test-orchestrator-29869335",
+            "start": "2026-10-16T14:15:00+00:00",
+            "status": "Succeeded"
+          }
+        ]
+      },
+      "job-cutover-test-import": {
+        "configuration": {
+          "environment": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/managedEnvironments/cae-cutover-test",
+          "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-import",
+          "image": "crcutovertestrzsrg.azurecr.io/zava-forward-importer@sha256:51b6a480bd7e89506341cb8d2fa667c0c24d86a4793f22358fa930a86f093f6f",
+          "state": "Succeeded",
+          "trigger": "Event"
+        },
+        "executions": [
+          {
+            "end": "2026-10-16T14:20:36+00:00",
+            "name": "job-cutover-test-import-tm1jmkt",
+            "start": "2026-10-16T14:20:01+00:00",
+            "status": "Succeeded"
+          }
+        ]
+      },
+      "job-cutover-test-ledger-verify": {
+        "configuration": {
+          "environment": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/managedEnvironments/cae-cutover-test",
+          "id": "/subscriptions/<subscription-id>/resourceGroups/ama/providers/Microsoft.App/jobs/job-cutover-test-ledger-verify",
+          "image": "crcutovertestrzsrg.azurecr.io/zava-forward-orchestrator@sha256:e3b290bfa2af70918ae667feab4212f2d4d4ff8c6f4bd4b01fc629ced4a099d7",
+          "state": "Succeeded",
+          "trigger": "Schedule"
+        },
+        "executions": []
+      }
+    },
+    "probe_output": {
+      "initialization": [
+        {
+          "check": "sql_private_dns",
+          "addresses": [
+            "10.40.4.25"
+          ],
+          "status": "Passed"
+        },
+        {
+          "check": "database_preflight",
+          "recognized_proof": false,
+          "status": "Passed"
+        },
+        {
+          "check": "contained_users",
+          "count": 2,
+          "status": "Passed"
+        },
+        {
+          "check": "application_sql_state",
+          "status": "Passed",
+          "cases": 1,
+          "staff": 0,
+          "marker": "ama-src-private-proof-2026-10-16",
+          "seed_available": true,
+          "identity": "initializer"
+        }
+      ],
+      "api_mi_before": [
+        {
+          "check": "sql_private_dns",
+          "addresses": [
+            "10.40.4.25"
+          ],
+          "status": "Passed"
+        },
+        {
+          "check": "database_preflight",
+          "recognized_proof": true,
+          "status": "Passed"
+        },
+        {
+          "check": "application_sql_state",
+          "status": "Passed",
+          "cases": 1,
+          "staff": 0,
+          "marker": "ama-src-private-proof-2026-10-16",
+          "seed_available": false,
+          "identity": "api"
+        }
+      ],
+      "http_before": [
+        {
+          "check": "api_private_dns",
+          "addresses": [
+            "10.40.0.184"
+          ],
+          "status": "Passed"
+        },
+        {
+          "check": "health",
+          "http_status": 200,
+          "expected": 200,
+          "status": "Passed"
+        },
+        {
+          "check": "anonymous_api_denial",
+          "http_status": 401,
+          "expected": 401,
+          "status": "Passed"
+        },
+        {
+          "check": "malformed_bearer_denial",
+          "http_status": 401,
+          "expected": 401,
+          "status": "Passed"
+        },
+        {
+          "check": "forged_principal_denial",
+          "http_status": 401,
+          "expected": 401,
+          "status": "Passed"
+        }
+      ],
+      "api_mi_after_instrument_failure": [
+        {
+          "check": "sql_private_dns",
+          "addresses": [
+            "10.40.4.25"
+          ],
+          "status": "Passed"
+        },
+        {
+          "check": "verify",
+          "status": "Failed",
+          "error_type": "RuntimeError",
+          "message": "Probe stopped; inspect private operator diagnostics, never publish credentials."
+        }
+      ],
+      "schema_metadata": [
+        {
+          "check": "schema_metadata",
+          "tables": [
+            "audit",
+            "audit_head",
+            "chat_thread",
+            "chat_message",
+            "chat_memory",
+            "chat_memory_control",
+            "assistant_tasks",
+            "assistant_allowance",
+            "assistant_attempts",
+            "assistant_events",
+            "assistant_releases",
+            "cutover_proof",
+            "meta",
+            "staff",
+            "cases",
+            "recommendations"
+          ]
+        }
+      ],
+      "api_mi_after_corrected": [
+        {
+          "check": "sql_private_dns",
+          "addresses": [
+            "10.40.4.25"
+          ],
+          "status": "Passed"
+        },
+        {
+          "check": "database_preflight",
+          "recognized_proof": true,
+          "status": "Passed"
+        },
+        {
+          "check": "application_sql_state",
+          "status": "Passed",
+          "cases": 1,
+          "staff": 0,
+          "marker": "ama-src-private-proof-2026-10-16",
+          "seed_available": false,
+          "identity": "api"
+        }
+      ],
+      "http_after": [
+        {
+          "check": "api_private_dns",
+          "addresses": [
+            "10.40.0.184"
+          ],
+          "status": "Passed"
+        },
+        {
+          "check": "health",
+          "http_status": 200,
+          "expected": 200,
+          "status": "Passed"
+        },
+        {
+          "check": "anonymous_api_denial",
+          "http_status": 401,
+          "expected": 401,
+          "status": "Passed"
+        },
+        {
+          "check": "malformed_bearer_denial",
+          "http_status": 401,
+          "expected": 401,
+          "status": "Passed"
+        },
+        {
+          "check": "forged_principal_denial",
+          "http_status": 401,
+          "expected": 401,
+          "status": "Passed"
+        }
+      ],
+      "managed_identity_http": [
+        {
+          "check": "managed_identity_http",
+          "status": "Blocked",
+          "phase": "token_acquisition",
+          "http_status": 400,
+          "entra_error_codes": []
+        }
+      ]
+    },
+    "corrected_verify_runner": {
+      "path": "infra/scripts/private-cutover-proof.py",
+      "sha256": "0560f367cf36fa7dd0e850040c55463b712b781a465d1ebd5f4e8de6406cd7e4",
+      "delivery": "Explicit job-template Python command containing tracked source; same immutable proof image and API MI, no post-isolation image rebuild",
+      "execution": "job-cutover-test-verify-8ycguks"
+    },
+    "workload_boundary": {
+      "api": "Healthy private API, SQL MI and bounded negative HTTP smoke demonstrated",
+      "agents": "Digest deployed and app provisioned; scale-to-zero skeleton, no queue-worker acceptance",
+      "orchestrator": "Digest deployed; CLI-only execution succeeded, not functional orchestration",
+      "import": "Digest deployed; --help execution succeeded, not queue/SQL import acceptance",
+      "ledger_verify": "Digest/command configured; scheduled publication not executed"
+    },
+    "final_budgets": [
+      "budget-forward-test",
+      "budget-cutover-test",
+      "budget-iot-cutover-test-rzsrg"
+    ],
+    "deletions": [],
+    "owner_checklist": "All unchecked"
+  },
+  "public_browser_344": {
+    "observed_at_utc": "2026-10-16T17:03:39.939315+00:00",
+    "refs": [
+      344,
+      143,
+      200
+    ],
+    "status": "Partial: public transport/browser redirect proved; real-user sign-in and full deployed parity Blocked",
+    "review_continuation_2026_10_16": {
+      "source_only_uuid_guard": "Requires hexadecimal UUID syntax before dependent auth/edge writes; points to python3 infra/scripts/setup-entra.py",
+      "guard_deployed": false,
+      "cli": "initialize-api-auth.py main delegates to setup-entra.py; existing linked-edge public-url coverage retained",
+      "public_reprobe_approx_utc": "2026-10-16T18:30:00Z",
+      "public_statuses": {
+        "healthz": 200,
+        "native_api_me": 401,
+        "browser_api_me_accept_json": 302,
+        "browser_app": 302
+      },
+      "redirect_host_only": "login.microsoftonline.com",
+      "api_contract": "Unmet: default redirect mode is not a route-aware split; observed API status is User-Agent-sensitive. Refs #350",
+      "private_management_recheck_approx_utc": "2026-10-16T18:32:00Z",
+      "sql": {
+        "state": "Ready",
+        "public_network_access": "Disabled"
+      },
+      "environment": {
+        "internal": true,
+        "public_network_access": "Disabled"
+      },
+      "auth_union_limit": "Full-resource PUT retains read-visible references only; omitted/write-only/redacted references cannot be reconstructed; no live credential round-trip proved",
+      "azure_writes": false,
+      "tenant_writes": false,
+      "full_acceptance": "Blocked pending authorized setup, human sign-in and remaining browser API/feature evidence. Refs #349. Refs #350"
+    },
+    "architecture": {
+      "selected": "Front Door Premium, WAF Prevention, Private Link to existing internal environment",
+      "alternative": "New external environment/API only; not selected because existing internal setting is immutable and replacement adds wiring",
+      "production_profile_acceptance": false,
+      "waf_enabled": true,
+      "waf_mode": "Prevention",
+      "origin_count": 1,
+      "origin_host_header_and_tls_name": "Fixed API FQDN",
+      "route": "HTTPS /*; no cache configuration or rewrite rules"
+    },
+    "deployments": {
+      "public-browser-344": "Succeeded",
+      "public-browser-344-browser": "Succeeded",
+      "public-browser-344-final": "Succeeded",
+      "public-browser-344-headers": "Failed: Azure disallows modification of reserved Forwarded header",
+      "public-browser-344-trusted-proxy": "Succeeded"
+    },
+    "initial_what_if": {
+      "Create": 8,
+      "Modify": 0,
+      "Delete": 0
+    },
+    "retained_new_resources": [
+      {
+        "type": "Microsoft.Cdn/profiles",
+        "name": "afd-cutover-test"
+      },
+      {
+        "type": "Microsoft.Cdn/profiles/afdEndpoints",
+        "parent": "afd-cutover-test",
+        "name": "ep-cutover-test"
+      },
+      {
+        "type": "Microsoft.Cdn/profiles/originGroups",
+        "parent": "afd-cutover-test",
+        "name": "og-api"
+      },
+      {
+        "type": "Microsoft.Cdn/profiles/originGroups/origins",
+        "parent": "afd-cutover-test/og-api",
+        "name": "api"
+      },
+      {
+        "type": "Microsoft.Cdn/profiles/afdEndpoints/routes",
+        "parent": "afd-cutover-test/ep-cutover-test",
+        "name": "route-api"
+      },
+      {
+        "type": "Microsoft.Cdn/profiles/securityPolicies",
+        "parent": "afd-cutover-test",
+        "name": "sp-waf"
+      },
+      {
+        "type": "Microsoft.Insights/diagnosticSettings",
+        "parent": "afd-cutover-test",
+        "name": "to-log-analytics"
+      },
+      {
+        "type": "Microsoft.Network/FrontDoorWebApplicationFirewallPolicies",
+        "name": "wafcutovertest"
+      },
+      {
+        "type": "Microsoft.App/managedEnvironments/privateEndpointConnections",
+        "parent": "cae-cutover-test",
+        "selector": "Sole connection for request Front Door Premium private origin for cutover-test",
+        "state": "Approved"
+      },
+      {
+        "type": "Microsoft.App/jobs",
+        "name": "job-cutover-test-public-audit"
+      }
+    ],
+    "existing_resource_changes": [
+      "ca-cutover-test-api/authConfigs/current only; preserved provider validation, exclusions, credential references and token-store setting"
+    ],
+    "deletions": [
+      {
+        "type": "Microsoft.Cdn/profiles/ruleSets",
+        "parent": "afd-cutover-test",
+        "name": "originheaders",
+        "reason": "Empty unused trial resource created by this task; header rule rejected before creation; no route association",
+        "deleted": true
+      }
+    ],
+    "pre_existing_resources_deleted": [],
+    "group_deleted": false,
+    "policy_bypass": false,
+    "tenant_mutations": false,
+    "private_data_reads": false,
+    "configuration": {
+      "observed_at_utc": "2026-10-16T17:03:39.939315+00:00",
+      "environment": {
+        "name": "cae-cutover-test",
+        "internal": true,
+        "public_network_access": "Disabled",
+        "managed_connection_states": [
+          "Approved"
+        ]
+      },
+      "sql": {
+        "name": "sql-cutover-test-rzsrg",
+        "state": "Ready",
+        "public_network_access": "Disabled",
+        "private_connection_states": [
+          "Approved"
+        ]
+      },
+      "auth": {
+        "action": "RedirectToLoginPage",
+        "forward_proxy": {
+          "convention": "Custom",
+          "customHostHeaderName": "X-Forwarded-Host",
+          "customProtoHeaderName": "X-Forwarded-Proto"
+        },
+        "excluded_paths": [
+          "/healthz",
+          "/readyz",
+          "/",
+          "/welcome.html",
+          "/style.css",
+          "/zava-logo.png",
+          "/sign-in"
+        ],
+        "valid_client_uuid": false,
+        "browser_credential_present": false,
+        "token_store_enabled": false
+      }
+    },
+    "private_link_approval": {
+      "native_put_http_status": 201,
+      "async_operation": "Succeeded",
+      "readback": "Approved",
+      "earlier_cli_exit_zero_pending_not_counted": true
+    },
+    "public_curl": {
+      "observed_at_utc": "2026-10-16T17:01:57.318954+00:00",
+      "public_url": "https://ep-cutover-test-esdrcphsarcahhde.b01.azurefd.net",
+      "curl_from_operator_vm": true,
+      "paths": {
+        "/": {
+          "status": 200,
+          "cache_control": "no-store",
+          "curl_exit": 0
+        },
+        "/welcome.html": {
+          "status": 200,
+          "cache_control": "no-store",
+          "curl_exit": 0
+        },
+        "/style.css": {
+          "status": 200,
+          "cache_control": "no-store",
+          "curl_exit": 0
+        },
+        "/zava-logo.png": {
+          "status": 200,
+          "cache_control": "no-store",
+          "curl_exit": 0
+        },
+        "/healthz": {
+          "status": 200,
+          "cache_control": "no-store",
+          "curl_exit": 0
+        },
+        "/app": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/sign-in": {
+          "status": 302,
+          "cache_control": "no-store",
+          "redirect_host": null,
+          "redirect_path": "/.auth/login/aad",
+          "curl_exit": 0
+        },
+        "/.auth/login/aad?post_login_redirect_uri=%2Fapp": {
+          "status": 302,
+          "redirect_host": "login.microsoftonline.com",
+          "redirect_path": "/<tenant>/oauth2/v2.0/authorize",
+          "callback_uses_edge": true,
+          "curl_exit": 0
+        },
+        "/api/me": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/cases": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/cases.csv": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/ranking/policy": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/ranking/snapshot": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/facets": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/stats": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/map": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/visits": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/briefing": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/funding": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/finance": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/handoffs": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/packages": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/workorders": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/checklists": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/governance": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/retention": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/time/status": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/continuity": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/audit-check": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/assistants": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/chat": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/law": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "/api/account/photo": {
+          "status": 401,
+          "curl_exit": 0
+        }
+      },
+      "historical_assets": {
+        "app.js": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "assistants.js": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "index.html": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "law.html": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "law.js": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "ops.js": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "panels.js": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "style.css": {
+          "status": 200,
+          "cache_control": "no-store",
+          "curl_exit": 0
+        },
+        "timecapture.js": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "welcome.html": {
+          "status": 200,
+          "cache_control": "no-store",
+          "curl_exit": 0
+        },
+        "zava-logo.png": {
+          "status": 200,
+          "cache_control": "no-store",
+          "curl_exit": 0
+        },
+        "vendor/LICENSE": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "vendor/leaflet.css": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "vendor/leaflet.js": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "vendor/images/layers.png": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "vendor/images/marker-icon.png": {
+          "status": 401,
+          "curl_exit": 0
+        }
+      },
+      "hostile_requests": {
+        "forged_principal": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "malformed_bearer": {
+          "status": 401,
+          "curl_exit": 0
+        },
+        "conflicting_host": {
+          "status": 421,
+          "cache_control": "no-store",
+          "curl_exit": 0
+        },
+        "forged_forwarded_host": {
+          "status": 302,
+          "redirect_host": "login.microsoftonline.com",
+          "redirect_path": "/<tenant>/oauth2/v2.0/authorize",
+          "callback_uses_edge": true,
+          "curl_exit": 0
+        },
+        "forged_forwarded": {
+          "status": 302,
+          "redirect_host": "login.microsoftonline.com",
+          "redirect_path": "/<tenant>/oauth2/v2.0/authorize",
+          "callback_uses_edge": true,
+          "curl_exit": 0
+        }
+      },
+      "real_user_browser_sign_in": {
+        "status": "Blocked",
+        "issue": 349,
+        "reason": "No valid workbench registration, credential or staff bindings"
+      },
+      "deployed_feature_acceptance": {
+        "status": "Blocked",
+        "issue": 350
+      },
+      "additional_browser_and_forwarding_probes": {
+        "browser_app": {
+          "status": 302,
+          "redirect_host": "login.microsoftonline.com",
+          "redirect_path": "/<tenant>/oauth2/v2.0/authorize",
+          "callback_uses_edge": true,
+          "curl_exit": 0
+        },
+        "browser_api": {
+          "status": 302,
+          "redirect_host": "login.microsoftonline.com",
+          "redirect_path": "/<tenant>/oauth2/v2.0/authorize",
+          "callback_uses_edge": true,
+          "curl_exit": 0
+        },
+        "forged_proto": {
+          "status": 302,
+          "redirect_host": "login.microsoftonline.com",
+          "redirect_path": "/<tenant>/oauth2/v2.0/authorize",
+          "callback_uses_edge": true,
+          "curl_exit": 0
+        },
+        "combined_forwarding": {
+          "status": 302,
+          "redirect_host": "login.microsoftonline.com",
+          "redirect_path": "/<tenant>/oauth2/v2.0/authorize",
+          "callback_uses_edge": true,
+          "curl_exit": 0
+        }
+      }
+    },
+    "earlier_observations": {
+      "initial_edge_propagation": {
+        "observed_at_utc": "2026-10-16T16:50:50.296138+00:00",
+        "all_probed_paths_status": 404,
+        "counted_as_pass": false
+      },
+      "standard_proxy_host_spoof": {
+        "observed_at_utc": "2026-10-16T16:54:57.039311+00:00",
+        "forged_forwarded_callback_uses_edge": false,
+        "correction": "Custom forwardProxy using only Front Door overwritten X-Forwarded-Host and X-Forwarded-Proto",
+        "verified_by": "Final individual, combined and repeated canonical HTTPS callback probes"
+      },
+      "custom_auth_propagation": "One combined-header result still reflected old configuration immediately after update; three repeated complete sets and final full smoke canonical after propagation"
+    },
+    "private_origin_anonymous_http": {
+      "job": "job-cutover-test-public-audit",
+      "execution": "job-cutover-test-public-audit-zqdjdqp",
+      "status": "Succeeded",
+      "paths": {
+        "/healthz": 200,
+        "/api/me": 401,
+        "/app": 401,
+        "/.auth/login/aad": 302
+      },
+      "login_redirect_host": "login.microsoftonline.com",
+      "scope": "Anonymous status and redirect host only; no login follow, Store, data or credentials"
+    },
+    "image_asset_audit": {
+      "job": "job-cutover-test-public-audit",
+      "execution": "job-cutover-test-public-audit-ud03kna",
+      "status": "Succeeded",
+      "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:111b26226cad06e229bcf1c3174877510c4c68c5a5fefc885167a2b4c821657d",
+      "scope": "Package files only; no Store, SQL, dataset, staff or credentials opened",
+      "assets": {
+        "app.js": {
+          "image_sha256": "05259cfa04efabb4c5a0007862037939b5b00adcade780fc49ecc4c00fbde11a",
+          "matches_current_src": true
+        },
+        "assistants.js": {
+          "image_sha256": "62f1f061f3309ff11d1f3a37dc78e55b4a06a922c618b922681d2ef75a7ca73b",
+          "matches_current_src": true
+        },
+        "chat.js": {
+          "image_sha256": "d1e5cd38956947e81bf223421a0047122304b747c21a2864b5ceb0c6bf71d67a",
+          "matches_current_src": true
+        },
+        "index.html": {
+          "image_sha256": "20af7a661d5428eb294bf67195aa5f85d5b1c26365c9644d1c6b22ebbb1a4fa8",
+          "matches_current_src": true
+        },
+        "law.html": {
+          "image_sha256": "2c8550ae75bcf1e31621188aa515a95da11f04fa1d6067313ae1d63ef989e212",
+          "matches_current_src": true
+        },
+        "law.js": {
+          "image_sha256": "f4e8b19102532e4c7dbb3fb008ab6dde2990751393e8797b565c192950b61fe5",
+          "matches_current_src": true
+        },
+        "ops.js": {
+          "image_sha256": "27f86e536e7b0e48ac7770773661eb43d8e794aa72db2ee613e0e95002d6ec80",
+          "matches_current_src": true
+        },
+        "panels.js": {
+          "image_sha256": "0076fdd478723dcfbddf151b354c4785a5a0dd643aca592282a0991c89386783",
+          "matches_current_src": true
+        },
+        "style.css": {
+          "image_sha256": "50b10f851ccf1f0b4de353e8e79c4da16dc9e4c68d197b89ab720eb38d3a812d",
+          "matches_current_src": true
+        },
+        "timecapture.js": {
+          "image_sha256": "bbcd8deaf9e2417189a6d7d0d81dd19337bc9e70de9522891a4d9054bf8dccdd",
+          "matches_current_src": true
+        },
+        "vendor/LICENSE": {
+          "image_sha256": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb",
+          "matches_current_src": true
+        },
+        "vendor/images/layers.png": {
+          "image_sha256": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6",
+          "matches_current_src": true
+        },
+        "vendor/images/marker-icon.png": {
+          "image_sha256": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437",
+          "matches_current_src": true
+        },
+        "vendor/leaflet.css": {
+          "image_sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+          "matches_current_src": true
+        },
+        "vendor/leaflet.js": {
+          "image_sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+          "matches_current_src": true
+        },
+        "welcome.html": {
+          "image_sha256": "c38290f27474fe2097645f8b7cdff481f95852ae39247afd642b50491a4d629a",
+          "matches_current_src": true
+        },
+        "zava-logo.png": {
+          "image_sha256": "92a6cd06c63f978ad1a2d8f8a07b2899819ebf0f6bc6f5042bd23f3adc249895",
+          "matches_current_src": true
+        }
+      }
+    },
+    "feature_audit": {
+      "historical_assets": 16,
+      "present_serving_assets": 17,
+      "capabilities": 26,
+      "matrix": "docs/architecture/mvp-to-src-parity-matrix.md",
+      "real_user_sign_in": "Blocked #349",
+      "full_deployed_feature_acceptance": "Blocked #350",
+      "browser_user_agent_api_status": 302,
+      "native_api_status": 401,
+      "api_exemption_added": false
+    },
+    "acceptance": {
+      "public_url_with_successful_browser_sign_in": "Blocked #349; public browser redirect only Passed",
+      "edge_choice_and_tradeoff": "Passed",
+      "public_health_and_native_api_denial": "Passed: 200 and 401 from operator VM",
+      "anonymous_browser_api_401": "Blocked #350: observed 302",
+      "sql_private_no_policy_bypass": "Passed for this continuation",
+      "all_features_reachable": "Blocked #349/#350; complete audit and gaps filed",
+      "honest_real_user_smoke": "Blocked, recorded"
+    },
+    "validation": {
+      "infra_unittest": {
+        "run": 123,
+        "result": "OK"
+      },
+      "api_unittest": {
+        "run": 549,
+        "skipped": 110,
+        "result": "OK"
+      },
+      "auth_loopback_unittest": {
+        "run": 31,
+        "result": "OK"
+      },
+      "cutover_parser_unittest": {
+        "run": 9,
+        "result": "OK"
+      },
+      "api_ruff_format_mypy": "Passed",
+      "initializer_mypy": "Passed",
+      "bicep_build_lint": "Passed",
+      "older_initializer_test_optional_mypy": "Pre-existing mixed-dict typing errors; not claimed Passed"
+    },
+    "owner_checklist": "All unchecked; coordinator at merge",
+    "operational_approval": "None inferred; ADR 0005 synthetic development only",
+    "implementation_sha256": {
+      "infra/public-edge-existing.bicep": "51fdbbd9a76e75264c569ca8e2231d2859cacb4c2739488fa51537b02c38b9b9",
+      "infra/modules/edge-existing-auth.bicep": "e43932c35d001cf12b0b96372b4ed7b66f0daa7d291ec46a49f8d86f32a11df0",
+      "infra/modules/edge-existing-guard.bicep": "4a789b925b0d21796f8137b07da880a7c4f3021d3a245bd2706110321924a025",
+      "infra/modules/edge.bicep": "c89cae8ce4e77513075d58577945f73259dd12f19bf4323cfbba03decd9ab072",
+      "infra/modules/containerapps.bicep": "9ccdc097f58d05e0f719830253cac1fd85b13705b83679cd0bd2f8b37d301b67",
+      "infra/scripts/initialize-api-auth.py": "b0a9bff14c0b35b44d1059b7839e87dde9f0361047b9bbd3d5eb0b9117b68541"
+    }
+  }
+}

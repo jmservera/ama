@@ -1,0 +1,28 @@
+== op 99419efe
+2026-12-03T10:09:49.28425Z | POST POST | 86.34 | True
+2026-12-03T10:09:49.9320967Z | invoke_agent employee-assistant | 85.69 | True
+2026-12-03T10:09:51.7837915Z | invoke_agent general | 80.97 | True
+2026-12-03T10:10:02.416942Z | invoke_agent quality-evidence | 17.09 | True
+2026-12-03T10:10:02.4419157Z | chat | 17.05 | True
+2026-12-03T10:10:02.4421755Z | db.transaction | 5.46 | True
+2026-12-03T10:10:07.907458Z | db.transaction | 4.43 | True
+2026-12-03T10:10:14.0587738Z | db.transaction | 5.43 | True
+2026-12-03T10:10:19.5089227Z | invoke_agent funding-evidence | 13.99 | True
+2026-12-03T10:10:19.5193544Z | chat | 13.97 | True
+2026-12-03T10:10:19.5196121Z | db.transaction | 3.98 | True
+2026-12-03T10:10:23.503623Z | db.transaction | 3.7 | True
+2026-12-03T10:10:28.30364Z | db.transaction | 5.19 | True
+== op 4b27e1de
+2026-12-03T10:11:26.3090557Z | POST POST | 45.66 | True
+2026-12-03T10:11:27.5970872Z | invoke_agent employee-assistant | 44.37 | True
+2026-12-03T10:11:35.7171192Z | invoke_agent general | 36.22 | True
+2026-12-03T10:11:40.8624925Z | invoke_agent quality-evidence | 3.75 | True
+2026-12-03T10:11:40.8851866Z | chat | 3.72 | True
+2026-12-03T10:11:40.8857137Z | db.transaction | 0.72 | True
+2026-12-03T10:11:41.6024922Z | db.transaction | 0.76 | True
+2026-12-03T10:11:44.0614281Z | db.transaction | 0.54 | True
+2026-12-03T10:11:44.6148599Z | invoke_agent funding-evidence | 3.3 | True
+2026-12-03T10:11:44.6279267Z | chat | 3.22 | True
+2026-12-03T10:11:44.6281953Z | db.transaction | 0.67 | True
+2026-12-03T10:11:45.2994241Z | db.transaction | 0.68 | True
+2026-12-03T10:11:47.077865Z | db.transaction | 0.77 | True

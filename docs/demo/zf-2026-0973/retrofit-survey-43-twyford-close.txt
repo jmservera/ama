@@ -1,0 +1,42 @@
+RETROFIT SURVEY REPORT (SYNTHETIC DEMO DOCUMENT)
+Case: ZF-2026-0973
+Survey date: 2026-09-08
+Surveyor: Daniel Hedley
+
+PROPERTY
+Address: 43 Twyford Close, Cramlington, NE23 1PH
+Type: Mid terrace house, built 1957
+Occupancy: Occupied, tenant at home during the visit
+
+PROPOSED MEASURES
+1. Boiler replacement
+2. Heating controls upgrade
+3. Loft top-up insulation
+
+FINDINGS BY MEASURE
+Boiler replacement
+* Existing gas boiler is in the kitchen, wall mounted, flue to the rear wall.
+* Gas meter and pipe route checked. Replacement in the same position is feasible.
+* Flue clearance to the neighbouring window is above 600 mm.
+
+Heating controls upgrade
+* Programmer and room thermostat present. No thermostatic radiator valves.
+* All six radiators accessible. Hallway radiator valve is seized.
+
+Loft top-up insulation
+* Loft hatch is 500 mm by 500 mm and is accessible from the landing.
+* Existing insulation depth: not recorded. The surveyor did not take a measurement.
+* Loft space is clear of storage and boarding.
+* No evidence of roof leaks seen from the landing.
+
+VENTILATION AND DAMP
+* Extractor fans in kitchen and bathroom, both working.
+* No visible damp or mould in any room inspected.
+* Trickle vents present in the front windows only.
+
+ACCESS AND RESIDENT NEEDS
+* Resident prefers morning visits and needs 48 hours notice.
+* Parking available outside the property.
+
+SURVEYOR SIGN-OFF
+Findings checked and signed by Daniel Hedley on 2026-09-08.

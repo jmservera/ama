@@ -1,0 +1,61 @@
+[
+  {
+    "created": "2026-11-29T12:11:54+00:00",
+    "health": "Healthy",
+    "n": "ca-cutover-test-demo-api--0000195",
+    "rep": 1,
+    "run": "Running",
+    "traffic": 100
+  }
+]
+[
+  {
+    "created": "2026-11-29T02:34:47+00:00",
+    "health": "Healthy",
+    "n": "ca-resident-demo--0000036",
+    "rep": 1,
+    "run": "Activating",
+    "traffic": 100
+  }
+]
+[
+  {
+    "created": "2026-11-28T11:46:10+00:00",
+    "health": "Healthy",
+    "n": "ca-cutover-test-demo-agents--0000007",
+    "rep": 0,
+    "run": "ScaledToZero",
+    "traffic": 0
+  }
+]
+job-live-simulator
+{
+  "end": null,
+  "n": "job-live-simulator-29932605",
+  "s": "Running",
+  "start": "2026-11-29T12:45:00+00:00"
+}
+job-live-receiver
+{
+  "end": null,
+  "n": "job-live-receiver-29932590",
+  "s": "Running",
+  "start": "2026-11-29T12:30:00+00:00"
+}
+job-cutover-test-demo-load
+job-cutover-test-demo-audit
+{
+  "end": "2026-11-29T02:00:59+00:00",
+  "n": "job-cutover-test-demo-audit-29931960",
+  "s": "Succeeded",
+  "start": "2026-11-29T02:00:00+00:00"
+}
+job-cutover-test-demo-orch
+{
+  "end": "2026-11-29T12:45:29+00:00",
+  "n": "job-cutover-test-demo-orch-29932605",
+  "s": "Succeeded",
+  "start": "2026-11-29T12:45:00+00:00"
+}
+crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:f4ad85cbe04bcf0f1a3ab39daccfeb358b1d67640bb59ffab6ec026ac2b88f92
+crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:f4ad85cbe04bcf0f1a3ab39daccfeb358b1d67640bb59ffab6ec026ac2b88f92

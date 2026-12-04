@@ -1,0 +1,91 @@
+{
+  "renderer": "@excalidraw/excalidraw 0.18.1",
+  "browser": "141.0.7390.37",
+  "export": "Native offline SVG and 3x PNG; source files are never overwritten.",
+  "png_scale": 3,
+  "diagrams": [
+    {
+      "stem": "fig-state-inheritance",
+      "source_sha256": "71455e57f0bf4ad84585c11c190e290fa566ed1cc22465a98db63ac11a129357",
+      "svg_sha256": "a7b042673e8a272775355e42000842f0a3a60663433f2524f6ccdf10e26741c2",
+      "png_sha256": "ef92659b9f20fa4f0ce507a82055b6c6e3a1b2eaa0cc16614a14b07e6566a925",
+      "width": 1120,
+      "height": 637.5,
+      "elements": 16,
+      "renderer": "@excalidraw/excalidraw 0.18.1",
+      "browser": "156.0.8078.4",
+      "previous_exports": [
+        {
+          "stem": "fig-state-inheritance",
+          "source_sha256": "9d34a1e672297d924379e73808fe4db9bb995821f71db1115d90a85b50fcf6b0",
+          "svg_sha256": "857f5959f07aa631415fee62716d8332510cadd7c487bc041897161bc3f2c333",
+          "png_sha256": "eb5cae30a1ad45781e2ba99bc89a1ed0bc566dd68996f4d19e497ddb61352718",
+          "width": 1120,
+          "height": 727.5,
+          "elements": 17,
+          "renderer": "@excalidraw/excalidraw 0.18.1",
+          "browser": "141.0.7390.37",
+          "png_scale": 3
+        }
+      ]
+    },
+    {
+      "stem": "fig-pilot-design",
+      "source_sha256": "d7de8ffd5c40a70cc32efc5ad88b4e960fee81a0fce8db09283afdd29a6e7237",
+      "svg_sha256": "60bc9dca2c14f38060db50bd495687582adc24567df906ff65b0aafba94d33fd",
+      "png_sha256": "24230418b41ccbe79c955ba9c115e6112bebd63fbec7e946a7dbee9fd8db93f7",
+      "width": 1095,
+      "height": 980,
+      "elements": 58
+    },
+    {
+      "stem": "fig-contract-states",
+      "source_sha256": "ddbbc5be66c011e95441e8e09c991b5bfc7b1bc4ddf3699b36ac2af0a5c9f19d",
+      "svg_sha256": "2be836a7667a68eed73f95382cad93e1a7baf869cb208905e03db03855e495f7",
+      "png_sha256": "6732c393e488de0e790918e372ab5c578add67c722e56fd13d90549d70590323",
+      "width": 1120,
+      "height": 627.5,
+      "elements": 14
+    },
+    {
+      "stem": "fig-experiment-measures",
+      "source_sha256": "43bab26fa92b2cb30b4c4424103207e953a4dec92629912677d386902269de58",
+      "svg_sha256": "7a95d5a57a4d0484dd4ff545bb1ce0bb5ed9a4b603da30d95a391a0c34182cbe",
+      "png_sha256": "bfbf7769625e8ce2fe7e56dfa9ee7570e956a99f96bd56c52771b4464cd8ff73",
+      "width": 1240,
+      "height": 960,
+      "elements": 135
+    },
+    {
+      "stem": "fig-refactoring-economics",
+      "source_sha256": "25c3d443abf83117b20d6369a1d3eb11b9246bfc00e988b2f23eb010a7575fd5",
+      "svg_sha256": "99bc176403332eb884cd35448e75abdd6795a57230e25c067f5e74ae64fe937e",
+      "png_sha256": "7449ceac5c8cfbc657a590bba76796238e76e7e91044c2192bff3e76ff602b00",
+      "width": 1240,
+      "height": 1110,
+      "elements": 73
+    },
+    {
+      "stem": "fig-runtime-boundaries",
+      "source_sha256": "60d6fe84ee15930ce2fe80b59e8d540f1372ec6c2c8a518e09a53db62182587f",
+      "svg_sha256": "90eefa122bea04e67371ff94912351c822d97c82300867c0adde30c7f76796b7",
+      "png_sha256": "f9d4a5c30cbd4617cf4f1a6ab995db678f84771e52e7091226683adeac4f5798",
+      "width": 1500,
+      "height": 1530,
+      "elements": 57,
+      "renderer": "@excalidraw/excalidraw 0.18.1",
+      "browser": "141.0.7390.37",
+      "png_scale": 3,
+      "export": "Native offline SVG and 3x PNG; Arial text and arrows remain editable in the source.",
+      "generator": "anc/runtime_boundaries.mjs",
+      "source_qualification": {
+        "repository": "jmservera/ama-thought-mve",
+        "commit": "b7973e200a6edbb1d19355badae3b7e03a066b09",
+        "basis": "Owner-provided conceptual flow at this pin; source verification delegated separately.",
+        "observed_execution": false,
+        "private_data_accessed": false
+      },
+      "caption": "Conceptual, source-described development and post-run evaluation boundaries. Host-side AI transport remains outside isolated execution; development uses writable state-replay workspaces, while replay uses a read-only snapshot and the remote blind judge has no tools or repository access. Replay paths are not observed experiment execution."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+invoke ZF-2025-0032 202 {"attempts": 1, "capability": "quality-evidence", "case_id": "ZF-2025-0032", "claim_binding": "f791a2491241ce1924734351618c998018ee85493548c8eb6608e070148cf149", "claim_epoch": 1, "continuity_epoch": 1, "created_at": 1795959074.299, "dispatch": {"as_of": 1795959086.409, "fence": 1, "trigger": "reque
+{"t": "13:43:05Z", "tokens": 4189, "fallback": 770, "new": []}
+{"t": "13:45:08Z", "tokens": 4189, "fallback": 770, "new": []}
+{"t": "13:47:08Z", "tokens": 4189, "fallback": 770, "new": []}
+{"t": "13:49:06Z", "tokens": 4189, "fallback": 767, "new": []}
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: write EPIPE
+    at afterWriteDispatched (node:internal/stream_base_commons:138:10)
+    at writeGeneric (node:internal/stream_base_commons:126:10)
+    at Socket._writeGeneric (node:net:1324:11)
+    at Socket._write (node:net:1336:8)
+    at writeOrBuffer (node:internal/streams/writable:574:12)
+    at _write (node:internal/streams/writable:503:10)
+    at Writable.write (node:internal/streams/writable:512:10)
+    at PipeTransport.send (/home/azureuser/.local/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:36134:25)
+    at dispatcherConnection.onmessage (/home/azureuser/.local/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:72062:59)
+    at DispatcherConnection.sendEvent (/home/azureuser/.local/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:20047:14)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v24.22.1

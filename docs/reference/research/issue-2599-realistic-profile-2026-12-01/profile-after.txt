@@ -1,0 +1,18 @@
+tasks=50 cases=46 bytes=412203 wall=0.472s statements=51
+Counter({'funding-evidence': 18, 'assessment-preparation': 18, 'quality-evidence': 11, 'works-resident-coordination': 3})
+         6586637 function calls (6272416 primitive calls) in 1.751 seconds
+        1    0.001    0.001    1.751    1.751 assistants.py:2696(_listing)
+      192    0.066    0.000    1.130    0.006 projection.py:433(withheld_case_values)
+   111784    0.143    0.000    0.827    0.000 projection.py:329(normalize_visibility_text)
+       46    0.020    0.000    0.796    0.017 projection.py:515(withheld_scope_values)
+165486/476    0.184    0.000    0.347    0.001 projection.py:388(_collect_case_strings)
+         6586637 function calls (6272416 primitive calls) in 1.751 seconds
+  1703755    0.278    0.000    0.420    0.000 projection.py:333(<genexpr>)
+165486/476    0.184    0.000    0.347    0.001 projection.py:388(_collect_case_strings)
+   111784    0.143    0.000    0.827    0.000 projection.py:329(normalize_visibility_text)
+      192    0.066    0.000    1.130    0.006 projection.py:433(withheld_case_values)
+   165486    0.056    0.000    0.081    0.000 projection.py:376(_skip_ai_generated_path)
+    46030    0.020    0.000    0.038    0.000 projection.py:427(_is_plain_iso_date)
+       46    0.020    0.000    0.796    0.017 projection.py:515(withheld_scope_values)
+    47919    0.020    0.000    0.049    0.000 projection.py:415(_is_high_sensitivity_path)
+     1068    0.018    0.000    0.048    0.000 projection.py:570(contains_withheld_value)

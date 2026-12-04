@@ -1,0 +1,56 @@
+%% Zava Forward runtime agents, task helpers, grounding and information sources.
+%% Names come from src/core chat_routing.py AGENT_NAMES, assistants.py REGISTRY and ai_registry.py.
+%% Rendered on main page 15 (S13) as editable native PowerPoint shapes.
+flowchart LR
+  subgraph SRC["Information sources"]
+    LAW[("Law store<br/>16 sources, 1,313 provisions<br/>Azure SQL + saved copies in Blob")]
+    CASE[("Case information<br/>SQL case records, role-scoped")]
+    DOCS[("Documents<br/>uploads in Blob")]
+    DM{{"Decision model<br/>Microsoft Decision 1.1"}}
+  end
+
+  subgraph ENTRY["Entry points"]
+    EMP["Employee assistant<br/>skill choice or keyword routing"]
+    RES["Resident assistant<br/>own record only"]
+  end
+
+  subgraph AGENTS["Five specialist agents, plus a General agent fallback"]
+    STK["Stock prioritisation agent"]
+    ASM["Assessment preparation agent"]
+    FND["Funding evidence agent"]
+    WRK["Works and resident coordination agent"]
+    QLT["Quality evidence agent"]
+  end
+
+  subgraph HELP["Task helpers (subagents)"]
+    PRI["Priority suggestion"]
+    RDD["Read with AI"]
+    GAP["Check Documents for Gaps"]
+    FDR["Draft application with AI"]
+    BRF["Briefing, message, summary"]
+    QES["Quality evidence suggestion"]
+  end
+
+  TEL[("Telemetry<br/>OpenTelemetry spans to Foundry<br/>calls, tokens, outcome")]
+  HUMAN["Named human decisions<br/>consent, sign-off, funding, acceptance"]
+
+  EMP --> STK & ASM & FND & WRK & QLT
+  STK --> PRI
+  ASM --> RDD & GAP
+  FND --> FDR
+  WRK --> BRF
+  QLT --> QES
+
+  LAW -. "cited official provisions" .-> AGENTS
+  LAW -. "reference citations" .-> EMP
+  CASE --> AGENTS
+  CASE --> RES
+  DOCS --> RDD
+  DOCS --> GAP
+  DM --> GAP
+
+  AGENTS -. "spans" .-> TEL
+  HELP -. "spans" .-> TEL
+  RES -. "spans" .-> TEL
+  AGENTS --> HUMAN
+  HELP --> HUMAN

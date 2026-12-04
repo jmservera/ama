@@ -1,0 +1,43 @@
+== ca-cutover-test-demo-api
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+{
+  "fqdn": "ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io",
+  "hard": "enforced",
+  "img": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:f4ad85cbe04bcf0f1a3ab39daccfeb358b1d67640bb59ffab6ec026ac2b88f92",
+  "latest": "ca-cutover-test-demo-api--0000195",
+  "min": 0,
+  "mode": "Single",
+  "ready": "ca-cutover-test-demo-api--0000195"
+}
+== ca-resident-demo
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+{
+  "fqdn": "ca-resident-demo.happyriver-ace49996.uksouth.azurecontainerapps.io",
+  "hard": "enforced",
+  "img": "crcutovertestrzsrg.azurecr.io/zava-resident-demo@sha256:bfb36e5475ef71864f8699027bf5affd8c8eda3c461109c2f966cca95dbd714a",
+  "latest": "ca-resident-demo--0000036",
+  "min": 0,
+  "mode": "Single",
+  "ready": "ca-resident-demo--0000036"
+}
+== ca-cutover-test-demo-agents
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+{
+  "fqdn": null,
+  "hard": "enforced",
+  "img": "crcutovertestrzsrg.azurecr.io/zava-forward-agents@sha256:59ea12f41b7ce30cbe36488b16d6dc61d08c30558dfb683cf1b2ac430a41c695",
+  "latest": "ca-cutover-test-demo-agents--0000007",
+  "min": 0,
+  "mode": "Single",
+  "ready": "ca-cutover-test-demo-agents--0000007"
+}
+ca-cutover-test-demo-api
+ca-resident-demo
+ca-cutover-test-demo-agents
+job-cutover-test-demo-load	enforced
+job-cutover-test-demo-audit	enforced
+job-cutover-test-demo-orch	enforced
+job-live-simulator	enforced
+job-live-receiver	enforced
+job-184-bodyscan	None
+job-tmp-2244r26-long	None

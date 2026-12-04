@@ -1,0 +1,25 @@
+Demo preflight, resource group ama, 2026-11-30T22:39:35Z
+
+| Check | Result | Detail |
+| --- | --- | --- |
+| revisions ca-cutover-test-demo-api | PASS | ca-cutover-test-demo-api--0000266 Healthy/Running 100% |
+| health ca-cutover-test-demo-api | PASS | GET /healthz 200 |
+| revisions ca-resident-demo | PASS | ca-resident-demo--0000039 Healthy/RunningAtMaxScale 100% |
+| health ca-resident-demo | PASS | GET /healthz 200 |
+| deployment ca-cutover-test-demo-api | PASS | commit tag 25d1bd3b4; ZF_CONTAINER_HARDENING=enforced |
+| deployment ca-resident-demo | PASS | commit tag 8ab218340; ZF_CONTAINER_HARDENING=enforced |
+| deployment ca-cutover-test-demo-agents | PASS | digest efcfc78b5ce7; ZF_CONTAINER_HARDENING=enforced |
+| deployment job-cutover-test-demo-load | PASS | digest 51b6a480bd7e; ZF_CONTAINER_HARDENING=enforced |
+| deployment job-cutover-test-demo-audit | PASS | digest e3b290bfa2af; ZF_CONTAINER_HARDENING=enforced |
+| deployment job-cutover-test-demo-orch | PASS | digest e3b290bfa2af; ZF_CONTAINER_HARDENING=enforced |
+| deployment job-live-simulator | FAIL | digest none; ZF_CONTAINER_HARDENING=enforced |
+| deployment job-live-receiver | PASS | digest 7c8be4cb6a76; ZF_CONTAINER_HARDENING=enforced |
+| job job-cutover-test-demo-load | UNAVAILABLE | no executions |
+| job job-cutover-test-demo-audit | PASS | latest Succeeded at 2026-11-30T02:00:00+00:00 |
+| job job-cutover-test-demo-orch | PASS | latest Succeeded at 2026-11-30T22:35:00+00:00 |
+| job job-live-simulator | FAIL | latest Failed at 2026-11-30T22:37:00+00:00 |
+| job job-live-receiver | PASS | latest Running at 2026-11-30T22:30:00+00:00 |
+| build commit ca-cutover-test-demo-api | FAIL | commit=unknown: image built without ZF_BUILD_COMMIT |
+| cohort and consent counts | UNAVAILABLE | SQL not reachable (ProgrammingError) |
+
+Summary: 14 pass, 3 fail, 2 unavailable.
