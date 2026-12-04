@@ -16346,4 +16346,7 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 ## [2026-12-04] add | Issue 2781 live re-proof
 
 * Added [issue 2781 live note](./research/issue-2781-live-2026-12-04.md): per-criterion table, live gap check finding on ZF-2025-0031 and the check row that detects it.
+## [2026-12-04] add | Issue 2741 live round 7
+
+* Added [issue 2741 round 7 note](./research/issue-2741-live-r7-2026-12-04.md): live re-probe, two briefing fixes and a per-criterion table.
 * Updated the index.

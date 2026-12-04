@@ -170,6 +170,24 @@ class TasksMixin:
         self.assertEqual((partial["case_refs"], partial["unresolved"]), (["ZF-1"], ["ZF-1, ZF-9"]))
         self.assertEqual(partial["citation_basis"], "none")
 
+    def test_briefing_items_do_not_flag_a_negated_safety_claim(self):
+        facts = [dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=0)]
+        items, _ = ai_tasks.briefing_items(
+            [
+                dict(text="1 High Street has no open safety issues.", citations=[], unresolved=["ZF-1"]),
+                dict(text="1 High Street has an open safety issue.", citations=[], unresolved=["ZF-1"]),
+            ],
+            facts,
+        )
+        negated, asserted = items
+        self.assertEqual(negated["unresolved"], [])
+        self.assertEqual(asserted["unresolved"], ["safety issue is not open on the cases named here"])
+
+    def test_split_case_markers_lists_each_case_id_once(self):
+        ids = {"ZF-1": [], "ZF-2": []}
+        self.assertEqual(ai_tasks.split_case_markers(["ZF-1, ZF-2", "ZF-2"], ids), ["ZF-1", "ZF-2"])
+        self.assertEqual(ai_tasks.split_case_markers(["ZF-1, ZF-9"], ids), ["ZF-1, ZF-9"])
+
     def test_statement_references_preserve_valid_unresolved_and_dropped_output(self):
         sources = {"ZF-1": ["Stage: Survey booked"]}
         raw = (
