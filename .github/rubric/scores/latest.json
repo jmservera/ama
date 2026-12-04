@@ -2,19 +2,19 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-04T08:44:35+00:00",
-  "commit": "25c9c5d6512ed7f6637aa9296ca96b488cb02cb0",
+  "scored_at": "2026-12-04T10:58:59+00:00",
+  "commit": "96ddf2a9bc4a2ba49f3df04d6224a8fa4de925a1",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47299008465",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47319061213",
   "fingerprints": {
-    "brd": "3f80d31c53d26b6d20a04e976e63c14fd6e36a89548132cd6349e4641fbb87d5",
-    "prd": "9c48d869bb068b67d28a97382f626f3418c1e6a3e6bd132c9813bdd7e1fbe68d",
+    "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
+    "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "1c05d43254435d51db7bb9046629d568d64f55b26fc79c1b4f66c9d6adfe8d0e",
-    "infrastructure": "c26b214b178d04740069a278a7c262ce37aa1d3ef87aa6ab7d9357cced9c52f9",
-    "capstone-deck": "250390c9b7f74aaca75c2a9921137c941cadc9fe8f655b81de5f4e2d072ac254",
-    "pitch": "86168bf344be151fbba6b72979d7d4fbe0df0424254501330d529339a15ecb21",
-    "thought-leadership": "da54e71e43187ca189eb8fb53f2b9faf1ed42ebec557f2a4c8b5ed8b9d4bdd6b"
+    "solution-code": "111b275e66c72157accf90ab4625684ed66313f3b13c7ffe2d64d569024ec2d5",
+    "infrastructure": "53899ce4b3483aff665fb5e5f2458d2c2b0640cb060283ff5e1ce734d1e4a52b",
+    "capstone-deck": "1e6f36fe6917bfc5a99fdfc359f9cbc7ab516f1e77dd9d2db4dbd5e5631d278f",
+    "pitch": "136e638c26159ea01493bfbc7f49d3e8822707bfc6f0e7edc71b4940f43feaf0",
+    "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
   },
   "total": 86,
   "sections": {
@@ -126,7 +126,7 @@
         "docs/capstone/deck/zava-forward.pptx",
         "docs/capstone/pitch/README.md:14-18"
       ],
-      "rationale": "Deck exists and capstone documentation is substantive and cross-linked, including the new panel orientation page; thought-leadership framing present but live delivery unproven. This push adds an operational evidence doc (2026-12-04-issue-2201-live-receiver-hang.md) consistent with the existing d..."
+      "rationale": "Deck exists and capstone documentation is substantive and cross-linked, including the new panel orientation page; thought-leadership framing present but live delivery unproven. This push adds an operational evidence doc consistent with the existing docs trend; link-path cleanup only."
     },
     "B7": {
       "score": 5,
@@ -148,7 +148,7 @@
         "docs/capstone/pitch/panel-orientation.md:84-90",
         "docs/capstone/demo/runbook.md:86-88"
       ],
-      "rationale": "New panel-conversation guidance scripts clarifying questions, bridging and honest validated/unvalidated framing, directly addressing C2. Prepared, not demonstrated live. Raised from baseline 2 to 3."
+      "rationale": "New panel-conversation guidance scripts clarifying questions, bridging and honest validated/unvalidated framing, directly addressing C2. Prepared, not demonstrated live. Raised from baseline 2 to 3 in a prior run; unchanged this run."
     },
     "C3": {
       "score": 5,
@@ -174,7 +174,7 @@
     "D3": {
       "score": 3,
       "evidence": [],
-      "rationale": "Area previously flagged as weaker; thought-leadership change this run is a minor README addition (alphaXiv/LinkedIn mentions), not new evidence for this criterion. Baseline unchanged."
+      "rationale": "Area previously flagged as weaker; this run's thought-leadership-directory change is a tracking-retirement link/path cleanup (critique.md/review.md removed, content preserved under reports/2026-12-04), not new dissemination evidence. Baseline unchanged."
     }
   }
 }
