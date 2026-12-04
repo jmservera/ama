@@ -6,10 +6,11 @@ ms.date: 2026-12-04
 
 ## Source Authority
 
-The current source is schema 3 with 65 slide records. It restores B28 to the
-reproducible builder. The order of the records in `slides.json` is the physical
+The current source is schema 3 with 66 slide records. The order of the
+records in `slides.json` is the physical
 order of the deck: the pitch route first (pages 1-30), then additional content
-(pages 31-33), the question index and the appendix. `presentation_route` holds
+(pages 31-33), the Q&A holding slide (page 34), the question index (page 35)
+and the appendix (pages 36-66). `presentation_route` holds
 the 27 spoken steps for a 40-minute interview: about 21:30 of content including
 the demo, a 0:30 buffer and 18:00 for questions. `sections` names the PowerPoint
 sections. The pitch is not a custom show; pressing F5 plays every slide in
@@ -24,10 +25,10 @@ provenance, but the builder strips them (`notes_clock_revision`) and writes one
 `PITCH CLOCK` line per note, so the deck carries a single clock. Spoken lines in
 notes use GBP; protected USD workings stay as dated source units.
 
-All original action destinations stay fixed, but physical page numbers now
-follow the order of the manifest: the builder maps every page reference in
-notes, the index numbers on the question index and the visible topic and index
-labels from that order. B28 is appended at page 61 using baseline part 54; it has its own slide/notes relationships,
+All original action destinations stay fixed. The builder maps baseline note
+references and visible baseline index and topic labels to the current
+physical order. Update authored physical references and the asset catalog
+when pages move. B28 uses baseline part 54 and appears on page 63, with its own slide/notes relationships,
 count/title metadata and copied fixed navigation. It sits after the question
 index and the answers B01-B27 but is not a new clickable entry on the dense legacy QX index.
 Use its direct page number or the custom show. Do not edit the generated PPTX
@@ -40,8 +41,9 @@ rebuilds the PowerPoint sections from `sections` (each entry names the first
 part of its section). A record gives `baseline_number` 54 (native
 frame) or 28 (a text copy of the options page) and may list `drop_ids` to remove
 template shapes and `index_links` to link text rows to pages. The spoken
-new pages (6, 7, 16, 23, 28 and 29) carry no navigation chips; the appendix pages 63, 64 and 65 keep
-only the return and index chips. To move or add a page, reorder or add a record,
+new pages (6, 7, 16, 23, 28 and 29) carry no navigation chips. Part 66 is the
+unspoken Q&A holding slide and links to the question index. Appendix pages
+64-66 keep only the return and index chips. To move or add a page, reorder or add a record,
 update `presentation_route` and `sections`, and rebuild: the guards check each
 added page's position and section against the manifest.
 
@@ -78,7 +80,7 @@ changes through this authoring update.
 | [Official product icons](./assets/official/README.md) | Fabric and Power BI source SVGs, native PNG derivatives, permitted-use guidance and archive provenance |
 | [DT resident journey](./diagrams/discovery-journey/text-equivalent.md) | Editable Excalidraw, same-geometry SVG/PNG, deterministic generator and provision-linked method/pain/gain/decision trace |
 | [Runtime agent graph](./diagrams/agents/text-equivalent.md) | Mermaid source and text equivalent for the five agents, task helpers, law store grounding and information sources drawn as native shapes on main page 15 |
-| [Application and Azure architecture views](./diagrams/architecture/text-equivalent.md) | Original CxO Excalidraw for main page 13; full deployment frame on new main page 14; complete Bicep-grounded Azure source plus core frame for B10/page 44; native renders, generator, icon rights and explicit trust/acceptance limits |
+| [Application and Azure architecture views](./diagrams/architecture/text-equivalent.md) | Original CxO Excalidraw for main page 13; full deployment frame on main page 14; complete Bicep-grounded Azure source plus core frame for B10/page 45; native renders, generator, icon rights and explicit trust/acceptance limits |
 | [Invoke-Capstone.ps1](../../../tools/capstone/Invoke-Capstone.ps1) | Current ExportSource, Build, Verify and native Render entry point |
 | [Native shape helper](../../../tools/cowork-native-recovery/Invoke-StoryReview.ps1) | Existing XML/native-shape functions used by the current builder; its historical standalone workflow is not the current build command |
 | [validation.json](./validation.json) | Compact delivery/verification receipt, not another build input |
@@ -167,7 +169,8 @@ template. Existing parts 1-54 keep their names, IDs, actions and destinations;
 new part 55 uses template 12. Schema 3 additionally supports only the declared native B28 appendix and the
 validated pitch route, not arbitrary templates or a new baseline pin.
 
-The pitch is pages 1-30 in speaking order, pages 31-33 are additional content, QX is page 34, B01-B27 are pages 35-61 and B28 is page 62.
+In the current deck, pages 1-30 are the pitch, pages 31-33 are additional
+content, QA is page 34 and QX is page 35. B01-B31 are pages 36-66.
 Original pages 15-59 keep their codes; later insertions move their physical positions, which the builder maps.
 The native product section includes the new slide. Original `TIMING` lines
 remain source provenance; `CURRENT ROUTE TIMING` adds the operative 45-second
@@ -272,11 +275,10 @@ Use the existing native Build/Verify and Linux preview route, inspect pages
 receipt together. The receipt records current checks, not inherited metrics
 or acceptance from earlier reviews. Native PowerPoint and direct keyboard/
 assistive-technology acceptance remain unperformed unless separately evidenced.
-That 16 November revision preserved 55 slides and 108 jumps. The current
-schema adds B28 and pages 5-65 without moving those destinations: 65 slides
-and 120 actions, including the three copied B28 actions, the two return and
-index actions on each of pages 63, 64 and 65 and the three index links on page 34. Preserve the immutable baseline
-and all six protected financial records.
+That 16 November revision preserved 55 slides and 108 jumps. The 65-page
+panel revision had 120 actions. The Q&A holding slide adds one action to
+open the index on page 35; the existing links still target the same slides.
+Preserve the immutable baseline and all six protected financial records.
 
 The 16 November rebuild also repairs six stale architecture SVG/native catalog
 pins left after the 13 November metadata refresh (commit `1ccfae43`). Current

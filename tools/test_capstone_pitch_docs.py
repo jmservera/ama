@@ -153,9 +153,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertEqual(steps, pitch[: len(steps)])
         last = max(i for i, code in enumerate(order) if code == steps[-1])
         self.assertEqual("S23", order[last])
-        self.assertEqual(["S03", "S18", "S20"], order[last + 1 : last + 4])
+        self.assertEqual(["S03", "S18", "S20", "QA"], order[last + 1 : last + 5])
         qx = order.index("QX")
-        self.assertEqual(last + 4, qx)
+        self.assertEqual(last + 5, qx)
         self.assertEqual([f"B{n:02d}" for n in range(1, 29)], order[qx + 1 : qx + 29])
         self.assertEqual(["B30", "B31"], order[-2:])
         self.assertEqual(
@@ -203,8 +203,12 @@ class CapstonePitchDocsTest(unittest.TestCase):
         self.assertNotIn("Kevin", people)
         runbook = (CAPSTONE / "demo/runbook.md").read_text(encoding="utf-8")
         hook = re.search(r"(?ms)^## Executive Hook\n(.*?)(?=^## |\Z)", runbook).group(1)
-        for line in (asks[0], asks[1], asks[2], asks[4]):
+        for line in (asks[0], asks[1], asks[4]):
             self.assertIn(line.replace("\u2019", "'").replace("What's", "What is"), hook.replace("\u2019", "'"))
+        close = next(line for line in hook.splitlines() if line.startswith("| 01:25-01:50"))
+        show, say = close.split(" | SAY: ", 1)
+        self.assertIn("recorded deadline or say it hasn't been set", show)
+        self.assertLessEqual(len(say.strip(" |").split()), 35)
         self.assertIn("What does Awaab's Law require for damp and mould?", hook)
         self.assertIn("Readings stay withheld until the save succeeds; that is the control working.", runbook)
         self.assertIn("ZF-2025-0029", runbook.split("### Optional second wow", 1)[1].split("###", 1)[0])
@@ -681,7 +685,19 @@ class CapstonePitchDocsTest(unittest.TestCase):
             names = [s.attrib["name"] for s in presentation.iter() if s.tag.endswith("}section")]
             self.assertEqual([s["name"] for s in manifest["sections"]], names)
             self.assertEqual(
-                65, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
+                66, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
+            )
+            self.assertNotIn("QA", [step["code"] for step in manifest["presentation_route"]["steps"]])
+            qa_part = slides["QA"]
+            qa = ET.fromstring(archive.read(f"ppt/slides/slide{qa_part}.xml"))
+            self.assertEqual(
+                ["ZAVA FORWARD", "Thank you", "Q&A", "Question index (page 35)"],
+                [node.text for node in qa.iter() if node.tag.endswith("}t")],
+            )
+            qa_rels = ET.fromstring(archive.read(f"ppt/slides/_rels/slide{qa_part}.xml.rels"))
+            self.assertEqual(
+                [f"slide{slides['QX']}.xml"],
+                [rel.attrib["Target"] for rel in qa_rels if rel.attrib["Id"] == "rIdJumpquestion-index"],
             )
             notes = archive.read("ppt/notesSlides/notesSlide56.xml").decode()
             self.assertIn("COST DERIVATION:", notes)

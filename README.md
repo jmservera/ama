@@ -15,6 +15,38 @@ the Zava Forward retrofit programme at Zava North Homes.
 > documents treat Zava North Homes as the case organisation so the scenario
 > can be analysed consistently and presented credibly.
 
+## Run and Deploy Zava Forward
+
+For a local demo, activate a Python 3.12 or newer virtual environment and run
+these commands from the repository root:
+
+```bash
+python3 -m pip install -e src/core -e src/agents -e src/api
+python3 support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py --seed 20260901
+python3 -m zava_forward.api
+```
+
+Open [the local workbench](http://127.0.0.1:8088) and sign in with a staff
+account from the synthetic dataset and the password printed at startup.
+The [local API guide](./src/api/README.md#run-it-locally) covers configuration
+and data handling. Keep the local data file private and the service on
+loopback.
+
+* Azure demo: Follow the [setup sequence](./infra/README.md#reproducible-from-empty-deployment-sequence)
+  for Azure prerequisites, private parameters, image publishing, Entra sign-in
+  and synthetic fixtures. Use the
+  [deployment script](./infra/scripts/deploy.py): review the what-if before an
+  authorized apply. The [demo environment runbook](./infra/demo-single-environment-runbook.md)
+  covers the single-environment profile; the [presenter runbook](./docs/capstone/demo/runbook.md)
+  covers sign-in, preflight and fallback routes.
+* Production planning: Start with the
+  [deployment profile and release gates](./infra/README.md#deployment-profile)
+  and the [production parameter template](./infra/parameters/prod.bicepparam),
+  which needs approved environment-specific inputs. The
+  [release workflow](./.github/workflows/src-deploy.yml) targets existing dev,
+  test and pilot environments only. The demonstrator is not production
+  accepted; see the [pilot-readiness decisions](./docs/adrs/0002-pilot-readiness-architecture.md).
+
 ## Core Documents
 
 * [Project Knowledge Base](./docs/reference/README.md), the index for all

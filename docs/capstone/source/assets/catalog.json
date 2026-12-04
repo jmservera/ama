@@ -31,7 +31,7 @@
       "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
       "source_frame": "core",
       "slides": [
-        44
+        45
       ],
       "derivation": "Local Excalidraw CLI 0.3.0 native core-frame PNG, existing Chromium, scale 1.5, no account/upload. Selected core with directions to main13 deployment and full-size editable detail.",
       "provenance": "Original reference-style drawing grounded in Bicep and a bounded architecture review. PaaS/private-endpoint boundaries, conditional paths, separate resident processing and unproved live/compliance acceptance remain distinct."

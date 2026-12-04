@@ -1,15 +1,15 @@
 {
   "source_as_of": "2026-12-04",
   "status": "local-package-and-native-pdf-verified",
-  "revision": "4 December panel delivery: legal wording, two-group pilot measures, baseline evaluation evidence, cost clarification, presenter copy and count-free manual demo route; 65 pages.",
+  "revision": "4 December panel delivery: manual demo preview and shorter close, qualified tuning evidence, and a Q&A holding slide before the question index; 66 pages.",
   "status_limit": "Prepared, not rehearsed or human-accepted. Native PDF, changed-page text measurements and internal destinations verified. No new live model call, deployment or environment change. The demo uses the manual checklist after the 4 December gap-check mismatch. Confirm a matched law-chat/Foundry turn before including it. Slot and pilot approval remain open.",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
-    "slides": 65,
-    "nonempty_notes": 65,
-    "navigation_actions": 120,
-    "package_members": 352,
+    "slides": 66,
+    "nonempty_notes": 66,
+    "navigation_actions": 121,
+    "package_members": 356,
     "baseline_members": 292,
     "added_media_parts": [
       "ppt/media/icon-assessment.png",
@@ -41,6 +41,7 @@
       "ppt/notesSlides/_rels/notesSlide63.xml.rels",
       "ppt/notesSlides/_rels/notesSlide64.xml.rels",
       "ppt/notesSlides/_rels/notesSlide65.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide66.xml.rels",
       "ppt/notesSlides/notesSlide55.xml",
       "ppt/notesSlides/notesSlide56.xml",
       "ppt/notesSlides/notesSlide57.xml",
@@ -52,6 +53,7 @@
       "ppt/notesSlides/notesSlide63.xml",
       "ppt/notesSlides/notesSlide64.xml",
       "ppt/notesSlides/notesSlide65.xml",
+      "ppt/notesSlides/notesSlide66.xml",
       "ppt/slides/_rels/slide55.xml.rels",
       "ppt/slides/_rels/slide56.xml.rels",
       "ppt/slides/_rels/slide57.xml.rels",
@@ -63,6 +65,7 @@
       "ppt/slides/_rels/slide63.xml.rels",
       "ppt/slides/_rels/slide64.xml.rels",
       "ppt/slides/_rels/slide65.xml.rels",
+      "ppt/slides/_rels/slide66.xml.rels",
       "ppt/slides/slide55.xml",
       "ppt/slides/slide56.xml",
       "ppt/slides/slide57.xml",
@@ -73,7 +76,8 @@
       "ppt/slides/slide62.xml",
       "ppt/slides/slide63.xml",
       "ppt/slides/slide64.xml",
-      "ppt/slides/slide65.xml"
+      "ppt/slides/slide65.xml",
+      "ppt/slides/slide66.xml"
     ],
     "changed_members": [
       "[Content_Types].xml",
@@ -106,6 +110,7 @@
       "ppt/notesSlides/_rels/notesSlide63.xml.rels",
       "ppt/notesSlides/_rels/notesSlide64.xml.rels",
       "ppt/notesSlides/_rels/notesSlide65.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide66.xml.rels",
       "ppt/notesSlides/notesSlide1.xml",
       "ppt/notesSlides/notesSlide10.xml",
       "ppt/notesSlides/notesSlide11.xml",
@@ -168,6 +173,7 @@
       "ppt/notesSlides/notesSlide63.xml",
       "ppt/notesSlides/notesSlide64.xml",
       "ppt/notesSlides/notesSlide65.xml",
+      "ppt/notesSlides/notesSlide66.xml",
       "ppt/notesSlides/notesSlide7.xml",
       "ppt/notesSlides/notesSlide8.xml",
       "ppt/notesSlides/notesSlide9.xml",
@@ -189,6 +195,7 @@
       "ppt/slides/_rels/slide63.xml.rels",
       "ppt/slides/_rels/slide64.xml.rels",
       "ppt/slides/_rels/slide65.xml.rels",
+      "ppt/slides/_rels/slide66.xml.rels",
       "ppt/slides/slide1.xml",
       "ppt/slides/slide10.xml",
       "ppt/slides/slide11.xml",
@@ -251,6 +258,7 @@
       "ppt/slides/slide63.xml",
       "ppt/slides/slide64.xml",
       "ppt/slides/slide65.xml",
+      "ppt/slides/slide66.xml",
       "ppt/slides/slide7.xml",
       "ppt/slides/slide8.xml",
       "ppt/slides/slide9.xml"
@@ -298,7 +306,7 @@
           "code": "S26",
           "seconds": 60,
           "say": "Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. Staffing alone may remove the bottleneck more directly, so we test that comparison first. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place.",
-          "action": "Depth on request: If a technical panellist wants the alternatives, open page 35 (bounded AI against workflow and rules) or page 36 (integrate or replace the housing system), then return to this page."
+          "action": "Depth on request: If a technical panellist wants the alternatives, open page 36 (bounded AI against workflow and rules) or page 37 (integrate or replace the housing system), then return to this page."
         },
         {
           "code": "S07",
@@ -314,7 +322,7 @@
           "code": "S10",
           "seconds": 45,
           "say": "Before building, we stress-tested the economics with twenty what-if scenarios. A historical housing-association benchmark of 6,082 pounds a home puts works for 15,600 homes at about 95 million pounds. The conditional grant, half the benchmark per home, is about 47 million. That assumes every home and cost is eligible and every claim succeeds. An award is not cash, and the fictional 20,000-pound package stays separate.",
-          "action": "Depth on request: For the per-home case and cash exposure, open page 43; for whether delivery doubles, open page 42."
+          "action": "Depth on request: For the per-home case and cash exposure, open page 44; for whether delivery doubles, open page 43."
         },
         {
           "code": "S06",
@@ -331,31 +339,31 @@
           "code": "S11",
           "seconds": 70,
           "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. We chose Container Apps over AKS: it runs the HTTP service and bounded workers without operating Kubernetes, and AKS needs a measured networking or scheduling reason. SQL keeps case state transactional and auditable; Fabric and Power BI are a later comparison. Sixty thousand homes is the case scale, not a concurrency result, so load testing is still to do. If a home's sensor data is too thin, too old or declined, we ignore it and staff review by hand.",
-          "action": "Depth on request: For the full application architecture, open page 44; for why Container Apps and SQL rather than AKS or a data platform, stay here and use the notes."
+          "action": "Depth on request: For the full application architecture, open page 45; for why Container Apps and SQL rather than AKS or a data platform, stay here and use the notes."
         },
         {
           "code": "S11A",
           "seconds": 35,
           "say": "Sensors enter validated SQL history through the receiving chain. For real data our proposed boundary is UK application, storage and Standard-model inference. This drawing also includes Global and Sweden options, so it does not prove a UK-only deployment. Identity, provider access and backups need separate review, and Legal and the Data Protection Officer must approve real-data processing.",
-          "action": "Depth on request: For the UK data boundary and migration options, open page 56."
+          "action": "Depth on request: For the UK data boundary and migration options, open page 57."
         },
         {
           "code": "S13",
           "seconds": 55,
           "say": "Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works.",
-          "action": "Depth on request: For where rules, the decision model and generation each fit, open page 38; for whether this is really agentic, open page 48."
+          "action": "Depth on request: For where rules, the decision model and generation each fit, open page 39; for whether this is really agentic, open page 49."
         },
         {
           "code": "S25",
           "seconds": 40,
           "say": "Here is the question Aadi asks in the demo, traced end to end. He signs in with Microsoft Entra, and the API checks his role and case scope. He chooses the Quality evidence agent. The law store supplies provisions, 1,313 from 16 sources, and a model drafts the answer. A schema, citation and freshness check runs; a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed.",
-          "action": "Depth on request: For hallucination and prompt injection, open page 55; for what proves the AI is real, open page 45."
+          "action": "Depth on request: For hallucination and prompt injection, open page 56; for what proves the AI is real, open page 46."
         },
         {
           "code": "S15",
           "seconds": 50,
           "say": "Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work.",
-          "action": "Depth on request: For the full autonomy matrix, open page 37; for what stops a person rubber-stamping, open page 41."
+          "action": "Depth on request: For the full autonomy matrix, open page 38; for what stops a person rubber-stamping, open page 42."
         },
         {
           "code": "S14",
@@ -366,7 +374,7 @@
           "code": "S16",
           "seconds": 70,
           "say": "This is the source architecture, not proof that the complete route is accepted live. Every home record sits inside three boundaries. One Container Apps API owns workflow and scoped help; Entra authenticates and the API rechecks role, case and field. SQL holds cases and audit, Blob holds evidence, and model outputs remain proposals. Private endpoints, managed identities, edge and monitoring settings are authored controls, not acceptance by diagram. Sensors ask for human review; resident reports bypass telemetry. Current end-to-end staff, role, SQL and AI acceptance still needs its own evidence.",
-          "action": "Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53."
+          "action": "Depth on request: For failure and recovery, open page 51 or page 64; for IoT and device readings, open page 54."
         },
         {
           "code": "S17",
@@ -377,19 +385,19 @@
           "code": "S28",
           "seconds": 30,
           "say": "We checked answers to six baseline questions. A separate model, GPT-6.2, scores each answer against seven checks. An answer only counts if it passes all seven. Depending on the run, zero to three passed. That's why I'm not asking to give the assistant more authority.",
-          "action": "Depth on request: For each evaluation run, open page 65."
+          "action": "Depth on request: For each evaluation run, open page 66."
         },
         {
           "code": "S19",
           "seconds": 35,
           "say": "The sign-in failure in our build history led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: not a universal productivity result. For this product, we test the journey people actually use.",
-          "action": "Depth on request: For the full study, open page 47."
+          "action": "Depth on request: For the full study, open page 48."
         },
         {
           "code": "S21",
           "seconds": 100,
           "say": "I'd start in Locality B with 348 homes, split into two groups of 174. Both use the same workflow for 16 weeks from 1 February. One gets AI and the other doesn't. The synthetic baseline suggests about 20 handovers per group, so this is an early indication. I'd look for 30 percent more accepted handovers per week in the AI group without more rework. The 88 a week on the earlier slide is the programme target. Technology is about 1,400 pounds, or up to 4,000 if usage runs high. Finance still needs to estimate staff and review time. If the rules do as well once we count the checking, I'd keep the rules.",
-          "action": "Depth on request: For what must happen before a pilot or production decision, open page 49; for go-live and ownership, open page 51."
+          "action": "Depth on request: For what must happen before a pilot or production decision, open page 50; for go-live and ownership, open page 52."
         },
         {
           "code": "S22",
@@ -405,7 +413,7 @@
           "code": "S29",
           "seconds": 50,
           "say": "What does it cost? The platform runs for about 357 pounds a month: the database and evidence store, secure networking, three small applications, monitoring and sensor intake. The pilot, 16 weeks over 348 homes, is about 1,400 pounds of technology, up to 4,000 if usage runs high. For all 15,600 homes it is about 9,600 pounds a year, up to 17,900: roughly a pound a home. People, integration and assurance come on top; the pilot sizes them and Finance sets the all-in figure.",
-          "action": "Depth on request: For the technology cost today, open page 39; for the Tokenomics unit and runaway use, open pages 59 to 61."
+          "action": "Depth on request: For the technology cost today, open page 40; for the Tokenomics unit and runaway use, open pages 60 to 62."
         },
         {
           "code": "S27",
@@ -423,52 +431,52 @@
         {
           "question": "Why not hire more people?",
           "answer": "Your challenge is whether staffing would remove the bottleneck more directly. It may: physical delivery and review capacity remain constraints. Test process improvement first and price extra capacity alongside the workflow. Keep AI only if it improves accepted outcomes after review effort.",
-          "reference": "Page 35: three options."
+          "reference": "Page 36: three options."
         },
         {
           "question": "Why not Copilot Studio, Dynamics or a housing product?",
           "answer": "You are asking why custom software is justified. This demonstrator tests case authority, evidence and resident-choice contracts; it is not a procurement result. Compare configuration in the existing housing system, Dynamics or Copilot Studio on those same contracts, integration, recovery, licensing and whole-service cost. Buy or configure if that meets them more cheaply. Digital and Procurement own that fit-gap appraisal.",
-          "reference": "Pages 35-36: options and integration. No vendor bake-off performed."
+          "reference": "Pages 36-37: options and integration. No vendor bake-off performed."
         },
         {
           "question": "Does it replace the housing system?",
           "answer": "You want to avoid another system of record. Integrate first: agree authoritative fields, identities and reconciliation with housing and repairs. A connector or replacement needs discovery and approval; this demo proves neither.",
-          "reference": "Page 36."
+          "reference": "Page 37."
         },
         {
           "question": "Will it double delivery and capture GBP 40m?",
           "answer": "You are asking whether the brief's ambition is proven. It is not. Accepted handovers depend on surveys, contractors, consent, quality and cash as well as administration. Finance must verify eligible claims and measure incremental grant capture; 47.4 million pounds is a conditional scenario, not an award.",
-          "reference": "Pages 42-43."
+          "reference": "Pages 43-44."
         },
         {
           "question": "Can it scale beyond 60,000 homes?",
           "answer": "You are asking about concurrency and throughput, not stored-home count. Sixty thousand is the case scale. I do not have a production capacity result. Digital must load-test peak users, evidence volumes, SQL contention and worker queues, then split workers or resize the bottleneck against measured latency and recovery targets.",
-          "reference": "Page 44: architecture; performance remains unmeasured."
+          "reference": "Page 45: architecture; performance remains unmeasured."
         },
         {
           "question": "What fails and how does it recover?",
           "answer": "Your concern is service continuity when AI or Azure fails. A failed or withheld answer cannot approve a case; the owned manual and independent safety routes remain. Use correlated traces to diagnose task failure and a controlled rollback for a bad image. Restart evidence is narrower than a tested restore: a full recovery drill remains a release requirement.",
-          "reference": "Page 50."
+          "reference": "Page 51."
         },
         {
           "question": "Why Container Apps rather than AKS?",
           "answer": "You are asking what cluster control would buy us. Container Apps fits the current HTTP service and bounded workers without operating Kubernetes. Choose AKS if a measured networking, scheduling or runtime requirement needs that control and justifies its operating cost. Home count alone does not establish that need.",
-          "reference": "Pages 13 and 44."
+          "reference": "Pages 13 and 45."
         },
         {
           "question": "Can data leave the UK?",
           "answer": "You want the actual processing boundary, not the endpoint address. The demo retains Global and Sweden options. The proposed real-data target is UK application, storage and Standard-model inference, with identity, provider access, monitoring and backups checked separately. Legal and the DPO must approve the data map and terms.",
-          "reference": "Page 56."
+          "reference": "Page 57."
         },
         {
           "question": "What happens to a prompt-injection document?",
           "answer": "Your concern is that an evidence file could instruct the model to approve funding. Documents are untrusted data; model output has no grant-approval authority and still faces source and human checks. I would only show the planted-instruction example after a passing scoped dry run. That dry run has not been performed for this revision.",
-          "reference": "Page 55; runbook conditional backup."
+          "reference": "Page 56; runbook conditional backup."
         },
         {
           "question": "Is it really agentic?",
           "answer": "You are challenging the gap between automatic preparation and autonomous action. That distinction is fair. Specialists prepare bounded proposals; deterministic workflow owns state and people own consequential decisions. Some requested level three task breadth is incomplete; Quality has a source-coded proactive flag contract, not demonstrated autonomous acceptance. The ladder names the evidence needed to expand authority.",
-          "reference": "Pages 37 and 48."
+          "reference": "Pages 38 and 49."
         },
         {
           "question": "What do you not know yet?",
@@ -478,12 +486,12 @@
         {
           "question": "What happens when a service fails?",
           "answer": "Each service has a failure mode, an effect on the case and a recovery the repository supports. Models and stale readings fall back to rules and the manual route; SQL, storage and Key Vault have backup and soft-delete settings, some of them options that are off by default. We have not run a full restore drill, and we claim no recovery objective.",
-          "reference": "Page 63 and page 50"
+          "reference": "Page 64 and page 51"
         },
         {
           "question": "How was this built, and can you trust it?",
           "answer": "The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.",
-          "reference": "Page 64, page 11 and page 9"
+          "reference": "Page 65, page 11 and page 9"
         }
       ]
     },
@@ -495,27 +503,27 @@
     "cost_financial_evidence_preserved": true,
     "approved_cost_status_updates": [
       32,
-      59
+      60
     ],
     "cost_navigation_label_updates": [
-      39,
-      43,
-      59
+      40,
+      44,
+      60
     ],
     "cost_note_calculations_preserved": true,
     "cost_note_navigation_and_route_updates": [
       5,
       10,
-      39,
-      43
+      40,
+      44
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "dbab10ec0ce4b7b89b8b819fb06b846e7d29b468e0e90487215a6cf31df71996",
+    "candidate_sha256": "6ea3218d76594fab898375f42d7d301a159de96c44531553432f0b9b4515dd61",
     "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "ffa6f8493cb888c672c841276ac983976fcdc5912f05a22b1c3fb06f426e880e",
-    "asset_catalog_sha256": "5538cabb09b5b973551d1e28dada85d624bd4f2cf918da0ae9649b3f9f51d253",
-    "builder_sha256": "c87be8e669db0f5eea0cfa0fe2e458b2e309f8795772bdb8e4f73a466b7f4d8b",
+    "manifest_sha256": "b5b030440a28d56a3555eabe448b6a917108e0247537f52b13fbc94edd6b94a3",
+    "asset_catalog_sha256": "541f58a9c23bc01506bb365bd92d2030a0a5afcce857f1b63a032ccb92a1e0de",
+    "builder_sha256": "d20700172ef6d2a6c34cc0c316450c25fed00689e922736aeb5d368b5045d629",
     "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
   },
   "source_verification": {
@@ -524,32 +532,28 @@
   },
   "native_render": {
     "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
-    "candidate_sha256": "dbab10ec0ce4b7b89b8b819fb06b846e7d29b468e0e90487215a6cf31df71996",
-    "pdf_sha256": "fa7c4c90757c9ae8e6e825c46163be7b2dc3d50f9c51d9a5eb719793e5afae2a",
-    "pages": 65,
-    "internal_pdf_jumps": 120,
+    "candidate_sha256": "6ea3218d76594fab898375f42d7d301a159de96c44531553432f0b9b4515dd61",
+    "pdf_sha256": "10adca4f57d92a81e2b0971e988e84a8e3b76cef4a0dc9a2b18388ba7ae22277",
+    "pages": 66,
+    "internal_pdf_jumps": 121,
     "all_pdf_jump_destinations_match_pptx": true,
     "measured_pages": [
-      1,
-      2,
-      4,
-      5,
-      17,
-      23,
-      25,
-      27,
-      29,
-      62
+      26,
+      34,
+      35,
+      64,
+      65,
+      66
     ],
     "new_or_revised_text_fit_flags_on_changed_pages": 0,
-    "inherited_text_fit_flags_on_measured_pages": 11,
+    "inherited_text_fit_flags_on_measured_pages": 36,
     "human_acceptance": false,
-    "scope": "PDF text extraction and link comparison, plus native measurements of changed slides. No projector, accessibility or live-demo acceptance."
+    "scope": "Native PDF text, prior link destinations shifted by physical order, and the new index link. No projector, accessibility or live-demo acceptance."
   },
   "pitch": {
-    "runbook_sha256": "58d5ee7c83b6c05c814992385a73351aedf995ef723859ddce8d462a78c526eb",
-    "script_sha256": "42f61b55ee12f6d6fa9d50a1503702d104a13d1dc2123e74b27e00fbb989996c",
-    "question_bank_sha256": "90b0e37ece4f16c5d5a4db95756b10a6e71c9d4f96342ed6f7c531922f4344e2",
+    "runbook_sha256": "4a87e97a05e1979a7596828e917123b252a485f7197767f51538b32753116322",
+    "script_sha256": "98ccd39efd614e52192687af142ccc2d13d1cf0404c8717deaefc3dafaf12129",
+    "question_bank_sha256": "b771e06f896632385e495de6ac2df597046eb5216ca7f38d6f8002afa63b88a1",
     "route_name": "Pitch",
     "physical_pages": [
       1,
@@ -591,6 +595,72 @@
   },
   "checks": {
     "python_presentation_regressions": {
+      "passed": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "powershell_guards": "Build/Verify; Test-DeckInsertion; Test-CostStatus; Test-SourceHashes",
+    "documentation": "Root README local links and anchors resolved; index row numbers matched their manifest targets; whitespace check passed.",
+    "lint": "Three pre-existing Python lint findings remain; no new findings."
+  },
+  "privacy_cleanup_receipt": "../../reference/resources/disclosure-cleanup-2026-12-04.json",
+  "tracking_retirement_rebuild": {
+    "verification": "../../reference/research/reports/2026-12-04/tracking-retirement/deck-rebuild-verification.json",
+    "safety_record": "../../reference/research/reports/2026-12-04/tracking-retirement/rebuild-and-redeployment-safety.json",
+    "repaired_source_entries": 3,
+    "changed_note_parts": [
+      "ppt/notesSlides/notesSlide23.xml",
+      "ppt/notesSlides/notesSlide54.xml"
+    ],
+    "unchanged_package_members": 350,
+    "visible_slide_and_media_changes": 0,
+    "native_render": "Not repeated; historical native-render identity above is unchanged.",
+    "publication": "Local owner-review copy only; not staged, committed or pushed."
+  },
+  "prior_native_render": [
+    {
+      "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
+      "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
+      "candidate_sha256": "8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40",
+      "pdf_sha256": "9d8c69fc91f2901cef5541fe9a00ed663b82b7f37d1ed851897ab54a4ea1358f",
+      "pages": 65,
+      "new_or_revised_text_fit_flags_on_changed_pages": 0,
+      "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
+      "retained_text_bounds_warnings_elsewhere": 50,
+      "visual_review": "The reordered deck was rendered natively; pages 1 to 34 were listed in order and the changed and moved pages were inspected individually after the final build, and the native audit found no new text-fit flag. Not projector, keyboard, screen-reader or accessibility acceptance.",
+      "internal_pdf_jumps": 120,
+      "all_pdf_jump_destinations_match_pptx": true,
+      "human_acceptance": false,
+      "scope": "Historical 3 December render of candidate_sha256; unchanged PDF retained. No new native-render or accessibility acceptance on 4 December."
+    },
+    {
+      "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
+      "candidate_sha256": "dbab10ec0ce4b7b89b8b819fb06b846e7d29b468e0e90487215a6cf31df71996",
+      "pdf_sha256": "fa7c4c90757c9ae8e6e825c46163be7b2dc3d50f9c51d9a5eb719793e5afae2a",
+      "pages": 65,
+      "internal_pdf_jumps": 120,
+      "all_pdf_jump_destinations_match_pptx": true,
+      "measured_pages": [
+        1,
+        2,
+        4,
+        5,
+        17,
+        23,
+        25,
+        27,
+        29,
+        62
+      ],
+      "new_or_revised_text_fit_flags_on_changed_pages": 0,
+      "inherited_text_fit_flags_on_measured_pages": 11,
+      "human_acceptance": false,
+      "scope": "PDF text extraction and link comparison, plus native measurements of changed slides. No projector, accessibility or live-demo acceptance."
+    }
+  ],
+  "prior_revision_checks": {
+    "python_presentation_regressions": {
       "passed": 35,
       "failures": 0,
       "errors": 0,
@@ -615,34 +685,5 @@
       "native_render": "Not repeated; unchanged PDF retained as prior visual evidence, not current notes receipt",
       "focused_python_tests_passed": 133
     }
-  },
-  "privacy_cleanup_receipt": "../../reference/resources/disclosure-cleanup-2026-12-04.json",
-  "tracking_retirement_rebuild": {
-    "verification": "../../reference/research/reports/2026-12-04/tracking-retirement/deck-rebuild-verification.json",
-    "safety_record": "../../reference/research/reports/2026-12-04/tracking-retirement/rebuild-and-redeployment-safety.json",
-    "repaired_source_entries": 3,
-    "changed_note_parts": [
-      "ppt/notesSlides/notesSlide23.xml",
-      "ppt/notesSlides/notesSlide54.xml"
-    ],
-    "unchanged_package_members": 350,
-    "visible_slide_and_media_changes": 0,
-    "native_render": "Not repeated; historical native-render identity above is unchanged.",
-    "publication": "Local owner-review copy only; not staged, committed or pushed."
-  },
-  "prior_native_render": {
-    "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
-    "method": "Linux PowerShell Build/Verify; direct Windows PowerPoint COM commands (unsigned Windows script-file invocation was refused; policy unchanged).",
-    "candidate_sha256": "8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40",
-    "pdf_sha256": "9d8c69fc91f2901cef5541fe9a00ed663b82b7f37d1ed851897ab54a4ea1358f",
-    "pages": 65,
-    "new_or_revised_text_fit_flags_on_changed_pages": 0,
-    "text_fit_flag_rule": "Counts revised shapes that overflow in the candidate but did not overflow in the same baseline shape; measurement margins of at most 1.5 pt high or 3 pt wide are not counted as overflow.",
-    "retained_text_bounds_warnings_elsewhere": 50,
-    "visual_review": "The reordered deck was rendered natively; pages 1 to 34 were listed in order and the changed and moved pages were inspected individually after the final build, and the native audit found no new text-fit flag. Not projector, keyboard, screen-reader or accessibility acceptance.",
-    "internal_pdf_jumps": 120,
-    "all_pdf_jump_destinations_match_pptx": true,
-    "human_acceptance": false,
-    "scope": "Historical 3 December render of candidate_sha256; unchanged PDF retained. No new native-render or accessibility acceptance on 4 December."
   }
 }

@@ -232,13 +232,15 @@ try {
             throw 'Index rows must link to the pages their manifest index_links name'
         }
         $Chipless = @($Definition.slides | Where-Object { $_.code -cin @('S24', 'S25', 'S26', 'S27', 'S28', 'S29') } | ForEach-Object { [int]$_.part_number })
+        $Holding = $Definition.slides | Where-Object code -CEQ 'QA'
         foreach ($Number in 57..$Definition.slide_count) {
             $Page = Get-PartDocument $Candidate "ppt/slides/slide$Number.xml"
             $Namespace = Get-Namespaces $Page
             $Links = @($Page.SelectNodes('//a:hlinkClick | //a:hlinkMouseOver', $Namespace))
             $Visible = (@($Page.SelectNodes('//a:t', $Namespace) | ForEach-Object InnerText) -join "`n")
             if ($Number -in $Chipless -and $Links.Count) { throw "Spoken page $Number must not carry navigation chips" }
-            if ($Number -notin $Chipless -and $Links.Count -ne 2) { throw "Appendix page $Number must keep only the return and index chips" }
+            if ($Number -eq $Holding.part_number -and $Links.Count -ne 1) { throw 'The Q&A holding slide must carry only the question-index link' }
+            if ($Number -notin $Chipless -and $Number -ne $Holding.part_number -and $Links.Count -ne 2) { throw "Appendix page $Number must keep only the return and index chips" }
             if ($Visible -match 'Topic: |Return to caller|Index: page' -and $Number -in $Chipless) { throw "Spoken page $Number shows a navigation label" }
             if ($Visible -match '\b(?:E\d{2}|S\d{2}[A-Z]?|B\d{2}|FR-?\d{3}|OQ-\d+)\b|#\d+|Detail: \.|PRs? ,|AMA Plan ,') { throw "Internal code or stripped fragment on page $Number" }
         }

@@ -3,7 +3,7 @@
   "baseline": "baseline.pptx",
   "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
   "assets": "assets/catalog.json",
-  "slide_count": 65,
+  "slide_count": 66,
   "insertion": {
     "after_baseline_slide": 12,
     "template_slide": 12,
@@ -4998,7 +4998,7 @@
         "S28 | We measure whether the answers are right",
         "VISUAL READING: from reference questions to assistant answers, a separate judge scores them and people decide what to do. The result below counts only answers that passed all seven checks.",
         "SAY IF ASKED: the judge is GPT-6.2, used only for evaluation; no application binds it. The assistant under test is GPT-4.1 nano, the staff model. The rubric has seven yes-or-no checks: source entailment, citation fidelity, authority and currency, missing-source abstention, case and reference separation, human and privacy boundaries, and instruction isolation. Every check must pass; there is no average.",
-        "BOUNDARY: the thirty questions are AI-generated and not expert-reviewed, and three keep SME-review flags. On the six baseline questions the committed runs pass zero to three (the first live rerun scored zero, with bare citation identifiers); page 65 lists each run. The 2 to 21 of 30 range is seven hosted tuning runs on one corpus (rubric versions v3 to v5 plus changes to the responses and evidence given to the judge); the guide keeps those receipts outside the repository and records runs 1 and 7 as incomplete, so read it as tuning, not quality. A score is not expert or legal acceptance. Hosted judging is opt-in, GPT-6.2 is not on the current Microsoft Learn judge table, and the Evals API was scheduled for shutdown on 30 November 2026, so the contract is rechecked before another hosted run. Autonomy levels stay with page 17.",
+        "BOUNDARY: the thirty questions are AI-generated and not expert-reviewed, and three keep SME-review flags. On the six baseline questions the committed runs pass zero to three (the first live rerun scored zero, with bare citation identifiers); page 66 lists each run. The 2 to 21 of 30 range is seven hosted tuning runs on one corpus (rubric versions v3 to v5 plus changes to the responses and evidence given to the judge); the guide keeps those receipts outside the repository and records runs 1 and 7 as incomplete, so read it as tuning, not quality. A score is not expert or legal acceptance. Hosted judging is opt-in, GPT-6.2 is not on the current Microsoft Learn judge table, and the Evals API was scheduled for shutdown on 30 November 2026, so the contract is rechecked before another hosted run. Autonomy levels stay with page 17.",
         "SOURCES: src/agents/evals/staff-grounding-guide.md; the staff_grounding result files in src/agents/evals; docs/reference/research/issue-2741-live-verify-2026-12-03.md."
       ],
       "notes": "S28 | We measure whether the answers are right\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
@@ -5325,7 +5325,7 @@
         {
           "id": 32002,
           "from": "Watch what AI drafts, and what only a person can approve",
-          "to": "Read the cited evidence and what AI drafted"
+          "to": "Check what's missing and open the source"
         },
         {
           "id": 32060,
@@ -6782,6 +6782,68 @@
     },
     {
       "number": 34,
+      "code": "QA",
+      "part_number": 66,
+      "baseline_number": 54,
+      "title": "Thank you / Q&A",
+      "layout": "native",
+      "notes": "QA | Thank you / Q&A\nHold here for questions. Use the question index to open a supporting slide.",
+      "revised_notes": [
+        "QA | Thank you / Q&A",
+        "Hold here for questions. Open the question index on page 35 as needed."
+      ],
+      "keep_ids": [],
+      "drop_ids": [
+        11568,
+        2,
+        11702,
+        11837
+      ],
+      "elements": [
+        {
+          "key": "eyebrow",
+          "box": [0.85, 2.03, 10.5, 0.4],
+          "text": "ZAVA FORWARD",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "title",
+          "box": [0.85, 2.58, 11.6, 1.03],
+          "text": "Thank you",
+          "size": 56,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "questions",
+          "box": [0.85, 3.75, 10.5, 0.75],
+          "text": "Q&A",
+          "size": 32,
+          "color": "173F35"
+        },
+        {
+          "key": "question-index",
+          "box": [0.85, 5.85, 3.15, 0.5],
+          "text": "Question index (page 35)",
+          "size": 15,
+          "color": "FFFFFF",
+          "bold": true,
+          "align": "ctr",
+          "valign": "ctr",
+          "fill": "173F35"
+        }
+      ],
+      "index_links": [
+        {
+          "key": "question-index",
+          "part": 27
+        }
+      ]
+    },
+    {
+      "number": 35,
       "code": "QX",
       "part_number": 27,
       "baseline_number": 27,
@@ -6844,11 +6906,11 @@
         },
         {
           "from": "What does the technology cost today?",
-          "to": "Technology 62; inference 32; ledger 39"
+          "to": "Technology 63; inference 32; ledger 40"
         },
         {
           "from": "Who runs the study, under which protocol?",
-          "to": "Study 47; build history 11 and 9; paper 24"
+          "to": "Study 48; build history 11 and 9; paper 24"
         },
         {
           "id": 20971,
@@ -6940,8 +7002,8 @@
         },
         {
           "id": 21031,
-          "from": "B13 · 40   Study 47; build history 11 and 9; paper 24",
-          "to": "B13 · 40   Study 47; build history 11 and 9; paper 24",
+          "from": "B13 · 40   Study 48; build history 11 and 9; paper 24",
+          "to": "B13 · 40   Study 48; build history 11 and 9; paper 24",
           "box": [
             0.6,
             3.758,
@@ -6984,8 +7046,8 @@
         },
         {
           "id": 21085,
-          "from": "B05 · 32   Technology 62; inference 32; ledger 39",
-          "to": "B05 · 32   Technology 62; inference 32; ledger 39",
+          "from": "B05 · 32   Technology 63; inference 32; ledger 40",
+          "to": "B05 · 32   Technology 63; inference 32; ledger 40",
           "box": [
             0.6,
             5.12,
@@ -7216,7 +7278,7 @@
       ],
       "revised_notes": [
         "QX | Question index - appendix, navigation only\r",
-        "Pages 1-26 are the pitch in speaking order; page 3, page 21 and page 23 are additional content, and page 23 proposes the separate future portfolio/history/context opportunity. Fabric and Power BI are not current components. Fixed native action targets are preserved.",
+        "Use this index during questions. The pitch ends at S23. The three following pages are optional; the Thank you / Q&A slide is the screen to hold for questions. Fabric and Power BI are not current components.",
         "Main pages 9/16 explain the chosen automation and exact levels; page 12 is the CxO application/trust map; page 14 shows the coded state-flow and optional AI branch. B03/page 30 retains the full autonomy matrix, B10/page 37 the Azure reference view, B14/page 41 the workflow/AI distinction and B27/page 54 the single-call and financial-limit explanation. These are depth answers, not first disclosure of the design.",
         "The question, answer headline and index entries for B04, B10, B19 and B20 are reconciled. B06/page 33 explains resident choice; B13/page 40 the study and implementation epochs; B20/page 47 conditional Fabric value beyond SQL. Its fixed Topic button still goes to page 15, the adoption boundary. B04 is task-fit reasoning, not measured savings. All native destinations remain unchanged.",
         "Restate the question, answer it directly, then add evidence and its limit. Return to the actual interrupted page deliberately. Optional depth consumes the discussion reserve; silence is not consent or approval. Native/keyboard and human acceptance are separate checks.",
@@ -7231,7 +7293,7 @@
             5.87,
             0.26
           ],
-          "text": "65   How do we know the answers are right?",
+          "text": "66   How do we know the answers are right?",
           "size": 13,
           "color": "173F35",
           "bold": false
@@ -7244,7 +7306,7 @@
             5.87,
             0.26
           ],
-          "text": "64   How was this built and reviewed?",
+          "text": "65   How was this built and reviewed?",
           "size": 13,
           "color": "173F35"
         },
@@ -7256,7 +7318,7 @@
             5.87,
             0.26
           ],
-          "text": "63   Which service fails, and what recovers?",
+          "text": "64   Which service fails, and what recovers?",
           "size": 13,
           "color": "173F35"
         }
@@ -7285,7 +7347,7 @@
       ]
     },
     {
-      "number": 35,
+      "number": 36,
       "code": "B01",
       "part_number": 28,
       "baseline_number": 28,
@@ -7325,7 +7387,7 @@
       ]
     },
     {
-      "number": 36,
+      "number": 37,
       "code": "B02",
       "part_number": 29,
       "baseline_number": 29,
@@ -7334,7 +7396,7 @@
       "notes": "B02 | Is this replacing our housing system or integrating with it?\r\nQuestion-led appendix answer | Audience: CIO / COO | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nDo not treat the demonstrator as a replacement decision. It explores the coordination layer and controlled records. Current application documentation explicitly says there is no live integration with housing or repairs systems. Production appraisal must identify authoritative systems, field ownership, APIs, event and reconciliation contracts, security, retention and the manual service route. A configured or designed M365 path is not an implemented enterprise integration.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Demonstrator of coordination and evidence contracts\r\n- No live housing/repairs integration proven\r\n- Integration scope, authority and migration need separate discovery\r\n\r\nVISUAL\r\nCurrent workbench solid; customer systems outlined and labelled 'future integration appraisal'.\r\n\r\nRETURN\r\nReturn to S11 (slide 12), meet the workbench. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE06 | docs/architecture/README.md; docs/architecture/assets/README.md; infra/main.bicep | Executive and Technical Architecture; interaction contracts; Icon Source and Terms; modelDeployments and profile parameters\r\n   Classification: Source-based architecture and dated historical handover\r\n   Supports: Single-API assistants, SQL/Blob, Entra, managed identities, model contracts, configured operations and official icons\r\n   Limit: Historical source/deployment evidence, not fresh Azure inventory. GlobalStandard does not establish UK-only processing.\r\nE07 | src/api/README.md | Honest limits; Run it locally; role/context and controlled feature contracts\r\n   Classification: Implementation documentation with explicit dated limitations\r\n   Supports: Real historical Azure SQL/model checks, 60,000 stock versus 980 programme cases, no live housing integration and current acceptance boundaries\r\n   Limit: Local/scripted checks and older deployment results do not establish current staff access, production scale, restore or semantic quality.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 37,
+      "number": 38,
       "code": "B03",
       "part_number": 30,
       "baseline_number": 30,
@@ -7727,7 +7789,7 @@
       "notes": "B03 | Why did you not build exactly the five agents we requested?\r\nQuestion-led appendix answer | Audience: CEO / sponsor / CTO | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nWe kept stock prioritisation, assessment preparation, funding evidence, coordination and quality evidence. We changed the mechanism where the original autonomy could imply authority that belongs to residents or accountable professionals. Known policy remains deterministic, models prepare unreviewed proposals and people make separate controlled decisions. One API hosts the current assistants; independent queue workers remain deferred. Historical five-path real inference is evidence of bounded invocation, not standing autonomy.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Five requested responsibilities are preserved\r\n- Autonomy is bounded by decision rights and risk\r\n- Five assistants != five independent runtimes\r\n\r\nVISUAL\r\nFive-row mapping: original responsibility -> bounded help -> human decision owner. Funding -> Finance submits; quality -> independent professional accepts; coordination -> resident agrees; stock -> approved policy/human review; assessment -> qualified reviewer.\r\n\r\nRETURN\r\nReturn to S08 (slide 9), what we challenged. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE01 | docs/case_study_48_original.md | Business Challenge; Agentic Architecture Brief; Expected Outcomes; Business Case\r\n   Classification: Original case brief, including unvalidated outcome ambitions\r\n   Supports: 60,000-home scale and five requested responsibilities/autonomy levels\r\n   Limit: Original regulatory wording and GBP 40m/doubling claims are not current legal findings or observed results.\r\nE03 | docs/reference/research/company/agent-request-challenge.md | Summary and five-agent request challenge; see ai-cost-evidence.md for precise line citations\r\n   Classification: Consultative design analysis\r\n   Supports: Retain five business capabilities while challenging autonomy, service proliferation and agent-first design\r\n   Limit: Not a customer approval or a measured comparison of architecture options.\r\nE06 | docs/architecture/README.md; docs/architecture/assets/README.md; infra/main.bicep | Executive and Technical Architecture; interaction contracts; Icon Source and Terms; modelDeployments and profile parameters\r\n   Classification: Source-based architecture and dated historical handover\r\n   Supports: Single-API assistants, SQL/Blob, Entra, managed identities, model contracts, configured operations and official icons\r\n   Limit: Historical source/deployment evidence, not fresh Azure inventory. GlobalStandard does not establish UK-only processing.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- Five assistants are not five autonomous managers or five active workers.\r\n\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 38,
+      "number": 39,
       "code": "B04",
       "part_number": 31,
       "baseline_number": 31,
@@ -7993,7 +8055,7 @@
       ]
     },
     {
-      "number": 39,
+      "number": 40,
       "code": "B05",
       "part_number": 32,
       "baseline_number": 32,
@@ -8002,7 +8064,7 @@
       "notes": "B05 | What does the technology cost today?\nQuestion-led appendix answer, CFO; outside spoken route.\nThe owner-set USD 700 replacement October all-in forecast ceiling is dated 22 October; not additional spend or a production quote. Authority expires 2026-10-25T16:02Z. Activation remains blocked by refreshed post-change forecast, bounded outside-group U and remaining prerequisites. USD 242.36 is partial 11-22 October resource-group accrued cost, estimated until invoiced and subject to lag. USD 535.33 is pre-change, not current forecast or upper bound. USD 450/month is historical, not current authority. U is unknown, not zero. No post-change saving is measured.\nSEPARATE FUTURE APPRAISAL: P + USD 6,872.9856 total, divided by 15,600 for cost per planned home. P is all non-inference same-period project costs in USD, including implementation, integration, hosting, support, security, evaluation and human review. P remains unpriced; no full-project total, payback or project-to-works percentage. Never add the October USD 700 ceiling and included AI spend as separate independent costs, nor treat it as a 41-month quote. Use approved dated FX before any USD/GBP comparison.\nE11 dated owner decision; E05 unexecuted money-control requirements; E21 recovered inference scenario in evidence/ai-cost-evidence.md (2026-10-24), secondary price as at 2026-10-23. No issue #435 acceptance. Return to caller uses Last Slide Viewed; separate topic link S18 slide 21 only for index entry. Question index slide 27."
     },
     {
-      "number": 40,
+      "number": 41,
       "code": "B06",
       "part_number": 33,
       "baseline_number": 33,
@@ -8053,7 +8115,7 @@
       ]
     },
     {
-      "number": 41,
+      "number": 42,
       "code": "B07",
       "part_number": 34,
       "baseline_number": 34,
@@ -8062,7 +8124,7 @@
       "notes": "B07 | What stops a human from rubber-stamping AI?\r\nQuestion-led appendix answer | Audience: Risk / compliance / COO | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nThe contract requires source verification, current permissions and version checks. Proposal acceptance does not execute the separate domain approval. No-self-approval and distinct professional decisions reduce the risk of one actor accepting everything. But a workflow control cannot prove that a human has enough competence, time or incentive to challenge a draft. That requires an agreed review protocol, realistic task tests, challenge/correction and monitoring. The package does not claim that protocol has been ratified.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Source verification before proposal acceptance\r\n- Current permission, evidence and independent authority\r\n- Meaningful oversight remains a human acceptance gate\r\n\r\nVISUAL\r\ndiagrams/04-controlled-ai-flow.svg, with review and separate domain action highlighted.\r\n\r\nRETURN\r\nReturn to S17 (slide 20), controls by design. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE02 | docs/case_study_48_addendum.md | Purpose and Status; Owner-Approved Exercise Baseline; Numerical Targets and Attribution; Subsequent Application Exercise Builds\r\n   Classification: Declared exercise assumptions, subsequent owner directions and proposals\r\n   Supports: One-home story, human boundaries, GBP fixture arithmetic, real AI/SQL/Azure requirement and value hypotheses\r\n   Limit: Not company commitments, formal governance approval or operational outcomes.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\nE12 | docs/adrs/0003-journey-derived-capabilities-runtime-fit.md; docs/case_study_48_addendum.md; docs/reference/regulatory/README.md | ADR Decision 6 and Implementation Status; Responsible AI release boundary; source authority and human acceptance\r\n   Classification: Accepted Basic IoT Hub exercise direction; partial engineering; separate human/legal gates\r\n   Supports: Offline consumer is not live Hub integration; no diagnosis or suppressed hazard route; human/legal/privacy acceptance remains distinct\r\n   Limit: No current legal determination, live telemetry, qualified assessment, fairness or WCAG-conformance claim.\r\n\r\nTEXT ALTERNATIVE (diagram 04: controlled AI flow)\r\nCapture current role/case scope, permitted evidence and source/version IDs. Make a bounded model call outside the database lock. Validate schema, citations and freshness; reject or retain explicit errors rather than fabricate a success. Store a valid output as unreviewed. A person checks the source and current permissions; a separate domain action still needs its own authority. Model failure, disabled assistance or exhausted allowance leaves owned manual work. Hazards bypass the optional AI path. Citation presence is not semantic truth.\r\nUse four appears for explanation; keep the failure strip always visible. Do not animate a token stream to imply fresh inference.\r\nShared legend: deep green text and solid rails = application, human or logical workflow relationships described in the sources, not a fresh deployment test; pale blue = evidence, identity or configured dependencies; pale purple = bounded model assistance; amber = unknown, proposed or deferred work (read the words; colour alone is not the status). These are curated static source views of the exercise, not live inventory. A service icon does not prove deployment.\r\n\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 42,
+      "number": 43,
       "code": "B08",
       "part_number": 35,
       "baseline_number": 35,
@@ -8071,7 +8133,7 @@
       "notes": "B08 | Will this double retrofit delivery and capture GBP 40 million?\r\nQuestion-led appendix answer | Audience: CEO / CFO | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nThose are original brief ambitions: the outcomes the pilot measures. Programme throughput depends on survey, technical, contractor, material, resident and QA capacity as well as administration. The modelled scenarios cannot establish actual grant availability or secured cash. Measure accepted handovers and the whole cost of the work. Present benefit ranges only after a baseline, causal limitations and sensitivity analysis are agreed. Do not turn saved minutes into a cash saving without a Finance-approved mechanism.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Original brief ambitions: the outcomes the pilot measures\r\n- Capacity, scope, eligibility and cash all constrain value\r\n- Frozen cohorts and attributable comparisons required\r\n\r\nVISUAL\r\nAmbition -> dependencies -> test -> observed result, with the final cell explicitly outstanding.\r\n\r\nRETURN\r\nReturn to S05 (slide 6), the forecast. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE01 | docs/case_study_48_original.md | Business Challenge; Agentic Architecture Brief; Expected Outcomes; Business Case\r\n   Classification: Original case brief, including unvalidated outcome ambitions\r\n   Supports: 60,000-home scale and five requested responsibilities/autonomy levels\r\n   Limit: Original regulatory wording and GBP 40m/doubling claims are not current legal findings or observed results.\r\nE02 | docs/case_study_48_addendum.md | Purpose and Status; Owner-Approved Exercise Baseline; Numerical Targets and Attribution; Subsequent Application Exercise Builds\r\n   Classification: Declared exercise assumptions, subsequent owner directions and proposals\r\n   Supports: One-home story, human boundaries, GBP fixture arithmetic, real AI/SQL/Azure requirement and value hypotheses\r\n   Limit: Not company commitments, formal governance approval or operational outcomes.\r\nE10 | docs/reference/research/company/pilot-measurement-challenge.md | Comparison 1 and Comparison 2; frozen protocol; benefits scorecard and attribution caveat\r\n   Classification: Measurement design and owner-directed modernisation comparison\r\n   Supports: Separate workflow improvement from incremental AI value; accepted handover and net total effort\r\n   Limit: Not an executed comparison, causal proof or numerical benefit.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- The 60,000-home stock, the 980-case retained programme and small test cohorts are different populations.\r\n- Saved time is capacity until Finance confirms a real value destination.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 43,
+      "number": 44,
       "code": "B09",
       "part_number": 36,
       "baseline_number": 36,
@@ -8080,7 +8142,7 @@
       "notes": "B09 | What is the per-home business case and cash exposure?\nQuestion-led appendix answer, CFO/asset executive; outside spoken route.\nHistorical HA benchmark GBP 6,082/home x 15,600 = GBP 94,879,200 works. Conditional grant min(50% x GBP 6,082, GBP 7,500) = GBP 3,041/home; x15,600 = GBP 47,439,600. Remaining works contribution GBP 3,041/home before other costs. All homes/full benchmark cost eligibility, allocation, award and successful claims are assumed, not established. Current official conditions, caps and dates need Finance/funder verification.\nSEPARATE FICTIONAL PACKAGE: GBP 18,000 contractor + GBP 2,000 internal = GBP 20,000 base. GBP 2,000 contingency gives GBP 22,000 envelope. Eligible GBP 16,000 less fictional GBP 7,500 grant = GBP 8,500 match; plus GBP 4,000 ineligible = GBP 12,500 provider base. Fully spent contingency gives GBP 14,500 exposure. At GBP 12,000 eligible cost, fictional 50% cap gives GBP 6,000 grant and GBP 14,000 provider base. Gross cash before grant receipt remains GBP 20,000.\nEVIDENCE PACK: eligible home/measure -> reviewed assessment -> cost and completion evidence -> reviewed application -> award -> claim -> cash. Real schemes define evidence and approvals. Documentation supports valid applications and claims; it does not create eligibility, allocation, award or cash. No extra grant income or reduced returns/clawback measured.\nE02 exercise fixtures; E21 evidence/ai-cost-evidence.md, Recovered Council Comparison (2026-10-24). Keep GBP works distinct from USD technology; no comparison percentage without approved FX. Return to caller: Last Slide Viewed; separate topic S10 slide 11 for index entry only. Question index slide 27."
     },
     {
-      "number": 44,
+      "number": 45,
       "code": "B10",
       "part_number": 37,
       "baseline_number": 37,
@@ -8167,7 +8229,7 @@
       ]
     },
     {
-      "number": 45,
+      "number": 46,
       "code": "B11",
       "part_number": 38,
       "baseline_number": 38,
@@ -8176,7 +8238,7 @@
       "notes": "B11 | What proves the AI is real and useful rather than a template?\r\nQuestion-led appendix answer | Audience: CTO / panel | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nUse the dated provider/model/usage receipt and actual output source, not a visually fluent paragraph. Historical real calls and persistence are documented. A template or replay can support a fallback demonstration only when labelled; it cannot pass the real-inference gate. Semantic quality, critical omissions, unsafe advice, fairness, review burden and incremental value require separate evaluation. Current live readiness must be re-established rather than inferred from the historical call.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Provider/model/usage and source=ai evidence\r\n- Template/replay is clearly labelled as a fallback\r\n- Real invocation proven; calibrated quality and value come from the pilot\r\n\r\nVISUAL\r\nThree evidence cards: invocation; semantic acceptance; incremental value. Keep the latter gates outstanding.\r\n\r\nRETURN\r\nReturn to S15 (slide 16), AI where it earns its place. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE07 | src/api/README.md | Honest limits; Run it locally; role/context and controlled feature contracts\r\n   Classification: Implementation documentation with explicit dated limitations\r\n   Supports: Real historical Azure SQL/model checks, 60,000 stock versus 980 programme cases, no live housing integration and current acceptance boundaries\r\n   Limit: Local/scripted checks and older deployment results do not establish current staff access, production scale, restore or semantic quality.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\nE04 | docs/ideas/typesafe-system-one-agent-fit.md | Observed Feasibility and Parallel Value Experiment, 2026-10-11; task suitability and serving limitations\r\n   Classification: Dated research, feasibility observations and experiment proposals\r\n   Supports: Decision 1 candidate scoring and screening distinct from rules and generation\r\n   Limit: No general cheaper/faster, calibrated quality, Foundry tier availability or accepted-outcome saving claim.\r\nE13 | docs/architecture/cutover-evidence-pack.md; infra/README.md | Bounded RG Publication Continuation, 2026-10-19; Current Exercise Handover; Direct Entra Setup and Acceptance\r\n   Classification: Dated actual cloud observations, failed attempts and source runbook\r\n   Supports: Current cutover blockers; exact live versus local evidence; preflight, rollback, private backing and owner sign-off requirements\r\n   Limit: No fresh deployment, paid call or genuine staff session performed for this presentation package.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- 6,884 tokens across five runs is a historical observation without human acceptance - not a price, a quality result or an accepted-outcome denominator.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 46,
+      "number": 47,
       "code": "B12",
       "part_number": 39,
       "baseline_number": 39,
@@ -8606,7 +8668,7 @@
       ]
     },
     {
-      "number": 47,
+      "number": 48,
       "code": "B13",
       "part_number": 40,
       "baseline_number": 40,
@@ -9021,7 +9083,7 @@
       ]
     },
     {
-      "number": 48,
+      "number": 49,
       "code": "B14",
       "part_number": 41,
       "baseline_number": 41,
@@ -9092,7 +9154,7 @@
       "notes": "B14 | Is this actually agentic if so much is deterministic?\r\nQuestion-led appendix answer | Audience: Innovation leader / CTO | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nThe architecture deliberately assigns different jobs to rules, models and humans. Models reason over permitted context and prepare drafts or flags; the application determines eligibility and protects state; people retain decisions requiring consent, professional judgement or delegation. That is a bounded AI-assisted operating model. We should not inflate the current autonomy to satisfy the word agentic. Future autonomous actions require an explicit, evaluated task contract and authorised boundary.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Reasoning and preparation are bounded capabilities\r\n- Deterministic orchestration protects controlled state\r\n- Autonomy is task-specific, not a marketing label\r\n\r\nVISUAL\r\nThree ownership bands: policy/state; reasoning/preparation; accountable decision.\r\n\r\nRETURN\r\nReturn to S08 (slide 9), what we challenged. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE03 | docs/reference/research/company/agent-request-challenge.md | Summary and five-agent request challenge; see ai-cost-evidence.md for precise line citations\r\n   Classification: Consultative design analysis\r\n   Supports: Retain five business capabilities while challenging autonomy, service proliferation and agent-first design\r\n   Limit: Not a customer approval or a measured comparison of architecture options.\r\nE06 | docs/architecture/README.md; docs/architecture/assets/README.md; infra/main.bicep | Executive and Technical Architecture; interaction contracts; Icon Source and Terms; modelDeployments and profile parameters\r\n   Classification: Source-based architecture and dated historical handover\r\n   Supports: Single-API assistants, SQL/Blob, Entra, managed identities, model contracts, configured operations and official icons\r\n   Limit: Historical source/deployment evidence, not fresh Azure inventory. GlobalStandard does not establish UK-only processing.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- Five assistants are not five autonomous managers or five active workers.\r\n\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 49,
+      "number": 50,
       "code": "B15",
       "part_number": 42,
       "baseline_number": 42,
@@ -9101,7 +9163,7 @@
       "notes": "B15 | What exactly must happen before a pilot or production decision?\r\nQuestion-led appendix answer | Audience: CEO / CIO / risk | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nAgree a bounded scope, named accountable owners, data and processing approvals, current cost and an evaluation protocol. Prove genuine staff access and role denial, task-bound real inference and SQL persistence on the selected deployment. Complete human task/comprehension, accessibility, safety/privacy and professional acceptance, plus recovery and value tests. Do not infer readiness from an ARM success, fixture test, document merge or a rubric comment. The current pack recommends a gate; it does not claim that gate is passed.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Current deployment, roles, SQL and real-AI evidence\r\n- Human, privacy, professional and accessibility acceptance\r\n- Measured value, cost, recovery and explicit release decision\r\n\r\nVISUAL\r\nThree mandatory gates with owner role and required artifact, all labelled pending until evidence exists.\r\n\r\nRETURN\r\nReturn to S21 (slide 24), the decision. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE02 | docs/case_study_48_addendum.md | Purpose and Status; Owner-Approved Exercise Baseline; Numerical Targets and Attribution; Subsequent Application Exercise Builds\r\n   Classification: Declared exercise assumptions, subsequent owner directions and proposals\r\n   Supports: One-home story, human boundaries, GBP fixture arithmetic, real AI/SQL/Azure requirement and value hypotheses\r\n   Limit: Not company commitments, formal governance approval or operational outcomes.\r\nE12 | docs/adrs/0003-journey-derived-capabilities-runtime-fit.md; docs/case_study_48_addendum.md; docs/reference/regulatory/README.md | ADR Decision 6 and Implementation Status; Responsible AI release boundary; source authority and human acceptance\r\n   Classification: Accepted Basic IoT Hub exercise direction; partial engineering; separate human/legal gates\r\n   Supports: Offline consumer is not live Hub integration; no diagnosis or suppressed hazard route; human/legal/privacy acceptance remains distinct\r\n   Limit: No current legal determination, live telemetry, qualified assessment, fairness or WCAG-conformance claim.\r\nE13 | docs/architecture/cutover-evidence-pack.md; infra/README.md | Bounded RG Publication Continuation, 2026-10-19; Current Exercise Handover; Direct Entra Setup and Acceptance\r\n   Classification: Dated actual cloud observations, failed attempts and source runbook\r\n   Supports: Current cutover blockers; exact live versus local evidence; preflight, rollback, private backing and owner sign-off requirements\r\n   Limit: No fresh deployment, paid call or genuine staff session performed for this presentation package.\r\nE17 | docs/reference/method/ama-capstone-assessment-guide.md; delivery-method-evidence.md; docs/capstone/README.md | Full 20 assessment criteria, individual/section floors and required evidence\r\n   Classification: Published assessment requirements and preparation gap mapping\r\n   Supports: Full final deck/architecture/pitch challenge, including live delivery and thought-leadership evidence\r\n   Limit: This authoring package is not a fresh rubric score, final deck acceptance or a rehearsal transcript.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- No legal-currentness, WCAG-conformance, production-readiness or completed human-validation claim follows from this package.\r\n\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 50,
+      "number": 51,
       "code": "B16",
       "part_number": 43,
       "baseline_number": 43,
@@ -9136,7 +9198,7 @@
       ]
     },
     {
-      "number": 51,
+      "number": 52,
       "code": "B17",
       "part_number": 44,
       "baseline_number": 44,
@@ -9145,7 +9207,7 @@
       "notes": "B17 | When can we go live and who owns the next step?\r\nQuestion-led appendix answer | Audience: CEO / sponsor | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nThe next commitment should be a named owner and deliverable: an agreed validation scope, refreshed cost and current deployment prerequisites. The historical four-week exercise plan is not a newly approved go-live promise. Technical access/capacity, human review and processing decisions affect the sequence. Establish dates after those dependencies and the finite test are authorised. A commercial pilot and an operational release remain separate decisions.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Dependency-led plan: dates follow the gates\r\n- Programme owns scope; Finance owns spend review\r\n- Technical and control owners supply acceptance evidence\r\n\r\nVISUAL\r\nReadiness sequence with dependencies rather than calendar dates.\r\n\r\nRETURN\r\nReturn to S20 (slide 23), the roadmap. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE02 | docs/case_study_48_addendum.md | Purpose and Status; Owner-Approved Exercise Baseline; Numerical Targets and Attribution; Subsequent Application Exercise Builds\r\n   Classification: Declared exercise assumptions, subsequent owner directions and proposals\r\n   Supports: One-home story, human boundaries, GBP fixture arithmetic, real AI/SQL/Azure requirement and value hypotheses\r\n   Limit: Not company commitments, formal governance approval or operational outcomes.\r\nE11 | docs/case_study_48_addendum.md; docs/reference/README.md | Finite Costed Execution Plan Options, 2026-10-20; 2026-10-22 USD 700 revision and post-change correction\r\n   Classification: 2026-10-22 owner budget decision, separate unexecuted planning proposals and historical scoped observations\r\n   Supports: USD 700 owner-set October all-in forecast ceiling with 2026-10-25T16:02Z expiry; USD 535.33 pre-change forecast requires refresh; outside-group costs unknown\r\n   Limit: Not a production price, current bill or unconditional tranche approval. Separate planning and acceptance gates remain blocked.\r\nE13 | docs/architecture/cutover-evidence-pack.md; infra/README.md | Bounded RG Publication Continuation, 2026-10-19; Current Exercise Handover; Direct Entra Setup and Acceptance\r\n   Classification: Dated actual cloud observations, failed attempts and source runbook\r\n   Supports: Current cutover blockers; exact live versus local evidence; preflight, rollback, private backing and owner sign-off requirements\r\n   Limit: No fresh deployment, paid call or genuine staff session performed for this presentation package.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- USD 700 is the owner-set October all-in forecast ceiling - not a monthly production cost or unconditional tranche authority. Execution prerequisites remain blocked and authority expires 2026-10-25T16:02Z. USD 450/month is historical.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 52,
+      "number": 53,
       "code": "B18",
       "part_number": 45,
       "baseline_number": 45,
@@ -9161,7 +9223,7 @@
       "notes": "B18 | Can you demonstrate a new live action right now?\r\nQuestion-led appendix answer | Audience: Any executive | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nOnly if it is already within the preflighted, authorised demonstration boundary. We will not grant a role, bypass private networking, enable assistant authority, submit a grant or send a resident message on the fly. A ten-minute demonstration should show known behaviour and a failure boundary, not become an infrastructure repair session. If live access fails, switch once to the prepared evidence route and say exactly what it does and does not prove.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Only pre-authorised, reversible constructed scope\r\n- No unplanned role, network, spend or data changes\r\n- Fallback is visibly labelled evidence, never simulated live proof\r\n\r\nVISUAL\r\nDemo route selector: live passed / labelled evidence / unavailable. No silent mock fallback.\r\n\r\nRETURN\r\nReturn to S22 (slide 25), the demo. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE07 | src/api/README.md | Honest limits; Run it locally; role/context and controlled feature contracts\r\n   Classification: Implementation documentation with explicit dated limitations\r\n   Supports: Real historical Azure SQL/model checks, 60,000 stock versus 980 programme cases, no live housing integration and current acceptance boundaries\r\n   Limit: Local/scripted checks and older deployment results do not establish current staff access, production scale, restore or semantic quality.\r\nE13 | docs/architecture/cutover-evidence-pack.md; infra/README.md | Bounded RG Publication Continuation, 2026-10-19; Current Exercise Handover; Direct Entra Setup and Acceptance\r\n   Classification: Dated actual cloud observations, failed attempts and source runbook\r\n   Supports: Current cutover blockers; exact live versus local evidence; preflight, rollback, private backing and owner sign-off requirements\r\n   Limit: No fresh deployment, paid call or genuine staff session performed for this presentation package.\r\n\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 53,
+      "number": 54,
       "code": "B19",
       "part_number": 46,
       "baseline_number": 46,
@@ -9516,7 +9578,7 @@
       ]
     },
     {
-      "number": 54,
+      "number": 55,
       "code": "B20",
       "part_number": 47,
       "baseline_number": 47,
@@ -9756,7 +9818,7 @@
       ]
     },
     {
-      "number": 55,
+      "number": 56,
       "code": "B21",
       "part_number": 48,
       "baseline_number": 48,
@@ -9765,7 +9827,7 @@
       "notes": "B21 | How do you prevent hallucinations and prompt injection?\r\nQuestion-led appendix answer | Audience: CISO / CTO / risk | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nConstrain inputs and outputs, keep source and task versions, enforce permissions before model context and again at review, and treat documents as evidence rather than instructions. Validate schema and citations, allow abstention and retain a manual route. These controls reduce risk; they do not prove semantic truth or immunity to prompt injection. Critical-error and unsafe-advice evaluation, red-team work and authorised release evidence remain separate. This answer describes design controls, not a fresh security audit.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Permitted task context and source/version binding\r\n- Schema/citation checks plus independent semantic review\r\n- Built to contain vulnerabilities and hallucinations, not to deny them\r\n\r\nVISUAL\r\ndiagrams/04-controlled-ai-flow.svg with untrusted evidence and review boundaries called out in notes.\r\n\r\nRETURN\r\nReturn to S17 (slide 20), controls by design. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\nE12 | docs/adrs/0003-journey-derived-capabilities-runtime-fit.md; docs/case_study_48_addendum.md; docs/reference/regulatory/README.md | ADR Decision 6 and Implementation Status; Responsible AI release boundary; source authority and human acceptance\r\n   Classification: Accepted Basic IoT Hub exercise direction; partial engineering; separate human/legal gates\r\n   Supports: Offline consumer is not live Hub integration; no diagnosis or suppressed hazard route; human/legal/privacy acceptance remains distinct\r\n   Limit: No current legal determination, live telemetry, qualified assessment, fairness or WCAG-conformance claim.\r\nE07 | src/api/README.md | Honest limits; Run it locally; role/context and controlled feature contracts\r\n   Classification: Implementation documentation with explicit dated limitations\r\n   Supports: Real historical Azure SQL/model checks, 60,000 stock versus 980 programme cases, no live housing integration and current acceptance boundaries\r\n   Limit: Local/scripted checks and older deployment results do not establish current staff access, production scale, restore or semantic quality.\r\n\r\nTEXT ALTERNATIVE (diagram 04: controlled AI flow)\r\nCapture current role/case scope, permitted evidence and source/version IDs. Make a bounded model call outside the database lock. Validate schema, citations and freshness; reject or retain explicit errors rather than fabricate a success. Store a valid output as unreviewed. A person checks the source and current permissions; a separate domain action still needs its own authority. Model failure, disabled assistance or exhausted allowance leaves owned manual work. Hazards bypass the optional AI path. Citation presence is not semantic truth.\r\nUse four appears for explanation; keep the failure strip always visible. Do not animate a token stream to imply fresh inference.\r\nShared legend: deep green text and solid rails = application, human or logical workflow relationships described in the sources, not a fresh deployment test; pale blue = evidence, identity or configured dependencies; pale purple = bounded model assistance; amber = unknown, proposed or deferred work (read the words; colour alone is not the status). These are curated static source views of the exercise, not live inventory. A service icon does not prove deployment.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 56,
+      "number": 57,
       "code": "B22",
       "part_number": 49,
       "baseline_number": 49,
@@ -10101,7 +10163,7 @@
       ]
     },
     {
-      "number": 57,
+      "number": 58,
       "code": "B23",
       "part_number": 50,
       "baseline_number": 50,
@@ -10110,7 +10172,7 @@
       "notes": "B23 | How will you know this is fair and accessible?\r\nQuestion-led appendix answer | Audience: CEO / resident services / risk | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nKeep assisted routes and native semantics, check task success and comprehension, and inspect errors and exclusions by agreed cohorts without exposing small groups. The exercise targets WCAG 2.2 AA and has engineering work, but partial scans or role-agent walkthroughs cannot establish conformance or fairness. Appropriate human research and reviewer-approved thresholds are required. An AI result that improves average speed while worsening a critical group outcome should not pass the gate.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- No-digital route and understandable explanations\r\n- Cohort errors, exclusions and unknowns are visible\r\n- Engineering checks != resident or WCAG acceptance\r\n\r\nVISUAL\r\nOutcome comparison with guardrails and visible unknowns, not a compliance seal.\r\n\r\nRETURN\r\nReturn to S12 (slide 13), one home, end to end. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE02 | docs/case_study_48_addendum.md | Purpose and Status; Owner-Approved Exercise Baseline; Numerical Targets and Attribution; Subsequent Application Exercise Builds\r\n   Classification: Declared exercise assumptions, subsequent owner directions and proposals\r\n   Supports: One-home story, human boundaries, GBP fixture arithmetic, real AI/SQL/Azure requirement and value hypotheses\r\n   Limit: Not company commitments, formal governance approval or operational outcomes.\r\nE12 | docs/adrs/0003-journey-derived-capabilities-runtime-fit.md; docs/case_study_48_addendum.md; docs/reference/regulatory/README.md | ADR Decision 6 and Implementation Status; Responsible AI release boundary; source authority and human acceptance\r\n   Classification: Accepted Basic IoT Hub exercise direction; partial engineering; separate human/legal gates\r\n   Supports: Offline consumer is not live Hub integration; no diagnosis or suppressed hazard route; human/legal/privacy acceptance remains distinct\r\n   Limit: No current legal determination, live telemetry, qualified assessment, fairness or WCAG-conformance claim.\r\nE15 | docs/reference/research/ux/prototype-learnings-and-simplicity-review.md; docs/reference/research/ux/zava-forward-prototype-profile-review.md | Prototype learnings; owner feedback; shared workbench direction; profile review and validation limits\r\n   Classification: Owner feedback, expert artifact review and role-instrument hypotheses\r\n   Supports: Simpler workbench, ownership, evidence and assisted routes; prototype/MVP design learning\r\n   Limit: Not a resident interview, observed workforce acceptance or complete usability/accessibility result.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- No legal-currentness, WCAG-conformance, production-readiness or completed human-validation claim follows from this package.\r\n\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 58,
+      "number": 59,
       "code": "B24",
       "part_number": 51,
       "baseline_number": 51,
@@ -10119,7 +10181,7 @@
       "notes": "B24 | How will you keep policy, law and funding rules current?\n\r\nQuestion-led appendix answer | Audience: Risk / legal / CFO | Not part of the spoken route; show only when asked.\n\r\n\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\n\r\nSeparate legislation, guidance, policy, funding conditions and internal interpretation. Keep dated evidence and review official sources before consequential use. A detected change should identify affected requirements, rules, journeys, tests and evidence, then go to named legal/compliance/professional owners. Models may retrieve, compare and flag; they must not decide that a legal duty is satisfied or silently activate a new rule. Dated official-source snapshots; currentness and named legal review required before consequential use.\n\r\n\n\r\nON-SLIDE COPY (slides.json, verbatim)\n\r\n- Dated sources with authority classification\n\r\n- Detected change -> reviewed rule change -> tests\n\r\n- No silent model update to live controls\n\r\n\n\r\nVISUAL\n\r\nSource -> reviewed change item -> approved control version -> regression evidence.\n\r\n\n\r\nRETURN\n\r\nReturn to S03 (slide 3), three clocks. Question index = slide 27. In Slide Show type the number and press Enter.\n\r\nA full backup explanation replaces detail on the main route; it does not add free time.\n\r\n\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\n\r\nE02 | docs/case_study_48_addendum.md | Purpose and Status; Owner-Approved Exercise Baseline; Numerical Targets and Attribution; Subsequent Application Exercise Builds\n\r\n   Classification: Declared exercise assumptions, subsequent owner directions and proposals\n\r\n   Supports: One-home story, human boundaries, GBP fixture arithmetic, real AI/SQL/Azure requirement and value hypotheses\n\r\n   Limit: Not company commitments, formal governance approval or operational outcomes.\n\r\nE12 | docs/adrs/0003-journey-derived-capabilities-runtime-fit.md; docs/case_study_48_addendum.md; docs/reference/regulatory/README.md | ADR Decision 6 and Implementation Status; Responsible AI release boundary; source authority and human acceptance\n\r\n   Classification: Accepted Basic IoT Hub exercise direction; partial engineering; separate human/legal gates\n\r\n   Supports: Offline consumer is not live Hub integration; no diagnosis or suppressed hazard route; human/legal/privacy acceptance remains distinct\n\r\n   Limit: No current legal determination, live telemetry, qualified assessment, fairness or WCAG-conformance claim.\n\r\nE18 | docs/reference/regulatory/README.md | Authority and Use; Change Assessment and Monitoring Register; Managed Update Workflow\n\r\n   Classification: Repository source-governance convention\n\r\n   Supports: Dated sources, authority hierarchy, human approval and reviewed control updates\n\r\n   Limit: No live legal-source currentness check or operational activation performed for this package.\n\r\n\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\n\r\n- No legal-currentness, WCAG-conformance, production-readiness or completed human-validation claim follows from this package.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 59,
+      "number": 60,
       "code": "B25",
       "part_number": 52,
       "baseline_number": 52,
@@ -10128,7 +10190,7 @@
       "notes": "B25 | What is your Tokenomics unit and can the AI bill run away?\nQuestion-led appendix answer, CFO/panel; outside spoken route.\nEXACT INFERENCE WORKINGS: 6,884 historical tokens / five runs = 1,376.8/run, not human-accepted work. Assumed x10 = 13,768/task; assumed x20 tasks = 275,360/home. All tokens at the historical secondary-source GPT-4.1-mini output-rate assumption USD 1.60/million (2026-10-23): USD 0.440576/home; x15,600 = USD 6,872.9856. Doubled workload = USD 0.881152/home and USD 13,745.9712 total. Repeated chat, retries, evaluations, other models and price changes may increase use. Not verified current deployment pricing or measured lifetime workload.\nACCEPTED-OUTCOME TCA: total attributable task cost / human-accepted proposals above an agreed quality floor. Include platform/hosting allocation, licensing, integration, staff, review/correction/re-review, assurance, training, support, maintenance and exit, with disclosed energy/capital. Do not double count shared platform. OD-51 still needs owner/Finance denominator, quality floor, budgets, alert owners and dated billing/price basis. Zero/unknown denominator = not measurable. Track accepted handover separately; neither is cost per planned home.\nCONTROLS: finite calls/tokens/expiry and partial assistant-path usage exist; budget notifications are not hard stops. Complete attribution, task/period monetary budgets with hard termination, per-request calls/depth and billing reconciliation are proposed, PRD AC-107-110 not run. Retain critical misses, unsupported claims, overrides and reopenings beside cost. No saving/payback established; full-project P is unpriced. The recovered scenario does not satisfy issue #435 acceptance.\nE19 historical usage, E05 BRD FR-052/NFR-012/OD-51 and PRD acceptance requirements, E11 dated envelope, E21 evidence/ai-cost-evidence.md, Recovered Council Comparison (2026-10-24). Return to caller via Last Slide Viewed; fixed topic S18 slide 21 only for index entry. Question index slide 27."
     },
     {
-      "number": 60,
+      "number": 61,
       "code": "B26",
       "part_number": 53,
       "baseline_number": 53,
@@ -10146,7 +10208,7 @@
       "notes": "B26 | Why not cache every answer and route everything to the cheapest model?\r\nQuestion-led appendix answer | Audience: CIO / CTO / CFO | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nA cheap answer that misses a critical fact is not a cheaper accepted outcome. Compare candidate routes on the same held-out cases, including abstentions, unsupported claims, review and latency. A cache needs a demonstrated equivalence contract: same permitted scope, relevant evidence and control versions, current authority and valid task. It must not leak one case or person's answer into another. Routing, caching and context trimming are proposed optimisations to evaluate, not deployed universal controls. Complete measurement must include legacy paths that currently discard usage.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Same permission, evidence version and task validity required\r\n- Smallest model must clear held-out quality and latency thresholds\r\n- Change one lever, compare, then keep or revert\r\n\r\nVISUAL\r\nOne-lever experiment: baseline -> routing OR context OR cache -> quality/latency/cost check -> retain/revert.\r\n\r\nRETURN\r\nReturn to S18 (slide 21), AI economics. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE19 | docs/reference/resources/ai-tokenomics.md; docs/capstone/pitch/tokenomics-pitch-brief.md | What Zava Forward Can Already Show; Gaps; Executive Questions; Numbers to Bring\r\n   Classification: PR #433 merged 2026-10-23 baseline: public draft framing, repository observations and proposed requirements\r\n   Supports: 6,884 tokens/five runs; partial metering; finite authority not money cap; accepted-proposal quality-floor unit; TCA and keep/revert comparison\r\n   Limit: No dated price or human-accepted denominator, no cheaper/faster/payback claim. Public Tokenomics framing is draft, not an industry standard. No internal Microsoft material is included.\r\nE04 | docs/ideas/typesafe-system-one-agent-fit.md | Observed Feasibility and Parallel Value Experiment, 2026-10-11; task suitability and serving limitations\r\n   Classification: Dated research, feasibility observations and experiment proposals\r\n   Supports: Decision 1 candidate scoring and screening distinct from rules and generation\r\n   Limit: No general cheaper/faster, calibrated quality, Foundry tier availability or accepted-outcome saving claim.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- Finite call/token allowances and expiry are not a currency cap. Complete metering, monetary/task/period budgets and request/depth limits are proposed requirements, not observed controls.\r\n\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 61,
+      "number": 62,
       "code": "B27",
       "part_number": 54,
       "baseline_number": 54,
@@ -10405,7 +10467,7 @@
       "notes": "B27 | What stops chat and agent sprawl multiplying hidden calls?\r\nQuestion-led appendix answer | Audience: CTO / CIO / panel | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nThe assistant design does not run an open-ended autonomous agent conversation. However, chat, memory, retries and additional model paths can multiply calls, so a finite authority allowance alone is not enough to describe cost per user request. The merged Tokenomics requirements call for complete per-call metering, request attribution, task/period monetary budgets and tested call/depth bounds with a workflow-only stop. AC-109 is the acceptance test that proves it in the pilot. No API gateway, semantic cache or hard currency stop should be drawn as implemented to satisfy this answer.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Deterministic state graph, not an open-ended agent loop\r\n- Existing bounded authority expires and exhausts\r\n- Per-request call/depth limits are proposed, Not run\r\n\r\nVISUAL\r\nOne user request branching into a bounded call tree, all proposed request bounds marked dashed. Avoid presenting draft Big-T notation as an industry standard.\r\n\r\nRETURN\r\nReturn to S18 (slide 21), AI economics. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE19 | docs/reference/resources/ai-tokenomics.md; docs/capstone/pitch/tokenomics-pitch-brief.md | What Zava Forward Can Already Show; Gaps; Executive Questions; Numbers to Bring\r\n   Classification: PR #433 merged 2026-10-23 baseline: public draft framing, repository observations and proposed requirements\r\n   Supports: 6,884 tokens/five runs; partial metering; finite authority not money cap; accepted-proposal quality-floor unit; TCA and keep/revert comparison\r\n   Limit: No dated price or human-accepted denominator, no cheaper/faster/payback claim. Public Tokenomics framing is draft, not an industry standard. No internal Microsoft material is included.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- Finite call/token allowances and expiry are not a currency cap. Complete metering, monetary/task/period budgets and request/depth limits are proposed requirements, not observed controls.\r\n- Public Tokenomics community framing is draft - not an industry or Microsoft standard. No internal Microsoft material is used.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 62,
+      "number": 63,
       "code": "B28",
       "part_number": 56,
       "baseline_number": 54,
@@ -10724,7 +10786,7 @@
       "notes": "B27 | What stops chat and agent sprawl multiplying hidden calls?\r\nQuestion-led appendix answer | Audience: CTO / CIO / panel | Not part of the spoken route; show only when asked.\r\n\r\nANSWER FIRST (one sentence), THEN THE STRONGEST EVIDENCE AND ITS LIMIT\r\nThe assistant design does not run an open-ended autonomous agent conversation. However, chat, memory, retries and additional model paths can multiply calls, so a finite authority allowance alone is not enough to describe cost per user request. The merged Tokenomics requirements call for complete per-call metering, request attribution, task/period monetary budgets and tested call/depth bounds with a workflow-only stop. AC-109 is the acceptance test that proves it in the pilot. No API gateway, semantic cache or hard currency stop should be drawn as implemented to satisfy this answer.\r\n\r\nON-SLIDE COPY (slides.json, verbatim)\r\n- Deterministic state graph, not an open-ended agent loop\r\n- Existing bounded authority expires and exhausts\r\n- Per-request call/depth limits are proposed, Not run\r\n\r\nVISUAL\r\nOne user request branching into a bounded call tree, all proposed request bounds marked dashed. Avoid presenting draft Big-T notation as an industry standard.\r\n\r\nRETURN\r\nReturn to S18 (slide 21), AI economics. Question index = slide 27. In Slide Show type the number and press Enter.\r\nA full backup explanation replaces detail on the main route; it does not add free time.\r\n\r\nEVIDENCE AND CLAIM CLASSIFICATION\r\nE19 | docs/reference/resources/ai-tokenomics.md; docs/capstone/pitch/tokenomics-pitch-brief.md | What Zava Forward Can Already Show; Gaps; Executive Questions; Numbers to Bring\r\n   Classification: PR #433 merged 2026-10-23 baseline: public draft framing, repository observations and proposed requirements\r\n   Supports: 6,884 tokens/five runs; partial metering; finite authority not money cap; accepted-proposal quality-floor unit; TCA and keep/revert comparison\r\n   Limit: No dated price or human-accepted denominator, no cheaper/faster/payback claim. Public Tokenomics framing is draft, not an industry standard. No internal Microsoft material is included.\r\nE09 | docs/adrs/0002-pilot-readiness-architecture.md; src/agents/README.md; src/core/src/zava_forward/core/assistants.py | Five-assistant exercise runtime and finite operator authority; proposal capture/review and token handling\r\n   Classification: Source controls and dated bounded operator observations\r\n   Supports: Five current API assistants, SQL transactions, scoped evidence, inference outside locks, finite allowances, expired/disabled denial and unreviewed output\r\n   Limit: Normal authority/scans off after bounded QA; token allowances are not currency caps or complete per-request/period budgets.\r\n\r\nEVIDENCE GUARDRAILS FOR THIS SLIDE\r\n- Finite call/token allowances and expiry are not a currency cap. Complete metering, monetary/task/period budgets and request/depth limits are proposed requirements, not observed controls.\r\n- Public Tokenomics community framing is draft - not an industry or Microsoft standard. No internal Microsoft material is used.\nNAVIGATION (PR438 correction): During an interruption, Return to caller uses Last Slide Viewed to resume the interrupted main slide. Use the separate fixed Topic button only after entry from the appendix index. PDF readers use the fixed topic link or their own Back history."
     },
     {
-      "number": 63,
+      "number": 64,
       "code": "B29",
       "part_number": 61,
       "baseline_number": 54,
@@ -10734,7 +10796,7 @@
       "headers": [
         {
           "id": 11702,
-          "text": "Index: page 34",
+          "text": "Index: page 35",
           "size": 12,
           "box": [
             8.7,
@@ -11418,12 +11480,12 @@
         "B29 | What happens when each service fails?",
         "SAY IF ASKED: each service has a failure mode, a defined effect on the case and a recovery that the repository supports. The honest limit is that a full restore drill has not been run, and several resilience settings are options that are off by default.",
         "EVIDENCE: infra modules for Container Apps, SQL, storage, Key Vault and edge; the Azure OpenAI fallback to rules in the chat panel and its tests; the stale-reading handling recorded in the demo runbook. The status column states the strongest evidence found, not a service-level objective.",
-        "BOUNDARY: no availability target, recovery time or recovery point objective is claimed. Resilience is configured in the architecture; whole-system recovery drills are the next milestone (page 50)."
+        "BOUNDARY: no availability target, recovery time or recovery point objective is claimed. Resilience is configured in the architecture; whole-system recovery drills are the next milestone (page 51)."
       ],
       "notes": "B29 | What happens when each service fails?\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
     },
     {
-      "number": 64,
+      "number": 65,
       "code": "B30",
       "part_number": 62,
       "baseline_number": 54,
@@ -11433,7 +11495,7 @@
       "headers": [
         {
           "id": 11702,
-          "text": "Index: page 34",
+          "text": "Index: page 35",
           "size": 12,
           "box": [
             8.7,
@@ -11783,7 +11845,7 @@
       "notes": "B30 | Brief, research, agents, review: how this was built\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
     },
     {
-      "number": 65,
+      "number": 66,
       "code": "B31",
       "part_number": 64,
       "baseline_number": 54,
@@ -11793,7 +11855,7 @@
       "headers": [
         {
           "id": 11702,
-          "text": "Index: page 34",
+          "text": "Index: page 35",
           "size": 12,
           "box": [
             8.7,
@@ -12396,7 +12458,7 @@
         "B31 | Evaluation runs: what was judged and what passed",
         "SAY IF ASKED: every committed run used GPT-6.2 as the judge. The six-question runs cover the baseline and pass zero to three, depending on the run; calibration uses constructed controls and tuning uses the 30-case corpus. None is expert or legal acceptance. The tuning row shows seven hosted tuning runs on one corpus, which is why 21 of 30 is not a quality figure.",
         "EVIDENCE: counts, judge and failed dimensions are read from the staff_grounding result files in src/agents/evals (answer_quality, contract_reassessment, typed_evidence, typed_reassessment, model_pilot, calibration_v3) and from the 3 December live-verification note. The tuning history is in the guide's rubric iteration section; its receipts are outside the repository.",
-        "BOUNDARY: the guide records runs 1 and 7 of the tuning history as incomplete submissions, yet its table and the runbook give run 7 as 21 of 30; the owner decided on 3 December to say 'up to 21 of 30 on a tuned corpus, one run unverified' until the receipts are produced. Failed-check counts are per run and one item can fail several checks."
+        "BOUNDARY: the guide marks tuning runs 1 and 7 as incomplete. The 21 of 30 entry is unverified tuning on one corpus, not a verified target hit, legal accuracy or independent acceptance. Failed-check counts are per run and one item can fail several checks."
       ],
       "notes": "B31 | Evaluation runs: what was judged and what passed\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
     }
@@ -12440,7 +12502,7 @@
         "code": "S26",
         "seconds": 60,
         "say": "Three options. Improve the process and staffing alone; add a shared workflow with rules; or add bounded AI to that workflow. Staffing alone may remove the bottleneck more directly, so we test that comparison first. I recommend the third for a pilot, because reading evidence and drafting are plausible bottlenecks, while predictable checks stay rules. We compare accepted outcomes and count the checking effort. If rules match AI, we keep the simpler route and report the negative finding. The software has to earn its place.",
-        "action": "Depth on request: If a technical panellist wants the alternatives, open page 35 (bounded AI against workflow and rules) or page 36 (integrate or replace the housing system), then return to this page."
+        "action": "Depth on request: If a technical panellist wants the alternatives, open page 36 (bounded AI against workflow and rules) or page 37 (integrate or replace the housing system), then return to this page."
       },
       {
         "code": "S07",
@@ -12456,7 +12518,7 @@
         "code": "S10",
         "seconds": 45,
         "say": "Before building, we stress-tested the economics with twenty what-if scenarios. A historical housing-association benchmark of 6,082 pounds a home puts works for 15,600 homes at about 95 million pounds. The conditional grant, half the benchmark per home, is about 47 million. That assumes every home and cost is eligible and every claim succeeds. An award is not cash, and the fictional 20,000-pound package stays separate.",
-        "action": "Depth on request: For the per-home case and cash exposure, open page 43; for whether delivery doubles, open page 42."
+        "action": "Depth on request: For the per-home case and cash exposure, open page 44; for whether delivery doubles, open page 43."
       },
       {
         "code": "S06",
@@ -12473,31 +12535,31 @@
         "code": "S11",
         "seconds": 70,
         "say": "One case service connects the employee and resident experiences. The API checks who may see or change each record. SQL holds versioned case state and audit; Blob holds documents. We chose Container Apps over AKS: it runs the HTTP service and bounded workers without operating Kubernetes, and AKS needs a measured networking or scheduling reason. SQL keeps case state transactional and auditable; Fabric and Power BI are a later comparison. Sixty thousand homes is the case scale, not a concurrency result, so load testing is still to do. If a home's sensor data is too thin, too old or declined, we ignore it and staff review by hand.",
-        "action": "Depth on request: For the full application architecture, open page 44; for why Container Apps and SQL rather than AKS or a data platform, stay here and use the notes."
+        "action": "Depth on request: For the full application architecture, open page 45; for why Container Apps and SQL rather than AKS or a data platform, stay here and use the notes."
       },
       {
         "code": "S11A",
         "seconds": 35,
         "say": "Sensors enter validated SQL history through the receiving chain. For real data our proposed boundary is UK application, storage and Standard-model inference. This drawing also includes Global and Sweden options, so it does not prove a UK-only deployment. Identity, provider access and backups need separate review, and Legal and the Data Protection Officer must approve real-data processing.",
-        "action": "Depth on request: For the UK data boundary and migration options, open page 56."
+        "action": "Depth on request: For the UK data boundary and migration options, open page 57."
       },
       {
         "code": "S13",
         "seconds": 55,
         "say": "Five bounded agents cover stock, assessment, funding, coordination and quality. Employee and resident channels receive different permitted context; a specialist and its task helpers prepare the next action. One case service keeps state, evidence versions and decisions together. Rules rank and check known fields without a model. Decision 1.1 answers bounded document questions with a probability and can abstain; the language model reads, explains and drafts. The law store supplies cited provisions a person can inspect. Those mechanisms target less handoff delay, rework and incomplete grant evidence. They do not give a model authority to consent, submit funding or accept works.",
-        "action": "Depth on request: For where rules, the decision model and generation each fit, open page 38; for whether this is really agentic, open page 48."
+        "action": "Depth on request: For where rules, the decision model and generation each fit, open page 39; for whether this is really agentic, open page 49."
       },
       {
         "code": "S25",
         "seconds": 40,
         "say": "Here is the question Aadi asks in the demo, traced end to end. He signs in with Microsoft Entra, and the API checks his role and case scope. He chooses the Quality evidence agent. The law store supplies provisions, 1,313 from 16 sources, and a model drafts the answer. A schema, citation and freshness check runs; a stale or failed check stops the answer. He sees up to three cited provisions and opens the saved document. Foundry records the specialist, timing and usage. The chips say what is implemented, configured or only designed.",
-        "action": "Depth on request: For hallucination and prompt injection, open page 55; for what proves the AI is real, open page 45."
+        "action": "Depth on request: For hallucination and prompt injection, open page 56; for what proves the AI is real, open page 46."
       },
       {
         "code": "S15",
         "seconds": 50,
         "say": "Autonomy is earned. The brief asked for level three assessment and funding drafts, and coordination within resident preferences. Today's service mainly provides level two evidence preparation and options. That is a deliberate release boundary, while fuller draft scope remains work to complete. Assessment moves up only after complete-draft quality and coordinator sign-off; funding needs bid-quality evidence and Finance controls. Coordination needs committed capacity, current preferences and explicit resident confirmation, including cancellation and recovery. Stock remains level two. Quality has source-coded level four review flags, with live activation still to prove. A flag never accepts its own work.",
-        "action": "Depth on request: For the full autonomy matrix, open page 37; for what stops a person rubber-stamping, open page 41."
+        "action": "Depth on request: For the full autonomy matrix, open page 38; for what stops a person rubber-stamping, open page 42."
       },
       {
         "code": "S14",
@@ -12508,7 +12570,7 @@
         "code": "S16",
         "seconds": 70,
         "say": "This is the source architecture, not proof that the complete route is accepted live. Every home record sits inside three boundaries. One Container Apps API owns workflow and scoped help; Entra authenticates and the API rechecks role, case and field. SQL holds cases and audit, Blob holds evidence, and model outputs remain proposals. Private endpoints, managed identities, edge and monitoring settings are authored controls, not acceptance by diagram. Sensors ask for human review; resident reports bypass telemetry. Current end-to-end staff, role, SQL and AI acceptance still needs its own evidence.",
-        "action": "Depth on request: For failure and recovery, open page 50 or page 63; for IoT and device readings, open page 53."
+        "action": "Depth on request: For failure and recovery, open page 51 or page 64; for IoT and device readings, open page 54."
       },
       {
         "code": "S17",
@@ -12519,19 +12581,19 @@
         "code": "S28",
         "seconds": 30,
         "say": "We checked answers to six baseline questions. A separate model, GPT-6.2, scores each answer against seven checks. An answer only counts if it passes all seven. Depending on the run, zero to three passed. That's why I'm not asking to give the assistant more authority.",
-        "action": "Depth on request: For each evaluation run, open page 65."
+        "action": "Depth on request: For each evaluation run, open page 66."
       },
       {
         "code": "S19",
         "seconds": 35,
         "say": "The sign-in failure in our build history led to our paper, Everything but the Software, now public on arXiv. Across 315 coding runs, only one ended with an open regression. Consolidation improved coverage by 1.19 percentage points, below the ten-point target, and added resource cost. One task, incomplete judging and billing: not a universal productivity result. For this product, we test the journey people actually use.",
-        "action": "Depth on request: For the full study, open page 47."
+        "action": "Depth on request: For the full study, open page 48."
       },
       {
         "code": "S21",
         "seconds": 100,
         "say": "I'd start in Locality B with 348 homes, split into two groups of 174. Both use the same workflow for 16 weeks from 1 February. One gets AI and the other doesn't. The synthetic baseline suggests about 20 handovers per group, so this is an early indication. I'd look for 30 percent more accepted handovers per week in the AI group without more rework. The 88 a week on the earlier slide is the programme target. Technology is about 1,400 pounds, or up to 4,000 if usage runs high. Finance still needs to estimate staff and review time. If the rules do as well once we count the checking, I'd keep the rules.",
-        "action": "Depth on request: For what must happen before a pilot or production decision, open page 49; for go-live and ownership, open page 51."
+        "action": "Depth on request: For what must happen before a pilot or production decision, open page 50; for go-live and ownership, open page 52."
       },
       {
         "code": "S22",
@@ -12547,7 +12609,7 @@
         "code": "S29",
         "seconds": 50,
         "say": "What does it cost? The platform runs for about 357 pounds a month: the database and evidence store, secure networking, three small applications, monitoring and sensor intake. The pilot, 16 weeks over 348 homes, is about 1,400 pounds of technology, up to 4,000 if usage runs high. For all 15,600 homes it is about 9,600 pounds a year, up to 17,900: roughly a pound a home. People, integration and assurance come on top; the pilot sizes them and Finance sets the all-in figure.",
-        "action": "Depth on request: For the technology cost today, open page 39; for the Tokenomics unit and runaway use, open pages 59 to 61."
+        "action": "Depth on request: For the technology cost today, open page 40; for the Tokenomics unit and runaway use, open pages 60 to 62."
       },
       {
         "code": "S27",
@@ -12565,52 +12627,52 @@
       {
         "question": "Why not hire more people?",
         "answer": "Your challenge is whether staffing would remove the bottleneck more directly. It may: physical delivery and review capacity remain constraints. Test process improvement first and price extra capacity alongside the workflow. Keep AI only if it improves accepted outcomes after review effort.",
-        "reference": "Page 35: three options."
+        "reference": "Page 36: three options."
       },
       {
         "question": "Why not Copilot Studio, Dynamics or a housing product?",
         "answer": "You are asking why custom software is justified. This demonstrator tests case authority, evidence and resident-choice contracts; it is not a procurement result. Compare configuration in the existing housing system, Dynamics or Copilot Studio on those same contracts, integration, recovery, licensing and whole-service cost. Buy or configure if that meets them more cheaply. Digital and Procurement own that fit-gap appraisal.",
-        "reference": "Pages 35-36: options and integration. No vendor bake-off performed."
+        "reference": "Pages 36-37: options and integration. No vendor bake-off performed."
       },
       {
         "question": "Does it replace the housing system?",
         "answer": "You want to avoid another system of record. Integrate first: agree authoritative fields, identities and reconciliation with housing and repairs. A connector or replacement needs discovery and approval; this demo proves neither.",
-        "reference": "Page 36."
+        "reference": "Page 37."
       },
       {
         "question": "Will it double delivery and capture GBP 40m?",
         "answer": "You are asking whether the brief's ambition is proven. It is not. Accepted handovers depend on surveys, contractors, consent, quality and cash as well as administration. Finance must verify eligible claims and measure incremental grant capture; 47.4 million pounds is a conditional scenario, not an award.",
-        "reference": "Pages 42-43."
+        "reference": "Pages 43-44."
       },
       {
         "question": "Can it scale beyond 60,000 homes?",
         "answer": "You are asking about concurrency and throughput, not stored-home count. Sixty thousand is the case scale. I do not have a production capacity result. Digital must load-test peak users, evidence volumes, SQL contention and worker queues, then split workers or resize the bottleneck against measured latency and recovery targets.",
-        "reference": "Page 44: architecture; performance remains unmeasured."
+        "reference": "Page 45: architecture; performance remains unmeasured."
       },
       {
         "question": "What fails and how does it recover?",
         "answer": "Your concern is service continuity when AI or Azure fails. A failed or withheld answer cannot approve a case; the owned manual and independent safety routes remain. Use correlated traces to diagnose task failure and a controlled rollback for a bad image. Restart evidence is narrower than a tested restore: a full recovery drill remains a release requirement.",
-        "reference": "Page 50."
+        "reference": "Page 51."
       },
       {
         "question": "Why Container Apps rather than AKS?",
         "answer": "You are asking what cluster control would buy us. Container Apps fits the current HTTP service and bounded workers without operating Kubernetes. Choose AKS if a measured networking, scheduling or runtime requirement needs that control and justifies its operating cost. Home count alone does not establish that need.",
-        "reference": "Pages 13 and 44."
+        "reference": "Pages 13 and 45."
       },
       {
         "question": "Can data leave the UK?",
         "answer": "You want the actual processing boundary, not the endpoint address. The demo retains Global and Sweden options. The proposed real-data target is UK application, storage and Standard-model inference, with identity, provider access, monitoring and backups checked separately. Legal and the DPO must approve the data map and terms.",
-        "reference": "Page 56."
+        "reference": "Page 57."
       },
       {
         "question": "What happens to a prompt-injection document?",
         "answer": "Your concern is that an evidence file could instruct the model to approve funding. Documents are untrusted data; model output has no grant-approval authority and still faces source and human checks. I would only show the planted-instruction example after a passing scoped dry run. That dry run has not been performed for this revision.",
-        "reference": "Page 55; runbook conditional backup."
+        "reference": "Page 56; runbook conditional backup."
       },
       {
         "question": "Is it really agentic?",
         "answer": "You are challenging the gap between automatic preparation and autonomous action. That distinction is fair. Specialists prepare bounded proposals; deterministic workflow owns state and people own consequential decisions. Some requested level three task breadth is incomplete; Quality has a source-coded proactive flag contract, not demonstrated autonomous acceptance. The ladder names the evidence needed to expand authority.",
-        "reference": "Pages 37 and 48."
+        "reference": "Pages 38 and 49."
       },
       {
         "question": "What do you not know yet?",
@@ -12620,12 +12682,12 @@
       {
         "question": "What happens when a service fails?",
         "answer": "Each service has a failure mode, an effect on the case and a recovery the repository supports. Models and stale readings fall back to rules and the manual route; SQL, storage and Key Vault have backup and soft-delete settings, some of them options that are off by default. We have not run a full restore drill, and we claim no recovery objective.",
-        "reference": "Page 63 and page 50"
+        "reference": "Page 64 and page 51"
       },
       {
         "question": "How was this built, and can you trust it?",
         "answer": "The brief set the problem, research and role challenge shaped the design, agents built it from requirements the owner worked through, and each change was reviewed before merge. The activity counts are not housing benefit; the pilot measures accepted homes per week.",
-        "reference": "Page 64, page 11 and page 9"
+        "reference": "Page 65, page 11 and page 9"
       }
     ]
   },
