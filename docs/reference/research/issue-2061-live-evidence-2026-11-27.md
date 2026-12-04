@@ -17,4 +17,4 @@ throwaway resource was created.
 * Not re-run today: Entra sign-in screenshots, import workbook, map, fresh what-if, negative identity probe, full gate receipt.
 
 The per-criterion table is in the
-[changes record](../../../.copilot-tracking/changes/2026-11-27/issue-2061-live-20261127T174601Z-changes.md).
+[changes record](reports/2026-12-04/tracking-retirement/evidence/changes/2026-11-27/issue-2061-live-20261127T174601Z-changes.md).

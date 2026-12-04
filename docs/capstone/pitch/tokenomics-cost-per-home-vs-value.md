@@ -23,7 +23,7 @@ Tokenomics here means cost per accepted outcome above a quality floor, with the 
 | Measured cost per home | Unknown | The batch unit is a proposal; no proposals-per-home count is measured | none |
 | Planning cost per home | USD 0.440576 (275,360 tokens at an assumed USD 1.60 per 1M); USD 6,872.9856 for 15,600 modelled homes; USD 0.881152 per home if the workload doubles | Labelled planning scenario; inference only; rate is a secondary source dated 2026-10-23 | [Q&A brief](../tokenomics-qa-brief.md), S18 in [slides.json](../source/slides.json) |
 | Settled cost per home from the ledger | Unknown | The ledger records calls and tokens; price, cost and liability stay Unknown until settled and approved; no settled export exists | [ai_consumption.py](../../../src/core/src/zava_forward/core/ai_consumption.py), [Q&A brief](../tokenomics-qa-brief.md) |
-| Full project cost per home (hosting, review, correction, assurance, support) | Unknown | Not priced | [AI cost evidence](../history/cowork-main-presentation/evidence/ai-cost-evidence.md) |
+| Full project cost per home (hosting, review, correction, assurance, support) | Unknown | Not priced | [Recovered cost workings](../../reference/resources/ai-tokenomics.md#recovered-council-comparison-2026-10-24) |
 
 The measured and planning figures do not agree, and they should not be reconciled. The scenario assumes 13,768 tokens per task; the batch measured 210.17 tokens per proposal on a different model (`gpt-4.1-nano`) with short synthetic prompts. Neither extrapolates to the other.
 

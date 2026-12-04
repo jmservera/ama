@@ -373,7 +373,7 @@ These six synthetic scripts elaborate
 [PRD GOAL-005/FR-062 to FR-071](../../../../prds/zava-forward-retrofit-programme-demonstrator.md#optional-resident-service--draft-amendment),
 not resident testimony, implemented screens or passed tests. They do not
 change the historical stage-map or eleven staff-profile denominators.
-See the [unregistered architecture proposal](../../../../../.copilot-tracking/changes/2026-10-23/resident-portal-requirements-441/resident-service-unregistered-proposal.md)
+See the [unregistered architecture proposal](../../reports/2026-12-04/tracking-retirement/evidence/changes/2026-10-23/resident-portal-requirements-441/resident-service-unregistered-proposal.md)
 for selected Option B, current OFF-state diagram/text and deferred registration.
 
 The [completed unsigned PRD refinement](../../../../prds/zava-forward-retrofit-programme-demonstrator.md#pr442-author-complete-resident-refinement-contract-unsigned)

@@ -37,7 +37,7 @@ The 32 skips are the suites' own conditional skips; they are not counted as pass
 
 ## Live read-only probe
 
-Signed in to `ca-cutover-test-demo-api` as the employee test account (role Retrofit Programme Manager) with Playwright. Probe [live_probe.py](../../../.copilot-tracking/evidence/2026-11-21/issue-89-live-20261121T075609Z/live_probe.py), output [live_probe_output.json](../../../.copilot-tracking/evidence/2026-11-21/issue-89-live-20261121T075609Z/live_probe_output.json), desktop screenshot [capacity-screen.png](../../../.copilot-tracking/evidence/2026-11-21/issue-89-live-20261121T075609Z/capacity-screen.png).
+Signed in to `ca-cutover-test-demo-api` as the employee test account (role Retrofit Programme Manager) with Playwright. Probe [live_probe.py](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-21/issue-89-live-20261121T075609Z/live_probe.py.txt), output [live_probe_output.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-21/issue-89-live-20261121T075609Z/live_probe_output.json), desktop screenshot [capacity-screen.png](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-21/issue-89-live-20261121T075609Z/capacity-screen.png).
 
 | Observation | Class |
 | --- | --- |

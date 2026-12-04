@@ -12,7 +12,7 @@ Synthetic demo, desktop only, owner decisions of 2026-11-18. No Azure resource w
 
 ## Finding
 
-The deployable entrypoint `resident_demo/__main__.py` never passed representative grants to `ResidentDemo`, and the SQL reader has no grant loader. The representative view was reachable only from unit tests, so no deployed demo could show it. Fix: an optional `ZF_DEMO_REP_GRANTS_PATH` file of synthetic task-limited grants, loaded fail-closed by `resident_demo/rep_grants.py` (expiry mandatory and capped at the authority end, unknown fields rejected, no secret held). Evidence: [rep-grants-tests-raw.txt](../../../.copilot-tracking/evidence/2026-11-18/issue-154-live-r4/rep-grants-tests-raw.txt); 57 tests across `test_rep_grants`, `test_representative_expiry_api` and `test_resident_demo_api` pass, mypy and ruff are clean.
+The deployable entrypoint `resident_demo/__main__.py` never passed representative grants to `ResidentDemo`, and the SQL reader has no grant loader. The representative view was reachable only from unit tests, so no deployed demo could show it. Fix: an optional `ZF_DEMO_REP_GRANTS_PATH` file of synthetic task-limited grants, loaded fail-closed by `resident_demo/rep_grants.py` (expiry mandatory and capped at the authority end, unknown fields rejected, no secret held). Evidence: [rep-grants-tests-raw.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18/issue-154-live-r4/rep-grants-tests-raw.txt); 57 tests across `test_rep_grants`, `test_representative_expiry_api` and `test_resident_demo_api` pass, mypy and ruff are clean.
 
 ## Per-criterion table
 

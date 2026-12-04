@@ -4632,7 +4632,7 @@ Procurement and Auditor have no login; the first listed home stands in for all
 homes. It records no acceptance criterion as met and no human or assistive
 technology approval. Dated notes on how the check was built and verified, including
 earlier failed steps, are in the
-[validation record](../../.copilot-tracking/research/2026-11-10-keyboard-c4-134-1110-research.md).
+[validation record](../../docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-10-keyboard-c4-134-1110-research.md).
 
 This is a bounded offline extension of the existing role workbench, not a new
 identity provider, role simulator, permission policy or operational acceptance.
@@ -5391,10 +5391,12 @@ photo can render; script/default/frame source permissions are unchanged.
 
 ## Run it locally
 
-The working data is built from the private stock-geography register. It holds
-real OpenStreetMap addresses with invented residents, contractors and staff, so
-it is git-ignored, binds to loopback only and must never be committed, deployed
-or shared. The repository must stay private.
+The local working JSON uses real OpenStreetMap addresses with invented
+residents, contractors and staff. Keep it git-ignored; do not commit, deploy or
+share that working file, and bind the local API to loopback only. Its
+stock-geography source inputs remain tracked under the
+[geography input disclaimer](../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md)
+for synthetic demos in this repository only, not production or use outside it.
 
 ```bash
 python3 -m pip install --no-deps -e src/core -e src/agents -e src/api   # modules moved in M1 to M5 (ADR 0006)

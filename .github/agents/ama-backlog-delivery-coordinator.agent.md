@@ -15,8 +15,11 @@ coordinator's own session.
 
 The RPI loop is mandatory for every issue, with no exception for small,
 documentation-only or follow-up issues. An issue is not delivered until its PR
-carries the loop's research, plan, changes and review artifacts under
-`.copilot-tracking/`. Never merge a PR that lacks them.
+carries byte-preserved originals of the loop's research, plan, changes and review
+artifacts under `docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/`,
+with source-to-copy SHA-256 identities. `.copilot-tracking/` is ignored local
+scratch. Follow the [tracking retention policy](../../docs/reference/method/tracking-retention-policy.md)
+for promotion and recovery. Never merge a PR that lacks its original evidence.
 
 ## Owner delegation
 
@@ -507,7 +510,7 @@ Hosted-runner capacity, not code, is the delivery bottleneck: every push
 restarts that PR's Source CI and Scorer runs (`cancel-in-progress`).
 
 * Automatic Copilot Code Review is disabled. The local `code-review-*` verdict,
-  recorded in `.copilot-tracking/reviews/`, is the review gate.
+  preserved under the task's published `rpi/reviews/` directory, is the review gate.
 * Push less. Batch fixes into one push, stack small PRs under a parent branch,
   and rebase a run-owned PR only under the step 8 conditions. Never rebase a
   PR just to refresh a green or pending head.
@@ -869,9 +872,11 @@ remains subject to the tracking retention policy.
    receipt evidence as well. Never overwrite adverse receipts or fabricate
    check contexts. Each loop keeps its
    own `.copilot-tracking/` per worktree; do not share tracking state between
-   worktrees. The RPI artifacts are part of the delivery: commit them on the
-   issue branch and publish them in the eventual same PR (the repository already tracks
-   `.copilot-tracking/`). Never commit secrets or unrelated tracking files from
+   worktrees. The RPI artifacts are part of the delivery: promote byte-preserved
+   originals to the task's `docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/`
+   directory, retain source-to-copy hashes, and commit them on the issue branch
+   for publication in the same PR. Do not force-add ignored scratch.
+   Never commit secrets or unrelated tracking files from
    other work. Set the issue to In progress on the
    board when the loop starts and to In review when its PR opens. Track each session's tmux name, log
    and required outputs: a frozen clean commit, original RPI artifacts and
@@ -934,8 +939,8 @@ remains subject to the tracking retention policy.
    evidence and the named next action.
    Keep it short, but never leave the owner to infer state from tool output.
    Verify RPI use before review: the PR diff must contain that issue's
-   research, plan, changes and review artifacts
-   (`gh pr diff {n} --name-only | grep .copilot-tracking`), and the session
+   original research, plan, changes and review artifacts beneath its published
+   `rpi/` directory, with verified source-to-copy hashes, and the session
    log must show the research, plan and review phases ran. Also run
    `python3 tools/rpi_phase_witness.py verify --repo {worktree} --issue {number} --evidence-dir {evidence-dir} --json`
    and record its `final.head`, `final.tree` and `final.log_sha256` in session SQL; the log
@@ -999,8 +1004,9 @@ remains subject to the tracking retention policy.
    Pass for that exact head with no open blocking finding, the PR links its issue, it touches no
    human blocker, and the RPI evidence check below passes. RPI evidence check:
    `gh pr diff {n} --name-only` lists, for this issue, at least one file under
-   each of `.copilot-tracking/research/`, `.copilot-tracking/plans/`,
-   `.copilot-tracking/changes/` and `.copilot-tracking/reviews/`, the review
+   each of the task's `docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/`
+   subdirectories `research/`, `plans/`, `changes/` and `reviews/`; the promoted
+   files match their original source hashes, the review
    artifact records a verdict against the acceptance criteria, and the session
    log shows the loop ran. A failed check blocks the merge even when CI is
    green. When `allow_auto_merge` is true, run

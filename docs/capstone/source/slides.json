@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "baseline": "baseline.pptx",
-  "baseline_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
+  "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
   "assets": "assets/catalog.json",
   "slide_count": 65,
   "insertion": {
@@ -196,7 +196,7 @@
         "SAY: The objective is Zava's own: every home at EPC C by 2030, against a standard that is still only proposed. It is not a prediction. The forecast is the workload: applying the assumed 26 percent below-C share to the fictional 60,000-home stock gives about 15,600 homes. The line on the chart is the pace that objective requires, a straight-line target path over 41 months, which is 88 accepted homes a week. It does not show achievable throughput, confirmed stock condition or supplier capacity. Test those constraints before treating the path as a plan.",
         "Click to the cost build. The dated GBP 6,082 benchmark gives about GBP 95 million of works for that modelled cohort. A hypothetical 50 percent share gives about GBP 47.4 million of conditional grant potential. This is arithmetic under assumptions, not an entitlement, a confirmed allocation, a current scheme offer or evidence that funding is available. Finance/funder review must verify eligibility, scheme rules, allocation, award and claim. A proportional share of a national pot is not a provider award.",
         "The exact recovered scenario and separate fictional package remain on the next build and in the protected cost appendices. Keep GBP works/funding and USD technology distinct. No cash, improved grant capture, AI saving, full TCO or accepted-outcome unit cost is established.",
-        "SOURCES: docs/capstone/history/cowork-main-presentation/evidence/ai-cost-evidence.md, Recovered Council Comparison; docs/case_study_48_addendum.md, Numerical Targets and Attribution; docs/reference/research/sector/uk-social-housing-retrofit-damp-stats-report.md. These are dated benchmarks and modelled assumptions, not a quotation or measured company outcome.",
+        "SOURCES: docs/reference/resources/ai-tokenomics.md, Recovered Council Comparison (2026-10-24); docs/case_study_48_addendum.md, Numerical Targets and Attribution; docs/reference/research/sector/uk-social-housing-retrofit-damp-stats-report.md. These are dated benchmarks and modelled assumptions, not a quotation or measured company outcome.",
         "DATE SOURCE (spoken as 'by 2030'; the slide and chart show the planning-window end): the case study says by 2030. April 2030 is the planning-window end, set on the first qualifying metric of the final SRS MEES policy (published 1 April 2026), which is not yet an in-force landlord duty (docs/case_study_48_addendum.md, Why Now).",
         "EVIDENCE: the objective is the case study's stated aim (docs/case_study_48_original.md). The 15,600-home workload is a derived planning benchmark (docs/case_study_48_addendum.md, Provisional Sector Baseline). The chart is a qualified planning scenario, not a forecast of delivery. Current official scheme and legal applicability checks remain required before a consequential use. Related answer B08/page 35 and B09/page 36. Both build pages share the existing 90-second slot."
       ]
@@ -5212,7 +5212,7 @@
         "docs/reference/research/company/pilot-measurement-challenge.md",
         "docs/reference/research/microsoft-fabric-fit-assessment.md",
         "docs/capstone/source/roadmap-recommendations.md",
-        ".copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md",
+        "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/agent-observability-agent365-research.md",
         "docs/capstone/source/review-2026-11-27.md",
         "docs/capstone/source/review-2026-12-01.md",
         "docs/capstone/source/review-2026-12-03.md"
@@ -6742,7 +6742,7 @@
         "docs/reference/research/microsoft-fabric-fit-assessment.md",
         "docs/reference/research/iot-sensor-analytics-research-plan.md",
         "docs/capstone/source/roadmap-recommendations.md",
-        ".copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md"
+        "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/agent-observability-agent365-research.md"
       ],
       "revised_notes": [
         "S20 | Future: connected insight and governed agents.",
@@ -6754,7 +6754,7 @@
         "ILLUSTRATIVE QUESTION: which current assessment and permitted evidence support this measure, and which related reviews would be affected by a source change? Unknown stock-to-case links, stale or disputed evidence and forbidden relationships remain unknown/refused; no guessed joins, inferred vulnerability or consent. Application checks still enforce role, case, field and representative rights. Ontology rules in natural language cannot replace the domain's deterministic gates or named human decisions.",
         "WHY LATER: prove the connected product journey and value first, select a recurring historical decision and define the minimum governed projection. Compare existing SQL/read-model context/reporting, a curated SQL projection and the optional managed semantic path on quality, preparation/review effort, freshness, latency, operating burden and full cost. Preview maturity, consumer compatibility, permissions across every read path, retention/corrections and recovery remain separate checks.",
         "SCALE CLASSIFICATION: 60,000 is fictional stock, not devices, residents, concurrent users or current cases. The 980-case lineage is separate. The 43.8M generated daily observations over 730 days are reconciled synthetic history, not actual sensors, calibrated conditions, a live throughput test or evidence of platform inadequacy.",
-        "SOURCES: docs/reference/research/microsoft-fabric-fit-assessment.md, Future Agent Context Option (30 October); docs/reference/research/iot-sensor-analytics-research-plan.md; .copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md F4-F6 and W2-W10 (official documentation retrieved 16 November). The owner-selected OTLP-first/direct-Azure-export deferral supersedes the research's earlier exporter option. Official icons indicate proposals, not deployment or partnership.",
+        "SOURCES: docs/reference/research/microsoft-fabric-fit-assessment.md, Future Agent Context Option (30 October); docs/reference/research/iot-sensor-analytics-research-plan.md; docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/agent-observability-agent365-research.md F4-F6 and W2-W10 (official documentation retrieved 16 November). The owner-selected OTLP-first/direct-Azure-export deferral supersedes the research's earlier exporter option. Official icons indicate proposals, not deployment or partnership.",
         "TRANSITION: the final decision is to keep the current product's strengths, then evaluate the next need in stages rather than buy the whole future architecture."
       ],
       "images": [
@@ -10379,7 +10379,7 @@
         "src/core/README.md",
         "src/core/src/zava_forward/core/ai_consumption.py",
         "docs/capstone/source/azure-cost-model-2026-11-27.json",
-        ".copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md",
+        "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/agent-observability-agent365-research.md",
         "docs/capstone/source/review-2026-12-01.md"
       ],
       "revised_notes": [
@@ -10396,7 +10396,7 @@
         "Q: WOULD AGENT 365 SOLVE AGENT SPRAWL? It could add enterprise inventory, agent identity/lifecycle and Defender/Purview oversight as a future conditional service. It is not integrated or adopted here and cannot replace protected SQL audit, admission/release controls, human review, resident consent or safety authority. OTel traces explain run order, latency and failure; they do not prove answer truth, meaningful review or complete billing.",
         "Q: WHY NOT CONNECT IT NOW? The 16 November canonical Agent 365 schema requires messages/tool payloads and relevant caller object ID/IP fields beyond the original metadata-first design. Today's optional redacted conversation export does not establish approval or feature parity for every Agent 365 field. Supported omission/redaction, identity minimization, ingestion and downstream feature parity remain unresolved. Obtain vendor confirmation plus an approved synthetic test; assume neither raw export nor feature-complete metadata-only adoption. Do not invent a human caller or capture chain of thought. Tenant identity/admin consent, licensing, privacy/retention/location, network/egress and full cost are separate gates; HTTP 200 alone does not prove accepted, landed and correctly grouped records.",
         "Q: WHAT IS THE OBSERVABILITY STEP NOW? As of 1 December, application-managed agents on ACA export project-tagged OTLP spans and conversation metadata to Foundry. Current configuration permits optional redacted input/output content, so absolute content-free wording is stale. Last-day metadata queries found 182 employee-assistant root spans, all project-tagged; seven carried message attributes across four conversation IDs, four had token attributes, and none of those seven had zf.sources. Serving-model attributes were incomplete. The application counters recovered to counted at 09:37 UTC, with 9547 events and 34905 tokens, after older flood events aged out; the 10000-event limit remains. These observations do not prove complete model/source/cost attribution or answer quality. The authoring browser reached sign-in only, so fresh same-turn portal selection remains a rehearsal check. Agent 365 remains a separate conditional proposal; no adoption or production acceptance is established.",
-        "OBSERVABILITY SOURCES: .copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md F1, F4-F6, W2-W10 (official documentation retrieved 16 November); owner OTLP-first/exporter-deferral decision. Research reuse is not tenant inspection, operational acceptance or authority to adopt.",
+        "OBSERVABILITY SOURCES: docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/agent-observability-agent365-research.md F1, F4-F6, W2-W10 (official documentation retrieved 16 November); owner OTLP-first/exporter-deferral decision. Research reuse is not tenant inspection, operational acceptance or authority to adopt.",
         "KNOWN / ASSUMED / NEXT: known source contracts are one selected-skill call and serialized monetary admission. Public prices and illustrative allocations are in docs/capstone/source/azure-cost-model-2026-11-27.json. Live budget isolation, named owners/approval, complete path attribution and billing/accepted-value reconciliation are still required; do not infer saving or permission from bounded arithmetic.",
         "SOURCES: src/api/README.md:707-734, Employee chat with bounded skills; src/core/README.md:94-144, AI consumption ledger; src/core/src/zava_forward/core/ai_consumption.py. All are source evidence, not a current production control attestation.",
         "NAVIGATION: B27/page 54; index 27; fixed Topic S18/page 21. Native destinations remain unchanged. Return to the actual interrupted page deliberately.",

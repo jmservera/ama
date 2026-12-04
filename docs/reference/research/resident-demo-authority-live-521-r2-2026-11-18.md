@@ -10,20 +10,20 @@ Issue #521 asked to extend the resident demo authority to the end of January 202
 
 No source, infrastructure or Azure resource changed, and no throwaway resource was created. Credentials were read at runtime by the script and never printed; no screenshots are retained.
 
-Evidence folder: [2026-11-18-issue-521-live-1444z](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live-1444z/).
+Evidence folder: [2026-11-18-issue-521-live-1444z](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live-1444z).
 
 ## Findings
 
 | Check | Result (retained file) |
 |-------|------------------------|
-| Live app expiry | `ca-resident-demo` revision `ca-resident-demo--0000012`, provisioning Succeeded, min 0, max 1, `ZF_DEMO_EXPIRES_AT` `2028-01-01T00:00:00Z` ([az-ca-resident-demo.json](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live-1444z/az-ca-resident-demo.json)) |
-| Revision health | One active revision, Healthy, created 2026-11-17T20:19:26Z, ScaledToZero ([az-ca-resident-demo-revisions.json](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live-1444z/az-ca-resident-demo-revisions.json)) |
-| Demo API app | `ca-cutover-test-demo-api` revision `0000031`, min 0; its environment names contain no `ZF_DEMO_EXPIRES_AT` ([az-ca-demo-api.json](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live-1444z/az-ca-demo-api.json)) |
-| Jobs | All eight `job-cutover-test-*` jobs have trigger type Manual ([az-jobs.json](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live-1444z/az-jobs.json)) |
-| Source tests | `src/core` `test_resident_showcase` 42 tests OK; `test_resident_showcase_sql` 40 tests OK (27 skipped, need SQL); `infra` `test_resident_demo_secrets` and `test_resident_demo_deploy` 33 tests OK ([core-tests.txt](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live-1444z/core-tests.txt), [infra-tests.txt](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live-1444z/infra-tests.txt)) |
-| Live sign-in | Playwright desktop 1280x900 against the public HTTPS app: `signed_in` true, title "Your home improvement progress - synthetic showcase, not live", password absent from page text ([live-checks.json](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live-1444z/live-checks.json); screenshots were removed and are not retained) |
+| Live app expiry | `ca-resident-demo` revision `ca-resident-demo--0000012`, provisioning Succeeded, min 0, max 1, `ZF_DEMO_EXPIRES_AT` `2028-01-01T00:00:00Z` ([az-ca-resident-demo.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live-1444z/az-ca-resident-demo.json)) |
+| Revision health | One active revision, Healthy, created 2026-11-17T20:19:26Z, ScaledToZero ([az-ca-resident-demo-revisions.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live-1444z/az-ca-resident-demo-revisions.json)) |
+| Demo API app | `ca-cutover-test-demo-api` revision `0000031`, min 0; its environment names contain no `ZF_DEMO_EXPIRES_AT` ([az-ca-demo-api.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live-1444z/az-ca-demo-api.json)) |
+| Jobs | All eight `job-cutover-test-*` jobs have trigger type Manual ([az-jobs.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live-1444z/az-jobs.json)) |
+| Source tests | `src/core` `test_resident_showcase` 42 tests OK; `test_resident_showcase_sql` 40 tests OK (27 skipped, need SQL); `infra` `test_resident_demo_secrets` and `test_resident_demo_deploy` 33 tests OK ([core-tests.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live-1444z/core-tests.txt), [infra-tests.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live-1444z/infra-tests.txt)) |
+| Live sign-in | Playwright desktop 1280x900 against the public HTTPS app: `signed_in` true, title "Your home improvement progress - synthetic showcase, not live", password absent from page text ([live-checks.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live-1444z/live-checks.json); screenshots were removed and are not retained) |
 | Cookies and session | `__Host-zfdemo` Secure, HttpOnly, SameSite=Strict, `__Host-zfdemo-csrf` Secure, SameSite=Strict; the session cookie lives about 30 minutes (matches `SESSION_SECONDS` 1800); `/demo/view` without the binding header returns 409; after sign out `signed_in` is false |
-| Live SQL window | Not readable: server `sql-cutover-test-rzsrg` has public access Disabled; an Entra-token login is refused with "Deny Public Network Access" ([sql-and-registry-probe.txt](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live-1444z/sql-and-registry-probe.txt)) |
+| Live SQL window | Not readable: server `sql-cutover-test-rzsrg` has public access Disabled; an Entra-token login is refused with "Deny Public Network Access" ([sql-and-registry-probe.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live-1444z/sql-and-registry-probe.txt)) |
 | Image to commit | Registry tag listing denied; digest `sha256:65481780...` cannot be mapped to a commit |
 | Apply time | The activity log (14 days, 50 events in `ama`) holds no `ca-resident-demo` event; only the revision creation time is available |
 
@@ -45,4 +45,4 @@ Evidence folder: [2026-11-18-issue-521-live-1444z](../../../.copilot-tracking/ev
 ## Evidence limits
 
 * Hosted CI, human approval and independent exact-head review are not observed.
-* The sign-in script is reused from the [earlier run](../../../.copilot-tracking/evidence/2026-11-18-issue-521-live/live_check.py).
+* The sign-in script is reused from the [earlier run](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18-issue-521-live/live_check.py.txt).

@@ -31,10 +31,10 @@ Sources are repository paths pinned to the baseline above. Memory was read
 for preferences, not treated as evidence.
 
 Evidence: the dated
-[six-phase plan](../../../../.copilot-tracking/rai-plans/2026-10-28-zava-forward-project/rai-plan.md),
-[source evidence lanes](../../../../.copilot-tracking/rai-plans/2026-10-28-zava-forward-project/evidence-lanes.md),
-[tracker evidence](../../../../.copilot-tracking/rai-plans/2026-10-28-zava-forward-project/tracker-evidence.json)
-and [state](../../../../.copilot-tracking/rai-plans/2026-10-28-zava-forward-project/state.json)
+[six-phase plan](../reports/2026-12-04/tracking-retirement/evidence/rai-plans/2026-10-28-zava-forward-project/rai-plan.md),
+[source evidence lanes](../reports/2026-12-04/tracking-retirement/evidence/rai-plans/2026-10-28-zava-forward-project/evidence-lanes.md),
+[tracker evidence](../reports/2026-12-04/tracking-retirement/evidence/rai-plans/2026-10-28-zava-forward-project/tracker-evidence.json)
+and [state](../reports/2026-12-04/tracking-retirement/evidence/rai-plans/2026-10-28-zava-forward-project/state.json)
 hold the full inventory, risk screening, seven-characteristic mapping, twelve
 threat hypotheses, impact assessment, twelve control surfaces, evidence
 register, tradeoffs and local backlog handoff. The explicit end-to-end request
@@ -233,9 +233,9 @@ or claim a passing receipt. Unknown: complete exact-head gate, independent
 publication assessment and hosted approval until the publication conditions
 can be met.
 
-Evidence: the [original independent review](../../../../.copilot-tracking/rai-plans/2026-10-28-zava-forward-project/independent-review.md)
+Evidence: the [original independent review](../reports/2026-12-04/tracking-retirement/evidence/rai-plans/2026-10-28-zava-forward-project/independent-review.md)
 found no blocking or nonblocking issues in its representative sample.
-The [validation record](../../../../.copilot-tracking/rai-plans/2026-10-28-zava-forward-project/validation.md)
+The [validation record](../reports/2026-12-04/tracking-retirement/evidence/rai-plans/2026-10-28-zava-forward-project/validation.md)
 preserves an initial citation-bound failure, mechanical corrections and
 passing local documentation checks. Neither is a qualified human approval,
 complete product evaluation or exact-head publication receipt.

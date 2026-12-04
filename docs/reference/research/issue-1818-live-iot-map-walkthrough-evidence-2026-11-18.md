@@ -8,7 +8,7 @@ ms.date: 2026-11-18
 
 Refs #1818. Synthetic demo only, desktop (1440 x 900), within the owner authority of 2026-11-18 (resource group `ama`, cap USD 700, no drills, no Key Vault rotation, no production change). Sign-in credentials were read inside the scripts and never printed. No source file changed (focused tier). Times are UTC; the UK display time equals UTC in November.
 
-The run builds on rounds 1 to 6 (2026-11-17, [round record](../../../.copilot-tracking/changes/2026-11-18/issue1818-live7-changes.md) and sibling worktrees). It is the first complete re-run that records both views for a fresh and then a stale reading.
+The run builds on rounds 1 to 6 (2026-11-17, [round record](reports/2026-12-04/tracking-retirement/evidence/changes/2026-11-18/issue1818-live7-changes.md) and sibling worktrees). It is the first complete re-run that records both views for a fresh and then a stale reading.
 
 ## Method and raw output
 

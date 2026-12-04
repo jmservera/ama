@@ -2073,7 +2073,7 @@ to the parent of `3ef395b8`. Replayed only that final amendment with
 based on `c6d5a8f3`. The actual replay was conflict-free; the new log record
 was appended after all existing main history.
 
-The [original scientific review](../../../../../.copilot-tracking/reviews/2026-11-05-paper-scientific-reconciliation.json)
+The [original scientific review](../../../../reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-11-05-paper-scientific-reconciliation.json)
 is retained unchanged, including its three major findings, one minor
 finding and adverse assessment. It inspected the active article and TeX
 inputs, disclosure, allocation figures' text and current kit source.

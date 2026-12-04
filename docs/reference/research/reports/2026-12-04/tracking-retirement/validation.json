@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "task": "tracking-retirement",
+  "date": "2026-12-04",
+  "status": "complete_local_uncommitted",
+  "owner_decisions": {
+    "selection": "Entire existing .copilot-tracking folder",
+    "custody": "Owner confirmed a backup in another private repository; not independently inspected",
+    "future_storage": "Ignored scratch; publication-critical original records under docs/reference/research/reports",
+    "publication": "No commit, push, PR update or history rewrite authorized"
+  },
+  "selection": {
+    "source_commit": "aacea75d9f1364820f2fd952897f9abfaff99134",
+    "tracking_tree": "25ede1e62df971c58ed79c21ab47ccbcd161d95f",
+    "tracked_files": 24028,
+    "ignored_files": 5,
+    "total_files": 24033,
+    "logical_bytes": 212582782,
+    "snapshot_sha256": "279445e2fddde0aa5f099be5df2b8cb1ba2d58f39086b6c4f8515e6ba25dd3ed",
+    "all_snapshot_members_read_back": true,
+    "all_files_restored_and_hash_verified": true,
+    "all_tracked_versions_compared_with_git": true,
+    "source_commit_published_on_origin_cleanup_verified": true,
+    "actual_removed_files": 24033,
+    "tracked_deletions": 24028,
+    "directory_absent": true,
+    "tracking_index_empty": true,
+    "future_folder_ignored": true,
+    "temporary_full_archive_and_restore_removed_after_verification": true
+  },
+  "limits": [
+    "Owner-confirmed private backup was not independently inspected; no new remote write",
+    "Five ignored review files have separate owner-only local custody, not durable across VM loss",
+    "Earlier append-only log entries remain original; use the local evidence manifest for their old tracking paths",
+    "Public derivatives and 54 already-unavailable dependencies are labelled, not regraded",
+    "Existing captured screenshots were not freshly inspected for visual/privacy/accessibility acceptance",
+    "Embedded historical presentation paths and activity counts remain dated observations; current deck unchanged",
+    "Three existing tracked link failures and 32 ignored/untracked references remain outside the finite maintained-link result",
+    "Four unchanged baseline lint findings remain",
+    "No full publication gate, native render, hosted CI, independent exact-head publication review, commit, push or PR update"
+  ],
+  "validation_tier": {
+    "publication": "full",
+    "basis": "Owner-approved evidence-location migration also updates the coordinator's publication evidence path checks; requirements, thresholds and approvals remain mandatory",
+    "full_gate": "Not run: publication requires an authorized committed candidate and external exact-head receipt; no commit is authorized in this task",
+    "development": "Relevant focused local checks"
+  },
+  "local_checks": {
+    "focused_unittest": {
+      "command": "PYTHONPATH=<session-only-python-pptx>:tools/capstone python3 -m unittest tools.test_capstone_pitch_docs tools.capstone.test_sanitize_metadata tools.test_check_legacy_references -q",
+      "status": "Passed",
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "changed_document_references": {
+      "command": "python3 tools/check-legacy-references.py --base HEAD",
+      "status": "Passed",
+      "documents": 442,
+      "reference_violations": 0,
+      "link_violations": 0
+    },
+    "integrity": {
+      "unchanged_protected_files": 4706,
+      "append_only_log_prefix_unchanged": true,
+      "original_RPI_records": 3,
+      "evidence_files": 513
+    },
+    "ignore_and_index": "Passed: root absent; zero tracked paths; git check-ignore matches root rule",
+    "whitespace": "Staged and unstaged git diff --check passed",
+    "lint": {
+      "status": "Existing debt retained",
+      "existing_findings": 4,
+      "introduced_findings": 0,
+      "baseline_comparison": "Ruff code/message sets match HEAD"
+    },
+    "global_link_audit": {
+      "status": "Not a global pass",
+      "ignored_or_untracked": 32,
+      "tracked_existing_debt": 3,
+      "tracked_new_tracking_breakage": 0,
+      "new_retained_evidence_unresolved_links": 0
+    },
+    "presentation": "Current delivery, baseline, source, builder and media unchanged; three retained public PPTX packages pass collaboration-metadata guard",
+    "prose_scoring": "Unavailable: bundled detector not installed"
+  },
+  "customization_review": {
+    "mode": [
+      "improve",
+      "refactor"
+    ],
+    "scope": [
+      ".github/copilot-instructions.md",
+      ".github/agents/ama-backlog-delivery-coordinator.agent.md",
+      ".github/skills/ama-mentor-deck/SKILL.md",
+      "tools/coordinator/brief-common.md"
+    ],
+    "retained": "Original research/plan/changes/review, adverse findings, phase witness, validation tiers, independent and human review, owner-controlled publication",
+    "changed": "Published evidence location and explicit recovery of retired mentor authoring sources",
+    "verdict": "Pass",
+    "mechanical_validation": "Pass",
+    "reviewer": "Author self-review; not independent publication review",
+    "source_artifacts": [
+      {
+        "path": ".github/copilot-instructions.md",
+        "sha256": "2c499960c422c291333fc5beafd811584602f3f9b8e5fa7e869a0f244a887155",
+        "frontmatter_unchanged": true
+      },
+      {
+        "path": ".github/agents/ama-backlog-delivery-coordinator.agent.md",
+        "sha256": "2d0192089561f07ea174182e9888f421ef62ef9788e580eb4c504d23459e584e",
+        "frontmatter_unchanged": true
+      },
+      {
+        "path": ".github/skills/ama-mentor-deck/SKILL.md",
+        "sha256": "dbb39f653fe0b55a64695d09750568af5111c4d69a7a9f73ee0b17f22e2d7c03",
+        "frontmatter_unchanged": true
+      },
+      {
+        "path": "tools/coordinator/brief-common.md",
+        "sha256": "bf3e1041b7cfbe43f40368a2340d65846d1d974efc55c3c6a19846963132c9e5",
+        "frontmatter_unchanged": true
+      }
+    ],
+    "findings": [],
+    "correction_cycles": 0,
+    "assessed_dimensions": [
+      "Existing entrypoints and capability-bearing frontmatter retained",
+      "Only owner-approved evidence storage/recovery behavior changed",
+      "Four original evidence categories and source-to-copy identity remain mandatory",
+      "Phase witness, validation thresholds, independent review and human approval retained",
+      "No force-adding ignored scratch or silently regenerating missing mentor sources",
+      "Canonical retention policy owns storage and recovery details"
+    ],
+    "execution_fidelity": "Static source checks and bounded diff review; no native coordinator or mentor-deck execution"
+  },
+  "local_evidence": {
+    "manifest": "evidence-manifest.json",
+    "folder": "evidence/",
+    "retained_files": 513,
+    "source_logical_bytes": 8215731,
+    "maintained_citations_repointed_locally": 425,
+    "maintained_markdown_files": 70,
+    "historical_code_files_stored_as_text": 21,
+    "account_addresses_redacted": 1,
+    "distinct_dependencies_already_unavailable": 54,
+    "generated_historical_commit_navigation_links": 0,
+    "original_capstone_rpi_records": [
+      {
+        "source": ".copilot-tracking/plans/2026-12-04/capstone-history-retirement-plan.md",
+        "destination": "docs/reference/research/reports/2026-12-04/capstone-history-retirement/rpi/plans/2026-12-04/capstone-history-retirement-plan.md",
+        "sha256": "6a16b6cd1ffa6d65d570cfeee1e5c1bfb129e63d3c0eccbde5768aabde9d5e11"
+      },
+      {
+        "source": ".copilot-tracking/changes/2026-12-04/capstone-history-retirement-changes.md",
+        "destination": "docs/reference/research/reports/2026-12-04/capstone-history-retirement/rpi/changes/2026-12-04/capstone-history-retirement-changes.md",
+        "sha256": "dcc8596879be483b320a8772466526ba27bbb3c26df1ded6332fb74288606a42"
+      },
+      {
+        "source": ".copilot-tracking/reviews/logs/2026-12-04/capstone-history-retirement-review.md",
+        "destination": "docs/reference/research/reports/2026-12-04/capstone-history-retirement/rpi/reviews/2026-12-04/capstone-history-retirement-review.md",
+        "sha256": "d77eb91efbd70452bf03e464c2c6b102f4605f8d1a6fd33fbd95e9f522a37443"
+      }
+    ]
+  },
+  "recovered_attempts": [
+    "Private snapshot helper initialization failed twice before any removal; selection remained unchanged; empty journal inspected before correction",
+    "Presentation tests initially lacked python-pptx; restored with pip in session-only storage, then removed",
+    "Sanitizer test import needed the existing tools/capstone path; final combined command passed all 50 tests",
+    "Owner rejected commit-linked navigation before finalization; all 425 generated links replaced with local evidence files"
+  ]
+}

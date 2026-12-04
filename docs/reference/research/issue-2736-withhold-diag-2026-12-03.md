@@ -4,7 +4,7 @@ description: Live SG-005 probe on revision 0000321, the withhold diagnostic and 
 ms.date: 2026-12-03
 ---
 
-Refs #2736. Synthetic demo, desktop only, resource group `ama`, owner decisions of 2026-11-18. Credentials were read at runtime by a script and never printed; the probe script was a temporary file and is deleted. No Azure resource was created or changed. Working record: [research](../../../.copilot-tracking/research/2026-12-03-issue-2736-live-withhold-diag-research.md).
+Refs #2736. Synthetic demo, desktop only, resource group `ama`, owner decisions of 2026-11-18. Credentials were read at runtime by a script and never printed; the probe script was a temporary file and is deleted. No Azure resource was created or changed. Working record: [research](reports/2026-12-04/tracking-retirement/evidence/research/2026-12-03-issue-2736-live-withhold-diag-research.md).
 
 ## Live baseline
 

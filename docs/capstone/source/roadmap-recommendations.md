@@ -61,7 +61,7 @@ not selected for this baseline does not mean universally inferior.
 
 | Proposal / Disposition | Improvement To Test | Why Later / Unlock | Evidence |
 | --- | --- | --- | --- |
-| Agent 365: conditional enterprise oversight proposal | Fleet inventory, accountable agent identity/lifecycle and Defender/Purview governance surfaces | Required content/caller-identity schema conflicts with content-free diagnostics. Supported redacted-payload/omission behavior, feature parity, privacy, tenant identity/admin consent, licenses, egress, full cost and accepted/landed ingestion remain gates. No adoption or SQL/domain authority replacement | [16 November assessment F4-F6](../../../.copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md) |
+| Agent 365: conditional enterprise oversight proposal | Fleet inventory, accountable agent identity/lifecycle and Defender/Purview governance surfaces | Required content/caller-identity schema conflicts with content-free diagnostics. Supported redacted-payload/omission behavior, feature parity, privacy, tenant identity/admin consent, licenses, egress, full cost and accepted/landed ingestion remain gates. No adoption or SQL/domain authority replacement | [16 November assessment F4-F6](../../reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/agent-observability-agent365-research.md) |
 | Selective Fabric + Power BI: conditional next option | Reuse cross-source history and definitions; reduce repeated portfolio-report preparation | Need, projection permissions/history and full operating economics unproved. Select a recurring question and compare identical data with governed SQL/history + Power BI Import | [Fabric assessment](../../reference/research/microsoft-fabric-fit-assessment.md) |
 | Data Factory / minimal OneLake or semantic model: selective, not a required bundle | Repeatable preparation across real sources and reporting consumers | Actual source rights, keys, refresh, corrections and ownership required; use only the store/workload needed | [Fabric capability review](../../reference/research/microsoft-fabric-fit-assessment.md#what-fabric-would-add) |
 | Fabric data agent: later analytical Q&A | Easier staff/executive questions over governed measures | First establish trusted tables, audience rights and evaluated answers; not resident chat, PDF extraction or action authority | [Fabric assessment](../../reference/research/microsoft-fabric-fit-assessment.md) |
@@ -161,7 +161,7 @@ on the assessed evidence, not all selective current-table replication.
 
 ## Content-Free Diagnostics And Conditional Enterprise Oversight
 
-The [completed 16 November research](../../../.copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md)
+The [completed 16 November research](../../reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/agent-observability-agent365-research.md)
 F1/F4-F6 and W2-W10 is the dated evidence base, not a live tenant inventory.
 The current PRD is in review and unsigned; historical exercise acceptance
 does not approve its later amendments.

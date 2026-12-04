@@ -1,3 +1,0 @@
-All checks passed!
-71 files already formatted
-Success: no issues found in 124 source files

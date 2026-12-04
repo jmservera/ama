@@ -23,7 +23,7 @@ continuation; original 14 October generators and validation evidence are
 preserved unchanged.
 
 For issue #441, the separate
-[UNREGISTERED resident service proposal](../../.copilot-tracking/changes/2026-10-23/resident-portal-requirements-441/resident-service-unregistered-proposal.md)
+[UNREGISTERED resident service proposal](../reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-10-23/resident-portal-requirements-441/resident-service-unregistered-proposal.md)
 records owner-selected Option B, a portal/workflow increment before the
 independently gated resident-answer task. It includes editable Excalidraw,
 same-model SVG/Chrome PNG and accessible text. Its ID is null; it is not a
@@ -88,7 +88,7 @@ are not presented as VNet-hosted applications.
 
 ## Presentation Adaptation
 
-The [24-slide capstone working deck](../../.copilot-tracking/ppt/2026-10-14/zava-forward-capstone-rebuild/slide-deck/zava-forward-executive-draft.pptx)
+The [24-slide capstone working deck](../reference/research/reports/2026-12-04/tracking-retirement/evidence/ppt/2026-10-14/zava-forward-capstone-rebuild/slide-deck/zava-forward-executive-draft.pptx)
 adapts these materials into native editable PowerPoint architecture on
 slides 10, 19, 23 and 24. The executive view remains on the main route;
 runtime, operations and deferred topology use readable optional slides
@@ -372,12 +372,12 @@ products.
 
 [Asset provenance](./assets/README.md) identifies each selected icon.
 The authoring script and source manifest are retained in the dated
-[working folder](../../.copilot-tracking/architecture-diagrams/2026-10-14/zava-forward/).
+[working folder](../reference/research/reports/2026-12-04/tracking-retirement/evidence/architecture-diagrams/2026-10-14/zava-forward).
 Native Excalidraw sources are the editing authority; SVG/PNG are previews.
 Both were exported locally through Excalidraw, without uploading repository
 content to a third-party drawing service.
 
-[Authoring and validation evidence](../../.copilot-tracking/architecture-diagrams/2026-10-14/zava-forward/validation.md)
+[Authoring and validation evidence](../reference/research/reports/2026-12-04/tracking-retirement/evidence/architecture-diagrams/2026-10-14/zava-forward/validation.md)
 records native group/arrow editing, browser layout checks, icon integrity,
 preview dimensions and delivery hashes.
 
@@ -386,7 +386,7 @@ the committed original artifacts at `b671116d`, not from a rewritten
 historical script. It keeps original element IDs, embedded icon bytes and
 existing arrow bindings, replaces retired source locators and adds native
 editable nodes/edges. The
-[current validation receipt](../../.copilot-tracking/architecture-diagrams/2026-11-08/zava-forward/validation.json)
+[current validation receipt](../reference/research/reports/2026-12-04/tracking-retirement/evidence/architecture-diagrams/2026-11-08/zava-forward/validation.json)
 records local CLI 0.3.0 render dimensions/hashes and geometry checks. Current
 preview outputs were staged in that dated directory, visually reviewed and
 then copied to the delivery paths. No account, upload, live cloud lookup,

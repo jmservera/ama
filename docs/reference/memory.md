@@ -1,7 +1,7 @@
 ---
 title: Project Memory
 description: Owner-curated working notes, preferences and standing context for the AMA Case Study 48 project
-ms.date: 2026-11-25
+ms.date: 2026-12-04
 ms.topic: reference
 ---
 
@@ -62,9 +62,9 @@ than validated evidence:
 
 ## Standing Preferences
 
-* `support/` is the owner's private working area. `support/cohort.md` is for
-  internal use and is not part of the knowledge base. Consult it only when
-  the owner asks who could help with a question.
+* `support/` is the owner's private working area, not public case evidence.
+  The cohort map and personal SME-routing details were retired in the
+  4 December disclosure cleanup. Do not recover them for normal project work.
 * AI is the most important part of the demo, so AI usage is generally
   approved for the demo (owner statement, 2026-11-22). The owner holds the
   OQ-017 model-call authority and has approved model calls for the demo. All
@@ -72,6 +72,50 @@ than validated evidence:
   is accepted for demo scope only. Real resident data, production use, Legal
   and DPO approval stay out of this approval. Agents must not mark AI-related
   demo work human-blocked on OQ-017 or DH-006.
+
+## Tracking and Evidence, 2026-12-04
+
+* Owner decision: `.copilot-tracking/` is ignored scratch. Preserve
+  publication-critical original RPI records under
+  `docs/reference/research/reports/` before publication, with source-to-copy
+  hashes and original adverse findings. Summaries in this file and the log
+  do not replace evidence.
+* The owner confirmed a backup in another private repository before retiring
+  the existing folder. Use the [retention policy](./method/tracking-retention-policy.md)
+  for local retained evidence, private restoration and custody limits. Do not recreate the old
+  tree merely to satisfy stale links or automatically delete new scratch.
+* Keep needed evidence as files under the evidence/report folders. Do not
+  replace it with links to historical Git commits.
+* Keep long-lived findings in the existing knowledge-base synthesis and record
+  changes in the append-only log. Keep working plans, previews and repeated
+  diagnostic attempts out of the public tree unless needed as original
+  publication evidence.
+* Local checks, deployment observations, independent review and human approval
+  are different claims. Preserve failed, blocked, unrun and superseded results
+  as dated history; a later narrow pass does not clear unrelated gates.
+
+## Current Case and Presentation Context, 2026-12-04
+
+The original case remains fixed. Its five responsibilities inform bounded
+helpers over shared case evidence; employees, professionals and residents
+retain their decision rights. The [addendum](../case_study_48_addendum.md),
+[BRD](../brds/agentic-retrofit-programme-brd.md) and
+[PRD](../prds/zava-forward-retrofit-programme-demonstrator.md) distinguish
+proposals and exercise targets from company facts or live authority.
+Historical unsigned requirements, resident-quality failures and deferred
+architecture registration are not resolved by deleting their working records.
+
+The current [capstone guide](../capstone/README.md) and
+[demo runbook](../capstone/demo/runbook.md) take precedence over older deck
+preparation notes. The 3 December route plans a 40-minute interview:
+21:30 content, 0:30 buffer and 18:00 questions. This is the current authored
+route, not evidence that the slot is confirmed or rehearsal passed; earlier
+15-minute guidance above describes the previous pitch baseline.
+
+Agent 365 remains a conditional proposal, separate from the implemented
+Foundry/OTLP tracing. Trace visibility, counted tokens and model calls do not
+establish answer quality, financial saving or resident outcomes. Keep those
+claims tied to their dated research and measured denominators.
 
 ## Delivery Decision, 2026-11-22
 

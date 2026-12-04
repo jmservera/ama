@@ -23,7 +23,7 @@ Scope: synthetic demo, desktop only. Tier FULL for the change (test code under `
 
 ## Evidence
 
-* Live, read-only: revision `ca-cutover-test-demo-api--0000060` (2026-11-24T08:11:30Z), Healthy; unauthenticated releases and health return 401. See [live-probe-20261124T083552Z.txt](../../../.copilot-tracking/evidence/107-live/live-probe-20261124T083552Z.txt).
+* Live, read-only: revision `ca-cutover-test-demo-api--0000060` (2026-11-24T08:11:30Z), Healthy; unauthenticated releases and health return 401. See [live-probe-20261124T083552Z.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/107-live/live-probe-20261124T083552Z.txt).
 * SQLite: `tests.test_assistant_release` and `tests.test_assistant_restart_non_replenishment` gave 105 tests OK (27 skipped, the SQL Server classes).
 * SQL Server 2022 in a local container (`ZF_TEST_MSSQL=1`, server 127.0.0.1; note `localhost` resolved to IPv6 and failed to connect): `MssqlUnleasedRevocation` plus the restart module gave 44 tests OK, 0 skipped. The container was removed.
 * `ruff check`, `ruff format --check` on the worker and `python3 -m mypy` in `src/api` are clean.

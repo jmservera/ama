@@ -1,7 +1,7 @@
 ---
 title: Capstone Authoring Source
 description: Complete native-template and JSON editing contract, retained media and technology-decision evidence
-ms.date: 2026-12-03
+ms.date: 2026-12-04
 ---
 
 ## Source Authority
@@ -87,6 +87,39 @@ The baseline hash is pinned in the manifest. The delivered PPTX is an output,
 never an implicit fallback input. A complete rebuild needs the native baseline,
 JSON, catalog, all referenced media and both scripts above. The old 18-slide
 authoring inventory does not recreate the current deck.
+
+### Public package metadata cleanup, 4 December 2026
+
+The owner approved removal of collaboration-history metadata from the current
+delivery, pinned baseline and three historical/working packages. The original
+inputs remain in the verified private backup. The public baseline is now a
+labelled sanitized derivative with a new manifest pin, not the byte-identical
+original supplied earlier.
+
+The [metadata sanitizer](../../../tools/capstone/sanitize_metadata.py) removes
+`ppt/changesInfos/` parts and their package relationships/content-type entries.
+Slides, speaker notes, media, navigation and every other package member remain
+byte-identical to each package before this operation. Historical receipts
+retain their original hashes; they are not current-file identity assertions.
+New builds inherit the sanitized baseline and its new pin.
+
+The [cleanup receipt](../../reference/resources/disclosure-cleanup-2026-12-04.json)
+records custody checks and before/after package hashes without the removed
+personal values. The exact pre-cleanup current delivery remains in Git at
+the recorded original revision; it is newer than the private backup. The
+baseline and other selected original inputs were verified in that backup.
+
+On 4 December the owner also retired the obsolete history folder. The
+[retirement receipt](../../reference/resources/capstone-history-retirement-2026-12-04.json)
+records verified recovery for every selected file, including exact
+reconstruction of the sanitized historical baseline. The current build
+still uses this source folder's baseline, manifest, media and shared native
+helper. Only the cost-evidence path in one note changes in the rebuilt deck;
+slide content, navigation and timings do not change.
+
+The retained PDF and its native-render receipt describe the earlier delivery.
+No new render or visual/accessibility acceptance is implied by removing
+non-rendering metadata. The current package receipt is checked separately.
 
 Pages 61 and 28 now lead with about GBP 1 per home a year (GBP 0.61-1.15) and compare an illustrative GBP 9.6k-17.9k annual technology
 scenario with conditional grant claim equivalents. It assumes 20 tasks per
@@ -307,9 +340,9 @@ Use the [root build commands](../README.md#rebuild). Every run writes to an
 explicit external directory and checks:
 
 * The pinned template, complete ordered manifest and every media input
-* Exact expected package bytes: 293 captured baseline members plus six declared
-  PNGs and four new slide/notes relationship members; four fixed metadata
-  members declare the insertion without renumbering existing package parts
+* Exact expected package bytes from the 292-member sanitized baseline and the
+  current manifest's declared media, slides and relationships; the removed
+  collaboration-history part is not a build input
 * All 62 nonempty note blocks, one pitch clock per note and exact custom-show order
 * Native navigation actions and unique shape IDs
 * The six protected cost slides on pages 5, 10, 29, 34, 38 and 54; all financial
@@ -476,7 +509,7 @@ ADR approvals, current provider-price checks or production acceptance.
 | Source-backed regulatory cards; conditional chat | [ADR 0005](../../adrs/0005-regulatory-compliance-assistant.md) does not make chat or fine-tuning the legal clock. Deterministic cards remain the comparator and manual path | Better source navigation must demonstrate comprehension value; currentness and named legal approval remain separate |
 | IoT Hub Basic plus private Event Hub adapter | [ADR 0003](../../adrs/0003-journey-derived-capabilities-runtime-fit.md) and [IoT synthesis](../../reference/research/iot-sensor-analytics-research-plan.md) separate device identity/one-way intake from private keyless consumption. Standard device-control features and a complete streaming estate are not automatically needed | Bounded synthetic engineering is not live device, calibration, consent or safety evidence; page 52 |
 | Selective Fabric analytics later | [Fabric assessment](../../reference/research/microsoft-fabric-fit-assessment.md) preserves reporting requirements, SQL ledger/workflow authority and a governed SQL/history + Power BI comparator. Dedicated always-on Fabric and operational SQL replacement are not recommended on current evidence | Potential reusable cross-source history, shared measures and repeated-report preparation. Require a named workload, approved data projection/capacity and a favourable quality/effort/freshness/full-cost comparison; page 53 |
-| OTLP first; enterprise Agent 365 separately gated | [16 November assessment F4-F6](../../../.copilot-tracking/research/2026-11-16/agent-observability-agent365-research.md) separates operational traces from SQL/domain audit and enterprise oversight. Owner deferred direct Azure export after exporter 1.0.0b59 metadata/secondary-traffic findings | Validate content-free traces without a live-backend claim. Agent 365 inventory, identity/lifecycle and Defender/Purview value needs supported redacted-payload/feature parity, privacy, tenant, license and landed-ingestion proof; pages 24-33 and B27 |
+| OTLP first; enterprise Agent 365 separately gated | [16 November assessment F4-F6](../../reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/agent-observability-agent365-research.md) separates operational traces from SQL/domain audit and enterprise oversight. Owner deferred direct Azure export after exporter 1.0.0b59 metadata/secondary-traffic findings | Validate content-free traces without a live-backend claim. Agent 365 inventory, identity/lifecycle and Defender/Purview value needs supported redacted-payload/feature parity, privacy, tenant, license and landed-ingestion proof; pages 24-33 and B27 |
 
 Fabric mirroring does not inherit application permissions or automatically
 retain the business-event/audit history. Fabric SQL ledger-creation limits

@@ -30,7 +30,7 @@ A criterion can only move when an artifact that informs it changes, and every mo
 The registry selects only
 `docs/capstone/deck/zava-forward.pptx` for `capstone-deck`.
 The older executive deck and the
-[imported Cowork source and historical exports](../../docs/capstone/history/cowork-generated/README.md)
+[retired Cowork source and historical exports](../../docs/reference/resources/capstone-history-retirement-2026-12-04.json)
 are not alternate scored decks. The imported source PPTX is encrypted;
 the later owner-supplied public v2 export is installed at the selected path.
 Local verification with the actual extractor reads 54 slides and 54

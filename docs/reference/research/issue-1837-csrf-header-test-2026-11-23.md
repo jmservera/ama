@@ -10,4 +10,4 @@ Criterion 3 requires negative tests for same-origin and CSRF boundaries. The wri
 * no `X-ZF-CSRF` header: HTTP 403 `Missing request header.` and the case record is unchanged;
 * with the header: HTTP 200.
 
-Evidence: test passes; with the server check disabled it fails (mutation check, restored); 67 affected unit tests pass; ruff and mypy clean. Not claimed: a new vulnerability, live-demo write, independent review or hosted CI. The per-criterion table is in the [r5 changes record](../../../.copilot-tracking/changes/2026-11-23/issue-1837-live-r5-changes.md).
+Evidence: test passes; with the server check disabled it fails (mutation check, restored); 67 affected unit tests pass; ruff and mypy clean. Not claimed: a new vulnerability, live-demo write, independent review or hosted CI. The per-criterion table is in the [r5 changes record](reports/2026-12-04/tracking-retirement/evidence/changes/2026-11-23/issue-1837-live-r5-changes.md).

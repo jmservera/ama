@@ -1,7 +1,7 @@
 ---
 title: Agent Request Challenge
 description: Role-by-role challenge of the five requested Zava Forward agents, the problems behind them, non-agent alternatives and what to build instead
-ms.date: 2026-12-01
+ms.date: 2026-12-04
 ms.topic: reference
 ---
 
@@ -16,6 +16,47 @@ L4 raise-only flags; its recommend-level alternative remains a distinct open
 decision. The [current presentation review](../../../capstone/source/review-2026-11-08.md#requested-versus-built-autonomy)
 separates preserved rights from partial task delivery and genuine authority
 reductions. Original role answers, disagreements and dates remain unchanged.
+
+## Agents in the Retrofit Process (2026-10-13)
+
+This text equivalent and its value tests were retained from the retired
+capstone storage map on 2026-12-04. The
+[retirement receipt](../../resources/capstone-history-retirement-2026-12-04.json)
+identifies the exact original. It records the earlier proposed process,
+not fresh deployment, current autonomy acceptance or resident research.
+The brief-fidelity and later resident-scope qualifications on this page
+still apply.
+
+The workflow owns progression. Accountable people retain policy, resident
+choice, technical acceptance, work release, grant submission, quality
+acceptance and payment. Funding spans preparation through claim/cash
+reconciliation; an award is not a receipt. Reviewed funding, budget,
+resident choice and capacity precede work release.
+
+| Bounded capability | Staff-requested help | Proactive review trigger, not an approval | Intended improvement and value test |
+| --- | --- | --- | --- |
+| Stock Prioritisation | Explain source-bound candidate evidence; propose reconciliation of conflicting records, never change ranking policy or queues | New/conflicting stock/EPC evidence or an eligible freshness review | Fewer data blind spots; compare reconciliation time, critical conflicts found and homes still viable after survey |
+| Assessment Preparation | Pre-fill a survey/design pack from sourced facts, never invent site observations | Changed, missing or stale assessment evidence | Less review/rework; compare returns, reapprovals and assessment-to-ready time, retaining separate assessor/coordinator sign-off |
+| Grant and Funding Evidence | Draft a source-linked application or evidence pack; rules own eligibility and calculations, Finance owns review/submission | Changed terms or missing evidence routed for human review, never silent activation of a new rule | Fewer pack gaps; compare first-time evidence acceptance, rejection/rework and time to claim; award/claim/cash stay separate |
+| Contractor and Resident Coordination | Draft an update or suggest slots within committed capacity; no auto-send, instruction, booking or consent inference | Unaccepted handoff or missed resident-update commitment to an owned queue | Clearer ownership; compare coordination effort per accepted home, failed visits and unowned handoffs, preserving resident choice and independent work release |
+| Quality Evidence Assurance | Assemble evidence for independent review; raise missing or contradictory evidence, never accept or clear | New quality evidence, missing items or anomaly signals within a registered task | Earlier reviewed defect signals; compare evidence rework, first-time acceptance and missed critical defects |
+
+In this dated proposal, proactive means an authorized event or scheduled
+check makes a task eligible. The deterministic task registry selects rules,
+bounded AI or human handling. Only permitted, source/version-bound tasks may
+produce an unreviewed draft or raise-only flag to a named human queue.
+Structured freshness, deadlines and readiness are rules, not agent reasoning.
+Any hazard uses the independent human safety route immediately; a negative
+model result never suppresses intake or changes its clocks.
+Failed/stale/disabled assistance preserves controlled state and an owned
+manual route.
+
+All improvement claims are hypotheses. Paired comparison with the same
+rules/manual workflow counts preparation, review, correction and shifted
+burden alongside critical errors, latency, cost and uncertainty. Five observed
+operator-service paths, fixture tests and diagram arrows do not prove all
+workflow capabilities, proactive deployment, calibrated quality or benefit.
+This preservation introduces no new requirement, authority or approval.
 
 ## Staff reference grounding follow-up (2026-12-01)
 

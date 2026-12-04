@@ -1,7 +1,0 @@
-invoke ZF-2025-0030 400 {"error": "Assistant schema unavailable; operator migration required. Continue ordinary case work manually."}
-{"t": "13:20:33Z", "tokens": null, "fallback": null, "new": []}
-{"t": "13:21:13Z", "tokens": null, "fallback": null, "new": []}
-{"t": "13:21:53Z", "tokens": null, "fallback": null, "new": []}
-{"t": "13:22:34Z", "tokens": null, "fallback": null, "new": []}
-{"t": "13:23:14Z", "tokens": null, "fallback": null, "new": []}
-{"t": "13:23:55Z", "tokens": null, "fallback": null, "new": []}

@@ -17,5 +17,5 @@ Scope: synthetic demo, desktop only, FOCUSED tier (test-only change, no `src` co
 
 * `src/api/tests/test_assistant_restart_non_replenishment.py`: `test_old_image_cannot_reactivate_a_suspended_release_through_the_change_path` and `test_expired_release_stays_denied_for_an_old_image_with_a_later_configured_expiry`.
 * SQLite run, from `src/api`: `python3 -m unittest tests.test_assistant_restart_non_replenishment` gave 34 tests OK (17 SQL Server cases skipped); ruff and mypy clean.
-* Actual SQL Server run (throwaway local container, random password never printed, container removed): 34 tests OK, no skips. Output with the password masked: [mssql-restart-tests-20261123T172611Z.txt](../../../.copilot-tracking/evidence/107-live/mssql-restart-tests-20261123T172611Z.txt).
+* Actual SQL Server run (throwaway local container, random password never printed, container removed): 34 tests OK, no skips. Output with the password masked: [mssql-restart-tests-20261123T172611Z.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/107-live/mssql-restart-tests-20261123T172611Z.txt).
 * No Azure resource was created or changed; the live revision observation of the fourth pass was not repeated.

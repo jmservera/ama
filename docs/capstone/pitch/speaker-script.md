@@ -13,7 +13,7 @@ Context and stakes take 2-3 minutes, options to recommendation 12-14, the demo a
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page order is the speaking order; the PDF holds the same sequence.
 Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.
-Candidate SHA-256: `8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `f01ee4ef1a8fb5856efb74916372a06c4caddaf380ff02ecdb3518a9938242af`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 

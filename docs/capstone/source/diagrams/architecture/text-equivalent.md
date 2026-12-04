@@ -48,7 +48,7 @@ before deliberately updating the media catalog.
 For a local runtime directory, set `TMPDIR` to a short dedicated path
 before launching Chromium; long paths can exceed the browser's socket
 limit. The 8 November run staged exports in
-[dated tracking](../../../../../.copilot-tracking/architecture-diagrams/2026-11-08/zava-forward/validation.json),
+[dated tracking](../../../../reference/research/reports/2026-12-04/tracking-retirement/evidence/architecture-diagrams/2026-11-08/zava-forward/validation.json),
 reviewed them before updating delivery copies and used no new dependency.
 `export-reference.mjs` is an ephemeral selection of the authoritative
 Azure scene: it omits the duplicate deployment projection and hides editor

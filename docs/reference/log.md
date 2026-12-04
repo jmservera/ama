@@ -16335,6 +16335,186 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 * Added [issue 2781 cohort note](./research/2026-12-03-issue-2781-cohort-live.md): store probe, three causes of the misread, the 0355 control apply and a per-criterion table.
 * Updated the index.
 
+## [2026-12-04] restructure | Owner-approved disclosure cleanup D01-D08
+
+* Removed personal SME-routing details from the [discovery brief](../../docs/brds/retrofit-flow-discovery-brief.md) and labelled the September research's public derivative. Role responsibilities, original outcomes and case evidence remain.
+* Replaced the [Industry Hub note](./resources/microsoft-industry-hub.md) with public-source-only comparator evidence. Removed internal-source and meeting provenance from [AI Tokenomics](./resources/ai-tokenomics.md), retaining public economics and measurement caveats.
+* Stopped public tracking of five address-bearing/per-home geography inputs. Existing working copies remain ignored; the [input README](../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt) explains private restoration. Reviewed and retained the two aggregate CSVs, three aggregate JSON files and source attribution.
+* Sanitized collaboration-history metadata in five PPTX packages and repinned the current baseline. The [source guide](../capstone/source/README.md#public-package-metadata-cleanup-4-december-2026) distinguishes sanitized inputs from original hashes and the historical native render.
+* Labelled the [28 November deployment configuration projection](./research/issue-108-live-20261128-2026-11-28/deployments.json) and removed account attribution and unrelated resource fields without changing the observation or prior criterion results.
+* Verified original-byte custody and temporary restore readback against the owner-confirmed private backup. No additional backup, Git-history rewrite or visibility change was made. The cohort deletion is already on this branch; published-main removal remains pending owner review. The owner requested no commit, push or PR yet.
+* Recorded the [value-free cleanup receipt](./resources/disclosure-cleanup-2026-12-04.json). It identifies the current delivery's separate pre-cleanup Git revision rather than claiming that newer package is an exact match to the private backup.
+
+## [2026-12-04] retire | Obsolete capstone history folder
+
+* Removed the owner's finite 63-file history selection after exact recovery and full temporary-archive readback/restore checks. The [retirement receipt](./resources/capstone-history-retirement-2026-12-04.json) records existing private/published Git custody, the sanitized baseline's exact reconstruction and the earlier 15-export archive accounting. The prior owner-local archive was not reverified and no Git history was rewritten.
+* Retained the [recovered cost workings](./resources/ai-tokenomics.md#recovered-council-comparison-2026-10-24) and [process-map explanation and value tests](./research/company/agent-request-challenge.md#agents-in-the-retrofit-process-2026-10-13) in existing syntheses. Updated maintained links without regrading historical findings or changing requirements.
+* Retired the history-only six-slide recovery command, its exclusive content manifest and the one-off reorganization mover. Kept the shared native helper, current baseline, media and full paper subtree unchanged.
+* Rebuilt the delivery with exactly one changed cost-source citation in a speaker note; all other 351 package members are byte-identical. Generated pitch files changed only their candidate-hash headers. Kept the prior PDF/native-render receipt historical.
+* Passed 133 focused Python tests and the current Build/Verify, navigation, cost, native-shape and canonical-source guards. Checked 64 maintained links/anchors to preserved destinations and found no maintained link into the retired folder. The broader changed-doc link check still reports three pre-existing private-input README links; these were not introduced or changed here. Hosted CI and a new native render were not run.
+* The owner requested an RPI review after implementation and still requires review before any commit. No commit, push or PR was made.
+
+## [2026-12-04] retire | Tracking working tree and consolidate project knowledge
+
+The owner selected the entire existing tracking folder for removal, confirmed
+a backup in another private repository, and chose ignored local scratch for
+future work. Publication-critical original records belong under
+`docs/reference/research/reports/`, with original adverse findings and
+source-to-copy hashes. [Project Memory](./memory.md#tracking-and-evidence-2026-12-04)
+records that convention; the [retention policy](./method/tracking-retention-policy.md#2026-12-04-whole-folder-retirement)
+provides recovery and custody limits. This entry adds to, rather than replaces,
+the dated findings already recorded in this log.
+
+* Selection and recovery: 24,028 tracked files plus five ignored review files,
+  212,582,782 logical bytes. All 24,033 files were read back from a temporary
+  full snapshot, restored and hash-checked before removal; all tracked versions
+  also matched their pre-removal Git versions. The owner-confirmed private backup
+  was not independently inspected. The five ignored files also have owner-only
+  local custody, not a guarantee against VM loss. Removing the working tree
+  does not remove older public Git history.
+* Research and requirements: the work developed the unchanged
+  [case brief](../case_study_48_original.md), evolving
+  [addendum](../case_study_48_addendum.md), [BRD](../brds/agentic-retrofit-programme-brd.md)
+  and [PRD](../prds/zava-forward-retrofit-programme-demonstrator.md).
+  It separated company facts from sector hypotheses, challenged the delivery
+  and grant assumptions, and kept resident consent and professional authority
+  explicit. Later implementation does not retroactively sign unsigned
+  requirements or clear their recorded quality failures.
+* Resident proposal and readiness: the October records selected shared case
+  authority and portal/workflow first, with resident-answer authority separately
+  gated. The architecture candidate remained UNREGISTERED, id null, not an
+  allocated ADR. Draft backlog acceptance, sizing/date evidence, the seven
+  quality findings and OD-52-55 were unresolved in those records; static checks
+  were not approval and all 30 resident criteria were Not run. Later
+  [resident journey evidence](./research/ux/customer-journeys/residents.md)
+  must be read as dated continuations, not inferred closure of those decisions.
+* Engineering and delivery: the [cut-over evidence pack](../architecture/cutover-evidence-pack.md)
+  records migration to the current source projects and the `v0.21.0` archive.
+  Subsequent local, SQL/browser and Azure observations remain criterion-specific;
+  passing tests or a live deployment never establish total-product acceptance.
+  The [source guide](../../src/README.md) retains the focused/full validation
+  tiers and exact-head, hosted, independent and human review requirements.
+* Responsible AI: the 15 October remediation plan distinguished eleven
+  PARTIAL checks from eleven NOT_ASSESSED gates. Its later handoff applied
+  thirteen issue-body updates; that was backlog maintenance, not remediation
+  implementation, legal/privacy sign-off or live activation. The
+  [RAI review](./research/rai/project-rai-review.md) and later dated evidence
+  remain the entry points; no adverse finding is erased by consolidation.
+* Grounding and observability: the saved-document popup artifact was a partial
+  structure proposal, not delivered UI or accessibility acceptance. Its open
+  retrieval, permissions, source-owner allowance and citation-location questions
+  remain historical design context. The 16 November Agent 365 study was
+  source-bound research, not live tenant proof; message/identity schema,
+  minimization, ingestion and feature parity were unresolved. Later
+  [Foundry/OTLP evidence](../../infra/monitoring-runbooks.md#foundry-attribution-and-external-catalogue)
+  supersedes the earlier absence of tracing, not every separate Agent 365,
+  model/source attribution or answer-quality gate.
+* Presentation and economics: the current
+  [capstone source](../capstone/source/README.md), [runbook](../capstone/demo/runbook.md)
+  and [Tokenomics synthesis](./resources/ai-tokenomics.md) own the maintained
+  story. The route has 65 pages and plans 21:30 content, 0:30 buffer and 18:00
+  questions; slot confirmation and rehearsal remain distinct. Measured batches,
+  illustrative funding/time/cost scenarios and unknown accepted-outcome/TCO
+  measurements are not interchangeable. The dormant mentor deck's authored YAML
+  and research require recovery from the private backup before any requested
+  update; a generated PPTX is not its editable source.
+* Prior cleanup review: the 4 December capstone-history RPI review completed
+  with scoped outcome Conformant and no substantive findings. Its 133 focused
+  tests and PowerShell checks did not include a new native render, hosted CI or
+  independent exact-head publication review. Three earlier README-private.txt
+  links and four existing presentation-test lint findings were explicitly
+  retained as baseline debt, not successful checks.
+* This retirement: ignored the folder, preserved historical citation access and
+  aligned the coordinator/worker evidence paths without dropping research,
+  plan, changes, review, phase-witness or approval requirements. Earlier log
+  entries remain untouched; their old tracking paths can be located through
+  the [local evidence manifest](./research/reports/2026-12-04/tracking-retirement/evidence-manifest.json).
+  Per owner clarification, required evidence is retained as files, not links
+  to historical Git commits. The [evidence folder](./research/reports/2026-12-04/tracking-retirement/evidence/)
+  keeps the cited records and available dependencies; navigation/privacy
+  derivatives and previously unavailable targets are labelled.
+  The [validation record](./research/reports/2026-12-04/tracking-retirement/validation.json)
+  records actual checks and unperformed gates. No commit, push, PR update,
+  deployment or Git-history rewrite is authorized by this cleanup.
+  The original capstone-history plan, changes and
+  [RPI review](./research/reports/2026-12-04/capstone-history-retirement/rpi/reviews/2026-12-04/capstone-history-retirement-review.md)
+  are also preserved byte-for-byte under reports; promotion does not change
+  their earlier scope, outcome or decisions.
+* Local validation: 50 presentation, metadata-sanitizer and link-checker tests
+  passed. The changed-document check found no unresolved link in 442 documents.
+  All 425 maintained tracking citations now resolve to local evidence, backed
+  by 513 retained files and a source-to-copy manifest; 21 historical Python/HTML
+  files are inert text. One account address was redacted. The 54 distinct
+  dependencies already unavailable before retirement remain explicitly listed,
+  not fabricated or treated as successful evidence.
+* Integrity and limits: 4,706 protected files outside the declared edit
+  boundary remain unchanged, including the current deck, source, builder and
+  paper. The earlier log prefix and three promoted RPI originals are exact.
+  Customization storage/recovery checks and bounded self-review passed; this
+  is not independent publication review. The presentation test retains four
+  identical baseline lint findings. A separate global link audit found three
+  existing tracked failures and 32 references in ignored/untracked material;
+  none is an introduced tracked link into the removed folder. The full
+  publication tier applies to the coordinator evidence-path change; its gate,
+  hosted CI and publication review were not run because no committed candidate
+  or publication was authorized. Prose scoring was unavailable.
+
+## 2026-12-04 - Rebuild the deck and verify retained deployment inputs
+
+* The owner requested a local rebuild without staging, plus an explanation of
+  existing debt and checks not run. The first build exposed three slide source
+  entries still requiring a research file under the deleted tracking folder.
+  Pointed them and two current note citations to the
+  [retained research](./research/reports/2026-12-04/tracking-retirement/evidence/research/2026-11-16/agent-observability-agent365-research.md).
+  A focused regression test failed on all three entries before correction.
+* Build and Verify passed for 65 slides, 65 notes and 120 navigation actions.
+  Only two citation-bearing note parts changed; the other 350 package members,
+  including every visible slide and media part, stayed byte-identical.
+  Refreshed the local PPTX, matching generated speaking notes and source receipt.
+  The original native-render receipt remains historical, not new acceptance.
+* Checked 1,251 source, infrastructure, script and synthetic-data paths against
+  both pre-retirement and pre-rebuild inventories. None is missing. The only
+  differences from before retirement are two README citation updates; executable
+  code, image definitions, manifests, generators and payloads are unchanged.
+  All 513 retained evidence hashes match. The synthetic checks passed 46 tests
+  using fictional register fixtures, and the importer passed 125 tests.
+  Offline infrastructure inventory and both six-step environment dry-runs passed.
+  The final presentation/sanitizer/link-checker suite passed 51 tests, and
+  resident deployment tooling passed 18 tests including local template
+  compilation. All 240 Python tests passed on Python 3.14.4; this is not the
+  Python 3.12 full gate. Navigation, cost, native-shape and source-hash guards
+  also passed.
+* All five address-bearing geography payloads remain present, Git-tracked and
+  not ignored in this checkout. This conflicts with the earlier intended
+  withdrawal from public distribution; no further deletion or untracking was
+  performed. Their original register generator is not in the repository, so
+  preserve the inputs and private backups. The default local working JSON is
+  absent. Restoring it or live SQL, private identity bindings and secrets is a
+  separate recovery step, not proven by a successful code/image rebuild.
+* The three tracked link failures are two renamed private-README targets and
+  one owner-deleted paper-review target; the preceding entry grouped them
+  imprecisely. Four existing presentation-test lint findings remain unchanged.
+  The 54 historical dependency gaps and 32 ignored/untracked catalogue
+  references are not missing current runtime inputs. Full publication gates,
+  exact-head hosted CI and independent review, fresh native rendering and
+  human acceptance remain unrun. No cloud data was inspected or modified.
+* Preserved the [build verification](./research/reports/2026-12-04/tracking-retirement/deck-rebuild-verification.json)
+  and [safety record](./research/reports/2026-12-04/tracking-retirement/rebuild-and-redeployment-safety.json)
+  as local evidence files. The existing staged tracking deletions are outside
+  this rebuild's write boundary; no new staging, commit or push is authorized.
+
+## 2026-12-04 - Clarify geography payload retention
+
+* The owner confirmed intentional retention of the tracked geography payloads
+  under the synthetic-demo disclaimer: this repository only, not production
+  or use outside it. This supersedes the earlier withdrawal recommendation
+  and unresolved-cleanup warning; the preceding observations remain historical.
+* Updated the [safety record](./research/reports/2026-12-04/tracking-retirement/rebuild-and-redeployment-safety.json)
+  and knowledge-base index. The
+  [disclaimer](../../support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README.md)
+  distinguishes fictional attributes from real OpenStreetMap map anchors.
+  No payload, code, deck or staging change was made. Existing recovery limits
+  and unrun publication checks remain unchanged.
 ## [2026-12-04] add | Issue 2201 live receiver hang
 
 * Added [issue 2201 receiver note](./research/2026-12-04-issue-2201-live-receiver-hang.md): run history, three root causes and a per-criterion table.
@@ -16350,3 +16530,49 @@ Added `research/issue-184-live-cli-leak-2026-11-23.md` (simulator CLI hostile-en
 
 * Added [issue 2741 round 7 note](./research/issue-2741-live-r7-2026-12-04.md): live re-probe, two briefing fixes and a per-criterion table.
 * Updated the index.
+
+## 2026-12-04 - Resolve incoming evidence relocation conflicts
+
+* Resolved 24 incoming-only evidence location conflicts caused by retiring
+  tracking. Kept the incoming RPI documents in the retained evidence folder
+  and moved four incoming session-state records out of tracked scratch.
+* The [supplemental manifest](./research/reports/2026-12-04/tracking-retirement/merge-preservation-manifest.json)
+  records original paths and source/stored hashes for all 28 records. One
+  relative link needed correction after relocation; its original bytes are
+  also preserved as inert text. Original findings and outcomes are unchanged.
+* Application code, synthetic payloads and the deck were not edited by this
+  resolution. Cleanly merged upstream source changes remain intact. The
+  original retirement receipts and geography-retention decision are unchanged.
+  Conflict resolution does not establish a new full publication gate, hosted
+  CI result or independent review, and does not authorize a commit or push.
+* Validation: 13 link-checker regression tests passed, with no unresolved link
+  in 33 changed documents. All 1,565 protected code, data, tooling and capstone
+  files match the start of this conflict resolution.
+
+## [2026-12-04] lint | Repair cleanup PR Core documentation links
+
+* [Core shard 2/3](https://github.com/jmservera/ama/actions/runs/47307236811/job/144953484463)
+  ran 1,375 tests with one failure and 33 skips. The failure identified three
+  unresolved documentation links; a tracked-files-only local reproduction
+  confirmed the same three missing targets.
+* Corrected the [scientific-paper agent](../../.github/agents/ama-scientific-paper-writer-reviewer.agent.md)
+  to read current author reviews within the agreed inputs without assuming
+  the owner-removed review file still exists. Other review, evidence and
+  approval boundaries remain unchanged.
+* Updated the [data dictionary](./research/retrofit-synthetic-data/data-dictionary.md#private-stock-geography-register),
+  [API instructions](../../src/api/README.md#run-it-locally) and this knowledge
+  base's index to use the current geography README. Reconciled the adjacent
+  withdrawal claims with the owner's retained, repository-only synthetic-demo
+  policy; generated working JSON remains private and ignored.
+* This focused repair changes documentation only. No application, synthetic
+  payload, deck, test or gate behavior changed. Existing ignored catalogue
+  material remains untouched; it is absent from hosted checkouts.
+* Validation: both Core live-link tests passed in the Git-tracked checkout
+  view, alongside all 13 legacy-reference regression tests. The changed-document
+  check found no reference or link violations in five documents; working and
+  staged whitespace checks passed. The unrestricted local scan also reads the
+  ignored catalogue, which retains 31 local-only broken references.
+* A scoped self-review of the agent's reference correction found no required
+  findings; its frontmatter and other instructions are unchanged. This is not
+  independent review. No commit, staging, push or hosted rerun was performed;
+  broader cleanup publication gates remain pending.

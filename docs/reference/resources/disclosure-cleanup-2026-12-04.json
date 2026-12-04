@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-04",
+  "custody": "Owner-approved existing private remote main; no new backup created",
+  "private_ref": "30ca05cac3ece7d91064b2bb379994e7265da8f9",
+  "original_ref": "16de7fdec61318524c3a963bdf28a918b456ea98",
+  "originals": [
+    {
+      "path": ".copilot-tracking/research/subagents/2026-09-19/case-study-delivery-research.md",
+      "bytes": 31900,
+      "sha256": "27abbbb2e3e2a18b11f27fabaf3863ea073a0db068a3f3d44a8c18ca7ad001ea",
+      "restored_readback": true
+    },
+    {
+      "path": "docs/brds/retrofit-flow-discovery-brief.md",
+      "bytes": 20588,
+      "sha256": "063b84c0318d25a585c435997b15c3b50afcbf9ae68c274628397b675d79acb0",
+      "restored_readback": true
+    },
+    {
+      "path": "docs/reference/resources/microsoft-industry-hub.md",
+      "bytes": 16279,
+      "sha256": "aea5d1238c8406fbfd482590b20573077fc9f41c321530b80f69bf4112257c75",
+      "restored_readback": true
+    },
+    {
+      "path": "docs/reference/resources/ai-tokenomics.md",
+      "bytes": 44677,
+      "sha256": "bfe08a5a5d46ddde94bc23115a6a9b2e9e1db22953ba3438e86a2de442c57943",
+      "restored_readback": true
+    },
+    {
+      "path": "docs/reference/research/issue-108-live-20261128-2026-11-28/deployments.json",
+      "bytes": 3468,
+      "sha256": "dcbfbeffb9a0a40e102c04995db6b49e6ef46ba50a2419524c0e6e733333a9dd",
+      "restored_readback": true
+    },
+    {
+      "path": "docs/capstone/source/baseline.pptx",
+      "bytes": 2397249,
+      "sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
+      "restored_readback": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/native-recovery/baseline/original.pptx",
+      "bytes": 2645729,
+      "sha256": "d41acc969efb1687cfdd0103b753a62ea697005652760b1579a8e6de955cf447",
+      "restored_readback": true
+    },
+    {
+      "path": ".copilot-tracking/ppt/2026-10-24/cowork-cost-recovery/slide-deck/original.pptx",
+      "bytes": 2645729,
+      "sha256": "d41acc969efb1687cfdd0103b753a62ea697005652760b1579a8e6de955cf447",
+      "restored_readback": true
+    },
+    {
+      "path": ".copilot-tracking/ppt/2026-10-24/cowork-cost-recovery/slide-deck/zava-forward-cowork-v2-draft.pptx",
+      "bytes": 2643853,
+      "sha256": "39659a3ad9974f802a8418177a9ca0ca8daf7478e71cd82d04cd7677d9ad2cc0",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt",
+      "bytes": 3734,
+      "sha256": "60906d059784e676da74c9b367c3503b3e8fdad67c06965463d421f6a1cdfc3b",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-local-authority-summary.csv",
+      "bytes": 689,
+      "sha256": "0ca89b349662bcd0650261348c47ab5dfadcd01a16a062a11da8f3e8cb19d0b4",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-lsoa-summary.csv",
+      "bytes": 56791,
+      "sha256": "50a6ca846e3016235c76262de6df8bb16ab9a0c59c7adc9667910f44f765560a",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-north-east-stock-epc.csv",
+      "bytes": 10202498,
+      "sha256": "412dc196089334e5af1e65e104b3061daea94bf2055bc1ced4bb40a3cc005d99",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-north-east-stock-map.svg",
+      "bytes": 5784105,
+      "sha256": "3254f5e64c59496e9c095e5d04bd2d15914ded22cb99e6e7663f5bbc266e7add",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-north-east-stock-register.csv",
+      "bytes": 27616727,
+      "sha256": "c8d2a9979e242b9407ac0d4a5679bfd6cc376e01b8043b32088fb2c9c60c4ebf",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-north-east-stock.geojson",
+      "bytes": 33694307,
+      "sha256": "8202bbe4560278251df486e7f15e4149bfe00e8d8bc6cebc28e4ebdc3bbd1976",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-stock-epc-conflict-manifest.csv",
+      "bytes": 185992,
+      "sha256": "0d352d595b7813006c1d5daa987bc4160f54ab66730952565caf737c836722ad",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-stock-epc-summary.json",
+      "bytes": 1613,
+      "sha256": "0bd10c8045469d57f897e86a58f23b2ec988ba42d0bcb5dfc86943cfd64ab886",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-stock-fabric-summary.json",
+      "bytes": 2885,
+      "sha256": "b887308bd42eec2ef6f2ae061ab050be9135c101b2e2901a693738b34deb8e1e",
+      "restored_readback": true
+    },
+    {
+      "path": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-stock-manifest.json",
+      "bytes": 683,
+      "sha256": "80399468ed8cff1401de96d8a05aabfbb04eed34dacc8f1ec2de90575ea93ecc",
+      "restored_readback": true
+    }
+  ],
+  "packages": [
+    {
+      "path": "docs/capstone/deck/zava-forward.pptx",
+      "before_sha256": "8786fed0eaa5519e1aa7c366863b479e14db1a1b59b3b6ed1986915820516f40",
+      "after_sha256": "f1c69da390da5d7f245400bf0281df8a32718fbf8fb5716960c4daf084899663",
+      "removed": [
+        "ppt/changesInfos/changesInfo1.xml"
+      ],
+      "changed_reference_parts": [
+        "[Content_Types].xml",
+        "ppt/_rels/presentation.xml.rels"
+      ],
+      "all_other_members_byte_identical": true
+    },
+    {
+      "path": "docs/capstone/source/baseline.pptx",
+      "before_sha256": "2bab9b79de4352a1915dab04d1846a4c4be90f6889a2b9b6af4807e48a33d5f8",
+      "after_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
+      "removed": [
+        "ppt/changesInfos/changesInfo1.xml"
+      ],
+      "changed_reference_parts": [
+        "[Content_Types].xml",
+        "ppt/_rels/presentation.xml.rels"
+      ],
+      "all_other_members_byte_identical": true
+    },
+    {
+      "path": "docs/capstone/history/cowork-main-presentation/native-recovery/baseline/original.pptx",
+      "before_sha256": "d41acc969efb1687cfdd0103b753a62ea697005652760b1579a8e6de955cf447",
+      "after_sha256": "b34ac898f19a70ff569d78cdd9dce4c9112d5e4815775da1886a6d67d1a49c2b",
+      "removed": [
+        "ppt/changesInfos/changesInfo1.xml"
+      ],
+      "changed_reference_parts": [
+        "[Content_Types].xml",
+        "ppt/_rels/presentation.xml.rels"
+      ],
+      "all_other_members_byte_identical": true
+    },
+    {
+      "path": ".copilot-tracking/ppt/2026-10-24/cowork-cost-recovery/slide-deck/original.pptx",
+      "before_sha256": "d41acc969efb1687cfdd0103b753a62ea697005652760b1579a8e6de955cf447",
+      "after_sha256": "b34ac898f19a70ff569d78cdd9dce4c9112d5e4815775da1886a6d67d1a49c2b",
+      "removed": [
+        "ppt/changesInfos/changesInfo1.xml"
+      ],
+      "changed_reference_parts": [
+        "[Content_Types].xml",
+        "ppt/_rels/presentation.xml.rels"
+      ],
+      "all_other_members_byte_identical": true
+    },
+    {
+      "path": ".copilot-tracking/ppt/2026-10-24/cowork-cost-recovery/slide-deck/zava-forward-cowork-v2-draft.pptx",
+      "before_sha256": "39659a3ad9974f802a8418177a9ca0ca8daf7478e71cd82d04cd7677d9ad2cc0",
+      "after_sha256": "35731552fd3b6b65a740054333dbc5859c74e502ccc2c5ba085590497091abee",
+      "removed": [
+        "ppt/changesInfos/changesInfo1.xml"
+      ],
+      "changed_reference_parts": [
+        "[Content_Types].xml",
+        "ppt/_rels/presentation.xml.rels"
+      ],
+      "all_other_members_byte_identical": true
+    }
+  ],
+  "scope": "Owner-approved D01-D08; current-tree cleanup, no history rewrite",
+  "current_delivery_custody_limit": "The exact pre-cleanup current delivery is newer than the existing private backup. It remains at original_ref in Git; the selected original baseline/history inputs were verified in private_ref. No additional permanent local archive was created.",
+  "geography": {
+    "withdrawn_payloads": [
+      "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-north-east-stock-register.csv",
+      "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-north-east-stock-epc.csv",
+      "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-north-east-stock.geojson",
+      "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-north-east-stock-map.svg",
+      "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/private-stock-epc-conflict-manifest.csv"
+    ],
+    "index_absence_verified": true,
+    "local_copies_unchanged_and_ignored": true,
+    "public_retained": "README, two aggregate CSVs and three aggregate JSON files"
+  },
+  "deployment_projection": {
+    "retained_values_match_original": true,
+    "original_observation_date_preserved": true,
+    "derivative_label_present": true,
+    "account_attribution_removed": true
+  },
+  "selected_document_checks": {
+    "files": [
+      "docs/brds/retrofit-flow-discovery-brief.md",
+      ".copilot-tracking/research/subagents/2026-09-19/case-study-delivery-research.md",
+      "docs/reference/resources/microsoft-industry-hub.md",
+      "docs/reference/resources/ai-tokenomics.md"
+    ],
+    "email_addresses_found": 0,
+    "internal_sharepoint_or_engage_links_found": 0,
+    "limit": "Targeted check, not a whole-repository or Git-history disclosure clearance",
+    "former_named_routing_entries_absent_from_both_public_documents": 3
+  },
+  "validation": {
+    "tier": "focused: documentation, presentation metadata and local authoring helper only",
+    "basis": "No runtime, deployment, dependency manifest, permissions, security control or gate semantics changed",
+    "sanitizer_tests_passed": 2,
+    "presentation_regressions_passed": 34,
+    "scenario_manifest_tests_passed": 8,
+    "needs_inventory_tests_passed": 11,
+    "build_and_verify": "pass; 65 slides, 65 notes, 352 members, 292 baseline members",
+    "powershell_guards": "Test-DeckInsertion; Test-CostStatus; Test-NativeShapes passed",
+    "secret_pattern_findings": 0,
+    "native_render": "Not repeated; all slide, note and media bytes unchanged",
+    "hosted_ci": "Not run for this uncommitted candidate",
+    "independent_exact_head_review": "Pending before publication",
+    "publication": "Owner hold: no commit, push or PR",
+    "synthetic_provenance_and_boundaries_tests_passed": 27,
+    "source_hash_guard": "pass; four canonical source bindings and exact delivery hash",
+    "relative_links_and_anchors_checked": 30,
+    "new_helpers_lint": "pass",
+    "presentation_test_lint": "four pre-existing findings, identical to original revision; no introduced findings",
+    "whitespace_checks": "staged and unstaged diff --check passed"
+  },
+  "sanitizer_sha256": "ee68ffe85f0c5f034762a704270fff0101323630e6a7efd9bb29e38e63a0395c"
+}

@@ -1,3 +1,0 @@
-src/core/src/zava_forward/core/discovery_contract.py
-src/core/src/zava_forward/core/discovery_flow.py
-src/core/README.md

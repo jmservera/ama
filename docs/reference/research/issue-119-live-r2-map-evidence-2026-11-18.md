@@ -34,7 +34,7 @@ Playwright Chromium at 1366 by 900, employee test account, 2026-11-18 about
 | Observation | Result | Evidence |
 | --- | --- | --- |
 | Deployed tile provider | `ZF_TILE_URL` is `https://tile.openstreetmap.org/{z}/{x}/{y}.png`; attribution is the OpenStreetMap contributors link. `/api/me` `map` returns the same pair. No licensed provider is configured | `az containerapp show` environment query for the two tile variables (observed, raw output not retained); `probe2.json` `me_map` |
-| Map renders | Overview shows 443 homes; 15 tile images loaded, 33 tile requests, no failed request, no console message; attribution "Leaflet \| (c) OpenStreetMap contributors" | `probe2.json`, [screenshot](../../../.copilot-tracking/evidence/2026-11-18/issue-119-live-r2/map-desktop-1366.png) |
+| Map renders | Overview shows 443 homes; 15 tile images loaded, 33 tile requests, no failed request, no console message; attribution "Leaflet \| (c) OpenStreetMap contributors" | `probe2.json`, [screenshot](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18/issue-119-live-r2/map-desktop-1366.png) |
 | Tile request content | HTTP 200, Referer limited to the app origin, headless Chromium User-Agent, `Cache-Control: max-age=90111, stale-while-revalidate=604800, stale-if-error=604800` | `probe3.json` `tile` |
 | List alternative | `details.maplist` holds 443 links; the accessibility tree exposes a `complementary` landmark "Map information and home summary", `status` regions, the list and named links | `probe2.json` |
 | Keyboard path | Enter on the summary opens the list, Tab reaches the first link, Enter opens the case page | `probe3.json` `keyboard` |

@@ -1,7 +1,7 @@
 {
   "warning": "SYNTHETIC DATA REGISTER. Records provenance and visibility of every generated dataset. Not Zava North Homes data.",
   "version": "1.3.0",
-  "register_date": "2026-12-01",
+  "register_date": "2026-12-04",
   "dictionary": "data-dictionary.md",
   "rules": [
     "Every dataset has a visibility of public or private and a data_dictionary pointer.",
@@ -258,7 +258,7 @@
       ],
       "generator": "support/synthetic-data/retrofit-flow/zava-forward-year-one/stock-geography/README-private.txt",
       "data_dictionary": "data-dictionary.md#private-stock-geography-register",
-      "personal_data": "none; real map addresses are anchors only and carry invented tenure and condition"
+      "personal_data": "No resident records; real map addresses are anchors only and carry invented tenure and condition. Per-home/map payloads are private, ignored inputs, not public checkout contents since 2026-12-04; aggregate summaries remain public."
     },
     {
       "id": "DS-MVP-SEED",
@@ -379,7 +379,7 @@
       ],
       "generator": "support/synthetic-data/retrofit-flow/zava-forward-year-one/generator/zf_stock_epc.py",
       "data_dictionary": "data-dictionary.md#stock-epc-surveys-and-conflicts",
-      "personal_data": "Synthetic stock attributes/conflict diagnostics on private source anchors; not lodged certificates or company evidence. Private outputs not inspected."
+      "personal_data": "Synthetic stock attributes/conflict diagnostics on private source anchors; not lodged certificates or company evidence. Per-home EPC/conflict files are private, ignored inputs, not public checkout contents since 2026-12-04; aggregate summaries remain public."
     },
     {
       "id": "DS-FICT-FORM-REVIEW-PACK",

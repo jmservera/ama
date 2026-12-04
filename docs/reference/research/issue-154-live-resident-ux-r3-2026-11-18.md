@@ -18,10 +18,10 @@ All under `.copilot-tracking/evidence/2026-11-18/issue-154-live-r3/`.
 
 | File | Content |
 | --- | --- |
-| [network_trace.py](../../../.copilot-tracking/evidence/2026-11-18/issue-154-live-r3/network_trace.py), [network-trace-raw.json](../../../.copilot-tracking/evidence/2026-11-18/issue-154-live-r3/network-trace-raw.json) | Playwright trace of the signed-in resident showcase with every panel expanded |
-| [azure-messaging-check-raw.txt](../../../.copilot-tracking/evidence/2026-11-18/issue-154-live-r3/azure-messaging-check-raw.txt) | Read-only `az resource list` for resource group `ama`, a type filter for messaging resources, and the resident app's environment variable names |
-| [local-tests-raw.txt](../../../.copilot-tracking/evidence/2026-11-18/issue-154-live-r3/local-tests-raw.txt) | Verbose run of `tests.test_representative_expiry_api` and `tests.test_resident_demo_api`: 53 tests, OK |
-| [outbound-search-raw.txt](../../../.copilot-tracking/evidence/2026-11-18/issue-154-live-r3/outbound-search-raw.txt) | Search of `src` and `infra` for smtplib, SendGrid, Twilio, Azure Communication Services and GOV.UK Notify: one file, `src/core/tests/test_funding_automation_boundary.py` |
+| [network_trace.py](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18/issue-154-live-r3/network_trace.py.txt), [network-trace-raw.json](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18/issue-154-live-r3/network-trace-raw.json) | Playwright trace of the signed-in resident showcase with every panel expanded |
+| [azure-messaging-check-raw.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18/issue-154-live-r3/azure-messaging-check-raw.txt) | Read-only `az resource list` for resource group `ama`, a type filter for messaging resources, and the resident app's environment variable names |
+| [local-tests-raw.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18/issue-154-live-r3/local-tests-raw.txt) | Verbose run of `tests.test_representative_expiry_api` and `tests.test_resident_demo_api`: 53 tests, OK |
+| [outbound-search-raw.txt](reports/2026-12-04/tracking-retirement/evidence/evidence/2026-11-18/issue-154-live-r3/outbound-search-raw.txt) | Search of `src` and `infra` for smtplib, SendGrid, Twilio, Azure Communication Services and GOV.UK Notify: one file, `src/core/tests/test_funding_automation_boundary.py` |
 
 ## Results for 5a
 

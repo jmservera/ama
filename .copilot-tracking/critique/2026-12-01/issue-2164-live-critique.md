@@ -1,2 +1,0 @@
-# Critique (one pass, final candidate)
-Verdict: approve. Risks: view_only principals reaching these actors by GET read paths (forms._actor, resident_recorder service=True). Disposition: server already blocks view_only POST; core refusal of a view_only actor is consistent with assistants and sensor drafts; if a read path regresses the targeted tests catch it. Mitigation: run form and resident tests. No conflict with confirmed decisions.

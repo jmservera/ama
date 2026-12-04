@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "purpose": "Preserve incoming evidence while resolving merge relocations after tracking retirement. Original retirement selection and receipts remain unchanged.",
+  "supplements": "evidence-manifest.json",
+  "records_count": 28,
+  "byte_preserved_originals": 28,
+  "navigation_derivatives": 1,
+  "validation": {
+    "focused_link_checker_tests_passed": 13,
+    "changed_documents_checked": 33,
+    "unresolved_changed_document_links": 0,
+    "protected_code_data_tooling_and_capstone_files_verified": 1565,
+    "protected_file_changes_or_losses": 0,
+    "original_retirement_receipts_unchanged": true
+  },
+  "limits": [
+    "Source paths and session statuses are historical provenance, not current execution instructions.",
+    "No original outcome, source code, synthetic payload, gate result or human approval is changed by preservation.",
+    "No commit, push or completed publication gate is claimed."
+  ],
+  "records": [
+    {
+      "source": ".copilot-tracking/changes/2026-12-04-issue-2741-live-changes.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-12-04-issue-2741-live-changes.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-12-04-issue-2741-live-changes.md",
+      "source_sha256": "dfbdf46ce36785deaa547f0517568c983061928e98efa992babf48046747c68f",
+      "stored_sha256": "dfbdf46ce36785deaa547f0517568c983061928e98efa992babf48046747c68f",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/changes/2026-12-04/issue-2201-live-changes.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-12-04/issue-2201-live-changes.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-12-04/issue-2201-live-changes.md",
+      "source_sha256": "bd3a089850d88dc641a6bd61e82dddefdf1754597f5569774186e966898f48dc",
+      "stored_sha256": "bd3a089850d88dc641a6bd61e82dddefdf1754597f5569774186e966898f48dc",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/changes/2026-12-04/issue-2781-live-changes.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-12-04/issue-2781-live-changes.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-12-04/issue-2781-live-changes.md",
+      "source_sha256": "c834f04c03edbfe532ce8304481d0742ca56151d040d4128ddfdd6f9d233eacc",
+      "stored_sha256": "c834f04c03edbfe532ce8304481d0742ca56151d040d4128ddfdd6f9d233eacc",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/changes/2026-12-04/issue-2783-live-changes.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-12-04/issue-2783-live-changes.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/changes/2026-12-04/issue-2783-live-changes.md",
+      "source_sha256": "b7255d6008237df7dcfd9d9fe858753ae639778ec41f48ffeb1cc7116e7988eb",
+      "stored_sha256": "b7255d6008237df7dcfd9d9fe858753ae639778ec41f48ffeb1cc7116e7988eb",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/details/2026-12-04-issue-2741-live-details.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/details/2026-12-04-issue-2741-live-details.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/details/2026-12-04-issue-2741-live-details.md",
+      "source_sha256": "718f6d754c77d684b914c1a05a55c3ffde67b2d6fd6cf7e165b38ed86a178037",
+      "stored_sha256": "718f6d754c77d684b914c1a05a55c3ffde67b2d6fd6cf7e165b38ed86a178037",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/details/2026-12-04/issue-2201-live-details.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/details/2026-12-04/issue-2201-live-details.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/details/2026-12-04/issue-2201-live-details.md",
+      "source_sha256": "8aef92325ff936542daf41bf1db3c0bd313a4a05eaf04c86c0c8c371d83f6366",
+      "stored_sha256": "8aef92325ff936542daf41bf1db3c0bd313a4a05eaf04c86c0c8c371d83f6366",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/details/2026-12-04/issue-2781-live-details.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/details/2026-12-04/issue-2781-live-details.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/details/2026-12-04/issue-2781-live-details.md",
+      "source_sha256": "7ec978511ea0773bc9146191de231da1e990de6189ff56cbe1a156c7160fa8f5",
+      "stored_sha256": "7ec978511ea0773bc9146191de231da1e990de6189ff56cbe1a156c7160fa8f5",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/details/2026-12-04/issue-2783-live-details.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/details/2026-12-04/issue-2783-live-details.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/details/2026-12-04/issue-2783-live-details.md",
+      "source_sha256": "7105a6fc3cb72f718ea277599e215363c5ebc8205d0645b932f4c15fb006a6be",
+      "stored_sha256": "7105a6fc3cb72f718ea277599e215363c5ebc8205d0645b932f4c15fb006a6be",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/plans/2026-12-04-issue-2741-live-critique.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04-issue-2741-live-critique.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04-issue-2741-live-critique.md",
+      "source_sha256": "d2926c6a828692d1e98424ed183d877841d9f5a17ca5837bd3f44dc3f0d47124",
+      "stored_sha256": "d2926c6a828692d1e98424ed183d877841d9f5a17ca5837bd3f44dc3f0d47124",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/plans/2026-12-04-issue-2741-live-plan.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04-issue-2741-live-plan.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04-issue-2741-live-plan.md",
+      "source_sha256": "80b7fdecadaabfa3bc932861aa148f63946567ed562241ea866e1b60b69cbcb4",
+      "stored_sha256": "80b7fdecadaabfa3bc932861aa148f63946567ed562241ea866e1b60b69cbcb4",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/plans/2026-12-04/issue-2201-live-plan.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04/issue-2201-live-plan.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04/issue-2201-live-plan.md",
+      "source_sha256": "9133faaf73d7012bcf68b209ce56c98355a998624e1dac1641c65d2520f103e2",
+      "stored_sha256": "9133faaf73d7012bcf68b209ce56c98355a998624e1dac1641c65d2520f103e2",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/plans/2026-12-04/issue-2781-live-plan.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04/issue-2781-live-plan.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04/issue-2781-live-plan.md",
+      "source_sha256": "7136daf4b22c75ecfd4286375264daefb9c54ce1e931a7ad4fcef220c3fbb7e8",
+      "stored_sha256": "7136daf4b22c75ecfd4286375264daefb9c54ce1e931a7ad4fcef220c3fbb7e8",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/plans/2026-12-04/issue-2783-live-plan.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04/issue-2783-live-plan.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/plans/2026-12-04/issue-2783-live-plan.md",
+      "source_sha256": "a777d1b19a87d4cac0d70b37f14f9f89411eecf60920c5b26f658ed047a32766",
+      "stored_sha256": "a777d1b19a87d4cac0d70b37f14f9f89411eecf60920c5b26f658ed047a32766",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/research/2026-12-04-issue-2741-live-research.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-12-04-issue-2741-live-research.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-12-04-issue-2741-live-research.md",
+      "source_sha256": "312b5290fec65da24283716d34757c9314fbd43375b3c60cbae22281b89e8cb3",
+      "stored_sha256": "312b5290fec65da24283716d34757c9314fbd43375b3c60cbae22281b89e8cb3",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/research/2026-12-04/issue-2201-live-research.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-12-04/issue-2201-live-research.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-12-04/issue-2201-live-research.md",
+      "source_sha256": "909330ecc24578b33ee549bd81f4c45fbeaf85c30f36fa002ac0388d274c5292",
+      "stored_sha256": "909330ecc24578b33ee549bd81f4c45fbeaf85c30f36fa002ac0388d274c5292",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/research/2026-12-04/issue-2781-live-research.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-12-04/issue-2781-live-research.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-12-04/issue-2781-live-research.md",
+      "source_sha256": "b120bafa873ca5518c180466a25db7becb3a78bd471459158c2e16cc0cb1f1b3",
+      "stored_sha256": "b120bafa873ca5518c180466a25db7becb3a78bd471459158c2e16cc0cb1f1b3",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/research/2026-12-04/issue-2783-live-research.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/research/2026-12-04/issue-2783-live-research.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/originals/research/2026-12-04/issue-2783-live-research.md.txt",
+      "source_sha256": "964974b255ef6264ab683ff9e02c42048659490eab22c801ef6dce0886b4e16d",
+      "stored_sha256": "4a8321c12f53ca2f8b5da4ed93cddd8ab242cd264a12287d55b4ed49dfff71ea",
+      "changes": {
+        "navigation": "Corrected one relative Markdown link after relocation; original bytes retained separately."
+      }
+    },
+    {
+      "source": ".copilot-tracking/reviews/2026-12-04-issue-2741-live-review.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04-issue-2741-live-review.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04-issue-2741-live-review.md",
+      "source_sha256": "b6e331a51651711c321f27514398e6a18bc3c00cb42878d4ba31fcec1895cf91",
+      "stored_sha256": "b6e331a51651711c321f27514398e6a18bc3c00cb42878d4ba31fcec1895cf91",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/reviews/2026-12-04/issue-2201-live-critique.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2201-live-critique.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2201-live-critique.md",
+      "source_sha256": "dc35a2ac1ccab729142bfbd27a338e6c0b260f3f3050ad5647f9d3f669220372",
+      "stored_sha256": "dc35a2ac1ccab729142bfbd27a338e6c0b260f3f3050ad5647f9d3f669220372",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/reviews/2026-12-04/issue-2201-live-review.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2201-live-review.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2201-live-review.md",
+      "source_sha256": "672e6476d43dfa3a09c1c41788980f6ac1472193896cab89c8cd04e3b865684b",
+      "stored_sha256": "672e6476d43dfa3a09c1c41788980f6ac1472193896cab89c8cd04e3b865684b",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/reviews/2026-12-04/issue-2781-live-critique.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2781-live-critique.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2781-live-critique.md",
+      "source_sha256": "7fd907a8502455b978eceb9ab99983283753993451ecc6381db58ba1bcee9109",
+      "stored_sha256": "7fd907a8502455b978eceb9ab99983283753993451ecc6381db58ba1bcee9109",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/reviews/2026-12-04/issue-2781-live-review.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2781-live-review.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2781-live-review.md",
+      "source_sha256": "67ed2f762c6b0f00e138b239753529e9de44ca4ed72e6f6cdd4cb51dc9769b6d",
+      "stored_sha256": "67ed2f762c6b0f00e138b239753529e9de44ca4ed72e6f6cdd4cb51dc9769b6d",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/reviews/2026-12-04/issue-2783-live-critique.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2783-live-critique.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2783-live-critique.md",
+      "source_sha256": "ad7646367dd309d27f7c1e4b610834def240ea2d8b3713596f5b2d31192be25e",
+      "stored_sha256": "ad7646367dd309d27f7c1e4b610834def240ea2d8b3713596f5b2d31192be25e",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/reviews/2026-12-04/issue-2783-live-review.md",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2783-live-review.md",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/reviews/2026-12-04/issue-2783-live-review.md",
+      "source_sha256": "7e7c5ae28a8226ac57aea2ad69064d493c4fb09f3560535ffb6b16797b9a963a",
+      "stored_sha256": "7e7c5ae28a8226ac57aea2ad69064d493c4fb09f3560535ffb6b16797b9a963a",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-04/issue-2201-live-state.json",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/rpi-sessions/2026-12-04/issue-2201-live-state.json",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/rpi-sessions/2026-12-04/issue-2201-live-state.json",
+      "source_sha256": "607bf5545ca813fa0357f6ad09646c0ee4199ca91923d981e90a812a2e3547c6",
+      "stored_sha256": "607bf5545ca813fa0357f6ad09646c0ee4199ca91923d981e90a812a2e3547c6",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-04/issue-2741-live-state.json",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/rpi-sessions/2026-12-04/issue-2741-live-state.json",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/rpi-sessions/2026-12-04/issue-2741-live-state.json",
+      "source_sha256": "438edbdbbd67b9b1d34467075dff8fd0ecca87cbaf436a884eafa53dfcfb0acb",
+      "stored_sha256": "438edbdbbd67b9b1d34467075dff8fd0ecca87cbaf436a884eafa53dfcfb0acb",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-04/issue-2781-live-state.json",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/rpi-sessions/2026-12-04/issue-2781-live-state.json",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/rpi-sessions/2026-12-04/issue-2781-live-state.json",
+      "source_sha256": "dcc101c1f66b56d73731ba07c262f4694889b7517daabde4b2113f974aa1df3b",
+      "stored_sha256": "dcc101c1f66b56d73731ba07c262f4694889b7517daabde4b2113f974aa1df3b",
+      "changes": {}
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-04/issue-2783-live-state.json",
+      "destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/rpi-sessions/2026-12-04/issue-2783-live-state.json",
+      "original_destination": "docs/reference/research/reports/2026-12-04/tracking-retirement/evidence/rpi-sessions/2026-12-04/issue-2783-live-state.json",
+      "source_sha256": "77c1b0459e7fb3351e6e77b419a5c224ca77728172d022fcab83ee54ba189b81",
+      "stored_sha256": "77c1b0459e7fb3351e6e77b419a5c224ca77728172d022fcab83ee54ba189b81",
+      "changes": {}
+    }
+  ]
+}

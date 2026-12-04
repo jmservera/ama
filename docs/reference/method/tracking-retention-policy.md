@@ -1,16 +1,23 @@
 ---
 title: Tracking Retention Policy
 description: Explicit preservation, durable source ownership and reversible generated-output cleanup
-ms.date: 2026-10-24
+ms.date: 2026-12-04
 ms.topic: reference
 ---
 
 ## Ownership and Boundaries
 
-Keep active research, plans, details, changes and original critique/Review
-evidence in dated tracking locations. Unknown-active RPI records and adverse
-findings stay intact. Completion, age, duplication or an unreferenced path alone
-does not authorize deletion. Preserve original RPI evidence and the
+Use `.copilot-tracking/` as ignored local scratch for active research, plans,
+details, changes and critique/Review work. Before publication, preserve required
+original records under `docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/`,
+retaining category/date subdirectories, source-to-copy SHA-256 values, original
+outcomes and linked evidence needed to substantiate the claim. Summaries in the
+log or memory are navigation, not substitutes for original evidence.
+Keep sensitive originals in approved private custody rather than copying them
+into public reports; publish a labelled safe derivative and custody reference.
+Unknown-active RPI records and adverse findings stay intact until explicitly
+selected and preserved. Completion, age, duplication or an unreferenced path
+alone does not authorize deletion. Preserve original RPI evidence and the
 [selected-tier local publication gate](../../../src/README.md#local-rpi-gate),
 independent review, hosted checks and human approval requirements.
 
@@ -21,6 +28,54 @@ runs, put heavy generated previews, candidate packages, exports and transient
 validation output in explicit external scratch or an approved artifact store
 by default; retain dated tracking records of commands, inputs and outcomes.
 This does not authorize moving or deleting existing records automatically.
+
+## 2026-12-04 Whole-Folder Retirement
+
+The owner selected the entire existing tracking folder for retirement after
+consolidation into the knowledge-base log and memory, confirmed a backup in
+another private repository, and chose ignored scratch with publication-critical
+original records preserved under `docs/reference/research/reports/` for future
+work. This finite instruction supersedes the earlier statements below that
+unselected tracking files remain in the checkout; it does not authorize
+automatic deletion of future work.
+
+The [local evidence folder](../research/reports/2026-12-04/tracking-retirement/evidence/)
+retains the files needed by existing citations and their available dependencies.
+Its [manifest](../research/reports/2026-12-04/tracking-retirement/evidence-manifest.json)
+maps former paths to retained files and records source/stored hashes and any
+navigation or privacy changes. Required original capstone-history RPI records
+also remain byte-preserved under reports. Other originals remain in the
+owner-confirmed private backup, not behind Git-commit navigation links.
+All 24,028 tracked file versions were independently compared before removal.
+A temporary full snapshot, including five ignored review files, was read back
+and all 24,033 files restored and hash-checked before removal. The private
+backup's contents were owner-confirmed, not independently inspected.
+The five ignored review files also have separate owner-only local custody;
+that local copy is not durable across VM loss.
+The [retirement validation record](../research/reports/2026-12-04/tracking-retirement/validation.json)
+records the selection identity, validation and limits.
+
+Maintained document links point to retained local evidence files. Earlier
+append-only log entries remain unchanged; use the evidence manifest to locate
+their former tracking paths. Other embedded
+paths and dated observations, including presentation source citations and
+activity counts, remain historical rather than promises of a live directory.
+The current capstone builder, baseline, delivery and media remain outside
+tracking. No Git history rewrite, acceptance regrading, new authority, change to
+validation thresholds or remote write is part of this retirement.
+
+### Recovering Retired Tracking Records
+
+Read retained files through the local evidence manifest. If an unretained
+original or editable working set is needed, request the owner's private backup.
+Restore into a new empty directory outside the checkout, never over existing
+work. Do not substitute historical Git-commit links for required local evidence.
+
+For a historical mentor-deck update, recover its authored content YAML,
+research and build/review records before editing; a generated PPTX is not the
+editable source. Inspect the isolated restore and verify the snapshot identity
+before a separately requested copy back to ignored scratch. Private-only files
+are not part of the public evidence collection.
 
 ## Explicit Cleanup Contract
 
@@ -87,17 +142,27 @@ a bypass or a false claim that this historical check still passes.
 ## Durable Reproduction and Evidence
 
 Use the [current capstone source guide](../../capstone/source/README.md)
-for the complete 54-slide native/JSON build, retained media and external-output
-commands. The [historical native recovery guide](../../capstone/history/cowork-main-presentation/native-recovery/README.md)
-describes the earlier six-slide recovery, not the current authoring route.
-The [29 October restore map](../../capstone/history/README.md#archive-and-restore)
-records the owner's separate finite selection of 15 obsolete capstone exports,
-full snapshot readback, selected restoration and protected-byte checks. It does
-not expand deletion authority or change the prior PR 438 archive contract.
-The [dated build narrative](../../capstone/history/cowork-generated/native-recovery-build-2026-10-24.md)
-is a byte-preserved historical copy, including its original paths and commands;
-the current source guide supplies the new reproduction commands. The original remains for
-append-only log compatibility.
+for the current 65-slide native/JSON build, retained media and external-output
+commands. The owner retired the obsolete capstone history folder on
+4 December 2026, together with its six-slide recovery entry point and the
+one-off reorganization mover. The shared native-shape helper remains.
+
+The [history retirement receipt](../resources/capstone-history-retirement-2026-12-04.json)
+records the finite 63-file selection, hashes and verified restore readback.
+Custody uses the owner's existing private snapshot and the published cleanup
+revision for nine newer text versions; the sanitized historical baseline was
+reconstructed exactly from its preserved original with the retained sanitizer.
+A temporary selection archive was fully read back and restored, then removed.
+No new permanent local archive or remote write was needed.
+
+The same receipt preserves the earlier 15-export selection and archive hash.
+That older owner-local archive was not reverified in this run and is not
+guaranteed available on another machine. Original handoffs, findings and
+embedded paths remain recoverable from the recorded Git revisions; immutable
+tracking and append-only log entries remain unchanged. Live cost workings and
+process-map text were integrated into maintained syntheses. This finite owner
+decision grants no wider historical deletion authority and changes no review
+or publication gate.
 
 Exactly 12 byte-preserved assurance/PRD files are grouped under
 [reports](../research/reports/). Their siblings, original FAIL/Blocked outcomes,

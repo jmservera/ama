@@ -8,7 +8,7 @@ ms.date: 2026-11-17
 
 Addendum to the [2026-11-16 threat model](./resident-demo-threat-model-2026-11-16.md), which is preserved unchanged and was written for main `5e0c7f74432ffce73cfeaa672e4e40a605ca6274`. This addendum covers main `1c9ac230be1dad9a4ecc21975f9ffe0845309fc4`, integrated into the candidate by a non-rewriting merge. It has the same limits: a design-time assessment of a synthetic, shared-password demonstration, not a penetration test, security acceptance, production resident identity assessment, accessibility acceptance, or Legal or Data Protection Officer approval. It authorises no deployment or Azure spend. Live Azure resources, role assignments and the live SQL view were not inspected.
 
-Evidence: [continuation research](../../../.copilot-tracking/research/2026-11-17/resident-integration-462-research.md) and [changes record](../../../.copilot-tracking/changes/2026-11-17/resident-integration-462-changes.md).
+Evidence: [continuation research](reports/2026-12-04/tracking-retirement/evidence/research/2026-11-17/resident-integration-462-research.md) and [changes record](reports/2026-12-04/tracking-retirement/evidence/changes/2026-11-17/resident-integration-462-changes.md).
 
 ## What main changed in the resident surface
 
