@@ -158,12 +158,25 @@ def check_flagship(case: dict[str, Any], proposals: list[dict[str, Any]]) -> lis
     decision = (case.get("decision") or {}).get("status")
     survey = (case.get("stock_epc") or {}).get("survey_status")
     owners = {"owner": case.get("owner"), "handoff accountable": handoff.get("accountable_owner")}
+    # The gap check reads every model-readable file; a file the seed did not store skews its answer.
+    stray = [
+        str(d.get("id"))
+        for d in case.get("documents") or []
+        if d.get("ai_derivative") and not d.get("demo_document_seed")
+    ]
     return [
         _c(
             a,
             "EPC and Survey present, Design and Consent absent",
             not wrong,
             "checklist " + ", ".join(f"{k}={kinds.get(k)}" for k in CHECKLIST_EXPECTED),
+        ),
+        _c(
+            a,
+            "gap check reads only the seeded EPC and Survey files",
+            not stray,
+            f"{len(stray)} readable files outside the seed"
+            + (f": {', '.join(stray)}" if stray else ""),
         ),
         _c(
             a,

@@ -48,12 +48,15 @@ amount. The pilot page proposes 348 homes in Locality B for 16 weeks from 1 Febr
 
 The [demo baseline specification](../capstone/demo/demo-baseline.md) (issue 2781)
 lists every entity, field and value the demo must hold on 14 December, with
-its [evidence note](./research/issue-2781-live-2026-12-03.md). The
+its [evidence note](./research/issue-2781-live-2026-12-03.md) and the
+[4 December live re-proof](./research/issue-2781-live-2026-12-04.md). The
 [live cohort read note](./research/2026-12-03-issue-2781-cohort-live.md)
 records the sensor cohort misread and fix.
 
 The [live receiver hang note](./research/2026-12-04-issue-2201-live-receiver-hang.md)
 (issue 2201) records the receiver hang, lock and collation causes and fixes.
+
+The [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md) records the live dry run, two idempotent applies, the refusal checks, the idle-revision guard fix and a per-criterion table (#2783).
 
 The runbook Reset and check section (issue 2786) has its own
 [evidence note](./research/issue-2786-live-2026-12-03.md): the live check, the

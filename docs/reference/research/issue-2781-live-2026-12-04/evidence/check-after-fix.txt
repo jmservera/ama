@@ -1,0 +1,4 @@
+| ZF-2025-0031 | FAIL |
+| ZF-2025-0031 | gap check reads only the seeded EPC and Survey files | FAIL | yes | 2 readable files outside the seed: d78aded7c24a, 6616033a6c34 |
+| ZF-2025-0029 | AI summary permission unchecked | BLOCKED | no | visible only in the resident app; no staff read path and no resident sign-in supplied |
+Summary: 17 PASS, 1 FAIL, 3 BLOCKED, 2 NOT RUN
