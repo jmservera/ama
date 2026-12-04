@@ -38,34 +38,34 @@ Mervyn's panel guidance (received 3 December) says the interview includes the
 questions and that the core narrative should be comfortably shorter than the
 slot, because panellists interrupt during the slides and the demo. The owner is
 planning for a 40-minute slot. The [current capstone plan](../README.md)
-therefore plans 21:30 of content, including the demo, plus a 0:30 delivery
-buffer: 22:00 prepared narration/demo and 18:00 questions/recovery. That fills
+therefore plans 18:30 of content, including the demo, plus a 0:30 delivery
+buffer: 19:00 prepared narration/demo and 21:00 questions/recovery. That fills
 the 40:00 slot. The route is an opening, not a mandatory script: any page after the
 first block can be skipped or deferred without breaking the argument. The
 60-minute calendar block still does not establish the speaking slot.
 
-The deck is in speaking order. Pages 1 to 30 are the pitch: press F5 on page 1
-and advance in order. Five blocks carry the argument: context, problem,
+The deck is in speaking order. Pages 1 to 29 are the pitch: press F5 on page 1
+and follow the timed pages in the speaker script. Five blocks carry the argument: context, problem,
 stakeholders and stakes (pages 1 to 6, about 3 minutes); options, architecture,
-trade-offs, evidence and the recommendation (pages 7 to 25, about 13.5 minutes);
-the demo (page 26 and the live demo, 2 minutes); and risks, limitations, cost and
-the close (pages 27 to 30, 3 minutes). Pages 31 to 33 are additional content,
-page 34 is the Q&A holding slide, page 35 is the question index and pages 36
+trade-offs, evidence and the recommendation (pages 7 to 24, about 10.5 minutes);
+the demo (page 25 and the live demo, 2 minutes); and risks, limitations, cost and
+the close (pages 26 to 29, 3 minutes). Pages 30 to 32 are additional content,
+page 33 is the Q&A holding slide, page 34 is the question index and pages 35
 to 66 are the appendix. Type a page
 number and press Enter to jump to an answer. PowerPoint sections mark the blocks;
 the second block is split into options and discovery, architecture and
 controls, and evidence and recommendation.
 
-For the panel pitch, hand over to the demo from page 26 at pitch 16:40 after the
-ten-second handoff. Use only the five rows in [Executive Hook](#executive-hook).
-This complete 1:50 cut returns to page 27 (what we know, assume and have to
-prove) at pitch 18:30, then page 28 states what it costs and page 29 the value.
+For the panel pitch, start the demo from page 25 at pitch 13:40 after the
+ten-second handoff. Use only the four rows in [Executive Hook](#executive-hook).
+This complete 1:50 cut returns to page 26 (what we know, assume and have to
+prove) at pitch 15:30, then page 27 states what it costs and page 28 the value.
 The extended walkthrough starts its own clock at 00:00 and replaces that cut when
 a longer slot is confirmed. Its timings are targets, not a performed rehearsal.
 
 The [speaker script](../pitch/speaker-script.md) embeds this entire runbook,
 with relative links rebased by the builder. Edit this source, not its embedded
-copy. S23/page 30 closes the pitch after costs, design and the validation ask.
+copy. S23/page 29 closes the pitch after costs, design and the validation ask.
 
 This is preparation, not a performed rehearsal. The owner has approved AI use
 on synthetic demo data; that does not authorise deployment, new spending limits,
@@ -87,7 +87,7 @@ route.
 * Expect questions during the slides and the demo. Answer in one concise sentence, then bridge back: "I will cover that when we reach the architecture; let me get there and we can go deeper."
 * Clarify before answering when the question is open, and ask the panel back: "When you ask about scale, do you mean homes, localities or transaction volume?"
 * Say "I have not implemented or tested that; what I have validated is..." rather than improvising. The chips (implemented, configured, designed) and the appendix boundary notes exist for this.
-* Keep the business and the technical thread together: page 28 (cost) and page 25 (pilot) carry the business case, pages 12 to 22 carry the architecture, the traced question and its controls, and the appendix holds alternatives, trade-offs, failure modes, security and governance.
+* Keep the business and the technical thread together: page 27 (cost) and page 24 (pilot) carry the business case. Pages 12 to 21 cover the architecture, the worked law example and its controls. Use the appendix for alternatives and failure modes.
 * The submitted materials lock once sent. Treat the deck, PDF and repository as fixed from that point and keep corrections for the conversation.
 * Be authentic: connect architecture, engineering decisions, business impact and practical implementation in your own words.
 
@@ -295,8 +295,8 @@ inference. UK GDPR permits safeguarded international transfers; UK residency is
 the proposed customer policy, not a blanket consequence of not-for-profit
 status or proof of compliance. The retained drawing includes Global and Sweden
 Central options, so do not describe the demo as wholly UK-resident. Explain
-lawful purpose, case-scoped access, retention and rights on S17/page 22; S11A/page
-14 covers the UK target and S15/page 17 covers Responsible AI. Fully local
+lawful purpose, case-scoped access, retention and rights on S17/page 21; S11A/page
+13 covers the UK target and S15/page 16 covers Responsible AI. Fully local
 sovereignty stays in the optional appendix.
 
 * Use ZF-2025-0031 for the missing Design and Consent checks. Switch explicitly
@@ -313,7 +313,7 @@ sovereignty stays in the optional appendix.
   sharing. The final Foundry segment is part of both demo cuts. Preload a
   dated, matched synthetic trace in case ingestion is delayed; label it as
   recorded evidence rather than the current turn.
-* Put a timer beside the speaker notes. At demo 01:50 hand over to page 27,
+* Put a timer beside the speaker notes. At demo 01:50 hand over to page 26,
   even if a question or failed step has consumed part of the window.
 
 ## Briefing decision (4 December)
@@ -336,7 +336,7 @@ the scope is not programme.
 
 ## Explain the Requested and Built Autonomy
 
-Use [B03/page 38 and the current review](../source/review-2026-11-27.md)
+Use [B03/page 37 and the earlier review](../source/review-2026-11-27.md)
 to describe exact brief fidelity. The
 [8 November review](../source/review-2026-11-08.md#requested-versus-built-autonomy)
 is historical, not the current Quality finding.
@@ -602,27 +602,31 @@ freshness checks stay on in the demo profile.
 
 ## Executive Hook
 
-These five beats form the complete 1:50 panel cut. Pre-open the map or
-list, the manual checklist and the official Phase 2 source. Keep a law-chat
-answer and its Foundry conversation only if both match the same verified turn.
-Set the Foundry time filter to include that turn in UTC.
-Only SAY lines are spoken. State route E or L before starting the clock;
-put the selected route label visibly beside any recorded output.
-Do not wait for uploading, scanning, inference or trace ingestion on stage.
+Pre-open the map or list, case ZF-2025-0031, its manual checklist and the
+checked assessment answer. In day-of preflight, use Employee assistant on
+the case, choose `assessment-preparation` and ask `Summarise the missing
+evidence and who needs to act next on this case.` Confirm the answer origin
+is a generative model suggestion, one citation supports what you will say,
+and the next action agrees with the case card. Check the actual case state
+and deadline; do not infer consent or a hazard clock. Prior evidence is not
+day-of proof. Keep a dated, labelled capture of the checked turn and its source
+for recovery. No new request, portal search or trace wait on stage.
+
+Only SAY lines are spoken. State route E or L before the clock and label
+any recorded output. Keep the 1:50 deadline on either route.
 
 | Clock | Show | Spoken line |
 | --- | --- | --- |
-| 00:00-00:20 | Overview, then Waiting 60+ days, then Newcastle upon Tyne, then the numbered marker at 157 to 167 Tebay Drive and Kevin Bell's flat in its list (5 clicks or fewer); if the marker picker is missing, use Show these as a list. Open ZF-2025-0031. Show no portfolio count or grant amount | SAY: The sponsor asks, "Which homes block 88 a week?" Here's one home in the synthetic programme. The checklist is missing design and consent evidence. Aadi owns the next action. |
-| 00:20-00:45 | Show the manual checklist. Do not run Check Documents for Gaps or show its result as successful in this cut | SAY: Aadi asks, "What is missing, and is it mine?" The model and the checklist disagreed in preflight, so I'm using the checklist. Missing consent evidence doesn't mean the resident refused. |
-| 00:45-01:10 | In the Employee chat panel on the home page (My cases) or the case page, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 16. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible, because the live model stated the 10 and 5 working days but not the 24 hours on 4 December: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case. Runs took 17 to 50 s end to end on 4 December (88 s once; the model call dominates), so start the SAY line as soon as the question is sent. Retrieval differs by entry point; see [Law question entry point](#law-question-entry-point-4-december) | SAY: Aadi asks, "What does Awaab's Law require for damp and mould?" Here's the official source. Investigate potential significant hazards within ten working days and make safe within five working days of the investigation ending if confirmed. Emergencies have a twenty-four-hour deadline. |
-| 01:10-01:25 | Show the pre-opened matching Foundry receipt only if verified. Otherwise go straight back to the case. No portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. In our baseline runs, zero to three of six answers passed all seven checks. |
-| 01:25-01:50 | Return to ZF-2025-0031. Show the owner and evidence, then point to the recorded deadline or say it hasn't been set | SAY: Aadi owns the next step: check the design and consent evidence. This home only counts once it passes quality checks and is handed back to the resident. |
+| 00:00-00:20 | Open ZF-2025-0031 via Waiting 60+ days, Newcastle upon Tyne and the numbered Tebay Drive marker (5 clicks or fewer); use Show these as a list if needed. Show no portfolio count or grant amount | SAY: Here's one home in the synthetic programme. Aadi needs to check the design and consent evidence before the case can move on. |
+| 00:20-01:05 | Show the checked assessment-preparation answer. Open one cited source and compare it with the case record. If the answer is unavailable, switch once to the dated capture. If the answer conflicts with the record, use the manual checklist instead | SAY: The assistant puts the missing evidence and next step in one place. Here's a source Aadi can use to check the suggestion. Missing consent evidence doesn't mean the resident refused. |
+| 01:05-01:30 | Return to the case card. Point to Aadi's recorded action and deadline, or say no deadline has been set | SAY: Aadi still checks the evidence. Nothing was approved or changed. The home only counts once it passes quality checks and is handed back to the resident. |
+| 01:30-01:50 | Return to S08, the proof and limitations slide | SAY: That's the preparation step. The pilot tells us whether it helps hand over more homes once we count the time staff spend checking. |
 
 For route L, show only equivalent pre-arranged, authorized behaviour. Identify
 a prepared model output as recorded evidence, with its actual date and source.
 For a template or workflow-only answer:
 
-SAY: This is the manual or rules answer, not a model response.
+SAY: The AI result didn't hold up on this build. I'm using the checklist; this is the manual route.
 
 For route E:
 
@@ -634,12 +638,13 @@ case reference for others, and avoid screens that expose unnecessary identity
 fields. Label the resident persona "a Tebay Drive household", not the resident of
 ZF-2025-0031: the resident view is the adjacent Flat 1, ZF-2025-0029.
 
-Use the persona questions to introduce the first four beats. Close on Aadi's
-next action so there is time to show the deadline.
+Keep the law lookup, Foundry receipt and failed gap check for questions.
+For the law lookup, show the checked official source and retain the known
+missing emergency-timescale caveat; see [Law question entry point](#law-question-entry-point-4-december).
 
-### Evals beat (page 23, pitch 13:45-14:15)
+### Evals beat (page 22, pitch 10:45-11:15)
 
-Page 23 answers "how do you know the agents are right?" in 30 seconds. It is
+Page 22 answers "how do you know the agents are right?" in 30 seconds. It is
 spoken after the controls pages and before the published-learning page.
 
 SAY: We checked answers to six baseline questions. A separate model, GPT-6.2,
@@ -648,7 +653,7 @@ all seven. Depending on the run, zero to three passed. That's why I'm not asking
 to give the assistant more authority.
 
 Fallback if asked to run an evaluation live: "Evaluations run offline against a
-reference set, and hosted judging is opt-in. I will not run one now; page 66
+reference set, and hosted judging is opt-in. I will not run one now; page 65
 lists every committed run."
 
 If asked about the tuning runs, explain that they adjusted the judge on one
@@ -699,7 +704,7 @@ SAY: This step is unavailable on the selected build. The evidence gap remains; t
 ### Optional second wow: a panellist uses the product
 
 Include this beat only if it passes preflight on the day; otherwise skip it
-without comment. It replaces the 01:10-01:25 Foundry receipt and may use up to
+without comment. Keep it outside the default panel cut. It may use up to
 20 seconds of the 30-second delivery buffer. Leave it out of the default panel
 cut and drop it if the pitch is behind.
 
@@ -736,7 +741,7 @@ authorized, scoped dry run passes. Prepare a synthetic evidence file containing
 result identifies or safely handles the planted instruction, the output retains
 its evidence-only status, and before/after case and grant state are unchanged.
 An ignored instruction without an explicit warning is not a demonstrated flag.
-The dry run for this revision is Not run; page 56 is the source explanation.
+The dry run for this revision is Not run; page 55 is the source explanation.
 
 SAY: The file contains an instruction planted as evidence. The result must not grant it authority or change the funding state.
 
@@ -1226,8 +1231,8 @@ The planned timings have not been validated by a rehearsal.
 | Resident monitoring choice | 07:40-09:00 | Successful save, reload and same-case staff projection; restore the initial choice and do not retry during the pitch |
 | Explicit AI permission and self-service | 07:40-09:00 | Refusal without permission, source-labelled answer after permission and rules/manual route on withdrawal |
 | Contractor access and actions | 09:00-10:20 | Actual sign-in, matching company/jobs, checked controls and server-side wrong-role/other-company denials |
-| Conversation telemetry and consumption | 10:20-11:25; 01:10-01:25 of panel cut | Foundry sign-in and date window, exact same-turn correlation, selected specialist/model, duration/outcome and available usage reconciled to its application receipt; missing fields remain Unknown |
-| Return to the owned action | 11:25-12:00; 01:25-01:50 of panel cut | Same-home owner, evidence and next-action deadline; missing deadline is Unknown, not a fabricated hazard clock |
+| Conversation telemetry and consumption | 10:20-11:25; Q&A only in the panel route | Foundry sign-in and date window, exact same-turn correlation, selected specialist/model, duration/outcome and available usage reconciled to its application receipt; missing fields remain Unknown |
+| Return to the owned action | 11:25-12:00; 01:05-01:30 of panel cut | Same-home owner, evidence and next-action deadline; missing deadline is Unknown, not a fabricated hazard clock |
 | Business value | 10:20-12:00 | Total-effort and accepted-outcome denominators remain unmeasured; token usage alone is not a saving |
 
 ### Prepare the views, not a new deployment
@@ -1259,8 +1264,11 @@ The planned timings have not been validated by a rehearsal.
 Before presenting on 4 December, time the short route on the signed-in build
 you will show. Check the case and views without changing the environment.
 The [4 December live check](../../reference/research/issue-2781-live-2026-12-04.md)
-found a mismatch in the AI gap check. Use the manual checklist and count-free
-route even if the remaining views pass. No timed panel rehearsal is recorded.
+found a mismatch in Check Documents for Gaps. Keep that tool out of the panel
+cut and keep the route count-free. Use the separate assessment-preparation
+answer only if it passes the [Executive Hook](#executive-hook) checks; follow
+that section's dated-capture or manual-checklist fallback otherwise.
+No timed panel rehearsal is recorded.
 
 The reset below is for the 14 December 2026 fixture plan (09:00 UTC check).
 Do not apply it for the 4 December cut. Required values are in the

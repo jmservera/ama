@@ -13,7 +13,7 @@
       "source_native": "diagrams/architecture/cxo-architecture.excalidraw",
       "source_native_sha256": "7d2aae927ed5067af95cde0f1b1d72e795482bba9e9dc9b662e2eba4d7d35328",
       "slides": [
-        13
+        12
       ],
       "derivation": "Original application concept and receiving chain; headless Chromium screenshot of the SVG, scale 1.5 (Excalidraw CLI unavailable on this host), no account/upload.",
       "provenance": "Source-backed logical application/data scope, not network or live deployment; separate resident/OneDrive/device/AI acceptance and human decision boundaries remain explicit."
@@ -31,7 +31,7 @@
       "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
       "source_frame": "core",
       "slides": [
-        45
+        44
       ],
       "derivation": "Local Excalidraw CLI 0.3.0 native core-frame PNG, existing Chromium, scale 1.5, no account/upload. Selected core with directions to main13 deployment and full-size editable detail.",
       "provenance": "Original reference-style drawing grounded in Bicep and a bounded architecture review. PaaS/private-endpoint boundaries, conditional paths, separate resident processing and unproved live/compliance acceptance remain distinct."
@@ -49,7 +49,7 @@
       "source_native_sha256": "12c177df1c866b57a168e07998d6778033ba0da8b88fb10df7c2f4c1a2becc41",
       "source_frame": "deployment",
       "slides": [
-        14
+        13
       ],
       "derivation": "Local Excalidraw CLI 0.3.0 native deployment-frame PNG, existing Chromium, scale 1.5, no account/upload. Same source model, 2400x1170 wide frame; all projection text is 34 native pixels.",
       "provenance": "Full source-backed Azure responsibility view, including home receiving chain, retained SQL telemetry/history and on-read averages, separate resident target, supporting services and gated options. Materialization, sensor-to-Quality linkage, shared managed identity/live resident/device and compliance acceptance remain unproved. No new Azure service adoption or runtime behavior."
@@ -64,7 +64,7 @@
       "pixel_width": 512,
       "pixel_height": 512,
       "slides": [
-        33
+        32
       ],
       "source_page": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons",
       "download_url": "https://raw.githubusercontent.com/microsoft/fabric-samples/main/docs-samples/Icons.zip",
@@ -84,7 +84,7 @@
       "pixel_width": 512,
       "pixel_height": 512,
       "slides": [
-        33
+        32
       ],
       "source_page": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons",
       "download_url": "https://raw.githubusercontent.com/microsoft/fabric-samples/main/docs-samples/Icons.zip",
@@ -107,7 +107,7 @@
       "id": "resident-journey",
       "part": "ppt/media/journey-resident.png",
       "slides": [
-        12
+        11
       ],
       "provenance": "DT Coach bounded synthesis from retained public repository evidence; pain/gain hypotheses, not direct resident research. Editable Excalidraw, SVG, PNG, generator and text equivalent retained together."
     },
@@ -225,7 +225,7 @@
       "id": "icon-stock",
       "part": "ppt/media/icon-stock.png",
       "slides": [
-        17
+        16
       ],
       "provenance": "Icon for the Stock autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
       "licence_source": {
@@ -247,7 +247,7 @@
       "id": "icon-assessment",
       "part": "ppt/media/icon-assessment.png",
       "slides": [
-        17
+        16
       ],
       "provenance": "Icon for the Assessment autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
       "licence_source": {
@@ -269,7 +269,7 @@
       "id": "icon-funding",
       "part": "ppt/media/icon-funding.png",
       "slides": [
-        17
+        16
       ],
       "provenance": "Icon for the Funding autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
       "licence_source": {
@@ -291,7 +291,7 @@
       "id": "icon-coordination",
       "part": "ppt/media/icon-coordination.png",
       "slides": [
-        17
+        16
       ],
       "provenance": "Icon for the Coordination autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
       "licence_source": {
@@ -313,7 +313,7 @@
       "id": "icon-quality",
       "part": "ppt/media/icon-quality.png",
       "slides": [
-        17
+        16
       ],
       "provenance": "Icon for the Quality autonomy column. MIT licence, Copyright (c) 2020 Microsoft Corporation; licence text retrieved and hashed in licence_source.",
       "licence_source": {

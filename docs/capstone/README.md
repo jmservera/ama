@@ -17,20 +17,20 @@ one page on the argument, the pages, where to find more depth and what is not
 proven yet.
 
 Open the presentation and press F5 on page 1. The deck is in speaking order:
-pages 1 to 30 are the pitch, and pages 31 to 33 are additional content. Jump
-to page 34 (Thank you / Q&A) after the close. The question index is on page
-35 and the appendix starts on page 36. The pitch runs in five
+pages 1 to 29 are the pitch, and pages 30 to 32 are additional content. Jump
+to page 33 (Thank you / Q&A) after the close. The question index is on page
+34 and the appendix starts on page 35. The pitch runs in five
 blocks for a 40-minute interview that includes the questions.
 
 | Block | Pages | Planned |
 | --- | --- | --- |
 | Context, problem, stakeholders and stakes | 1 to 6 | 2:55 |
-| Options, architecture, trade-offs, evidence and the recommendation | 7 to 25 | 13:35 |
-| Demo | 26 and the live demo | 2:00 |
-| Risks, limitations, cost and the close | 27 to 30 | 3:00 |
-| Questions and discussion | 34, then 35 onwards as needed | 18:00 |
+| Options, architecture, trade-offs, evidence and the recommendation | 7 to 24 (skip 9 by default) | 10:35 |
+| Demo | 25 and the executive cut | 2:00 |
+| Risks, limitations, cost and the close | 26 to 29 | 3:00 |
+| Questions and discussion | 33, then 34 onwards as needed | 21:00 |
 
-Planned content ends at 21:30 and a 0:30 buffer follows. Mervyn's panel
+Planned content ends at 18:30 and a 0:30 buffer follows. Mervyn's panel
 guidance (received 3 December) says the interview includes the questions, so
 the pitch is the opening of a conversation, not a script that fills the slot.
 The 60-minute calendar block is not a confirmed speaking slot.
@@ -38,12 +38,12 @@ The 60-minute calendar block is not a confirmed speaking slot.
 ### This version in detail
 
 The full 66-page deck and PDF are the source-backed package. The question
-index on page 35 carries the current numbers. The deck includes:
+index on page 34 carries the current numbers. The deck includes:
 who we built for, with Aadi Kapoor's portrait and icons (page 6), a chip-free
-options copy (page 7), one question end to end (page 16), how the answers are
-measured (page 23), what it costs by service for the pilot and for production
-(page 28), a chip-free value copy (page 29), and at the end a resilience table
-(page 64), a how-it-was-built page (page 65) and the evaluation runs (page 66).
+options copy (page 7), one question end to end (page 15), how the answers are
+measured (page 22), what it costs by service for the pilot and for production
+(page 27), a chip-free value copy (page 28), and in the appendix a resilience
+table (63), how it was built (64), the evaluation runs (65) and delivery history (66).
 Pages 4 and 5 call the EPC C aim an objective and keep "forecast" for the
 15,600-home workload. Model names follow the deployed models. The pitch is not a
 custom show; "Discovery and UK sovereignty" is the only one, and it takes six
@@ -52,14 +52,14 @@ do not spend the question reserve on it). B28 is part of the
 [manifest](./source/slides.json) and builder, so a clean rebuild preserves the
 measured Tokenomics evidence.
 
-Page 5 also shows the full Azure planning range, including AI; page 11 shows
-the refreshed 1 December repository snapshot. Page 15 explains the five
+Page 5 also shows the full Azure planning range, including AI; appendix page 66 shows
+the 3 December repository snapshot. Page 14 explains the five
 business responsibilities, channels and task specialists, with rules,
-Decision 1.1 and generative models separated. Both demo cuts use Foundry
-briefly as a receipt, then finish back on the home's owner, evidence and
-next-action deadline. the blocked-grant headline is conditional on a verified
-read model. For 4 December, use the map or list without a portfolio count or
-grant amount, and show the manual checklist. The
+Decision 1.1 and generative models separated. The executive demo shows an
+assessment-preparation suggestion and checks a citation before returning to
+the home's owner and next action. Use the map or list without a portfolio
+count or grant amount. Keep Foundry for questions or the extended walkthrough.
+Use the manual checklist if the suggestion disagrees with the case. The
 [live check](../reference/research/issue-2781-live-2026-12-04.md) found that the
 model and checklist disagreed about the missing documents.
 
@@ -70,9 +70,9 @@ model and checklist disagreed about the missing documents.
 | Edit and rebuild | [Source guide](./source/README.md), [66-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
 | Find image inputs and provenance | [Asset catalog](./source/assets/catalog.json), [retained media](./source/assets/media/) and [official Fabric/Power BI sources](./source/assets/official/README.md) |
 | Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) |
-| Prepare the demo | [Employee-led demo script](./demo/runbook.md): portfolio-to-home wow prerequisite, count-free fallback, brief AI/rules receipt and return to the owned action. Use the 1:50 panel cut or separately confirmed twelve-minute extended route; injection and resident role-play remain conditional |
+| Prepare the demo | [Employee-led demo script](./demo/runbook.md): 1:50 panel cut with assessment preparation and a source check, or a separately confirmed twelve-minute walkthrough |
 | Understand the discovery and journey | [DT Coach method, pain/gain and decision trace](./source/diagrams/discovery-journey/text-equivalent.md), [editable Excalidraw](./source/diagrams/discovery-journey/resident-journey.excalidraw) and [PNG](./source/diagrams/discovery-journey/resident-journey.png); main pages 8 and 12 |
-| Understand what comes next | [Future roadmap and proposal crosswalk](./source/roadmap-recommendations.md); future Fabric/Power BI and agent-context proposal only on additional-content page 33, after the pitch |
+| Understand what comes next | [Future roadmap and proposal crosswalk](./source/roadmap-recommendations.md); future Fabric/Power BI and agent-context proposal only on additional-content page 32, after the pitch |
 | Understand technology choices | [Decision register](./source/README.md#technology-decisions); main page 17 and deeper appendix comparisons |
 | Understand the application and full Azure topology | [CxO concept](./source/diagrams/architecture/cxo-architecture.svg), [new main-route deployment projection](./source/diagrams/architecture/azure-deployment.svg), [full reference](./source/diagrams/architecture/azure-architecture.svg) and [editable sources/text equivalent](./source/diagrams/architecture/text-equivalent.md); main 12/13 and B10/core frame 38 |
 | Improve the story and challenged criteria | [CxO/story review](./source/review-2026-11-08-cxo.md); main-route recommendation/state-flow/autonomy, appendix alignment and real rehearsal evidence still needed |
