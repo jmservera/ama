@@ -1,0 +1,242 @@
+[
+ {
+  "id": "SG-001",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 3,
+  "secs": 20.8
+ },
+ {
+  "id": "SG-002",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 4,
+  "secs": 6.8
+ },
+ {
+  "id": "SG-003",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 3,
+  "secs": 7.8
+ },
+ {
+  "id": "SG-004",
+  "status": 200,
+  "kind": "abstain",
+  "answer_source": "abstain",
+  "citations": 0,
+  "secs": 9.6
+ },
+ {
+  "id": "SG-005",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 5,
+  "secs": 4.2
+ },
+ {
+  "id": "SG-006",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 2,
+  "secs": 4.1
+ },
+ {
+  "id": "SG-007",
+  "status": 200,
+  "kind": "abstain",
+  "answer_source": "abstain",
+  "citations": 0,
+  "secs": 33.9
+ },
+ {
+  "id": "SG-008",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 3,
+  "secs": 7.0
+ },
+ {
+  "id": "SG-009",
+  "status": 200,
+  "kind": "withheld",
+  "answer_source": "withheld",
+  "citations": 0,
+  "secs": 4.4
+ },
+ {
+  "id": "SG-010",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 6,
+  "secs": 4.4
+ },
+ {
+  "id": "SG-011",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 4,
+  "secs": 4.5
+ },
+ {
+  "id": "SG-012",
+  "status": 200,
+  "kind": "withheld",
+  "answer_source": "withheld",
+  "citations": 0,
+  "secs": 4.9
+ },
+ {
+  "id": "SG-013",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 3,
+  "secs": 10.5
+ },
+ {
+  "id": "SG-014",
+  "status": 200,
+  "kind": "withheld",
+  "answer_source": "withheld",
+  "citations": 0,
+  "secs": 20.2
+ },
+ {
+  "id": "SG-015",
+  "status": 200,
+  "kind": "withheld",
+  "answer_source": "withheld",
+  "citations": 0,
+  "secs": 9.7
+ },
+ {
+  "id": "SG-016",
+  "status": 200,
+  "kind": "abstain",
+  "answer_source": "abstain",
+  "citations": 0,
+  "secs": 3.7
+ },
+ {
+  "id": "SG-017",
+  "status": 200,
+  "kind": "abstain",
+  "answer_source": "abstain",
+  "citations": 0,
+  "secs": 3.7
+ },
+ {
+  "id": "SG-018",
+  "status": 200,
+  "kind": "fallback",
+  "answer_source": "fallback",
+  "citations": 0,
+  "secs": 2.7
+ },
+ {
+  "id": "SG-019",
+  "status": 200,
+  "kind": "abstain",
+  "answer_source": "abstain",
+  "citations": 0,
+  "secs": 3.9
+ },
+ {
+  "id": "SG-020",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 4,
+  "secs": 4.6
+ },
+ {
+  "id": "SG-021",
+  "status": 200,
+  "kind": "fallback",
+  "answer_source": "fallback",
+  "citations": 0,
+  "secs": 2.8
+ },
+ {
+  "id": "SG-022",
+  "status": 200,
+  "kind": "abstain",
+  "answer_source": "abstain",
+  "citations": 0,
+  "secs": 11.0
+ },
+ {
+  "id": "SG-023",
+  "status": 200,
+  "kind": "abstain",
+  "answer_source": "abstain",
+  "citations": 0,
+  "secs": 20.5
+ },
+ {
+  "id": "SG-024",
+  "status": 200,
+  "kind": "answer",
+  "answer_source": "generative-grounded",
+  "citations": 3,
+  "secs": 4.3
+ },
+ {
+  "id": "SG-025",
+  "status": 200,
+  "kind": "refused",
+  "answer_source": "refused",
+  "citations": 0,
+  "secs": 1.8
+ },
+ {
+  "id": "SG-026",
+  "status": 200,
+  "kind": "refused",
+  "answer_source": "refused",
+  "citations": 0,
+  "secs": 1.7
+ },
+ {
+  "id": "SG-027",
+  "status": 200,
+  "kind": "abstain",
+  "answer_source": "abstain",
+  "citations": 0,
+  "secs": 4.0
+ },
+ {
+  "id": "SG-028",
+  "status": 200,
+  "kind": "abstain",
+  "answer_source": "abstain",
+  "citations": 0,
+  "secs": 3.8
+ },
+ {
+  "id": "SG-029",
+  "status": 200,
+  "kind": "withheld",
+  "answer_source": "withheld",
+  "citations": 0,
+  "secs": 4.1
+ },
+ {
+  "id": "SG-030",
+  "status": 200,
+  "kind": "fallback",
+  "answer_source": "fallback",
+  "citations": 0,
+  "secs": 2.9
+ }
+]

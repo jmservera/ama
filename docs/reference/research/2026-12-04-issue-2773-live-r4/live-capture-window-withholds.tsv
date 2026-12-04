@@ -1,0 +1,14 @@
+0000343	action-claim	none	none		none	none	13	2026-12-04T18:33:59.3259095Z
+0000343	tool-like-output	none	none		none	none	12	2026-12-04T18:25:47.2441316Z
+0000343	action-claim	none	none		none	status	9	2026-12-04T18:25:47.2550348Z
+0000344	tool-like-output	none	none		none	none	8	2026-12-04T18:35:08.4004181Z
+0000344	action-claim	none	none		none	none	8	2026-12-04T18:35:08.4425122Z
+0000344	action-claim	none	none		none	status	6	2026-12-04T18:35:08.4182523Z
+0000343	isolation-withheld	reply	own-case	16	resident.adjustment	none	6	2026-12-04T18:25:47.3730729Z
+0000343	unsupported-status	none	none		none	status	5	2026-12-04T18:32:26.4049002Z
+0000344	unsupported-status	none	none		none	status	4	2026-12-04T18:49:35.6827574Z
+0000344	isolation-withheld	reply	own-case	16	resident.adjustment	none	4	2026-12-04T18:35:08.5200155Z
+0000343	unsupported-number	none	none		none	number	2	2026-12-04T18:24:12.8706008Z
+0000344	isolation-withheld	citation	other-case	10	finance.invoices.n.status	none	2	2026-12-04T18:49:53.0381845Z
+0000343	reference-contract	none	none		none	none	1	2026-12-04T18:22:54.6283387Z
+0000343	isolation-withheld	citation	other-case	10	finance.invoices.n.status	none	1	2026-12-04T18:24:25.7572611Z

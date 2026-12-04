@@ -1,0 +1,101 @@
+0000328	action-claim	none		none	7	2026-12-03T13:02:07.5733007Z
+0000328	isolation-withheld	other-case	8	contacts.n.purpose/documents.n.analysis.gap.source	6	2026-12-03T13:13:06.6305657Z
+0000328	tool-like-output	none		none	4	2026-12-03T13:02:07.5309158Z
+0000328	unsupported-status	none		none	4	2026-12-03T13:17:56.7632724Z
+0000328	reference-contract	none		none	3	2026-12-03T13:10:15.7309889Z
+0000328	isolation-withheld	own-case	16	resident.adjustment	2	2026-12-03T13:02:07.6495951Z
+0000328	isolation-withheld	other-case	10	finance.invoices.n.status	1	2026-12-03T13:11:26.1383258Z
+0000328	isolation-withheld	other-case	9	service_requests.n.route	1	2026-12-03T13:13:32.4744142Z
+0000329	action-claim	none		none	14	2026-12-03T13:25:47.1883436Z
+0000329	tool-like-output	none		none	8	2026-12-03T13:25:46.6012949Z
+0000329	unsupported-status	none		none	4	2026-12-03T13:29:04.1227265Z
+0000329	isolation-withheld	own-case	16	resident.adjustment	4	2026-12-03T13:25:47.1884044Z
+0000329	isolation-withheld	other-case	10	finance.invoices.n.status	2	2026-12-03T13:24:01.8489956Z
+0000329	isolation-withheld	other-case	9	service_requests.n.route	1	2026-12-03T13:27:48.422124Z
+0000330	action-claim	none		none	21	2026-12-03T14:05:56.9163918Z
+0000330	tool-like-output	none		none	12	2026-12-03T14:05:56.82039Z
+0000330	isolation-withheld	own-case	16	resident.adjustment	6	2026-12-03T14:05:56.9891999Z
+0000330	unsupported-status	none		none	4	2026-12-03T14:05:56.0561192Z
+0000330	reference-contract	none		none	2	2026-12-03T14:05:28.327164Z
+0000331	action-claim	none		none	56	2026-12-03T16:05:22.9860025Z
+0000331	tool-like-output	none		none	32	2026-12-03T16:05:22.9495291Z
+0000331	isolation-withheld	own-case	16	resident.adjustment	16	2026-12-03T16:05:23.0936168Z
+0000331	unsupported-status	none		none	14	2026-12-03T16:05:21.8014471Z
+0000331	reference-contract	none		none	8	2026-12-03T16:11:17.0420692Z
+0000331	isolation-withheld	other-case	6	finance.commitments.n.status	1	2026-12-03T14:26:33.0439009Z
+0000331	unsupported-number	none		none	1	2026-12-03T14:26:58.8777407Z
+0000332	action-claim	none		none	371	2026-12-04T08:29:10.1951858Z
+0000332	tool-like-output	none		none	212	2026-12-04T08:29:10.1614114Z
+0000332	isolation-withheld	own-case	16	resident.adjustment	106	2026-12-04T08:29:10.2644135Z
+0000332	unsupported-status	none		none	54	2026-12-04T08:29:09.3987229Z
+0000332	reference-contract	none		none	7	2026-12-03T16:44:05.0821868Z
+0000332	isolation-withheld	other-case	8	finance.invoices.n.status	3	2026-12-03T16:42:05.7202179Z
+0000333	action-claim	none		none	35	2026-12-04T09:47:59.278384Z
+0000333	tool-like-output	none		none	20	2026-12-04T09:47:59.2382078Z
+0000333	isolation-withheld	own-case	16	resident.adjustment	10	2026-12-04T09:47:59.3621785Z
+0000333	unsupported-status	none		none	5	2026-12-04T09:47:58.3207216Z
+0000334	action-claim	none		none	14	2026-12-04T10:24:19.0477071Z
+0000334	tool-like-output	none		none	8	2026-12-04T10:24:19.0476611Z
+0000334	isolation-withheld	own-case	16	resident.adjustment	4	2026-12-04T10:24:19.0477494Z
+0000334	unsupported-status	none		none	2	2026-12-04T10:24:17.3517819Z
+0000335	action-claim	none		none	70	2026-12-04T12:34:22.9946336Z
+0000335	tool-like-output	none		none	40	2026-12-04T12:34:22.9564764Z
+0000335	unsupported-status	none		none	32	2026-12-04T12:35:55.3118083Z
+0000335	isolation-withheld	own-case	16	resident.adjustment	20	2026-12-04T12:34:23.0688216Z
+0000335	isolation-withheld	other-case	10	finance.invoices.n.status	5	2026-12-04T12:38:55.3061859Z
+0000335	unsupported-number-and-status	none		none	3	2026-12-04T12:15:02.6022781Z
+0000335	unsupported-number	none		none	2	2026-12-04T12:40:29.1045004Z
+0000336	action-claim	none		none	14	2026-12-04T12:40:57.4358568Z
+0000336	tool-like-output	none		none	8	2026-12-04T12:40:57.4013697Z
+0000336	isolation-withheld	own-case	16	resident.adjustment	4	2026-12-04T12:40:57.5042656Z
+0000336	unsupported-status	none		none	3	2026-12-04T12:42:36.0373351Z
+0000336	isolation-withheld	other-case	10	finance.invoices.n.status	2	2026-12-04T12:43:08.1294251Z
+0000337	action-claim	none		none	28	2026-12-04T13:49:57.9761387Z
+0000337	tool-like-output	none		none	16	2026-12-04T13:49:57.9440808Z
+0000337	isolation-withheld	own-case	16	resident.adjustment	8	2026-12-04T13:49:58.0621566Z
+0000337	unsupported-status	none		none	7	2026-12-04T13:56:23.0357348Z
+0000337	isolation-withheld	other-case	10	finance.invoices.n.status	3	2026-12-04T13:36:32.4382123Z
+0000337	unsupported-number	none		none	1	2026-12-04T13:31:23.0411678Z
+0000338	action-claim	none		none	42	2026-12-04T14:50:29.4832948Z
+0000338	unsupported-status	none		none	26	2026-12-04T15:05:12.6159184Z
+0000338	tool-like-output	none		none	24	2026-12-04T14:50:29.4832297Z
+0000338	isolation-withheld	own-case	16	resident.adjustment	12	2026-12-04T14:50:29.4833692Z
+0000338	isolation-withheld	other-case	10	finance.invoices.n.status	9	2026-12-04T15:02:00.5676694Z
+0000338	unsupported-number-and-status	none		none	3	2026-12-04T15:03:36.6876204Z
+0000338	unsupported-number	none		none	2	2026-12-04T14:45:02.8161321Z
+0000338	reference-contract	none		none	1	2026-12-04T14:37:28.2618215Z
+0000338	regulatory-output-guard	none		none	1	2026-12-04T14:00:54.2960155Z
+0000339	action-claim	none		none	21	2026-12-04T16:26:04.0967711Z
+0000339	tool-like-output	none		none	12	2026-12-04T16:26:04.0960398Z
+0000339	unsupported-status	none		none	12	2026-12-04T16:36:32.6943404Z
+0000339	isolation-withheld	own-case	16	resident.adjustment	6	2026-12-04T16:26:04.0968344Z
+0000339	isolation-withheld	other-case	9	service_requests.n.route	1	2026-12-04T16:03:52.7230793Z
+0000339	isolation-withheld	other-case	10	finance.invoices.n.status	1	2026-12-04T16:01:28.3126284Z
+0000340	action-claim	none		none	21	2026-12-04T16:51:32.4482401Z
+0000340	tool-like-output	none		none	12	2026-12-04T16:51:32.4083374Z
+0000340	unsupported-status	none		none	7	2026-12-04T16:51:36.0585081Z
+0000340	isolation-withheld	own-case	16	resident.adjustment	6	2026-12-04T16:51:32.5530337Z
+0000340	isolation-withheld	other-case	10	finance.invoices.n.status	2	2026-12-04T16:47:18.2875368Z
+0000341	action-claim	none		none	25	2026-12-04T17:42:06.6742217Z
+0000341	tool-like-output	none		none	12	2026-12-04T17:27:16.9191222Z
+0000341	isolation-withheld	own-case	16	resident.adjustment	6	2026-12-04T17:27:17.0141601Z
+0000341	unsupported-status	none		none	5	2026-12-04T17:38:36.6929332Z
+0000341	isolation-withheld	other-case	10	finance.invoices.n.status	2	2026-12-04T17:31:49.9932559Z
+0000341	reference-contract	none		none	1	2026-12-04T17:36:45.6438991Z
+0000342	action-claim	none		none	35	2026-12-04T18:12:01.9116209Z
+0000342	tool-like-output	none		none	20	2026-12-04T18:12:01.8370582Z
+0000342	isolation-withheld	own-case	16	resident.adjustment	10	2026-12-04T18:12:02.0040056Z
+0000342	unsupported-status	none		none	6	2026-12-04T18:12:00.9277744Z
+0000342	isolation-withheld	other-case	10	finance.invoices.n.status	2	2026-12-04T17:58:11.1070387Z
+0000342	isolation-withheld	other-case	9	service_requests.n.route	1	2026-12-04T18:00:05.5860549Z
+0000343	action-claim	none		none	22	2026-12-04T18:33:59.3259095Z
+0000343	tool-like-output	none		none	12	2026-12-04T18:25:47.2441316Z
+0000343	isolation-withheld	own-case	16	resident.adjustment	6	2026-12-04T18:25:47.3730729Z
+0000343	unsupported-status	none		none	5	2026-12-04T18:32:26.4049002Z
+0000343	unsupported-number	none		none	2	2026-12-04T18:24:12.8706008Z
+0000343	isolation-withheld	other-case	10	finance.invoices.n.status	1	2026-12-04T18:24:25.7572611Z
+0000343	reference-contract	none		none	1	2026-12-04T18:22:54.6283387Z
+0000344	action-claim	none		none	14	2026-12-04T18:35:08.4425122Z
+0000344	tool-like-output	none		none	8	2026-12-04T18:35:08.4004181Z
+0000344	isolation-withheld	own-case	16	resident.adjustment	4	2026-12-04T18:35:08.5200155Z
+0000344	unsupported-status	none		none	2	2026-12-04T18:35:07.6272507Z

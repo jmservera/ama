@@ -473,6 +473,20 @@ def _is_provenance_label(norm_val: str, path: tuple[str, ...]) -> bool:
     )
 
 
+_WORKFLOW_LABELS = {
+    ("finance", "invoices", "*", "status"): frozenset(("received", "matched", "exceptions")),
+    ("service_requests", "*", "route"): frozenset(("complaint",)),
+}
+
+
+def _is_closed_workflow_label(norm_val: str, path: tuple[str, ...]) -> bool:
+    """A closed workflow label such as the invoice status `Exceptions` or the route `Complaint`.
+
+    The label names no person or case and reference text legitimately contains the word, so it is
+    not a withheld value. The same word in any other field stays withheld."""
+    return norm_val in _WORKFLOW_LABELS.get(path, ())
+
+
 def _is_plain_iso_date(norm_val: str, path: tuple[str, ...]) -> bool:
     if path and path[-1] in ("unavailable", "dob", "date_of_birth"):
         return False
@@ -504,6 +518,7 @@ def withheld_case_values(
             or _is_role_label(nv, path)
             or _is_one_word_upload_reason(nv, path)
             or _is_provenance_label(nv, path)
+            or _is_closed_workflow_label(nv, path)
         ):
             continue
         high_sens = _is_high_sensitivity_path(path)
@@ -595,6 +610,7 @@ def _out_of_scope_values(store: Any, user: Mapping[str, Any] | None) -> dict[str
                 or _is_role_label(nv, path)
                 or _is_one_word_upload_reason(nv, path)
                 or _is_provenance_label(nv, path)
+                or _is_closed_workflow_label(nv, path)
             ):
                 continue
             if not contractor and re.match(r"^zf-\d+$", nv):

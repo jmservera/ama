@@ -16632,3 +16632,8 @@ the dated findings already recorded in this log.
 
 * Added [issue 2768 r5 note](./research/2026-12-04-issue-2768-live-r5.md): live queue order on revision 0000339, the remaining finance-hold defect and fix, and a per-criterion table.
 * Updated the index.
+
+## [2026-12-04] add | Issue 2773 live re-run on revision 0000344
+
+* Added [issue 2773 r4 note](./research/2026-12-04-issue-2773-live-r4.md) with its evidence folder: two further live evaluations (35% and 38% on 26 items, no answer passing), the remaining invoice status and route isolation withholds, a local closed workflow label fix and a per-criterion table.
+* Updated the index.
