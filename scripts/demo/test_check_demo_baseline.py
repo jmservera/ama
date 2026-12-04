@@ -266,6 +266,81 @@ class SensorTests(unittest.TestCase):
         self.assertEqual(cdb.check_sensors(self.items(11, 9), ok, ok)[0].status, cdb.FAIL)
 
 
+def good_priority() -> dict:
+    ranks = {
+        "ZF-2025-0331": 7,
+        "ZF-2025-0031": 27,
+        "ZF-2025-0032": 28,
+        "ZF-2025-0148": 4,
+        "ZF-2025-0150": 5,
+    }
+    return {
+        "source": "template",
+        "validated": False,
+        "validation_failure": "no_cited_items",
+        "items": [{"case_id": k, "rank": v} for k, v in ranks.items()],
+    }
+
+
+class RehearsalFixTests(unittest.TestCase):
+    """Issue 2832: briefing, second opinion, sensor wording and runbook match the build."""
+
+    def test_second_opinion_matches_rehearsal_order_and_ranks(self) -> None:
+        self.assertEqual(set(statuses(cdb.check_second_opinion(good_priority()))), {cdb.PASS})
+
+    def test_old_rank_26_and_missing_failure_code_fail(self) -> None:
+        rec = good_priority()
+        rec["items"][1]["rank"] = 26
+        self.assertEqual(statuses(cdb.check_second_opinion(rec)), [cdb.FAIL, cdb.PASS])
+        rec = good_priority()
+        del rec["validation_failure"]
+        self.assertEqual(statuses(cdb.check_second_opinion(rec)), [cdb.PASS, cdb.FAIL])
+
+    def test_model_written_second_opinion_needs_no_failure_code(self) -> None:
+        rec = good_priority()
+        rec.update(source="ai", validated=True)
+        del rec["validation_failure"]
+        self.assertEqual(set(statuses(cdb.check_second_opinion(rec))), {cdb.PASS})
+
+    def test_briefing_label_must_follow_source(self) -> None:
+        ai = {
+            "source": "ai",
+            "label": "AI suggestion, not approved. Unverified",
+            "scope": "programme",
+        }
+        rules = {"source": "template", "label": "Summary by rules", "scope": "programme"}
+        self.assertEqual(set(statuses(cdb.check_briefing(ai))), {cdb.PASS})
+        self.assertEqual(set(statuses(cdb.check_briefing(rules))), {cdb.PASS})
+        wrong = dict(rules, label="AI suggestion, not approved")
+        self.assertEqual(statuses(cdb.check_briefing(wrong)), [cdb.FAIL])
+        self.assertEqual(statuses(cdb.check_briefing(dict(ai, scope="assigned"))), [cdb.FAIL])
+
+    def test_withheld_home_must_show_withheld_alert_not_stale_alert(self) -> None:
+        base = {
+            "state": "consent-withheld",
+            "readings": [],
+        }
+        self.assertEqual(set(statuses(cdb.check_resident_home(base))) - {cdb.BLOCKED}, {cdb.PASS})
+        stale = dict(base, state="ok", freshness="stale")
+        self.assertIn(cdb.FAIL, statuses(cdb.check_resident_home(stale)))
+
+    def test_quality_home_must_be_fresh(self) -> None:
+        ok = {"state": "ok", "freshness": "fresh", "readings": [1], "latest": {}}
+        stale = dict(ok, freshness="stale")
+        rows = SensorTests().items(10, 10)
+        self.assertEqual(cdb.check_sensors(rows, ok, ok)[-1].status, cdb.PASS)
+        self.assertEqual(cdb.check_sensors(rows, ok, stale)[-1].status, cdb.FAIL)
+
+    def test_docs_check_fails_on_old_rank_and_passes_on_current_text(self) -> None:
+        good = "rank 27\nSummarised by AI\nnot stored while sharing is off\n## 09:00 UTC pre-flight"
+        self.assertEqual(
+            set(statuses(cdb.check_docs({"runbook": good, "script": good}))), {cdb.PASS}
+        )
+        bad = good.replace("rank 27", "rank 26")
+        self.assertIn(cdb.FAIL, statuses(cdb.check_docs({"runbook": bad, "script": good})))
+        self.assertIn(cdb.FAIL, statuses(cdb.check_docs({"runbook": good, "script": bad})))
+
+
 class OutcomeTests(unittest.TestCase):
     def test_exit_code_ignores_optional_blocked_only(self) -> None:
         optional = cdb.Check("AI", "model call", cdb.NOT_RUN, "", required=False)
@@ -279,7 +354,7 @@ class OutcomeTests(unittest.TestCase):
 
         checks = cdb.collect(get, NOW)
         self.assertTrue(checks)
-        self.assertEqual(set(statuses(checks)), {cdb.BLOCKED})
+        self.assertEqual(set(statuses(checks)) - {cdb.NOT_RUN}, {cdb.BLOCKED})
 
     def test_release_expiry_bound_and_warning(self) -> None:
         tasks = {"registered_tasks": [{"release": {"version": "demo-2600-2026-11-30"}}]}

@@ -99,12 +99,14 @@ The [post-deployment evidence](../../reference/research/issue-2600-live-postdepl
 records a validated funding draft using 641 tokens and a validated
 synthetic-safe document reading using 237 tokens on revision `0000271`.
 Those are separate task results, not the token count of the conversation
-shown later. Programme Manager briefing remained rules-based; all four
-priority attempts failed output validation. The fixed queue stayed intact.
+shown later. On 1 December the Programme Manager briefing showed Summary by
+rules and all four priority attempts failed output validation. The fixed queue
+stayed intact. The 4 December rehearsal then showed an AI briefing, so the
+1 December wording is superseded (see [Briefing decision](#briefing-decision-4-december)).
 
 Use Aadi for the case and employee-chat route. Document reading requires a
-Coordinator, Grants or Quality Inspector role; briefing generation requires
-Coordinator or Liaison. Do not change permissions to make a demonstration work.
+Coordinator, Grants or Quality Inspector role. Do not change permissions to
+make a demonstration work.
 Sensor sharing was saved and withdrawn successfully on the
 [1 December resident pass](../../reference/research/issue-2601-live-2026-12-01.md);
 the fixture was left withheld.
@@ -185,7 +187,7 @@ Use these results when deciding what to present:
 
 | Feature | Result on this pass | Required action before calling the full route ready |
 | --- | --- | --- |
-| Prioritisation and AI mode switch | Identity blocker resolved: Aadi has 133 assigned open cases. Today's briefing exposes the `How to prepare briefings and draft requests` selector (`Allow AI suggestions` vs `Use rules and templates, without AI`). Suggest my top 5 produced an unreviewed comparison with ZF-2025-0031 second in the draft and fifth in his fixed queue, rank 26; its origin was Written by rules because no active `assistant_releases` record matched | Keep `Allow AI suggestions` selected first, then toggle `Use rules and templates, without AI` to show user-controlled fallback. Provision a matching `priority` release before promising a model-generated priority order; briefing generation is also scoped to Coordinator and Liaison roles in `ai_registry.py`. Role decision (issue 2600): the Programme Manager is not added to `briefing` or `read_document`; use a Coordinator account for those steps. Releases need a named human approver and approval id (OQ-017), see `zava_forward.core.demo_release`. Live 2026-12-01: the four legacy releases (`demo-2600-2026-11-30`) were found already in force and all four tasks reach the model, but the open 2026-11-18 probe suspension quarantined every result until `continuity_publish` honoured the owner override; the fix is deployed on revision `0000271` (image `19914ab7b`). Post-deploy re-check 2026-12-01: Draft application with AI on ZF-2025-0031 returned model-origin text (`standard`, 641 tokens, validated), Read with AI on the `synthetic_safe` fixture returned model-origin text (237 tokens, validated), the briefing stayed on rules for the Programme Manager session (`model output withheld by role visibility check`), and the priority task failed output validation on four of four calls, so the order stays rule-derived (see the [post-deploy note](../../reference/research/issue-2600-live-postdeploy-2026-12-01.md)) |
+| Prioritisation and AI mode switch | Identity blocker resolved: Aadi has 133 assigned open cases. Today's briefing exposes the `How to prepare briefings and draft requests` selector (`Allow AI suggestions` vs `Use rules and templates, without AI`). Suggest my top 5 produced an unreviewed comparison with ZF-2025-0031 second in the draft and fifth in his visible queue, then at fixed position 26 (27 on 4 December); its origin was Written by rules because no active `assistant_releases` record matched | Keep `Allow AI suggestions` selected first, then toggle `Use rules and templates, without AI` to show user-controlled fallback. Provision a matching `priority` release before promising a model-generated priority order. The briefing is not role-gated for a Programme Manager: `store.briefing()` admits every staff role and the `roles` list in `ai_registry.py` only feeds the permission version (issue 2832 research). Role decision (issue 2600): the Programme Manager is not added to `read_document`; use a Coordinator account for that step. Releases need a named human approver and approval id (OQ-017), see `zava_forward.core.demo_release`. Live 2026-12-01: the four legacy releases (`demo-2600-2026-11-30`) were found already in force and all four tasks reach the model, but the open 2026-11-18 probe suspension quarantined every result until `continuity_publish` honoured the owner override; the fix is deployed on revision `0000271` (image `19914ab7b`). Post-deploy re-check 2026-12-01: Draft application with AI on ZF-2025-0031 returned model-origin text (`standard`, 641 tokens, validated), Read with AI on the `synthetic_safe` fixture returned model-origin text (237 tokens, validated), the briefing stayed on rules for the Programme Manager session (`model output withheld by role visibility check`), and the priority task failed output validation on four of four calls, so the order stays rule-derived (see the [post-deploy note](../../reference/research/issue-2600-live-postdeploy-2026-12-01.md)) |
 | Progress | Dashboard loaded for 2026-09-17 to 2026-10-16: 980 synthetic cases, 443 open, 71 stalled, 17 with overdue tasks, 42 closure episodes | Keep the dataset date visible. These figures are generated scenario history, not current company performance |
 | Document reading | On revision `0000233`, HTTP 500 is resolved: Read with AI on `epic113-probe-clean.txt` returned HTTP 200 and enforced the intact-material derivative gate (`The file is stored. It is not sent to AI`) with human review buttons | Upload a synthetic-safe or reviewed-redacted narrative fixture, sign in with a permitted `read_document` role (Coordinator, Grants or Quality Inspector unless PM is added), and register an active `read_document` release before claiming model-origin document extraction |
 | Assistant proposals | Navigation link `#/assistants` is visible on `0000233`, and HTTP logs show 200 responses after 45-58 seconds, but SQL `sql-write-lock-busy` contention trips the 10-second case-panel timeout (`503`) and `ca-cutover-test-demo-agents--0000009` is in standby | Clear the SQL write-lock contention and active proposal releases before promising live proactive case proposals |
@@ -206,6 +208,55 @@ On `0000233`, one priority suggestion, one funding application draft, one
 document-read check and three employee-chat turns ran under Aadi without
 clicking Accept, Use this draft, Edit or Reject.
 
+## Law question entry point (4 December)
+
+Ask the Awaab's Law question from the case page or the My cases home page, with
+skill quality-evidence. Before the 2828 change (issue 2828, merged on main, see
+the [2828 research note](../../reference/research/issue-2828-live-2026-12-04.md))
+neither entry stated the three timescales: the case-page chat retrieved other
+passages and fell back to a rules answer about case blockers, and the home-page
+answer said the sources did not specify the requirements. After it, the model
+gets the regulation passages that hold the timescales, and a held model or a
+rejected draft is answered by quoting the stored provisions (reference rules,
+Model calls: 0), never case-card text.
+
+Status of the live demo: the deployed image (`c0f2f65f3`) holds the 2828 fix.
+On 4 December at 13:02 UTC `make demo-check --with-model-call` ran the question
+six times (3 from the case page, 3 from the home page): 6 of 6 answered in 9 to
+18 s with one model call and a conversation id, and none stated 24 hours (see the
+[2832 research note](../../reference/research/issue-2832-live-2026-12-04.md)).
+Do not promise that the model states the emergency timescale. Keep the reference cue (10 working days from awareness, 5 after the investigation confirms a significant hazard, 24 hours for
+emergencies) on screen and say "I am reading these from the official provision"
+before opening Read saved document.
+
+Cover the wait. Live runs on 4 December took 17 to 50 s (88 s once). SAY while it
+runs: "While this runs: the assistant is reading the saved law store and writing
+records to the audit log before one model call. That is why a cited answer takes
+longer than a chat reply." Provision reads are now batched, so the model call
+dominates.
+
+If the answer is the rules fallback or says the model is held, say so, and open
+Read saved document on `awaabs-law-regulations-2025@v2#0018`. The funding annex
+shown by Read saved document cites the allocation method for other regions;
+SAY: "This is the official funding annex; the cited section is the allocation
+method, so a person still checks eligibility in the Wave 3 guidance." Close the
+dialog before moving to another case.
+
+## Foundry lookup (4 December)
+
+Conversation ids look like `CT-82ac2ffe51314e33`. Since issue 2828 the usage line
+under each chat answer begins `Conversation id: CT-...`, so copy the id from the
+screen. Before the demo: send the question once, copy the id, open Foundry,
+project `zava-forward-agents`, Traces, Conversation view, and search by that id
+(or by its time in UTC and the route `invoke_agent employee-assistant` then
+`invoke_agent quality-evidence`). Open the `chat` span and note duration and
+tokens. The deployed image (`c0f2f65f3`) returned `CT-` ids in the answer receipts on 4
+December; if a screen ever lacks the id, use the time and route. Recorded example, 4
+December 2026 11:28:04 UTC: 22.5 s end to end, 20 spans (10 `reference.read`, 5
+`db.transaction`, 1 `chat` of 4.62 s, 2,876 tokens, status Ok). Keep a screenshot
+labelled with that UTC time as the fallback if live access fails; present it as
+recorded evidence.
+
 ## Presenter setup
 
 Sign in as Aadi Kapoor, Retrofit Programme Manager. Confirm My cases shows
@@ -215,6 +266,11 @@ Survey and assessment tab, ZF-2025-0355's Home sensors tab and the separate
 resident site. Keep a source-linked prepared answer beside its original if
 one exists. Complete initial staff and resident sign-in before sharing.
 The later contractor account change is part of the full story.
+
+Account hygiene: switch accounts before sharing the screen, or use a separate
+browser profile for the demo; the Microsoft account picker lists the demo
+tenant's accounts and the owner's own address. After the contractor beat, sign
+back in as Aadi before any staff-only view.
 
 The homepage is an authored product explanation. Its
 `EXAMPLE-HOME-0412` card and "Workflow only" checkbox are an interactive
@@ -259,6 +315,24 @@ sovereignty stays in the optional appendix.
   recorded evidence rather than the current turn.
 * Put a timer beside the speaker notes. At demo 01:50 hand over to page 27,
   even if a question or failed step has consumed part of the window.
+
+## Briefing decision (4 December)
+
+Decision, issue 2832: the Programme Manager briefing is not restricted to
+rules. `store.briefing()` admits every staff role; the Coordinator and Liaison
+list in `ai_registry.py` feeds the permission version only. The 1 December
+Summary by rules came from the per-answer role visibility check, which holds
+back model text that carries a withheld value. Read the label before speaking.
+
+| Label on screen | Meaning | What to say |
+| --- | --- | --- |
+| Summarised by AI, AI suggestion, not approved | The model wrote the briefing and each statement carries a source line. Rehearsal 4 December: 8 of 443 cases, 1 uncited statement removed, Accept unavailable | SAY: "The model drafted this briefing for the 8 most urgent of 443 cases. One statement had no source, so the system removed it and says so. Accept is switched off while a source is stale or unverified. A person reads it; nothing here changes a case." |
+| Summary by rules, Template draft, not approved | The model was not admitted, timed out or its text was held. Live at 11:50 UTC on 4 December: `model unavailable (HTTPError)` | SAY: "This briefing is written by rules, because the model path is not available right now. It uses the same case facts and sources." |
+
+Do not click Use, Edit or Do not use on either briefing: each is a retained
+review. The baseline check `Programme Manager briefing label follows its
+source` (with `--with-model-call`) fails if the label and source disagree or
+the scope is not programme.
 
 ## Explain the Requested and Built Autonomy
 
@@ -538,9 +612,9 @@ Do not wait for uploading, scanning, inference or trace ingestion on stage.
 
 | Clock | Show | Spoken line |
 | --- | --- | --- |
-| 00:00-00:20 | Use the existing map or list to open ZF-2025-0031. Show no portfolio count or grant amount | SAY: The sponsor asks, "Which homes block 88 a week?" Here's one home in the synthetic programme. The checklist is missing design and consent evidence. Aadi owns the next action. |
+| 00:00-00:20 | Overview, then Waiting 60+ days, then Newcastle upon Tyne, then the numbered marker at 157 to 167 Tebay Drive and Kevin Bell's flat in its list (5 clicks or fewer); if the marker picker is missing, use Show these as a list. Open ZF-2025-0031. Show no portfolio count or grant amount | SAY: The sponsor asks, "Which homes block 88 a week?" Here's one home in the synthetic programme. The checklist is missing design and consent evidence. Aadi owns the next action. |
 | 00:20-00:45 | Show the manual checklist. Do not run Check Documents for Gaps or show its result as successful in this cut | SAY: Aadi asks, "What is missing, and is it mine?" The model and the checklist disagreed in preflight, so I'm using the checklist. Missing consent evidence doesn't mean the resident refused. |
-| 00:45-01:10 | If preflight matched a checked Employee chat answer to a Foundry turn, show that prepared answer and open one cited document. Label recorded evidence with its date. Otherwise open the official Phase 2 source directly. Do not invent a hazard clock for this retrofit case | SAY: Aadi asks, "What does Awaab's Law require for damp and mould?" Here's the official source. Investigate potential significant hazards within ten working days and make safe within five working days of the investigation ending if confirmed. Emergencies have a twenty-four-hour deadline. |
+| 00:45-01:10 | In the Employee chat panel on the home page (My cases) or the case page, skill quality-evidence, ask `What does Awaab's Law require for damp and mould?`; this is the question traced on page 16. Open Read saved document on one cited provision, then the checked Phase 2 source. If the model call is not admitted, show the withheld or rules notice and say so. Keep a reference cue visible, because the live model stated the 10 and 5 working days but not the 24 hours on 4 December: 10 working days from awareness, 5 after investigation confirms a significant hazard, 24 hours for emergencies. Do not invent a hazard clock for this retrofit case. Runs took 17 to 50 s end to end on 4 December (88 s once; the model call dominates), so start the SAY line as soon as the question is sent. Retrieval differs by entry point; see [Law question entry point](#law-question-entry-point-4-december) | SAY: Aadi asks, "What does Awaab's Law require for damp and mould?" Here's the official source. Investigate potential significant hazards within ten working days and make safe within five working days of the investigation ending if confirmed. Emergencies have a twenty-four-hour deadline. |
 | 01:10-01:25 | Show the pre-opened matching Foundry receipt only if verified. Otherwise go straight back to the case. No portal search on stage | SAY: Quality and Finance ask, "Is the evidence good enough?" A person decides. In our baseline runs, zero to three of six answers passed all seven checks. |
 | 01:25-01:50 | Return to ZF-2025-0031. Show the owner and evidence, then point to the recorded deadline or say it hasn't been set | SAY: Aadi owns the next step: check the design and consent evidence. This home only counts once it passes quality checks and is handed back to the resident. |
 
@@ -690,8 +764,8 @@ Do not spend the question reserve waiting for inference or signing in.
 Action: open My cases as Aadi Kapoor and confirm 133 assigned open cases.
 Keep Sort by set to Most urgent first. Point to ZF-2025-0148 and ZF-2025-0331
 and read their first two queue reasons. These are first and second in Aadi's
-queue but retain fixed ranks 4 and 5. ZF-2025-0031 is fifth, fixed rank 26,
-so the main walkthrough follows a home already in his visible work list.
+queue but retain fixed ranks 4 and 7 (checked 4 December 2026). ZF-2025-0031 is fifth, fixed rank 27
+(checked 4 December 2026; it was 26 on 1 December), so the main walkthrough follows a home already in his visible work list.
 The [All cases](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/all)
 view is an optional 443-case portfolio comparison, not his personal workload.
 Open Queue definitions, then show
@@ -706,32 +780,40 @@ dropdown (`#wf-mode`). Show its two options:
   and draft requests to rules and templates immediately without calling a model,
   while keeping all ordinary case work available).
 
-Keep `Allow AI suggestions` selected so AI-enabled paths can run, and note
-that for a Programme Manager the portfolio briefing itself stays `Summary by rules`
-(`briefing` generation is scoped to Coordinator and Liaison roles). Then move to
+Keep `Allow AI suggestions` selected so AI-enabled paths can run. The
+Programme Manager briefing is generated by the model when the model path is
+admitted and its text passes the output checks; otherwise it stays
+`Summary by rules`. Either is correct, so read the label before speaking (see
+[Briefing decision](#briefing-decision-4-december)). Then move to
 Which cases first? A second opinion. Use the preflighted comparison; choose
 Suggest my top 5 once only if no comparison exists and the request is admitted.
-On Aadi's checked run:
+On the stored comparison (checked 4 December 2026, created 1 December):
 
-* Rule-based order: ZF-2025-0148, ZF-2025-0331, ZF-2025-0150,
-  ZF-2025-0151, ZF-2025-0031.
-* Suggestion: ZF-2025-0331, ZF-2025-0031, ZF-2025-0032,
-  ZF-2025-0148, ZF-2025-0150. Four of five matched the rule-based set.
-* Origin: Written by rules: Release admission denied: no approved release
-  matches (approved, unexpired release record). The panel's AI suggestion
-  heading does not establish model origin. This is the observed task-specific
-  admission result, not a finding that all synthetic AI lacks owner approval.
+* Rule-based order: ZF-2025-0148 Malcolm Lamb (fixed rank 4), ZF-2025-0331
+  Wendy Robson (7), ZF-2025-0150 Linda Fenwick (5), ZF-2025-0151 Hazel Hunter
+  (6) and ZF-2025-0031 Kevin Bell (27).
+* Suggestion: ZF-2025-0331 (Wendy Robson, 7), ZF-2025-0031 (Kevin Bell, 27),
+  ZF-2025-0032 (Jack Armstrong, 28), ZF-2025-0148 (Malcolm Lamb, 4),
+  ZF-2025-0150 (Linda Fenwick, 5). Four of five match the rule-based top 5.
+* Origin: Written by rules: model output failed validation. Unverified. The
+  recorded validation code is `no_cited_items`: the model's reasons carried no
+  citation that resolves to a case source line, so the system dropped the
+  output and showed the rules order instead. The panel's AI suggestion
+  heading does not establish model origin.
 
 Point to Kevin in both columns: second in this rules-written draft, still
-fifth in the personal fixed queue, rank 26. Read only the permitted reasons.
+rank 27 in the fixed queue. Read only the permitted reasons.
 Do not Accept/Edit/Reject merely for the demo: reviews are retained. No case
 was reassigned to make this comparison possible.
 
-Say: "I can see the urgent work and why it is here. These first two homes have
-an open safety issue and need extra support. The fixed policy gives the queue
-its order. Here is a different proposed order to review. This run says it
-was written by rules because the model task was not admitted. It has not
-changed my queue or replaced the safety response."
+Say: "I can see the urgent work and why it is here. The fixed policy gives the
+queue its order. Here is a second opinion to review. The model tried to write
+it, but its answer carried no citation I could check, so the system threw it
+away and showed the rules order, marked Unverified. That is the control
+working: nothing unchecked reaches my queue."
+
+Say, if the model-written suggestion appears instead: "This suggestion is
+written by AI, not approved, and every reason cites a case line I can check."
 
 Fallback: show the rules queue and the absent/unavailable recommendation.
 Do not call the queue AI-generated. The ordinary human safety route stays
@@ -940,8 +1022,11 @@ Action: announce a switch to the quality example, then open
 [ZF-2025-0355, Home sensors](https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io/app#/case/ZF-2025-0355?tab=sensors)
 as Quality Inspector or Retrofit Programme Manager. Show the latest values,
 observation time and source, the temperature/humidity chart and its twelve-row
-table. Read Reading out of date, the quality-team owner and ordinary-quality-check
-next action if that alert still exists. Do not wait for a new reading.
+table. ZF-2025-0355 has a fresh reading and no alert (checked 4 December,
+latest 11:45 UTC), so show the latest value, its age and the chart. Read
+Reading out of date, the quality-team owner and ordinary-quality-check next
+action only as the fallback if the reading has gone stale. Do not wait for a
+new reading.
 
 Say: "This is a different home, now at quality check. The readings give the
 employee more evidence to investigate, but their age and origin matter. These
@@ -997,6 +1082,18 @@ it up. Sharing sensor data is optional. Using their case for an AI summary
 needs a separate explicit choice, and chat asks for its own permission.
 None of those choices agrees to the works. Phone, letters and officer help
 remain available."
+
+Sensor sharing decision (issue 2832, option b): readings for ZF-2025-0029 are
+not stored while sharing is off ("New readings are not stored for your home"),
+so the home's history is old when sharing is switched on. On 4 December the
+staff view showed a "Reading out of date" alert straight after the save, 22
+hours after the newest reading. Option (a), keep generating readings while
+consent is off and hide them, would store data the resident declined to share,
+so it is not used. Say, when the staff view shows the old reading or alert:
+"Readings appear immediately; this home's history is old because readings are
+not stored while sharing is off. That is the control working." Revert sharing
+to unchecked after every rehearsal; the baseline requires it unchecked and the
+staff view must read consent withheld with no readings.
 
 The checked resident history had 48 stored readings, latest 24 November at
 17:45 UK time; the forecast was withheld because it was over 24 hours old.
@@ -1204,6 +1301,29 @@ The dated result of the first full cycle is in the
 [baseline report](baseline-fix-2026-12-03.md).
 
 ## Live Preflight
+
+### 09:00 UTC pre-flight on 14 December 2026
+
+Run these five steps in order and record Pass, Fail, Blocked or Not run with
+the UTC time. Panel starts at 09:30 UTC.
+
+1. `make demo-check --with-model-call` passes, including the Awaab's Law model
+   answer with all three timescales cited from the scripted entry point (the
+   home page chat), and at least 20 calls left in the meter window. The check
+   does not yet read the meter or ask the question (open item); until it does,
+   ask the question once on the home page and read the answer by eye.
+2. Foundry lists today's conversations for the presenting account, and the
+   conversation from step 1 can be found by time and route (see
+   [Foundry lookup](#foundry-lookup-4-december)). The Log Analytics Reader
+   role assignment for that account is a prepared, unapplied change request in
+   the [rehearsal report](rehearsal-fix-2026-12-04.md); the owner applies it.
+3. The gap check on ZF-2025-0031 returns the baseline pattern: EPC and Survey
+   likely present, Design and Consent likely missing, one model call.
+4. ZF-2025-0029 sharing is unchecked and the staff view reads consent
+   withheld with no readings and no Reading out of date alert.
+5. ZF-2025-0355 has a reading under 15 minutes old (the baseline check
+   `reading within 900 seconds`). If it is stale, wait one simulator cycle;
+   never write readings by hand.
 
 Record Pass, Fail, Blocked or Not run with the actual time, source/image,
 operator, route and safe evidence reference. A written checklist is not a pass.

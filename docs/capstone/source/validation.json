@@ -559,8 +559,8 @@
     "verification": "PDF syntax check passed. All 66 pages matched the native export pixel for pixel at 144 dpi in PyMuPDF. Extracted text, page content streams, outline, 121 internal links, and metadata were unchanged."
   },
   "pitch": {
-    "runbook_sha256": "4a87e97a05e1979a7596828e917123b252a485f7197767f51538b32753116322",
-    "script_sha256": "98ccd39efd614e52192687af142ccc2d13d1cf0404c8717deaefc3dafaf12129",
+    "runbook_sha256": "24bf9a00a6580e5dc4041cc853dddf25afd9df46b0b087e4d7f2da157540a79f",
+    "script_sha256": "6a7fa7b567c15c08ee1a6f364d6918169f7281f6ab783a9affc62f0799761165",
     "question_bank_sha256": "b771e06f896632385e495de6ac2df597046eb5216ca7f38d6f8002afa63b88a1",
     "route_name": "Pitch",
     "physical_pages": [
