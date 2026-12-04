@@ -2050,6 +2050,7 @@ or infra acceptance claimed.
 | [Issue 2736 live verification of revision 0000320](./research/issue-2736-live-verify8-2026-12-03.md) | Alert 503 gone as the test user, chat, briefing and span checks, assistant GET routes read without the write lock, per-criterion table |
 | [Issue 2736 withhold diagnostic and typed citation metadata](./research/issue-2736-withhold-diag-2026-12-03.md) | Live SG-005 probe on revision 0000321, content-free withhold diagnostic, typed reference block on citations, per-criterion table |
 | [Issue 2736 isolation gate collision on an ordinary upload reason](./research/issue-2736-isolation-reason-2026-12-03.md) | Live regression on 0000322/0000323, colliding value `review`, narrow gate fix, per-criterion table |
+| [Issue 2736 live proof on revision 0000346](./research/2026-12-04-issue-2736-live-r346.md) | Model path proven, safety-questions routing fix, per-criterion table |
 | [Issue 2767 live proof and multi-replica defect](./research/issue-2767-live-2026-12-03-r2.md) | Live seed of Aadi Kapoor's cases (670 cases, 40% gaps), live automatic analysis, the multi-replica interrupted defect fixed locally, per-criterion table |
 | [Issue 2773 evaluation regression and live re-run](./research/2026-12-03-issue-2773-eval-regression.md) | Why the last three evaluations scored below the 21/30 run and seven live re-runs |
 | [Issue 2773 live re-run on revision 0000327](./research/2026-12-03-issue-2773-live-r2.md) | Two further live evaluations, remaining isolation withholds, provenance label fix, per-criterion table |

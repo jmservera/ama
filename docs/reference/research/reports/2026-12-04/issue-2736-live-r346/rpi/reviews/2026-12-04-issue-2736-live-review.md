@@ -1,0 +1,2 @@
+# Review (one pass, 2026-12-04)
+Execution: done. Outcome: conformant for the delivered scope. Diff is one regex alternative plus one test string and documentation; gates untouched; tests pass. Routed follow-ups: rebuild and redeploy the API image, then re-run the safety-questions probe on 0148, 0331, 0741 (live proof of the fix); mypy errors in telemetry.py and device_provision.py are environmental and out of scope.

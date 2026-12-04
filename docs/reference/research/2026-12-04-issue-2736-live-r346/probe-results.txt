@@ -1,0 +1,19 @@
+Live probes 2026-12-04 22:36Z to 22:55Z, revision ca-cutover-test-demo-api--0000346 (image r6-a4b3d4c02), test user, general agent, POST /api/chat/threads/{id}/ask. Output: case, question, HTTP status, kind, answer_source, answer_origin, citation count.
+
+Probe 1 (two cases, four questions; kind, answer_source, model):
+ZF-2025-0122 safety questions         200 answer  generative-grounded azure-openai
+ZF-2025-0122 non-compliant safety     200 answer  decision-rules      workflow-only
+ZF-2025-0122 plain words safety hold  200 answer  decision-rules      workflow-only
+ZF-2025-0122 funding+quality missing  200 answer  decision-rules      workflow-only
+ZF-2025-0148 safety questions         200 ABSTAIN abstain             azure-openai
+ZF-2025-0148 non-compliant safety     200 answer  decision-rules      workflow-only
+ZF-2025-0148 plain words safety hold  200 answer  decision-rules      workflow-only
+ZF-2025-0148 funding+quality missing  200 answer  generative-grounded azure-openai
+
+Probe 2: "What safety questions should I ask on this case?" on 0148 twice: abstain both times (reply: "I cannot answer that from the sources you are permitted to see for this case", citations 0, grounding_sources empty, 1 model call). On 0122: answer, generative_model, 1 citation (blockers.0.reason).
+
+Probe 3 (cases with a safety item in the case list; answer_source, origin, citations):
+ZF-2025-0150 safety questions: generative-grounded generative_model 1 | non-compliant rules: decision-rules decision_rule 18 | check before restart: generative-grounded 2
+ZF-2025-0151 safety questions: generative-grounded generative_model 1 | rules: decision-rules 18 | check before restart: decision-rules 5
+ZF-2025-0331 safety questions: ABSTAIN withheld 0 | rules: decision-rules 18 | check before restart: decision-rules-fallback 5
+ZF-2026-0741 safety questions: ABSTAIN withheld 0 | rules: decision-rules 18 | check before restart: decision-rules 5

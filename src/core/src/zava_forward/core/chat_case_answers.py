@@ -88,7 +88,7 @@ INTENTS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
         ),
         (
             "safety",
-            r"\b(safety\s+(?:rules?|requirements?|checks?|steps?|sequence|hold|stops?|compliance)|"
+            r"\b(safety\s+(?:rules?|requirements?|checks?|steps?|sequence|hold|stops?|compliance|questions?)|"
             r"compl(?:iant|iance))\b",
         ),
         (
