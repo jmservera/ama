@@ -16654,3 +16654,8 @@ the dated findings already recorded in this log.
 
 * Added [issue 2769 evidence note](./research/2026-12-04-issue-2769-case-tab-text-evidence.md): word counts per case tab on the live demo, the folded record details change, and unproven items.
 * Updated the index.
+
+## [2026-12-04] add | Issue 2786 evening rerun and image-tag check fix
+
+* Added [issue-2786-live-2026-12-04-r2.md](./research/issue-2786-live-2026-12-04-r2.md): live check and reset dry run on API revision 0000346, the preflight tag pattern now accepts the `r<N>-<hash>` image tag, a per-criterion table, and the open build-commit FAIL (image rebuilt without `ZF_BUILD_COMMIT`).
+* Added an evening section to the [baseline cycle report](../capstone/demo/baseline-cycle-2026-12-04.md) and updated the index.

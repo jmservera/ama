@@ -35,3 +35,7 @@ The consent window differs from the 2026-12-21 read of 3 December, so another ch
 ## Not touched
 
 Roles, network, spend, model allowances, release limits, telemetry and ledger history. The throwaway job `job-tmp-2786` was deleted. No other Azure resource was created or changed.
+
+## Evening rerun, 22:28 UTC
+
+API revision `0000346` (image tag `r6-a4b3d4c02`) replaced `0000332`. The check found 53 PASS, 1 FAIL, 6 BLOCKED, 2 NOT RUN; the FAIL was the preflight tool rejecting the `r6-` tag prefix, fixed in `tools/demo_preflight.py`. After the fix: 54 PASS, 1 FAIL, 5 BLOCKED, 2 NOT RUN. The remaining FAIL is the build commit, which reads unknown because the image was built without `ZF_BUILD_COMMIT`; a rebuild and roll clears it. The reset dry run found no action. Details: [evening note](../../reference/research/issue-2786-live-2026-12-04-r2.md).
