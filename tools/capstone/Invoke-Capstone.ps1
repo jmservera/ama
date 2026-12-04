@@ -98,7 +98,7 @@ function Assert-DeckDefinition {
     $Insertion = $Definition.insertion
     $Count = 55
     if ($Definition.schema_version -eq 3) { $Count = $Definition.slides.Count }
-    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62, 64, 65)) { throw 'Only the declared 56, 62, 64 or 65 slide manifests are supported' }
+    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62, 64, 65, 66)) { throw 'Unsupported slide manifest count' }
     if ($Definition.schema_version -notin @(2, 3) -or $Definition.slide_count -ne $Count -or
         $Definition.slides.Count -ne $Count -or (@($Definition.slides.number) -join ',') -cne ((1..$Count) -join ',') -or
         $Insertion.after_baseline_slide -ne 12 -or $Insertion.template_slide -ne 12 -or
@@ -146,6 +146,11 @@ function Assert-DeckDefinition {
         }
         if ($Part -eq 56 -and ($Slide.code -cne 'B28' -or $Slide.layout -cne 'native' -or $Slide.images)) {
             throw 'Only the declared native Tokenomics appendix is supported'
+        }
+        if ($Part -eq 66 -and ($Slide.code -cne 'QA' -or $Slide.number -ne 34 -or
+            $Definition.slides[32].code -cne 'S20' -or $Definition.slides[34].code -cne 'QX' -or
+            $Slide.layout -cne 'native' -or $Template -ne 54 -or $Slide.images)) {
+            throw 'The thank-you slide must sit between additional content and the question index'
         }
     }
     if ($Definition.schema_version -eq 3) {
@@ -253,7 +258,7 @@ function Update-AudienceCopy {
         $Value = $Value -replace '^ACT 1 \u00b7 THE FORECAST', 'ACT 1 · THE OBJECTIVE'
         $Value = $Value -replace '^Forecast: every Zava home at EPC C by April 2030\.?', 'Objective: every Zava home at EPC C by April 2030.'
         $Value = $Value -replace '^FORECAST\s*$', 'TARGET'
-        $Value = $Value -replace '^Forecast \u00b7 EHS 2024-25 .*$', "Zava's objective, standard proposed. Forecast: 15,600 homes. EHS 2024-25 · SRS MEES · Warm Homes SHF 3 · see notes"
+        $Value = $Value -replace '^Forecast \u00b7 EHS 2024-25 .*$', "Zava's planning objective. Final EPC policy, not yet in force. Workload forecast: 15,600 homes."
         $Value = $Value -replace '^Forecast: 15,600 homes; assumed workload \+ secondary price', 'Workload forecast: 15,600 homes below EPC C; assumed price'
         if ($HadUsd -and $Value -match '^(?:Sources?\b|E\d+:|Forecast:)') {
             $Value = 'Historical scenario; GBP at USD 1.3028/GBP, 1 Dec 2026. Assumptions in notes.'
@@ -1295,7 +1300,7 @@ function Export-PitchMaterials {
                     "Candidate SHA-256: ``$($Report.candidate_sha256)``. No performed rehearsal or current live acceptance is claimed.", ''
                     '## Audience and decision', ''
                     'Lead with the legal trigger and money at stake, show who the product serves, compare options, then design, evidence and a recommendation, demonstrate the owned next action, and close on risks, cost and the decision.'
-                    'Ask for the same-home pilot. The proposed scope, duration, GBP cost, threshold and date are an example for the panel to confirm or change.', ''
+                    'Ask for two groups using the same workflow, one with AI and one without. The proposed scope, duration, GBP cost, threshold and date are for the panel to confirm or change.', ''
                     '## Timed speaking script', ''
                 )
                 $Runbook = [IO.File]::ReadAllText((Resolve-LocalInput $RepoRoot $Route.demo_source)).Replace("`r", '')
@@ -1333,7 +1338,10 @@ function Export-PitchMaterials {
                     $Elapsed += [int]$Route.buffer_seconds
                 }
                 if ($Elapsed -ne $Prepared) { throw 'Generated script timing differs from the route' }
-                $Lines += @("### $PreparedClock-$SlotClock | questions and discussion", '', 'Let the question finish. Restate the concern, answer directly, then open one appendix or identify the missing evidence and its owner. Do not repeat the pitch.', '', '## Delivery cues', '', '* Stand still for the opening and final decision; look at the room rather than the screen.', '* In the demo, point to the evidence and next owner. Stop moving the cursor while speaking.', '* Slow down for costs and denominators. An unknown accepted-outcome count is a result to disclose, not a number to fill in.', '* Use one gesture along the architecture path. Answer a deeper question from the mechanism and its failure route.', '* Keep the resident choice and independent safety service explicit; dress for the executive setting without distracting from the product.', '', '## Embedded demo runbook', '')
+                $Lines += @("### $PreparedClock-$SlotClock | questions and discussion", '')
+                $ThankYou = $Definition.slides | Where-Object code -CEQ 'QA'
+                if ($ThankYou) { $Lines += @("ACTION: Jump to page $($ThankYou.number) for questions. The question index is page $Index.", '') }
+                $Lines += @('Let the question finish. Restate the concern, answer directly, then open one appendix or identify the missing evidence and its owner. Do not repeat the pitch.', '', '## Delivery cues', '', '* Stand still for the opening and final decision; look at the room rather than the screen.', '* In the demo, point to the evidence and next owner. Stop moving the cursor while speaking.', '* Slow down for costs and denominators. An unknown accepted-outcome count is a result to disclose, not a number to fill in.', '* Use one gesture along the architecture path. Answer a deeper question from the mechanism and its failure route.', '* Keep the resident choice and independent safety service explicit; dress for the executive setting without distracting from the product.', '', '## Embedded demo runbook', '')
                 $Lines += @($Runbook.TrimEnd(), '', '## Q&A preparation', '', 'Let the challenge finish. Restate it before answering; distinguish known evidence from assumptions. If evidence is missing, name the check and accountable role.', '')
                 foreach ($Question in $Route.qa_prep) {
                     $Lines += @("### $($Question.question)", '', "SAY: $($Question.answer)", '', "REFERENCE: $($Question.reference)", '')

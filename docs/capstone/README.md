@@ -17,8 +17,9 @@ one page on the argument, the pages, where to find more depth and what is not
 proven yet.
 
 Open the presentation and press F5 on page 1. The deck is in speaking order:
-pages 1 to 30 are the pitch, pages 31 to 33 are additional content, page 34 is
-the question index and pages 35 to 65 are the appendix. The pitch runs in five
+pages 1 to 30 are the pitch, and pages 31 to 33 are additional content. Jump
+to page 34 (Thank you / Q&A) after the close. The question index is on page
+35 and the appendix starts on page 36. The pitch runs in five
 blocks for a 40-minute interview that includes the questions.
 
 | Block | Pages | Planned |
@@ -27,7 +28,7 @@ blocks for a 40-minute interview that includes the questions.
 | Options, architecture, trade-offs, evidence and the recommendation | 7 to 25 | 13:35 |
 | Demo | 26 and the live demo | 2:00 |
 | Risks, limitations, cost and the close | 27 to 30 | 3:00 |
-| Questions and discussion | 31 onwards, as needed | 18:00 |
+| Questions and discussion | 34, then 35 onwards as needed | 18:00 |
 
 Planned content ends at 21:30 and a 0:30 buffer follows. Mervyn's panel
 guidance (received 3 December) says the interview includes the questions, so
@@ -36,13 +37,13 @@ The 60-minute calendar block is not a confirmed speaking slot.
 
 ### This version in detail
 
-The full 65-page deck and PDF are the source-backed package. Nine pages were
-added, so pages moved and the question index on page 34 carries the numbers:
+The full 66-page deck and PDF are the source-backed package. The question
+index on page 35 carries the current numbers. The deck includes:
 who we built for, with Aadi Kapoor's portrait and icons (page 6), a chip-free
 options copy (page 7), one question end to end (page 16), how the answers are
 measured (page 23), what it costs by service for the pilot and for production
 (page 28), a chip-free value copy (page 29), and at the end a resilience table
-(page 63), a how-it-was-built page (page 64) and the evaluation runs (page 65).
+(page 64), a how-it-was-built page (page 65) and the evaluation runs (page 66).
 Pages 4 and 5 call the EPC C aim an objective and keep "forecast" for the
 15,600-home workload. Model names follow the deployed models. The pitch is not a
 custom show; "Discovery and UK sovereignty" is the only one, and it takes six
@@ -56,14 +57,17 @@ the refreshed 1 December repository snapshot. Page 15 explains the five
 business responsibilities, channels and task specialists, with rules,
 Decision 1.1 and generative models separated. Both demo cuts use Foundry
 briefly as a receipt, then finish back on the home's owner, evidence and
-next-action deadline. The blocked-grant headline is conditional on a verified
-read model; otherwise use the count-free route. No aggregate has been invented.
+next-action deadline. the blocked-grant headline is conditional on a verified
+read model. For 4 December, use the map or list without a portfolio count or
+grant amount, and show the manual checklist. The
+[live check](../reference/research/issue-2781-live-2026-12-04.md) found that the
+model and checklist disagreed about the missing documents.
 
 | Work | Current material |
 | --- | --- |
 | Orient a reader, such as a panellist | [Panel orientation](./pitch/panel-orientation.md): argument, pitch blocks, depth by topic, what is built and what is not |
 | Present or review | [PowerPoint](./deck/zava-forward.pptx) and [matching PDF](./deck/zava-forward.pdf) |
-| Edit and rebuild | [Source guide](./source/README.md), [65-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
+| Edit and rebuild | [Source guide](./source/README.md), [66-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
 | Find image inputs and provenance | [Asset catalog](./source/assets/catalog.json), [retained media](./source/assets/media/) and [official Fabric/Power BI sources](./source/assets/official/README.md) |
 | Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) |
 | Prepare the demo | [Employee-led demo script](./demo/runbook.md): portfolio-to-home wow prerequisite, count-free fallback, brief AI/rules receipt and return to the owned action. Use the 1:50 panel cut or separately confirmed twelve-minute extended route; injection and resident role-play remain conditional |
@@ -152,11 +156,11 @@ for the editing contract and [compact validation receipt](./source/validation.js
 for the current delivery identity.
 
 On Linux, use the [explicit preview route](./source/README.md#linux-preview)
-after Build. It renders all slides with LibreOffice and restores the 111 PDF
+after Build. It renders all slides with LibreOffice and restores PDF
 slide jumps from the actual PPTX. This is not native Windows PowerPoint
 validation. The earlier illustrated refresh and its sources remain in history.
 The current revision replaces page 31 with the dated legal explanation and
-keeps the resident map on page 12 and pain/gain canvas on page 44. Fixed
+keeps the resident map on page 12 and pain/gain canvas in the appendix. Fixed
 question-index destinations are unchanged.
 
 ## Rubric Inputs
