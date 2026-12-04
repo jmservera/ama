@@ -24,6 +24,9 @@ LAW_QUERY_TERMS = (
     "investigate significant hazard emergency hazard working days 24 hours safety work"
 )
 TIMESCALE = re.compile(r"\b\d+\s+(?:working\s+)?(?:days?|hours?)\b", re.I)
+# The timescales every Awaab's Law requirements answer must state (emergency, investigation,
+# safety work), whenever the supplied provisions give them.
+LAW_REQUIRED = ("24 hours", "10 working days", "5 working days")
 _LAW_NAME = re.compile(r"awaab|hazards? in social housing|damp\s+(?:and|&)\s+mou?ld", re.I)
 _LAW_ASK = re.compile(
     r"\b(?:requires?|required|requirements?|timescales?|time\s*frames?|deadlines?|how\s+long|"
@@ -134,6 +137,21 @@ def law_requirements_question(question: str) -> bool:
 
 def timescale_markers(text: str) -> set[str]:
     return {re.sub(r"\s+", " ", m.group(0).lower()) for m in TIMESCALE.finditer(text)}
+
+
+def law_timescales_stated(bundle: Mapping[str, Any]) -> list[str]:
+    """The required timescales that the bundle's Awaab's Law provisions state."""
+    found: set[str] = set()
+    for source in bundle.get("sources", []):
+        if str(source.get("source_id", "")).startswith("awaabs-law"):
+            found |= timescale_markers(str(source.get("text", "")))
+    return [t for t in LAW_REQUIRED if t in found]
+
+
+def missing_law_timescales(answer: str, bundle: Mapping[str, Any]) -> list[str]:
+    """Required timescales the bundle states but the answer leaves out."""
+    present = timescale_markers(answer)
+    return [t for t in law_timescales_stated(bundle) if t not in present]
 
 
 def excerpt_window(text: str, width: int) -> str:

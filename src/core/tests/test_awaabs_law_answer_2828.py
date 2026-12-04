@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from regulatory_fixture import Fixture
-from zava_forward.core import chat_panel, telemetry
+from zava_forward.core import chat_panel, gap_check, telemetry
 from zava_forward.core.chat_panel import ChatPanel, ModelUnavailable
 from zava_forward.core.law_answer import law_rules_answer
 from zava_forward.core.reference_grounding import (
@@ -120,6 +120,65 @@ class AwaabsLawAnswerTests(unittest.TestCase):
         self.assertEqual(reply["consumption"]["model_calls"], 1)
         self.assertEqual(reply["answer_origin"], "generative_model")
         self.assertTrue(reply["consumption"]["thread_id"].startswith("CT-"))
+
+    def test_passing_draft_that_omits_a_stated_timescale_is_replaced(self) -> None:
+        bundle = self.f.references("quality-evidence", QUESTION)
+        cites = [f"reference/{s['id']}" for s in bundle["sources"]]
+        draft = {
+            "answer": "Significant hazards need investigation within 10 working days, then "
+            "safety work within 5 working days.",
+            "citations": cites,
+            "basis": "reference",
+            "record_scope": "workflow/visibility",
+            "reference_scope": "reference/status",
+            "handoff": {
+                "text": "Ask a named legal, compliance or professional owner to review it.",
+                "citations": ["reference/status"],
+            },
+        }
+        for case_id in ("ZF-1", None):
+            with self.subTest(case_id=case_id):
+                reply = self.ask(lambda *_: json.dumps(draft), case_id)
+                self.assertEqual(reply["kind"], "answer", reply)
+                for phrase in ("24 hours", "10 working days", "5 working days"):
+                    self.assertIn(phrase, reply["reply"])
+                self.assertEqual(reply["answer_origin"], "decision_rule")
+
+    def test_prompt_names_the_stated_timescales(self) -> None:
+        bundle = self.f.references("quality-evidence", QUESTION)
+        hint = chat_panel.law_instruction(bundle)
+        self.assertIn("24 hours, 10 working days, 5 working days", hint)
+        self.assertEqual(chat_panel.law_instruction(None), chat_panel.LAW_INSTRUCTION)
+
+    def test_rules_answer_covers_required_timescales_before_filling(self) -> None:
+        filler = "\n".join(
+            f"* Filler duty {n} must be done within {n + 20} working days." for n in range(8)
+        )
+        bundle = {
+            "sources": [
+                {
+                    "id": "awaabs-law-x@v1#0001",
+                    "source_id": "awaabs-law-x",
+                    "title": "T",
+                    "provision": "P",
+                    "text": filler
+                    + "\n* Emergency work must be done within 24 hours of becoming aware."
+                    + "\n* Investigate within 10 working days of becoming aware of it."
+                    + "\n* Undertake safety work within 5 working days of the investigation.",
+                }
+            ]
+        }
+        result = law_rules_answer(bundle)
+        assert result is not None
+        for phrase in ("24 hours", "10 working days", "5 working days"):
+            self.assertIn(phrase, result[0])
+
+    def test_gap_questions_address_the_document_set(self) -> None:
+        for kind, question in gap_check.ITEMS.items():
+            with self.subTest(kind=kind):
+                self.assertNotIn("this document", question.lower())
+                self.assertIn("any", question.lower())
+        self.assertEqual((gap_check.PRESENT_AT, gap_check.MISSING_AT), (0.8, 0.2))
 
     def test_reference_rules_origin_counts_as_a_rule_answer(self) -> None:
         self.assertIn("reference-rules", telemetry._DECISION_RULE)
