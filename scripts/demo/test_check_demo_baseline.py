@@ -266,6 +266,81 @@ class SensorTests(unittest.TestCase):
         self.assertEqual(cdb.check_sensors(self.items(11, 9), ok, ok)[0].status, cdb.FAIL)
 
 
+def good_priority() -> dict:
+    ranks = {
+        "ZF-2025-0331": 7,
+        "ZF-2025-0031": 27,
+        "ZF-2025-0032": 28,
+        "ZF-2025-0148": 4,
+        "ZF-2025-0150": 5,
+    }
+    return {
+        "source": "template",
+        "validated": False,
+        "validation_failure": "no_cited_items",
+        "items": [{"case_id": k, "rank": v} for k, v in ranks.items()],
+    }
+
+
+class RehearsalFixTests(unittest.TestCase):
+    """Issue 2832: briefing, second opinion, sensor wording and runbook match the build."""
+
+    def test_second_opinion_matches_rehearsal_order_and_ranks(self) -> None:
+        self.assertEqual(set(statuses(cdb.check_second_opinion(good_priority()))), {cdb.PASS})
+
+    def test_old_rank_26_and_missing_failure_code_fail(self) -> None:
+        rec = good_priority()
+        rec["items"][1]["rank"] = 26
+        self.assertEqual(statuses(cdb.check_second_opinion(rec)), [cdb.FAIL, cdb.PASS])
+        rec = good_priority()
+        del rec["validation_failure"]
+        self.assertEqual(statuses(cdb.check_second_opinion(rec)), [cdb.PASS, cdb.FAIL])
+
+    def test_model_written_second_opinion_needs_no_failure_code(self) -> None:
+        rec = good_priority()
+        rec.update(source="ai", validated=True)
+        del rec["validation_failure"]
+        self.assertEqual(set(statuses(cdb.check_second_opinion(rec))), {cdb.PASS})
+
+    def test_briefing_label_must_follow_source(self) -> None:
+        ai = {
+            "source": "ai",
+            "label": "AI suggestion, not approved. Unverified",
+            "scope": "programme",
+        }
+        rules = {"source": "template", "label": "Summary by rules", "scope": "programme"}
+        self.assertEqual(set(statuses(cdb.check_briefing(ai))), {cdb.PASS})
+        self.assertEqual(set(statuses(cdb.check_briefing(rules))), {cdb.PASS})
+        wrong = dict(rules, label="AI suggestion, not approved")
+        self.assertEqual(statuses(cdb.check_briefing(wrong)), [cdb.FAIL])
+        self.assertEqual(statuses(cdb.check_briefing(dict(ai, scope="assigned"))), [cdb.FAIL])
+
+    def test_withheld_home_must_show_withheld_alert_not_stale_alert(self) -> None:
+        base = {
+            "state": "consent-withheld",
+            "readings": [],
+        }
+        self.assertEqual(set(statuses(cdb.check_resident_home(base))) - {cdb.BLOCKED}, {cdb.PASS})
+        stale = dict(base, state="ok", freshness="stale")
+        self.assertIn(cdb.FAIL, statuses(cdb.check_resident_home(stale)))
+
+    def test_quality_home_must_be_fresh(self) -> None:
+        ok = {"state": "ok", "freshness": "fresh", "readings": [1], "latest": {}}
+        stale = dict(ok, freshness="stale")
+        rows = SensorTests().items(10, 10)
+        self.assertEqual(cdb.check_sensors(rows, ok, ok)[-1].status, cdb.PASS)
+        self.assertEqual(cdb.check_sensors(rows, ok, stale)[-1].status, cdb.FAIL)
+
+    def test_docs_check_fails_on_old_rank_and_passes_on_current_text(self) -> None:
+        good = "rank 27\nSummarised by AI\nnot stored while sharing is off\n## 09:00 UTC pre-flight"
+        self.assertEqual(
+            set(statuses(cdb.check_docs({"runbook": good, "script": good}))), {cdb.PASS}
+        )
+        bad = good.replace("rank 27", "rank 26")
+        self.assertIn(cdb.FAIL, statuses(cdb.check_docs({"runbook": bad, "script": good})))
+        self.assertIn(cdb.FAIL, statuses(cdb.check_docs({"runbook": good, "script": bad})))
+
+
 class OutcomeTests(unittest.TestCase):
     def test_exit_code_ignores_optional_blocked_only(self) -> None:
         optional = cdb.Check("AI", "model call", cdb.NOT_RUN, "", required=False)
@@ -279,7 +354,7 @@ class OutcomeTests(unittest.TestCase):
 
         checks = cdb.collect(get, NOW)
         self.assertTrue(checks)
-        self.assertEqual(set(statuses(checks)), {cdb.BLOCKED})
+        self.assertEqual(set(statuses(checks)) - {cdb.NOT_RUN}, {cdb.BLOCKED})
 
     def test_release_expiry_bound_and_warning(self) -> None:
         tasks = {"registered_tasks": [{"release": {"version": "demo-2600-2026-11-30"}}]}
@@ -398,6 +473,57 @@ class LawAnswerTests(unittest.TestCase):
             raise AssertionError("asked without the flag")
 
         cdb.collect(get, NOW, with_model_call=False, ask=ask)
+
+
+def meter(**override: object) -> dict:
+    body = {
+        "window": {"calls_limit": 1_000_000, "calls_left": 999_950},
+        "ledger": {"rows": 10_278, "capacity": 50_000, "rows_left": 39_722, "held": None},
+        "recent": {"hours": 3, "rows_by_kind": {"reserved": 20, "completed": 20, "output": 18}},
+    }
+    body.update(override)
+    return body
+
+
+class MeterHeadroomTests(unittest.TestCase):
+    def test_healthy_meter_passes_every_row(self) -> None:
+        out = cdb.check_meter(meter(), NOW)
+        self.assertEqual(len(out), 4)
+        self.assertEqual(set(statuses(out)), {cdb.PASS})
+
+    def test_fewer_than_twenty_window_calls_fails(self) -> None:
+        low = meter(window={"calls_limit": 100, "calls_left": 19})
+        self.assertEqual(cdb.check_meter(low, NOW)[0].status, cdb.FAIL)
+        edge = meter(window={"calls_limit": 100, "calls_left": 20})
+        self.assertEqual(cdb.check_meter(edge, NOW)[0].status, cdb.PASS)
+
+    def test_ledger_full_or_held_fails_the_rehearsal_cause(self) -> None:
+        held = {
+            "rows": 10_001,
+            "capacity": 10_000,
+            "rows_left": 0,
+            "held": "meter-capacity-reached",
+        }
+        out = cdb.check_meter(meter(ledger=held), NOW)
+        self.assertEqual([c.status for c in out[1:3]], [cdb.FAIL, cdb.FAIL])
+
+    def test_rows_must_cover_the_days_to_the_panel(self) -> None:
+        thin = {"rows": 30_000, "capacity": 50_000, "rows_left": 20_000, "held": None}
+        out = cdb.check_meter(meter(ledger=thin), NOW)
+        self.assertEqual((out[1].status, out[2].status), (cdb.PASS, cdb.FAIL))
+
+    def test_alert_flood_in_recent_hours_fails(self) -> None:
+        flood = meter(recent={"hours": 3, "rows_by_kind": {"alert": 173}})
+        self.assertEqual(cdb.check_meter(flood, NOW)[3].status, cdb.FAIL)
+
+    def test_missing_endpoint_blocks_not_passes(self) -> None:
+        def get(path: str) -> dict:
+            if path == "/api/ai/meter":
+                raise RuntimeError("HTTP 404 for /api/ai/meter")
+            raise RuntimeError("HTTP 503")
+
+        rows = [c for c in cdb.collect(get, NOW) if "headroom" in c.name]
+        self.assertEqual([c.status for c in rows], [cdb.BLOCKED])
 
 
 class ReadOnlyTests(unittest.TestCase):

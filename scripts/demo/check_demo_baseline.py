@@ -44,6 +44,8 @@ AREAS = (
     "wow figure",
     "time-dependent values",
     "map",
+    "briefing and second opinion",
+    "runbook and script",
 )
 FLAGSHIP, RESIDENT_HOME, FRESH_HOME, QUALITY_HOME = (
     "ZF-2025-0031",
@@ -87,12 +89,38 @@ DEMO_TIME = datetime(2026, 12, 14, 11, 30, tzinfo=ZoneInfo("Europe/Paris"))
 GRANTED_STATES = {"fresh", "stale", "offline", "future-dated", "no-readings"}
 DECLINED_STATE = "consent-withheld"
 CHECKLIST_EXPECTED = {"EPC": True, "Survey": True, "Design": False, "Consent": False}
+# Issue 2832: fixed queue ranks behind the rehearsed second opinion (Wendy, Kevin, Jack, Malcolm, Linda).
+SECOND_OPINION_RANKS = (
+    ("ZF-2025-0331", 7),
+    ("ZF-2025-0031", 27),
+    ("ZF-2025-0032", 28),
+    ("ZF-2025-0148", 4),
+    ("ZF-2025-0150", 5),
+)
+# API label prefixes; the screen adds "Summarised by AI" or "Written by rules" wording from source.
+BRIEFING_LABELS = {"ai": "AI suggestion, not approved", "template": "Summary by rules"}
+FRESH_SECONDS = 900
+# Text the runbook and the generated speaker script must both carry (issue 2832).
+DOC_REQUIRED = (
+    "rank 27",
+    "Summarised by AI",
+    "not stored while sharing is off",
+    "09:00 UTC pre-flight",
+)
+DOC_FORBIDDEN = ("rank 26",)
 
 BASELINE_DOCUMENTS = ("epic113-probe-clean.txt", "demo-assessment-ZF-2025-0031.txt")
 NEXT_ACTION_LEAD = "Chase or escalate the overdue handoff to "
 VOLATILE = {"elapsed_hours", "overdue_hours"}
 WEB = Path(__file__).resolve().parents[2] / "src/api/src/zava_forward/api/web"
 GAP_PRESENT, GAP_MISSING = ("EPC", "Survey"), ("Design", "Consent")
+# Meter headroom (issue 2829). The rehearsal hold was the ledger row cap, not a window call limit:
+# one call writes up to five rows (reserved, completed, output, plus authority and price when a new
+# slot starts), and 3 Dec 2026 wrote 2,862 rows at its worst.
+MIN_WINDOW_CALLS = 20
+MIN_LEDGER_ROWS = 20 * 5
+PEAK_ROWS_PER_DAY = 3000
+MAX_RECENT_ALERTS = 10
 
 Getter = Callable[[str], Any]
 # Issue 2828: the question the demo asks on the case page and on the home page, and the three
@@ -422,6 +450,12 @@ def check_resident_home(sensors: dict[str, Any]) -> list[Check]:
             withheld,
             f"employee view state {sensors.get('state')}, readings {len(sensors.get('readings') or [])}",
         ),
+        _c(
+            RESIDENT_HOME,
+            "staff see no 'Reading out of date' alert while sharing is off",
+            sensors.get("state") == DECLINED_STATE and sensors.get("freshness") != "stale",
+            f"state {sensors.get('state')}, freshness {sensors.get('freshness')}",
+        ),
         Check(
             RESIDENT_HOME,
             "AI summary permission unchecked",
@@ -474,6 +508,12 @@ def check_sensors(
             f"{QUALITY_HOME} readings present",
             quality_home.get("state") == "ok" and bool(quality_home.get("readings")),
             f"state {quality_home.get('state')}, readings {len(quality_home.get('readings') or [])}",
+        ),
+        _c(
+            "sensors",
+            f"{QUALITY_HOME} reading within {FRESH_SECONDS} seconds",
+            quality_home.get("freshness") == "fresh",
+            f"freshness {quality_home.get('freshness')}",
         ),
     ]
 
@@ -585,6 +625,98 @@ def run_law_checks(ask: Asker, runs: int = LAW_RUNS) -> list[Check]:
     return checks
 
 
+def check_meter(meter: dict[str, Any], now: datetime) -> list[Check]:
+    window, ledger = meter.get("window") or {}, meter.get("ledger") or {}
+    recent = meter.get("recent") or {}
+    left, rows_left = window.get("calls_left"), ledger.get("rows_left")
+    held = ledger.get("held")
+    days = max(0.0, (DEMO_TIME - now).total_seconds() / 86400)
+    need_rows = int(days * PEAK_ROWS_PER_DAY) + 1
+    alerts = int((recent.get("rows_by_kind") or {}).get("alert", 0))
+    ok_rows = held is None and isinstance(rows_left, int) and rows_left >= MIN_LEDGER_ROWS
+    ok_horizon = held is None and isinstance(rows_left, int) and rows_left >= need_rows
+    return [
+        _c(
+            "AI",
+            "meter headroom: window calls",
+            isinstance(left, int) and left >= MIN_WINDOW_CALLS,
+            f"{left} calls left in this 15-minute window (want at least {MIN_WINDOW_CALLS})",
+        ),
+        _c(
+            "AI",
+            "meter headroom: ledger rows",
+            ok_rows,
+            f"{rows_left} of {ledger.get('capacity')} ledger rows left, hold {held or 'none'} "
+            f"(want at least {MIN_LEDGER_ROWS} and no hold)",
+        ),
+        _c(
+            "AI",
+            "meter headroom: rows to the panel",
+            ok_horizon,
+            f"{rows_left} rows left; {days:.1f} days to the panel at {PEAK_ROWS_PER_DAY} rows a "
+            f"day needs {need_rows}",
+        ),
+        _c(
+            "AI",
+            "meter background alerts",
+            alerts <= MAX_RECENT_ALERTS,
+            f"{alerts} alert rows in the last {recent.get('hours')} hours "
+            f"(want at most {MAX_RECENT_ALERTS}); calls by capability "
+            f"{recent.get('calls_by_capability')}",
+        ),
+    ]
+
+
+def check_second_opinion(rec: dict[str, Any] | None) -> list[Check]:
+    a = "briefing and second opinion"
+    if not rec:
+        return [Check(a, "second opinion stored", BLOCKED, "no stored comparison for Aadi")]
+    got = tuple((i.get("case_id"), i.get("rank")) for i in rec.get("items") or [])
+    # A rules fallback is a legitimate story only when it carries its recorded validation code.
+    coherent = rec.get("source") == "ai" or bool(rec.get("validation_failure"))
+    return [
+        _c(a, "second opinion order and fixed ranks", got == SECOND_OPINION_RANKS, f"{got}"),
+        _c(
+            a,
+            "rules fallback carries its validation failure code",
+            coherent,
+            f"source {rec.get('source')}, validated {rec.get('validated')}, "
+            f"code {rec.get('validation_failure')}",
+        ),
+    ]
+
+
+def check_briefing(b: dict[str, Any]) -> list[Check]:
+    want = BRIEFING_LABELS.get(str(b.get("source")))
+    return [
+        _c(
+            "briefing and second opinion",
+            "Programme Manager briefing label follows its source",
+            want is not None
+            and str(b.get("label")).startswith(want)
+            and b.get("scope") == "programme",
+            f"source {b.get('source')}, label {b.get('label')}, scope {b.get('scope')}, "
+            f"removed uncited {b.get('dropped_uncited')}",
+        )
+    ]
+
+
+def check_docs(texts: dict[str, str]) -> list[Check]:
+    out = []
+    for name, text in texts.items():
+        missing = [t for t in DOC_REQUIRED if t not in text]
+        stale = [t for t in DOC_FORBIDDEN if t in text]
+        out.append(
+            _c(
+                "runbook and script",
+                f"{name} matches the 4 December build",
+                not missing and not stale,
+                f"missing {missing}, stale {stale}",
+            )
+        )
+    return out
+
+
 def check_wow(unaccepted: list[dict[str, Any]], aadi_code: str | None) -> list[Check]:
     overdue = sorted(h["case_id"] for h in unaccepted if h.get("needs_escalation"))
     mine = sorted(
@@ -665,6 +797,23 @@ def collect(
     quality = need("sensors", QUALITY_HOME, f"/api/cases/{QUALITY_HOME}/sensors")
     if smap is not None and fresh is not None and quality is not None:
         checks += check_sensors(smap.get("items", []), fresh, quality)
+    prio = need("briefing and second opinion", "second opinion", "/api/ai/priority")
+    if prio is not None:
+        checks += check_second_opinion(prio.get("recommendation"))
+    if with_model_call:
+        brief = need("briefing and second opinion", "briefing", "/api/briefing")
+        if brief is not None:
+            checks += check_briefing(brief)
+    else:
+        checks.append(
+            Check(
+                "briefing and second opinion",
+                "briefing",
+                NOT_RUN,
+                "opt in with --with-model-call (the GET may call the model and records a briefing)",
+                required=False,
+            )
+        )
     sources = need("AI", "law sources", "/api/law/sources")
     assistants = need("AI", "assistants", "/api/assistants")
     if sources is not None and assistants is not None:
@@ -677,6 +826,9 @@ def collect(
         checks += [broken] if broken else check_ai(sources, total, assistants, with_model_call)
         if with_model_call and ask is not None and not broken:
             checks += run_law_checks(ask)
+    meter = need("AI", "meter headroom", "/api/ai/meter")
+    if meter is not None:
+        checks += check_meter(meter, now)
     unaccepted = need("wow figure", "handoffs", "/api/handoffs/unaccepted")
     if unaccepted is not None and me is not None:
         checks += check_wow(unaccepted, (me.get("user") or {}).get("code"))
@@ -958,6 +1110,16 @@ def main(argv: list[str] | None = None) -> int:
             Check(area, "staff API", BLOCKED, f"{type(exc).__name__}: {exc}"[:160])
             for area in AREAS[1:]
         ]
+    root = Path(__file__).resolve().parents[2] / "docs" / "capstone"
+    try:
+        checks += check_docs(
+            {
+                "runbook": (root / "demo" / "runbook.md").read_text(encoding="utf-8"),
+                "script": (root / "pitch" / "speaker-script.md").read_text(encoding="utf-8"),
+            }
+        )
+    except OSError as exc:
+        checks.append(Check("runbook and script", "docs readable", BLOCKED, type(exc).__name__))
     print(render(checks, now))
     if args.json:
         print(json.dumps([asdict(c) for c in checks], indent=1))

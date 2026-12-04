@@ -898,6 +898,7 @@ def get_kind(path):
         "/api/workorders": "workorders",
         "/api/checklists": "checklists",
         "/api/ai/report": "ai_report",
+        "/api/ai/meter": "ai_report",
         "/api/ai/cohort-evaluation": "ai_report",
         "/api/ai/heldout-evaluation": "ai_report",
         "/api/ai/candidate-comparison": "ai_report",
@@ -2012,6 +2013,16 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                         "Content-Disposition": f'attachment; filename="{resident_choice_export.FILENAME}"'
                     },
                 )
+            if url.path == "/api/ai/meter":
+                if u["role"] not in MANAGER_ROLES:
+                    return self._json(
+                        403, {"error": "Only a manager can see the AI meter headroom."}
+                    )
+                if url.query:
+                    return self._json(400, {"error": "Unknown meter parameter."})
+                if not app.assistants.sql:
+                    return self._json(200, dict(available=False, reason="ledger-unavailable"))
+                return self._json(200, chat_demo_meter.headroom(app.assistants.consumption))
             if url.path == "/api/ai/report":
                 if u["role"] not in MANAGER_ROLES:
                     return self._json(

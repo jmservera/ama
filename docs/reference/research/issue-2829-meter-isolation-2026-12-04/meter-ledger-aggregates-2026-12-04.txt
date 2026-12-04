@@ -1,0 +1,254 @@
+now_utc 2026-12-04T11:49:56.453928+00:00
+## rows by task_id (top 15)
+   ai-consumption | 10278
+## ai-consumption total
+   10278 | 1793759486.364 | 1796384995.956
+## ai-consumption by kind
+   alert | 3419
+   reserved | 2073
+   completed | 2065
+   output | 1852
+   price | 437
+   authority | 426
+   review | 6
+## ai-consumption rows per UTC day and kind
+   2026-11-04 | alert | 11
+   2026-11-04 | authority | 2
+   2026-11-04 | completed | 1
+   2026-11-04 | output | 1
+   2026-11-04 | price | 2
+   2026-11-04 | reserved | 1
+   2026-11-05 | alert | 2
+   2026-11-05 | authority | 1
+   2026-11-05 | completed | 2
+   2026-11-05 | output | 1
+   2026-11-05 | price | 1
+   2026-11-05 | reserved | 2
+   2026-11-08 | authority | 1
+   2026-11-08 | completed | 2
+   2026-11-08 | output | 2
+   2026-11-08 | price | 1
+   2026-11-08 | reserved | 2
+   2026-11-13 | authority | 1
+   2026-11-13 | completed | 3
+   2026-11-13 | output | 3
+   2026-11-13 | price | 1
+   2026-11-13 | reserved | 3
+   2026-11-18 | alert | 30
+   2026-11-18 | authority | 1
+   2026-11-18 | completed | 16
+   2026-11-18 | output | 16
+   2026-11-18 | price | 1
+   2026-11-18 | reserved | 16
+   2026-11-19 | authority | 1
+   2026-11-19 | price | 1
+   2026-11-20 | authority | 1
+   2026-11-20 | price | 1
+   2026-11-21 | authority | 1
+   2026-11-21 | price | 1
+   2026-11-22 | authority | 1
+   2026-11-22 | price | 1
+   2026-11-23 | authority | 1
+   2026-11-23 | price | 1
+   2026-11-24 | alert | 79
+   2026-11-24 | authority | 1
+   2026-11-24 | completed | 20
+   2026-11-24 | output | 20
+   2026-11-24 | price | 1
+   2026-11-24 | reserved | 20
+   2026-11-25 | alert | 112
+   2026-11-25 | authority | 1
+   2026-11-25 | completed | 15
+   2026-11-25 | output | 13
+   2026-11-25 | price | 1
+   2026-11-25 | reserved | 15
+   2026-11-26 | alert | 445
+   2026-11-26 | authority | 15
+   2026-11-26 | completed | 175
+   2026-11-26 | output | 173
+   2026-11-26 | price | 24
+   2026-11-26 | reserved | 175
+   2026-11-27 | alert | 258
+   2026-11-27 | authority | 23
+   2026-11-27 | completed | 191
+   2026-11-27 | output | 192
+   2026-11-27 | price | 23
+   2026-11-27 | reserved | 192
+   2026-11-28 | alert | 254
+   2026-11-28 | authority | 13
+   2026-11-28 | completed | 82
+   2026-11-28 | output | 81
+   2026-11-28 | price | 13
+   2026-11-28 | reserved | 82
+   2026-11-29 | alert | 119
+   2026-11-29 | authority | 20
+   2026-11-29 | completed | 97
+   2026-11-29 | output | 96
+   2026-11-29 | price | 21
+   2026-11-29 | reserved | 98
+   2026-11-30 | alert | 178
+   2026-11-30 | authority | 65
+   2026-11-30 | completed | 250
+   2026-11-30 | output | 180
+   2026-11-30 | price | 66
+   2026-11-30 | reserved | 253
+   2026-12-01 | alert | 3
+   2026-12-01 | authority | 104
+   2026-12-01 | completed | 182
+   2026-12-01 | output | 181
+   2026-12-01 | price | 104
+   2026-12-01 | reserved | 182
+   2026-12-02 | alert | 1671
+   2026-12-02 | authority | 37
+   2026-12-02 | completed | 121
+   2026-12-02 | output | 108
+   2026-12-02 | price | 37
+   2026-12-02 | reserved | 121
+   2026-12-03 | alert | 257
+   2026-12-03 | authority | 123
+   2026-12-03 | completed | 819
+   2026-12-03 | output | 713
+   2026-12-03 | price | 123
+   2026-12-03 | reserved | 821
+   2026-12-03 | review | 6
+   2026-12-04 | authority | 13
+   2026-12-04 | completed | 89
+   2026-12-04 | output | 72
+   2026-12-04 | price | 13
+   2026-12-04 | reserved | 90
+## alerts by reason and route
+   authority-unknown | workflow-only | 2706 | 1793759486.364 | 1796251824.569
+   liability-unknown | workflow-only | 512 | 1793762138.923 | 1796316560.102
+   call-budget-limit | workflow-only | 184 | 1795515236.907 | 1795780757.001
+   authority-expired | workflow-only | 14 | 1795820807.16 | 1796306526.015
+   request-call-limit | workflow-only | 3 | 1796104939.692 | 1796195006.713
+## alerts by capability root prefix is not stored; alerts per day
+   2026-11-04 | 11
+   2026-11-05 | 2
+   2026-11-18 | 30
+   2026-11-24 | 79
+   2026-11-25 | 112
+   2026-11-26 | 445
+   2026-11-27 | 258
+   2026-11-28 | 254
+   2026-11-29 | 119
+   2026-11-30 | 178
+   2026-12-01 | 3
+   2026-12-02 | 1671
+   2026-12-03 | 257
+## reserved by capability and day
+   2026-11-04 | chat-case-conversation | 1 | 0
+   2026-11-05 | chat-case-conversation | 2 | 0
+   2026-11-08 | chat-case-conversation | 2 | 0
+   2026-11-13 | chat-case-conversation | 3 | 0
+   2026-11-18 | chat-case-conversation | 16 | 0
+   2026-11-24 | chat-case-conversation | 20 | 0
+   2026-11-25 | chat-case-conversation | 15 | 0
+   2026-11-26 | chat-case-conversation | 175 | 0
+   2026-11-27 | chat-case-conversation | 192 | 0
+   2026-11-28 | chat-case-conversation | 81 | 0
+   2026-11-28 | quality-evidence | 1 | 0
+   2026-11-29 | chat-case-conversation | 94 | 0
+   2026-11-29 | quality-evidence | 4 | 2
+   2026-11-30 | chat-case-conversation | 162 | 0
+   2026-11-30 | briefing | 82 | 0
+   2026-11-30 | quality-evidence | 7 | 0
+   2026-11-30 | funding-draft | 2 | 0
+   2026-12-01 | briefing | 52 | 0
+   2026-12-01 | priority | 44 | 0
+   2026-12-01 | chat-case-conversation | 29 | 0
+   2026-12-01 | funding-draft | 23 | 0
+   2026-12-01 | read-document | 19 | 0
+   2026-12-01 | quality-evidence | 15 | 0
+   2026-12-02 | chat-case-conversation | 90 | 1
+   2026-12-02 | briefing | 18 | 0
+   2026-12-02 | quality-evidence | 10 | 0
+   2026-12-02 | read-document | 3 | 0
+   2026-12-03 | chat-case-conversation | 541 | 0
+   2026-12-03 | briefing | 185 | 0
+   2026-12-03 | funding-evidence | 29 | 4
+   2026-12-03 | assessment-preparation | 28 | 4
+   2026-12-03 | read-document | 18 | 0
+   2026-12-03 | works-resident-coordination | 12 | 1
+   2026-12-03 | stock-prioritisation | 5 | 1
+   2026-12-03 | quality-evidence | 3 | 0
+   2026-12-04 | chat-case-conversation | 48 | 0
+   2026-12-04 | briefing | 34 | 0
+   2026-12-04 | read-document | 4 | 0
+   2026-12-04 | funding-evidence | 2 | 0
+   2026-12-04 | assessment-preparation | 2 | 0
+## authority+price rows per capability (seed rows)
+   price | None | 437
+   authority | chat-case-conversation | 194
+   authority | briefing | 109
+   authority | quality-evidence | 28
+   authority | read-document | 26
+   authority | funding-draft | 20
+   authority | priority | 19
+   authority | funding-evidence | 12
+   authority | assessment-preparation | 12
+   authority | works-resident-coordination | 4
+   authority | stock-prioritisation | 2
+## last 24h: rows per hour and kind
+   2026-12-03 11 | completed | 14
+   2026-12-03 11 | output | 13
+   2026-12-03 11 | reserved | 13
+   2026-12-03 11 | price | 2
+   2026-12-03 11 | authority | 2
+   2026-12-03 12 | completed | 98
+   2026-12-03 12 | reserved | 98
+   2026-12-03 12 | output | 84
+   2026-12-03 12 | price | 11
+   2026-12-03 12 | authority | 11
+   2026-12-03 12 | review | 6
+   2026-12-03 12 | alert | 1
+   2026-12-03 13 | reserved | 128
+   2026-12-03 13 | completed | 128
+   2026-12-03 13 | output | 110
+   2026-12-03 13 | price | 12
+   2026-12-03 13 | authority | 12
+   2026-12-03 13 | alert | 12
+   2026-12-03 14 | reserved | 51
+   2026-12-03 14 | completed | 51
+   2026-12-03 14 | output | 43
+   2026-12-03 14 | price | 11
+   2026-12-03 14 | authority | 11
+   2026-12-03 14 | alert | 8
+   2026-12-03 15 | reserved | 22
+   2026-12-03 15 | completed | 22
+   2026-12-03 15 | output | 18
+   2026-12-03 15 | price | 10
+   2026-12-03 15 | authority | 10
+   2026-12-03 15 | alert | 2
+   2026-12-03 16 | alert | 173
+   2026-12-03 16 | reserved | 145
+   2026-12-03 16 | completed | 143
+   2026-12-03 16 | output | 109
+   2026-12-03 16 | price | 17
+   2026-12-03 16 | authority | 17
+   2026-12-04 10 | completed | 8
+   2026-12-04 10 | reserved | 8
+   2026-12-04 10 | output | 7
+   2026-12-04 10 | price | 3
+   2026-12-04 10 | authority | 3
+   2026-12-04 11 | reserved | 82
+   2026-12-04 11 | completed | 81
+   2026-12-04 11 | output | 65
+   2026-12-04 11 | price | 10
+   2026-12-04 11 | authority | 10
+## other ledgers: assistant_events kinds for non-meter tasks (top 15 task/kind)
+   74c2af5808b1bebdc24f0cafc696e5667e98090afb71aa59bfea94734e1d6772 | invocation | 83
+   7f4111a1fd21f2f1dde86609b0a9d8a9ade2c3fd0461c1d9ffa3671b6d000f54 | invocation | 83
+   bfaed57e094e00aad0ebd6c61165a6918680868afe565568dccc9c9dfea2ae44 | invocation | 83
+   259b6d57122d474068862cadd9668c4136cdd5ae66761d785f7f49275146979a | invocation | 81
+   9c822c015fa103d7f219b14f3d315f8261178215c1959ac39b4d20cc6ac8779f | invocation | 81
+   cda848767e484a68e59d22f67b9792dd33a0d6e99f1120c6034326e0298bf869 | invocation | 81
+   cf342df507e16274989a56926e97e7190d8fe493002f00b2e628b09311205eac | invocation | 80
+   ed1565a8c481d5f6a8544bdbf260d2e24471b6c6431f2d4f027c3914f39cd6b9 | invocation | 80
+   3d9e70b9b970bdbab10e1e7410c00e0f058856a15188b89a29c1e7a028e4f942 | invocation | 79
+   e8dd406a76fdd9d2a8f19be38315bafd732551642b1bf599b23a5e92268afc92 | invocation | 79
+   fa6dbeaa968ac2d3f1202969d1054ef7bbc01c0db56c9fa1254a46ad6acaa544 | invocation | 79
+   164721f48af6df8cfbdace453767ce58794efa681f20d135778f8e0914ba983e | invocation | 77
+   1a2dd5b50043bb3e5ef41322b6b0c38a0b0e0f2b952ce2ecd8274f93a4479c4a | invocation | 77
+   3c027075c71b42cfeaa0d432a9035c5d0fc29328fc96590135e11d359d7fc461 | invocation | 77
+   5b2ce6192c743f613bdc0b1b9a2bd7f846e7ea23339b2ae07be0c149e2b5b9b2 | invocation | 77

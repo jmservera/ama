@@ -563,6 +563,44 @@ class Consumption:
                 tokens += total if type(total) is int else 0
         return len(calls), tokens
 
+    def meter_use(self, window: tuple[str, str], recent_start: str) -> dict[str, Any]:
+        """Row headroom and recent use for the demo check (issue 2829). The row count is a SQL
+        COUNT, so it still reports when the partition is over MAX_EVENTS and reads are held."""
+        reading = getattr(self.port, "reading", None)
+        with reading() if reading else self.port.transaction() as db:
+            rows = int(
+                db.execute(
+                    "SELECT COUNT(*) FROM assistant_events WHERE task_id=?", (PARTITION,)
+                ).fetchone()[0]
+            )
+            held: str | None = "meter-capacity-reached" if rows > MAX_EVENTS else None
+            records: list[dict[str, Any]] = []
+            if held is None:
+                try:
+                    records = self._read(db)
+                except DispatchHeld as error:
+                    held = str(error)
+        low, high, recent = timestamp(window[0]), timestamp(window[1]), timestamp(recent_start)
+        kinds: dict[str, int] = {}
+        calls: dict[str, int] = {}
+        window_calls: dict[str, int] = {}
+        for r in records:
+            if r.get("at", 0.0) >= recent:  # seed rows (authority, price) carry no time
+                kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
+                if r["kind"] == "reserved":
+                    calls[r["capability"]] = calls.get(r["capability"], 0) + 1
+            if r["kind"] == "reserved" and low <= r["at"] < high:
+                window_calls[r["capability"]] = window_calls.get(r["capability"], 0) + 1
+        return dict(
+            rows=rows,
+            capacity=MAX_EVENTS,
+            rows_left=max(0, MAX_EVENTS - rows),
+            held=held,
+            window_calls_by_capability=window_calls,
+            recent_rows_by_kind=kinds,
+            recent_calls_by_capability=calls,
+        )
+
     def _event(self, db: Any, kind: str, **fields: Any) -> None:
         if kind == "alert":
             fields["at"] = self.port.now(db)

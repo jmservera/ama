@@ -190,5 +190,34 @@ class ChatDemoMeterTests(unittest.TestCase):
         )
 
 
+class HeadroomTests(unittest.TestCase):
+    def test_headroom_uses_the_utc_quarter_hour_and_the_row_view(self) -> None:
+        seen: list[tuple[tuple[str, str], str]] = []
+
+        class Ledger:
+            def meter_use(self, window: tuple[str, str], recent: str) -> dict[str, Any]:
+                seen.append((window, recent))
+                return dict(
+                    rows=10,
+                    capacity=50,
+                    rows_left=40,
+                    held=None,
+                    window_calls_by_capability={"chat-case-conversation": 3},
+                    recent_rows_by_kind={"alert": 2},
+                    recent_calls_by_capability={},
+                )
+
+        now = datetime(2026, 12, 4, 11, 52, 30, tzinfo=UTC)
+        out = chat_demo_meter.headroom(Ledger(), now)
+        self.assertEqual(seen[0][0][0], "2026-12-04T11:45:00+00:00")
+        self.assertEqual(seen[0][1], "2026-12-04T08:52:30+00:00")
+        self.assertEqual(out["window"]["calls_left"], chat_demo_meter.CALLS - 3)
+        self.assertEqual(out["ledger"]["rows_left"], 40)
+        self.assertEqual(out["recent"]["rows_by_kind"], {"alert": 2})
+
+    def test_headroom_says_unavailable_without_a_ledger(self) -> None:
+        self.assertFalse(chat_demo_meter.headroom(None)["available"])
+
+
 if __name__ == "__main__":
     unittest.main()

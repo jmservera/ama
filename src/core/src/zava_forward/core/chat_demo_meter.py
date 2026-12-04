@@ -216,3 +216,35 @@ def usage_warning(store: Any, now: datetime | None = None) -> str | None:
         f"window). AI answers stop at {CALLS} calls or {TOKENS} tokens and resume in the next "
         "window."
     )
+
+
+def headroom(ledger: Any, now: datetime | None = None, recent_hours: int = 3) -> dict[str, Any]:
+    """Demo-check view of the meter (issue 2829): this slot's calls left and the ledger row
+    headroom. Read-only; says unavailable rather than guessing when the ledger cannot be read."""
+    current = now or datetime.now(UTC)
+    moment = current.replace(minute=current.minute // 15 * 15, second=0, microsecond=0)
+    start, end = moment.isoformat(), (moment + SLOT).isoformat()
+    recent = (current - timedelta(hours=recent_hours)).isoformat()
+    if ledger is None or not hasattr(ledger, "meter_use"):
+        return dict(available=False, reason="ledger-unavailable")
+    use = ledger.meter_use((start, end), recent)
+    used = sum(use["window_calls_by_capability"].values())
+    return dict(
+        available=True,
+        window=dict(
+            start=start,
+            end=end,
+            calls_limit=CALLS,
+            calls_used=used,
+            calls_left=max(0, CALLS - used),
+            calls_by_capability=use["window_calls_by_capability"],
+        ),
+        ledger=dict(
+            rows=use["rows"], capacity=use["capacity"], rows_left=use["rows_left"], held=use["held"]
+        ),
+        recent=dict(
+            hours=recent_hours,
+            rows_by_kind=use["recent_rows_by_kind"],
+            calls_by_capability=use["recent_calls_by_capability"],
+        ),
+    )

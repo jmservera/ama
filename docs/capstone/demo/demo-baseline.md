@@ -51,6 +51,7 @@ Reference home for the missing-evidence story. Generator source: seed 20260901, 
 | Next action | Aadi Kapoor | Demo overlay | `waiting_on` reads Helen Marsden (drift) |
 | Next action text | "Chase or escalate the overdue handoff to Miguel Garcia. Aadi Kapoor remains accountable." The same wording applies on ZF-2025-0029 with its own owner and receiver | Issue 2830 | Template fixed in code; old text read "Escalate overdue handoff to Aadi Kapoor; ... must keep chasing" on 2026-12-04 |
 | Files on file | Only the seeded files, `epic113-probe-clean.txt` and `demo-assessment-ZF-2025-0031.txt`, plus the generated PDFs | Issue 2830 | `epc-43-twyford-close.txt` and `epic113-probe-pending.txt` were also present on 2026-12-04 (drift); `repair-baseline` retires them |
+| Fixed queue rank | 27 (was 26 on 1 December); Wendy Robson ZF-2025-0331 is 7, Jack Armstrong ZF-2025-0032 is 28, Malcolm Lamb ZF-2025-0148 is 4, Linda Fenwick ZF-2025-0150 is 5, Hazel Hunter ZF-2025-0151 is 6 | Live 2026-12-04, `/api/ai/priority` | Matches |
 | Handoff | Offered to Miguel Garcia, offered by Helen Marsden, unconfirmed (`answered_at` empty, state Offered) | Handoff seed | Matches |
 | Handoff due | Overdue on `D`: due 2026-10-16T08:00Z, so 59 days overdue on 2026-12-14 | `demo_handoff_due_seed` | Matches; overdue on any date after 2026-10-16 |
 | AI suggestions | 0 on the case | Issue request | Not proven; see research note |
@@ -72,6 +73,25 @@ Live reading of 2026-12-04 (see the [second live note](../../reference/research/
 
 Asked as `What does Awaab's Law require for damp and mould?` with skill quality-evidence, on the ZF-2025-0031 case page and on the home page, the answer must state 24 hours, 10 working days and 5 working days, cite an Awaab's Law provision, make one model call and pass the source check. Each answer shows its conversation id (`CT-` and hex) in the usage line, so the Foundry conversation can be found by id. `python3 scripts/demo/check_demo_baseline.py --with-model-call` asks the question 3 times from each entry and reports FAIL for any run that misses a requirement. Fallback: when the model is held or its draft fails the source check, the answer is quoted from the saved provisions with `Model calls: 0`; it is a rules answer, not a pass of this check. Evidence is in the [2828 research note](../../reference/research/issue-2828-live-2026-12-04.md).
 
+### Gap check source rule
+
+Each item's source names a document of that kind. When a kind has no matching document, the source says so (for example "No Design document on file"); it never cites `epc-certificate.txt` for Design or Consent. The probability is the chance the item is present, and the screen label reads, for example, "Consent: likely missing (chance present 1%)". One model call, case unchanged. Rehearsal 2026-12-04 observed 2 calls and EPC and Design uncertain; this rule is not yet met (open, see the [rehearsal report](rehearsal-fix-2026-12-04.md)).
+
+### Briefing and second opinion (issue 2832)
+
+| Field | Required value | Check |
+| --- | --- | --- |
+| Programme Manager briefing | API label "AI suggestion, not approved" with the screen wording Summarised by AI when source is `ai`; label Summary by rules when source is `template`; scope programme; either is correct | `Programme Manager briefing label follows its source` (needs `--with-model-call`) |
+| Second opinion for Aadi | Order ZF-2025-0331, 0031, 0032, 0148, 0150 at fixed ranks 7, 27, 28, 4, 5; if written by rules it carries its validation failure code (`no_cited_items` on 2026-12-01) | `second opinion order and fixed ranks` and `rules fallback carries its validation failure code` |
+
+### AI meter headroom rule
+
+Before the panel the employee chat meter has at least 20 calls left in its 15-minute window. `make demo-check` cannot read the meter today (no GET exposes it), so this rule is checked by eye in the 09:00 UTC pre-flight and is open for tooling.
+
+### Map and list count rule
+
+See [Map and list counts](#map-and-list-counts) (issue 2831). On 4 December the live demo showed map 46, list 46 for the selection; the 14 and 12 of the rehearsal were viewport counts.
+
 ## ZF-2025-0029 resident choices
 
 The adjacent Flat 1, not Kevin Bell's flat. Resident showcase, Resident choices panel.
@@ -79,7 +99,7 @@ The adjacent Flat 1, not Kevin Bell's flat. Resident showcase, Resident choices 
 | Field | Required value | Demo beat | Live 2026-12-03 |
 | --- | --- | --- | --- |
 | Optional AI help | Unchecked | 01:10 resident choices | Not readable from the staff API |
-| Sensor sharing | Unchecked, so employee readings are withheld | 01:10 resident choices | Employee sensors read `ok` with 12 readings, which implies sharing is on (drift) |
+| Sensor sharing | Unchecked, so employee readings are withheld and the staff view must not show Reading out of date. Readings are not stored while sharing is off (option b, issue 2832) | 01:10 resident choices | 2026-12-04: `consent-withheld`, no readings, freshness not stale (matches) |
 | Stage | Contact paused | Resident showcase | Matches |
 
 Neither choice is consent to the works. The demo turns each choice on live, then reverts it. Do not present during a deploy; a busy message is the fail-closed answer.
@@ -93,7 +113,7 @@ The cohort is these 20 homes: ZF-2025-0029, 0030, 0031, 0032, 0041, 0054, 0090, 
 | Consent mix | 10 homes granted, 10 homes declined, no home without a control | 07:00 sensors | 2026-11-20 mix; not re-counted |
 | Control window end (option b) | On or after 2026-12-21T00:00Z, which is `D` plus 7 days | Sensors on `D` | 2026-12-04T00:00Z (expires before `D`) |
 | ZF-2025-0030 | Granted, latest reading under 15 minutes old at start | Newer-reading alternative | Readings `ok` but stale (1,742 s) |
-| ZF-2025-0355 | Granted, quality check stage, 12 readings, two-axis chart | Quality telemetry | `ok` but stale (2,342 s) |
+| ZF-2025-0355 | Granted, quality check stage, 12 readings, two-axis chart, latest reading within 900 s | Quality telemetry | 2026-12-04 11:47 UTC: `ok`, `fresh`, 12 readings (matches); was stale on 2026-12-03 |
 | ZF-2025-0031 | Declined or withheld, as in the table above | Programme view | Withheld |
 | Freshness rule | Fresh means a reading within 900 seconds | Sensors | Both live reads exceeded it |
 
@@ -108,6 +128,7 @@ The planner in `tools/demo_consent_mix.py` fixes the window at 13 days from the 
 | Demo release | Validity | Covers 2026-12-14 09:00 to 11:00 UTC; the module caps a release at 14 days, so a record issued before 2026-11-30 does not cover `D` | AI beats |
 | Demo release | Re-issue | Never automatic. A person issues a new record, with a named approver, through `assistant_release.record`; the old record is superseded, not edited | AI beats |
 | `assistant_events` | Checkpoint decision | Append-only. Record the row count and the newest event id before a reset and compare after; the count may only grow. No delete, update or truncate | Execution evidence |
+| AI meter | Headroom (issue 2829) | At least 20 calls left in the current UTC quarter-hour window, at least 100 ledger rows left, rows left for the days to the panel at 3,000 rows a day (50,000 row cap), and at most 10 alert rows in the last 3 hours. Read from `GET /api/ai/meter` (manager only). The hold seen in rehearsal was the row cap, not a call limit | Any live AI beat |
 | Foundry traces | Retention | Never deleted. A missing trace is explained, not recreated | 01:20 Foundry conversation |
 | Staff ledger and telemetry | Change method | Compensating versioned record only | All |
 

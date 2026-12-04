@@ -1070,6 +1070,19 @@ class ConsumptionTests(unittest.TestCase):
             with self.assertRaises(DispatchHeld):
                 self.reread(Consumption(self.port))
 
+    def test_meter_use_reports_headroom_and_still_counts_when_over_capacity(self) -> None:
+        self.authorize()
+        self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        use = self.ledger.meter_use((START, END), START)
+        self.assertEqual((use["rows"], use["held"]), (3, None))
+        self.assertEqual(use["rows_left"], use["capacity"] - 3)
+        self.assertEqual(sum(use["window_calls_by_capability"].values()), 1)
+        self.assertEqual(use["recent_rows_by_kind"]["reserved"], 1)
+        with patch("zava_forward.core.ai_consumption.MAX_EVENTS", 2):
+            full = Consumption(self.port).meter_use((START, END), START)
+        self.assertEqual((full["rows"], full["rows_left"]), (3, 0))
+        self.assertEqual(full["held"], "meter-capacity-reached")
+
     def test_authorize_replay_is_idempotent_when_recorded_with_trace_context(self) -> None:
         original = self.port.event
 

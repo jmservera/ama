@@ -16598,3 +16598,19 @@ the dated findings already recorded in this log.
 
 * Added [issue 2828 live note](./research/issue-2828-live-2026-12-04.md): six failing live runs of the Awaab's Law question, causes, local fixes and a per-criterion table.
 * Updated the index.
+## 2026-12-04 - Issue 2829 demo AI meter isolation
+
+* Added the [issue 2829 research note](./research/issue-2829-meter-isolation-2026-12-04.md) with its evidence folder and unapplied owner change requests; indexed it in the README. Updated the demo baseline and runbook with the meter headroom rule.
+
+## [2026-12-04] update | Issue 2832 rehearsal fixes
+
+* Added `research/issue-2832-live-2026-12-04.md` (per-criterion evidence) and
+  `../capstone/demo/rehearsal-fix-2026-12-04.md` (finding status).
+* Updated the demo runbook, the demo baseline and the generated speaker script
+  for the briefing, second-opinion and sensor decisions, rank 27 and the
+  09:00 UTC pre-flight. `scripts/demo/check_demo_baseline.py` gained checks for
+  them. No limit raise or role assignment was applied.
+* Rebased by hand on main (issues 2828, 2830, 2831 included) and re-proved on
+  image `c0f2f65f3`: the runbook records the 2828 results, the trace lookup by
+  conversation id and the picker map route; the evidence is in
+  `research/issue-2832-live-2026-12-04/evidence/`.
