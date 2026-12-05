@@ -16667,3 +16667,8 @@ the dated findings already recorded in this log.
 ## [2026-12-04] add | Issue 2736 live proof on revision 0000346
 
 * Added [the r346 note](./research/2026-12-04-issue-2736-live-r346.md) with probe results: model path proven live, "safety questions" abstains on three held cases, fixed locally in the `safety` intent. Updated the index.
+
+## [2026-12-04] add | Issue 2736 withheld over-fire
+
+* Added [issue 2736 note](./research/2026-12-04-issue-2736-withheld-overfire.md): cause, matcher fix, refusal wording and a per-criterion table with unproven items.
+* Updated the index.

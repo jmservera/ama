@@ -141,7 +141,8 @@ SPEND_HELD_NOTE = (
 )
 WITHHELD = (
     "That reply was withheld because it asked for an action or exposed content "
-    "this role cannot see. Ask a case question instead."
+    "this role cannot see. Ask a case question instead, or check the case card "
+    "or ask the data owner."
 )
 UNGROUNDED = (
     "That reply was withheld because its cited sources do not support a status or "

@@ -2053,6 +2053,7 @@ or infra acceptance claimed.
 | [Issue 2736 live proof on revision 0000346](./research/2026-12-04-issue-2736-live-r346.md) | Model path proven, safety-questions routing fix, per-criterion table |
 | [Issue 2767 live proof and multi-replica defect](./research/issue-2767-live-2026-12-03-r2.md) | Live seed of Aadi Kapoor's cases (670 cases, 40% gaps), live automatic analysis, the multi-replica interrupted defect fixed locally, per-criterion table |
 | [Issue 2773 evaluation regression and live re-run](./research/2026-12-03-issue-2773-eval-regression.md) | Why the last three evaluations scored below the 21/30 run and seven live re-runs |
+| [Issue 2736 withheld over-fire](./research/2026-12-04-issue-2736-withheld-overfire.md) | Why a short adjustment value withheld harmless replies, the matcher fix and the evidence boundary |
 | [Issue 2773 live re-run on revision 0000327](./research/2026-12-03-issue-2773-live-r2.md) | Two further live evaluations, remaining isolation withholds, provenance label fix, per-criterion table |
 | [Issue 2773 live proof on revision 0000329](./research/2026-12-03-issue-2773-live-r3.md) | Log proof that the gap.source withhold is gone, remaining withholds and per-criterion table |
 | [Issue 2773 live re-run on revision 0000344](./research/2026-12-04-issue-2773-live-r4.md) | Two further live evaluations, identified invoice status and route withholds, closed workflow label fix and per-criterion table |
