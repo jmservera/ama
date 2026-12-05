@@ -446,14 +446,17 @@ _UPLOAD_REASON_ROOTS = frozenset(("documents", "document_history"))
 
 def _is_one_word_upload_reason(norm_val: str, path: tuple[str, ...]) -> bool:
     """A one-word upload reason of at most six letters, such as `review`, is ordinary vocabulary.
+    So is a one-word source of at most twelve letters, such as `surveyor`.
 
     It names no person or case and reference text legitimately contains it, so it is not a withheld value.
     Longer or multi-word reasons stay withheld."""
     return (
         len(path) >= 2
         and path[0] in _UPLOAD_REASON_ROOTS
-        and path[-1] == "reason"
-        and len(norm_val) <= 6
+        and (
+            (path[-1] == "reason" and len(norm_val) <= 6)
+            or (path[-1] == "source" and len(norm_val) <= 12)
+        )
         and norm_val.isalpha()
     )
 
