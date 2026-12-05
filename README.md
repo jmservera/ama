@@ -47,6 +47,31 @@ loopback.
   test and pilot environments only. The demonstrator is not production
   accepted; see the [pilot-readiness decisions](./docs/adrs/0002-pilot-readiness-architecture.md).
 
+## Spinning up the demo environment
+
+Between demos the Azure demo is parked to avoid spend: the Container Apps run
+at zero minimum replicas and the live IoT jobs are paused. All commands need
+`az login` and use resource group `ama` (override with `ZF_RESOURCE_GROUP`).
+
+1. Raise the minimum instances so there is no cold start:
+   `tools/demo-scale.sh min 1` (check with `tools/demo-scale.sh status`).
+2. Start the IoT simulator and receiver: `tools/demo-simulator.sh on`, then
+   `tools/demo-simulator.sh run` to fire one simulator run now. Confirm with
+   `tools/demo-simulator.sh status`.
+3. Rebuild or refresh the demo data. These steps are idempotent and run inside
+   the VNet on the deployed API image, for example through a Container Apps job:
+   * Page embeddings for chat retrieval: `python tools/index-page-embeddings.py`
+     with `ZF_LAW_STORE=mssql`, `ZF_LAW_BLOB_ACCOUNT_URL`, `ZF_LAW_BLOB_CONTAINER`,
+     `AI_ENDPOINT` and `AZURE_CLIENT_ID` set. It reports `pages` and `embedded`.
+   * Handoff due times: `python -m zava_forward.core.demo_handoff_due_seed inspect`,
+     then `apply` (`revert` undoes it), with `ZF_STORE=mssql` and the SQL settings.
+   * Sensor consent mix: `python tools/demo_consent_mix.py plan`, then `apply`.
+4. Run the read-only check `python tools/demo_preflight.py` before presenting.
+
+After the demo, run `tools/demo-scale.sh min 0` and `tools/demo-simulator.sh off`.
+`off` sets a cron that never fires and saves the previous schedule in the job
+tag `zf-paused-cron`; `on` restores it.
+
 ## Core Documents
 
 * [Project Knowledge Base](./docs/reference/README.md), the index for all
