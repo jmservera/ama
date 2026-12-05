@@ -151,8 +151,8 @@ ISOLATION_WITHHELD = (
 )
 ACTION_WITHHELD = (
     "That reply was withheld because it said an action was taken or decided, which "
-    "this assistant cannot do. No record was changed. Check the case card or ask "
-    "the data owner."
+    "this assistant cannot do. No record was changed. Ask a case question instead, "
+    "or check the case card or ask the data owner."
 )
 NOTHING_RETRIEVED = (
     "Nothing was retrieved for this question, so there is no answer to show. "
