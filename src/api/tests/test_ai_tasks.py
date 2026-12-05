@@ -183,6 +183,23 @@ class TasksMixin:
         self.assertEqual(negated["unresolved"], [])
         self.assertEqual(asserted["unresolved"], ["safety issue is not open on the cases named here"])
 
+    def test_briefing_items_flag_a_negated_safety_claim_a_named_case_contradicts(self):
+        facts = [
+            dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=0),
+            dict(id="ZF-2", address="2 Low Road", stage="Survey", days=5, open_safety=1),
+        ]
+        text = "No cases currently waiting for safety issues to be resolved, but {} is pending."
+        clear, contradicted = ai_tasks.briefing_items(
+            [
+                dict(text=text.format("1 High Street"), citations=[], unresolved=[]),
+                dict(text=text.format("2 Low Road"), citations=[], unresolved=[]),
+            ],
+            facts,
+        )[0]
+        self.assertEqual(clear["unresolved"], [])
+        self.assertEqual(contradicted["unresolved"], ["a case named here has an open safety issue"])
+        self.assertEqual(contradicted["citation_basis"], "none")
+
     def test_split_case_markers_lists_each_case_id_once(self):
         ids = {"ZF-1": [], "ZF-2": []}
         self.assertEqual(ai_tasks.split_case_markers(["ZF-1, ZF-2", "ZF-2"], ids), ["ZF-1", "ZF-2"])
