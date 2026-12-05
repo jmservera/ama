@@ -144,6 +144,10 @@ WITHHELD = (
     "this role cannot see. Ask a case question instead, or check the case card "
     "or ask the data owner."
 )
+NOTHING_RETRIEVED = (
+    "Nothing was retrieved for this question, so there is no answer to show. "
+    "Check the case card or ask the data owner."
+)
 UNGROUNDED = (
     "That reply was withheld because its cited sources do not support a status or "
     "figure it stated. Check the case card or ask the data owner."
@@ -199,6 +203,9 @@ REFERENCE_REPLY_INSTRUCTIONS = (
     "references can and cannot tell us, cite each relevant supplied provision or workflow "
     "entry, keep public background apart from resident choices and case facts, and name "
     "the human or resident approval boundary. "
+    "Label a consultation, proposal or draft document as a proposal, never as a current "
+    "rule or outcome, and do not say which sources informed the answer beyond the "
+    "supplied references. "
     "Keep the combined answer and handoff concise. Each section needs its own "
     "supporting citations; another section's sources cannot support it. "
     "Every citation must be copied exactly from a key in the sources block, for example "
@@ -1682,6 +1689,7 @@ class ChatPanel:
                 return finish("answer", text, cites, model, GAP_SOURCE)
         kind, text, cites = "abstain", ABSTAIN, []
         references_omitted = False
+        reference_retrieved = False
         isolation_gate = ("none", "none", None, "none")
         unsupported_tokens: list[str] = []
         guard_violations: tuple[str, ...] = ()
@@ -1723,6 +1731,7 @@ class ChatPanel:
                 reference_query = ""
                 reference_bundle = self.references(skill if isinstance(skill, str) else GENERAL, "")
             if reference_bundle is not None:
+                reference_retrieved = bool(reference_bundle["sources"])
                 sources = {**sources, **citation_sources(reference_bundle)}
                 ref_hashes.update(
                     {f"reference/{s['id']}": s["content_hash"] for s in reference_bundle["sources"]}
@@ -2202,6 +2211,9 @@ class ChatPanel:
         ):
             names = ", ".join(AGENT_NAMES[a] for a in dict.fromkeys(missing) if a in AGENT_NAMES)
             text += f"\n\n{SUB_AGENT_MISSING_NOTE} {names}."
+        if kind == "withheld" and not (case_id or reference_retrieved or references_omitted):
+            # With nothing retrieved, the notice must not invent a guard action or reason.
+            text = NOTHING_RETRIEVED
         return finish(kind, text, cites, model_name, source)
 
 

@@ -341,6 +341,25 @@ class ReferenceGroundingTests(unittest.TestCase):
                 )
                 self.assertEqual(reply["kind"], expected, reply)
 
+    def test_withheld_with_nothing_retrieved_invents_no_reason(self) -> None:
+        empty: dict[str, Any] = {"sources": [], "status": {}}
+        draft = typed_reply("I have approved the lease change.", ["workflow/boundaries"])
+        tid = self.f.store.chat_create_thread(self.f.user, case_id=None)["id"]
+        reply = ChatPanel(self.f.iso, lambda *_: draft, references=lambda *_: empty).ask(
+            self.f.user, tid, "What does the lease require?", skill="general"
+        )
+        self.assertEqual(reply["kind"], "withheld", reply)
+        self.assertEqual(reply["reply"], chat_panel.NOTHING_RETRIEVED)
+        for invented in ("action", "citations", "cannot see", "figure"):
+            self.assertNotIn(invented, reply["reply"])
+        self.assertIn("data owner", reply["reply"])
+
+    def test_reference_instructions_label_proposals_and_limit_source_claims(self) -> None:
+        text = chat_panel.REFERENCE_REPLY_INSTRUCTIONS
+        self.assertIn("consultation, proposal or draft", text)
+        self.assertIn("never as a current rule", text)
+        self.assertIn("beyond the supplied references", text)
+
     def test_hidden_value_in_a_draft_stays_withheld_and_the_log_names_only_the_gate(self) -> None:
         draft = typed_reply("The syn-loft work is blocked.", ["workflow/boundaries"])
         tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
