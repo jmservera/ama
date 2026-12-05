@@ -148,13 +148,29 @@ class BaselineCase(unittest.TestCase):
             did = f"stale-{kind}"
             self.store.docstore.put(seed.BASELINE_CASE, did, b"x", "text/plain")
             case["documents"].append({"id": did, "kind": kind, "name": "x.txt", seed.MARK: {}})
-        own = {"id": "own", "kind": "Design", "name": "own.txt", "generated": False}
+        own = {"id": "own", "kind": "Other", "name": "own.txt", "generated": False}
         case["documents"].append(own)
         result = seed.repair_baseline(self.store)
         self.assertEqual(result["files_removed"], 2)
         self.assertEqual(self.kinds(), ["EPC", "Survey"])
         self.assertIn(own, case["documents"])
         self.assertEqual(seed.repair_baseline(self.store)["files_removed"], 0)
+
+    def test_repair_retires_unmarked_probe_uploads_filed_as_design_or_consent(self) -> None:
+        case = self.store.cases[seed.BASELINE_CASE]
+        seed.run(self.store, apply=True)
+        for i, kind in enumerate(("Design", "Design", "Consent")):
+            did = f"probe-{i}"
+            self.store.docstore.put(seed.BASELINE_CASE, did, b"x", "text/plain")
+            case["documents"].append({"id": did, "kind": kind, "name": "live-async-2.txt"})
+        generated = {"id": "gen", "kind": "Design", "name": "g.pdf", "generated": True}
+        case["documents"].append(generated)
+        result = seed.repair_baseline(self.store)
+        self.assertEqual(result["files_removed"], 3)
+        self.assertEqual(self.kinds(), ["EPC", "Survey"])
+        self.assertEqual(
+            [d["id"] for d in case["documents"] if d["kind"] in seed.BASELINE_MISSING], ["gen"]
+        )
 
     def test_repair_retires_unmarked_strays_and_refreshes_an_outdated_epc(self) -> None:
         case = self.store.cases[seed.BASELINE_CASE]

@@ -222,10 +222,12 @@ def revert(store: Any) -> dict[str, Any]:
 def repair_baseline(store: Any) -> dict[str, Any]:
     """Remove seeded Design and Consent records from the baseline case and pin the next action.
 
-    Also retires the unmarked stray uploads in BASELINE_STRAY_FILES and replaces a seeded EPC file
-    whose text is older than the current seed text. Other documents stay. `waiting_on` is set to
-    the case owner (the demo overlay owner) when it names someone else; the earlier value is kept
-    under `demo_baseline_pin` and the change is audited with the reason `demo baseline reset`.
+    Also retires the unmarked stray uploads in BASELINE_STRAY_FILES, any unmarked upload filed as
+    Design or Consent (a probe upload makes the case journey show Assessment as Done), and replaces
+    a seeded EPC file whose text is older than the current seed text. Other documents stay.
+    `waiting_on` is set to the case owner (the demo overlay owner) when it names someone else; the
+    earlier value is kept under `demo_baseline_pin` and the change is audited with the reason
+    `demo baseline reset`.
     """
     removed = 0
     pinned = False
@@ -241,7 +243,12 @@ def repair_baseline(store: Any) -> dict[str, Any]:
             stray = [
                 d
                 for d in docs
-                if isinstance(d, dict) and MARK not in d and d.get("name") in BASELINE_STRAY_FILES
+                if isinstance(d, dict)
+                and MARK not in d
+                and (
+                    d.get("name") in BASELINE_STRAY_FILES
+                    or (d.get("kind") in BASELINE_MISSING and not d.get("generated"))
+                )
             ]
             _, current = build_text(store._case(BASELINE_CASE), "EPC", BASELINE_STYLE)
             current_sha = hashlib.sha256(current.encode("utf-8")).hexdigest()
