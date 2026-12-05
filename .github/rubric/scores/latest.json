@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-05T20:49:08+00:00",
-  "commit": "52b60643cbca973c15d0c1f850687ba8e401b6b8",
+  "scored_at": "2026-12-05T21:20:12+00:00",
+  "commit": "6a92ed4c77b412ff3616ba8fc4d7492e55983198",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47567086408",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47570091489",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "e960df3776af3b6ab496e32a3e1dd4a68e0d7d9c129f61130d99f43d6366d4a1",
+    "solution-code": "0288942281c07f23e5d00342c0b74b376e947300f70f41111a77c384c0b29a63",
     "infrastructure": "ef4334c6bb680dde818b0189e2d79703119c58e457022fd7b3ef5b3604bbdb54",
     "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
     "pitch": "cf9ace80bc6a4e5a5eda7929da4ff02205a32659663d3b47a881b75ab05a7466",
@@ -47,24 +47,23 @@
         "src/api/src/zava_forward/api/server.py:1607-1621",
         "src/core/src/zava_forward/core/reference_grounding.py:79-82"
       ],
-      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Diff only touches chat_panel.py history trimming, unrelated to this control; ceiling (5) unchanged."
+      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Diff only touches role-screens.js concurrency, unrelated to this control; ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_panel.py:1854-1862",
-        "src/api/tests/test_chat_panel.py:1225-1238"
+        "src/api/src/zava_forward/api/web/role-screens.js:151-176",
+        "src/api/tests/test_role_screens.py:357-397"
       ],
-      "rationale": "New history-trimming loop drops oldest turns before refusing a prompt for size, closing a gap where a long thread could cause an avoidable fallback; covered by a new unit test. Within existing ceiling (5)."
+      "rationale": "Sequential awaits for independent case-list/case-detail and load/overview fetches replaced with Promise.all, with a new Node-harness test asserting peak concurrency of 2. Correctness-preserving refactor; already at ceiling (5), unchanged."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/ai_consumption.py:1129-1139",
-        "src/core/src/zava_forward/core/telemetry.py:424-430",
-        "src/core/tests/test_telemetry.py:498-508"
+        "src/api/src/zava_forward/api/web/role-screens.js:151-176",
+        "src/api/src/zava_forward/api/web/role-screens.js:372-382"
       ],
-      "rationale": "Resilience pattern (single retry then fail-closed) for a named SQL write-lock timeout, with telemetry span and unit tests. Diff unrelated; ceiling (5) unchanged."
+      "rationale": "Parallelizing independent API fetches (Promise.all) reduces latency across multiple role screens, reinforcing operations/performance quality already at ceiling (5). Unchanged."
     },
     "A6": {
       "score": 5,
@@ -74,7 +73,7 @@
         "src/core/src/zava_forward/core/projection.py:461-485",
         "src/core/tests/test_withheld_overfire_2736.py:47-71"
       ],
-      "rationale": "Evaluation honesty strong. This diff's history-trimming change does not touch evaluation metrics or grounding behaviour. Ceiling (5) unchanged."
+      "rationale": "Evaluation honesty strong. This diff's frontend concurrency change does not touch evaluation metrics or grounding behaviour. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -82,7 +81,7 @@
         "src/core/src/zava_forward/core/chat_routing.py:107-136",
         "src/core/src/zava_forward/core/chat_panel.py:1645-1660"
       ],
-      "rationale": "route_question dispatches up to three agents in separate spans, a bounded coordination pattern not a new autonomous loop. Diff unrelated; ceiling (5) unchanged."
+      "rationale": "route_question dispatches up to three agents in separate spans, a bounded coordination pattern not a new autonomous loop. Diff unrelated (UI data-fetch parallelism only); ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
@@ -129,7 +128,7 @@
         "docs/capstone/pitch/questions-and-answers.md:1-20",
         "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "This diff touches only solution code (chat_panel.py history trimming, test_chat_panel.py), not capstone docs or the deck. Baseline (4) unchanged."
+      "rationale": "This diff touches only frontend solution code (role-screens.js concurrency, test_role_screens.py), not capstone docs or the deck. Baseline (4) unchanged."
     },
     "B7": {
       "score": 5,
