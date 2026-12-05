@@ -44,6 +44,31 @@ class WithheldOverfireTests(unittest.TestCase):
             projection.contains_withheld_value("A Wheelchair user", withheld("Wheelchair user"))
         )
 
+    def test_document_source_label_is_not_withheld_but_free_text_is(self) -> None:
+        raw = {
+            "id": "ZF-9",
+            "documents": [{"source": "Installer"}],
+            "document_history": [{"source": "Pat Example's solicitor"}],
+        }
+        values = projection.withheld_case_values(raw, {})
+        self.assertNotIn("installer", values)
+        self.assertIn("pat example's solicitor", values)
+        reply = "The installer uploads the evidence."
+        self.assertFalse(projection.contains_withheld_value(reply, values))
+        store = type("S", (), {"cases": {"ZF-9": raw}})()
+        self.assertNotIn("installer", projection.out_of_scope_values(store, RC)["ZF-9"])
+
+    def test_blocked_gate_is_named_in_the_notice(self) -> None:
+        self.assertIn("isolation check", chat_panel.ISOLATION_WITHHELD)
+        self.assertIn("action", chat_panel.ACTION_WITHHELD)
+        for notice in (chat_panel.ISOLATION_WITHHELD, chat_panel.ACTION_WITHHELD):
+            self.assertNotEqual(notice, chat_panel.WITHHELD)
+            self.assertIn("case card", notice)
+
+    def test_prompt_separates_reference_from_case_and_proposal_from_rule(self) -> None:
+        self.assertIn("not evidence about the case", chat_panel.SYSTEM)
+        self.assertIn("proposal document is not a current rule", chat_panel.SYSTEM)
+
     def test_withheld_notice_gives_a_manual_route(self) -> None:
         for notice in (chat_isolation.REFUSAL, chat_panel.WITHHELD):
             self.assertIn("case card", notice)
