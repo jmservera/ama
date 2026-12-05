@@ -246,6 +246,16 @@ def reference_standard_question(question: str) -> bool:
     return bool(REFERENCE_STANDARD.search(question)) and not CASE_SIGNOFF.search(question)
 
 
+PROPOSED_REFERENCE = re.compile(
+    r"\b(?:consultations?|drafts?|proposed|proposals?|rule\s+changes?)\b", re.I
+)
+
+
+def reference_proposal_question(question: str) -> bool:
+    """A safety-worded question about a consultation or draft document, not the case's own rules."""
+    return bool(PROPOSED_REFERENCE.search(question))
+
+
 def intent(question: str) -> str | None:
     for name, pattern in INTENTS:
         if pattern.search(question):

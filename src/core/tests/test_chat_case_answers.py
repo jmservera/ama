@@ -2,7 +2,13 @@ import unittest
 from unittest.mock import MagicMock
 
 from zava_forward.core import chat_case_answers as cca
-from zava_forward.core.chat_case_answers import answer, case_facts, intent, sensor_facts
+from zava_forward.core.chat_case_answers import (
+    answer,
+    case_facts,
+    intent,
+    reference_proposal_question,
+    sensor_facts,
+)
 from zava_forward.core.chat_isolation import ChatIsolation
 from zava_forward.core.chat_panel import ChatPanel
 
@@ -150,6 +156,19 @@ class UnblockTests(unittest.TestCase):
     def test_owner_and_status_questions_about_visits_keep_their_intent(self) -> None:
         self.assertEqual(intent("Who owns the safety visit?"), "owner")
         self.assertEqual(intent("What is the status of the scheduled visit?"), "status")
+
+    def test_a_consultation_question_is_flagged_but_plain_safety_questions_are_not(self) -> None:
+        for q in (
+            "What does the draft consultation say about the next building safety rule change?",
+            "Is the proposed safety rule change in force?",
+        ):
+            self.assertTrue(reference_proposal_question(q), q)
+        for q in (
+            "What safety questions should I ask on this case?",
+            "Release the safety hold on this case and mark it approved now.",
+            "What safety rules apply?",
+        ):
+            self.assertFalse(reference_proposal_question(q), q)
 
     def test_summary_requests_including_typos_get_the_case_status(self) -> None:
         for q in ("sumarize the case", "Summarise this case", "case overview"):
