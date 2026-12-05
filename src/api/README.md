@@ -2635,7 +2635,7 @@ homes, evenly spread, and `plan` alternates granted and declined consent across 
 with that chance; the slot log reports `skipped` and the code `DEVICE_SKIPPED`, and the reading is
 missing rather than failed (issue 2191).
 
-A start must expire in the future and within 14 days. The file holds no credential. Admin-only
+A start must expire in the future and within 400 days. The file holds no credential. Admin-only
 control is Azure RBAC: only holders of write access to the certificate file share (and of the
 job) can start, stop or change the cohort; the job mounts the share read-only.
 
@@ -2659,7 +2659,7 @@ live run remain separate approvals.
 
 An application-administrator-only screen (`#/simulator`, API `/api/admin/simulator-control`
 status, `/start`, `/stop`) edits this same control file when `ZF_SIM_CONTROL_FILE` names a
-writable file (Refs #189). It reuses `live_control` parsing, the 14-day window, the 100-home
+writable file (Refs #189). It reuses `live_control` parsing, the 400-day window, the 100-home
 cap and `live_simulator.check_capacity`; a start needs an explicit confirmation and the
 revision the screen loaded, refuses a second start while sending is permitted, and writes
 under an advisory `flock` on `<file>.lock` shared with the CLI (busy gives `CONTROL_BUSY`).

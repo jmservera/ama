@@ -60,3 +60,7 @@ scope is USD 5.16 month to date. The quota is 400000 messages per day on B1 (obs
 
 The criterion stays unticked unless the owner accepts this table for the demo; the control-to-alert link is
 configuration, not code, and no live run exists to observe it.
+
+## Update 2026-12-05
+
+The owner approved raising the finite window limit from 14 to 400 days so the demo control file can run to 2027-12-31 (approval reference OWNER-2026-11-20-demo-184). The 14-day figures above record the original decision. The enabled flag, home cap and finite-expiry checks are unchanged.
