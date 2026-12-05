@@ -12,6 +12,8 @@ param entraAdminGroupObjectId string
 @allowed(['Group', 'User', 'Application'])
 param entraAdminPrincipalType string = 'Group'
 param enableLock bool
+@description('Production default true records BATCH_COMPLETED_GROUP in the server audit. Only the development profile may set false (main.bicep guard), leaving authentication events as the sole audited groups to cut Log Analytics ingestion (Refs #2870).')
+param auditBatchCompleted bool = true
 param zoneRedundant bool = false
 @description('serverless (GP_S_Gen5, dev), provisioned (GP_Gen5, pilot; ADR 0002 decision 1) or dtu (Standard S0, 10 DTU, demo only; ignores vCores and auto-pause).')
 @allowed(['serverless', 'provisioned', 'dtu'])
@@ -89,11 +91,13 @@ resource serverAudit 'Microsoft.Sql/servers/auditingSettings@2024-05-01-preview'
   properties: {
     state: 'Enabled'
     isAzureMonitorTargetEnabled: true
-    auditActionsAndGroups: [
-      'SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP'
-      'FAILED_DATABASE_AUTHENTICATION_GROUP'
-      'BATCH_COMPLETED_GROUP'
-    ]
+    auditActionsAndGroups: concat(
+      [
+        'SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP'
+        'FAILED_DATABASE_AUTHENTICATION_GROUP'
+      ],
+      auditBatchCompleted ? ['BATCH_COMPLETED_GROUP'] : []
+    )
   }
 }
 

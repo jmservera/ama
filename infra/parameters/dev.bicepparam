@@ -33,6 +33,7 @@ param modelDeployments = [
 param apiMinReplicas = 0
 param enableLocks = false
 param deploymentProfile = 'development'
+param demoSqlAuditMinimum = true
 param allowPublicNetworkAccess = false
 param keyVaultPurgeProtection = false
 param registryQuarantineEnabled = false

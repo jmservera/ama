@@ -132,6 +132,9 @@ param deploymentProfile string = 'production'
 @description('Development only. Explicit public opt-in for services other than SQL, which is always private. Keep false for shared stacks.')
 param allowPublicNetworkAccess bool = false
 
+@description('Development only (Refs #2870). True stops SQL server auditing from recording BATCH_COMPLETED_GROUP, leaving successful and failed database authentication; it does not change app business audit, SQL ledger or other controls. The production profile rejects it.')
+param demoSqlAuditMinimum bool = false
+
 @description('Development only. False sets a 7 day Key Vault soft delete without purge protection so the name can be purged and reused.')
 param keyVaultPurgeProtection bool = true
 @description('Development only. Explicit false permits immediate image pulls without quarantine. Production requires true.')
@@ -248,6 +251,7 @@ module guard 'modules/guard.bicep' = {
     resourceGroupMustBeAma: resourceGroup().name == 'ama' ? 'ok' : ''
     primaryLocationMustBeUKSouth: location == 'uksouth' ? 'ok' : ''
     productionProfileForbidsPublicNetworkAccess: isDev || !allowPublicNetworkAccess ? 'ok' : ''
+    sqlAuditMinimumRequiresDevelopmentProfile: !demoSqlAuditMinimum || isDev ? 'ok' : ''
     productionProfileRequiresKeyVaultPurgeProtection: isDev || keyVaultPurgeProtection ? 'ok' : ''
     productionProfileRequiresRegistryQuarantine: isDev || registryQuarantineEnabled ? 'ok' : ''
     productionProfileRequiresImmutableLedgerDigests: isDev || (ledgerDigestImmutableStorage && ledgerDigestRequireRetentionLock && ledgerDigestImmutabilityDays >= 365) ? 'ok' : ''
@@ -302,6 +306,7 @@ module monitoring 'modules/monitoring.bicep' = {
   params: {
     allowPublicNetworkAccess: publicAccess
     allowPublicQueries: allowPublicMonitoringQueries
+    ordinaryTableRetentionDays: isDev ? 31 : 90
     prefix: prefix
     location: location
     tags: allTags
@@ -397,6 +402,7 @@ module sql 'modules/sql.bicep' = {
     entraAdminGroupName: sqlAdminGroupName
     entraAdminGroupObjectId: sqlAdminGroupObjectId
     entraAdminPrincipalType: sqlAdminPrincipalType
+    auditBatchCompleted: !demoSqlAuditMinimum
     enableLock: enableLocks
     zoneRedundant: zoneRedundant
     sqlTier: sqlTier

@@ -383,6 +383,18 @@ audited role disposition and successful notification.
 
 ## Budget Notifications
 
+### LA ingestion
+
+Anchor: `la-ingestion`. `alert-${prefix}-la-ingestion`: billable Log Analytics
+ingestion over 24 hours above `ingestionWarningGbPerDay` (default 5 GB); email
+and webhook through the operations action group. Proposed owner: Digital service
+owner. Triage: `Usage | where IsBillable | summarize sum(Quantity) / 1024 by
+DataType`, then find the producer (SQL audit rows in `AzureDiagnostics`,
+`AppDependencies`, console logs). Response: remove the noisy source or lower its
+audit scope; do not set a workspace daily cap and do not shorten AI evidence
+tables. Recovery: a later 24 hour window below the level. This is a warning, not a
+cap, and it does not stop ingestion of AI audit records.
+
 ### Budget actual80
 
 Anchor: `budget-actual80`. `budget-${prefix}:actual80`: monthly resource-group
