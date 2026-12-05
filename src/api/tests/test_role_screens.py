@@ -354,6 +354,49 @@ console.log(JSON.stringify(homes.map(home => {
         self.assertIn('"aria-current"', source)
         self.assertIn("Reset screen view", source)
 
+    def test_case_view_requests_independent_data_together(self) -> None:
+        result = subprocess.run(
+            [
+                "node",
+                "-e",
+                r"""
+const fs = require("node:fs");
+const vm = require("node:vm");
+const host = fs.readFileSync(process.argv[1] + "/role-screens.js", "utf8");
+const started = [];
+let pending = 0, peak = 0;
+const slow = async (name, value) => {
+  started.push(name); pending += 1; peak = Math.max(peak, pending);
+  await new Promise(resolve => setTimeout(resolve, 20));
+  pending -= 1; return value;
+};
+const context = vm.createContext({
+  URLSearchParams, Intl, AbortController, setTimeout,
+  location: {hash: "#/screens?screen=synthetic&case=C1"},
+  me: {user: {role: "Synthetic role"}},
+  routeController: new AbortController(), workspaceStatus: {},
+  api: (path) => slow(path, path.includes("/C1") ? {id: "C1"} : {items: [], total: 0}),
+  h: (tag, attrs, ...kids) => ({tag, attrs, kids}),
+  show: () => {}
+});
+vm.runInContext(host, context);
+context.slow = slow;
+vm.runInContext(`registerRoleScreen({id: "synthetic", title: "Synthetic", roles: ["Synthetic role"],
+  load: () => slow("load", {}), overview: () => slow("overview", null),
+  render: () => null}); roleScreensView()`, context).then(() => {
+  console.log(JSON.stringify({started, peak}));
+});
+""",
+                str(WEB),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        out = json.loads(result.stdout)
+        self.assertEqual(out["peak"], 2)
+        self.assertEqual(sorted(out["started"][2:]), ["load", "overview"])
+
     def test_specialist_view_links_in_case_map_and_list(self) -> None:
         app = (WEB / "app.js").read_text()
         self.assertIn('"Go to specialist view"', app)

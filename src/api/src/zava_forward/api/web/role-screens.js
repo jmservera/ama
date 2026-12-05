@@ -151,16 +151,20 @@ async function roleScreensView() {
   }
   announce(`${me.user.role}. ${screen.title}. Loading recorded evidence.`);
   show(h("h1", {}, screen.title), h("p", { role: "status", "aria-live": "polite", "aria-busy": "true" }, "Loading recorded evidence."));
-  const data = await api(`/api/cases?view=all&limit=20&offset=${page * 20}`, undefined, signal);
-  const c = caseId ? await api(`/api/cases/${encodeURIComponent(caseId)}`, undefined, signal) : null;
+  const [data, c] = await Promise.all([
+    api(`/api/cases?view=all&limit=20&offset=${page * 20}`, undefined, signal),
+    caseId ? api(`/api/cases/${encodeURIComponent(caseId)}`, undefined, signal) : null
+  ]);
   if (c && c.id !== caseId) {
     announce(`${me.user.role}. ${screen.title}. Record mismatch.`);
     return show(h("h1", {}, screen.title), h("p", { role: "alert" }, `The record returned does not match the requested home ${caseId}, so nothing is shown for it. Your access has not changed. Owner: your team manager. Next action: choose the home again from the queue.`),
       h("a", { "data-reset": "true", href: screenHref(id, null, 0, false) }, "Reset screen view"));
   }
-  const extra = c && screen.load ? await screen.load(c) : null;
-  const overview = screen.overview ? await screen.overview(signal, data.items, c, page)
-    : !c && screen.summarise && data.items.length ? await screen.summarise(data.items, signal) : null;
+  const [extra, overview] = await Promise.all([
+    c && screen.load ? screen.load(c) : null,
+    screen.overview ? screen.overview(signal, data.items, c, page)
+      : !c && screen.summarise && data.items.length ? screen.summarise(data.items, signal) : null
+  ]);
   signal.throwIfAborted();
   const isResidentRoleScreen = screen.id === "resident-choice" || screen.id === "resident-service-issues";
   const label = (row) => `${row.id}: ${row.address || "Address unknown"}. ${row.status || row.stage || "State unknown"}`;
@@ -368,9 +372,11 @@ registerRoleScreen({
   roles: screenManagers,
   async load() {
     const signal = routeController.signal;
-    const portfolio = await api("/api/cases?view=all&limit=1&offset=0", undefined, signal);
-    const report = await api("/api/ai/report", undefined, signal).catch(() => null);
-    const queue = await api("/api/asset/stock-queue", undefined, signal).catch(() => null);
+    const [portfolio, report, queue] = await Promise.all([
+      api("/api/cases?view=all&limit=1&offset=0", undefined, signal),
+      api("/api/ai/report", undefined, signal).catch(() => null),
+      api("/api/asset/stock-queue", undefined, signal).catch(() => null)
+    ]);
     return { portfolio, report, queue };
   },
   render(c, extra) {
@@ -1967,8 +1973,10 @@ registerRoleScreen({
   roles: financeRoles,
   async load() {
     const signal = routeController.signal;
-    const queue = await api("/api/finance", undefined, signal).catch(() => null);
-    const report = await api("/api/ai/report", undefined, signal).catch(() => null);
+    const [queue, report] = await Promise.all([
+      api("/api/finance", undefined, signal).catch(() => null),
+      api("/api/ai/report", undefined, signal).catch(() => null)
+    ]);
     return { queue, report };
   },
   render(c, extra) {
@@ -2139,8 +2147,10 @@ registerRoleScreen({
   roles: financeRoles,
   async load(c) {
     const signal = routeController.signal;
-    const review = await api(`/api/cases/${encodeURIComponent(c.id)}/form-review`, undefined, signal).catch(() => null);
-    const report = await api("/api/ai/report", undefined, signal).catch(() => null);
+    const [review, report] = await Promise.all([
+      api(`/api/cases/${encodeURIComponent(c.id)}/form-review`, undefined, signal).catch(() => null),
+      api("/api/ai/report", undefined, signal).catch(() => null)
+    ]);
     for (const d of Array.isArray(review?.drafts) ? review.drafts : []) {
       if (d.draft_id && d.status !== "Unavailable") {
         d.proposal_freshness = await api(`/api/cases/${encodeURIComponent(c.id)}/form-review/${encodeURIComponent(d.draft_id)}/proposal-freshness`, undefined, signal).catch(() => null);
