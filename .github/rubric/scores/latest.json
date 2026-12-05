@@ -2,16 +2,16 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-05T01:04:20+00:00",
-  "commit": "db8b9963448147235f33cd245a65cc3a5ed628cc",
+  "scored_at": "2026-12-05T08:54:56+00:00",
+  "commit": "d6972bffc33fd55b89343ab66503148b9238e23d",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47458181450",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47500972592",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
     "solution-code": "a82516ee79cf1f8d6076295d6a495468626729adbf5f813af99bc091dff73635",
-    "infrastructure": "478c4302aa915d269bd2060bba45577e7c5e0e40a72549ad5ea2eae59b1cbd59",
+    "infrastructure": "f060d12ed98c76ce64737a70ffc285d091ab5291dc0237c76f41186c6968fbfd",
     "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
     "pitch": "cf9ace80bc6a4e5a5eda7929da4ff02205a32659663d3b47a881b75ab05a7466",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
@@ -64,7 +64,7 @@
         "src/core/src/zava_forward/core/telemetry.py:424-430",
         "src/core/tests/test_telemetry.py:498-508"
       ],
-      "rationale": "Resilience pattern (single retry then fail-closed) added for a named SQL write-lock timeout, with its own telemetry span reason (sql_write_lock_timeout) for observability and new unit tests covering retry and still-held late case. Reinforces ceiling (5); unchanged."
+      "rationale": "Resilience pattern (single retry then fail-closed) added for a named SQL write-lock timeout, with its own telemetry span reason for observability and new unit tests. This PR adds dev-only LA table retention, an ingestion warning alert without a daily cap, and a guarded SQL audit minimum with test..."
     },
     "A6": {
       "score": 5,
