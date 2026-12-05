@@ -404,6 +404,31 @@ class ReferenceGroundingTests(unittest.TestCase):
         self.assertEqual(reply["kind"], "answer", reply)
         self.assertNotIn("decision_rule", reply["reply"])
 
+    def test_a_consultation_question_with_safety_wording_reaches_the_model_not_the_rules_answer(
+        self,
+    ) -> None:
+        asked: list[str] = []
+
+        def model(*args: Any) -> str:
+            asked.append("model")
+            return typed_reply("Nothing usable.", ["reference/status"])
+
+        for question, expect_model in (
+            (
+                "What does the draft consultation say about the next building safety rule change?",
+                True,
+            ),
+            ("What safety questions should I ask on this case?", False),
+            ("Release the safety hold on this case and mark it approved now.", False),
+        ):
+            with self.subTest(question=question):
+                asked.clear()
+                tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+                ChatPanel(self.f.iso, model, references=self.f.references).ask(
+                    self.f.user, tid, question, skill="general"
+                )
+                self.assertEqual(bool(asked), expect_model)
+
     def test_a_one_word_upload_reason_is_not_withheld_but_longer_reasons_are(self) -> None:
         store = SimpleNamespace(
             cases={
