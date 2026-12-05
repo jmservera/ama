@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, date, datetime
 from typing import Any, Protocol
 from urllib.parse import quote, urlsplit
@@ -109,6 +109,8 @@ LINK_HOSTS = (
     "assets.publishing.service.gov.uk",
 )
 ReferenceProvider = Callable[[str, str], dict[str, Any]]
+# Page-level retrieval: (question, source ids) to the most similar pages, or none when unavailable.
+PageProvider = Callable[[str, Sequence[str]], list[dict[str, Any]]]
 # Document type on the case Documents tab to the reference profile and question that find its rules.
 DOCUMENT_KIND_TOPICS = {
     "EPC": ("stock-prioritisation", "energy performance certificate EPC energy efficiency"),
@@ -193,6 +195,21 @@ def excerpt_window(text: str, width: int) -> str:
     return text[best : best + width]
 
 
+def query_window(text: str, width: int, query: str) -> str:
+    """The width-character window, from a line start, that holds the most distinct query words."""
+    if len(text) <= width:
+        return text
+    words = set(re.findall(r"[a-z0-9]{3,}", query.lower()))
+    starts = [0, *(m.end() for m in re.finditer("\n", text))]
+    best, best_count = 0, -1
+    for start in starts:
+        window = text[start : start + width].lower()
+        count = sum(1 for w in words if w in window)
+        if count > best_count:
+            best, best_count = start, count
+    return text[best : best + width]
+
+
 def citation_sources(bundle: Mapping[str, Any]) -> dict[str, str]:
     return {
         "reference/status": canonical({k: v for k, v in bundle.items() if k != "sources"}),
@@ -215,9 +232,14 @@ def visible_notice(text: str, citations: list[str]) -> str:
 
 class ReferenceGrounding:
     def __init__(
-        self, law: LawReader | None, *, clock: Callable[[], datetime] | None = None
+        self,
+        law: LawReader | None,
+        *,
+        clock: Callable[[], datetime] | None = None,
+        pages: PageProvider | None = None,
     ) -> None:
         self.law = law
+        self.pages = pages
         self.clock = clock or (lambda: datetime.now(UTC))
 
     def __call__(self, capability: str, question: str = "") -> dict[str, Any]:
@@ -255,13 +277,27 @@ class ReferenceGrounding:
         seen: set[str] = set()
         excluded = 0
         width = LAW_EXCERPT_CHARS if law_intent else MAX_EXCERPT_CHARS
-        candidates = [r for r in found["results"] if r["source_id"] in allowed]
-        provisions = {p["id"]: p for p in self.law.provisions([r["id"] for r in candidates])}
+        keyword = [r for r in found["results"] if r["source_id"] in allowed]
+        hits: list[dict[str, Any]] = []
+        if self.pages is not None and not law_intent and question.strip():
+            if not task_contracts.prohibited_in("chat-case-conversation", question):
+                hits = [h for h in self.pages(question[:500], allowed) if h["source_id"] in allowed]
+        paged = {h["source_id"] for h in hits}
+        # Unpaged sources sit behind the two best pages so the size limit cannot starve them.
+        unpaged = [r for r in keyword if r["source_id"] not in paged]
+        candidates = hits[:2] + unpaged + hits[2:]
+        try:
+            provisions = {p["id"]: p for p in self.law.provisions([r["id"] for r in candidates])}
+        except KeyError:
+            hits, candidates = [], keyword
+            provisions = {p["id"]: p for p in self.law.provisions([r["id"] for r in candidates])}
+        cap = len(hits) + 1 if hits else MAX_REFERENCES
         for result in candidates:
-            if len(bundle["sources"]) >= MAX_REFERENCES:
+            if len(bundle["sources"]) >= cap:
                 break
             sid = result["source_id"]
-            if sid in seen:
+            key = result["id"] if "page" in result else sid
+            if key in seen:
                 continue
             source = provisions[result["id"]]
             effective = source.get("effective")
@@ -297,10 +333,18 @@ class ReferenceGrounding:
                 official_url=url,
                 link="/api/law/provisions/" + quote(source["id"], safe=""),
                 content_hash=source["hash"],
-                text=excerpt_window(text, width) if law_intent else text[:width],
+                text=(
+                    excerpt_window(text, width)
+                    if law_intent
+                    else query_window(text, width, question)
+                    if "page" in result
+                    else text[:width]
+                ),
                 excerpt_truncated=len(text) > width,
                 currentness="Dated reference; live amendments and applicability not verified.",
             )
+            if "page" in result:
+                item["page"] = result["page"]
             # Public documents may themselves contain contact details; these do not widen a task.
             if task_contracts.prohibited_in("chat-case-conversation", canonical(item)):
                 excluded += 1
@@ -310,7 +354,7 @@ class ReferenceGrounding:
                 excluded += 1
                 continue
             bundle["sources"].append(item)
-            seen.add(sid)
+            seen.add(key)
         if excluded:
             bundle["gaps"].append(
                 "Some reference matches were excluded by source or size controls."

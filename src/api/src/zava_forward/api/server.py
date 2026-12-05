@@ -195,7 +195,9 @@ class App:
         self.store = store
         from zava_forward.core.reference_grounding import ReferenceGrounding
 
-        references = ReferenceGrounding(law)
+        from zava_forward.core.page_embeddings import from_law
+
+        references = ReferenceGrounding(law, pages=from_law(law))
         self.time = timecap or TimeCapture(store)
         self.tiles = tile_config()
         self.resident_site = welcome.resident_site_url()

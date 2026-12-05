@@ -16691,3 +16691,6 @@ the dated findings already recorded in this log.
 ## [2026-12-05] add | Issue 2870 Log Analytics cost reduction (infra)
 
 * Added [issue-2870-log-analytics-cost-2026-12-05.md](./research/issue-2870-log-analytics-cost-2026-12-05.md): measured ingestion by table, SQL audit minimum for the demo, table retention and Basic Logs decisions, ingestion warning alert and a per-criterion table. Updated the index.
+## [2026-12-05] add | Page-level embeddings retrieval for staff chat grounding
+
+* Added [2026-12-05-issue-2829-page-embeddings.md](./research/2026-12-05-issue-2829-page-embeddings.md) with a retrieval comparison on 795 indexed pages, a per-criterion table and the live limits. Updated the index.
