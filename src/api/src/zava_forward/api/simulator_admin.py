@@ -54,7 +54,7 @@ MESSAGES = {
     "CONTROL_INVALID": (
         "The owner, approval reference, expiry or home list is not valid. Fix it and try again."
     ),
-    "CONTROL_WINDOW_INVALID": "The expiry must be in the future and at most 14 days away.",
+    "CONTROL_WINDOW_INVALID": "The expiry must be in the future and at most 400 days away.",
     "B1_QUOTA_HEADROOM": "This cohort would exceed the daily message budget. Choose fewer homes.",
     "RATE_TOO_LOW_FOR_HOMES": "This cohort cannot finish inside one slot. Choose fewer homes.",
     "NO_HOMES": "Name at least one home.",

@@ -241,7 +241,7 @@ class AdminModuleTests(unittest.TestCase):
             (status["state"], status["time_limit"]["remaining_seconds"]), ("expired", 0)
         )
         far = live_control.Control(
-            True, datetime(2026, 12, 30, tzinfo=UTC), "ref", "owner", tuple(HOMES[:2])
+            True, datetime(2028, 1, 30, tzinfo=UTC), "ref", "owner", tuple(HOMES[:2])
         )
         live_control.write(self.file, far)
         self.assertEqual(self.call("GET", PATH)[1]["state"], "invalid")
@@ -293,7 +293,7 @@ class AdminModuleTests(unittest.TestCase):
             "homes not list": ({"homes": "HOME-001"}, "CONTROL_INVALID"),
             "bad stamp": ({"expires_at": "2026-11-10"}, "CONTROL_INVALID"),
             "past expiry": ({"expires_at": "2026-11-09T09:00:00Z"}, "CONTROL_WINDOW_INVALID"),
-            "beyond 14 days": ({"expires_at": "2026-11-24T10:00:01Z"}, "CONTROL_WINDOW_INVALID"),
+            "beyond 400 days": ({"expires_at": "2027-12-14T10:00:01Z"}, "CONTROL_WINDOW_INVALID"),
             "no confirmation": ({"confirm": False}, "CONFIRMATION_REQUIRED"),
             "truthy confirmation": ({"confirm": "true"}, "CONFIRMATION_REQUIRED"),
             "unknown field": ({"enabled": False}, "BODY_INVALID"),
@@ -388,7 +388,7 @@ class AdminModuleTests(unittest.TestCase):
         self.start()
         self.call("POST", PATH + "/stop", {"expected_revision": digest(self.file), "confirm": True})
         code, body = self.start(
-            expected_revision=digest(self.file), expires_at="2026-11-24T10:00:01Z"
+            expected_revision=digest(self.file), expires_at="2027-12-14T10:00:01Z"
         )
         self.assertEqual((code, body["code"]), (400, "CONTROL_WINDOW_INVALID"))
         code, body = self.start(expected_revision=digest(self.file), owner="second owner")

@@ -90,17 +90,17 @@ class ControlTests(unittest.TestCase):
         stopped = lc.parse(document(enabled=False))
         self.assertEqual(lc.decide(stopped, NOW), lc.STOPPED)
 
-    def test_readers_refuse_an_expiry_beyond_fourteen_days(self) -> None:
+    def test_readers_refuse_an_expiry_beyond_four_hundred_days(self) -> None:
         cases = {
-            "2026-11-23T10:00:00Z": lc.SEND,
-            "2026-11-23T10:00:01Z": lc.INVALID,
-            "2027-11-09T10:00:00Z": lc.INVALID,
+            "2027-12-14T10:00:00Z": lc.SEND,
+            "2027-12-14T10:00:01Z": lc.INVALID,
+            "2030-11-09T10:00:00Z": lc.INVALID,
             "2026-11-10T10:00:00Z": lc.SEND,
         }
         for expires, expected in cases.items():
             with self.subTest(expires=expires):
                 self.assertEqual(lc.decide(lc.parse(document(expires_at=expires)), NOW), expected)
-        far = document(expires_at="2027-11-09T10:00:00Z")
+        far = document(expires_at="2030-11-09T10:00:00Z")
         self.assertEqual(lc.decide(lc.parse(far | {"enabled": False}), NOW), lc.INVALID)
         self.assertEqual(lc.decide(lc.parse(document(enabled=False)), NOW), lc.STOPPED)
 
@@ -108,12 +108,12 @@ class ControlTests(unittest.TestCase):
         for expires in ("2026-11-09T10:00:00Z", "2020-01-01T00:00:00Z"):
             self.assertEqual(lc.decide(lc.parse(document(expires_at=expires)), NOW), lc.EXPIRED)
 
-    def test_window_must_be_future_and_at_most_fourteen_days(self) -> None:
+    def test_window_must_be_future_and_at_most_four_hundred_days(self) -> None:
         lc.check_window(lc.parse(document()), NOW)
-        for expires in ("2026-11-09T10:00:00Z", "2026-11-23T10:00:01Z"):
+        for expires in ("2026-11-09T10:00:00Z", "2027-12-14T10:00:01Z"):
             with self.subTest(expires=expires), self.assertRaises(StreamError):
                 lc.check_window(lc.parse(document(expires_at=expires)), NOW)
-        lc.check_window(lc.parse(document(expires_at="2026-11-23T10:00:00Z")), NOW)
+        lc.check_window(lc.parse(document(expires_at="2027-12-14T10:00:00Z")), NOW)
 
     def test_missing_or_corrupt_file_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -157,7 +157,7 @@ class CliTests(unittest.TestCase):
     def test_start_refuses_an_unbounded_or_past_window_and_writes_nothing(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "control.json"
-            for expires in ("2026-11-08T10:00:00Z", "2027-01-01T00:00:00Z", ""):
+            for expires in ("2026-11-08T10:00:00Z", "2099-01-01T00:00:00Z", ""):
                 args = ["start", "--file", str(path), "--expires-at", expires]
                 args += ["--approval", "r", "--owner", "o", "--homes", HOMES[0]]
                 self.assertEqual(self.run_cli(*args), 2)
@@ -189,7 +189,7 @@ class CohortAndGateTests(unittest.TestCase):
     def test_over_window_control_sends_nothing_through_main(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "control.json"
-            far = (datetime.now(UTC) + timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            far = (datetime.now(UTC) + timedelta(days=500)).strftime("%Y-%m-%dT%H:%M:%SZ")
             lc.write(path, lc.parse(document(expires_at=far)))
             env = {"ZF_STORE": "json", "ZF_DATA": str(Path(directory) / "none.json")}
             code = ls.main(["--sink", "stdout", "--once", "--control-file", str(path)], env)
@@ -226,8 +226,8 @@ class ReceiverTests(unittest.TestCase):
         ready = rx.activation(env | {"ZF_SIM_ROUTING_READY": "1"}, control)
         ready.validate()
 
-    def test_window_is_refused_for_an_expiry_beyond_fourteen_days(self) -> None:
-        control = lc.parse(document(expires_at="2027-11-09T10:00:00Z"))
+    def test_window_is_refused_for_an_expiry_beyond_four_hundred_days(self) -> None:
+        control = lc.parse(document(expires_at="2030-11-09T10:00:00Z"))
         with self.assertRaises(StreamError):
             rx.window_seconds(control, 60.0, NOW)
         with self.assertRaises(StreamError):
@@ -367,7 +367,7 @@ class AttemptPermitTests(unittest.TestCase):
             self.assertFalse(ls.attempt_permitted(path, HOMES[0], NOW + timedelta(days=1)))
             lc.write(path, lc.parse(document(enabled=False)))
             self.assertFalse(ls.attempt_permitted(path, HOMES[0], NOW))
-            lc.write(path, lc.parse(document(expires_at="2026-11-30T10:00:00Z")))
+            lc.write(path, lc.parse(document(expires_at="2027-12-14T10:00:01Z")))
             self.assertFalse(ls.attempt_permitted(path, HOMES[0], NOW))
 
     def test_unreadable_or_corrupt_control_is_not_a_permit(self) -> None:
@@ -788,10 +788,10 @@ class ReceiverStopTests(unittest.TestCase):
             asyncio.run(rx._watch(control, lambda: lc.load(path), lambda: next(ticks), stop, 0.0))
         self.assertTrue(stop.is_set())
 
-    def test_rewrite_beyond_fourteen_days_during_window_stops(self) -> None:
+    def test_rewrite_beyond_four_hundred_days_during_window_stops(self) -> None:
         seen = self.run_with_change(
             lambda p, c: lc.write(
-                p, lc.parse(c.as_document() | {"expires_at": "2027-11-09T10:00:00Z"})
+                p, lc.parse(c.as_document() | {"expires_at": "2030-11-09T10:00:00Z"})
             )
         )
         self.assertTrue(seen["stopped"])

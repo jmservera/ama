@@ -26,7 +26,7 @@ from zava_forward.core.synthetic.sensor_stream import StreamError, accountable_t
 
 VERSION = "live-sim-control-v1"
 MAX_COHORT = 500
-MAX_WINDOW = timedelta(days=14)
+MAX_WINDOW = timedelta(days=400)
 STAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\Z")
 PLACEHOLDERS = frozenset({"tbc", "tbd", "todo", "n/a", "na", "none", "unknown", "unassigned"})
 FIELDS = frozenset({"version", "enabled", "expires_at", "approval_reference", "owner", "homes"})
@@ -89,7 +89,7 @@ def load(path: Path) -> Control:
 
 
 def decide(control: Control, now: datetime) -> str:
-    """Only SEND allows work; an expiry beyond the 14-day maximum is INVALID for every reader."""
+    """Only SEND allows work; an expiry beyond the 400-day maximum is INVALID for every reader."""
     if now >= control.expires_at:
         return EXPIRED
     if control.expires_at > now + MAX_WINDOW:
@@ -98,7 +98,7 @@ def decide(control: Control, now: datetime) -> str:
 
 
 def check_window(control: Control, now: datetime) -> None:
-    """A start must be finite: in the future and at most 14 days away."""
+    """A start must be finite: in the future and at most 400 days away."""
     if not now < control.expires_at <= now + MAX_WINDOW:
         raise StreamError("CONTROL_WINDOW_INVALID")
 
@@ -141,7 +141,7 @@ def main(argv: Sequence[str] | None = None, now: datetime | None = None) -> int:
     parser.add_argument("action", choices=("start", "stop", "status"))
     parser.add_argument("--file", type=Path, required=True)
     parser.add_argument(
-        "--expires-at", help="start: UTC YYYY-MM-DDTHH:MM:SSZ, at most 14 days away"
+        "--expires-at", help="start: UTC YYYY-MM-DDTHH:MM:SSZ, at most 400 days away"
     )
     parser.add_argument("--approval")
     parser.add_argument("--owner")
