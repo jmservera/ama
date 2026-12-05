@@ -207,9 +207,7 @@ class PageEmbeddingsTests(unittest.TestCase):
 
         embedder = page_embeddings.AzureEmbedder("https://x", token=lambda: "t")
         with (
-            unittest.mock.patch.object(
-                page_embeddings.urllib.request, "urlopen", return_value=Response()
-            ),
+            unittest.mock.patch("urllib.request.urlopen", return_value=Response()),
             self.assertLogs(page_embeddings.LOG, "INFO") as logs,
         ):
             embedder.embed(["a page"])
