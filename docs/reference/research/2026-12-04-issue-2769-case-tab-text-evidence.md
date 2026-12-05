@@ -30,3 +30,16 @@ The Resident tab listed one visible summary per suggestion (28 or more on ZF-202
 | Quality and handover | 615 | 615 |
 
 Blockers counts vary by run because live data changes; the AI tab read 113 words in both r3 runs with its count label unavailable, so it is not comparable with the earlier 682. Quality and AI tab reductions remain open. The per-criterion table is in `reports/2026-12-04/issue-2769-live-r3/rpi/issue-2769-live-changes.md`.
+
+## Round 8 (Quality evidence form folded)
+
+Live demo, case ZF-2025-0031, desktop 1440x900. Before is the deployed build; after swaps the local web scripts in with Playwright routing because nothing is deployed. Outputs and screenshots are in `2026-12-05-issue-2769-live-r8/`.
+
+| Tab | Before | After |
+| --- | --- | --- |
+| Quality and handover | 615 | 462 |
+| Blockers and safety | 896 | 896 |
+| Resident | 662 | 662 |
+| History | 237 | 237 |
+
+The evidence form sits in a closed details that stays open once opened. The case journey browser check passes (91 axe scans, 0 violations). The designer agent review and the per-criterion table are in `reports/2026-12-05/issue-2769-live-r8/rpi/issue-2769-live-changes.md`.

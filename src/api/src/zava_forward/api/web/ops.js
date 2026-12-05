@@ -722,7 +722,10 @@ function qualityPanel(c, id, refresh, savedFields = [], session = caseSession) {
       Fields.fieldBlock({ id: "q-src", name: "quality-source", label: "Where the evidence came from", required: true, control: src }).block,
       checks,
       h("div", { class: "decision-actions" }, h("button", { type: "submit", "data-quality-save": "", disabled: Boolean(session.qualitySaving) }, "Save evidence")));
-    box.append(form);
+    // The form stays in the page, closed; it stays open once opened so a refresh or refusal does not hide it.
+    box.append(h("details", { class: "history-fold", open: Boolean(session.qualityEvidenceOpen),
+      ontoggle: (event) => { session.qualityEvidenceOpen = event.currentTarget.open; } },
+    h("summary", {}, "Record evidence for a measure"), form));
   }
   return box;
 }

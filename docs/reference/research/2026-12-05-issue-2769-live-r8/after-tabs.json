@@ -1,0 +1,118 @@
+{
+ "app": "https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io",
+ "case": "ZF-2025-0031",
+ "label": "after",
+ "tabs": {
+  "Overview": {
+   "words": 117,
+   "count": {
+    "p": 4,
+    ".hint": 0,
+    ".muted": 1,
+    "details": 1,
+    "li": 0
+   },
+   "height": 630
+  },
+  "Blockers and safety (2)": {
+   "words": 896,
+   "count": {
+    "p": 31,
+    ".hint": 0,
+    ".muted": 13,
+    "details": 3,
+    "li": 8
+   },
+   "height": 630
+  },
+  "Survey and assessment": {
+   "words": 234,
+   "count": {
+    "p": 4,
+    ".hint": 0,
+    ".muted": 8,
+    "details": 1,
+    "li": 6
+   },
+   "height": 630
+  },
+  "Funding": {
+   "words": 212,
+   "count": {
+    "p": 21,
+    ".hint": 0,
+    ".muted": 6,
+    "details": 14,
+    "li": 0
+   },
+   "height": 630
+  },
+  "Resident": {
+   "words": 662,
+   "count": {
+    "p": 128,
+    ".hint": 0,
+    ".muted": 5,
+    "details": 59,
+    "li": 3
+   },
+   "height": 630
+  },
+  "Contractor and works": {
+   "words": 43,
+   "count": {
+    "p": 2,
+    ".hint": 0,
+    ".muted": 0,
+    "details": 0,
+    "li": 2
+   },
+   "height": 318
+  },
+  "Quality and handover": {
+   "words": 462,
+   "count": {
+    "p": 33,
+    ".hint": 0,
+    ".muted": 6,
+    "details": 3,
+    "li": 9
+   },
+   "height": 630
+  },
+  "Home sensors": {
+   "words": 65,
+   "count": {
+    "p": 4,
+    ".hint": 0,
+    ".muted": 2,
+    "details": 0,
+    "li": 0
+   },
+   "height": 281
+  },
+  "AI assistance (count unavailable)": {
+   "words": 113,
+   "count": {
+    "p": 15,
+    ".hint": 0,
+    ".muted": 4,
+    "details": 2,
+    "li": 0
+   },
+   "height": 630
+  },
+  "History": {
+   "words": 237,
+   "count": {
+    "p": 5,
+    ".hint": 0,
+    ".muted": 16,
+    "details": 1,
+    "li": 15
+   },
+   "height": 630
+  }
+ },
+ "authenticated": true
+}
