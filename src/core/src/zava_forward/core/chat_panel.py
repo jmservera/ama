@@ -102,8 +102,7 @@ REFERENCE_LIMIT_NOTE = (
 HUMAN_ROUTE = "Check the case card yourself or ask the data owner, a person who can help."
 REFERENCE_GAPS_LABEL = "Missing reference evidence: "
 ABSTAIN = (
-    "I cannot answer that from the sources you are permitted to see for this case. "
-    + HUMAN_ROUTE
+    "I cannot answer that from the sources you are permitted to see for this case. " + HUMAN_ROUTE
 )
 FALLBACK = (
     "The assistant is not available right now. Continue with the ordinary case workflow; "
@@ -159,8 +158,7 @@ ACTION_WITHHELD = (
     "changed. Ask a case question instead. " + HUMAN_ROUTE
 )
 NOTHING_RETRIEVED = (
-    "Nothing was retrieved for this question, so there is no answer to show. "
-    + HUMAN_ROUTE
+    "Nothing was retrieved for this question, so there is no answer to show. " + HUMAN_ROUTE
 )
 UNGROUNDED = (
     "That reply was withheld by a safety check, so it is not shown. No record was "
