@@ -461,10 +461,25 @@ def _is_one_word_upload_reason(norm_val: str, path: tuple[str, ...]) -> bool:
 _PROVENANCE_LABELS = frozenset(("template", "decision", "model"))
 
 
+# Closed upload-source labels (`quality.SOURCES`, `staff_intake.SOURCE`); `quality` imports this module.
+_DOCUMENT_SOURCE_LABELS = frozenset(
+    normalize_visibility_text(label)
+    for label in ("Installer", "Contractor", "Provider submission", "Our own inspection")
+)
+
+
 def _is_provenance_label(norm_val: str, path: tuple[str, ...]) -> bool:
     """A closed provenance label such as `template` in a document analysis names no person or case.
 
-    Reference text legitimately contains these words, so they are not withheld values."""
+    Reference text legitimately contains these words, so they are not withheld values.
+    A document's closed upload-source label, such as `Installer`, is the same kind of word."""
+    if (
+        norm_val in _DOCUMENT_SOURCE_LABELS
+        and len(path) == 3
+        and path[0] in _UPLOAD_REASON_ROOTS
+        and path[-1] == "source"
+    ):
+        return True
     return (
         norm_val in _PROVENANCE_LABELS
         and len(path) >= 3

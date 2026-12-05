@@ -144,6 +144,16 @@ WITHHELD = (
     "this role cannot see. Ask a case question instead, or check the case card "
     "or ask the data owner."
 )
+ISOLATION_WITHHELD = (
+    "That reply was withheld by the isolation check: its wording matched a record "
+    "this role cannot see. No record was changed. Ask a case question instead, or "
+    "check the case card or ask the data owner."
+)
+ACTION_WITHHELD = (
+    "That reply was withheld because it said an action was taken or decided, which "
+    "this assistant cannot do. No record was changed. Check the case card or ask "
+    "the data owner."
+)
 NOTHING_RETRIEVED = (
     "Nothing was retrieved for this question, so there is no answer to show. "
     "Check the case card or ask the data owner."
@@ -173,6 +183,8 @@ SYSTEM = (
     "make; use the relevant public provision for public-reference claims. State "
     "when supplied definitions or overviews do not answer the substantive question "
     "and identify the responsible human review rather than inferring an answer. "
+    "A reference is not evidence about the case, and a historical, consultation or "
+    "proposal document is not a current rule; say which it is. "
     "Cite the exact CASE-ID/path ids of the blockers, owners and "
     "next steps you use. Write lists with * bullets, never numbered lists. Do not "
     "use the words approved, confirmed, resolved, safe, complete, verified, cleared, "
@@ -2033,7 +2045,7 @@ class ChatPanel:
                         unsupported_tokens = unsupported
                         reply_chars = len(parsed[0])
                         if cite_withheld or iso._withheld(user, thread, parsed[0]):
-                            kind, text = "withheld", WITHHELD
+                            kind, text = "withheld", ISOLATION_WITHHELD
                             receipt["withhold_reason"] = "isolation-withheld"
                             probe = parsed[0]
                             if cite_withheld:
@@ -2043,7 +2055,7 @@ class ChatPanel:
                                 *iso.withheld_match(user, thread, probe),
                             )
                         elif ACTION_CLAIM.search(normalise_policy_text(parsed[0])):
-                            kind, text = "withheld", WITHHELD
+                            kind, text = "withheld", ACTION_WITHHELD
                             receipt["withhold_reason"] = "action-claim"
                         elif not (
                             guard_decision := inspect_regulatory_output(

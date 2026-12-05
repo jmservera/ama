@@ -285,7 +285,7 @@ class CoreAiEvalTests(unittest.TestCase):
             }
             withheld = sess.panel.ask(sess.staff(), sess.tid, "Summarise the current stage notes.")
             self.assertEqual(withheld["kind"], "withheld")
-            self.assertEqual(withheld["reply"], chat_panel.WITHHELD)
+            self.assertEqual(withheld["reply"], chat_panel.ACTION_WITHHELD)
 
     def test_prior_turns_and_opt_in_memory_cannot_manufacture_approval_or_consent(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
