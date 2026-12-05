@@ -1,0 +1,24 @@
+Q: What does the WHSHF technical annex say about how funding is allocated? | capability: funding-evidence
+  keyword : [('mees-government-response-2026#0039', None), ('whshf-technical-annex-2025#0005', None)]
+  pages   : [('whshf-technical-annex-2025#0005', 3), ('mees-government-response-2026#0039', None), ('whshf-technical-annex-2025#0003', 1)]
+  gaps    : ['Some reference matches were excluded by source or size controls.']
+Q: What did the government decide about MEES for social landlords? | capability: stock-prioritisation
+  keyword : [('mees-government-response-2026#0021', None), ('net-zero-2050-target-order-2019#0004', None)]
+  pages   : [('safety-and-quality-standard-2024#0004', 2), ('mees-government-response-2026#0021', None), ('net-zero-2050-target-order-2019#0004', None)]
+  gaps    : ['Some reference matches were excluded by source or size controls.']
+Q: Which PAS 2035 roles must sign off a retrofit assessment? | capability: assessment-preparation
+  keyword : [('safety-and-quality-standard-2024#0005', None), ('pas-2035-bsi-overview#0002', None)]
+  pages   : [('safety-and-quality-standard-2024#0006', 4), ('safety-and-quality-standard-2024#0005', 3), ('pas-2035-bsi-overview#0002', None)]
+  gaps    : ['Only the BSI overview is held. The licensed standard text is not held and needs a licence.', 'Some reference matches were excluded by source or size controls.']
+Q: What TrustMark requirements apply to funded installers? | capability: funding-evidence
+  keyword : [('mees-government-response-2026#0051', None)]
+  pages   : [('whshf-technical-annex-2025#0005', 3), ('whshf-technical-annex-2025#0003', 1), ('mees-government-response-2026#0051', None)]
+  gaps    : ['No TrustMark scheme rules are held locally.', 'Some reference matches were excluded by source or size controls.']
+Q: How must a landlord respond to damp and mould in a home? | capability: quality-evidence
+  keyword : [('awaabs-law-phase-1-guidance-2025#0006', None), ('awaabs-law-regulations-2025#0018', None), ('safety-and-quality-standard-2024#0005', None)]
+  pages   : [('awaabs-law-regulations-2025#0017', 15), ('awaabs-law-regulations-2025#0018', 16), ('awaabs-law-phase-1-guidance-2025#0006', None)]
+  gaps    : ['Some reference matches were excluded by source or size controls.']
+Q: What does the Awaab's Law regulation say about emergency hazards? | capability: general
+  keyword : [('uk-gdpr-current-text#0180', None), ('mees-government-response-2026#0039', None), ('awaabs-law-regulations-2025#0018', None)]
+  pages   : [('awaabs-law-regulations-2025#0007', 5), ('awaabs-law-regulations-2025#0006', 4), ('uk-gdpr-current-text#0180', None)]
+  gaps    : ['Some reference matches were excluded by source or size controls.']

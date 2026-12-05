@@ -348,6 +348,7 @@ function regulatorySources(citations, withPrefix = true) {
     list.append(h("li", {},
       source.source_id || source.link?.startsWith("/api/law/provisions/") ? h("a", { href: link, target: "_blank", rel: "noopener" }, `${source.id} (source record, opens new tab)`) : h("code", {}, source.id),
       ` | Status: ${source.status || "unknown"} | Effective: ${source.effective || "unknown"} | Retrieved/observed: ${source.retrieved || "unknown"}`,
+      (source.reference?.page ?? source.page) ? ` | Page: ${source.reference?.page ?? source.page}` : "",
       source.review_status ? ` | Review: ${source.review_status}` : "",
       source.completeness ? ` | Completeness: ${source.completeness}` : "",
       source.currentness ? ` | ${source.currentness}` : "",

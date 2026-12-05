@@ -1734,6 +1734,7 @@ class ChatPanel:
                             version=s["version"],
                             content_hash=s["content_hash"],
                             authority_type=s["authority_type"],
+                            **({"page": s["page"]} if "page" in s else {}),
                         )
                         for s in reference_bundle["sources"]
                     }
