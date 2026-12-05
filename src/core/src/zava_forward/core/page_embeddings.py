@@ -26,6 +26,7 @@ DEFAULT_DEPLOYMENT = "text-embedding-3-small"
 API_VERSION = "2024-10-21"
 MAX_INPUT_CHARS = 24000  # about 6000 tokens, under the model's 8191-token input limit
 BATCH = 16
+PRICE_USD_PER_MILLION_TOKENS = 0.02  # text-embedding-3-small list price, an estimate
 PAGE_HEADING = re.compile(r"(?:^|>)\s*Page (\d+)\s*$")
 LOG = logging.getLogger(__name__)
 
@@ -84,7 +85,16 @@ class AzureEmbedder:
             {"Authorization": f"Bearer {self.token()}", "Content-Type": "application/json"},
         )
         with urllib.request.urlopen(request, timeout=20) as response:
-            data = json.load(response)["data"]
+            payload = json.load(response)
+        data = payload["data"]
+        tokens = int(payload.get("usage", {}).get("total_tokens", 0))
+        LOG.info(
+            "AI_EMBEDDING_USAGE model=%s inputs=%d tokens=%d est_cost_usd=%.6f",
+            self.model,
+            len(texts),
+            tokens,
+            tokens * PRICE_USD_PER_MILLION_TOKENS / 1_000_000,
+        )
         return [row["embedding"] for row in sorted(data, key=lambda r: r["index"])]
 
 

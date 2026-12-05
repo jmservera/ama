@@ -6,6 +6,7 @@ import json
 import re
 import tempfile
 import unittest
+import unittest.mock
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -188,6 +189,31 @@ class PageEmbeddingsTests(unittest.TestCase):
         emb.fail = True
         self.assertEqual(self.ground(fx, emb, "funding evidence grant"), first)
         self.assertEqual(len(emb.calls), calls + 1)
+
+    def test_embedding_call_logs_measured_tokens_and_estimated_cost(self) -> None:
+        reply = json.dumps(
+            {"data": [{"index": 0, "embedding": [0.1]}], "usage": {"total_tokens": 500000}}
+        ).encode()
+
+        class Response:
+            def __enter__(self) -> Response:
+                return self
+
+            def __exit__(self, *exc: object) -> None:
+                return None
+
+            def read(self, *_: object) -> bytes:
+                return reply
+
+        embedder = page_embeddings.AzureEmbedder("https://x", token=lambda: "t")
+        with (
+            unittest.mock.patch.object(
+                page_embeddings.urllib.request, "urlopen", return_value=Response()
+            ),
+            self.assertLogs(page_embeddings.LOG, "INFO") as logs,
+        ):
+            embedder.embed(["a page"])
+        self.assertIn("tokens=500000 est_cost_usd=0.010000", logs.output[0])
 
     def test_sql_file_mirrors_the_indexer_ddl(self) -> None:
         sql = (
