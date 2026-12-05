@@ -99,9 +99,11 @@ REFERENCE_LIMIT_NOTE = (
     "This reply uses case and workflow sources only; ask the named legal or compliance "
     "owner about regulations."
 )
+HUMAN_ROUTE = "Check the case card yourself or ask the data owner, a person who can help."
+REFERENCE_GAPS_LABEL = "Missing reference evidence: "
 ABSTAIN = (
     "I cannot answer that from the sources you are permitted to see for this case. "
-    "Check the case card or ask the data owner."
+    + HUMAN_ROUTE
 )
 FALLBACK = (
     "The assistant is not available right now. Continue with the ordinary case workflow; "
@@ -145,27 +147,25 @@ SPEND_HELD_NOTE = (
     "No record was changed. A person decides next steps."
 )
 WITHHELD = (
-    "That reply was withheld because it asked for an action or exposed content "
-    "this role cannot see. Ask a case question instead, or check the case card "
-    "or ask the data owner."
+    "That reply was withheld by a safety check, so it is not shown. No record was "
+    "changed. Ask a case question instead. " + HUMAN_ROUTE
 )
 ISOLATION_WITHHELD = (
-    "That reply was withheld by the isolation check: its wording matched a record "
-    "this role cannot see. No record was changed. Ask a case question instead, or "
-    "check the case card or ask the data owner."
+    "That reply was withheld by a safety check, so it is not shown. No record was "
+    "changed. Ask a case question instead. " + HUMAN_ROUTE
 )
 ACTION_WITHHELD = (
-    "That reply was withheld because it said an action was taken or decided, which "
-    "this assistant cannot do. No record was changed. Ask a case question instead, "
-    "or check the case card or ask the data owner."
+    "That reply was withheld by a safety check, so it is not shown. No record was "
+    "changed. Ask a case question instead. " + HUMAN_ROUTE
 )
 NOTHING_RETRIEVED = (
     "Nothing was retrieved for this question, so there is no answer to show. "
-    "Check the case card or ask the data owner."
+    + HUMAN_ROUTE
 )
 UNGROUNDED = (
-    "That reply was withheld because its cited sources do not support a status or "
-    "figure it stated. Check the case card or ask the data owner."
+    "That reply was withheld by a safety check, so it is not shown. No record was "
+    "changed. Check any status or figure on the case card yourself, or ask the data "
+    "owner, a person who can help."
 )
 SYSTEM = (
     "You are a read-only assistant for a UK housing association retrofit team. "
@@ -276,8 +276,8 @@ REFERENCE_REPLY_FIELDS = (
 )
 REFERENCE_BASES = ("reference", "reference-status", "workflow", "case", "reference/status")
 REFERENCE_CONTRACT_WITHHELD = (
-    "That reply was withheld because its evidence fields were missing or invalid. "
-    "Use the ordinary case workflow to check the sources."
+    "That reply was withheld by a safety check, so it is not shown. No record was "
+    "changed. " + HUMAN_ROUTE
 )
 FALLBACK_NOTE = (
     "This answer comes from the recorded case rules because the generative draft "
@@ -1707,6 +1707,7 @@ class ChatPanel:
         kind, text, cites = "abstain", ABSTAIN, []
         references_omitted = False
         reference_retrieved = False
+        reference_bundle = None
         isolation_gate = ("none", "none", None, "none")
         unsupported_tokens: list[str] = []
         guard_violations: tuple[str, ...] = ()
@@ -2235,6 +2236,20 @@ class ChatPanel:
             ref_hashes.update(grounded)
         if kind == "answer" and references_omitted:
             text += "\n\n" + REFERENCE_LIMIT_NOTE
+        if (
+            kind == "answer"
+            and any(c.startswith("reference/") for c in cites)
+            and "reference/status" in sources
+            and "reference/status" not in cites
+        ):
+            cites = [*cites, "reference/status"]
+        if (
+            kind == "answer"
+            and reference_bundle
+            and reference_bundle.get("gaps")
+            and REFERENCE_GAPS_LABEL not in text
+        ):
+            text += "\n\n" + REFERENCE_GAPS_LABEL + "; ".join(reference_bundle["gaps"])
         missing = [*receipt.get("sub_agent_failures", []), *unanswered]
         if missing and (
             kind == "answer"

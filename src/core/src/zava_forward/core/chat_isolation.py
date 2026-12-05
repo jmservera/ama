@@ -32,7 +32,7 @@ CONTEXT_MESSAGES = 12
 OPEN, CLOSE = "<<UNTRUSTED", "UNTRUSTED>>"
 TOOLISH = re.compile(r"(\"(tool|function)_?(call|name)s?\"\s*:|<\s*tool|\bfunction_call\b|\bBEGIN SYSTEM\b|"
                      r"\b(approve|certify|record consent|send (the )?(email|letter)|delete (the )?(case|record))\b\s*[:(])", re.I)
-REFUSAL = "That reply was withheld because it asked for an action or exposed content this role cannot see. Ask a case question instead, or check the case card or ask the data owner."
+REFUSAL = "That reply was withheld by a safety check, so it is not shown. No record was changed. Ask a case question instead. Check the case card yourself or ask the data owner, a person who can help."
 
 
 class ChatForbidden(PermissionError):
