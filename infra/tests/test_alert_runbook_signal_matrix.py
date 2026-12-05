@@ -34,6 +34,7 @@ MATRIX = {
     "alert-${prefix}-job-failure-events": "job-failure-events",
     "alert-${prefix}-agent-tasks-poison": "agent-tasks-poison",
     "alert-${prefix}-ai-limits": "ai-limits",
+    "alert-${prefix}-la-ingestion": "la-ingestion",
 }
 BUDGET_ANCHORS = {
     ("budget-${prefix}", "actual80"): "budget-actual80",
@@ -155,6 +156,7 @@ class AlertRunbookSignalMatrixTests(unittest.TestCase):
                 "alert-${prefix}-job-failure-events",
                 "alert-${prefix}-agent-tasks-poison",
                 "alert-${prefix}-ai-limits",
+                "alert-${prefix}-la-ingestion",
             },
         )
         for name, body in found.items():

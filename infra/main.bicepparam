@@ -37,6 +37,7 @@ param apiMinReplicas = 0
 param enableLocks = false
 // Development relaxations (production is the template default).
 param deploymentProfile = 'development'
+param demoSqlAuditMinimum = true
 param allowPublicNetworkAccess = false // SQL is private even if other services opt in
 param allowPublicMonitoringQueries = true // Owner-approved synthetic development queries only; ingestion stays private.
 param allowPublicFoundryAccess = true // Owner-approved demo access; Entra authentication stays required.

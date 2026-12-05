@@ -13,6 +13,10 @@ param primaryLocationMustBeUKSouth string
 param productionProfileForbidsPublicNetworkAccess string
 
 @minLength(1)
+@description('Must not be empty. Empty means the production profile was combined with demoSqlAuditMinimum=true; SQL audit minimisation is development only.')
+param sqlAuditMinimumRequiresDevelopmentProfile string
+
+@minLength(1)
 @description('Must not be empty. Empty means the production profile was combined with keyVaultPurgeProtection=false.')
 param productionProfileRequiresKeyVaultPurgeProtection string
 
@@ -144,6 +148,7 @@ output checked array = [
   publicEdgeRequiresProductionProfile
   publicEdgeRequiresApplications
   productionProfileForbidsPublicNetworkAccess
+  sqlAuditMinimumRequiresDevelopmentProfile
   productionProfileRequiresKeyVaultPurgeProtection
   productionProfileRequiresRegistryQuarantine
   productionProfileRequiresImmutableLedgerDigests

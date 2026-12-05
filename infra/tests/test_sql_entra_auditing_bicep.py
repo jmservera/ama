@@ -65,6 +65,27 @@ class SqlEntraAuditingContractTests(unittest.TestCase):
             self.assertIn(group, audit)
         self.assertIn("state: 'Enabled'", block(SQL, "resource threatProtection "))
 
+    def test_batch_completed_group_is_only_a_development_opt_out(self) -> None:
+        self.assertIn("param auditBatchCompleted bool = true", SQL)
+        audit = block(SQL, "resource serverAudit ")
+        self.assertIn("auditBatchCompleted ? ['BATCH_COMPLETED_GROUP'] : []", audit)
+        module = block(MAIN, "module sql ")
+        self.assertIn("auditBatchCompleted: !demoSqlAuditMinimum", module)
+        self.assertIn("param demoSqlAuditMinimum bool = false", MAIN)
+        self.assertIn(
+            "sqlAuditMinimumRequiresDevelopmentProfile: !demoSqlAuditMinimum || isDev",
+            MAIN,
+        )
+        for demo in ("main.bicepparam", "parameters/dev.bicepparam"):
+            self.assertIn("param demoSqlAuditMinimum = true", (ROOT / demo).read_text("utf-8"))
+        for production in ("main.test.bicepparam", "parameters/prod.bicepparam"):
+            self.assertNotIn("demoSqlAuditMinimum", (ROOT / production).read_text("utf-8"))
+
+    def test_audit_minimum_leaves_other_controls_alone(self) -> None:
+        self.assertIn("SQLSecurityAuditEvents", block(SQL, "resource serverDiagnostics "))
+        self.assertIn("isLedgerOn: true", SQL)
+        self.assertIn("state: 'Enabled'", block(SQL, "resource threatProtection "))
+
     def test_diagnostics_route_audit_and_database_logs(self) -> None:
         server_diag = block(SQL, "resource serverDiagnostics ")
         self.assertIn("scope: masterDb", server_diag)
