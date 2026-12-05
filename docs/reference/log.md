@@ -16694,3 +16694,7 @@ the dated findings already recorded in this log.
 ## [2026-12-05] add | Page-level embeddings retrieval for staff chat grounding
 
 * Added [2026-12-05-issue-2829-page-embeddings.md](./research/2026-12-05-issue-2829-page-embeddings.md) with a retrieval comparison on 795 indexed pages, a per-criterion table and the live limits. Updated the index.
+## [2026-12-05] add | Issue 2736 notice wording
+
+* Added [issue 2736 notice wording note](./research/2026-12-05-issue-2736-notice-wording.md) with the round 7 judge findings, fix decision and a per-criterion table; original RPI records are under `research/reports/2026-12-05/issue-2736-live/rpi/`.
+* Updated the index.
