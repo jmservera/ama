@@ -123,6 +123,7 @@ def run(axe_path: Path) -> dict[str, Any]:
             page.once("dialog", lambda dialog: dialog.accept())
             page.locator("#challenge-resolve-CH-1-next_update").press("Enter")
             page.get_by_text("CH-1: Resolved.", exact=False).wait_for()
+            page.get_by_text("Show suggestions on this page", exact=True).click()
             page.get_by_text(
                 f"Suggestion {payload['proposal_id']}: Needs a fresh review", exact=True
             ).click()
@@ -222,6 +223,7 @@ def run_history(axe_path: Path) -> dict[str, Any]:
             expect(page.get_by_text("CH-1: Open.", exact=False)).to_have_count(0)
             page.get_by_role("button", name="Older suggestions", exact=True).focus()
             page.keyboard.press("Enter")
+            page.get_by_text("Show suggestions on this page", exact=True).click()
             page.get_by_text(
                 f"Suggestion {payload['proposal_id']}: No recorded correction", exact=True
             ).click()
@@ -264,6 +266,7 @@ def run_history(axe_path: Path) -> dict[str, Any]:
             page.locator("#challenge-resolve-CH-1-next_update").press("Enter")
             expect(page.get_by_text("CH-1: Resolved.", exact=False)).to_be_visible()
             expect(page.get_by_text("SYN history fresh review", exact=False)).to_be_visible()
+            page.get_by_text("Show suggestions on this page", exact=True).click()
             page.get_by_text(
                 f"Suggestion {payload['proposal_id']}: Needs a fresh review", exact=True
             ).click()

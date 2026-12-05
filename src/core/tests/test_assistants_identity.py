@@ -123,5 +123,23 @@ class IdentityFields(unittest.TestCase):
         self.assertEqual(raw["provider"], "sk-SENTINEL0123456789")
 
 
+class RejectionLogging(unittest.TestCase):
+    def reject(self, text: str) -> tuple[str, Any]:
+        result = dict(outcome="returned", source="ai", usage=None, text=text)
+        with self.assertLogs(assistants.LOG, "WARNING") as logs:
+            _, output, failure = assistants.shape_result(TASK, result, LIMITS)
+        self.assertIsNone(output)
+        self.assertIn("malformed", failure)
+        return logs.output[0], failure
+
+    def test_rejected_reply_logs_a_closed_reason_without_model_text(self) -> None:
+        line, _ = self.reject("sk-SENTINEL0123456789 not json")
+        self.assertIn("capability=c reason=not-json", line)
+        self.assertNotIn("SENTINEL", line)
+        line, _ = self.reject('{"summary": "sk-SENTINEL0123456789"}')
+        self.assertIn("reason=Expected summary, findings and unknowns.", line)
+        self.assertNotIn("SENTINEL", line)
+
+
 if __name__ == "__main__":
     unittest.main()

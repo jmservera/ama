@@ -487,6 +487,24 @@ def _is_closed_workflow_label(norm_val: str, path: tuple[str, ...]) -> bool:
     return norm_val in _WORKFLOW_LABELS.get(path, ())
 
 
+_GENERIC_REFERENCE_WORDS = frozenset(
+    """a an and as at by for from in is it of on or the to with without
+    energy efficiency efficient performance rating ratings retrofit retrofits fabric insulation
+    heating heat pump pumps ventilation damp mould measure measures housing stock prioritisation
+    prioritization agent agents background guidance standard standards report reports survey
+    support extra needed required general home homes property properties""".split()
+)
+
+
+def _is_generic_reference_phrase(norm_val: str) -> bool:
+    """A phrase made only of ordinary reference vocabulary, such as `energy efficient`.
+
+    It names no person or need, so screening replies for it only withholds harmless reference
+    answers. A digit or any other word, such as `large print`, keeps the value withheld."""
+    words = re.findall(r"[^\W_]+", norm_val)
+    return bool(words) and all(word in _GENERIC_REFERENCE_WORDS for word in words)
+
+
 def _is_plain_iso_date(norm_val: str, path: tuple[str, ...]) -> bool:
     if path and path[-1] in ("unavailable", "dob", "date_of_birth"):
         return False
@@ -519,6 +537,7 @@ def withheld_case_values(
             or _is_one_word_upload_reason(nv, path)
             or _is_provenance_label(nv, path)
             or _is_closed_workflow_label(nv, path)
+            or _is_generic_reference_phrase(nv)
         ):
             continue
         high_sens = _is_high_sensitivity_path(path)
@@ -611,6 +630,7 @@ def _out_of_scope_values(store: Any, user: Mapping[str, Any] | None) -> dict[str
                 or _is_one_word_upload_reason(nv, path)
                 or _is_provenance_label(nv, path)
                 or _is_closed_workflow_label(nv, path)
+                or _is_generic_reference_phrase(nv)
             ):
                 continue
             if not contractor and re.match(r"^zf-\d+$", nv):
@@ -697,17 +717,19 @@ def withheld_value_fields(
 
 
 def first_withheld_value(text: Any, withheld: Iterable[str]) -> str | None:
-    """The first normalized withheld string found in text under boundary-safe matching."""
+    """The first normalized withheld string found in text as a whole word or phrase.
+
+    A value that starts and ends with a letter or digit never matches inside a longer word."""
     nt = normalize_visibility_text(text)
     if not nt:
         return None
     for w in withheld:
-        if not w:
+        if not w or w not in nt:
             continue
-        if len(w) <= 7 and w[0].isalnum() and w[-1].isalnum():
-            if re.search(rf"(?<![0-9a-z]){re.escape(w)}(?![0-9a-z])", nt):
+        if w[0].isalnum() and w[-1].isalnum():
+            if re.search(rf"(?<!\w){re.escape(w)}(?!\w)", nt):
                 return w
-        elif w in nt:
+        else:
             return w
     return None
 

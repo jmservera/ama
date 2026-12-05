@@ -16667,3 +16667,23 @@ the dated findings already recorded in this log.
 ## [2026-12-04] add | Issue 2736 live proof on revision 0000346
 
 * Added [the r346 note](./research/2026-12-04-issue-2736-live-r346.md) with probe results: model path proven live, "safety questions" abstains on three held cases, fixed locally in the `safety` intent. Updated the index.
+
+## [2026-12-04] add | Issue 2736 withheld over-fire
+
+* Added [issue 2736 note](./research/2026-12-04-issue-2736-withheld-overfire.md): cause, matcher fix, refusal wording and a per-criterion table with unproven items.
+## [2026-12-04] add | Issue 2737 live r346 and empty sub-agent fallback
+
+* Added [issue 2737 live r346 note](./research/2026-12-04-issue-2737-live-r346.md) with its evidence folder: 0122 withhold reproduced 2 of 4, local fix in `src/core` chat_panel, 20-question live thread, App Insights counts and a per-criterion table.
+
+## [2026-12-04] add | Issue 2768 live re-measure and rejection logging (r10)
+
+* Added [issue 2768 r10 note](./research/2026-12-04-issue-2768-live-r10.md): a read-only live re-measure on revision 0000347, a log-only fix that records why a model reply was rejected, and a per-criterion table.
+* Updated the index.
+
+## [2026-12-04] add | Issue 2784 demo check live proof
+
+* Added [2026-12-04-issue-2784-demo-check-live.md](./research/2026-12-04-issue-2784-demo-check-live.md): two live runs of `make demo-check`, the drift it reports, a per-criterion table and the gap-check fix for a record with no stored bytes. Updated the index.
+
+## [2026-12-04] update | Issue 2769 suggestion list folded on the Resident tab
+
+* Extended the [issue 2769 case tab text evidence](./research/2026-12-04-issue-2769-case-tab-text-evidence.md) with a round 3 live before and after run: Resident tab 907 to 662 words after folding the suggestion list.

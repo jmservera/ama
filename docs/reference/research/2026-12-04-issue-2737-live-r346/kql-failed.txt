@@ -1,0 +1,7 @@
+name	resultCode	err	n
+invoke_agent assessment-preparation	2	error	28
+chat	2	rejected	27
+invoke_agent works-resident-coordination	2	error	9
+invoke_agent quality-evidence	2	error	6
+chat	2	error	13
+invoke_agent funding-evidence	2	error	4

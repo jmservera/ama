@@ -122,9 +122,13 @@ The [issue 2769 case tab text evidence](./research/2026-12-04-issue-2769-case-ta
 
 The [issue 2768 r5 note](./research/2026-12-04-issue-2768-live-r5.md) records the live proposals queue order, the finance-hold retry fix and a per-criterion table (#2768).
 
+The [issue 2768 r10 note](./research/2026-12-04-issue-2768-live-r10.md) re-measures the live queue read-only on revision 0000347, adds a logged rejection reason for malformed model replies (not deployed) and gives a per-criterion table.
+
 The [issue 2784 note](./research/issue-2784-live-2026-12-04.md) records the live demo baseline check (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the unproven items and a per-criterion table (#2784).
 
 The [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md) records the live dry run, two idempotent applies, the refusal checks, the idle-revision guard fix and a per-criterion table (#2783).
+
+The [issue 2784 live proof](./research/2026-12-04-issue-2784-demo-check-live.md) records two live runs of `make demo-check` (one with `--with-model-call`), the real drift it reports, a per-criterion table and the gap-check fix for a document record with no stored bytes.
 
 The [issue 2830 evidence note](./research/2026-12-04-issue-2830-gap-check-and-drift-evidence.md) records the live gap-check and ZF-2025-0031 drift evidence, the failing-then-passing checks and a per-criterion table (#2830).
 
@@ -226,6 +230,8 @@ The [issue 2737 note](./research/issue-2737-chat-limits-2026-12-02.md) records w
 model calls were rejected and the raised chat limits for several sub-agents.
 The [issue 2737 live latency note](./research/issue-2737-live-latency-2026-12-03.md) records the
 live reply-time baseline, the 20 s start budget and the per-criterion proof table.
+The [issue 2737 live r346 note](./research/2026-12-04-issue-2737-live-r346.md) records the reproduced
+0122 multi-agent withhold, its local fix, a 20-question live thread and the per-criterion table.
 The [issue 2713 note](./research/issue-2713-live-2026-12-02.md) records why conversation
 CT-2c0189a6fa5a4fb4 had no `db.transaction` and why reference reads were silent, and the
 `reference.read` spans added.
@@ -2053,6 +2059,7 @@ or infra acceptance claimed.
 | [Issue 2736 live proof on revision 0000346](./research/2026-12-04-issue-2736-live-r346.md) | Model path proven, safety-questions routing fix, per-criterion table |
 | [Issue 2767 live proof and multi-replica defect](./research/issue-2767-live-2026-12-03-r2.md) | Live seed of Aadi Kapoor's cases (670 cases, 40% gaps), live automatic analysis, the multi-replica interrupted defect fixed locally, per-criterion table |
 | [Issue 2773 evaluation regression and live re-run](./research/2026-12-03-issue-2773-eval-regression.md) | Why the last three evaluations scored below the 21/30 run and seven live re-runs |
+| [Issue 2736 withheld over-fire](./research/2026-12-04-issue-2736-withheld-overfire.md) | Why a short adjustment value withheld harmless replies, the matcher fix and the evidence boundary |
 | [Issue 2773 live re-run on revision 0000327](./research/2026-12-03-issue-2773-live-r2.md) | Two further live evaluations, remaining isolation withholds, provenance label fix, per-criterion table |
 | [Issue 2773 live proof on revision 0000329](./research/2026-12-03-issue-2773-live-r3.md) | Log proof that the gap.source withhold is gone, remaining withholds and per-criterion table |
 | [Issue 2773 live re-run on revision 0000344](./research/2026-12-04-issue-2773-live-r4.md) | Two further live evaluations, identified invoice status and route withholds, closed workflow label fix and per-criterion table |

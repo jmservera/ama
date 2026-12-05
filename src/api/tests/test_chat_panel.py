@@ -707,6 +707,22 @@ class PanelTests(roles.Matrix):
         for agent in agents:
             self.assertIn(chat_panel.AGENT_NAMES[agent], answer["reply"])
 
+    def test_no_usable_sub_agent_reply_falls_back_to_the_recorded_case_rules(self) -> None:
+        self.model = lambda _p: envelope(typed("", ["workflow/boundaries"]))
+        role = "Retrofit Programme Manager"
+        question = "Which funding claim evidence is missing and what quality defects are blocking this case?"
+        code, answer = self.api(
+            role,
+            f"/api/chat/threads/{self.thread(role)}/ask",
+            {"content": question, "skill": "general"},
+        )
+        self.assertEqual(code, 200, answer)
+        self.assertEqual(answer["kind"], "answer", answer)
+        self.assertGreater(len(answer["routing"]["agents"]), 1, answer["routing"])
+        self.assertEqual(answer["model"], "workflow-only")
+        self.assertIn(chat_panel.FALLBACK_NOTE, answer["reply"])
+        self.assertIn(chat_panel.SUB_AGENT_MISSING_NOTE, answer["reply"])
+
     def test_slow_question_stops_starting_model_calls_and_names_the_skipped_agents(self) -> None:
         good = self.cite_first_typed
         now = [0.0]

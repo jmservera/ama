@@ -1164,9 +1164,19 @@ def shape_result(
             limits.output_chars,
             guard_telemetry=guard_telemetry,
         )
-    except (ValueError, TypeError, KeyError):
+    except (ValueError, TypeError, KeyError) as exc:
         failure = "Failed or malformed evidence proposal; human/manual work required."
         envelope["source"] = "unverified"
+        # Only static rule messages or fixed codes are logged, never model text.
+        if isinstance(exc, json.JSONDecodeError):
+            reason = "not-json"
+        elif type(exc) is ValueError:
+            reason = str(exc)[:120]
+        else:
+            reason = "type-error" if isinstance(exc, TypeError) else "key-error"
+        LOG.warning(
+            "assistant output rejected capability=%s reason=%s", task["capability"], reason
+        )
     return envelope, output, failure
 
 

@@ -691,7 +691,7 @@ function affectedChallengePanel(c, id, refresh) {
   const records = c.affected_challenges || [];
   const named = (person) => person?.name || "Unknown";
   const targetOptions = h("datalist", { id: "challenge-target-options" });
-  const historyFor = (key, label, rows, render, empty) => {
+  const historyFor = (key, label, rows, render, empty, fold = false) => {
     const params = new URLSearchParams(location.hash.split("?")[1] || "");
     const lastPage = Math.max(0, Math.ceil(rows.length / 50) - 1);
     const supplied = Number(params.get(key) || 0);
@@ -727,8 +727,10 @@ function affectedChallengePanel(c, id, refresh) {
       older.disabled = page === lastPage;
     };
     draw();
+    const listing = fold && rows.length
+      ? h("details", { class: "history-fold" }, h("summary", {}, `Show ${label} on this page`), content) : content;
     return h("section", { id: key, "aria-label": `${label} history` }, status,
-      h("div", { class: "row" }, newer, older), content);
+      h("div", { class: "row" }, newer, older), listing);
   };
   const formFor = (key, title, fields, build, correction = false) => nominationPanel._routeForm({
     caseId: id,
@@ -772,7 +774,7 @@ function affectedChallengePanel(c, id, refresh) {
       h("p", {}, `Written by ${target.source === "ai" ? "AI" : "rules or template"}. Model: ${target.model || "Unknown"}. Prompt version: ${target.prompt_version || "Unknown"}. Source version for this case: ${target.source_version || "Unknown"}. Policy version: ${target.policy_version || "Unknown"}.`),
       h("p", {}, `Human draft decision: ${target.human_decision?.status || "Unknown"}. Recorded by ${target.human_decision?.resolved_by || "Unknown"}. ${target.review_stale ? "Historical decision only; needs a fresh review." : "Not a works, consent or safety approval."}`),
       nominationPanel._explanationView(target.plain_language_explanation, "How AI, sources and policy rules apply")),
-    "No recorded priority suggestions."),
+    "No recorded priority suggestions.", true),
     targetOptions,
     targets.length ? formFor("challenge-open", "Record supplied challenge", [
       ["proposal_id", "Suggestion reference"],
