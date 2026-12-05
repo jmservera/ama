@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-05T15:27:20+00:00",
-  "commit": "a0984db5744773cef382e3d108aa3263fd84af04",
+  "scored_at": "2026-12-05T16:31:01+00:00",
+  "commit": "394367892ae283fb675e10375dedd67183b87d01",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47535670825",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47541978017",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "6d7356f681435498ad0873c574677bb531c31faeda4aaf8dd16872d4f074b582",
+    "solution-code": "8f0d2163cd627a1a7e651b9aa58de1b863098a47ca4602203cf9205650e86ea4",
     "infrastructure": "ef4334c6bb680dde818b0189e2d79703119c58e457022fd7b3ef5b3604bbdb54",
     "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
     "pitch": "cf9ace80bc6a4e5a5eda7929da4ff02205a32659663d3b47a881b75ab05a7466",
@@ -47,7 +47,7 @@
         "src/api/src/zava_forward/api/server.py:1607-1621",
         "src/core/src/zava_forward/core/reference_grounding.py:79-82"
       ],
-      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Diff only touches chat_panel.py/projection.py withheld-notice precision, unrelated to this control; ceiling (5) unchanged."
+      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Diff only touches chat_case_answers.py/chat_panel.py safety-routing precision, unrelated to this control; ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
@@ -55,7 +55,7 @@
         "src/core/src/zava_forward/core/ai_consumption.py:1129-1139",
         "src/core/tests/test_ai_consumption.py:520-553"
       ],
-      "rationale": "Settlement write-lock-timeout retry closes a disclosed gap (issue 2739); retry bounded to one attempt, other errors still raise. Diff is unrelated (withheld-notice overfire fix); ceiling (5) unchanged."
+      "rationale": "Settlement write-lock-timeout retry closes a disclosed gap (issue 2739); retry bounded to one attempt, other errors still raise. Diff is unrelated (consultation-wording routing fix); ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
@@ -74,7 +74,7 @@
         "src/core/src/zava_forward/core/projection.py:461-485",
         "src/core/tests/test_withheld_overfire_2736.py:47-71"
       ],
-      "rationale": "Evaluation honesty strong. Diff is an eval-harness fix: new test pins that closed upload-source labels (Installer) are not false-positive withheld while free-text names stay caught, tightening groundedness. Ceiling (5) reinforced."
+      "rationale": "Evaluation honesty strong. This diff adds reference_proposal_question with its own unit and integration tests, tightening routing precision for consultation-worded safety questions without touching evaluation metrics. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -129,7 +129,7 @@
         "docs/capstone/pitch/questions-and-answers.md:1-20",
         "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "Deck/documentation renumbering previously noted; this diff touches only solution code (chat_panel.py, projection.py, tests), not capstone docs. Baseline (4) unchanged."
+      "rationale": "Deck/documentation renumbering previously noted; this diff touches only solution code (chat_case_answers.py, chat_panel.py, tests), not capstone docs. Baseline (4) unchanged."
     },
     "B7": {
       "score": 5,
