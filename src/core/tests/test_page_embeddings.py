@@ -43,7 +43,8 @@ class FakeEmbedder:
 def snapshot(title: str, pages: list[str]) -> str:
     head = (
         f"---\ntitle: {title}\n---\n\n> [!NOTE]\n"
-        "> Converted from the [original PDF](https://www.gov.uk/government/synthetic.pdf) on 1 December 2026.\n\n"
+        "> Converted from the [original PDF](https://www.gov.uk/government/synthetic.pdf) "
+        "on 1 December 2026.\n\n"
         "## Extraction note\n\nText was extracted page by page.\n\n"
     )
     return head + "".join(
@@ -67,7 +68,8 @@ class Fixture:
         ]
         (self.root / "annex.md").write_text(snapshot("Annex", pages))
         (self.root / "response.md").write_text(
-            "---\ntitle: Response\n---\n\n> Converted from the [original](https://www.gov.uk/synthetic) on 1 December 2026.\n\n"
+            "---\ntitle: Response\n---\n\n"
+            "> Converted from the [original](https://www.gov.uk/synthetic) on 1 December 2026.\n\n"
             "## Heat pump grants\n\nBoiler replacement grant funding for social landlords.\n"
         )
         meta = dict(

@@ -30,14 +30,18 @@ PAGE_HEADING = re.compile(r"(?:^|>)\s*Page (\d+)\s*$")
 LOG = logging.getLogger(__name__)
 
 SQLITE_DDL = (
-    "CREATE TABLE IF NOT EXISTS reg_page_embedding (provision_id TEXT NOT NULL, model TEXT NOT NULL, "
-    "source_id TEXT NOT NULL, version INTEGER NOT NULL, page INTEGER NOT NULL, text_hash TEXT NOT NULL, "
+    "CREATE TABLE IF NOT EXISTS reg_page_embedding "
+    "(provision_id TEXT NOT NULL, model TEXT NOT NULL, "
+    "source_id TEXT NOT NULL, version INTEGER NOT NULL, page INTEGER NOT NULL, "
+    "text_hash TEXT NOT NULL, "
     "vector TEXT NOT NULL, PRIMARY KEY (provision_id, model))"
 )
 MSSQL_DDL = (
     "IF OBJECT_ID(N'reg_page_embedding', N'U') IS NULL CREATE TABLE reg_page_embedding ("
-    "provision_id VARCHAR(140) NOT NULL, model VARCHAR(100) NOT NULL, source_id VARCHAR(100) NOT NULL, "
-    "version INT NOT NULL, page INT NOT NULL, text_hash CHAR(64) NOT NULL, vector NVARCHAR(MAX) NOT NULL, "
+    "provision_id VARCHAR(140) NOT NULL, model VARCHAR(100) NOT NULL, "
+    "source_id VARCHAR(100) NOT NULL, "
+    "version INT NOT NULL, page INT NOT NULL, text_hash CHAR(64) NOT NULL, "
+    "vector NVARCHAR(MAX) NOT NULL, "
     "CONSTRAINT pk_reg_page_embedding PRIMARY KEY (provision_id, model))"
 )
 
@@ -49,7 +53,7 @@ class Embedder(Protocol):
 
 
 class AzureEmbedder:
-    """The already deployed text-embedding-3-small deployment, called with a managed-identity token."""
+    """The deployed text-embedding-3-small deployment, called with a managed-identity token."""
 
     def __init__(
         self,
@@ -157,7 +161,8 @@ def index_pages(law: Any, embedder: Embedder) -> dict[str, int]:
                     (r["id"], embedder.model),
                 )
                 sql.run(
-                    "INSERT INTO reg_page_embedding (provision_id, model, source_id, version, page, text_hash, vector) "
+                    "INSERT INTO reg_page_embedding "
+                    "(provision_id, model, source_id, version, page, text_hash, vector) "
                     "VALUES (?,?,?,?,?,?,?)",
                     (
                         r["id"],
