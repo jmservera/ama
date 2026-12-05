@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-05T12:47:18+00:00",
-  "commit": "59e0b8e8ea627cc4557ffa25ee7d8a258afefd3f",
+  "scored_at": "2026-12-05T13:00:04+00:00",
+  "commit": "3f0779c76bd838ed30cb9989e521edf5ab7f0d0b",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47520979998",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47522048065",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "340cabe398cf4842fe3b945a14d482335cb573ae87652ca75eb7e8b95463f29b",
+    "solution-code": "4becc335b24937974e030c3961c7f7fba3a731dd393fe2e43c0e1e31b74e28ae",
     "infrastructure": "ef4334c6bb680dde818b0189e2d79703119c58e457022fd7b3ef5b3604bbdb54",
     "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
     "pitch": "cf9ace80bc6a4e5a5eda7929da4ff02205a32659663d3b47a881b75ab05a7466",
@@ -47,7 +47,7 @@
         "src/api/src/zava_forward/api/server.py:1607-1621",
         "src/core/src/zava_forward/core/reference_grounding.py:79-82"
       ],
-      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Ceiling (5) unchanged."
+      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Diff only touches ai_tasks.py safety-claim checking, unrelated to this control; ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
@@ -55,7 +55,7 @@
         "src/core/src/zava_forward/core/ai_consumption.py:1129-1139",
         "src/core/tests/test_ai_consumption.py:520-553"
       ],
-      "rationale": "Settlement write-lock-timeout retry closes a disclosed gap (issue 2739): a lost write-lock settlement no longer silently holds the whole budget window; retry bounded to one attempt, other errors still raise. Reinforces ceiling (5); unchanged."
+      "rationale": "Settlement write-lock-timeout retry closes a disclosed gap (issue 2739); retry bounded to one attempt, other errors still raise. Diff is unrelated (briefing safety-claim regex); ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
@@ -64,15 +64,17 @@
         "src/core/src/zava_forward/core/telemetry.py:424-430",
         "src/core/tests/test_telemetry.py:498-508"
       ],
-      "rationale": "Resilience pattern (single retry then fail-closed) added for a named SQL write-lock timeout, with its own telemetry span reason for observability and new unit tests. Dev-only LA retention and an ingestion warning alert also added; ceiling (5) unchanged."
+      "rationale": "Resilience pattern (single retry then fail-closed) for a named SQL write-lock timeout, with telemetry span and unit tests. Diff unrelated; ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
         "docs/capstone/pitch/speaker-script.md:116-122",
-        "src/agents/evals/staff-grounding-guide.md"
+        "src/agents/evals/staff-grounding-guide.md",
+        "src/core/src/zava_forward/core/ai_tasks.py:277-282",
+        "src/api/tests/test_ai_tasks.py:186-202"
       ],
-      "rationale": "Evaluation honesty improved: the 21/30 tuning figure is no longer quoted as a verified score; the guide's incomplete-run marking is surfaced in the pitch script. Already at ceiling for sound harness/metrics; unchanged at 5."
+      "rationale": "Evaluation honesty already strong (21/30 figure no longer overstated). New test/fix widens NEGATED_SAFETY and adds a contradiction check so a 'no safety issues' claim naming a case with an open hazard is now flagged, improving groundedness verification. Ceiling (5) reinforced, unchanged."
     },
     "A7": {
       "score": 5,
@@ -80,7 +82,7 @@
         "src/core/src/zava_forward/core/chat_routing.py:107-136",
         "src/core/src/zava_forward/core/chat_panel.py:1645-1660"
       ],
-      "rationale": "route_question returns up to three agents dispatched in separate spans; a bounded, deliberate coordination pattern, not a new autonomous decision loop. Ceiling (5) unchanged."
+      "rationale": "route_question dispatches up to three agents in separate spans, a bounded coordination pattern not a new autonomous loop. Diff unrelated; ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
@@ -127,7 +129,7 @@
         "docs/capstone/pitch/questions-and-answers.md:1-20",
         "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "Deck/documentation renumbered consistently (new Q&A holding slide, page/SHA updates) and cross-links remain navigable; thought-leadership framing present but live delivery unproven. Baseline unchanged at 4."
+      "rationale": "Deck/documentation renumbering previously noted; this diff touches only solution code (ai_tasks.py, its test), not capstone docs. Baseline (4) unchanged."
     },
     "B7": {
       "score": 5,
