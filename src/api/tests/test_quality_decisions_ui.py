@@ -335,6 +335,15 @@ assert.equal(labelOf(byId("q-i0")), "Work matches the agreed scope");
 assert.equal(byId("q-i0").attrs["data-label"], "Work matches the agreed scope");
 """)
 
+    def test_evidence_form_sits_in_a_closed_details_that_stays_open_once_opened(self) -> None:
+        run(r"""
+const panel = await render(caseWith(sixStates()));
+const fold = all(panel, "details").at(-1);
+assert.equal(all(fold, "summary")[0].textContent, "Record evidence for a measure");
+assert.ok(!fold.attrs.open);
+assert.ok(byId("q-measure"));
+""")
+
     def test_a_viewer_who_cannot_check_sees_owner_and_next_action_and_no_controls(self) -> None:
         run(r"""
 const waiting = [record("Submitted"), record("Fixed, awaiting reinspection", {defect})];

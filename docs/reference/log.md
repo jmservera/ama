@@ -16698,3 +16698,7 @@ the dated findings already recorded in this log.
 
 * Added [issue 2736 notice wording note](./research/2026-12-05-issue-2736-notice-wording.md) with the round 7 judge findings, fix decision and a per-criterion table; original RPI records are under `research/reports/2026-12-05/issue-2736-live/rpi/`.
 * Updated the index.
+
+## [2026-12-05] add | Issue 2769 round 8 case tab evidence
+
+* Extended the [issue 2769 case tab text evidence](./research/2026-12-04-issue-2769-case-tab-text-evidence.md) with a Quality tab fold (615 to 462 words live), a designer agent review and a per-criterion table; original RPI records are under `research/reports/2026-12-05/issue-2769-live-r8/rpi/`.

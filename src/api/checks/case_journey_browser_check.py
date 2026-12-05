@@ -37,6 +37,15 @@ def tab(page: Page, name: str) -> None:
     page.get_by_role("tab", name=name, exact=False).click()
 
 
+def open_evidence(page: Page) -> None:
+    """The evidence form sits in a closed details; open it once the checklist has loaded."""
+    page.locator("#q-measure").wait_for(state="attached")
+    fold = page.locator("#quality details", has=page.locator("#q-measure"))
+    if fold.first.get_attribute("open") is None:
+        fold.first.locator("summary").click()
+    page.locator("#q-i0").wait_for()
+
+
 def tab_buttons(page: Page) -> list[Locator]:
     """Index-based tab locators; labels such as 'AI assistance (loading)' change while iterating."""
     tabs = page.get_by_role("tab")
@@ -89,7 +98,7 @@ def sign_in(page: Page, base: str, email: str = "sam@example.test") -> None:
 def quality_pending_cleanup(page: Page, base: str) -> None:
     for change in ("none", "later", "other-measure", "cache-only", "refusal", "reload-failure"):
         page.goto(base + f"/app?quality-round6={change}#/case/ZF-1?tab=quality")
-        page.locator("#q-i0").wait_for()
+        open_evidence(page)
         original = page.locator("#q-measure").input_value()
         other = next(
             name
@@ -189,7 +198,7 @@ def quality_outcome_history(page: Page, base: str, axe: str, reports: list[dict[
     for status in (409, 503):
         for outcome in ("committed", "uncertain"):
             page.goto(base + f"/app?round7={status}-{outcome}#/case/ZF-1?tab=quality")
-            page.locator("#q-i0").wait_for()
+            open_evidence(page)
             page.locator("#q-i0").fill("Retained outcome evidence")
             page.locator("#q-by").fill("Synthetic installer")
             page.locator("#q-revision").fill("1")
@@ -1132,7 +1141,7 @@ def run_browser(base: str, axe: str, out: Path) -> None:
                 not in page.get_by_role("tab", name="AI assistance").inner_text(),
             )
             tab(page, "Quality and handover")
-            page.locator("#q-i0").wait_for()
+            open_evidence(page)
             page.locator("#q-i0").fill("Unsubmitted checklist evidence")
             original_measure = page.locator("#q-measure").input_value()
             pending_checklists: list[Route] = []
