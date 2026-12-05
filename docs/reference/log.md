@@ -16664,3 +16664,6 @@ the dated findings already recorded in this log.
 * Moved `support/synthetic-data/` to `tools/synthetic-data/` and `support/cohort.md` to `tools/cohort.md`; the `support/` folder no longer exists in the repository.
 * Updated every live reference: generator paths in code, tests, docs and the provenance register, the `.gitignore` answer-key pattern, the `src-ci.yml` path filter (and its pinned digest in `tools/rpi-checks.py`), the rubric artifact include, the inert-path prefixes in the gate tools, the cutover audit filter and the repository instructions.
 * Earlier log entries and dated evidence reports keep the old paths as historical record.
+## [2026-12-04] add | Issue 2736 live proof on revision 0000346
+
+* Added [the r346 note](./research/2026-12-04-issue-2736-live-r346.md) with probe results: model path proven live, "safety questions" abstains on three held cases, fixed locally in the `safety` intent. Updated the index.

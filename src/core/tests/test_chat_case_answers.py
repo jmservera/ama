@@ -161,6 +161,7 @@ class UnblockTests(unittest.TestCase):
             "What are the non-compliant safety rules?",
             "Which safety requirements are not met?",
             "Is this case safety compliant?",
+            "What safety questions should I ask on this case?",
         ):
             with self.subTest(question=question):
                 self.assertEqual(intent(question), "safety")
