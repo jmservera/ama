@@ -209,7 +209,6 @@ class GapCheckTests(GapCheckBase):
         with self.assertRaises(PermissionError):
             self.store.gap_check(dict(self.sam, role="Contractor"), "ZF-1")
 
-
     def test_document_without_stored_bytes_is_skipped_not_a_missing_case(self):
         orphan = self.add("orphan.txt", b"Moisture survey.")
         self.store.docstore.delete("ZF-1", orphan["id"])
