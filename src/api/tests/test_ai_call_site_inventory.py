@@ -37,6 +37,13 @@ INVENTORY = {
         "optional counts; ledger join only via ledger_meter.py when a caller wires it "
         "(proven in test_resident_ledger_meter); disabled by default, no host wires it",
     ),
+    "core/src/zava_forward/core/page_embeddings.py": (
+        "unmetered",
+        "text-embedding-3-small calls for page retrieval and the offline indexer; no ledger "
+        "admission, price or token count is recorded, and the question text is sent to the "
+        "embedding deployment; owner approved the embeddings deployment, metering is a "
+        "follow-up",
+    ),
     "agents/src/zava_forward/agents/heldout_aoai.py": (
         "own-accounting",
         "opt-in adapter for the held-out batch runner; heldout_batch.run_batch checks a "
