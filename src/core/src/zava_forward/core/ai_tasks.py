@@ -206,7 +206,7 @@ def statement_sources(text: str, sources: Any, bullets: bool = False) -> list[di
 
 
 # "No open safety issues" is a claim the record can confirm, not one it contradicts.
-NEGATED_SAFETY = re.compile(r"\b(?:no|not|without|zero|nil)\b(?:\s+\w+){0,2}?\s+safety\b")
+NEGATED_SAFETY = re.compile(r"\b(?:no|not|without|zero|nil)\b(?:\s+\w+){0,5}?\s+safety\b")
 
 
 def split_case_markers(markers: list[str], case_ids: Any) -> list[str]:
@@ -277,6 +277,9 @@ def briefing_items(
         asserts_safety = "safety" in NEGATED_SAFETY.sub("", folded)
         if asserts_safety and not any(by_id[c]["open_safety"] for c in refs):
             unresolved.append("safety issue is not open on the cases named here")
+        # A "no safety issues" claim is contradicted when any case it names has one.
+        if NEGATED_SAFETY.search(folded) and any(by_id[c]["open_safety"] for c in refs):
+            unresolved.append("a case named here has an open safety issue")
         model_cites = list(st.get("citations", []))
         record_matches = [m for m in dict.fromkeys(matched) if m not in model_cites]
         # With no model citation, record matches stand in as the item's sources, labelled by origin.
