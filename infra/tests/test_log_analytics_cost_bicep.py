@@ -19,6 +19,9 @@ AI_EVIDENCE_TABLES = (
 
 
 class LogAnalyticsCostTests(unittest.TestCase):
+    def test_workspace_retention_is_31_days_in_development_and_90_otherwise(self) -> None:
+        self.assertIn("retentionInDays: isDev ? 31 : 90", MAIN)
+
     def test_workspace_default_retention_stays_90_days(self) -> None:
         self.assertIn("param retentionInDays int = 90", MONITORING)
         self.assertIn("retentionInDays: retentionInDays", MONITORING)

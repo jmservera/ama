@@ -306,6 +306,7 @@ module monitoring 'modules/monitoring.bicep' = {
   params: {
     allowPublicNetworkAccess: publicAccess
     allowPublicQueries: allowPublicMonitoringQueries
+    retentionInDays: isDev ? 31 : 90
     ordinaryTableRetentionDays: isDev ? 31 : 90
     prefix: prefix
     location: location

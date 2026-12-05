@@ -1,7 +1,7 @@
 param prefix string
 param location string
 param tags object
-@description('Workspace default retention. 90 days protects AI evidence in shared tables (AzureDiagnostics, AppDependencies, ContainerAppConsoleLogs, AppGenAIContent).')
+@description('Workspace default retention, including AI evidence in shared tables. Production keeps 90 days; development passes 31, the included tier (owner, 2026-12-05, Refs #2870).')
 param retentionInDays int = 90
 @description('Retention for ordinary diagnostic tables that hold no AI records (ContainerAppHTTPLogs, ContainerAppSystemLogs). Production keeps 90; development passes 31 (Refs #2870).')
 @minValue(30)
