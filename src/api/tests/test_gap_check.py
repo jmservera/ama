@@ -215,6 +215,17 @@ class GapCheckTests(GapCheckBase):
         result = self.store.gap_check(self.sam, "ZF-1")
         self.assertEqual([d["id"] for d in result["documents"]], [self.doc["id"]])
 
+    def test_orphan_record_of_an_item_kind_is_never_called_missing(self):
+        orphan = self.add("orphan.txt", b"Certificate.")
+        self.store.docstore.delete("ZF-1", orphan["id"])
+        self.reply = answers(Survey=0.05)
+        result = self.store.gap_check(self.sam, "ZF-1")
+        survey = next(i for i in result["items"] if i["kind"] == "Survey")
+        self.assertTrue(result["incomplete"])
+        self.assertEqual(survey["status"], gap_check.STATUS_UNCERTAIN)
+        self.assertIn("no stored content", survey["note"])
+        self.assertEqual(result["items"][0]["status"], gap_check.STATUS_MISSING)
+
 
 class GapCheckRouteReferenceTests(GapCheckBase):
     def setUp(self):

@@ -49,7 +49,10 @@ class Result:
 
 
 def run_az(argv: list[str]) -> str:
-    if not any(part in READ_ONLY_VERBS for part in argv[:5]):
+    workspace_read = argv[:3] == ["monitor", "log-analytics", "query"] or (
+        argv[:3] == ["monitor", "log-analytics", "workspace"] and argv[3:4] == ["list"]
+    )
+    if not workspace_read and not any(part in READ_ONLY_VERBS for part in argv[:5]):
         raise ValueError("NOT_READ_ONLY")
     done = subprocess.run(["az", *argv], capture_output=True, text=True, timeout=60, check=False)
     if done.returncode:
@@ -117,6 +120,54 @@ def check_deployment(runner: Runner, group: str, kind: str, name: str) -> Result
     return Result(label, "PASS" if hardening == "enforced" and pinned else "FAIL", detail)
 
 
+def _build_commit_from_workspace(runner: Runner, group: str, app: str) -> list[str]:
+    """The console tail can scroll past the start-up line; read the last one from Log Analytics."""
+    if not re.fullmatch(r"[A-Za-z0-9-]+", app):
+        return []
+    try:
+        ids = _json(
+            runner,
+            [
+                "monitor",
+                "log-analytics",
+                "workspace",
+                "list",
+                "-g",
+                group,
+                "--query",
+                "[].customerId",
+                "-o",
+                "json",
+            ],
+        )
+        for workspace in ids if isinstance(ids, list) else []:
+            query = (
+                f"ContainerAppConsoleLogs | where ContainerAppName == '{app}' "
+                "and Log has 'build: commit' and TimeGenerated > ago(7d) "
+                "| top 1 by TimeGenerated desc | project Log"
+            )
+            rows = _json(
+                runner,
+                [
+                    "monitor",
+                    "log-analytics",
+                    "query",
+                    "-w",
+                    str(workspace),
+                    "--analytics-query",
+                    query,
+                    "-o",
+                    "json",
+                ],
+            )
+            found = BUILD_COMMIT_LINE.findall(json.dumps(rows))
+            if found:
+                return found
+    except Exception:  # noqa: BLE001 - a failed fallback leaves the row unavailable
+        return []
+    return []
+
+
 def check_build_commit(runner: Runner, group: str, app: str, expected: str | None = None) -> Result:
     """Read the source commit the running image reports at start-up; keep only that token."""
     label = f"build commit {app}"
@@ -139,6 +190,8 @@ def check_build_commit(runner: Runner, group: str, app: str, expected: str | Non
     except Exception as exc:  # noqa: BLE001 - any failure is reported
         return Result(label, "UNAVAILABLE", str(exc))
     found = BUILD_COMMIT_LINE.findall(out or "")
+    if not found:
+        found = _build_commit_from_workspace(runner, group, app)
     if not found:
         return Result(label, "UNAVAILABLE", "no start-up build line in the recent log")
     commit = found[-1]

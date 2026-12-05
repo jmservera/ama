@@ -201,6 +201,30 @@ class Preflight(unittest.TestCase):
 
         self.assertEqual("UNAVAILABLE", pf.check_build_commit(boom, "ama", "a").status)
 
+    def test_build_commit_falls_back_to_log_analytics_when_tail_is_empty(self) -> None:
+        def az(rows: str):
+            def run(argv: list[str]) -> str:
+                if "logs" in argv:
+                    return "noise"
+                if "workspace" in argv:
+                    return '["ws-1"]'
+                return rows
+
+            return run
+
+        hit = pf.check_build_commit(az('[{"Log": "build: commit=unknown"}]'), "ama", "a")
+        self.assertEqual("FAIL", hit.status)
+        good = pf.check_build_commit(az('[{"Log": "build: commit=abcdef1234567"}]'), "ama", "a")
+        self.assertEqual(("PASS", "commit abcdef123456"), (good.status, good.detail))
+        self.assertEqual("UNAVAILABLE", pf.check_build_commit(az("[]"), "ama", "a").status)
+        self.assertEqual("UNAVAILABLE", pf.check_build_commit(az("[]"), "ama", "a'; x").status)
+
+    def test_run_az_still_refuses_mutating_verbs(self) -> None:
+        with self.assertRaises(ValueError):
+            pf.run_az(["containerapp", "delete", "-n", "x"])
+        with self.assertRaises(ValueError):
+            pf.run_az(["monitor", "log-analytics", "workspace", "delete", "-n", "x"])
+
     def test_only_read_only_az_commands(self) -> None:
         az = FakeAz()
         pf.collect(az, ok_get, None, apps=["a"], jobs=["j"])
@@ -209,6 +233,8 @@ class Preflight(unittest.TestCase):
             self.assertFalse(banned & set(call), call)
         with self.assertRaises(ValueError):
             pf.run_az(["containerapp", "delete", "-n", "x"])
+        with self.assertRaises(ValueError):
+            pf.run_az(["monitor", "log-analytics", "workspace", "delete", "-n", "x"])
 
 
 if __name__ == "__main__":

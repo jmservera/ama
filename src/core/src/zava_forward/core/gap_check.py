@@ -205,6 +205,7 @@ def run(
     env = os.environ if env is None else env
     store._doc_role(user, "check")
     candidates = []
+    unread: set[str] = set()
     with store.lock:
         if store.detail(case_id, user) is None:
             raise PermissionError("You do not have access to this case.")
@@ -220,10 +221,13 @@ def run(
             try:
                 data = store.docstore.get(case_id, doc["id"])
             except KeyError:
-                continue  # record without stored bytes: nothing to read, and not a missing case
+                # No stored bytes: nothing to read, and not a missing case. Its kind cannot
+                # be called missing, because the file may hold that item.
+                unread.add(str(doc.get("kind")))
+                continue
             candidates.append((deepcopy(doc), data))
     store.audit(user["email"], "ai_run_start", case_id, "gap_check")
-    result = _run(store, case_id, candidates, consent, env, now, bound or _DEFAULT_BOUND)
+    result = _run(store, case_id, candidates, consent, env, now, bound or _DEFAULT_BOUND, unread)
     store.audit(
         user["email"],
         "ai_run_end",
@@ -241,6 +245,7 @@ def _run(
     env: Any,
     now: float | None,
     bound: Bound,
+    unread: set[str],
 ) -> dict[str, Any]:
     problems = release_problems(now)
     if problems or not ai_registry.is_dispatch_enabled(TASK, env):
@@ -314,13 +319,17 @@ def _run(
     items = []
     for kind in ITEMS:
         p = probabilities[kind]
+        status, note = classify(p), _source_note(kind, p, entries)
+        if kind in unread and status == STATUS_MISSING:
+            status = STATUS_UNCERTAIN
+            note = f"A filed {kind} file has no stored content; a person reads it."
         items.append(
             dict(
                 kind=kind,
                 probability=round(p, 3),
-                status=classify(p),
+                status=status,
                 source=_source(kind, entries),
-                note=_source_note(kind, p, entries),
+                note=note,
             )
         )
     observation = telemetry.current()
@@ -334,7 +343,7 @@ def _run(
         model=model,
         model_calls=calls,
         reason=reason,
-        incomplete=False,
+        incomplete=bool(unread),
         items=items,
         documents=documents,
         manual_route=MANUAL,
