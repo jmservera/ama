@@ -1850,6 +1850,16 @@ class ChatPanel:
             except task_contracts.ContractRefusal:
                 receipt["model_calls"] = 0
                 return finish("fallback", FALLBACK, [], model_name)
+            widest = max([len(system), *(len(system_for(a)) for a in sub_agents)])
+            while history_rows and widest + len(prompt) > MAX_INPUT_CHARS:
+                # Older turns give way before the call is refused for size.
+                history_rows.pop(0)
+                trimmed = ""
+                if history_rows:
+                    joined = "\n".join(history_rows)
+                    trimmed = block("thread", joined, len(joined))
+                prompt = prompt.replace(history + "\n\n", trimmed + "\n\n" if trimmed else "", 1)
+                history = trimmed
             receipt.update(context_chars=len(system) + len(prompt), history_chars=len(history))
             observation = telemetry.current()
             if observation is not None:

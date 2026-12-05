@@ -1225,6 +1225,19 @@ class PanelTests(roles.Matrix):
         history = self.prompts[-1].split("<<UNTRUSTED thread\n", 1)[1].split("\nUNTRUSTED>>", 1)[0]
         self.assertLessEqual(len(history), chat_panel.MAX_HISTORY_CHARS)
 
+    def test_old_questions_are_dropped_before_the_prompt_is_refused_for_size(self) -> None:
+        tid = self.thread()
+        for _ in range(3):
+            self.ask(tid, "x" * 1000)
+        full = self.prompts[-1]
+        limit = len(chat_panel.SYSTEM) + len(full)
+        with patch.object(chat_panel, "MAX_INPUT_CHARS", limit):
+            reply = self.ask(tid, "x" * 1000)[1]
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertGreater(reply["consumption"]["model_calls"], 0)
+        self.assertLessEqual(len(chat_panel.SYSTEM) + len(self.prompts[-1]), limit)
+        self.assertLess(len(self.prompts[-1]), len(full) + 1000)
+
     def test_source_change_during_call_withholds_reply(self) -> None:
         tid = self.thread()
         case = self.store.cases["ZF-1"]
