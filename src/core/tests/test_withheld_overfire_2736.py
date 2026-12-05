@@ -58,6 +58,17 @@ class WithheldOverfireTests(unittest.TestCase):
         store = type("S", (), {"cases": {"ZF-9": raw}})()
         self.assertNotIn("installer", projection.out_of_scope_values(store, RC)["ZF-9"])
 
+    def test_one_word_document_source_is_not_withheld(self) -> None:
+        raw = {
+            "id": "ZF-9",
+            "documents": [{"source": "Inspector"}],
+            "document_history": [{"source": "Pat Example's solicitor"}],
+        }
+        store = type("S", (), {"cases": {"ZF-9": raw}})()
+        scoped = projection.out_of_scope_values(store, RC)["ZF-9"]
+        self.assertNotIn("inspector", scoped)
+        self.assertIn("pat example's solicitor", scoped)
+
     def test_blocked_gate_is_named_in_the_notice(self) -> None:
         self.assertIn("isolation check", chat_panel.ISOLATION_WITHHELD)
         self.assertIn("action", chat_panel.ACTION_WITHHELD)
