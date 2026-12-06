@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-06T00:18:19+00:00",
-  "commit": "98f478d86f648a4ce52fba95fbcf19c3625c8279",
+  "scored_at": "2026-12-06T02:59:03+00:00",
+  "commit": "3888019e140a0ea988aadaccfaf23746dbea39f9",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47586266593",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47600410150",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "89aba4465e2ef5cc659f385576b57dbaf8099dfde33b43084280e8c176e4d64c",
+    "solution-code": "25203d6d6a7ab9abc65eb023c7e515581669396a5c4f867b5614ddc0ce909072",
     "infrastructure": "ef4334c6bb680dde818b0189e2d79703119c58e457022fd7b3ef5b3604bbdb54",
     "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
     "pitch": "cf9ace80bc6a4e5a5eda7929da4ff02205a32659663d3b47a881b75ab05a7466",
@@ -47,15 +47,16 @@
         "src/api/src/zava_forward/api/server.py:1607-1621",
         "src/core/src/zava_forward/core/reference_grounding.py:79-82"
       ],
-      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Diff only touches role-screens.js concurrency, unrelated to this control; ceiling (5) unchanged."
+      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Diff touches only a briefing count check, unrelated; ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/api/src/zava_forward/api/web/role-screens.js:151-176",
-        "src/api/tests/test_role_screens.py:357-397"
+        "src/core/src/zava_forward/core/ai_tasks.py:254-333",
+        "src/api/tests/test_ai_tasks.py:186-199",
+        "docs/reference/research/issue-2741-live-r14-2026-12-06.md:1-20"
       ],
-      "rationale": "Sequential awaits for independent case-list/case-detail and load/overview fetches replaced with Promise.all, with a new Node-harness test asserting peak concurrency of 2. Correctness-preserving refactor; already at ceiling (5), unchanged."
+      "rationale": "Fixed an unchecked open-safety-count claim in the My Cases briefing (live round 14 found model miscounting 6 vs 7 cases); new regex check and unit test close the gap, with an honest live-proof note on what remains unproven. Reinforces ceiling (5), unchanged."
     },
     "A5": {
       "score": 5,
@@ -71,17 +72,19 @@
         "docs/capstone/pitch/speaker-script.md:116-122",
         "src/agents/evals/staff-grounding-guide.md",
         "src/core/src/zava_forward/core/projection.py:461-485",
-        "src/core/tests/test_withheld_overfire_2736.py:47-71"
+        "src/core/tests/test_withheld_overfire_2736.py:47-71",
+        "docs/reference/research/issue-2741-live-r14-2026-12-06.md:38-45"
       ],
-      "rationale": "Evaluation honesty strong. This diff's frontend concurrency change does not touch evaluation metrics or grounding behaviour. Ceiling (5) unchanged."
+      "rationale": "Evaluation honesty strong and reinforced: the new live-proof note explicitly separates proven (telemetry, regression tests) from not-proven claims (model-citation reliability, repeatable accuracy rate). Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
         "src/core/src/zava_forward/core/chat_routing.py:107-136",
-        "src/core/src/zava_forward/core/chat_panel.py:1645-1660"
+        "src/core/src/zava_forward/core/chat_panel.py:1645-1660",
+        "src/core/src/zava_forward/core/ai_tasks.py:254-333"
       ],
-      "rationale": "route_question dispatches up to three agents in separate spans, a bounded coordination pattern not a new autonomous loop. Diff unrelated (UI data-fetch parallelism only); ceiling (5) unchanged."
+      "rationale": "route_question dispatches up to three agents in separate spans, a bounded coordination pattern not a new autonomous loop. The new count-mismatch check is a deterministic verification step, not agentic reasoning; ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
@@ -128,7 +131,7 @@
         "docs/capstone/pitch/questions-and-answers.md:1-20",
         "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "This diff touches only frontend solution code (role-screens.js concurrency, test_role_screens.py), not capstone docs or the deck. Baseline (4) unchanged."
+      "rationale": "This diff touches only a core bug fix and test (ai_tasks.py, test_ai_tasks.py) plus a research note, not capstone docs or the deck. Baseline (4) unchanged."
     },
     "B7": {
       "score": 5,
