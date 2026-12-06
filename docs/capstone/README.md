@@ -69,7 +69,7 @@ model and checklist disagreed about the missing documents.
 | Present or review | [PowerPoint](./deck/zava-forward.pptx) and [matching PDF](./deck/zava-forward.pdf) |
 | Edit and rebuild | [Source guide](./source/README.md), [66-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
 | Find image inputs and provenance | [Asset catalog](./source/assets/catalog.json), [retained media](./source/assets/media/) and [official Fabric/Power BI sources](./source/assets/official/README.md) |
-| Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) |
+| Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) and the [demo model selection](./pitch/demo-model-selection-2026-12-06.md) |
 | Prepare the demo | [Employee-led demo script](./demo/runbook.md): 1:50 panel cut with assessment preparation and a source check, or a separately confirmed twelve-minute walkthrough |
 | Understand the discovery and journey | [DT Coach method, pain/gain and decision trace](./source/diagrams/discovery-journey/text-equivalent.md), [editable Excalidraw](./source/diagrams/discovery-journey/resident-journey.excalidraw) and [PNG](./source/diagrams/discovery-journey/resident-journey.png); main pages 8 and 12 |
 | Understand what comes next | [Future roadmap and proposal crosswalk](./source/roadmap-recommendations.md); future Fabric/Power BI and agent-context proposal only on additional-content page 32, after the pitch |
