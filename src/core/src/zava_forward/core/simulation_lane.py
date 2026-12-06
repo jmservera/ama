@@ -329,7 +329,7 @@ class Lane:
             )
         return out
 
-    def compose(self, max_tokens: int = 600) -> dict[str, Any]:
+    def compose(self, max_tokens: int = 600, reasoning: bool = False) -> dict[str, Any]:
         from .ai import Ai
 
         with self._connect() as db:
@@ -339,7 +339,7 @@ class Lane:
         snapshot = assistants.capture(CAPABILITY, FIXTURE, sensors=sensors)
         task = {"capability": CAPABILITY, "snapshot": snapshot, "dispatch": {}}
         system, prompt = assistants.build_request(task)
-        body = Ai.provider_body(system, prompt, max_tokens, 0)
+        body = Ai.provider_body(system, prompt, max_tokens, 0, reasoning)
         readings = (
             sorted(
                 (r["reading_id"], r.get("temperature_c"), r.get("humidity_pct"))
@@ -440,7 +440,9 @@ class Lane:
         if not getattr(ai, "send_fence_supported", False):
             return dict(base, status="unavailable", reason="real-provider-route-unavailable")
         max_tokens, timeout = admission.bounds()
-        composed = self.compose(max_tokens)
+        composed = self.compose(
+            max_tokens, bool(getattr(ai, "_reasoning", lambda _d: False)(getattr(ai, "fast", None)))
+        )
         if not composed["readings"]:
             return dict(base, status="unavailable", reason="no-simulation-readings")
         ticket = admission.begin(
