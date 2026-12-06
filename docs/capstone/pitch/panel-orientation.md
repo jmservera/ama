@@ -12,7 +12,7 @@ for a fictional housing association (Case Study 48, Zava North Homes). I am
 asking the panel to sponsor a pilot that compares the same workflow with and
 without AI. The deck is in speaking order: pages 1 to 29 are the pitch, pages
 30 to 32 are additional content. Page 33 holds the screen for questions,
-page 34 is the question index and pages 35 to 66 are the appendix.
+page 34 is the question index and pages 35 to 68 are the appendix.
 
 The pitch is planned for 18:30 inside a 40-minute interview, which
 leaves time for your questions at any point. You do not need to read the
@@ -44,7 +44,7 @@ rules match AI after review effort, we keep the simpler route.
 Inside the second block the order is: the three options (7); how the work got
 here (8 to 10); the architecture, the worked law example and the controls (11
 to 21); how answers are measured and what the published study found (22 and
-23); and the pilot proposal (24). The delivery history is on page 66.
+23); and the pilot proposal (24). The delivery history is on page 68.
 
 ## Where to go for more depth
 
@@ -60,7 +60,7 @@ limit.
 | Failure and resilience | 18 to 20 | 50 (model, cloud or deployment failure), 63 (what each service does when it fails) |
 | Cost | 27, 28 | 39 (technology cost today), 59 to 61 (the Tokenomics unit and limits on runaway use), 62 (grant evidence value against the cost of assistance) |
 | Business case | 10, 24 | 42 (will it double delivery and capture GBP 40 million), 43 (per-home business case and cash exposure) |
-| Evaluation and study | 22, 23 | 45 (what proves it is real), 65 (each evaluation run), 47 (the coding study) |
+| Evaluation and study | 22, 23 | 45 (what proves it is real), 65 (each evaluation run), 66 (how the demo model was chosen), 67 (model price and data residency), 47 (the coding study) |
 | The decision | 24, 29 | 49 (what must happen before a pilot or production decision), 51 (when we can go live and who owns the next step) |
 
 ## What is built, and what is not

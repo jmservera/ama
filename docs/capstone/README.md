@@ -37,13 +37,13 @@ The 60-minute calendar block is not a confirmed speaking slot.
 
 ### This version in detail
 
-The full 66-page deck and PDF are the source-backed package. The question
+The full 68-page deck and PDF are the source-backed package. The question
 index on page 34 carries the current numbers. The deck includes:
 who we built for, with Aadi Kapoor's portrait and icons (page 6), a chip-free
 options copy (page 7), one question end to end (page 15), how the answers are
 measured (page 22), what it costs by service for the pilot and for production
 (page 27), a chip-free value copy (page 28), and in the appendix a resilience
-table (63), how it was built (64), the evaluation runs (65) and delivery history (66).
+table (63), how it was built (64), the evaluation runs (65), how the demo language model was chosen (66), model price and data residency (67) and delivery history (68).
 Pages 4 and 5 call the EPC C aim an objective and keep "forecast" for the
 15,600-home workload. Model names follow the deployed models. The pitch is not a
 custom show; "Discovery and UK sovereignty" is the only one, and it takes six
@@ -52,7 +52,7 @@ do not spend the question reserve on it). B28 is part of the
 [manifest](./source/slides.json) and builder, so a clean rebuild preserves the
 measured Tokenomics evidence.
 
-Page 5 also shows the full Azure planning range, including AI; appendix page 66 shows
+Page 5 also shows the full Azure planning range, including AI; appendix page 68 shows
 the 3 December repository snapshot. Page 14 explains the five
 business responsibilities, channels and task specialists, with rules,
 Decision 1.1 and generative models separated. The executive demo shows an
@@ -67,7 +67,7 @@ model and checklist disagreed about the missing documents.
 | --- | --- |
 | Orient a reader, such as a panellist | [Panel orientation](./pitch/panel-orientation.md): argument, pitch blocks, depth by topic, what is built and what is not |
 | Present or review | [PowerPoint](./deck/zava-forward.pptx) and [matching PDF](./deck/zava-forward.pdf) |
-| Edit and rebuild | [Source guide](./source/README.md), [66-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
+| Edit and rebuild | [Source guide](./source/README.md), [68-slide manifest and pitch route](./source/slides.json) and [immutable 54-slide native baseline](./source/baseline.pptx) |
 | Find image inputs and provenance | [Asset catalog](./source/assets/catalog.json), [retained media](./source/assets/media/) and [official Fabric/Power BI sources](./source/assets/official/README.md) |
 | Prepare the pitch | [Timed speaker script with embedded demo runbook](./pitch/speaker-script.md), [question bank](./pitch/questions-and-answers.md) and [Tokenomics Q&A brief](./tokenomics-qa-brief.md) and the [demo model selection](./pitch/demo-model-selection-2026-12-06.md) |
 | Prepare the demo | [Employee-led demo script](./demo/runbook.md): 1:50 panel cut with assessment preparation and a source check, or a separately confirmed twelve-minute walkthrough |
@@ -85,7 +85,7 @@ model and checklist disagreed about the missing documents.
 | Recover previous work | [History retirement and restore receipt](../reference/resources/capstone-history-retirement-2026-12-04.json); exact Git revisions, hashes and prior archive accounting |
 | Read the published research | [Public arXiv v1](https://arxiv.org/abs/2611.38898v1) and [coauthored source package](./thought-leadership/everything-but-the-software/README.md): completed exploratory study with adverse results and explicit limits; public preprint, not peer-review acceptance |
 
-The PPTX and PDF are drafts for owner review. Prepared notes, native rendering
+The PPTX and PDF are drafts for owner review. The PPTX has 68 pages (pages 66 and 67 added on 6 December); the PDF is the earlier 66-page native render and needs a Windows Render run to match. Prepared notes, native rendering
 and local extraction do not establish rehearsal, human acceptance, measured
 benefits or a fresh rubric score.
 

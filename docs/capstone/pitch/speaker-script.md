@@ -13,7 +13,7 @@ Jump directly between the timed pages. Use unspoken pages for questions, and ret
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page order is the speaking order; the PDF holds the same sequence.
 Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.
-Candidate SHA-256: `4dda0f22e2eee30f52df3ab86aa6f116431eae93976888c889e8d0532ba4acdf`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `53141d6bf2a6f87523a924a3a8cb492ddb0e792eb149a2f415e6e6e3e90e4a7f`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 

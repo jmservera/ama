@@ -98,7 +98,7 @@ function Assert-DeckDefinition {
     $Insertion = $Definition.insertion
     $Count = 55
     if ($Definition.schema_version -eq 3) { $Count = $Definition.slides.Count }
-    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62, 64, 65, 66)) { throw 'Unsupported slide manifest count' }
+    if ($Definition.schema_version -eq 3 -and $Count -notin @(56, 62, 64, 65, 66, 67, 68)) { throw 'Unsupported slide manifest count' }
     if ($Definition.schema_version -notin @(2, 3) -or $Definition.slide_count -ne $Count -or
         $Definition.slides.Count -ne $Count -or (@($Definition.slides.number) -join ',') -cne ((1..$Count) -join ',') -or
         $Insertion.after_baseline_slide -ne 12 -or $Insertion.template_slide -ne 12 -or
