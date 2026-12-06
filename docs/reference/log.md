@@ -16791,3 +16791,6 @@ the dated findings already recorded in this log.
 ## [2026-12-07] add | Law chat lock wait and dispatch check (issue 2956)
 
 * Added [the 2956 note](./research/reports/2026-12-07/issue-2956-law-chat-latency/README.md): `zf.db.lock_wait_ms` instrumentation and a read-first `dispatch_check`; the live under-10 s criterion stays unproven without a deploy.
+## [2026-12-06] add | Issue 2741 live round 18 briefing proof
+
+* Added [issue-2741-live-r18-2026-12-06.md](./research/issue-2741-live-r18-2026-12-06.md): live proof on revision 0000364, a "Good morning:" lead-in still on item 1, the salutation strip in `briefing_items` with a regression test, and a per-criterion table.
