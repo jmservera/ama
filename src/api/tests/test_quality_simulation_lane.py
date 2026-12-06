@@ -147,6 +147,15 @@ class Lane(c7.Base):
         self.assertEqual(last["state"], "unapproved-proposal")
         self.assertIn("synthetic", result["label"].lower())
 
+    def test_a_gpt6_lane_seals_the_reasoning_body_it_sends(self) -> None:
+        peer, composed = self.start()
+        reasoning = self.lane.compose(reasoning=True)
+        sealed = json.loads(reasoning["body"])
+        self.assertIn("max_completion_tokens", sealed)
+        self.assertNotIn("max_tokens", sealed)
+        self.assertIn("max_tokens", json.loads(composed["body"]))
+        self.assertNotEqual(reasoning["digest"], composed["digest"])
+
     def test_every_refusal_happens_before_meter_token_or_socket(self) -> None:
         peer, composed = self.start()
         system, prompt, body = composed["system"], composed["prompt"], composed["body"]

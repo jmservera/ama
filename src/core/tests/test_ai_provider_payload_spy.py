@@ -607,5 +607,24 @@ class LegacyRoleProjection(Offline):
         self.assert_no_provider_call()
 
 
+class ReasoningBody(unittest.TestCase):
+    def test_gpt6_body_uses_completion_tokens_and_no_temperature(self) -> None:
+        body = json.loads(ai.Ai.provider_body("S", "U", 700, 0.3, reasoning=True))
+        self.assertEqual(body["max_completion_tokens"], 700)
+        self.assertEqual(body["reasoning_effort"], "low")
+        self.assertNotIn("max_tokens", body)
+        self.assertNotIn("temperature", body)
+        self.assertEqual(
+            ai.Ai.provider_body("S", "U", 700, 0.3), ai.Ai.provider_body("S", "U", 700, 0.3, False)
+        )
+
+    def test_only_gpt6_models_are_reasoning(self) -> None:
+        client = ai.Ai.__new__(ai.Ai)
+        client.strong, client.model_version = "strong", "gpt-4.1-nano-2025-04-14"
+        client.model_version_strong = "gpt-6.1-terra-2026-10-26"
+        self.assertFalse(client._reasoning("standard"))
+        self.assertTrue(client._reasoning("strong"))
+
+
 if __name__ == "__main__":
     unittest.main()

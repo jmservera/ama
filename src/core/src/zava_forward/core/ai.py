@@ -279,10 +279,18 @@ class Ai:
         ), sort_keys=True))
 
     @staticmethod
-    def provider_body(system, user, max_tokens, temperature):
+    def provider_body(system, user, max_tokens, temperature, reasoning=False):
         """The only serializer of the provider request body; the sealed simulation lane uses it too."""
-        return json.dumps({"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                           "max_tokens": max_tokens, "temperature": temperature}, ensure_ascii=True).encode("ascii")
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        # Reasoning models reject max_tokens and a non-default temperature; their hidden reasoning
+        # counts inside max_completion_tokens, so the output bound the meter reserves still holds.
+        extra = ({"max_completion_tokens": max_tokens, "reasoning_effort": "low"} if reasoning
+                 else {"max_tokens": max_tokens, "temperature": temperature})
+        return json.dumps({"messages": messages, **extra}, ensure_ascii=True).encode("ascii")
+
+    def _reasoning(self, deployment):
+        model = self.model_version_strong if deployment == self.strong else self.model_version
+        return str(model).startswith("gpt-6")
 
     def is_live(self, capability):
         endpoint = urllib.parse.urlparse(self.endpoint)
@@ -291,7 +299,7 @@ class Ai:
 
     def request_plan(self, system, user, deployment, temperature, max_tokens):
         """The exact request facts a permit binds: final body digest, model, configuration and bounds."""
-        body = self.provider_body(system, user, max_tokens, temperature)
+        body = self.provider_body(system, user, max_tokens, temperature, self._reasoning(deployment))
         return dict(body_sha256=hashlib.sha256(body).hexdigest(),
                     model=self.model_version_strong if deployment == self.strong else self.model_version,
                     deployment=deployment, temperature=temperature, max_tokens=max_tokens,
@@ -315,7 +323,7 @@ class Ai:
         seal = ai_consumption.SIMULATION_SEAL.get()
         if ai_consumption.CAPTURED_READINGS.get() and seal is None and not demo_sensor_dispatch():
             raise ai_consumption.DispatchWithdrawn("captured-readings-transmission-unavailable")
-        body = self.provider_body(system, user, max_tokens, temperature)
+        body = self.provider_body(system, user, max_tokens, temperature, self._reasoning(deployment))
         if seal is not None:
             if not self.send_fence_supported:
                 raise ai_consumption.SimulationRefused("real-provider-route-unavailable")
