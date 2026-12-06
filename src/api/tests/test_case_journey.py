@@ -1375,7 +1375,7 @@ assert.equal(count.textContent, "AI review count unavailable.");
 assert.equal(count.writes, writes + 2);
 workspace.counts();
 assert.equal(count.writes, writes + 2);
-// Allowance exhausted but the proposal list loaded: the count is known, so it is shown with the unavailable state.
+// Allowance exhausted but the proposal list loaded: the count is known and shown.
 assistant.setAttribute("data-waiting", "0");
 assistant.setAttribute("data-count-known", "1");
 workspace.counts();
