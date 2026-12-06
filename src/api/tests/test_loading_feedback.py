@@ -241,3 +241,14 @@ class BriefingFeedbackGuidance(unittest.TestCase):
             "Use rules and templates, without AI, or continue with ordinary case work", source
         )
         self.assertIn("kept in the audit log as feedback", source)
+
+    def test_recovery_routes_sit_in_a_closed_details(self) -> None:
+        source = (WEB / "app.js").read_text(encoding="utf-8")
+        block = source[source.index('"data-briefing-feedback"') :]
+        block = block[: block.index("aiNotes(b)")]
+        visible, folded = block.split('h("details", {}', 1)
+        self.assertIn("choose Edit this draft to correct it", visible)
+        self.assertIn("kept in the audit log as feedback", visible)
+        self.assertIn("If Edit this draft is unavailable", folded)
+        self.assertIn("Use rules and templates, without AI", folded)
+        self.assertNotIn("open: true", folded)

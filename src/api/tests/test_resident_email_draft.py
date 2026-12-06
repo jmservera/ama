@@ -2,6 +2,8 @@
 
 import json
 import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -112,6 +114,26 @@ class SendEmailControlTests(unittest.TestCase):
 
     def test_url_length_guard_exists(self) -> None:
         self.assertIn("url.length > OUTLOOK_URL_LIMIT", APP)
+
+    @unittest.skipUnless(shutil.which("node"), "node is required to run the link builder")
+    def test_compose_link_executes_with_encoded_fields_and_omits_an_empty_to(self) -> None:
+        const = re.search(r"const OUTLOOK_COMPOSE = .*?;\n", APP)
+        assert const is not None
+        script = (
+            const.group(0)
+            + self.fn("outlookComposeUrl")
+            + 'const body = "Hi & bye?\\n#1 ü";'
+            + 'console.log(JSON.stringify([outlookComposeUrl("a@b.example", "S & T", body),'
+            + 'outlookComposeUrl("", "S", "B")]));'
+        )
+        out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+        with_to, without_to = json.loads(out.stdout)
+        base = "https://outlook.cloud.microsoft.com/mail/deeplink/compose?"
+        self.assertEqual(
+            with_to,
+            base + "to=a%40b.example&subject=S%20%26%20T&body=Hi%20%26%20bye%3F%0A%231%20%C3%BC",
+        )
+        self.assertEqual(without_to, base + "subject=S&body=B")
 
 
 if __name__ == "__main__":

@@ -747,7 +747,10 @@ function aiBox() {
             statement.matched_sources?.length && statement.citation_basis !== "record_match" ? h("div", { "data-matched-sources": "" }, h("p", { class: "muted" }, "Found in the case record, not cited by the AI. A match does not show the statement is correct."), h("ul", {}, statement.matched_sources.map(cite => h("li", {}, source(cite, b.source_case_ids || []))))) : null,
             statement.unresolved?.length ? h("p", { class: "err" }, `These references do not match the record: ${statement.unresolved.join("; ")}. Do not rely on this statement.`) : null)))),
       h("p", {}, "References show what was cited, not whether the statement is correct. Correct the draft or explain why you will not use it below. Recorded reviews cannot be undone."),
-      h("p", { class: "muted", "data-briefing-feedback": "" }, "Something wrong or missing? If review controls are shown, choose Edit this draft to correct it, or Do not use this draft and give a reason. Your reason is kept in the audit log as feedback. If Edit this draft is unavailable, or the review is already recorded, Refresh briefing may reuse the cached draft for an unverified briefing with unchanged records. If the sources still do not match, choose Use rules and templates, without AI, or continue with ordinary case work."),
+      h("div", { class: "muted", "data-briefing-feedback": "" },
+        h("p", {}, "Something wrong or missing? If review controls are shown, choose Edit this draft to correct it, or Do not use this draft and give a reason. Your reason is kept in the audit log as feedback."),
+        h("details", {}, h("summary", {}, "If those controls are missing"),
+          h("p", {}, "If Edit this draft is unavailable, or the review is already recorded, Refresh briefing may reuse the cached draft for an unverified briefing with unchanged records. If the sources still do not match, choose Use rules and templates, without AI, or continue with ordinary case work."))),
       aiNotes(b), h("button", { type: "button", class: "alt", onclick: () => load() }, "Refresh briefing"));
     painted = true;
   };

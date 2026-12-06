@@ -93,6 +93,24 @@ class DocAnalysisTests(GapCheckBase):
         row = self.service.view(self.sam, "ZF-1")[0]
         self.assertEqual(row["state"], "interrupted")
 
+    def test_finished_jobs_are_not_kept(self):
+        self.service.schedule(self.sam, "ZF-1", self.doc["id"])
+        self.executor.run_all()
+        self.service.schedule(self.sam, "ZF-1", self.doc["id"])
+        self.assertEqual(len(self.service.futures), 1)
+
+    def test_refused_submit_records_failure_and_frees_the_slot(self):
+        class Refusing(HeldExecutor):
+            def submit(self, fn, *args, **kwargs):
+                raise RuntimeError("cannot schedule new futures after shutdown")
+
+        service = DocAnalysis(self.store, executor=Refusing())
+        self.assertFalse(service.schedule(self.sam, "ZF-1", self.doc["id"]))
+        self.assertEqual(self.analysis()["state"], "failed")
+        self.assertEqual(self.analysis()["message"], FAILED_TEXT)
+        self.assertEqual(service.active, set())
+        self.assertEqual(service.view(self.sam, "ZF-1")[0]["state"], "failed")
+
     def test_switch_turns_it_off_and_unknown_document_is_ignored(self):
         with mock.patch.dict(os.environ, {"ZF_AUTO_DOC_ANALYSIS": "0"}):
             self.assertFalse(self.service.schedule(self.sam, "ZF-1", self.doc["id"]))
