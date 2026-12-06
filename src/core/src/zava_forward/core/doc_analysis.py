@@ -81,7 +81,15 @@ class DocAnalysis:
             with self.guard:
                 self.active.add(key)
             self._set(case_id, doc_id, state="queued", queued_at=_now(), finished_at=None)
-        self.futures.append(self.executor.submit(self._job, dict(user), case_id, doc_id))
+        self.futures = [f for f in self.futures if not f.done()]
+        try:
+            self.futures.append(self.executor.submit(self._job, dict(user), case_id, doc_id))
+        except Exception:
+            log.exception("Could not queue the automatic document analysis")
+            with self.guard:
+                self.active.discard(key)
+            self._set(case_id, doc_id, state="failed", finished_at=_now(), message=FAILED_TEXT)
+            return False
         return True
 
     def _job(self, user: dict[str, Any], case_id: str, doc_id: str) -> None:
