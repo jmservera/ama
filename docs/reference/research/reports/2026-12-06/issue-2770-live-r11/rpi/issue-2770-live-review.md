@@ -1,0 +1,2 @@
+# Review issue-2770-live (one pass)
+Executed once. Outcome: conformant for the scoped change. Boundary: diff of 5 src files and docs. Checked: alert text only in untrusted case block, role-scoped via projection.allowed, failures yield empty, no secrets in artifacts, ASCII docs. Routed follow-up: assign RegulatoryChat, deploy fix, prove C3 live (owner/production decision). Witness qualification: source was dirty at implement-start.

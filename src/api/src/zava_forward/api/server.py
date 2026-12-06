@@ -226,6 +226,7 @@ class App:
         self.doc_analysis = DocAnalysis(store)
         self.chat = ChatIsolation(store)
         self.chat.sensors = self.assistants.sensors
+        self.chat.alerts = self.chat_alert_rows
         self.panel = ChatPanel(
             self.chat,
             ChatModel(
@@ -301,6 +302,25 @@ class App:
         if self.engine is None:
             self.engine = rule_engine.RuleEngine(self.law)
         return self.engine
+
+    def chat_alert_rows(self, user, case_id):
+        """Short scalar alert fields the user may already see on the case, for the assistant context."""
+        if self.law is None or not projection.allowed(user, "law"):
+            return []
+        with self.law_lock:
+            data = self.rule_engine().alerts(user, case_id)
+        return [
+            {
+                "result": a.get("result"),
+                "noticed": a.get("noticed"),
+                "safe_action": a.get("safe_action"),
+                "decision_owner": a.get("decision_owner"),
+                "due_at": a.get("due_at"),
+                "label": "synthetic-demo exercise control, not law" if a.get("exercise") else None,
+            }
+            for home in data.get("homes", [])
+            for a in home["alerts"]
+        ]
 
     def check_case(self, case_id, trigger):
         """Post-commit boundary: checks cannot undo or block human safety intake."""

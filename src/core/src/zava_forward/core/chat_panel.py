@@ -684,6 +684,7 @@ def skill_sources(skill: str, sources: dict[str, str]) -> dict[str, str]:
             "owner",
             "pas2035",
             "sensor",
+            "regulatory_alerts",
         )
         sources = {
             key: value

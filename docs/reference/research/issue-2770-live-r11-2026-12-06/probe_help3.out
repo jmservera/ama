@@ -1,0 +1,14 @@
+{
+ "regulatory_status": {
+  "status": 403,
+  "body": "{\"error\": \"A separately assigned RegulatoryChat capability is required.\"}"
+ },
+ "thread_status": 200,
+ "staff_ask": {
+  "status": 200,
+  "kind": "answer",
+  "model": "workflow-only",
+  "reply": "Case owner: Aadi Kapoor.\nWaiting on: Aadi Kapoor.\nThis answer comes from the recorded case rules because the generative draft included wording that no cited source supports. No record was changed. A person decides next steps.\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.\n\nMissing reference evidence: Some reference matches were excluded by source or size controls.",
+  "routing": "{\"agent\": \"general\", \"agent_name\": \"General agent\", \"routed\": false, \"reason\": \"No specialist agent matches this question, so the general agent answers it.\", \"text\": \"Handled by the General agent. No specialist agent matches this question, so the general agent answers it.\"}"
+ }
+}

@@ -29,6 +29,7 @@ MAX_PURPOSE = 200
 MIN_PURPOSE = 10
 MAX_MINUTES = 60
 CONTEXT_MESSAGES = 12
+ALERT_LIMIT = 3
 OPEN, CLOSE = "<<UNTRUSTED", "UNTRUSTED>>"
 TOOLISH = re.compile(r"(\"(tool|function)_?(call|name)s?\"\s*:|<\s*tool|\bfunction_call\b|\bBEGIN SYSTEM\b|"
                      r"\b(approve|certify|record consent|send (the )?(email|letter)|delete (the )?(case|record))\b\s*[:(])", re.I)
@@ -53,6 +54,7 @@ class ChatIsolation:
     def __init__(self, store, env=None, model=None, clock=None):
         self.store = store
         self.sensors = None
+        self.alerts = None
         self.env = os.environ if env is None else env
         self.privacy = ChatPrivacy(store, env=self.env)
         self.model = model
@@ -84,7 +86,20 @@ class ChatIsolation:
             if d is None:
                 return None
             export_fields.status_inputs(self.store._case(case_id))
-            return export_fields.chat_case(d)
+            ctx = export_fields.chat_case(d)
+        alerts = self._alert_rows(user, case_id)
+        if alerts:
+            ctx["regulatory_alerts"] = alerts
+        return ctx
+
+    def _alert_rows(self, user, case_id):
+        """The user's own authorised alert rows for the case; empty when absent, not permitted or failing."""
+        if self.alerts is None:
+            return []
+        try:
+            return list(self.alerts(user, case_id))[:ALERT_LIMIT]
+        except Exception:
+            return []
 
     def ai_consent_state(self, case_id):
         """The recorded resident AI and data-use consent: None when no state is recorded, else the raw value."""
@@ -103,7 +118,15 @@ class ChatIsolation:
                 return None
             export_fields.status_inputs(self.store._case(case_id))
             facts = case_facts(d, reason_visible=projection.can_see_reason(user))
-        return {**facts, **self._sensor_facts(user, case_id)}
+        return {**facts, **self._sensor_facts(user, case_id), **self._alert_facts(user, case_id)}
+
+    def _alert_facts(self, user, case_id):
+        facts = {}
+        for i, row in enumerate(self._alert_rows(user, case_id)):
+            for key, value in row.items():
+                if value not in (None, ""):
+                    facts[f"regulatory_alerts.{i}.{key}"] = str(value)
+        return facts
 
     def _sensor_facts(self, user, case_id):
         """Retained-reading facts through the injected authorised view; empty when absent or not permitted."""
