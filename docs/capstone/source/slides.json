@@ -7083,7 +7083,7 @@
         },
         {
           "key": "index-delivery",
-          "box": [6.95, 6.52, 5.87, 0.22],
+          "box": [6.95, 6.57, 5.87, 0.2],
           "text": "68   Delivery history: what we built and checked",
           "size": 13,
           "color": "173F35"
@@ -7097,7 +7097,7 @@
         },
         {
           "key": "index-price",
-          "box": [6.95, 6.32, 5.87, 0.22],
+          "box": [6.95, 6.36, 5.87, 0.2],
           "text": "67   Model price and data residency",
           "size": 13,
           "color": "173F35"
@@ -12368,7 +12368,7 @@
           {
             "key": "ids",
             "box": [0.6, 4.66, 6.4, 0.6],
-            "text": "Terra is gpt-6.1-terra, Luna is gpt-6-luna, Nano is gpt-4.1-nano. Page-level embedding retrieval (text-embedding-3-small) has no scored before-and-after yet.",
+            "text": "Terra is gpt-6.1-terra, Luna is gpt-6-luna, Nano is gpt-4.1-nano. Embeddings (text-embedding-3-small): no like-for-like before and after exists; the pilot will measure it.",
             "size": 12,
             "color": "50655E",
             "bold": false
@@ -12461,16 +12461,17 @@
         "sources": [
           "docs/capstone/pitch/demo-model-selection-2026-12-06.md",
           "src/agents/evals/staff_grounding.json",
-          "docs/reference/research/2026-12-05-issue-2829-page-embeddings.md"
+          "docs/reference/research/2026-12-05-issue-2829-page-embeddings.md",
+          "docs/reference/research/foundry-eval-history-2026-12-06.md"
         ],
         "revised_notes": [
           "B32 | How we chose the demo language model",
           "SAY IF ASKED: we did not pick the model by reputation. We asked three models the same 26 staff questions about the same sources, and a separate judge model scored whether each answer was supported by its citations. Nano mostly declined; Luna answered but cited sources that did not support the answer; Terra passed 21 of 26 and its misses are missing source content. We chose Terra for the demo. It is a small sample, each model ran once, and cost per home is not measured.",
           "RESULT: Terra 21 of 26 (81%), Luna 19 of 26 (73%), Nano 13 of 26 (50%). The 26 are the 30 questions in src/agents/evals/staff_grounding.json minus SG-002, SG-021 and SG-028 (skipped) and any question that fell back to the rules path (Terra SG-030, Luna SG-005, which are excluded, not counted as passes). Nano also excluded SG-009 (a postcode-pattern false positive), so the denominators differ by construction. Terra misses: SG-004, SG-010, SG-014, SG-020, SG-027.",
-          "EMBEDDINGS: page-level retrieval with the deployed text-embedding-3-small was added on 5 December (795 document pages indexed in 73 seconds). The only retrieval evidence on file is a comparison on six questions where page retrieval returned the annex and Awaab's Law regulation pages that keyword search missed. No scored before-and-after exists in the repository, so this slide shows no embedding score. Earlier Nano scores (for example 35% and 38% on 26 on 4 December) came from a scoring harness later fixed and were understated; the corrected Nano figure is 13 of 26.",
+          "EMBEDDINGS: we do not claim an embeddings score increase. Page-level retrieval with text-embedding-3-small has been in the code since 4 December and live from Container Apps revision 0000349 on 5 December, but the Azure SQL page index population is unproven. The only before and after on file uses the old scoring harness for both stages, which understates answers: nano moved from 38% to between 38% and 54%, and that movement came from withheld replies, not answers. The same Terra replies scored 4 of 26 (15%) under the old harness and 21 of 26 (81%) under the corrected one, so old and corrected scores must never be compared. No corrected-harness nano run exists from before the rollout. In the pilot we will measure retrieval quality properly: the corrected harness, the same questions, and a before and after toggle. Source: docs/reference/research/foundry-eval-history-2026-12-06.md.",
           "PLANNED PILOT METHOD (not results): re-run the same grounded question set on each model or prompt change; sample real staff questions with consent and professional review; track the share of answers with supporting citations, correct abstain or refusal, staff acceptance or correction rate, fallback rate, latency, and tokens and cost per accepted outcome, as in the Tokenomics method (cost per human-accepted outcome above a quality floor). Human approval boundaries do not change.",
           "BOUNDARY: 26 questions is a small sample and the Terra to Luna gap is two questions, so treat it as indicative. One run each. Price and latency were not measured; do not quote a saving or a cost per home from it. The questions are synthetic with AI-generated labels. The judge is evaluation only and is not named on this page. A score is not expert or legal acceptance.",
-          "SOURCES: docs/capstone/pitch/demo-model-selection-2026-12-06.md; src/agents/evals/staff_grounding.json; docs/reference/research/2026-12-05-issue-2829-page-embeddings.md; docs/reference/research/2026-12-04-issue-2773-live-r4.md; docs/capstone/pitch/tokenomics-cost-per-home-vs-value.md."
+          "SOURCES: docs/capstone/pitch/demo-model-selection-2026-12-06.md; src/agents/evals/staff_grounding.json; docs/reference/research/foundry-eval-history-2026-12-06.md; docs/reference/research/2026-12-05-issue-2829-page-embeddings.md; docs/reference/research/2026-12-04-issue-2773-live-r4.md; docs/capstone/pitch/tokenomics-cost-per-home-vs-value.md."
         ],
         "notes": "B32 | How we chose the demo language model\nAdded in the 6 December demo-model revision. See docs/capstone/pitch/demo-model-selection-2026-12-06.md."
       },

@@ -269,6 +269,14 @@ function Update-AudienceCopy {
     return ,(Get-XmlBytes $Document)
 }
 
+function Get-ContentTypesBytes {
+    param($Document)
+    # The pinned baseline stores [Content_Types].xml with an ns0: prefix, which LibreOffice cannot load.
+    $Text = [System.Text.Encoding]::UTF8.GetString((Get-XmlBytes $Document))
+    $Text = $Text.Replace('xmlns:ns0=', 'xmlns=').Replace('<ns0:', '<').Replace('</ns0:', '</')
+    return ,([System.Text.UTF8Encoding]::new($false).GetBytes($Text))
+}
+
 function Get-InsertionParts {
     param($Archive, $Definition)
     $Parts = @{}
@@ -324,7 +332,7 @@ function Get-InsertionParts {
         $Override.SetAttribute('ContentType', $Pair[1])
         [void]$Types.DocumentElement.AppendChild($Override)
     }
-    $Parts['[Content_Types].xml'] = Get-XmlBytes $Types
+    $Parts['[Content_Types].xml'] = Get-ContentTypesBytes $Types
     $App = Get-PartDocument $Archive 'docProps/app.xml'
     $AppNamespaces = [Xml.XmlNamespaceManager]::new($App.NameTable)
     $AppNamespaces.AddNamespace('ep', $App.DocumentElement.NamespaceURI)
@@ -443,7 +451,7 @@ function Get-InsertionParts {
         }
         $Parts['ppt/presentation.xml'] = Get-XmlBytes $Presentation
         $Parts['ppt/_rels/presentation.xml.rels'] = Get-XmlBytes $Relationships
-        $Parts['[Content_Types].xml'] = Get-XmlBytes $Types
+        $Parts['[Content_Types].xml'] = Get-ContentTypesBytes $Types
         $Parts['docProps/app.xml'] = Get-XmlBytes $App
     }
     return ,$Parts

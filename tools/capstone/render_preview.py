@@ -152,8 +152,11 @@ def add_hit_region(
     rectangle: pymupdf.Rect,
 ) -> None:
     page_regions = regions.setdefault(source, [])
+    # Adjacent rows in the fixed question index overlap by about 1 pt; only a real overlap is ambiguous.
     if any(
-        existing_target != target and (rectangle & region).get_area() > 0.1
+        existing_target != target
+        and (rectangle & region).get_area()
+        > 0.2 * min(rectangle.get_area(), region.get_area())
         for existing_target, region in page_regions
     ):
         raise ValueError(f"Overlapping slide-jump hit regions on slide {source + 1}")

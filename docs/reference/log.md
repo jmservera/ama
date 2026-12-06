@@ -16771,3 +16771,9 @@ the dated findings already recorded in this log.
 ## [2026-12-06] add | Foundry staff_reference_grounding eval history
 
 * Added [foundry-eval-history-2026-12-06.md](./research/foundry-eval-history-2026-12-06.md): all 122 Foundry eval runs from the `zava-forward-agents` project in time order, labelled before or after the page embeddings rollout (revision 0000349, 2026-12-05 10:16 UTC), with the like-for-like corrected-harness comparison of Terra, Luna and nano and an explicit list of what is not comparable. Read-only retrieval; updated the index.
+
+## [2026-12-06] update | Capstone deck: embeddings wording and 68-page PDF
+
+* Pages 66 and 67 no longer imply an embeddings score gain; they cite [foundry-eval-history-2026-12-06.md](./research/foundry-eval-history-2026-12-06.md) (no like-for-like before and after; pilot will measure it).
+* Builder fix: the baseline `[Content_Types].xml` used an `ns0:` prefix that LibreOffice cannot load; the build now writes a default namespace.
+* Regenerated the PDF as a 68-page LibreOffice preview with restored jumps (not a native PowerPoint export) and refreshed the validation receipt.
