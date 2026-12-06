@@ -467,6 +467,41 @@ An accidental evaluator v4 was registered. Three of ten extension runs remain
 unspent; monetary cost is Unknown. A pass here is not expert or legal
 acceptance.
 
+## Re-running the live evaluation (2026-12-06)
+
+[staff_grounding_live.py](staff_grounding_live.py) keeps the corrected harness
+used for the demo model comparison. It reads the deployed assistant's replies
+and feeds them to the existing runner; it never prints credentials.
+
+1. Capture. Needs Playwright and a synthetic Entra test account. Set
+   `ZF_LIVE_APP_URL`, `ZF_LIVE_USER` and `ZF_LIVE_PASSWORD`, then run
+   `python3 evals/staff_grounding_live.py capture --out captured.json`. Each
+   question gets a new chat thread; SG-001 to SG-005 use the `quality-evidence`
+   skill and the rest use `general`.
+2. Convert with `convert --captured captured.json --out converted.json`.
+3. Build candidates with `candidates --converted converted.json --out
+   candidates.json`. The published citation `id` is kept; it is never replaced
+   by the id inside the citation's JSON text. Workflow citation text is
+   prefixed with `[<id>] ` in the retrieved context. Fallback answers and
+   non-200 replies are left out.
+4. Prepare and score with `run_staff_grounding.py prepare`, then `run` with
+   `--judge gpt-6.2-sol` and the current evaluator version (10 on 2026-12-06),
+   then `results`, using `FOUNDRY_PROJECT_ENDPOINT` as above.
+5. Summarise with `summarise --results results.json --prepared prepared.json
+   --converted converted.json --out summary.json` for pass counts per answer
+   kind (answer, abstain, withheld, refused).
+
+Known quirks:
+
+* SG-002, SG-021 and SG-028 are skipped in capture, so at most 27 questions are
+  asked; the comparison scored 26 once one fallback was excluded.
+* Answers that fell back to the rules path are excluded from scoring, not
+  counted as passes. List them when reporting.
+* SG-009 can be a false positive: its answer trips the `uk_postcode` pattern
+  guard, so it is withheld or excluded for a reason unrelated to quality.
+  Report it separately, as the nano run did.
+* Hosted judging is paid and each run needs its own authorization.
+
 ## Review cadence
 
 Run deterministic regressions for affected changes. Revisit the dataset and

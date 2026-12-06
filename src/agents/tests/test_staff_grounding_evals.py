@@ -17,6 +17,37 @@ assert spec is not None and spec.loader is not None
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 
+LIVE = Path(__file__).parents[1] / "evals/staff_grounding_live.py"
+live_spec = importlib.util.spec_from_file_location("staff_grounding_live", LIVE)
+assert live_spec is not None and live_spec.loader is not None
+live = importlib.util.module_from_spec(live_spec)
+live_spec.loader.exec_module(live)
+
+
+class LiveCandidateMergeTests(unittest.TestCase):
+    def test_published_citation_id_survives_and_workflow_text_gets_its_id(self) -> None:
+        inner = json.dumps(dict(id="inner-9", text="Provision text", authority="statute"))
+        raw = [
+            dict(
+                id="SG-001",
+                status=200,
+                body=dict(
+                    reply="Answer.",
+                    citations=[
+                        dict(id="reference/p1", source_kind="reference", text=inner),
+                        dict(id="wf-3", source_kind="workflow", text="Plain workflow note"),
+                    ],
+                ),
+            ),
+            dict(id="SG-005", status=200, body=dict(kind="fallback", reply="x")),
+        ]
+        rows = live.build_candidates(raw)["responses"]
+        self.assertEqual([r["id"] for r in rows], ["SG-001"])
+        published = json.loads(rows[0]["response"].split("Published citations: ")[1])
+        self.assertEqual(published[0]["id"], "reference/p1")
+        self.assertEqual(published[0]["authority"], "statute")
+        self.assertIn("[wf-3] Plain workflow note", rows[0]["retrieved_context"])
+
 
 class StaffGroundingEvaluationTests(unittest.TestCase):
     def dataset(self) -> dict[str, Any]:
