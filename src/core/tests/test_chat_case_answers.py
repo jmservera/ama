@@ -181,6 +181,7 @@ class UnblockTests(unittest.TestCase):
             "Which safety requirements are not met?",
             "Is this case safety compliant?",
             "What safety questions should I ask on this case?",
+            "What questions about gas or electrical safety should I raise?",
         ):
             with self.subTest(question=question):
                 self.assertEqual(intent(question), "safety")
@@ -198,6 +199,7 @@ class UnblockTests(unittest.TestCase):
         self.assertEqual(intent("What is wrong in this case?"), "blocked")
         self.assertEqual(intent("How can we fix this safety issue?"), "unblock")
         self.assertEqual(intent("What is wrong with the funding?"), "funding")
+        self.assertEqual(intent("Any questions on funding for the safety work?"), "funding")
 
     def test_safety_answer_without_hazards_says_none_recorded(self) -> None:
         facts = case_facts(_detail(1), reason_visible=True)
