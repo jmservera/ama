@@ -227,7 +227,7 @@ class EnvironmentQuotaParametersTests(unittest.TestCase):
         self.assertEqual(params["chatModelSku"]["allowedValues"], ["GlobalStandard", "Standard"])
         self.assertEqual(params["chatModelSku"]["defaultValue"], "GlobalStandard")
         self.assertEqual(params["chatModelCapacity"]["minValue"], 1)
-        self.assertEqual(params["chatModelCapacity"]["defaultValue"], 1)
+        self.assertEqual(params["chatModelCapacity"]["defaultValue"], 100)
         self.assertEqual(params["iotHubSku"]["allowedValues"], ["B1"])
         self.assertEqual(params["iotHubUnits"]["minValue"], 1)
         self.assertEqual(params["iotHubUnits"]["maxValue"], 1)

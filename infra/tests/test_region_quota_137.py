@@ -98,7 +98,7 @@ class PreflightTests(unittest.TestCase):
         p = params("dev") | {"regionCheckReference": "r", "quotaCheckReference": "q"}
         short = {**self.record, "regions": ["northeurope"]}
         short["quotas"] = [
-            {"name": "model-x", "region": "uksouth", "limit": 5, "used": 4, "requested": 31}
+            {"name": "model-x", "region": "uksouth", "limit": 5, "used": 4, "requested": 101}
         ]
         s = statuses(PREFLIGHT.evaluate(p, short))
         self.assertEqual(s["regions-covered"], "fail")
@@ -121,10 +121,10 @@ class PreflightTests(unittest.TestCase):
             PREFLIGHT.read_capacity("param modelDeployments = [{ capacity: x }]"), None
         )
         p = params("test") | {"regionCheckReference": "r", "quotaCheckReference": "q"}
-        s = statuses(PREFLIGHT.evaluate(p, self.record, [40, 5]))
+        s = statuses(PREFLIGHT.evaluate(p, self.record, [90, 15]))
         self.assertEqual(s["parameter-capacity-budget"], "fail")
         self.assertEqual(s["record-covers-parameter-capacity"], "fail")
-        s = statuses(PREFLIGHT.evaluate(p, self.record, [1]))
+        s = statuses(PREFLIGHT.evaluate(p, self.record, [100]))
         self.assertEqual(s["record-covers-parameter-capacity"], "pass")
 
     def test_cli_reads_capacity_from_bicepparam(self) -> None:
