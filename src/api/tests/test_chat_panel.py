@@ -723,6 +723,18 @@ class PanelTests(roles.Matrix):
         self.assertIn(chat_panel.FALLBACK_NOTE, answer["reply"])
         self.assertIn(chat_panel.SUB_AGENT_MISSING_NOTE, answer["reply"])
 
+    def test_agents_left_unasked_at_the_call_limit_are_named(self) -> None:
+        self.model = self.cite_first_typed
+        with patch.object(chat_panel, "CALLS_PER_REQUEST", 1):
+            answer = self.ask_general(self.thread(), MULTI)
+        agents = answer["routing"]["agents"]
+        self.assertEqual(len(self.prompts), 1)
+        self.assertIn(chat_panel.SUB_AGENT_MISSING_NOTE, answer["reply"])
+        for agent in agents[1:]:
+            self.assertIn(
+                chat_panel.AGENT_NAMES[agent], answer["reply"].split("No usable reply")[1]
+            )
+
     def test_slow_question_stops_starting_model_calls_and_names_the_skipped_agents(self) -> None:
         good = self.cite_first_typed
         now = [0.0]
