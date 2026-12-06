@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-06T03:50:00+00:00",
-  "commit": "9c1cbae4672cef9f1af7517cb1b5def0ae9a8b7a",
+  "scored_at": "2026-12-06T04:33:46+00:00",
+  "commit": "76acd5bd87bfafe7ca29cd3604ab442fd3d5a08c",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47604779017",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47608217870",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "9257153009044951ebc5a08fd4474d3420f3ac68577b284faa4b29cba1cb3e61",
+    "solution-code": "2eb66abc3a7fc69f9c7b12f1827c08891253688bf8ae3f7d4dd3f1ef9e9b236d",
     "infrastructure": "ef4334c6bb680dde818b0189e2d79703119c58e457022fd7b3ef5b3604bbdb54",
     "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
     "pitch": "cf9ace80bc6a4e5a5eda7929da4ff02205a32659663d3b47a881b75ab05a7466",
@@ -131,7 +131,7 @@
         "docs/capstone/pitch/questions-and-answers.md:1-20",
         "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "This diff touches only a core bug fix and test (ai_tasks.py, test_ai_tasks.py) plus a research note, not capstone docs or the deck. Baseline (4) unchanged."
+      "rationale": "This diff touches only chat alert plumbing (server.py, chat_isolation.py, chat_panel.py) plus tests, not capstone docs or the deck. Baseline (4) unchanged."
     },
     "B7": {
       "score": 5,
