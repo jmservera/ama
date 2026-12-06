@@ -145,8 +145,10 @@ MODEL_CALLS_PER_ATTEMPT = 1
 AGENT_DEPTH = 1
 ATTEMPT_CEILING = 3
 # A finance hold taken before any provider request clears with the demo meter's 15 minute slot, so the
-# task waits for the next slot instead of being stored as a failed proposal; attempts still bound the retries.
+# task waits for the next slot instead of being stored as a failed proposal. Nothing was sent, so a hold gives
+# its attempt back; HOLD_RETRY_LIMIT holds (an hour of slots) bound the wait before the manual route.
 HOLD_RETRY_SECONDS = 900
+HOLD_RETRY_LIMIT = 4
 PERMIT_LEASE_MARGIN = 38.0  # seconds of lease a permit needs: 2 permit + 8 dispatch + 15 provider + 10 post, plus margin
 PERMIT_WINDOW = 2.0  # price and authority must stay valid this long after the permit
 PERMIT_REQUEST = (
@@ -4056,10 +4058,12 @@ class Assistants:
                 and output is None
                 and envelope.get("outcome") == "financial-held"
                 and not envelope.get("meter_id")
-                and current["attempts"] < self.limits.attempts
+                and current.get("hold_retries", 0) < HOLD_RETRY_LIMIT
             )
             if held_unsent:
                 state = "pending"
+                current["hold_retries"] = current.get("hold_retries", 0) + 1
+                current["attempts"] -= 1
             if envelope.get("meter_root") and state != "pending":
                 held = self.consumption.publish_output(
                     envelope["meter_root"], task["id"], eligible=state == "ready", db=db
@@ -4080,11 +4084,12 @@ class Assistants:
             if held_unsent:
                 delay = HOLD_RETRY_SECONDS
             result = db.execute(
-                "UPDATE assistant_tasks SET body=?,state=?,not_before=?,lease_until=0,revision=revision+1 WHERE id=? AND owner=? AND fence=? AND state='leased' AND lease_until>?",
+                "UPDATE assistant_tasks SET body=?,state=?,not_before=?,lease_until=0,attempts=attempts-?,revision=revision+1 WHERE id=? AND owner=? AND fence=? AND state='leased' AND lease_until>?",
                 (
                     canonical(current),
                     state,
                     now + delay,
+                    1 if held_unsent else 0,
                     task["id"],
                     task["owner"],
                     task["fence"],

@@ -414,6 +414,70 @@ class MapTests(unittest.TestCase):
         self.assertEqual(statuses(cdb.check_dialog_source(source)), [cdb.PASS])
 
 
+class FakeLocator:
+    def __init__(self, page: FakePage, kind: str, index: int = 0) -> None:
+        self.page, self.kind, self.index = page, kind, index
+        self.first = self
+
+    def wait_for(self, timeout: int = 0) -> None:
+        return None
+
+    def count(self) -> int:
+        if self.kind == "group":
+            return self.page.groups
+        return 1 if self.kind == "picker" and self.page.picker_open else 0
+
+    def nth(self, index: int) -> FakeLocator:
+        return FakeLocator(self.page, self.kind, index)
+
+    def locator(self, selector: str) -> FakeLocator:
+        return self
+
+    def dispatch_event(self, name: str, timeout: int = 120000) -> None:
+        self.page.timeouts.append(timeout)
+        if self.page.broken_markers > self.index:
+            raise TimeoutError("marker re-rendered")
+        self.page.picker_open = True
+
+    def click(self, timeout: int = 0) -> None:
+        return None
+
+
+class FakePage:
+    def __init__(self, groups: int, broken_markers: int) -> None:
+        self.groups, self.broken_markers = groups, broken_markers
+        self.picker_open = False
+        self.timeouts: list[int] = []
+
+    def goto(self, url: str, wait_until: str = "") -> None:
+        return None
+
+    def get_by_role(self, role: str, name: str = "") -> FakeLocator:
+        return FakeLocator(self, "button")
+
+    def select_option(self, selector: str, value: str) -> None:
+        return None
+
+    def locator(self, selector: str, has_text: str = "") -> FakeLocator:
+        return FakeLocator(self, "group" if selector == ".map-group" else "picker")
+
+    def wait_for_url(self, pattern: str, timeout: int = 0) -> None:
+        return None
+
+
+class MapRouteTests(unittest.TestCase):
+    def test_stale_marker_is_skipped_with_a_short_timeout(self) -> None:
+        page = FakePage(groups=2, broken_markers=1)
+        check = cdb.map_route(page, "https://x.example")
+        self.assertEqual(check.status, cdb.PASS, check.detail)
+        self.assertEqual(set(page.timeouts), {5000})
+
+    def test_every_marker_stale_fails_without_raising(self) -> None:
+        check = cdb.map_route(FakePage(groups=2, broken_markers=2), "https://x.example")
+        self.assertEqual(check.status, cdb.FAIL)
+        self.assertIn("no picker lists", check.detail)
+
+
 class LawAnswerTests(unittest.TestCase):
     """Issue 2828: the answer must state the three timescales from grounded provisions."""
 
