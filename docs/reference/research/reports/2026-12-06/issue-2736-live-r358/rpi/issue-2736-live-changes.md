@@ -4,7 +4,7 @@ Tier FULL by rule (src change); complete local gate not run here (coordinator ru
 
 * `src/core/src/zava_forward/core/chat_case_answers.py`: `safety` intent also matches "questions ... safety" within one sentence.
 * `src/core/tests/test_chat_case_answers.py`: failing phrase added; funding-wins check added.
-* Evidence: [note](../../../docs/reference/research/2026-12-06-issue-2736-live-r358.md).
+* Evidence: [note](../../../../2026-12-06-issue-2736-live-r358.md).
 * Validation: 315 core chat tests OK; ruff check and format OK; mypy 3 pre-existing errors in untouched files (missing otel stubs).
 
 ## Acceptance criteria
