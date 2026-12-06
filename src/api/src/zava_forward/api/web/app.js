@@ -2374,24 +2374,24 @@ function safetyPanel(c, id, refresh) {
     }
   }, h("fieldset", { class: "safety-step", "aria-describedby": "hz-raise-intro" }, h("legend", { class: "sr-only" }, "Raise a safety observation"),
     h("label", { for: "hz-cat" }, "Type of safety concern observed (required)"),
-    hint("hz-cat", "Select what was seen or reported so retrofit work pauses under the right topic. This is an unverified report; the hazard and repairs service decides official categorisation."), cat,
+    hint("hz-cat", "Choose what was seen or reported. The hazard and repairs service decides the official category."), cat,
     h("label", { for: "hz-pri" }, "How urgent it appears (required)"),
-    hint("hz-pri", "Choose Emergency for immediate danger to health or safety (report by phone to emergency repairs immediately), Significant for serious hazards needing prompt action, or Routine. Official service priority and clocks are set by the hazard service."), pri,
+    hint("hz-pri", "Emergency means immediate danger: phone emergency repairs first. Significant needs prompt action; Routine can wait. The service sets the official priority."), pri,
     h("label", { for: "hz-note" }, "What you saw or were told (optional)"),
-    hint("hz-note", "Describe where in the home the issue is and what is visible in plain words (up to 300 characters). Avoid unnecessary personal or medical details. Example: Heavy black mould around main bedroom window reveal and damp plaster on external wall."), note,
+    hint("hz-note", "Say where in the home and what is visible, in plain words (up to 300 characters). Avoid personal or medical details. Example: Black mould around the main bedroom window."), note,
     h("label", { for: "hz-source" }, "How it was reported and source reference (required)"),
-    hint("hz-source", "Record who raised the concern, how Zava North Homes received it (phone call, home visit, surveyor inspection, email or portal), and any call or ticket reference (up to 300 characters). Example: Resident phone call to RLO on 13 Nov 2026, logged with repairs desk as RJ-700118."), source,
+    hint("hz-source", "Who raised it, how we received it, and any call or ticket reference (up to 300 characters). Example: Resident phone call to RLO on 13 Nov 2026, repairs ticket RJ-700118."), source,
     h("label", { for: "hz-aware" }, "When Zava North Homes first became aware (required, local date and time)"),
-    hint("hz-aware", "Enter the earliest date and time any Zava North Homes staff member or contractor acting for us saw or was told about the issue (must not be in the future). Use the time of the original call, message or visit, even if you are recording it here later. Example: Resident phoned the repairs desk at 09:15 on 13 Nov 2026."), aware,
+    hint("hz-aware", "The earliest date and time any of our staff or contractors saw or was told about it (not in the future). Example: Resident phoned the repairs desk at 09:15 on 13 Nov 2026."), aware,
     h("p", {}, h("button", { type: "submit", class: "alt" }, "Record safety observation and stop retrofit work"))));
   return h("section", { class: "card" }, h("h2", {}, "Safety referrals and stopped retrofit work"),
-    h("p", { class: "muted" }, "The existing hazard and repairs service owns categorisation, clocks, resident updates and closure. These are unverified reports and human-recorded external evidence, not service commands or verified transport. No message is sent here. Use the existing hazard service immediately for urgent concerns; AI and stopped retrofit work must not delay it."),
+    h("p", { class: "muted" }, "The hazard and repairs service owns categorisation, clocks, resident updates and closure. Reports here are unverified and no message is sent. For anything urgent, use that service first; AI and stopped retrofit work must not delay it."),
     items.length || sgItems.length ? [
       items.length > 0 && h("ul", { class: "list" }, items),
       sgItems.length > 0 && h("ul", { class: "list safeguarding-items" }, sgItems)
     ] : h("p", {}, "No safety issues recorded."),
     h("div", {}, h("h3", {}, "Raise a safety observation (also available after retrofit closure)"),
-      h("p", { id: "hz-raise-intro", class: "muted" }, "Use this form whenever a resident, surveyor, contractor or colleague reports or spots a potential hazard at this home, even after retrofit works are closed. Saving this form immediately stops retrofit work on this home until repair and safety clearance are evidenced. For urgent concerns, contact the hazard and repairs service immediately by phone or portal first, because this form does not send an alert or create a repairs job."),
+      h("p", { id: "hz-raise-intro", class: "muted" }, "Use this when anyone reports a possible hazard at this home, even after works close. Saving stops retrofit work here until repair and safety clearance are evidenced. For urgent concerns, contact the hazard and repairs service immediately by phone first: this form sends no alert and creates no repairs job."),
       raise));
 }
 
