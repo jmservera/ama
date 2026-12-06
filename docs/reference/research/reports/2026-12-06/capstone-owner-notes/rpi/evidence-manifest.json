@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-06",
+  "source_to_copy_proofs": [
+    {
+      "source": "/home/jmservera/source/ama/.copilot-tracking/research/2026-12-06/capstone-owner-notes-research.md",
+      "stored": "research/2026-12-06-owner-notes.md",
+      "source_sha256": "f77de3680aacda091d4ed097a119b694ae2fb078ab29b022fd92addd1263487a",
+      "stored_sha256": "f77de3680aacda091d4ed097a119b694ae2fb078ab29b022fd92addd1263487a",
+      "transformation": "none"
+    },
+    {
+      "source": "/home/jmservera/.copilot/session-state/34292fbf-108d-4045-add6-b629a6170932/files/capstone-run/original-candidate-review.txt",
+      "stored": "reviews/original-candidate-review.txt",
+      "source_sha256": "9c5aa0e370178c10fcfcbebb84b1f8026fe1d817c1e5c7eb068fc40748124475",
+      "stored_sha256": "9c5aa0e370178c10fcfcbebb84b1f8026fe1d817c1e5c7eb068fc40748124475",
+      "transformation": "none"
+    },
+    {
+      "source": "/home/jmservera/.copilot/session-state/34292fbf-108d-4045-add6-b629a6170932/files/capstone-run/build/verification.json",
+      "stored": "validation/build-verification.json",
+      "source_sha256": "4bc7819ebaff0a626c7d65efa075cb9c4618b5a0aa36b2721ebc92f81be1bf7f",
+      "stored_sha256": "4bc7819ebaff0a626c7d65efa075cb9c4618b5a0aa36b2721ebc92f81be1bf7f",
+      "transformation": "none"
+    },
+    {
+      "source": "/mnt/c/Users/juanserv/AppData/Local/ama/capstone-runs/20261206-owner-notes-34292fbf/native-render.json",
+      "stored": "validation/native-render-originals.zip",
+      "archive_member": "initial/native-render.json",
+      "source_sha256": "e4daee44de9c4981274d33ebdc568e0189631f7c0d52a48ed5e4bd0993366bac",
+      "stored_sha256": "e4daee44de9c4981274d33ebdc568e0189631f7c0d52a48ed5e4bd0993366bac",
+      "transformation": "none"
+    },
+    {
+      "source": "/home/jmservera/.copilot/session-state/34292fbf-108d-4045-add6-b629a6170932/files/capstone-run/build-final/verification.json",
+      "stored": "validation/final-build-verification.json",
+      "source_sha256": "19a43bfabfde51cce992dab07015d38d14d12d5f998363e6904a98178f6e61f5",
+      "stored_sha256": "19a43bfabfde51cce992dab07015d38d14d12d5f998363e6904a98178f6e61f5",
+      "transformation": "none"
+    },
+    {
+      "source": "/mnt/c/Users/juanserv/AppData/Local/ama/capstone-runs/20261206-owner-notes-final-34292fbf/native-render.json",
+      "stored": "validation/native-render-originals.zip",
+      "archive_member": "final/native-render.json",
+      "source_sha256": "0da5fa421e69b571b2c28a14a1e5138c49c5168617e163068a1197b132438bf6",
+      "stored_sha256": "0da5fa421e69b571b2c28a14a1e5138c49c5168617e163068a1197b132438bf6",
+      "transformation": "none"
+    },
+    {
+      "source": "/home/jmservera/.copilot/session-state/34292fbf-108d-4045-add6-b629a6170932/files/capstone-run/delivery-checks.json",
+      "stored": "validation/final-delivery-checks.json",
+      "source_sha256": "31dc9e04b1f33654d0cbbb9ac93dfc007b05c9bf98eb0d28131b835d905159b6",
+      "stored_sha256": "31dc9e04b1f33654d0cbbb9ac93dfc007b05c9bf98eb0d28131b835d905159b6",
+      "transformation": "none"
+    },
+    {
+      "source": "/home/jmservera/.copilot/session-state/34292fbf-108d-4045-add6-b629a6170932/files/capstone-run/owner-input-notes.json",
+      "stored": "validation/owner-input-notes.json",
+      "source_sha256": "63c78e17017a57da890c2eb84c31a5d157c230ddef9f4ed8cee6637f0330e7c0",
+      "stored_sha256": "63c78e17017a57da890c2eb84c31a5d157c230ddef9f4ed8cee6637f0330e7c0",
+      "transformation": "none"
+    }
+  ],
+  "readable_derivatives": [
+    {
+      "stored": "validation/native-render.json",
+      "sha256": "820ca3b858655cab07fe4ac064bd0c08260cc55d7f014e285b08edd2395da453",
+      "transformation": "CRLF/CR to LF only; exact original bytes retained in the archive"
+    },
+    {
+      "stored": "validation/final-native-render.json",
+      "sha256": "2babfc0fe6ea62a5fa3c3fc697c081d140c81c2bc8ec66b7dfc3f90ff157adf4",
+      "transformation": "CRLF/CR to LF only; exact original bytes retained in the archive"
+    }
+  ],
+  "native_original_archive_sha256": "948a3bb5b51b9493652c5bf756f5ea08dd414ca7354d5d29b08f570b557a79f8",
+  "original_review_event": "e32b2bb6-de9b-49c3-88e2-17f650ab42da",
+  "historical_scratch_pointers": "Locations in original research identify its creation context; use the stored paths in this manifest for durable evidence.",
+  "initial_delivery_checks": "validation/delivery-checks.json records the passed pre-correction candidate; final-delivery-checks.json records the published candidate.",
+  "private_owner_input": "The full owner-saved PPTX remains in private task-local scratch. Exact note bodies from all five edited pages are retained without collaboration metadata."
+}

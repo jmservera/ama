@@ -1,0 +1,82 @@
+**Status:** Complete
+
+**Assignment:** One bounded read-only review of the uncommitted capstone owner-note candidate on docs/capstone-owner-notes, base origin/main 42bb35b1d. Scope: source annotation fidelity, evidence-grounded qualifications, generated delivery and source bindings, package readiness, and retention. Owner approvals (carry the dirty PPTX, omit the stray token, commit and push, task-local PowerShell) are taken as given.
+
+**File write:** candidate-review.json was not written. This helper is read-only, so the parent must save this return or authorize a writer. I changed no repository file and ran no validation or remote action. Quotes for F4, F5, F8, F9, F18, and F19 were re-read in this final pass; other items come from earlier read-only passes.
+
+**Advisory verdict (not an outcome):** No High-severity candidate. The checks I ran show no blocking mismatch in owner-text fidelity, the five-note-part package delta, or the hash and source bindings. Wording, citation, or retention items to fix or explicitly accept before publication: F3, F4, F5, F9, F18 (Medium) and F19 (Low–Medium). Hosted checks were not run.
+
+**Candidate findings** (F-labels are local to this return, not RV IDs; severity and route are advisory)
+
+- **F1. Owner-note placement and S15 split.** Low–Medium; owner confirmation or PR statement; High on the observed order, intent unknown. The owner file puts some owner lines before the slide header on physical pages 11–14. In the package, for S12, S11, S11A, S13, and S15, the header is followed by the generated PITCH CLOCK line, then "OWNER NOTES (unreviewed):", then the owner body. The S15 header and body are split across notes parts differently.
+- **F2. Stray owner token kept in evidence.** Low–Medium; owner decides retain or redact; High. The owner approved omitting it from the deck, and it is absent from the deck, speaker script, Q&A, READMEs, privacy review, and PPTX/PDF streams. It remains in validation.json's approved_omission record and in the omission entry in docs/reference/log.md (both tracked and changed). It also remains in the untracked research note's D2 row and owner-input-notes.json. Committing the tracked entries would publish it.
+- **F3. Research pointers name a gitignored tree.** Medium; rpi-implement; High. The research note's "Primary evidence file" and "Evidence root" bullets point into .copilot-tracking. .gitignore ignores /.copilot-tracking/, and docs/reference/README.md says the owner retired that tree.
+- **F4. Blanket retrieval date contradicted.** Medium; rpi-implement; High. The privacy review's "Fresh source checks" says "All sources below were retrieved on 2026-12-06." The ICO row in the same section says "Retrieval attempts returned HTTP 403." S11A REVIEW SOURCES and the S13 REVIEW ANSWER say "checked 2026-12-06." S13 REVIEW SOURCES discloses the 403. Reword to per-source status.
+- **F5. "Assistants.review verifies current sources" overstates the code.** Medium; rpi-implement; High on the code reading. The S13 REVIEW ANSWER (ARTICLES 22A–22C) says this, and research row C4 repeats it. In assistants.py, review() defaults source_verified to False. The gate "if source_verified is not True" precedes the verify action, and the call site sets the flag from action == "verify". The flag is caller-asserted and bound to the current source signature. No external legal or catalog check runs. Possible wording: "records a caller-asserted source check bound to the current source signature."
+- **F6. Research-note inconsistencies.** Medium; rpi-research; Medium. Row W2 says the exact UK Standard cells are "not yet checked," but the privacy review's UK South table lists them. The "Parent task verification" section calls the token omission and whitespace "the only normalisation of the imported annotations." That does not mention the F1 placement or the combined PITCH CLOCK and SAY layout.
+- **F7. Lifecycle naming gap.** Low–Medium; rpi-research or follow-up; Medium. The UK STANDARD CATALOG answer lists gpt-4o (2024-11-20) in UK South Standard. The LIFECYCLE LIMIT answer names only gpt-4.1-mini as deprecated. The privacy review's lifecycle paragraph and UK South table share the gap. I did not check gpt-4o's lifecycle status.
+- **F8. "Only" in the 44A statement.** Low–Medium; rpi-implement or Legal confirmation; Medium. S11A UK PROCESSING POLICY says Article 44A "permits transfers only through the applicable approval, safeguards or derogation." The privacy review's 44A paragraph says "permits transfers through applicable approval, appropriate safeguards or a specific derogation," and notes that Article 44 was omitted on 5 February 2026. The answer omits that note. Legal currentness is not assessed.
+- **F9. S11 qualification and its citations.** Medium; rpi-implement after the owner settles the intended claim; High on the citation, Medium on the reading. S11 REVIEW QUALIFICATION says "The application still needs its own case/field permissions…". REVIEW SOURCES cites src/api/README.md, src/api/src/zava_forward/api/auth.py, and text-equivalent.md. auth.py holds identity providers only. Per-record and field behavior is in src/core: own_case and redact_staff_detail in projection.py, contractor list and detail filtering through own_case in store.py, and the workflows.py offer guard ("Only the owner or a manager can offer this case to someone else"). The packaged S11 SAY opens "One case service checks who can see or change each record." Route-level and list-level staff filtering were not verified. The qualifier's claim and its cited source do not match. Wording to test: "role-based staff projection with field redaction; per-case contractor visibility; owner- or manager-gated handoff actions (not owner-only)."
+- **F10. "complete draft L2" is uncited.** Low–Medium; rpi-research or rpi-implement (cite or reword); Medium. The label appears only in the S15 WHAT WOULD CHANGE answer and the research Quality row. The brief's approver table (docs/case_study_48_original.md) has Stock "L2 - recommend," Assessment "L3 - drafts, retrofit coordinator approves," and Funding "L3 - drafts, finance submits." The 8 Nov review does not use the label.
+- **F11. Leftover prompt text.** Low; owner decides whether to keep it as provenance; High. The S11A owner body contains "(List which models have UK standard deployment)." The S15 owner body contains "todo: explain why not." Both are in the PPTX notes.
+- **F12. GBP 636,300 in the speaker script only.** Low–Medium; owner confirms intent; High on the observation. The runbook 2785 update paragraph contains "GBP 636,300 of grant blocked by 140 homes…". The regenerated speaker script carries it in two places. slides.json and the deck do not. HEAD's speaker script has none of these paragraphs.
+- **F13. Stale HEAD speaker script; no freshness test.** Low; PR note or optional follow-up; High. HEAD's speaker script has no "2785" text. tools/test_capstone_pitch_docs.py checks clock counts and forbidden terms only.
+- **F14. Two clock bases.** Low; rpi-implement clarifying note, or accept as pre-existing; Medium. TIMING (narration clock) and PITCH CLOCK durations differ on all five owner slides: S11A 45 s vs 35 s; S12 60 s vs 40 s; S11 70 s vs 25 s; S13 50 s vs 55 s; S15 70 s vs 50 s. The S11 and S12 labels each occur twice in slides.json, so pairing by label is ambiguous.
+- **F15. Package identity.** Low–Medium; PR statement naming the package; High. The candidate PPTX is the regenerated package (SHA-256 prefix 153f118c). It is not the owner-saved file, whose native checks failed earlier. The PR should name the bytes it publishes.
+- **F16. Build/Verify recency.** Low; follow-up; Low confidence. Adverse local-check outcomes are documented. I could not confirm that Build/Verify ran after the current runbook text, including the 2785 paragraphs, was in place.
+- **F17. Cached slide-number fields.** Informational; no action expected; Medium. notesSlide13 and notesSlide55 carry cached slide-number fields "13" and "12" that predate the candidate. PowerPoint recomputes them.
+- **F18. Uncited reviewer standard.** Medium; rpi-implement (attribute or cite), plus Legal/DPO confirmation; Medium. The S13 WORKFLOW CHECK STILL OPEN says reviewers need "time and discretion," and "a nominal approval button or a later spot check is insufficient." The privacy review states this in "Presentation interpretation" and "Significant solely automated decisions" without a citation. The ICO fetch returned 403. Attribute it as the review's interpretation, or cite retrieved text.
+- **F19. S15 sign-off wording.** Low–Medium; rpi-implement (rewrite and cite); Medium. WHAT WOULD CHANGE THE ANSWER names "professional/Finance sign-off" and says "approval alone is not a reason to call a complete draft L2." The second assertion is uncited. The brief names the retrofit coordinator (Assessment) and finance (Funding).
+- **F20. Baseline retention items.** Low; owner decides scrub now or later; High. The candidate adds no private strings. Baseline items remain: ".copilot-tracking/reviews/logs" references in slides.json and questions-and-answers.md, a repository-specific issue-search string in slides.json, and public arXiv author names in several slides.json copies.
+- **F21. Owner collaboration metadata.** Informational; none found. No collaboration metadata appears in the candidate's owner-note parts, owner-input-notes.json, or docProps, and docProps match HEAD. Keep the private owner PPTX out of the repository.
+- **F22. Hash-convention scope wording.** Low; rpi-implement; Medium. validation.json's convention string says "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved," beside the binary PPTX and PDF digests. docs/capstone/source/README.md limits normalization to the four text sources and says binary hashes stay exact. I did not check the hashing implementation.
+
+**Consistent (with locations)**
+- Owner text is verbatim across the five owner blocks (owner-input-notes.json vs the slides.json OWNER NOTES blocks), except the F1 placement and the F2 omission.
+- Packaged PITCH CLOCK ranges match the owner file: S11 05:35–06:00; S12 04:55–05:35; S11A 06:00–06:35; S13 06:35–07:30; S15 08:10–09:00. The clock line is generated at build (tools/capstone/Invoke-Capstone.ps1, route section), not authored in slides.json.
+- Packaged notes: 66 parts, all nonempty, each with exactly one PITCH CLOCK paragraph.
+- Package delta: the PPTX differs from HEAD only in notesSlide12, 13, 14, 16, and 55. docProps match HEAD. Visible slides and media are unchanged (parent's delivery checks).
+- Tenant boundary kept: the S11A UK processing block says "The customer's actual settings remain unknown," and the privacy review says "Actual customer settings were not supplied or inspected."
+- The UK South catalog answer matches the privacy review's UK South table (four cells; GPT-4.1 nano absent). LIFECYCLE LIMIT keeps subscription eligibility and quota open ("new-subscription access cannot be assumed").
+- S13 REVIEW ANSWER definitions match the review. It cites Articles 22B and 22C and S.I. 2026/82 reg 2(j). "does not prove that no live workflow qualifies" matches the review.
+- The WHY NOT answer ("not a permanent rejection or a blanket legal ban on automation"; "original L3–L4 tasks are reasonable targets") matches the 8 Nov review's "Why the Requested Levels Are Reasonable."
+- S11 REVIEW QUALIFICATION corrects the owner's "full control" and "fully audited" claims. This is a strength, subject to F9.
+- Assistants.review writes only task, review, event, and metering rows (code reading). It does not write consent, appointment, funding, or quality state, which matches the S13 answer.
+- The ICO 403 is disclosed in S13 REVIEW SOURCES and research rows W11 and W15.
+- Unknowns kept: tenant; subscription and quota; workflow, reviewer, and Legal/DPO.
+- Retention: PPTX counts for the stray token (0), 636,300 (0), and /home/ (6, all "tasks/home/year" substrings) match HEAD. PDF inflated-stream counts match HEAD (2524 each; /home/ 7 each; no token or 636,300).
+- Digest prefixes in the validation files: PPTX 153f118c; PDF 771087fb.
+
+**Not assessed**
+- Legal currentness of Articles 22A–22C, 44A, and S.I. 2026/82 (ICO fetch returned 403; no independent check).
+- Tenant, subscription, and quota facts (unknown by design).
+- Hosted CI: not run. Source-projects CI is path-filtered for this change, so its absence is not a pass.
+- Generic prose detector: missing, as disclosed in the original work. No score is claimed.
+- Visible PNG contact sheets and the five annotated pages. You inspected them; I did not view images.
+- scripts/demo/check_demo_baseline.py against speaker-script.md (not run).
+- Route-level and list-level staff case filtering (F9 limit).
+- PDF glyph-encoded text (no extractor installed).
+- Line-by-line content of the candidate diffs for docs/capstone/README.md, questions-and-answers.md, and docs/reference/README.md, beyond bindings and retention.
+- Whether HEAD already had the validation.json convention string, and the hashing implementation.
+- Whether the duplicate S15 SAY sentence and arXiv text in slides.json are generated or independent.
+- Whether GBP 636,300 belongs on slides, and whether 44A's "only" is legally accurate.
+- The owner-saved PPTX was compared only, not copied.
+
+**Validation evidence seen (parent-reported; not re-run)**
+- Passed: 36 capstone unittest tests; 10 PDF helper tests; 32 native-shape checks; Build/Verify; insertion guards; current source-hash bindings.
+- Native PowerPoint 16.0 COM export produced 66 PNGs and the PDF, with no execution-policy change.
+- Delivery checks: 122 PDF jumps and click-region intersections verified.
+- local-checks.json: source_projects_ci path-filtered; hosted_checks not observed; independent_review pending; full_local_gate not run; legal, live, accessibility, and rehearsal acceptance false.
+- Earlier failures retained in local-checks.json and the research note. The committed baseline had one speaker-script synchronisation failure. The owner-saved PPTX had nine failures and one error, which were not repaired.
+
+**Suggested next look**
+- Privacy review "Fresh source checks" and the ICO row (F4).
+- S13 REVIEW ANSWER against the assistants.py review() gate and call site (F5).
+- S11 REVIEW QUALIFICATION and REVIEW SOURCES against src/core projection, store, and workflows (F9).
+- S15 WHAT WOULD CHANGE against the baseline S15 SAY and the brief's approver table (F10, F19).
+- S11A UK PROCESSING POLICY against the privacy review's 44A paragraph (F8).
+- Research note "Primary evidence file" and "Evidence root" against .gitignore and docs/reference/README.md (F3).
+- validation.json convention string against the docs/capstone/source/README.md hash section (F22).
+- Duplicate S15 SAY and arXiv text in slides.json: generated or independent? (not separately labelled)
+
+**Stop reason:** assignment covered within stated limits.

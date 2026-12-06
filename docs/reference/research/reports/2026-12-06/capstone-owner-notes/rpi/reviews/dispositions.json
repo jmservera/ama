@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-06",
+  "scope": "Bounded disposition of the original advisory candidate review; not a new whole-deck review or legal approval.",
+  "original_review": "original-candidate-review.txt",
+  "findings": [
+    {"ids": ["F1", "F14", "F17"], "status": "accepted_existing_contract", "reason": "The source preserves owner text under stable headers and immutable baseline timing. The builder owns the current clock, speech and physical mapping. All 66 generated notes have one current pitch clock; only five note parts differ."},
+    {"ids": ["F2", "F11"], "status": "accepted_provenance", "reason": "The owner approved omitting Bhj from the delivered notes, not deleting the omission record or original annotations. TODO/question wording is preserved with the requested dated answers beneath it."},
+    {"ids": ["F3", "F6"], "status": "preserved_original_with_mapping", "reason": "Original research is an immutable dated sequence, including initial checks and historical scratch locations. The evidence manifest records durable byte-identical copies. Native Windows JSON originals are archived because Git normalizes readable JSON derivatives to LF. Later source checks and this correction record qualify earlier wording without rewriting the originals."},
+    {"ids": ["F4"], "status": "corrected", "reason": "Fresh-source wording now distinguishes attempted checks, successful retrieval and ICO HTTP 403 failures."},
+    {"ids": ["F5"], "status": "corrected", "reason": "Verified assistants.py:4343-4401. The answer now describes a declared human source check bound to a task signature and explicitly says no fresh legal-source check runs."},
+    {"ids": ["F7", "F8"], "status": "qualified_not_operationally_approved", "reason": "All four entries are explicitly catalog cells, not guaranteed creatable deployments; exact offer lifecycle, eligibility and quota remain open. The transfer statement cites Article 44A and preserves Legal/DPO review. No additional lifecycle or legal-currentness claim is introduced."},
+    {"ids": ["F9"], "status": "corrected", "reason": "The M365 qualification now separates identity from application controls without implying those controls are absent. Added projection.py and workflows.py citations, verified at projection.py:176,760 and workflows.py:664-668."},
+    {"ids": ["F10", "F19"], "status": "corrected", "reason": "Removed the ambiguous complete-draft-L2 assertion and replaced generic sign-off wording with the brief's retrofit coordinator approval and Finance submission."},
+    {"ids": ["F12", "F13", "F16"], "status": "source_generation_contract_verified", "reason": "The current runbook is unchanged by this task. Regenerated script embeds that current runbook and every route SAY/action; test_script_embeds_runbook_and_uses_manifest_route checks the whole embedded body and matching runbook hash. All 36 tests pass after receipt refresh."},
+    {"ids": ["F15"], "status": "candidate_identity_recorded", "reason": "The PR publishes the verified regenerated candidate, not the owner-saved input. Exact candidate and PDF hashes are in the current receipt and final validation records."},
+    {"ids": ["F18"], "status": "corrected", "reason": "Evidence, authority, time and discretion are explicitly attributed to this review's recommendation; nominal approval does not by itself prove meaningful involvement. Actual practice remains for Legal/DPO assessment."},
+    {"ids": ["F20", "F21"], "status": "no_new_disclosure", "reason": "No collaboration metadata or private owner package is added. Historical baseline references remain outside this note-only task; the final candidate has unchanged docProps, slides and media."},
+    {"ids": ["F22"], "status": "existing_contract_verified", "reason": "The builder and source guide define normalized text-source hashes and exact binary hashes. Test-SourceHashes.ps1 verifies all four textual bindings and the exact delivered PPTX digest; no hash semantics changed."}
+  ],
+  "remaining_gates": ["independent_exact_head_assessment", "applicable_hosted_checks"],
+  "remaining_acceptance": ["tenant_geography", "model_offer_eligibility_and_quota", "live_decision_and_reviewer_evidence", "Legal_DPO", "rehearsal_and_accessibility"]
+}

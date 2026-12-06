@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-12-04
+ms.date: 2026-12-06
 ms.topic: overview
 ---
 
@@ -252,6 +252,12 @@ spans reached App Insights without agent identity (a span attribute limit of 16)
 The [28 November privacy/residency/Responsible AI review](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md)
 supports the main capstone story: not-for-profit stewardship, resident privacy,
 a proposed UK Standard-model processing target and accountable human decisions.
+Its [6 December owner-note follow-up](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md#owner-note-follow-up-6-december-2026)
+answers the PowerPoint annotations on Microsoft 365 residency, UK Standard
+catalog entries and automated decisions, with lifecycle conflicts and
+unverified tenant/live evidence left explicit.
+The [owner-note publication evidence](./research/reports/2026-12-06/capstone-owner-notes/rpi/)
+retains the original research, annotated note text and generated-delivery checks.
 The [architecture analysis](../architecture/environment-region-quota-strategy.md#privacy-and-accountable-human-review-2026-11-28)
 keeps current Global/Sweden options, provider-location exceptions and optional
 local sovereignty distinct. Real-data, legal and operational RAI acceptance
