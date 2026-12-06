@@ -16754,3 +16754,8 @@ the dated findings already recorded in this log.
   Clarified declared human source checks, M365 control boundaries, failed
   retrievals and the brief's named approval responsibilities, then rebuilt
   and revalidated the matching deliveries.
+## [2026-12-06] add | Terra, Luna and nano GBP list prices and Terra token usage
+
+* Added a dated GBP list-price table and an AI model bounds update to [AI Tokenomics](./resources/ai-tokenomics.md); earlier dated evidence is unchanged.
+* Added a Terra per-home range in GBP to the capstone cost per home note and Q&A brief, and a pointer in the model-tier comparison.
+* Added [Terra token usage note](./research/terra-token-usage-2026-12-06.md) and updated the index.

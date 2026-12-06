@@ -463,6 +463,11 @@ give these bounded-attempt estimates, with 4,000 total provider-input and
 | GPT-4.1-nano GlobalStandard | 0.10 / 0.40 | 0.0008 |
 | GPT-4.1-mini regional Standard | 0.484 / 1.936 | 0.003872 |
 
+Dated update (2026-12-06): the owner chose `gpt-6.1-terra` over
+`gpt-4.1-nano` for the demo and pilot. The nano and mini rows above stay as
+the 27 November evidence; the Terra, Luna and nano list prices in GBP are in
+[Terra, Luna and nano list prices in GBP](#terra-luna-and-nano-list-prices-in-gbp-2026-12-06).
+
 No model call means zero model charge; deterministic evidence predicates
 still use hosted compute. Interpretation may need a paid bounded judge.
 Neither rules nor a model finding supply professional acceptance, and these
@@ -505,6 +510,37 @@ retains its failed first attempt and comparison limits.
 * [Azure budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets), retrieved 2026-11-27: notifications, not consumption stops; delayed cost data.
 * [Defender billing-model guidance](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-portal/estimate-track-costs), retrieved 2026-11-27: DWU model is preview and requires subscription movement. A public DWU meter does not establish this subscription's migration, protected quantity or actual charge.
 * [Core admission source](../../../src/core/src/zava_forward/core/ai_consumption.py), authority and atomic reservation; [assistant source](../../../src/core/src/zava_forward/core/assistants.py), deterministic evidence predicates and generated findings. Source mechanisms are not operational acceptance.
+
+### Terra, Luna and nano list prices in GBP (2026-12-06)
+
+Retrieved 2026-12-06T17:55Z from the
+[Azure Retail Prices API](https://prices.azure.com/api/retail/prices) with
+`currencyCode=GBP`, `armRegionName=uksouth`, GlobalStandard meters. These are
+public list prices, not an invoice and not Zava's contract price. The
+`gpt-6.1-terra` rows are effective 2026-10-01 and are returned natively in GBP.
+The same meters list USD 1.00 input, 5.00 output and 0.05 cached input per
+million tokens, so the API's implied rate is 0.7625 GBP per USD. That rate is
+the Azure Retail Prices API rate on the retrieval date, not a Finance-approved
+exchange rate.
+
+| Model (meter) | Input GBP per 1M | Output GBP per 1M | USD source per 1M (in / out) | Basis |
+| --- | ---: | ---: | --- | --- |
+| gpt-6.1-terra (`61 terra ShortCo Inp Std Gl`, `Opt std Gl`) | 0.7625 | 3.8126 | 1.00 / 5.00 | GBP rows returned by the API |
+| gpt-6-luna (`6-luna ShortCo Inp Std Gl`, `Opt Std Gl`) | 0.0763 | 0.3813 | 0.10 / 0.50 (OpenAI public list) | GBP rows returned by the API, effective 2026-09-01 |
+| gpt-4.1-nano (`gpt 4.1 nano Inp glbl`, `Outp glbl`) | 0.07625 | 0.3050 | 0.10 / 0.40 | Converted from USD at 0.7625; the API's GBP rows are rounded per 1K tokens |
+
+Terra cached input (`61 terra ShortCo Cd Inp Std Gl`) is GBP 0.0381 per
+million. Terra costs about 10 times nano on input and 12.5 times on output at
+list price. Luna is a second-tier option priced close to nano on input.
+Terra reasoning tokens bill as output, so output-heavy use costs more than
+the visible answer length suggests.
+
+Per-home planning range with Terra is in the
+[cost per home note](../../capstone/pitch/tokenomics-cost-per-home-vs-value.md#terra-range-in-gbp-2026-12-06);
+measured Terra usage is in the
+[Terra token usage note](../research/terra-token-usage-2026-12-06.md).
+Settled cost, accepted outcomes and a Finance-approved exchange rate remain
+Unknown.
 
 ## Recovered Council Comparison (2026-10-24)
 
