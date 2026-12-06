@@ -183,6 +183,21 @@ class TasksMixin:
         self.assertEqual(negated["unresolved"], [])
         self.assertEqual(asserted["unresolved"], ["safety issue is not open on the cases named here"])
 
+    def test_briefing_items_flag_a_wrong_open_safety_count(self):
+        facts = [
+            dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=1),
+            dict(id="ZF-2", address="2 Low Road", stage="Survey", days=5, open_safety=1),
+            dict(id="ZF-3", address="3 Mill Lane", stage="Survey", days=5, open_safety=0),
+        ]
+        text = "{} cases with open safety issues include 1 High Street and 2 Low Road."
+        wrong, right, digits = ai_tasks.briefing_items(
+            [dict(text=text.format(w), citations=[], unresolved=[]) for w in ("Three", "Two", "3")],
+            facts,
+        )[0]
+        self.assertEqual(wrong["unresolved"], ["three cases with open safety issues is not the count in this briefing"])
+        self.assertEqual(right["unresolved"], [])
+        self.assertEqual(digits["unresolved"], ["3 cases with open safety issues is not the count in this briefing"])
+
     def test_briefing_items_flag_a_negated_safety_claim_a_named_case_contradicts(self):
         facts = [
             dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=0),

@@ -16707,3 +16707,8 @@ the dated findings already recorded in this log.
 
 * Added [issue 2896 chat reply wording note](./research/2026-12-05-issue-2896-chat-reply-wording.md) with a per-criterion table; original RPI records are under `research/reports/2026-12-05/issue-2896-live/rpi/`.
 * Updated the index.
+
+## [2026-12-06] add | Issue 2741 live round 14
+
+* Added [issue 2741 live round 14 note](./research/issue-2741-live-r14-2026-12-06.md) with a per-criterion table.
+* Updated the index.
