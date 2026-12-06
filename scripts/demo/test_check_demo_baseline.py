@@ -202,6 +202,16 @@ class GapCheckTests(unittest.TestCase):
             ],
         )
 
+    def test_unsourced_item_detail_names_its_note(self) -> None:
+        items = gap_result()["items"]
+        items[0].update(
+            source=None, note="A filed EPC file has no stored content; a person reads it."
+        )
+        checks = cdb.check_gap(gap_result(items=items), good_case(), good_case())
+        row = next(c for c in checks if c.name == "each item carries a real source")
+        self.assertEqual(row.status, cdb.FAIL)
+        self.assertIn("EPC (A filed EPC file has no stored content", row.detail)
+
     def test_changed_case_fails_but_clock_fields_do_not(self) -> None:
         before, after = good_case(), good_case()
         after["handoff"]["elapsed_hours"] = 5.5

@@ -432,7 +432,7 @@ def check_gap(result: dict[str, Any], before: dict[str, Any], after: dict[str, A
             "each item carries a real source",
             not unsourced and not wrong_kind,
             "no source and no 'No X document on file' note: "
-            + (", ".join(unsourced) or "none")
+            + (", ".join(f"{k} ({items[k].get('note') or 'no note'})" for k in unsourced) or "none")
             + "; a source cited for an absent kind: "
             + (", ".join(wrong_kind) or "none"),
         ),
@@ -966,23 +966,37 @@ def map_route(page: Any, base_url: str) -> Check:
         clicks += 1
         page.select_option("#mapArea", MAP_AREA)
         clicks += 1
-        page.wait_for_timeout(2500)
         groups = page.locator(".map-group")
+        try:
+            groups.first.wait_for(timeout=20000)
+        except Exception:  # noqa: BLE001, S110 - the count below reports an empty map
+            pass
         if groups.count() == 0:
             return Check(
                 "map", name, FAIL, "no grouped marker: shared-position homes cannot be picked"
             )
-        found = False
-        for index in range(groups.count()):
-            groups.nth(index).locator("xpath=..").dispatch_event("click")
-            if page.locator(".map-picker-list button", has_text=FLAGSHIP).count():
-                found = True
+        picked = False
+        for _ in range(3):
+            # The overview refreshes on a timer and can re-render the picker mid-click; retry.
+            found = False
+            for index in range(groups.count()):
+                groups.nth(index).locator("xpath=..").dispatch_event("click")
+                if page.locator(".map-picker-list button", has_text=FLAGSHIP).count():
+                    found = True
+                    break
+            if not found:
+                continue
+            try:
+                page.locator(".map-picker-list button", has_text=FLAGSHIP).first.click(
+                    timeout=10000
+                )
+                picked = True
                 break
-        if not found:
+            except Exception:  # noqa: BLE001, S110 - retried, then reported below
+                pass
+        if not picked:
             return Check("map", name, FAIL, f"no picker lists {FLAGSHIP}")
-        clicks += 1
-        page.locator(".map-picker-list button", has_text=FLAGSHIP).first.click()
-        clicks += 1
+        clicks += 2
         page.get_by_role("link", name="Open home").first.click()
         clicks += 1
         page.wait_for_url(f"**#/case/{FLAGSHIP}", timeout=15000)
