@@ -980,7 +980,11 @@ def map_route(page: Any, base_url: str) -> Check:
             # The overview refreshes on a timer and can re-render the picker mid-click; retry.
             found = False
             for index in range(groups.count()):
-                groups.nth(index).locator("xpath=..").dispatch_event("click")
+                try:
+                    # A marker re-rendered mid-loop must cost seconds, not the 120 s context default.
+                    groups.nth(index).locator("xpath=..").dispatch_event("click", timeout=5000)
+                except Exception:  # noqa: BLE001, S112 - retried with the next marker or pass
+                    continue
                 if page.locator(".map-picker-list button", has_text=FLAGSHIP).count():
                     found = True
                     break

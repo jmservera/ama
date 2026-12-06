@@ -397,6 +397,36 @@ vm.runInContext(`registerRoleScreen({id: "synthetic", title: "Synthetic", roles:
         self.assertEqual(out["peak"], 2)
         self.assertEqual(sorted(out["started"][2:]), ["load", "overview"])
 
+    def test_chat_context_follows_case_page_and_specialist_case_view(self) -> None:
+        result = subprocess.run(
+            [
+                "node",
+                "-e",
+                r"""
+const fs = require("node:fs");
+const vm = require("node:vm");
+const source = fs.readFileSync(process.argv[1] + "/chat.js", "utf8");
+const context = vm.createContext({URLSearchParams, decodeURIComponent, String});
+vm.runInContext(source, context);
+const f = vm.runInContext("employeeChat.caseIdFromHash", context);
+console.log(JSON.stringify([
+  "#/case/ZF-1", "#/case/ZF%202?tab=x", "#/screens?screen=asset-board&case=ZF-3",
+  "#/screens?screen=asset-board", "#/screens", "#/", "#/case/%E0%A4%A", "#/cases?case=ZF-9"
+].map(f)));
+""",
+                str(WEB),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(json.loads(result.stdout), ["ZF-1", "ZF 2", "ZF-3", "", "", "", "", ""])
+        app = (WEB / "app.js").read_text()
+        self.assertIn(
+            "employeeChat.caseIdFromHash(nextHash) !== employeeChat.caseIdFromHash(displayedHash)",
+            app,
+        )
+
     def test_specialist_view_links_in_case_map_and_list(self) -> None:
         app = (WEB / "app.js").read_text()
         self.assertIn('"Go to specialist view"', app)

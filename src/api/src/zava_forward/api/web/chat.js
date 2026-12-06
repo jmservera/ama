@@ -127,6 +127,14 @@ const employeeChat = (() => {
     const id = receipt && typeof receipt.thread_id === "string" ? receipt.thread_id : "";
     return /^CT-[0-9a-f]+$/.test(id) ? `Conversation id: ${id}. ` : "";
   }
+  // The case a hash refers to: the case page, or the single-home specialist view (#/screens?screen=ID&case=ID).
+  function caseIdFromHash(hash) {
+    const [path, query = ""] = String(hash).split("?");
+    const match = path.match(/^#\/case\/(.+)$/);
+    const value = match ? match[1] : path === "#/screens" ? new URLSearchParams(query).get("case") : "";
+    if (!value) return "";
+    try { return match ? decodeURIComponent(value) : value; } catch { return ""; }
+  }
   async function open() {
     if (widget) { widget.open(); return; }
     if (typeof window.ChatWidget?.create !== "function") { install(); return; }
@@ -134,8 +142,7 @@ const employeeChat = (() => {
     if (!session || session.user.role === "Contractor") return;
     controller = new AbortController();
     const signal = controller.signal;
-    const match = location.hash.match(/^#\/case\/([^?]+)/);
-    const caseId = match ? decodeURIComponent(match[1]) : "";
+    const caseId = caseIdFromHash(location.hash);
     let tid = null, stored = true;
     const ui = window.ChatWidget.create({
       id: "employee-chat", title: "Employee assistant", launcher: launcher(),
@@ -255,7 +262,7 @@ const employeeChat = (() => {
       ui.fail(`Chat unavailable: ${error.message} Owner: application support. Next action: reload the page to try again, or continue with the ordinary workflow.`);
     }
   }
-  return { install, reset, open };
+  return { install, reset, open, caseIdFromHash };
 })();
 
 function clearSubmittedQuestion(sent) {

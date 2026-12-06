@@ -25,6 +25,7 @@ import test_mvp
 from zava_forward.core import assistant_release as rel
 from zava_forward.core import continuity, identity, mssqlstore, projection, quality
 from zava_forward.core.ai import Ai
+from zava_forward.core import assistants
 from zava_forward.core.assistants import (
     Assistants, Limits, MSSQL_DDL, PURPOSE, REGISTRY, RULES, VERSION, _output_violation, canonical, capture, digest,
     eligible,
@@ -1688,18 +1689,22 @@ class DurabilityTests(Base):
             values = db.execute("SELECT actual FROM assistant_attempts ORDER BY fence").fetchall()
             self.assertEqual(values, [(None,), (130,)])
 
-    def test_unsent_financial_hold_waits_for_the_next_slot_then_fails_when_attempts_run_out(self):
+    def test_unsent_financial_hold_keeps_its_attempts_and_fails_after_the_hold_retry_limit(self):
         self.provider.outcome = "financial-held"
         p = self.service.invoke(self.pm, "funding-evidence", "ZF-1")
         self.service.execute(p["id"])
         first = self.service.detail(self.pm, p["id"])
-        self.assertEqual((first["state"], first["attempts"]), ("pending", 1))
+        self.assertEqual((first["state"], first["attempts"]), ("pending", 0))
         self.assertFalse(self.service.execute(p["id"]))  # parked until the hold interval has passed
+        for _ in range(assistants.HOLD_RETRY_LIMIT - 1):
+            self.expire(p["id"])
+            self.service.execute(p["id"])
+            self.assertEqual(self.service.detail(self.pm, p["id"])["state"], "pending")
         self.expire(p["id"])
         self.service.execute(p["id"])
         last = self.service.detail(self.pm, p["id"])
-        self.assertEqual((last["state"], last["attempts"]), ("failed", 2))
-        self.assertEqual(self.provider.calls, 2)
+        self.assertEqual((last["state"], last["attempts"]), ("failed", 1))
+        self.assertEqual(self.provider.calls, assistants.HOLD_RETRY_LIMIT + 1)
 
     def test_allowance_no_restart_daily_reset_or_expiry_extension(self):
         p = self.service.invoke(self.pm, "stock-prioritisation", "ZF-1")
