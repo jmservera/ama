@@ -11,6 +11,7 @@ Each task also leaves one comparison record in the recommendation store (same
 for the JSON and SQLite stores): the input case ids, the AI output, the
 workflow-only output, why there was a fallback, and what the reviewer did.
 """
+
 import hashlib
 import json
 import os
@@ -55,7 +56,11 @@ def workflow_only(mode=None):
     """True when the person asked for the workflow-only path, or ZF_AI=off is set."""
     if os.environ.get("ZF_AI", "").strip().lower() in ("off", "workflow", "workflow-only"):
         return True
-    return str(mode).strip().lower() in ("off", "workflow", "workflow-only", "true") if mode not in (None, False, "") else False
+    return (
+        str(mode).strip().lower() in ("off", "workflow", "workflow-only", "true")
+        if mode not in (None, False, "")
+        else False
+    )
 
 
 def norm(s):
@@ -66,9 +71,18 @@ def source_labels(c, reason_ok=False):
     """Every citable fact of a case, as display labels."""
     export_fields.prompt_case(c)
     r, h = c["resident"], c["home"]
-    out = [f"Stage: {c['stage']}", f"Days in stage: {c['days_in_stage']}", f"Waiting on: {c['waiting_on']}",
-           f"Owner: {c['owner']}", f"Resident decision: {resident_status(c)}", f"Preferred contact: {r['preferred']}",
-           f"Address: {h['address']}", f"Home type: {h['type']}", f"EPC band: {h['epc']}", f"Built: {h['built']}"]
+    out = [
+        f"Stage: {c['stage']}",
+        f"Days in stage: {c['days_in_stage']}",
+        f"Waiting on: {c['waiting_on']}",
+        f"Owner: {c['owner']}",
+        f"Resident decision: {resident_status(c)}",
+        f"Preferred contact: {r['preferred']}",
+        f"Address: {h['address']}",
+        f"Home type: {h['type']}",
+        f"EPC band: {h['epc']}",
+        f"Built: {h['built']}",
+    ]
     m = c.get("measures")
     if m:
         out.append(f"Measures: {', '.join(m) if isinstance(m, list) else m}")
@@ -77,7 +91,10 @@ def source_labels(c, reason_ok=False):
         out += [f"Funding: {f['route']} ({f['status']})", f"Funding route: {f['route']}"]
     open_h = [x for x in c.get("hazards", []) if not x["released"]]
     out.append(f"Open safety issues: {len(open_h)}")
-    out += [f"Safety issue: {taskqueues.safe_category(x['category'], reason_ok)}" for x in c.get("hazards", [])]
+    out += [
+        f"Safety issue: {taskqueues.safe_category(x['category'], reason_ok)}"
+        for x in c.get("hazards", [])
+    ]
     has_adjustment = bool(r.get("adjustment")) and r["adjustment"] not in ("None", "Unknown")
     if support_status(r) == "Yes":
         out.append("Extra support: needed")
@@ -93,7 +110,9 @@ def source_labels(c, reason_ok=False):
     for e in (c.get("history") or [])[-10:]:
         if isinstance(e, dict) and e.get("at"):
             out.append(f"Case history {str(e['at'])[:10]}")
-    out += [f"Document: {d['name']}" for d in c.get("documents", []) if is_available_case_document(d)]
+    out += [
+        f"Document: {d['name']}" for d in c.get("documents", []) if is_available_case_document(d)
+    ]
     return out
 
 
@@ -108,16 +127,21 @@ def cite_instruction(sources):
     for cid, labels in sources.items():
         lines.append(f"{cid}: " + "; ".join(labels[:14]))
     multi = len(sources) > 1
-    return ("\n\nCitable facts (cite only these, copied exactly): \n" + "\n".join(lines)
-            + ai_prompts.CITATION_RULE[0]
-            + ai_prompts.CITATION_RULE[1 if multi else 2])
+    return (
+        "\n\nCitable facts (cite only these, copied exactly): \n"
+        + "\n".join(lines)
+        + ai_prompts.CITATION_RULE[0]
+        + ai_prompts.CITATION_RULE[1 if multi else 2]
+    )
 
 
 def priority_cite_instruction(sources):
     """The priority reply is JSON, so list the citable labels per case without the bracket rule used by text tasks."""
     lines = [f"{cid}: " + "; ".join(labels[:14]) for cid, labels in sources.items()]
-    return ("\n\nCitable facts per case. Each cites entry must be one of these labels for that "
-            "case_id, copied exactly:\n" + "\n".join(lines))
+    return (
+        "\n\nCitable facts per case. Each cites entry must be one of these labels for that "
+        "case_id, copied exactly:\n" + "\n".join(lines)
+    )
 
 
 def resolve(label, sources):
@@ -159,8 +183,9 @@ def analyse(text, sources, bullets=False):
 def statement_sources(text: str, sources: Any, bullets: bool = False) -> list[dict[str, Any]]:
     """Keep declared references with their statement, without guessing missing ones."""
     if bullets:
-        text = "\n".join(line for line in text.splitlines()
-                         if not analyse(line, sources, bullets=True)[3])
+        text = "\n".join(
+            line for line in text.splitlines() if not analyse(line, sources, bullets=True)[3]
+        )
     marks: list[str] = []
 
     def protect(match: re.Match[str]) -> str:
@@ -177,18 +202,24 @@ def statement_sources(text: str, sources: Any, bullets: bool = False) -> list[di
 
     def protect_abbreviation(match: re.Match[str]) -> str:
         word = match.group().casefold()
-        following = match.string[match.end():].lstrip(" \t")
+        following = match.string[match.end() :].lstrip(" \t")
         if word in ("approx.", "etc.") and not (following[0].islower() or following[0].isdigit()):
             return match.group()
         if word in ("jr.", "sr.") and following[0].isupper():
             # A suffix after a name can end a claim; titles before a name stay medial.
-            if re.search(r"\b[A-Z][\w'\u2019-]*[ \t]+[A-Z][\w'\u2019-]*[ \t]+$",
-                         match.string[:match.start()]):
+            if re.search(
+                r"\b[A-Z][\w'\u2019-]*[ \t]+[A-Z][\w'\u2019-]*[ \t]+$",
+                match.string[: match.start()],
+            ):
                 return match.group()
         if word == "st.":
-            preceding = re.search(r"(\w+)[ \t]+$", match.string[:match.start()])
+            preceding = re.search(r"(\w+)[ \t]+$", match.string[: match.start()])
             # A capitalized street suffix is ambiguous; do not merge its next claim.
-            if preceding and preceding[1][0].isupper() and not re.match(r"\w+['\u2019]s\b", following):
+            if (
+                preceding
+                and preceding[1][0].isupper()
+                and not re.match(r"\w+['\u2019]s\b", following)
+            ):
                 return match.group()
         return match.group().replace(".", "\x01")
 
@@ -196,7 +227,9 @@ def statement_sources(text: str, sources: Any, bullets: bool = False) -> list[di
     statements = []
     separated = re.sub(rf"({STATEMENT_END})\s+", r"\1\n", protected)
     for piece in re.split(r"\n+", separated):
-        raw = re.sub(r"\x00(\d+)\x00", lambda m: marks[int(m[1])], piece).replace("\x01", ".").strip()
+        raw = (
+            re.sub(r"\x00(\d+)\x00", lambda m: marks[int(m[1])], piece).replace("\x01", ".").strip()
+        )
         if not raw:
             continue
         clean, good, bad, _ = analyse(raw, sources)
@@ -218,6 +251,19 @@ def split_case_markers(markers: list[str], case_ids: Any) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+COUNT_WORDS = {
+    w: i
+    for i, w in enumerate(
+        "zero one two three four five six seven eight nine ten eleven twelve".split()
+    )
+}
+OPEN_SAFETY_COUNT = re.compile(
+    r"\b(\d+|"
+    + "|".join(COUNT_WORDS)
+    + r")\s+(?:cases|properties|homes)\s+with\s+(?:an?\s+|any\s+)?open\s+safety\b"
+)
+
+
 def briefing_facts(c: Mapping[str, Any]) -> dict[str, Any]:
     """The checkable facts of one case that a briefing item may state."""
     return dict(
@@ -237,6 +283,7 @@ def briefing_items(
     A greeting or closing remark names no case and cites nothing, so it is dropped rather than
     shown as an item. A bare case id marker points at the case; it is not a checked source."""
     by_id = {f["id"]: f for f in facts}
+    open_count = sum(1 for f in facts if f["open_safety"])
     items, dropped = [], 0
     for st in statements:
         text = re.sub(r"\s*,(?=\s*[,.;!?])", "", st["text"]).strip()
@@ -280,6 +327,11 @@ def briefing_items(
         # A "no safety issues" claim is contradicted when any case it names has one.
         if NEGATED_SAFETY.search(folded) and any(by_id[c]["open_safety"] for c in refs):
             unresolved.append("a case named here has an open safety issue")
+        for word in OPEN_SAFETY_COUNT.findall(folded):
+            if int(COUNT_WORDS.get(word, word)) != open_count:
+                unresolved.append(
+                    f"{word} cases with open safety issues is not the count in this briefing"
+                )
         model_cites = list(st.get("citations", []))
         record_matches = [m for m in dict.fromkeys(matched) if m not in model_cites]
         # With no model citation, record matches stand in as the item's sources, labelled by origin.
@@ -360,13 +412,27 @@ def _elapsed_seconds(start, end):
 
 def add_record(store, user, **fields):
     with store.lock:
-        rec = dict(id=uuid.uuid4().hex[:12], kind="ai_task", user=user["email"], created=_now(), status=NOT_REVIEWED,
-                   prompt_version=ai_prompts.version(fields["task"]), reviewer_action=None, reviewer_reason="", override_text=None,
-                   resolved_by=None, resolved_at=None)
+        rec = dict(
+            id=uuid.uuid4().hex[:12],
+            kind="ai_task",
+            user=user["email"],
+            created=_now(),
+            status=NOT_REVIEWED,
+            prompt_version=ai_prompts.version(fields["task"]),
+            reviewer_action=None,
+            reviewer_reason="",
+            override_text=None,
+            resolved_by=None,
+            resolved_at=None,
+        )
         rec.update(fields)
         store.data["recommendations"].append(rec)
-        store.audit(user["email"], "ai_record", (rec["case_ids"] or ["-"])[0] if len(rec["case_ids"]) == 1 else "-",
-                    f"{rec['task']} {rec['id']} mode={rec['mode']} source={rec['source']} verified={rec['verified']}")
+        store.audit(
+            user["email"],
+            "ai_record",
+            (rec["case_ids"] or ["-"])[0] if len(rec["case_ids"]) == 1 else "-",
+            f"{rec['task']} {rec['id']} mode={rec['mode']} source={rec['source']} verified={rec['verified']}",
+        )
         ranks, v0 = store._ranks, store.version
         store.save()
         if ranks and ranks[0] == v0:  # an AI record changes no case, so the ranking is still valid
@@ -381,8 +447,10 @@ def source_hashes(store, user, case_ids):
 
 
 def source_snapshot_hashes(sources):
-    return {cid: hashlib.sha256("\n".join(sorted(labels)).encode()).hexdigest()[:16]
-            for cid, labels in sources.items()}
+    return {
+        cid: hashlib.sha256("\n".join(sorted(labels)).encode()).hexdigest()[:16]
+        for cid, labels in sources.items()
+    }
 
 
 def _record_view(store, user, rec):
@@ -450,8 +518,21 @@ def _run_audit_detail(task, result, verified, late):
     return f"{task} source={source} model={model} verified={verified}"
 
 
-def finish(store, user, task, case_ids, r, workflow_text, sources, template_cites=None, bullets=False, record_cites=None, epoch0=None,
-           item_facts=None, run_audit=False):
+def finish(
+    store,
+    user,
+    task,
+    case_ids,
+    r,
+    workflow_text,
+    sources,
+    template_cites=None,
+    bullets=False,
+    record_cites=None,
+    epoch0=None,
+    item_facts=None,
+    run_audit=False,
+):
     """Turn an Ai result into the shown output, with citations checked, plus its comparison record."""
     raw_ai_output = r["text"] if r["source"] == "ai" else r.get("ai_text")
     dropped = 0
@@ -459,7 +540,9 @@ def finish(store, user, task, case_ids, r, workflow_text, sources, template_cite
         text, cites, bad, dropped = analyse(r["text"], sources, bullets)
         verified = bool(cites) and not bad and bool(text)
         if item_facts is not None:
-            shaped, non_items = briefing_items(statement_sources(r["text"], sources, bullets), item_facts)
+            shaped, non_items = briefing_items(
+                statement_sources(r["text"], sources, bullets), item_facts
+            )
             text = " ".join(i["text"] for i in shaped)
             bad = split_case_markers(bad, sources)
             dropped += non_items
@@ -472,14 +555,21 @@ def finish(store, user, task, case_ids, r, workflow_text, sources, template_cite
     reason = r.get("reason")
     mode = "workflow-only" if reason == "workflow-only mode selected" else "ai"
     from . import ai_registry
-    src_hashes = {cid: hashlib.sha256("\n".join(sorted(labels)).encode()).hexdigest()[:16]
-                  for cid, labels in sources.items()}
+
+    src_hashes = {
+        cid: hashlib.sha256("\n".join(sorted(labels)).encode()).hexdigest()[:16]
+        for cid, labels in sources.items()
+    }
+
     def publish(late):
         permitted = isinstance(user, dict) and user.get("role") in projection.STAFF_ROLES
         if permitted:
             cases_map = getattr(store, "cases", {}) or {}
             for cid in case_ids:
-                if cid in cases_map and projection.project_case_visibility(user, cases_map[cid]) is None:
+                if (
+                    cid in cases_map
+                    and projection.project_case_visibility(user, cases_map[cid]) is None
+                ):
                     permitted = False
                     break
         withheld = projection.withheld_scope_values(store, user, case_ids)
@@ -512,90 +602,239 @@ def finish(store, user, task, case_ids, r, workflow_text, sources, template_cite
                 for x in list(record_cites if record_cites is not None else template_cites or [])
                 if resolve(x, sources) and not projection.contains_withheld_value(x, withheld)
             ]
-            eff_r = dict(r, text=workflow_text, source="template", model=None, validated=False, reason=hold_why)
+            eff_r = dict(
+                r,
+                text=workflow_text,
+                source="template",
+                model=None,
+                validated=False,
+                reason=hold_why,
+            )
             eff_text, eff_cites, eff_bad, eff_verified = workflow_text, fb_cites, [], bool(fb_cites)
             eff_reason, eff_mode = hold_why, "workflow-only"
         else:
             eff_r = r
             eff_text, eff_cites, eff_bad, eff_verified = text, safe_cites, safe_bad, verified
             eff_reason, eff_mode = reason, mode
-        env = ai_registry.envelope(task, case_ids, src_hashes,
-                                   dict(eff_r, prompt_version=ai_prompts.version(task)), store.version)
+        env = ai_registry.envelope(
+            task,
+            case_ids,
+            src_hashes,
+            dict(eff_r, prompt_version=ai_prompts.version(task)),
+            store.version,
+        )
         why = "late result quarantined after a suspension or restart" if late else eff_reason
-        shown, citations, checked = (workflow_text, [], False) if late else (eff_text, eff_cites, eff_verified)
+        shown, citations, checked = (
+            (workflow_text, [], False) if late else (eff_text, eff_cites, eff_verified)
+        )
         result = dict(eff_r, source="template", model=None, reason=why) if late else dict(eff_r)
         result.pop("ai_text", None)
         shown_mode = eff_mode
-        if run_audit:  # queued under the lock so the record's save commits it, not a second write transaction
-            store.audit(user["email"], "ai_run", "-", _run_audit_detail(task, result, checked, late))
-        rec = add_record(store, user, task=task, case_ids=list(case_ids), mode=eff_mode, source=eff_r["source"], model=eff_r.get("model"),
-                         latency_ms=eff_r.get("latency_ms"), ai_output=safe_ai_output, workflow_output=workflow_text, shown_output=shown,
-                         fallback_reason=why, envelope=env, release=eff_r.get("release"), verified=checked, instruction_status="Not an instruction",
-                         status=QUARANTINED if late else NOT_REVIEWED,
-                         continuity_epoch=epoch0, quarantine=dict(reason=why, at=_now()) if late else None,
-                         provenance=dict(citation_resolved=checked, source_verified=False, human_reviewed=False,
-                                         source_hashes=env["source_versions"], case_version=store.version, hold=None), citations=citations, unresolved=eff_bad, dropped_uncited=dropped)
+        if (
+            run_audit
+        ):  # queued under the lock so the record's save commits it, not a second write transaction
+            store.audit(
+                user["email"], "ai_run", "-", _run_audit_detail(task, result, checked, late)
+            )
+        rec = add_record(
+            store,
+            user,
+            task=task,
+            case_ids=list(case_ids),
+            mode=eff_mode,
+            source=eff_r["source"],
+            model=eff_r.get("model"),
+            latency_ms=eff_r.get("latency_ms"),
+            ai_output=safe_ai_output,
+            workflow_output=workflow_text,
+            shown_output=shown,
+            fallback_reason=why,
+            envelope=env,
+            release=eff_r.get("release"),
+            verified=checked,
+            instruction_status="Not an instruction",
+            status=QUARANTINED if late else NOT_REVIEWED,
+            continuity_epoch=epoch0,
+            quarantine=dict(reason=why, at=_now()) if late else None,
+            provenance=dict(
+                citation_resolved=checked,
+                source_verified=False,
+                human_reviewed=False,
+                source_hashes=env["source_versions"],
+                case_version=store.version,
+                hold=None,
+            ),
+            citations=citations,
+            unresolved=eff_bad,
+            dropped_uncited=dropped,
+        )
         if r.get("meter_root"):
-            held = store.ai.consumption.publish_output(r["meter_root"], rec["id"],
-                                                       eligible=not late and eff_r["source"] == "ai" and checked)
+            held = store.ai.consumption.publish_output(
+                r["meter_root"],
+                rec["id"],
+                eligible=not late and eff_r["source"] == "ai" and checked,
+            )
             if held:
                 why = f"Financial attribution held ({held['reason']}); use the manual route."
                 shown, citations, checked = workflow_text, [], False
                 shown_mode = "workflow-only"
-                result = dict(eff_r, text=shown, source="template", model=None, reason=why,
-                              financial_attribution=held)
+                result = dict(
+                    eff_r,
+                    text=shown,
+                    source="template",
+                    model=None,
+                    reason=why,
+                    financial_attribution=held,
+                )
                 result.pop("ai_text", None)
-                env.update(ai_registry.envelope(task, case_ids, env["source_versions"], result, store.version))
-                rec.update(source="template", model=None, mode="workflow-only", shown_output=shown,
-                           fallback_reason=why, verified=False, citations=[], financial_attribution=held)
+                env.update(
+                    ai_registry.envelope(
+                        task, case_ids, env["source_versions"], result, store.version
+                    )
+                )
+                rec.update(
+                    source="template",
+                    model=None,
+                    mode="workflow-only",
+                    shown_output=shown,
+                    fallback_reason=why,
+                    verified=False,
+                    citations=[],
+                    financial_attribution=held,
+                )
                 rec["provenance"]["citation_resolved"] = False
                 rec["provenance"]["hold"] = held["reason"]
                 if run_audit:
-                    store.audit(user["email"], "ai_run", "-", _run_audit_detail(task, result, False, late))
+                    store.audit(
+                        user["email"], "ai_run", "-", _run_audit_detail(task, result, False, late)
+                    )
                 store.save()
-        raw_stmts = (shaped if item_facts is not None else statement_sources(eff_r["text"], sources, bullets)) if not late and result["source"] == "ai" else [
-            dict(text=shown, citations=citations, unresolved=[] if late else eff_bad)]
+        raw_stmts = (
+            (
+                shaped
+                if item_facts is not None
+                else statement_sources(eff_r["text"], sources, bullets)
+            )
+            if not late and result["source"] == "ai"
+            else [dict(text=shown, citations=citations, unresolved=[] if late else eff_bad)]
+        )
         stmts = [
             dict(
                 s,
-                citations=[c for c in s.get("citations", []) if not projection.contains_withheld_value(c, withheld)],
-                unresolved=[u for u in s.get("unresolved", []) if not projection.contains_withheld_value(u, withheld)],
-                **({"matched_sources": [m for m in s["matched_sources"] if not projection.contains_withheld_value(m, withheld)]}
-                   if "matched_sources" in s else {}),
+                citations=[
+                    c
+                    for c in s.get("citations", [])
+                    if not projection.contains_withheld_value(c, withheld)
+                ],
+                unresolved=[
+                    u
+                    for u in s.get("unresolved", [])
+                    if not projection.contains_withheld_value(u, withheld)
+                ],
+                **(
+                    {
+                        "matched_sources": [
+                            m
+                            for m in s["matched_sources"]
+                            if not projection.contains_withheld_value(m, withheld)
+                        ]
+                    }
+                    if "matched_sources" in s
+                    else {}
+                ),
             )
             for s in raw_stmts
         ]
-        return dict(result, text=shown, citations=citations, unresolved=eff_bad, dropped_uncited=dropped, verified=checked,
-                    approval=rec["status"], instruction_status="Not an instruction", envelope=env, record_id=rec["id"],
-                    continuity_epoch=epoch0, mode=shown_mode, prompt_version=ai_prompts.version(task),
-                    generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                    source_case_ids=list(sources),
-                    statements=stmts)
+        return dict(
+            result,
+            text=shown,
+            citations=citations,
+            unresolved=eff_bad,
+            dropped_uncited=dropped,
+            verified=checked,
+            approval=rec["status"],
+            instruction_status="Not an instruction",
+            envelope=env,
+            record_id=rec["id"],
+            continuity_epoch=epoch0,
+            mode=shown_mode,
+            prompt_version=ai_prompts.version(task),
+            generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            source_case_ids=list(sources),
+            statements=stmts,
+        )
+
     return store.continuity_publish(task, epoch0, r["source"], publish)
 
 
 def require_registered(task):
     from . import ai_registry
+
     ai_registry.require_registered(task)
 
 
-def run_text_task(store, user, task, cases, sysmsg, prompt, template, template_cites, strong=False, check=None, mode=None,
-                  bullets=False, items=False,
-                  run_audit=False):
+def run_text_task(
+    store,
+    user,
+    task,
+    cases,
+    sysmsg,
+    prompt,
+    template,
+    template_cites,
+    strong=False,
+    check=None,
+    mode=None,
+    bullets=False,
+    items=False,
+    run_audit=False,
+):
     require_registered(task)
     with store.lock:
         ok = projection.can_see_reason(user)
         sources = {c["id"]: source_labels(c, ok) for c in cases}
     epoch0 = store.continuity_epoch()
-    r = store.ai.run(task, sysmsg, prompt + cite_instruction(sources), template, strong, check, off=workflow_only(mode))
-    return finish(store, user, task, list(sources), r, template, sources, template_cites, bullets, epoch0=epoch0,
-                  item_facts=[briefing_facts(c) for c in cases] if items else None, run_audit=run_audit)
+    r = store.ai.run(
+        task,
+        sysmsg,
+        prompt + cite_instruction(sources),
+        template,
+        strong,
+        check,
+        off=workflow_only(mode),
+    )
+    return finish(
+        store,
+        user,
+        task,
+        list(sources),
+        r,
+        template,
+        sources,
+        template_cites,
+        bullets,
+        epoch0=epoch0,
+        item_facts=[briefing_facts(c) for c in cases] if items else None,
+        run_audit=run_audit,
+    )
 
 
-def run_document(store, user, case_id, doc, data, mode=None, *, derivative=None, necessity_exception=None,
-                 resident_consent=None, dispatch_mime=None):
+def run_document(
+    store,
+    user,
+    case_id,
+    doc,
+    data,
+    mode=None,
+    *,
+    derivative=None,
+    necessity_exception=None,
+    resident_consent=None,
+    dispatch_mime=None,
+):
     import os
     from . import data_protection
+
     require_registered("read_document")
     export_fields.scalars(doc, ("name", "mime"))
     if isinstance(doc, Mapping) and (
@@ -615,8 +854,12 @@ def run_document(store, user, case_id, doc, data, mode=None, *, derivative=None,
     )
     hold = (
         data_protection.document_model_hold(
-            doc, os.environ, case_id=case_id, doc_id=str(doc.get("id") or ""),
-            derivative=derivative, necessity_exception=necessity_exception,
+            doc,
+            os.environ,
+            case_id=case_id,
+            doc_id=str(doc.get("id") or ""),
+            derivative=derivative,
+            necessity_exception=necessity_exception,
             resident_consent=resident_consent,
         )
         if readable_mime and not off
@@ -624,24 +867,46 @@ def run_document(store, user, case_id, doc, data, mode=None, *, derivative=None,
     )
     if hold:
         from . import telemetry
+
         with telemetry.operation("invoke_workflow", capability="read-document"):
             r = dict(
                 text="The file is stored. It is not sent to AI; add a short note about what it is.",
-                source="template", model=None, validated=True, task="read_document", reason=hold,
+                source="template",
+                model=None,
+                validated=True,
+                task="read_document",
+                reason=hold,
             )
     else:
         try:
-            r = store.ai.look_at(doc["name"], data, eff_mime, off=off,
-                                 derivative=derivative, necessity_exception=necessity_exception,
-                                 case_id=case_id, doc_id=str(doc.get("id") or ""),
-                                 resident_consent=resident_consent, doc=doc)
+            r = store.ai.look_at(
+                doc["name"],
+                data,
+                eff_mime,
+                off=off,
+                derivative=derivative,
+                necessity_exception=necessity_exception,
+                case_id=case_id,
+                doc_id=str(doc.get("id") or ""),
+                resident_consent=resident_consent,
+                doc=doc,
+            )
         except TypeError:
             r = store.ai.look_at(doc["name"], data, eff_mime, off=off)
     r.setdefault("reason", None if r["source"] == "ai" else "file type is stored but not read")
     r["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
     label = f"Document: {doc['name']}"
-    return finish(store, user, "read_document", [case_id], r, "The file is stored. Add a short note about what it is.",
-                  sources, record_cites=[label], epoch0=epoch0)
+    return finish(
+        store,
+        user,
+        "read_document",
+        [case_id],
+        r,
+        "The file is stored. Add a short note about what it is.",
+        sources,
+        record_cites=[label],
+        epoch0=epoch0,
+    )
 
 
 def review(store, user, rec_id, action, reason="", text=None):
@@ -653,26 +918,46 @@ def review(store, user, rec_id, action, reason="", text=None):
     if action in ("edit", "reject") and not reason:
         raise ValueError("Say why.")
     with store.lock:
-        rec = next((r for r in store.data["recommendations"] if r["id"] == rec_id and r.get("kind") == "ai_task"), None)
+        rec = next(
+            (
+                r
+                for r in store.data["recommendations"]
+                if r["id"] == rec_id and r.get("kind") == "ai_task"
+            ),
+            None,
+        )
         if not rec:
             raise KeyError(rec_id)
         if rec["user"] != user["email"]:
             raise PermissionError("This AI output was made for someone else.")
         cases_map = getattr(store, "cases", {}) or {}
         for cid in rec.get("case_ids", []):
-            if cid in cases_map and projection.project_case_visibility(user, cases_map[cid]) is None:
+            if (
+                cid in cases_map
+                and projection.project_case_visibility(user, cases_map[cid]) is None
+            ):
                 raise PermissionError("You do not have access to this case.")
         if rec["status"] == QUARANTINED:
-            raise PermissionError("This AI output was quarantined after a suspension or restart and cannot be relied on.")
+            raise PermissionError(
+                "This AI output was quarantined after a suspension or restart and cannot be relied on."
+            )
         if rec["status"] != NOT_REVIEWED:
             repaired = store._repair_ai_review(rec, action, REVIEW_ACTIONS[action])
             if repaired is not None:
                 return _record_view(store, user, repaired)
             raise ValueError("This AI output has already been reviewed.")
         from . import resident_decisions
-        if action != "reject" and resident_decisions.priority_challenge_state(
-                store, rec,
-                resident_decisions.priority_correction_lookup(store, sql_current=hasattr(store, "db")))["stale"]:
+
+        if (
+            action != "reject"
+            and resident_decisions.priority_challenge_state(
+                store,
+                rec,
+                resident_decisions.priority_correction_lookup(
+                    store, sql_current=hasattr(store, "db")
+                ),
+            )["stale"]
+        ):
             raise PermissionError(
                 "A supplied correction affects this suggestion. Owner: its reviewer. "
                 "Create a fresh suggestion or use the manual route."
@@ -681,40 +966,83 @@ def review(store, user, rec_id, action, reason="", text=None):
             raise PermissionError(store.continuity_block(rec["task"]))
         if action != "reject" and rec["source"] == "ai":
             if not store.ai_epoch_current(rec):
-                raise PermissionError("AI output epoch changed or is unavailable; use fresh work or the manual route.")
+                raise PermissionError(
+                    "AI output epoch changed or is unavailable; use fresh work or the manual route."
+                )
             store.continuity_fence()
-        if action != "reject" and rec["source"] == "ai" and not store.release_current(
-                rec["task"], rec.get("release"), rec.get("model")):
-            store.audit(user["email"], "ai_release_denied", "-", f"{rec['task']} {rec_id}; use the manual route")
+        if (
+            action != "reject"
+            and rec["source"] == "ai"
+            and not store.release_current(rec["task"], rec.get("release"), rec.get("model"))
+        ):
+            store.audit(
+                user["email"],
+                "ai_release_denied",
+                "-",
+                f"{rec['task']} {rec_id}; use the manual route",
+            )
             raise PermissionError("Release changed; use the ordinary case controls.")
-        prov = rec.setdefault("provenance", dict(citation_resolved=rec.get("verified", False), source_verified=False,
-                                                 human_reviewed=False, source_hashes={}, hold=None))
+        prov = rec.setdefault(
+            "provenance",
+            dict(
+                citation_resolved=rec.get("verified", False),
+                source_verified=False,
+                human_reviewed=False,
+                source_hashes={},
+                hold=None,
+            ),
+        )
         try:
             now_hashes = source_hashes(store, user, rec["case_ids"])
         except (KeyError, PermissionError):
             now_hashes = None
         if prov.get("source_hashes") and now_hashes != prov["source_hashes"]:
             # Changed, missing or no-longer-visible source: nothing is accepted; an owned hold stays visible.
-            prov["hold"] = dict(owner=rec["user"], reason="source changed or unavailable since the proposal", at=_now())
+            prov["hold"] = dict(
+                owner=rec["user"],
+                reason="source changed or unavailable since the proposal",
+                at=_now(),
+            )
             rec["status"] = HOLD
             store.audit(user["email"], "ai_review_hold", "-", f"{rec['task']} {rec_id}")
             store.save()
-            raise ValueError("The source changed since this proposal. Nothing was accepted; the owner needs to request a fresh review.")
+            raise ValueError(
+                "The source changed since this proposal. Nothing was accepted; the owner needs to request a fresh review."
+            )
         metered = bool(rec.get("envelope", {}).get("meter_root"))
         disposition = "edit-accept" if action == "edit" else action
-        intent = store.ai.consumption.review_intent(
-            rec_id, disposition, root=rec["envelope"]["meter_root"]) if metered else None
-        rec.update(status=REVIEW_ACTIONS[action], reviewer_action=action, reviewer_reason=reason,
-                   override_text=str(text)[:6000] if action == "edit" and text is not None else None,
-                   resolved_by=user["email"], resolved_at=_now())
+        intent = (
+            store.ai.consumption.review_intent(
+                rec_id, disposition, root=rec["envelope"]["meter_root"]
+            )
+            if metered
+            else None
+        )
+        rec.update(
+            status=REVIEW_ACTIONS[action],
+            reviewer_action=action,
+            reviewer_reason=reason,
+            override_text=str(text)[:6000] if action == "edit" and text is not None else None,
+            resolved_by=user["email"],
+            resolved_at=_now(),
+        )
         prov["human_reviewed"] = True
-        rec["review_evidence"] = dict(reviewer=user["email"], disposition=action, reason=reason,
-                                      compared=dict(ai=rec.get("ai_output"), workflow=rec.get("workflow_output")),
-                                      source_hashes=now_hashes, case_version=store.version,
-                                      review_seconds=_elapsed_seconds(rec.get("created"), rec["resolved_at"]),
-                                      effect="Not an instruction; records the review only; any task or draft is created separately by the person")
-        store.audit(user["email"], f"ai_review_{action}", rec["case_ids"][0] if len(rec["case_ids"]) == 1 else "-",
-                    f"{rec['task']} {rec_id} {reason}".strip())
+        rec["review_evidence"] = dict(
+            reviewer=user["email"],
+            disposition=action,
+            reason=reason,
+            compared=dict(ai=rec.get("ai_output"), workflow=rec.get("workflow_output")),
+            source_hashes=now_hashes,
+            case_version=store.version,
+            review_seconds=_elapsed_seconds(rec.get("created"), rec["resolved_at"]),
+            effect="Not an instruction; records the review only; any task or draft is created separately by the person",
+        )
+        store.audit(
+            user["email"],
+            f"ai_review_{action}",
+            rec["case_ids"][0] if len(rec["case_ids"]) == 1 else "-",
+            f"{rec['task']} {rec_id} {reason}".strip(),
+        )
         store.save()
         if metered:
             store.ai.consumption.review(rec_id, disposition, intent=intent)
@@ -736,6 +1064,7 @@ def _effort_delta_seconds(by_source):
 def live_report(store, user=None, *, start=None, end=None, as_of=None, assistants_service=None):
     """Reviewer outcomes, fallback reasons and AI consumption economics recorded so far."""
     from . import rai_control_plane
+
     if user is not None and user.get("role") not in projection.STAFF_ROLES:
         raise PermissionError("Only authorised staff can read the AI live report.")
     reason_ok = True if user is None else projection.can_see_reason(user)
@@ -754,7 +1083,19 @@ def live_report(store, user=None, *, start=None, end=None, as_of=None, assistant
     for r in recs:
         task = "priority" if r.get("kind") != "ai_task" else r["task"]
         status = NOT_REVIEWED if r["status"] == "Proposed" else r["status"]
-        t = tasks.setdefault(task, dict(total=0, ai=0, workflow=0, unverified=0, **{s: 0 for s in (NOT_REVIEWED, "Accepted", "Edited", "Rejected", HOLD, QUARANTINED)}))
+        t = tasks.setdefault(
+            task,
+            dict(
+                total=0,
+                ai=0,
+                workflow=0,
+                unverified=0,
+                **{
+                    s: 0
+                    for s in (NOT_REVIEWED, "Accepted", "Edited", "Rejected", HOLD, QUARANTINED)
+                },
+            ),
+        )
         t["total"] += 1
         t["ai" if r["source"] == "ai" else "workflow"] += 1
         t["unverified"] += 0 if r.get("verified", r.get("validated", True)) else 1
@@ -762,7 +1103,15 @@ def live_report(store, user=None, *, start=None, end=None, as_of=None, assistant
         ev = r.get("review_evidence")
         if isinstance(ev, dict):
             e = effort.setdefault(
-                task, dict(reviewed=0, timed=0, total_seconds=0.0, by_source={}, ai_accepts=0, fast_accepts=0)
+                task,
+                dict(
+                    reviewed=0,
+                    timed=0,
+                    total_seconds=0.0,
+                    by_source={},
+                    ai_accepts=0,
+                    fast_accepts=0,
+                ),
             )
             e["reviewed"] += 1
             secs = ev.get("review_seconds")
@@ -788,7 +1137,9 @@ def live_report(store, user=None, *, start=None, end=None, as_of=None, assistant
                 else:
                     scope = tuple(dict.fromkeys(str(c) for c in r.get("case_ids", []) if c))
                     if scope not in withheld_by_scope:
-                        withheld_by_scope[scope] = projection.withheld_scope_values(store, user, scope)
+                        withheld_by_scope[scope] = projection.withheld_scope_values(
+                            store, user, scope
+                        )
                     withheld = withheld_by_scope[scope]
                     if projection.contains_withheld_value(raw_reason, withheld):
                         shown_reason = projection.NOTE_HELD
@@ -804,10 +1155,14 @@ def live_report(store, user=None, *, start=None, end=None, as_of=None, assistant
         review_effort={
             k: dict(
                 {f: x for f, x in v.items() if f != "ai_accepts"},
-                fast_accept_share=round(v["fast_accepts"] / v["ai_accepts"], 2) if v["ai_accepts"] else None,
+                fast_accept_share=round(v["fast_accepts"] / v["ai_accepts"], 2)
+                if v["ai_accepts"]
+                else None,
                 mean_seconds=_mean_seconds(v),
                 effort_delta_seconds=_effort_delta_seconds(v["by_source"]),
-                by_source={s: dict(b, mean_seconds=_mean_seconds(b)) for s, b in v["by_source"].items()},
+                by_source={
+                    s: dict(b, mean_seconds=_mean_seconds(b)) for s, b in v["by_source"].items()
+                },
             )
             for k, v in effort.items()
         },

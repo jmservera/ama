@@ -2882,4 +2882,6 @@ The [issue 2771 live verification note](./research/issue-2771-live-verify-2026-1
 
 The [issue 2741 live round 7 note](./research/issue-2741-live-r7-2026-12-04.md) records a live re-probe of the My Cases briefing on revision 0000332 (rules path; model dispatch held), two briefing fixes with tests and a per-criterion table.
 
+The [issue 2741 live round 14 note](./research/issue-2741-live-r14-2026-12-06.md) records a live AI-path proof on revision 0000357, an open-safety count check with a test and a per-criterion table.
+
 The [issue 2870 Log Analytics cost note](./research/issue-2870-log-analytics-cost-2026-12-05.md) records the measured 24 hour ingestion by table, the development-only SQL audit minimum, 31 day retention for tables without AI records, the Basic Logs decision, the ingestion warning alert and a per-criterion table.
