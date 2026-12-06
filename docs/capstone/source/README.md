@@ -6,16 +6,16 @@ ms.date: 2026-12-04
 
 ## Source Authority
 
-The current source is schema 3 with 66 slide records. The order of the
+The current source is schema 3 with 68 slide records. The order of the
 records in `slides.json` is the physical
 order of the deck: the pitch route first (pages 1-29), then additional content
 (pages 30-32), the Q&A holding slide (page 33), the question index (page 34)
-and the appendix (pages 35-66). `presentation_route` holds
+and the appendix (pages 35-68). `presentation_route` holds
 the 25 spoken steps for a 40-minute interview: 18:30 of content including
 the demo, a 0:30 buffer and 21:00 for questions. `sections` names the PowerPoint
 sections. The pitch is not a custom show; pressing F5 plays every slide in
 order. Skip page 9 in the default spoken route. Delivery history moved to
-page 66; its stable slide part and all prior link destinations are retained.
+page 68; its stable slide part and all prior link destinations are retained.
 
 The [speaker script](../pitch/speaker-script.md) is generated from
 `presentation_route.steps` and embeds the entire
@@ -172,7 +172,7 @@ new part 55 uses template 12. Schema 3 additionally supports only the declared n
 validated pitch route, not arbitrary templates or a new baseline pin.
 
 In the current deck, pages 1-29 are the pitch, pages 30-32 are additional
-content, QA is page 33 and QX is page 34. B01-B31 are pages 35-65 and S06 is page 66.
+content, QA is page 33 and QX is page 34. B01-B31 are pages 35-65, B32 (demo model selection, part 67) is page 66, B33 (model price and data residency, part 68) is page 67 and S06 is page 68.
 Original pages 15-59 keep their codes; later insertions move their physical positions, which the builder maps.
 The native product section includes the new slide. Original `TIMING` lines
 remain source provenance; `CURRENT ROUTE TIMING` adds the operative 45-second

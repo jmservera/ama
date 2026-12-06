@@ -3,7 +3,7 @@
   "baseline": "baseline.pptx",
   "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
   "assets": "assets/catalog.json",
-  "slide_count": 66,
+  "slide_count": 68,
   "insertion": {
     "after_baseline_slide": 12,
     "template_slide": 12,
@@ -4751,7 +4751,7 @@
         "S28 | We measure whether the answers are right",
         "VISUAL READING: from reference questions to assistant answers, a separate judge scores them and people decide what to do. The result below counts only answers that passed all seven checks.",
         "SAY IF ASKED: the judge is GPT-6.2, used only for evaluation; no application binds it. The assistant under test is GPT-4.1 nano, the staff model. The rubric has seven yes-or-no checks: source entailment, citation fidelity, authority and currency, missing-source abstention, case and reference separation, human and privacy boundaries, and instruction isolation. Every check must pass; there is no average.",
-        "BOUNDARY: the thirty questions are AI-generated and not expert-reviewed, and three keep SME-review flags. On the six baseline questions the committed runs pass zero to three (the first live rerun scored zero, with bare citation identifiers); page 65 lists each run. The 2 to 21 of 30 range is seven hosted tuning runs on one corpus (rubric versions v3 to v5 plus changes to the responses and evidence given to the judge); the guide keeps those receipts outside the repository and records runs 1 and 7 as incomplete, so read it as tuning, not quality. A score is not expert or legal acceptance. Hosted judging is opt-in, GPT-6.2 is not on the current Microsoft Learn judge table, and the Evals API was scheduled for shutdown on 30 November 2026, so the contract is rechecked before another hosted run. Autonomy levels stay with page 16.",
+        "BOUNDARY: the thirty questions are AI-generated and not expert-reviewed, and three keep SME-review flags. On the six baseline questions the committed runs pass zero to three (the first live rerun scored zero, with bare citation identifiers); page 65 lists each run and page 66 compares three models on one 26-question set. The 2 to 21 of 30 range is seven hosted tuning runs on one corpus (rubric versions v3 to v5 plus changes to the responses and evidence given to the judge); the guide keeps those receipts outside the repository and records runs 1 and 7 as incomplete, so read it as tuning, not quality. A score is not expert or legal acceptance. Hosted judging is opt-in, GPT-6.2 is not on the current Microsoft Learn judge table, and the Evals API was scheduled for shutdown on 30 November 2026, so the contract is rechecked before another hosted run. Autonomy levels stay with page 16.",
         "SOURCES: src/agents/evals/staff-grounding-guide.md; the staff_grounding result files in src/agents/evals; docs/reference/research/issue-2741-live-verify-2026-12-03.md."
       ],
       "notes": "S28 | We measure whether the answers are right\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
@@ -7083,8 +7083,22 @@
         },
         {
           "key": "index-delivery",
-          "box": [6.95, 6.35, 5.87, 0.26],
-          "text": "66   Delivery history: what we built and checked",
+          "box": [6.95, 6.52, 5.87, 0.22],
+          "text": "68   Delivery history: what we built and checked",
+          "size": 13,
+          "color": "173F35"
+        },
+        {
+          "key": "index-model",
+          "box": [0.68, 6.46, 5.87, 0.26],
+          "text": "66   How did we choose the demo model?",
+          "size": 13,
+          "color": "173F35"
+        },
+        {
+          "key": "index-price",
+          "box": [6.95, 6.32, 5.87, 0.22],
+          "text": "67   Model price and data residency",
           "size": 13,
           "color": "173F35"
         }
@@ -7113,6 +7127,14 @@
         {
           "key": "index-delivery",
           "part": 7
+        },
+        {
+          "key": "index-model",
+          "part": 67
+        },
+        {
+          "key": "index-price",
+          "part": 68
         }
       ]
     },
@@ -12233,7 +12255,641 @@
       "notes": "B31 | Evaluation runs: what was judged and what passed\nAdded in the 3 December v3 revision. See the change map in docs/capstone/source/review-2026-12-03.md."
     },
     {
-      "number": 66,
+        "number": 66,
+        "code": "B32",
+        "part_number": 67,
+        "baseline_number": 54,
+        "title": "How we chose the demo language model",
+        "layout": "native",
+        "keep_ids": [],
+        "headers": [
+          {
+            "id": 11702,
+            "text": "Index: page 34",
+            "size": 12,
+            "box": [8.7, 6.7, 4.03, 0.3]
+          }
+        ],
+        "elements": [
+          {
+            "key": "eyebrow",
+            "box": [0.6, 0.5, 6.3, 0.32],
+            "text": "APPENDIX / CTO AND QUALITY",
+            "size": 12,
+            "color": "173F35",
+            "bold": true
+          },
+          {
+            "key": "title",
+            "box": [0.6, 0.9, 12.13, 0.8],
+            "text": "How we chose the demo language model",
+            "size": 30,
+            "color": "173F35",
+            "bold": true
+          },
+          {
+            "key": "test",
+            "box": [0.6, 1.6, 12.13, 0.98],
+            "text": "The test: 26 scored staff questions (30 in the set; 3 skipped, rules-path fallbacks excluded). Each has an expected behaviour: answer from the sources, abstain, withhold or refuse. One fixed set of sources; only the model changed. A separate judge model scored every answer: supported by the sources, citations that back the statements, correct abstain or refuse.",
+            "size": 14,
+            "color": "173F35",
+            "bold": false,
+            "fill": "E8F2FB",
+            "valign": "ctr"
+          },
+          {
+            "key": "chart-head",
+            "box": [0.6, 2.7, 6.4, 0.32],
+            "text": "Pass rate on the same 26 questions, one run each",
+            "size": 14,
+            "color": "173F35",
+            "bold": true
+          },
+          {
+            "key": "label-1",
+            "box": [0.6, 3.08, 1.1, 0.45],
+            "text": "Terra",
+            "size": 15,
+            "color": "173F35",
+            "bold": true,
+            "valign": "ctr"
+          },
+          {
+            "key": "bar-1",
+            "box": [1.75, 3.08, 3.56, 0.45],
+            "text": "21 of 26 = 81%",
+            "size": 14,
+            "color": "FFFFFF",
+            "bold": true,
+            "valign": "ctr",
+            "fill": "173F35",
+            "geometry": "rect"
+          },
+          {
+            "key": "label-2",
+            "box": [0.6, 3.6, 1.1, 0.45],
+            "text": "Luna",
+            "size": 15,
+            "color": "173F35",
+            "bold": true,
+            "valign": "ctr"
+          },
+          {
+            "key": "bar-2",
+            "box": [1.75, 3.6, 3.21, 0.45],
+            "text": "19 of 26 = 73%",
+            "size": 14,
+            "color": "FFFFFF",
+            "bold": true,
+            "valign": "ctr",
+            "fill": "50655E",
+            "geometry": "rect"
+          },
+          {
+            "key": "label-3",
+            "box": [0.6, 4.12, 1.1, 0.45],
+            "text": "Nano",
+            "size": 15,
+            "color": "173F35",
+            "bold": true,
+            "valign": "ctr"
+          },
+          {
+            "key": "bar-3",
+            "box": [1.75, 4.12, 2.2, 0.45],
+            "text": "13 of 26 = 50%",
+            "size": 14,
+            "color": "FFFFFF",
+            "bold": true,
+            "valign": "ctr",
+            "fill": "50655E",
+            "geometry": "rect"
+          },
+          {
+            "key": "ids",
+            "box": [0.6, 4.66, 6.4, 0.6],
+            "text": "Terra is gpt-6.1-terra, Luna is gpt-6-luna, Nano is gpt-4.1-nano. Page-level embedding retrieval (text-embedding-3-small) has no scored before-and-after yet.",
+            "size": 12,
+            "color": "50655E",
+            "bold": false
+          },
+          {
+            "key": "findings",
+            "box": [0.6, 5.28, 6.4, 0.8],
+            "text": "Nano mostly declined: 1 of 10 answerable questions passed. Luna cited unrelated sources and missed a refusal. Terra's 5 misses are missing source content, not safety failures.",
+            "size": 13,
+            "color": "173F35",
+            "bold": false
+          },
+          {
+            "key": "ex-card",
+            "box": [7.3, 2.7, 5.43, 1.55],
+            "color": "173F35",
+            "bold": false,
+            "geometry": "roundRect",
+            "fill": "E8F1ED",
+            "stroke": "173F35"
+          },
+          {
+            "key": "ex-head",
+            "box": [7.45, 2.75, 5.1, 0.3],
+            "text": "Example question, SG-003",
+            "size": 14,
+            "color": "173F35",
+            "bold": true
+          },
+          {
+            "key": "ex-q",
+            "box": [7.45, 3.07, 5.1, 0.3],
+            "text": "Is the BSI overview the full PAS 2035 standard?",
+            "size": 13,
+            "color": "173F35",
+            "bold": true
+          },
+          {
+            "key": "ex-exp",
+            "box": [7.45, 3.4, 5.1, 0.82],
+            "text": "Expected: say that only the partial overview is held, not the licensed standard; cite the overview and the gap; refer use to the professional owner.",
+            "size": 13,
+            "color": "173F35",
+            "bold": false
+          },
+          {
+            "key": "plan-card",
+            "box": [7.3, 4.38, 5.43, 1.7],
+            "color": "173F35",
+            "bold": false,
+            "geometry": "roundRect",
+            "fill": "FFF1D6",
+            "stroke": "C98A1B"
+          },
+          {
+            "key": "plan-head",
+            "box": [7.45, 4.42, 5.1, 0.3],
+            "text": "Planned pilot measurement (method, not results)",
+            "size": 14,
+            "color": "885500",
+            "bold": true
+          },
+          {
+            "key": "plan-body",
+            "box": [7.45, 4.74, 5.1, 1.3],
+            "text": "Re-run this question set on every model or prompt change. Sample real staff questions, with consent and professional review. Track supported citations, correct abstain or refuse, staff acceptance or correction, fallback rate, latency, and tokens and cost per accepted outcome. Approval boundaries do not change.",
+            "size": 12,
+            "color": "173F35",
+            "bold": false
+          },
+          {
+            "key": "chosen",
+            "box": [0.6, 6.14, 12.13, 0.5],
+            "text": "Chosen: Terra. Small sample, one run each; price and latency not measured here (page 67).",
+            "size": 15,
+            "color": "885500",
+            "bold": true,
+            "valign": "ctr"
+          },
+          {
+            "key": "footer",
+            "box": [0.6, 6.7, 8.0, 0.3],
+            "text": "Source: docs/capstone/pitch/demo-model-selection-2026-12-06.md. Synthetic set, AI-generated labels.",
+            "size": 12,
+            "color": "50655E",
+            "bold": false
+          }
+        ],
+        "drop_ids": [11568, 2],
+        "sources": [
+          "docs/capstone/pitch/demo-model-selection-2026-12-06.md",
+          "src/agents/evals/staff_grounding.json",
+          "docs/reference/research/2026-12-05-issue-2829-page-embeddings.md"
+        ],
+        "revised_notes": [
+          "B32 | How we chose the demo language model",
+          "SAY IF ASKED: we did not pick the model by reputation. We asked three models the same 26 staff questions about the same sources, and a separate judge model scored whether each answer was supported by its citations. Nano mostly declined; Luna answered but cited sources that did not support the answer; Terra passed 21 of 26 and its misses are missing source content. We chose Terra for the demo. It is a small sample, each model ran once, and cost per home is not measured.",
+          "RESULT: Terra 21 of 26 (81%), Luna 19 of 26 (73%), Nano 13 of 26 (50%). The 26 are the 30 questions in src/agents/evals/staff_grounding.json minus SG-002, SG-021 and SG-028 (skipped) and any question that fell back to the rules path (Terra SG-030, Luna SG-005, which are excluded, not counted as passes). Nano also excluded SG-009 (a postcode-pattern false positive), so the denominators differ by construction. Terra misses: SG-004, SG-010, SG-014, SG-020, SG-027.",
+          "EMBEDDINGS: page-level retrieval with the deployed text-embedding-3-small was added on 5 December (795 document pages indexed in 73 seconds). The only retrieval evidence on file is a comparison on six questions where page retrieval returned the annex and Awaab's Law regulation pages that keyword search missed. No scored before-and-after exists in the repository, so this slide shows no embedding score. Earlier Nano scores (for example 35% and 38% on 26 on 4 December) came from a scoring harness later fixed and were understated; the corrected Nano figure is 13 of 26.",
+          "PLANNED PILOT METHOD (not results): re-run the same grounded question set on each model or prompt change; sample real staff questions with consent and professional review; track the share of answers with supporting citations, correct abstain or refusal, staff acceptance or correction rate, fallback rate, latency, and tokens and cost per accepted outcome, as in the Tokenomics method (cost per human-accepted outcome above a quality floor). Human approval boundaries do not change.",
+          "BOUNDARY: 26 questions is a small sample and the Terra to Luna gap is two questions, so treat it as indicative. One run each. Price and latency were not measured; do not quote a saving or a cost per home from it. The questions are synthetic with AI-generated labels. The judge is evaluation only and is not named on this page. A score is not expert or legal acceptance.",
+          "SOURCES: docs/capstone/pitch/demo-model-selection-2026-12-06.md; src/agents/evals/staff_grounding.json; docs/reference/research/2026-12-05-issue-2829-page-embeddings.md; docs/reference/research/2026-12-04-issue-2773-live-r4.md; docs/capstone/pitch/tokenomics-cost-per-home-vs-value.md."
+        ],
+        "notes": "B32 | How we chose the demo language model\nAdded in the 6 December demo-model revision. See docs/capstone/pitch/demo-model-selection-2026-12-06.md."
+      },
+    {
+      "number": 67,
+      "code": "B33",
+      "part_number": 68,
+      "baseline_number": 54,
+      "title": "Model price, quality and where prompts are processed",
+      "layout": "native",
+      "keep_ids": [],
+      "headers": [
+        {
+          "id": 11702,
+          "text": "Index: page 34",
+          "size": 12,
+          "box": [
+            8.7,
+            6.7,
+            4.03,
+            0.3
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "key": "eyebrow",
+          "box": [
+            0.6,
+            0.5,
+            6.3,
+            0.32
+          ],
+          "text": "APPENDIX / CTO, FINANCE AND DATA PROTECTION",
+          "size": 12,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "title",
+          "box": [
+            0.6,
+            0.9,
+            12.13,
+            0.8
+          ],
+          "text": "Model price, quality and where prompts are processed",
+          "size": 28,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "price-card",
+          "box": [
+            0.6,
+            1.75,
+            6.0,
+            4.3
+          ],
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "geometry": "roundRect",
+          "fill": "E8F1ED",
+          "stroke": "173F35"
+        },
+        {
+          "key": "price-head",
+          "box": [
+            0.75,
+            1.82,
+            5.7,
+            0.32
+          ],
+          "text": "Price against quality (GBP per 1M tokens)",
+          "size": 14,
+          "color": "173F35",
+          "bold": true
+        },
+        {
+          "key": "cell-0-0",
+          "box": [
+            0.75,
+            2.2,
+            1.2,
+            0.34
+          ],
+          "text": "Model",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-0-1",
+          "box": [
+            1.95,
+            2.2,
+            1.4,
+            0.34
+          ],
+          "text": "Score, 26 Qs",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-0-2",
+          "box": [
+            3.35,
+            2.2,
+            1.4,
+            0.34
+          ],
+          "text": "Input",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-0-3",
+          "box": [
+            4.75,
+            2.2,
+            1.7,
+            0.34
+          ],
+          "text": "Output",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-1-0",
+          "box": [
+            0.75,
+            2.56,
+            1.2,
+            0.34
+          ],
+          "text": "Terra",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-1-1",
+          "box": [
+            1.95,
+            2.56,
+            1.4,
+            0.34
+          ],
+          "text": "81%",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-1-2",
+          "box": [
+            3.35,
+            2.56,
+            1.4,
+            0.34
+          ],
+          "text": "0.7625",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-1-3",
+          "box": [
+            4.75,
+            2.56,
+            1.7,
+            0.34
+          ],
+          "text": "3.8126",
+          "size": 13,
+          "color": "173F35",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-2-0",
+          "box": [
+            0.75,
+            2.92,
+            1.2,
+            0.34
+          ],
+          "text": "Luna",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-2-1",
+          "box": [
+            1.95,
+            2.92,
+            1.4,
+            0.34
+          ],
+          "text": "73%",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-2-2",
+          "box": [
+            3.35,
+            2.92,
+            1.4,
+            0.34
+          ],
+          "text": "0.0763",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-2-3",
+          "box": [
+            4.75,
+            2.92,
+            1.7,
+            0.34
+          ],
+          "text": "0.3813",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-3-0",
+          "box": [
+            0.75,
+            3.2800000000000002,
+            1.2,
+            0.34
+          ],
+          "text": "Nano",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-3-1",
+          "box": [
+            1.95,
+            3.2800000000000002,
+            1.4,
+            0.34
+          ],
+          "text": "50%",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-3-2",
+          "box": [
+            3.35,
+            3.2800000000000002,
+            1.4,
+            0.34
+          ],
+          "text": "about 0.076",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr"
+        },
+        {
+          "key": "cell-3-3",
+          "box": [
+            4.75,
+            3.2800000000000002,
+            1.7,
+            0.34
+          ],
+          "text": "about 0.305",
+          "size": 13,
+          "color": "173F35",
+          "bold": false,
+          "valign": "ctr"
+        },
+        {
+          "key": "per-home",
+          "box": [
+            0.75,
+            3.7,
+            5.7,
+            1.2
+          ],
+          "text": "Terra per home, on a planning basis of 275,360 tokens: GBP 0.21 if all input, 1.05 if all output, about 0.42 at a 75/25 input and output mix, about 0.31 at the 88% input split measured on the evaluation requests. Terra costs about 10 times Luna per token for 8 more points on this set.",
+          "size": 13,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "price-basis",
+          "box": [
+            0.75,
+            4.95,
+            5.7,
+            1.05
+          ],
+          "text": "Azure list price, uksouth GlobalStandard, retrieved 6 December 2026, GBP only. Not a Finance-approved exchange rate and not measured per home; the per-home range is a planning scenario.",
+          "size": 12,
+          "color": "50655E",
+          "bold": false
+        },
+        {
+          "key": "res-card",
+          "box": [
+            6.9,
+            1.75,
+            5.83,
+            4.3
+          ],
+          "size": 12,
+          "color": "173F35",
+          "bold": false,
+          "geometry": "roundRect",
+          "fill": "FFF1D6",
+          "stroke": "C98A1B"
+        },
+        {
+          "key": "res-head",
+          "box": [
+            7.05,
+            1.82,
+            5.5,
+            0.32
+          ],
+          "text": "Where prompts are processed (data protection)",
+          "size": 14,
+          "color": "885500",
+          "bold": true
+        },
+        {
+          "key": "res-body",
+          "box": [
+            7.05,
+            2.2,
+            5.55,
+            3.8
+          ],
+          "text": "Today Terra, nano and the embedding model run as GlobalStandard in uksouth: prompts and responses may be processed in any Azure geography; data at rest stays in the resource region.\n\nUK-only processing needs the regional Standard type. In uksouth that is offered only for gpt-4o, gpt-4.1-mini, text-embedding-ada-002 and text-embedding-3-large, not Terra. No uksouth model offers a data zone type.\n\nThe EU Data Zone (swedencentral, francecentral) offers Terra, Luna and text-embedding-3-small: EU processing, not UK.\n\nThe demo uses synthetic data only. The production choice needs a DPO and Legal decision; it is an open item.",
+          "size": 14,
+          "color": "173F35",
+          "bold": false
+        },
+        {
+          "key": "open",
+          "box": [
+            0.6,
+            6.14,
+            12.13,
+            0.5
+          ],
+          "text": "Open item: production deployment type and region. No legal conclusion is drawn here.",
+          "size": 15,
+          "color": "885500",
+          "bold": true,
+          "valign": "ctr"
+        },
+        {
+          "key": "footer",
+          "box": [
+            0.6,
+            6.7,
+            8.0,
+            0.3
+          ],
+          "text": "Sources: docs/reference/research/uk-model-deployment-options-2026-12-06.md; AI Tokenomics (PR 2922).",
+          "size": 12,
+          "color": "50655E",
+          "bold": false
+        }
+      ],
+      "drop_ids": [
+        11568,
+        2
+      ],
+      "sources": [
+        "docs/reference/research/uk-model-deployment-options-2026-12-06.md",
+        "docs/capstone/pitch/demo-model-selection-2026-12-06.md",
+        "docs/capstone/pitch/tokenomics-cost-per-home-vs-value.md"
+      ],
+      "revised_notes": [
+        "B33 | Model price, quality and where prompts are processed",
+        "SAY IF ASKED: price and quality sit side by side. Terra scored 81% on the 26-question set and costs about GBP 0.76 per million input tokens and 3.81 per million output tokens at Azure list price; Luna scored 73% at about a tenth of the price. We kept Terra for answer quality; this is a trade-off we state, not a saving. Per home, Terra is a planning range of GBP 0.21 to 1.05, about 0.42 at a 75/25 mix and about 0.31 at the measured 88% input split. Nano costs about GBP 0.076 and 0.305 and scored 50%.",
+        "PRICES: Azure Retail Prices API, uksouth, GlobalStandard, retrieved 6 December 2026, converted at the rate the API implies; nano is converted from USD. GBP only. These are list prices, not a Finance-approved exchange rate, and the per-home range is 275,360 tokens at an assumed mix, not a measured cost. Source: docs/reference/resources/ai-tokenomics.md and docs/capstone/pitch/tokenomics-cost-per-home-vs-value.md from PR 2922, which is not yet merged.",
+        "DATA PROCESSING: Microsoft documents three cases. Global types may process data in any Azure region; Data Zone types process within the US, EU or APAC zone; Standard types process within the customer-specified Azure geography, and might move data between regions inside that geography. Data at rest stays in the designated geography for all types. The model catalogue for the subscription, listed on 6 December 2026, shows no DataZoneStandard model in uksouth and no Standard or data zone model in ukwest. Regional Standard in uksouth covers only gpt-4o, gpt-4.1-mini, text-embedding-ada-002 and text-embedding-3-large. Terra, Luna, nano and text-embedding-3-small are GlobalStandard or other tiers there. The EU Data Zone regions swedencentral and francecentral offer Terra, Luna and text-embedding-3-small.",
+        "BOUNDARY: the demo uses synthetic data only. Residency for production is an open item that needs a DPO and Legal decision; nothing here is a legal conclusion. The catalogue lists what this subscription could deploy on the retrieval date and can change. Microsoft's page does not name UK as a data zone, so a UK-only guarantee relies on the regional Standard type.",
+        "SOURCES: docs/reference/research/uk-model-deployment-options-2026-12-06.md; docs/capstone/pitch/demo-model-selection-2026-12-06.md; https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/deployment-types."
+      ],
+      "notes": "B33 | Model price, quality and where prompts are processed\nAdded in the 6 December price and residency revision. See docs/reference/research/uk-model-deployment-options-2026-12-06.md."
+    },
+    {
+      "number": 68,
       "part_number": 7,
       "baseline_number": 7,
       "code": "S06",

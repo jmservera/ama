@@ -73,7 +73,7 @@ options comparison is page 7. A law question is traced as a worked example
 on page 15, and page 22 shows how the answers
 are measured (a separate judge model scores them against a rubric; zero to three
 of six baseline questions passed). The agent graph is page 14. Delivery counts
-are appendix page 66. Page 27 states what the platform costs by
+are appendix page 68. Page 27 states what the platform costs by
 service, with the pilot and production forecasts. Page 28
 leads with about GBP 1 per home a year, illustrative, and compares
 annual GBP technology assumptions with conditional grant claim equivalents;

@@ -16759,3 +16759,11 @@ the dated findings already recorded in this log.
 * Added a dated GBP list-price table and an AI model bounds update to [AI Tokenomics](./resources/ai-tokenomics.md); earlier dated evidence is unchanged.
 * Added a Terra per-home range in GBP to the capstone cost per home note and Q&A brief, and a pointer in the model-tier comparison.
 * Added [Terra token usage note](./research/terra-token-usage-2026-12-06.md) and updated the index.
+## [2026-12-06] update | Capstone deck: demo model selection page
+
+* Added appendix page 66 (B32, "How we chose the demo language model") to the capstone deck: 26-question comparison of Terra, Luna and nano, an example question, and the planned pilot measurement method. Delivery history moved to page 67; deck is 67 pages. Added the [demo model selection note](../capstone/pitch/demo-model-selection-2026-12-06.md) (same file as PR 2919). The PDF was not regenerated.
+
+## [2026-12-06] add | UK and EU model deployment options
+
+* Added [UK and EU deployment options note](./research/uk-model-deployment-options-2026-12-06.md) with per-region deployment types and Microsoft data processing wording; updated the index.
+* Added capstone appendix page 67 (model price against quality, and where prompts are processed); delivery history moved to page 68, deck is 68 pages.

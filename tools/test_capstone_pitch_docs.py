@@ -156,7 +156,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
         qx = order.index("QX")
         self.assertEqual(last + 5, qx)
         self.assertEqual([f"B{n:02d}" for n in range(1, 29)], order[qx + 1 : qx + 29])
-        self.assertEqual(["B30", "B31", "S06"], order[-3:])
+        self.assertEqual(["B30", "B31", "B32", "B33", "S06"], order[-5:])
         self.assertEqual(
             ["S01", "S02", "S04", "S05", "S24", "S26", "S07", "S10", "S12", "S11", "S11A",
              "S13", "S25", "S15", "S14", "S16", "S17", "S28", "S19", "S21", "S22", "S08", "S29", "S27", "S23"],
@@ -268,9 +268,9 @@ class CapstonePitchDocsTest(unittest.TestCase):
         with zipfile.ZipFile(CAPSTONE / "deck/zava-forward.pptx") as archive:
             rels = archive.read("ppt/slides/_rels/slide27.xml.rels").decode()
             page = archive.read("ppt/slides/slide27.xml").decode()
-        for part in (7, 61, 62, 64):
+        for part in (7, 61, 62, 64, 67, 68):
             self.assertRegex(rels, rf'rIdJump[^"]*"[^>]*Target="slide{part}\.xml"')
-        self.assertEqual(4, len(re.findall(r'rIdJump[^"]*"\s+action="ppaction://hlinksldjump"', page)))
+        self.assertEqual(6, len(re.findall(r'rIdJump[^"]*"\s+action="ppaction://hlinksldjump"', page)))
 
     def test_designed_pages_keep_their_baseline_graphics(self) -> None:
         from pptx import Presentation
@@ -687,7 +687,7 @@ class CapstonePitchDocsTest(unittest.TestCase):
             names = [s.attrib["name"] for s in presentation.iter() if s.tag.endswith("}section")]
             self.assertEqual([s["name"] for s in manifest["sections"]], names)
             self.assertEqual(
-                66, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
+                68, len(presentation.findall("p:sldIdLst/p:sldId", namespace))
             )
             self.assertNotIn("QA", [step["code"] for step in manifest["presentation_route"]["steps"]])
             qa_part = slides["QA"]
