@@ -51,6 +51,11 @@ saving. No ratio between rows is computed.
 | Accuracy on Zava checks | Unknown: no held-out comparison of rules against a model exists | Unknown | Unknown |
 | Cost per accepted outcome | Unknown | Unknown | Unknown |
 
+Update 2026-12-06: the owner chose `gpt-6.1-terra` as the demo and pilot
+model. Its GBP list prices and the per-home range are in
+[AI Tokenomics](../../reference/resources/ai-tokenomics.md#terra-luna-and-nano-list-prices-in-gbp-2026-12-06).
+The table above is the earlier dated comparison and is not restated.
+
 The Microsoft Azure OpenAI pricing page was fetched on 2026-11-24 but its
 prices did not render without a browser, so no Azure price is used here. The
 GPT-4.1-mini rate behind the USD 0.44 scenario is a separate, older secondary
