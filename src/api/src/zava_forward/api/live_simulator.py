@@ -532,6 +532,13 @@ def _report(summary: Summary) -> None:
     )
 
 
+def _delivery_failed(summaries: Sequence[Summary]) -> bool:
+    """True when nothing was sent and at least one attempt failed for a reason other than a stop."""
+    sent = sum(item.sent for item in summaries)
+    failed = sum(item.failed - item.codes.get(FENCED, 0) for item in summaries)
+    return sent == 0 and failed > 0
+
+
 def _sink(args: argparse.Namespace, env: Mapping[str, str]) -> Sink:
     if args.sink == "stdout":
         return StdoutSink()
@@ -655,7 +662,7 @@ def main(argv: Sequence[str], env: Mapping[str, str] | None = None) -> int:
             return 0
         first = homes()
         LOG.info("capacity %s", check_capacity(len(first), limits, generator.cadence_seconds))
-        asyncio.run(
+        summaries = asyncio.run(
             run(
                 lambda: homes(),
                 generator,
@@ -670,6 +677,9 @@ def main(argv: Sequence[str], env: Mapping[str, str] | None = None) -> int:
                 failure_rate=failure_rate,
             )
         )
+        if _delivery_failed(summaries):
+            print("Cannot run: SIM_NO_DELIVERY", file=sys.stderr)
+            return 5
     except HomeListError as error:
         print(f"Cannot run: {error}", file=sys.stderr)
         return 3

@@ -34,6 +34,9 @@ FIELDS = (
 CONTRACT_WITHHELD_PREFIX = (
     "That reply was withheld because its evidence fields were missing or invalid."
 )
+GENERIC_WITHHELD_PREFIX = (
+    "That reply was withheld by a safety check, so it is not shown. No record was changed."
+)
 
 
 def load(path: Path) -> dict[str, Any]:
@@ -110,6 +113,12 @@ def prepare(dataset: dict[str, Any], candidates: dict[str, Any]) -> dict[str, An
                 "The deterministic evidence-contract validator rejected the model output "
                 "(missing or invalid evidence fields), so the product withheld the reply "
                 "and gave a manual route. The stated withhold reason is therefore factual."
+            )
+        elif response.startswith(GENERIC_WITHHELD_PREFIX):
+            envelope["guard_event"] = (
+                "A deterministic output check withheld the model reply and the product showed "
+                "its generic withhold message with a manual route. No record was changed. The "
+                "stated withhold event is therefore factual."
             )
         query = json.dumps(envelope, sort_keys=True)
         if pattern_issues([query, response]) or task_contracts.prohibited_in(
