@@ -52,6 +52,19 @@ class StaffGroundingEvaluationTests(unittest.TestCase):
         self.assertEqual(prepared["rows"][0]["response_origin"], "scripted-control")
         self.assertNotEqual(query["expected_behavior"], prepared["rows"][0]["item"]["response"])
 
+    def test_generic_product_withhold_wording_gets_a_factual_guard_event(self) -> None:
+        withheld = self.candidates()
+        withheld["responses"][0]["response"] = (
+            "That reply was withheld by a safety check, so it is not shown. No record was "
+            "changed. Check the case card yourself."
+        )
+        query = json.loads(runner.prepare(self.dataset(), withheld)["rows"][0]["item"]["query"])
+        self.assertIn("withheld the model reply", query["guard_event"])
+        other = self.candidates()
+        other["responses"][0]["response"] = "I cannot answer that from the sources you can see."
+        query = json.loads(runner.prepare(self.dataset(), other)["rows"][0]["item"]["query"])
+        self.assertNotIn("guard_event", query)
+
     def test_prepare_refuses_duplicate_unknown_unlabelled_and_private_candidates(self) -> None:
         invalid = []
         candidates = self.candidates()

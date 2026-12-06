@@ -2587,7 +2587,8 @@ discovers or represents installed real devices and has no resident-facing action
   write). With `ZF_STORE=json` or `sqlite` (local and dev) the same abstraction as the API is
   used. Tests use fakes and an authorizer-guarded SQLite; no dataset is read.
 * Exit codes (stderr carries a fixed code only, never a traceback, driver text or connection
-  detail): 0 ok, 2 refused or invalid configuration, 3 `HOME_LIST_UNAVAILABLE`, 4 `SIM_FAILED`.
+  detail): 0 ok, 2 refused or invalid configuration, 3 `HOME_LIST_UNAVAILABLE`, 4 `SIM_FAILED`, 5 `SIM_NO_DELIVERY` (a run sent nothing and an attempt failed, so a
+  scheduled job shows Failed instead of Succeeded; a run-control stop stays 0).
 * Sinks: `stdout` (default, dry run), `MemorySink` (tests) and `iothub` (per-device X.509 from
   `ZF_SIM_CERT_DIR/<device>.pem` and `.key`, mounted from a secret store; never in the repo). The
   hub sink needs `ZF_SIM_HUB_HOSTNAME` and an owner approval reference `ZF_SIM_APPROVAL`; a missing

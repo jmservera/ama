@@ -700,6 +700,32 @@ class CliTests(unittest.TestCase):
         self.assertIn("build: commit=abc1234def", err.getvalue())
         self.assertNotIn("build:", out.getvalue())
 
+    def test_total_delivery_failure_exits_five_but_a_run_control_stop_does_not(self) -> None:
+        def summary(sent: int, failed: int, codes: dict[str, int]) -> ls.Summary:
+            item = ls.Summary(slot=SLOT, homes=sent + failed)
+            item.sent, item.failed = sent, failed
+            item.codes.update(codes)
+            return item
+
+        self.assertTrue(ls._delivery_failed([summary(0, 3, {"IOT_AUTH": 3})]))
+        self.assertFalse(ls._delivery_failed([summary(0, 3, {ls.FENCED: 3})]))
+        self.assertFalse(ls._delivery_failed([summary(1, 2, {"IOT_AUTH": 2})]))
+        self.assertFalse(ls._delivery_failed([]))
+
+        async def refused(*args: object, **kwargs: object) -> list[ls.Summary]:
+            return [summary(0, 2, {"IOT_AUTH": 2})]
+
+        err = io.StringIO()
+        with (
+            patch.object(ls, "store_home_ids", lambda env=None: HOMES[:2]),
+            patch.object(ls, "run", refused),
+            redirect_stdout(io.StringIO()),
+            patch("sys.stderr", err),
+        ):
+            code = ls.main(["--once"], env={})
+        self.assertEqual(code, 5)
+        self.assertIn("SIM_NO_DELIVERY", err.getvalue())
+
     def test_dry_run_prints_labelled_messages_and_sends_nothing(self) -> None:
         original = ls.store_home_ids
         ls.store_home_ids = lambda env=None: HOMES[:3]
