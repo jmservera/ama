@@ -12,6 +12,7 @@ from itertools import groupby
 from typing import Any, Literal
 
 from zava_forward.core import insights, projection, taskqueues, tokenomics
+from zava_forward.core.doc_controls import is_available_case_document
 from zava_forward.core.list_export import safe_cell
 from zava_forward.core.workflows import MANAGER_ROLES, handoff_view
 
@@ -334,7 +335,19 @@ def dashboard(store: Any, user: dict[str, Any], query: dict[str, list[str]]) -> 
         current = [case for case in cases if not case.get("closed")]
         steps = Counter(STEP.get(case.get("stage"), "Unknown") for case in current)
         teams = Counter(case.get("owner_role") or "Unknown" for case in current)
-        stalled = sum(case.get("days_in_stage", 0) >= insights.LONG_WAIT for case in current)
+        stalled_cases = [
+            case for case in current if case.get("days_in_stage", 0) >= insights.LONG_WAIT
+        ]
+        stalled = len(stalled_cases)
+        stalled_missing = sum(
+            not {"Design", "Consent"}
+            <= {
+                doc.get("kind")
+                for doc in case.get("documents", [])
+                if is_available_case_document(doc)
+            }
+            for case in stalled_cases
+        )
         policy = store.data.get("handoff_policy")
         staff_rows = store.data.get("staff")
         overdue = sum(
@@ -373,6 +386,7 @@ def dashboard(store: Any, user: dict[str, Any], query: dict[str, list[str]]) -> 
             current=dict(
                 open=len(current),
                 stalled=stalled,
+                stalled_missing_design_or_consent=stalled_missing,
                 overdue=overdue,
                 journey=_series(steps, [*JOURNEY, "Unknown"]),
                 teams=_series(teams),

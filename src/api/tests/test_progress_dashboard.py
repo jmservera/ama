@@ -557,6 +557,27 @@ class ProgressDashboard(unittest.TestCase):
             row["version"] = version
         self.assert_persisted_lifecycle(case, None)
 
+    def test_stalled_missing_design_or_consent_counts_only_stalled_open_cases(self) -> None:
+        def kinds(*names: str) -> list[dict[str, Any]]:
+            return [dict(kind=name, name=f"{name}.pdf", generated=True) for name in names]
+
+        for case_id, days, names in (
+            ("ZF-2", 70, ("EPC", "Design")),
+            ("ZF-1", 70, ("Design", "Consent")),
+        ):
+            with self.store.lock:
+                case = self.store.cases[case_id]
+                case["days_in_stage"] = days
+                case["documents"] = kinds(*names)
+                self.store.save()
+        current = self.report()["current"]
+        self.assertEqual(current["stalled"], 1)
+        self.assertEqual(current["stalled_missing_design_or_consent"], 1)
+        with self.store.lock:
+            self.store.cases["ZF-2"]["documents"] = kinds("Design", "Consent")
+            self.store.save()
+        self.assertEqual(self.report()["current"]["stalled_missing_design_or_consent"], 0)
+
     def test_exact_daily_weekly_backlog_and_episode_percentiles(self) -> None:
         report = self.report(start="2026-09-28", end="2026-10-07")
         self.assertEqual(
