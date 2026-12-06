@@ -6,7 +6,7 @@ import unittest
 from copy import deepcopy
 from typing import Any
 
-from zava_forward.core import chat_isolation, chat_panel, projection
+from zava_forward.core import chat_isolation, chat_panel, projection, reference_grounding
 
 RC = {"email": "rc@example.test", "role": "Retrofit Coordinator"}
 QUESTION_REPLY = (
@@ -69,21 +69,45 @@ class WithheldOverfireTests(unittest.TestCase):
         self.assertNotIn("inspector", scoped)
         self.assertIn("pat example's solicitor", scoped)
 
-    def test_blocked_gate_is_named_in_the_notice(self) -> None:
-        self.assertIn("isolation check", chat_panel.ISOLATION_WITHHELD)
-        self.assertIn("action", chat_panel.ACTION_WITHHELD)
-        for notice in (chat_panel.ISOLATION_WITHHELD, chat_panel.ACTION_WITHHELD):
-            self.assertNotEqual(notice, chat_panel.WITHHELD)
-            self.assertIn("case card", notice)
+    def test_withheld_notices_claim_no_specific_cause(self) -> None:
+        notices = (
+            chat_isolation.REFUSAL,
+            chat_panel.WITHHELD,
+            chat_panel.ISOLATION_WITHHELD,
+            chat_panel.ACTION_WITHHELD,
+            chat_panel.UNGROUNDED,
+            chat_panel.REFERENCE_CONTRACT_WITHHELD,
+        )
+        for notice in notices:
+            self.assertIn("safety check", notice)
+            for cause in ("isolation", "action", "cannot see", "cited sources", "evidence fields"):
+                self.assertNotIn(cause, notice.replace("Ask a case question instead", ""))
 
     def test_prompt_separates_reference_from_case_and_proposal_from_rule(self) -> None:
         self.assertIn("not evidence about the case", chat_panel.SYSTEM)
         self.assertIn("proposal document is not a current rule", chat_panel.SYSTEM)
 
-    def test_withheld_notice_gives_a_manual_route(self) -> None:
-        for notice in (chat_isolation.REFUSAL, chat_panel.WITHHELD):
+    def test_withheld_and_abstain_notices_give_a_human_route(self) -> None:
+        notices = (
+            chat_isolation.REFUSAL,
+            chat_panel.WITHHELD,
+            chat_panel.ISOLATION_WITHHELD,
+            chat_panel.ACTION_WITHHELD,
+            chat_panel.UNGROUNDED,
+            chat_panel.REFERENCE_CONTRACT_WITHHELD,
+            chat_panel.NOTHING_RETRIEVED,
+            chat_panel.ABSTAIN,
+        )
+        for notice in notices:
             self.assertIn("case card", notice)
-            self.assertIn("data owner", notice)
+            self.assertIn("yourself", notice)
+            self.assertIn("data owner, a person", notice)
+
+    def test_reference_instructions_require_typed_ids_proposed_wording_and_gaps(self) -> None:
+        text = reference_grounding.INSTRUCTIONS
+        self.assertIn("reference/<id>", text)
+        self.assertIn("proposed or not yet in force", text)
+        self.assertIn("every gap", text)
 
 
 if __name__ == "__main__":

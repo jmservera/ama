@@ -987,6 +987,19 @@ class ReferenceGroundingTests(unittest.TestCase):
                 else:
                     self.assertIn(gap, reply["reply"])
 
+    def test_legacy_reply_discloses_reference_gaps_and_the_status_citation(self) -> None:
+        bundle = self.f.references("general", "synthetic safety")
+        bundle["gaps"] = ["Missing synthetic evidence."]
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        reply = ChatPanel(
+            self.f.iso,
+            lambda *_: json.dumps(dict(answer=QUOTE, citations=[f"reference/{PID}"])),
+            references=lambda *_: bundle,
+        ).ask(self.f.user, tid, "Explain synthetic safety context.", skill=None)
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertIn("Missing reference evidence: Missing synthetic evidence.", reply["reply"])
+        self.assertIn("reference/status", [c["id"] for c in reply["citations"]])
+
     def test_legacy_reference_and_reference_free_replies_remain_unchanged(self) -> None:
         for skill, references, case_id, cite in (
             (None, self.f.references, "ZF-1", f"reference/{PID}"),

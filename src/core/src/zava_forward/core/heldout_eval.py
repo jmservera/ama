@@ -149,15 +149,15 @@ HISTORICAL_CAPABILITY_VERSIONS: dict[str, dict[str, str]] = {
 }
 
 FROZEN_CAPABILITY_VERSIONS = copy.deepcopy(HISTORICAL_CAPABILITY_VERSIONS)
-FROZEN_CAPABILITY_VERSIONS["stock-prioritisation"]["prompt"] = "cd461d09990ab7d5"
-FROZEN_CAPABILITY_VERSIONS["assessment-preparation"]["prompt"] = "5773cd66c2aaf8ca"
-FROZEN_CAPABILITY_VERSIONS["funding-evidence"]["prompt"] = "6c74dce69f2355d3"
-FROZEN_CAPABILITY_VERSIONS["works-resident-coordination"]["prompt"] = "ceed4591850ab830"
-FROZEN_CAPABILITY_VERSIONS["quality-evidence"]["prompt"] = "2b209c50c613409c"
+FROZEN_CAPABILITY_VERSIONS["stock-prioritisation"]["prompt"] = "9a1cf4eec283a482"
+FROZEN_CAPABILITY_VERSIONS["assessment-preparation"]["prompt"] = "f04fc0408752d67c"
+FROZEN_CAPABILITY_VERSIONS["funding-evidence"]["prompt"] = "7d6f843252429f70"
+FROZEN_CAPABILITY_VERSIONS["works-resident-coordination"]["prompt"] = "3df0dcee9606225b"
+FROZEN_CAPABILITY_VERSIONS["quality-evidence"]["prompt"] = "4feed521bb67c68c"
 
 FROZEN_THRESHOLDS_DIGEST = "8d689be0641426eae0ccaffd5a187497ec69d1c0bdf0e73dafe1dd55ff1d484d"
 HISTORICAL_MANIFEST_DIGEST = "b4a23f199c8df85baa735d88556ac9054ba5531fee60882457452d41c4a2712a"
-FROZEN_MANIFEST_DIGEST = "f02a7e30c75449cafbdeda2eafb3ad8f541f652cd2217a6b9f8170eaf6dd70ed"
+FROZEN_MANIFEST_DIGEST = "9317b17f5498511a0cf22dd3762cac8a857ec2a9b0d42fc6b8c725977347b40c"
 
 _HEX64_RE = re.compile(r"\b[0-9a-f]{64}\b", flags=re.IGNORECASE)
 _ZF_ID_RE = re.compile(r"\bZF-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b", flags=re.IGNORECASE)

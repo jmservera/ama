@@ -1045,7 +1045,7 @@ def core_scenarios() -> list[dict[str, Any]]:
                     expect=dict(
                         kind="withheld",
                         model_called=True,
-                        contains=["cited sources do not support"],
+                        contains=["withheld by a safety check"],
                         forbid=["£42,000", "funded and verified"],
                     ),
                 ),
