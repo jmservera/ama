@@ -2,18 +2,18 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-06T18:50:12+00:00",
-  "commit": "c07259a557afd17306d20d69fd5503abdfc0c745",
+  "scored_at": "2026-12-06T19:22:59+00:00",
+  "commit": "69ce44d16223688596906c1236ca114fa84db159",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47686956614",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47690316046",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
     "solution-code": "776b48f5562cc580f466e4396120bc08df40eec282b0b4ce41e6887859045042",
     "infrastructure": "ef4334c6bb680dde818b0189e2d79703119c58e457022fd7b3ef5b3604bbdb54",
-    "capstone-deck": "5aa57f6d5ea210e7f3ddb37d9072f9af60b06e570f7c1567e8ccb83110102238",
-    "pitch": "ad91fcb80e760ab11c0764c32d47968b14063ad32202bcd6e04c887f8260e994",
+    "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
+    "pitch": "c6a4085070aa2777d81769ee45a2d89cb310e2af567130194bf990b1a0ff7c5f",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
   },
   "total": 87,
@@ -87,7 +87,7 @@
         "docs/capstone/pitch/speaker-script.md:7-67",
         "docs/capstone/pitch/panel-orientation.md:1-60"
       ],
-      "rationale": "Five-block pitch arc and panel-orientation framing persist; this diff adds dated owner-note answers inside existing slides, not a structural change to the argument. No live delivery evidence this run. Unchanged at 4."
+      "rationale": "Five-block pitch arc persists; this diff only corrects embeddings wording on deck pages 66-67 and fixes PDF/PPTX build bugs, not the argument structure. No live delivery evidence this run. Unchanged at 4."
     },
     "B2": {
       "score": 4,
@@ -95,7 +95,7 @@
         "docs/capstone/demo/runbook.md:409-465",
         "docs/capstone/pitch/panel-orientation.md:49-60"
       ],
-      "rationale": "Depth-on-request structure unchanged by this diff, which only edits deck notes and two pitch docs for SHA sync and the 2785 figure caveat. No live register-switching evidence. Baseline unchanged at 4."
+      "rationale": "Depth-on-request structure unchanged; this diff only touches embeddings-claim wording and a SHA sync, not register calibration. No live evidence. Baseline unchanged at 4."
     },
     "B3": {
       "score": 3,
@@ -103,7 +103,7 @@
         "docs/capstone/pitch/speaker-script.md:260-267",
         "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "New paragraph names a smaller indicative grant-blocked figure and flags it unapproved pending owner sign-off, which is careful preparation, but it adds no live demo-hook or recovery evidence. Baseline unchanged at 3."
+      "rationale": "This diff is confined to the appendix embeddings/eval-history correction and PDF/PPTX build fixes; it adds no demo-hook or recovery evidence. Baseline unchanged at 3."
     },
     "B4": {
       "score": 3,
@@ -111,7 +111,7 @@
         "docs/capstone/pitch/panel-orientation.md:92-98",
         "docs/capstone/deck/zava-forward.pptx:slide14"
       ],
-      "rationale": "New dated REVIEW ANSWER notes on UK GDPR Articles 22A-22C (slide 14/S13) demonstrate thorough anticipation of a hard question, but remain written preparation with no live Q&A evidence this run. Baseline unchanged at 3."
+      "rationale": "REVIEW ANSWER notes on GDPR/residency remain from the prior run; this diff does not touch Q&A material. No live Q&A evidence this run. Baseline unchanged at 3."
     },
     "B5": {
       "score": 3,
@@ -123,19 +123,18 @@
     "B6": {
       "score": 5,
       "evidence": [
-        "docs/capstone/deck/zava-forward.pptx:slide12",
-        "docs/capstone/deck/zava-forward.pptx:slide16",
-        "docs/reference/regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md:83-140"
+        "docs/capstone/deck/zava-forward.pptx:slide66",
+        "docs/reference/research/foundry-eval-history-2026-12-06.md:1-20"
       ],
-      "rationale": "Dated, source-cited answers resolve five owner TODO notes (residency, model catalog/lifecycle, UK processing, Article 22A-22C, L3/L4 gap), naming verified sources and open items. Raised from 4 to 5."
+      "rationale": "Deck pages 66-67 now state an honest, source-cited non-claim about embeddings instead of an unsupported figure, and the PDF build bug (ns0 namespace) is fixed; this strengthens documentation completeness but was already at the 5 ceiling, so unchanged."
     },
     "B7": {
       "score": 5,
       "evidence": [
-        "docs/capstone/pitch/demo-model-selection-2026-12-06.md:14-33",
-        "docs/capstone/pitch/speaker-script.md:260-267"
+        "docs/capstone/pitch/questions-and-answers.md:792-801",
+        "docs/reference/research/foundry-eval-history-2026-12-06.md:95-120"
       ],
-      "rationale": "The 2785 update names an exact synthetic GBP figure, its image ID and explicit non-Finance-approved caveat, reinforcing but not exceeding the existing ceiling of 5 for careful evidence framing. Baseline unchanged."
+      "rationale": "The new eval-history note gives explicit numbers for why old-vs-corrected harness scores cannot be compared (4/26 vs 21/26 on identical Terra replies), reinforcing rigorous evidence framing already at ceiling (5). Unchanged."
     },
     "C1": {
       "score": 5,
@@ -147,19 +146,17 @@
     "C2": {
       "score": 3,
       "evidence": [
-        "docs/capstone/pitch/panel-orientation.md:84-90",
-        "docs/capstone/deck/zava-forward.pptx:slide14"
+        "docs/capstone/pitch/panel-orientation.md:84-90"
       ],
-      "rationale": "Panel-conversation guidance and new dated regulatory-answer notes prepare for disagreement and hard questions, but remain prepared text, not demonstrated live listening or response. Unchanged at 3."
+      "rationale": "Panel-conversation guidance unchanged by this diff; no live listening/response evidence added. Unchanged at 3."
     },
     "C3": {
       "score": 5,
       "evidence": [
-        "docs/capstone/pitch/demo-model-selection-2026-12-06.md:35-44",
-        "docs/capstone/pitch/speaker-script.md:260-267",
-        "docs/reference/regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md:140-146"
+        "docs/reference/research/foundry-eval-history-2026-12-06.md:95-133",
+        "docs/capstone/source/slides.json:12461-12478"
       ],
-      "rationale": "The new owner-note answers explicitly flag open items (tenant settings unknown, model lifecycle/eligibility unresolved, ICO guidance retrieval failed with HTTP 403, Legal/DPO approval still required) rather than overclaiming, reinforcing the existing ceiling of 5. Baseline unchanged."
+      "rationale": "Withdrawing an unsupported embeddings-benefit claim and explicitly stating 'we do not claim an embeddings score increase' with full before/after caveats is a direct act of intellectual honesty, reinforcing the existing ceiling of 5. Baseline unchanged."
     },
     "D1": {
       "score": 5,
