@@ -2,7 +2,7 @@
   "source_as_of": "2026-12-06",
   "status": "local-package-and-native-pdf-verified",
   "revision": "Owner PowerPoint annotations imported, TODOs and open questions answered with dated qualifications, and matching deliveries regenerated.",
-  "status_limit": "Prepared, not rehearsed or human-accepted. Native PDF and all internal jump destinations checked. No visible slide/media change; tenant residency, model eligibility, live reviewer evidence and Legal/DPO approval remain open. The PDF and native_render block describe the earlier 66-page PowerPoint render and were not regenerated for the 6 December pages 66 and 67 (Linux build and Verify only).",
+  "status_limit": "Prepared, not rehearsed or human-accepted. The PDF is a LibreOffice Linux preview of the 68-page candidate with restored slide jumps, not a native PowerPoint export; the earlier native 66-page render is kept under prior_native_render. Internal jump destinations checked; native PowerPoint and assistive-technology acceptance not performed. No visible slide/media change except pages 66 and 67 added on 6 December. Tenant residency, model eligibility, live reviewer evidence and Legal/DPO approval remain open.",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
@@ -533,12 +533,12 @@
       43
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "53141d6bf2a6f87523a924a3a8cb492ddb0e792eb149a2f415e6e6e3e90e4a7f",
+    "candidate_sha256": "405ba4dc9123c92bd112ecd37b451cb1dac56d78070e043fb31306ff8e317baf",
     "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "b7dfdeaf3f780c72be095f256b26b0cdddb5c9cc6bf0953f29ccd92e64e7497f",
+    "manifest_sha256": "c9ab9dc35bc081ecc30d4cd54c26baae25745c311d2978ba079d75069062a1d2",
     "asset_catalog_sha256": "1597ad43c645a7dbab14a29e7115ada07792e465a79e29933905809398244241",
-    "builder_sha256": "ef8c9b07f10bb9a242f2bb4d1444b128c4ecf5821be1e556628871d8cfcd248b",
+    "builder_sha256": "577fcdc174d737f382ad0a3d92386068a2c685c68461c53b9edecd32813d9678",
     "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
   },
   "source_verification": {
@@ -546,651 +546,30 @@
     "azure_cost_model_sha256": "19ebc53e0aa093f72d6b15b740de0c03c865058e9e81ab7fd0bafcf0912e6b05"
   },
   "native_render": {
-    "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
-    "pages": 66,
-    "candidate_sha256": "4dda0f22e2eee30f52df3ab86aa6f116431eae93976888c889e8d0532ba4acdf",
-    "pdf_sha256": "dd4d1104c3e8a5e2695378446f0331e21b77803be304fd6c8d935c0994bd1a0f",
-    "initial_open_presentations": 0,
-    "measured_pages": [
-      11,
-      12,
-      13,
-      14,
-      16
-    ],
-    "bounds": [
-      {
-        "slide": 11,
-        "name": "Eyebrow",
-        "text": "ACT 3 / THE PRODUCT",
-        "bound_height": 14.075039,
-        "available_height": 18.000000953674316,
-        "bound_width": 134.75,
-        "available_width": 858.9599857330322
-      },
-      {
-        "slide": 11,
-        "name": "Slide title",
-        "text": "A resident's journey: less friction, more choice.",
-        "bound_height": 35.17504,
-        "available_height": 44.640000343322754,
-        "bound_width": 682.885,
-        "available_width": 858.9599857330322
-      },
-      {
-        "slide": 11,
-        "name": "Footer sources",
-        "text": "Sources: resident journey atlas and DT Coach source-linked map. Editable Excalidraw + text equivalent retained.",
-        "bound_height": 14.075039,
-        "available_height": 14.40000057220459,
-        "bound_width": 646.12506,
-        "available_width": 684.0000247955322
-      },
-      {
-        "slide": 11,
-        "name": "Footer navigation",
-        "text": "\r ",
-        "bound_height": 22.8,
-        "available_height": 14.40000057220459,
-        "bound_width": 4.3750396,
-        "available_width": 143.9999942779541
-      },
-      {
-        "slide": 11,
-        "name": "Story-11-hypothesis-status",
-        "text": "Desk-research hypotheses; direct resident validation pending.",
-        "bound_height": 17.59,
-        "available_height": 20.160000324249268,
-        "bound_width": 448.25,
-        "available_width": 870.4799852371216
-      },
-      {
-        "slide": 11,
-        "name": "Story-11-journey-boundaries",
-        "text": "Phone, letter and assisted visits stay. QA stays independent. Urgent safety goes straight to people.",
-        "bound_height": 15.245039,
-        "available_height": 16.55999994277954,
-        "bound_width": 617.43,
-        "available_width": 847.4400072097778
-      },
-      {
-        "slide": 12,
-        "name": "Slide title",
-        "text": "One case service connects people, evidence and advice.",
-        "bound_height": 35.17504,
-        "available_height": 36.000000953674316,
-        "bound_width": 815.0,
-        "available_width": 859.1976566314697
-      },
-      {
-        "slide": 12,
-        "name": "Footer sources",
-        "text": "Conceptual source-backed view, 8 Nov 2026. Dashed paths require separate acceptance; not a live inventory.",
-        "bound_height": 14.075039,
-        "available_height": 14.40000057220459,
-        "bound_width": 624.54,
-        "available_width": 684.0000247955322
-      },
-      {
-        "slide": 12,
-        "name": "Footer navigation",
-        "text": "\r ",
-        "bound_height": 22.8,
-        "available_height": 14.40000057220459,
-        "bound_width": 4.3750396,
-        "available_width": 153.60000038146973
-      },
-      {
-        "slide": 13,
-        "name": "Slide title",
-        "text": "UK processing is the target. Proof comes before release.",
-        "bound_height": 35.17504,
-        "available_height": 36.000000953674316,
-        "bound_width": 816.62506,
-        "available_width": 859.1976566314697
-      },
-      {
-        "slide": 14,
-        "name": "Eyebrow",
-        "text": "ACT 3 · THE PRODUCT\r ",
-        "bound_height": 15.6,
-        "available_height": 18.000000953674316,
-        "bound_width": 165.37505,
-        "available_width": 777.6000003814697
-      },
-      {
-        "slide": 14,
-        "name": "Slide title",
-        "text": "Five bounded agents prepare the next action",
-        "bound_height": 32.83504,
-        "available_height": 44.640000343322754,
-        "bound_width": 604.62506,
-        "available_width": 858.9599857330322
-      },
-      {
-        "slide": 14,
-        "name": "Footer sources",
-        "text": "Moves: owned-action time, rework and grant evidence completeness. People keep decision authority.",
-        "bound_height": 14.075039,
-        "available_height": 14.40000057220459,
-        "bound_width": 581.61,
-        "available_width": 858.9599857330322
-      },
-      {
-        "slide": 14,
-        "name": "Footer navigation",
-        "text": "\r ",
-        "bound_height": 22.8,
-        "available_height": 14.40000057220459,
-        "bound_width": 4.3750396,
-        "available_width": 153.60000038146973
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-sources-heading",
-        "text": "INFORMATION SOURCES",
-        "bound_height": 14.075039,
-        "available_height": 20.160000324249268,
-        "bound_width": 149.86,
-        "available_width": 184.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-title-0",
-        "text": "Law store",
-        "bound_height": 16.41504,
-        "available_height": 20.160000324249268,
-        "bound_width": 69.0,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-body-0",
-        "text": "16 sources, 1,313 provisions",
-        "bound_height": 14.075039,
-        "available_height": 18.71999979019165,
-        "bound_width": 155.62505,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-title-1",
-        "text": "Case information",
-        "bound_height": 16.41504,
-        "available_height": 20.160000324249268,
-        "bound_width": 117.87504,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-body-1",
-        "text": "SQL, role-scoped",
-        "bound_height": 14.075039,
-        "available_height": 18.71999979019165,
-        "bound_width": 96.5,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-title-2",
-        "text": "Documents",
-        "bound_height": 16.41504,
-        "available_height": 20.160000324249268,
-        "bound_width": 79.87504,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-body-2",
-        "text": "Blob uploads",
-        "bound_height": 14.075039,
-        "available_height": 18.71999979019165,
-        "bound_width": 72.37504,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-title-3",
-        "text": "Decision model",
-        "bound_height": 16.41504,
-        "available_height": 20.160000324249268,
-        "bound_width": 107.0,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-body-3",
-        "text": "Microsoft Decision 1.1",
-        "bound_height": 14.075039,
-        "available_height": 18.71999979019165,
-        "bound_width": 121.12504,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-title-4",
-        "text": "Telemetry",
-        "bound_height": 16.41504,
-        "available_height": 20.160000324249268,
-        "bound_width": 68.83504,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-source-body-4",
-        "text": "Spans to Foundry",
-        "bound_height": 14.075039,
-        "available_height": 18.71999979019165,
-        "bound_width": 97.87504,
-        "available_width": 169.9200029373169
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-channels",
-        "text": "Employee + resident assistants  |  chosen skill or keyword routing",
-        "bound_height": 18.76,
-        "available_height": 23.03999948501587,
-        "bound_width": 507.0,
-        "available_width": 632.8800096511841
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-specialists-heading",
-        "text": "Selected specialist (a General agent is the fallback)",
-        "bound_height": 14.075039,
-        "available_height": 18.71999979019165,
-        "bound_width": 294.75,
-        "available_width": 654.4799852371216
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-agent-label-0",
-        "text": "Stock\rprioritisation",
-        "bound_height": 29.19504,
-        "available_height": 38.87999963760376,
-        "bound_width": 76.87496,
-        "available_width": 112.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-helper-label-0",
-        "text": "Priority\rsuggestion",
-        "bound_height": 29.19504,
-        "available_height": 56.159998416900635,
-        "bound_width": 61.12504,
-        "available_width": 112.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-agent-label-1",
-        "text": "Assessment\rpreparation",
-        "bound_height": 29.19504,
-        "available_height": 38.87999963760376,
-        "bound_width": 73.75,
-        "available_width": 112.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-helper-label-1",
-        "text": "Read with AI +\rCheck Documents\rfor Gaps",
-        "bound_height": 44.31504,
-        "available_height": 56.159998416900635,
-        "bound_width": 101.12504,
-        "available_width": 112.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-agent-label-2",
-        "text": "Funding\revidence",
-        "bound_height": 29.19504,
-        "available_height": 38.87999963760376,
-        "bound_width": 54.62504,
-        "available_width": 112.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-helper-label-2",
-        "text": "Draft\rapplication",
-        "bound_height": 29.19504,
-        "available_height": 56.159998416900635,
-        "bound_width": 60.37496,
-        "available_width": 112.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-agent-label-3",
-        "text": "Works and resident\rcoordination",
-        "bound_height": 29.19504,
-        "available_height": 38.87999963760376,
-        "bound_width": 114.53504,
-        "available_width": 118.07999897003174
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-helper-label-3",
-        "text": "Briefing, message,\rsummary",
-        "bound_height": 29.19504,
-        "available_height": 56.159998416900635,
-        "bound_width": 102.5,
-        "available_width": 112.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-agent-label-4",
-        "text": "Quality\revidence",
-        "bound_height": 29.19504,
-        "available_height": 38.87999963760376,
-        "bound_width": 54.62504,
-        "available_width": 112.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-helper-label-4",
-        "text": "Quality evidence\rsuggestion",
-        "bound_height": 29.19504,
-        "available_height": 56.159998416900635,
-        "bound_width": 91.75,
-        "available_width": 112.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-helpers-heading",
-        "text": "TASK HELPERS (subagents), grouped under the nearest specialist",
-        "bound_height": 14.075039,
-        "available_height": 17.279999256134033,
-        "bound_width": 383.36,
-        "available_width": 654.4799852371216
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-grounding-title",
-        "text": "LAW STORE GROUNDING",
-        "bound_height": 15.245039,
-        "available_height": 17.279999256134033,
-        "bound_width": 165.17503,
-        "available_width": 632.8800096511841
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-grounding-body",
-        "text": "Specialists and Employee chat cite up to 3 official provisions; the citation opens the saved document.",
-        "bound_height": 14.075039,
-        "available_height": 17.279999256134033,
-        "bound_width": 537.41,
-        "available_width": 632.8800096511841
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-engine-title-0",
-        "text": "RULES / no model call",
-        "bound_height": 15.245039,
-        "available_height": 20.160000324249268,
-        "bound_width": 141.87505,
-        "available_width": 166.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-engine-body-0",
-        "text": "Ranking, known checks",
-        "bound_height": 14.075039,
-        "available_height": 18.71999979019165,
-        "bound_width": 129.0,
-        "available_width": 166.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-engine-title-1",
-        "text": "DECISION 1.1 / typed probability",
-        "bound_height": 15.245039,
-        "available_height": 20.160000324249268,
-        "bound_width": 204.25,
-        "available_width": 238.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-engine-body-1",
-        "text": "Gap check; can abstain",
-        "bound_height": 14.075039,
-        "available_height": 18.71999979019165,
-        "bound_width": 128.5,
-        "available_width": 238.31999683380127
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-engine-title-2",
-        "text": "STANDARD LLM / language",
-        "bound_height": 15.245039,
-        "available_height": 20.160000324249268,
-        "bound_width": 174.28503,
-        "available_width": 198.7200059890747
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-engine-body-2",
-        "text": "Read, explain, draft",
-        "bound_height": 14.075039,
-        "available_height": 18.71999979019165,
-        "bound_width": 107.12504,
-        "available_width": 198.7200059890747
-      },
-      {
-        "slide": 14,
-        "name": "Story-14-authority",
-        "text": "One case authority: permissions, source checks, finite calls and human decisions.",
-        "bound_height": 17.59,
-        "available_height": 20.160000324249268,
-        "bound_width": 592.12506,
-        "available_width": 841.6799974441528
-      },
-      {
-        "slide": 16,
-        "name": "Eyebrow",
-        "text": "ACT 3 · THE PRODUCT\r ",
-        "bound_height": 15.6,
-        "available_height": 18.000000953674316,
-        "bound_width": 165.37505,
-        "available_width": 777.6000003814697
-      },
-      {
-        "slide": 16,
-        "name": "Slide title",
-        "text": "Autonomy is earned through task-specific evidence",
-        "bound_height": 35.17504,
-        "available_height": 44.640000343322754,
-        "bound_width": 745.12506,
-        "available_width": 858.9599857330322
-      },
-      {
-        "slide": 16,
-        "name": "Footer sources",
-        "text": "Task scope and live proof remain distinct. Measure rework and reviewer effort.",
-        "bound_height": 14.075039,
-        "available_height": 14.40000057220459,
-        "bound_width": 450.61,
-        "available_width": 684.0000247955322
-      },
-      {
-        "slide": 16,
-        "name": "Footer navigation",
-        "text": "\r ",
-        "bound_height": 22.8,
-        "available_height": 14.40000057220459,
-        "bound_width": 4.3750396,
-        "available_width": 153.60000038146973
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-0-title",
-        "text": "Stock",
-        "bound_height": 21.11,
-        "available_height": 23.760000705718994,
-        "bound_width": 54.0,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-0-detail",
-        "text": "Brief L2 -> now L2\rNext: validate policy",
-        "bound_height": 36.49,
-        "available_height": 44.64000177383423,
-        "bound_width": 137.75,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-1-title",
-        "text": "Assessment",
-        "bound_height": 21.11,
-        "available_height": 23.760000705718994,
-        "bound_width": 111.0,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-1-detail",
-        "text": "Brief L3 -> now L2\rNext: reviewer sign-off",
-        "bound_height": 36.49,
-        "available_height": 44.64000177383423,
-        "bound_width": 153.23,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-2-title",
-        "text": "Funding",
-        "bound_height": 21.11,
-        "available_height": 23.760000705718994,
-        "bound_width": 76.0,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-2-detail",
-        "text": "Brief L3 -> now L2\rNext: Finance controls",
-        "bound_height": 36.49,
-        "available_height": 44.64000177383423,
-        "bound_width": 153.5,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-3-title",
-        "text": "Coordination",
-        "bound_height": 21.11,
-        "available_height": 23.760000705718994,
-        "bound_width": 117.0,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-3-detail",
-        "text": "Brief L3 -> now L2\rNext: resident choice",
-        "bound_height": 36.49,
-        "available_height": 44.64000177383423,
-        "bound_width": 144.37505,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-4-title",
-        "text": "Quality",
-        "bound_height": 21.11,
-        "available_height": 23.760000705718994,
-        "bound_width": 66.0,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-assist-4-detail",
-        "text": "Brief L4 flags (source)\rlive proof open",
-        "bound_height": 36.49,
-        "available_height": 44.64000177383423,
-        "bound_width": 151.0,
-        "available_width": 171.79196643829346
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-authority-0-title",
-        "text": "RULES ENFORCE",
-        "bound_height": 16.41504,
-        "available_height": 17.279999256134033,
-        "bound_width": 123.75,
-        "available_width": 249.8400011062622
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-authority-0-body",
-        "text": "Ranking, arithmetic,\rexplicit state-flow gates",
-        "bound_height": 38.92,
-        "available_height": 40.319998264312744,
-        "bound_width": 169.87505,
-        "available_width": 249.8400011062622
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-authority-1-title",
-        "text": "NAMED HUMAN REVIEW",
-        "bound_height": 16.41504,
-        "available_height": 17.279999256134033,
-        "bound_width": 170.5,
-        "available_width": 249.8400011062622
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-authority-1-body",
-        "text": "Evidence review + correction\rDecision owner + reason",
-        "bound_height": 38.92,
-        "available_height": 40.319998264312744,
-        "bound_width": 209.37505,
-        "available_width": 249.8400011062622
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-authority-2-title",
-        "text": "GENERATIVE AI DRAFTS",
-        "bound_height": 16.41504,
-        "available_height": 17.279999256134033,
-        "bound_width": 171.94,
-        "available_width": 249.8400011062622
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-authority-2-body",
-        "text": "Cited provisions + Foundry\rreview before use",
-        "bound_height": 38.92,
-        "available_height": 40.319998264312744,
-        "bound_width": 195.12505,
-        "available_width": 249.8400011062622
-      },
-      {
-        "slide": 16,
-        "name": "Story-16-people-decide",
-        "text": "PEOPLE DECIDE  |  Consent. Technical sign-off. Finance approval. Independent quality acceptance.",
-        "bound_height": 17.59,
-        "available_height": 24.480000019073486,
-        "bound_width": 713.01,
-        "available_width": 838.7999925613403
-      }
-    ],
+    "renderer": "LibreOffice 24.2 through tools/capstone/render_preview.py (Linux preview; not native PowerPoint)",
+    "pages": 68,
+    "candidate_sha256": "405ba4dc9123c92bd112ecd37b451cb1dac56d78070e043fb31306ff8e317baf",
+    "pdf_sha256": "2b9f0d75cabca52bac86eb34bf82290252d56a2e9e1081e46d9d893852f74aa5",
+    "navigation": {
+      "slides": 68,
+      "fixed_slide_jumps": 128,
+      "all_destinations_and_hit_regions_verified": true,
+      "unambiguous_hit_regions": true
+    },
+    "rendered_images": 68,
     "human_acceptance": false,
-    "internal_pdf_jumps": 122,
-    "all_pdf_jump_destinations_match_pptx": true,
-    "all_pdf_jump_hit_regions_intersect_expected_shapes": true,
-    "new_or_revised_text_fit_flags_on_changed_pages": 0,
-    "visible_slide_and_media_changes": 0,
-    "inherited_text_bound_warnings_on_measured_pages": 4,
-    "scope": "Note-only revision: all slide/media bytes match the committed delivery. Native exports of the five annotated pages and six contact sheets covering all 66 pages inspected. Text-bound warnings concern unchanged shapes; no projector, keyboard, screen-reader or accessibility acceptance."
+    "scope": "All 68 slides rendered; pages 34 and 66 to 68 inspected as images. Text-fit and bounds are not native PowerPoint metrics."
   },
   "pdf_delivery": {
-    "pdf_sha256": "dd4d1104c3e8a5e2695378446f0331e21b77803be304fd6c8d935c0994bd1a0f",
-    "pdf_bytes": 6042864,
-    "method": "Native PowerPoint PDF export of the same verified candidate; no post-processing.",
-    "verification": "66 nonempty pages; all 122 internal jump destinations and their hit-region intersections match the candidate."
+    "pdf_sha256": "2b9f0d75cabca52bac86eb34bf82290252d56a2e9e1081e46d9d893852f74aa5",
+    "pdf_bytes": 4452222,
+    "method": "LibreOffice Linux preview of the verified candidate; slide jumps restored from the PPTX.",
+    "verification": "68 pages; all 128 fixed slide-jump destinations and hit regions match the candidate."
   },
   "pitch": {
     "runbook_sha256": "a2c9f6366a9bc40bc39a273108d790d9023133c79a4918d03c5a964b016d236a",
-    "script_sha256": "f69764f97ac6dfcd12caed4ec9331e9708db85256a6701f2e1c0fdd1c0b67a45",
-    "question_bank_sha256": "5e88106da7436ce6b4fd3156ed28c1fc97fcfa8dd17ce72c98eed9f5be23251e",
+    "script_sha256": "efd9867b698dbfa74bad3f47d0c9229ad8ab9d9dfbf18420df46f16331d27f92",
+    "question_bank_sha256": "a69570a242d5280d89d1c23487dca8c0452e01af6ad16aedd39c5cad093cc23c",
     "route_name": "Pitch",
     "physical_pages": [
       1,
@@ -2039,6 +1418,642 @@
       "inherited_text_fit_flags_on_measured_pages": 11,
       "human_acceptance": false,
       "scope": "PDF text extraction and link comparison, plus native measurements of changed slides. No projector, accessibility or live-demo acceptance."
+    },
+    {
+      "renderer": "Microsoft PowerPoint 16.0 COM; direct commands",
+      "pages": 66,
+      "candidate_sha256": "4dda0f22e2eee30f52df3ab86aa6f116431eae93976888c889e8d0532ba4acdf",
+      "pdf_sha256": "dd4d1104c3e8a5e2695378446f0331e21b77803be304fd6c8d935c0994bd1a0f",
+      "initial_open_presentations": 0,
+      "measured_pages": [
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "bounds": [
+        {
+          "slide": 11,
+          "name": "Eyebrow",
+          "text": "ACT 3 / THE PRODUCT",
+          "bound_height": 14.075039,
+          "available_height": 18.000000953674316,
+          "bound_width": 134.75,
+          "available_width": 858.9599857330322
+        },
+        {
+          "slide": 11,
+          "name": "Slide title",
+          "text": "A resident's journey: less friction, more choice.",
+          "bound_height": 35.17504,
+          "available_height": 44.640000343322754,
+          "bound_width": 682.885,
+          "available_width": 858.9599857330322
+        },
+        {
+          "slide": 11,
+          "name": "Footer sources",
+          "text": "Sources: resident journey atlas and DT Coach source-linked map. Editable Excalidraw + text equivalent retained.",
+          "bound_height": 14.075039,
+          "available_height": 14.40000057220459,
+          "bound_width": 646.12506,
+          "available_width": 684.0000247955322
+        },
+        {
+          "slide": 11,
+          "name": "Footer navigation",
+          "text": "\r ",
+          "bound_height": 22.8,
+          "available_height": 14.40000057220459,
+          "bound_width": 4.3750396,
+          "available_width": 143.9999942779541
+        },
+        {
+          "slide": 11,
+          "name": "Story-11-hypothesis-status",
+          "text": "Desk-research hypotheses; direct resident validation pending.",
+          "bound_height": 17.59,
+          "available_height": 20.160000324249268,
+          "bound_width": 448.25,
+          "available_width": 870.4799852371216
+        },
+        {
+          "slide": 11,
+          "name": "Story-11-journey-boundaries",
+          "text": "Phone, letter and assisted visits stay. QA stays independent. Urgent safety goes straight to people.",
+          "bound_height": 15.245039,
+          "available_height": 16.55999994277954,
+          "bound_width": 617.43,
+          "available_width": 847.4400072097778
+        },
+        {
+          "slide": 12,
+          "name": "Slide title",
+          "text": "One case service connects people, evidence and advice.",
+          "bound_height": 35.17504,
+          "available_height": 36.000000953674316,
+          "bound_width": 815.0,
+          "available_width": 859.1976566314697
+        },
+        {
+          "slide": 12,
+          "name": "Footer sources",
+          "text": "Conceptual source-backed view, 8 Nov 2026. Dashed paths require separate acceptance; not a live inventory.",
+          "bound_height": 14.075039,
+          "available_height": 14.40000057220459,
+          "bound_width": 624.54,
+          "available_width": 684.0000247955322
+        },
+        {
+          "slide": 12,
+          "name": "Footer navigation",
+          "text": "\r ",
+          "bound_height": 22.8,
+          "available_height": 14.40000057220459,
+          "bound_width": 4.3750396,
+          "available_width": 153.60000038146973
+        },
+        {
+          "slide": 13,
+          "name": "Slide title",
+          "text": "UK processing is the target. Proof comes before release.",
+          "bound_height": 35.17504,
+          "available_height": 36.000000953674316,
+          "bound_width": 816.62506,
+          "available_width": 859.1976566314697
+        },
+        {
+          "slide": 14,
+          "name": "Eyebrow",
+          "text": "ACT 3 · THE PRODUCT\r ",
+          "bound_height": 15.6,
+          "available_height": 18.000000953674316,
+          "bound_width": 165.37505,
+          "available_width": 777.6000003814697
+        },
+        {
+          "slide": 14,
+          "name": "Slide title",
+          "text": "Five bounded agents prepare the next action",
+          "bound_height": 32.83504,
+          "available_height": 44.640000343322754,
+          "bound_width": 604.62506,
+          "available_width": 858.9599857330322
+        },
+        {
+          "slide": 14,
+          "name": "Footer sources",
+          "text": "Moves: owned-action time, rework and grant evidence completeness. People keep decision authority.",
+          "bound_height": 14.075039,
+          "available_height": 14.40000057220459,
+          "bound_width": 581.61,
+          "available_width": 858.9599857330322
+        },
+        {
+          "slide": 14,
+          "name": "Footer navigation",
+          "text": "\r ",
+          "bound_height": 22.8,
+          "available_height": 14.40000057220459,
+          "bound_width": 4.3750396,
+          "available_width": 153.60000038146973
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-sources-heading",
+          "text": "INFORMATION SOURCES",
+          "bound_height": 14.075039,
+          "available_height": 20.160000324249268,
+          "bound_width": 149.86,
+          "available_width": 184.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-title-0",
+          "text": "Law store",
+          "bound_height": 16.41504,
+          "available_height": 20.160000324249268,
+          "bound_width": 69.0,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-body-0",
+          "text": "16 sources, 1,313 provisions",
+          "bound_height": 14.075039,
+          "available_height": 18.71999979019165,
+          "bound_width": 155.62505,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-title-1",
+          "text": "Case information",
+          "bound_height": 16.41504,
+          "available_height": 20.160000324249268,
+          "bound_width": 117.87504,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-body-1",
+          "text": "SQL, role-scoped",
+          "bound_height": 14.075039,
+          "available_height": 18.71999979019165,
+          "bound_width": 96.5,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-title-2",
+          "text": "Documents",
+          "bound_height": 16.41504,
+          "available_height": 20.160000324249268,
+          "bound_width": 79.87504,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-body-2",
+          "text": "Blob uploads",
+          "bound_height": 14.075039,
+          "available_height": 18.71999979019165,
+          "bound_width": 72.37504,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-title-3",
+          "text": "Decision model",
+          "bound_height": 16.41504,
+          "available_height": 20.160000324249268,
+          "bound_width": 107.0,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-body-3",
+          "text": "Microsoft Decision 1.1",
+          "bound_height": 14.075039,
+          "available_height": 18.71999979019165,
+          "bound_width": 121.12504,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-title-4",
+          "text": "Telemetry",
+          "bound_height": 16.41504,
+          "available_height": 20.160000324249268,
+          "bound_width": 68.83504,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-source-body-4",
+          "text": "Spans to Foundry",
+          "bound_height": 14.075039,
+          "available_height": 18.71999979019165,
+          "bound_width": 97.87504,
+          "available_width": 169.9200029373169
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-channels",
+          "text": "Employee + resident assistants  |  chosen skill or keyword routing",
+          "bound_height": 18.76,
+          "available_height": 23.03999948501587,
+          "bound_width": 507.0,
+          "available_width": 632.8800096511841
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-specialists-heading",
+          "text": "Selected specialist (a General agent is the fallback)",
+          "bound_height": 14.075039,
+          "available_height": 18.71999979019165,
+          "bound_width": 294.75,
+          "available_width": 654.4799852371216
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-agent-label-0",
+          "text": "Stock\rprioritisation",
+          "bound_height": 29.19504,
+          "available_height": 38.87999963760376,
+          "bound_width": 76.87496,
+          "available_width": 112.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-helper-label-0",
+          "text": "Priority\rsuggestion",
+          "bound_height": 29.19504,
+          "available_height": 56.159998416900635,
+          "bound_width": 61.12504,
+          "available_width": 112.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-agent-label-1",
+          "text": "Assessment\rpreparation",
+          "bound_height": 29.19504,
+          "available_height": 38.87999963760376,
+          "bound_width": 73.75,
+          "available_width": 112.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-helper-label-1",
+          "text": "Read with AI +\rCheck Documents\rfor Gaps",
+          "bound_height": 44.31504,
+          "available_height": 56.159998416900635,
+          "bound_width": 101.12504,
+          "available_width": 112.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-agent-label-2",
+          "text": "Funding\revidence",
+          "bound_height": 29.19504,
+          "available_height": 38.87999963760376,
+          "bound_width": 54.62504,
+          "available_width": 112.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-helper-label-2",
+          "text": "Draft\rapplication",
+          "bound_height": 29.19504,
+          "available_height": 56.159998416900635,
+          "bound_width": 60.37496,
+          "available_width": 112.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-agent-label-3",
+          "text": "Works and resident\rcoordination",
+          "bound_height": 29.19504,
+          "available_height": 38.87999963760376,
+          "bound_width": 114.53504,
+          "available_width": 118.07999897003174
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-helper-label-3",
+          "text": "Briefing, message,\rsummary",
+          "bound_height": 29.19504,
+          "available_height": 56.159998416900635,
+          "bound_width": 102.5,
+          "available_width": 112.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-agent-label-4",
+          "text": "Quality\revidence",
+          "bound_height": 29.19504,
+          "available_height": 38.87999963760376,
+          "bound_width": 54.62504,
+          "available_width": 112.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-helper-label-4",
+          "text": "Quality evidence\rsuggestion",
+          "bound_height": 29.19504,
+          "available_height": 56.159998416900635,
+          "bound_width": 91.75,
+          "available_width": 112.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-helpers-heading",
+          "text": "TASK HELPERS (subagents), grouped under the nearest specialist",
+          "bound_height": 14.075039,
+          "available_height": 17.279999256134033,
+          "bound_width": 383.36,
+          "available_width": 654.4799852371216
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-grounding-title",
+          "text": "LAW STORE GROUNDING",
+          "bound_height": 15.245039,
+          "available_height": 17.279999256134033,
+          "bound_width": 165.17503,
+          "available_width": 632.8800096511841
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-grounding-body",
+          "text": "Specialists and Employee chat cite up to 3 official provisions; the citation opens the saved document.",
+          "bound_height": 14.075039,
+          "available_height": 17.279999256134033,
+          "bound_width": 537.41,
+          "available_width": 632.8800096511841
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-engine-title-0",
+          "text": "RULES / no model call",
+          "bound_height": 15.245039,
+          "available_height": 20.160000324249268,
+          "bound_width": 141.87505,
+          "available_width": 166.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-engine-body-0",
+          "text": "Ranking, known checks",
+          "bound_height": 14.075039,
+          "available_height": 18.71999979019165,
+          "bound_width": 129.0,
+          "available_width": 166.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-engine-title-1",
+          "text": "DECISION 1.1 / typed probability",
+          "bound_height": 15.245039,
+          "available_height": 20.160000324249268,
+          "bound_width": 204.25,
+          "available_width": 238.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-engine-body-1",
+          "text": "Gap check; can abstain",
+          "bound_height": 14.075039,
+          "available_height": 18.71999979019165,
+          "bound_width": 128.5,
+          "available_width": 238.31999683380127
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-engine-title-2",
+          "text": "STANDARD LLM / language",
+          "bound_height": 15.245039,
+          "available_height": 20.160000324249268,
+          "bound_width": 174.28503,
+          "available_width": 198.7200059890747
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-engine-body-2",
+          "text": "Read, explain, draft",
+          "bound_height": 14.075039,
+          "available_height": 18.71999979019165,
+          "bound_width": 107.12504,
+          "available_width": 198.7200059890747
+        },
+        {
+          "slide": 14,
+          "name": "Story-14-authority",
+          "text": "One case authority: permissions, source checks, finite calls and human decisions.",
+          "bound_height": 17.59,
+          "available_height": 20.160000324249268,
+          "bound_width": 592.12506,
+          "available_width": 841.6799974441528
+        },
+        {
+          "slide": 16,
+          "name": "Eyebrow",
+          "text": "ACT 3 · THE PRODUCT\r ",
+          "bound_height": 15.6,
+          "available_height": 18.000000953674316,
+          "bound_width": 165.37505,
+          "available_width": 777.6000003814697
+        },
+        {
+          "slide": 16,
+          "name": "Slide title",
+          "text": "Autonomy is earned through task-specific evidence",
+          "bound_height": 35.17504,
+          "available_height": 44.640000343322754,
+          "bound_width": 745.12506,
+          "available_width": 858.9599857330322
+        },
+        {
+          "slide": 16,
+          "name": "Footer sources",
+          "text": "Task scope and live proof remain distinct. Measure rework and reviewer effort.",
+          "bound_height": 14.075039,
+          "available_height": 14.40000057220459,
+          "bound_width": 450.61,
+          "available_width": 684.0000247955322
+        },
+        {
+          "slide": 16,
+          "name": "Footer navigation",
+          "text": "\r ",
+          "bound_height": 22.8,
+          "available_height": 14.40000057220459,
+          "bound_width": 4.3750396,
+          "available_width": 153.60000038146973
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-0-title",
+          "text": "Stock",
+          "bound_height": 21.11,
+          "available_height": 23.760000705718994,
+          "bound_width": 54.0,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-0-detail",
+          "text": "Brief L2 -> now L2\rNext: validate policy",
+          "bound_height": 36.49,
+          "available_height": 44.64000177383423,
+          "bound_width": 137.75,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-1-title",
+          "text": "Assessment",
+          "bound_height": 21.11,
+          "available_height": 23.760000705718994,
+          "bound_width": 111.0,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-1-detail",
+          "text": "Brief L3 -> now L2\rNext: reviewer sign-off",
+          "bound_height": 36.49,
+          "available_height": 44.64000177383423,
+          "bound_width": 153.23,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-2-title",
+          "text": "Funding",
+          "bound_height": 21.11,
+          "available_height": 23.760000705718994,
+          "bound_width": 76.0,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-2-detail",
+          "text": "Brief L3 -> now L2\rNext: Finance controls",
+          "bound_height": 36.49,
+          "available_height": 44.64000177383423,
+          "bound_width": 153.5,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-3-title",
+          "text": "Coordination",
+          "bound_height": 21.11,
+          "available_height": 23.760000705718994,
+          "bound_width": 117.0,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-3-detail",
+          "text": "Brief L3 -> now L2\rNext: resident choice",
+          "bound_height": 36.49,
+          "available_height": 44.64000177383423,
+          "bound_width": 144.37505,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-4-title",
+          "text": "Quality",
+          "bound_height": 21.11,
+          "available_height": 23.760000705718994,
+          "bound_width": 66.0,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-assist-4-detail",
+          "text": "Brief L4 flags (source)\rlive proof open",
+          "bound_height": 36.49,
+          "available_height": 44.64000177383423,
+          "bound_width": 151.0,
+          "available_width": 171.79196643829346
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-authority-0-title",
+          "text": "RULES ENFORCE",
+          "bound_height": 16.41504,
+          "available_height": 17.279999256134033,
+          "bound_width": 123.75,
+          "available_width": 249.8400011062622
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-authority-0-body",
+          "text": "Ranking, arithmetic,\rexplicit state-flow gates",
+          "bound_height": 38.92,
+          "available_height": 40.319998264312744,
+          "bound_width": 169.87505,
+          "available_width": 249.8400011062622
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-authority-1-title",
+          "text": "NAMED HUMAN REVIEW",
+          "bound_height": 16.41504,
+          "available_height": 17.279999256134033,
+          "bound_width": 170.5,
+          "available_width": 249.8400011062622
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-authority-1-body",
+          "text": "Evidence review + correction\rDecision owner + reason",
+          "bound_height": 38.92,
+          "available_height": 40.319998264312744,
+          "bound_width": 209.37505,
+          "available_width": 249.8400011062622
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-authority-2-title",
+          "text": "GENERATIVE AI DRAFTS",
+          "bound_height": 16.41504,
+          "available_height": 17.279999256134033,
+          "bound_width": 171.94,
+          "available_width": 249.8400011062622
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-authority-2-body",
+          "text": "Cited provisions + Foundry\rreview before use",
+          "bound_height": 38.92,
+          "available_height": 40.319998264312744,
+          "bound_width": 195.12505,
+          "available_width": 249.8400011062622
+        },
+        {
+          "slide": 16,
+          "name": "Story-16-people-decide",
+          "text": "PEOPLE DECIDE  |  Consent. Technical sign-off. Finance approval. Independent quality acceptance.",
+          "bound_height": 17.59,
+          "available_height": 24.480000019073486,
+          "bound_width": 713.01,
+          "available_width": 838.7999925613403
+        }
+      ],
+      "human_acceptance": false,
+      "internal_pdf_jumps": 122,
+      "all_pdf_jump_destinations_match_pptx": true,
+      "all_pdf_jump_hit_regions_intersect_expected_shapes": true,
+      "new_or_revised_text_fit_flags_on_changed_pages": 0,
+      "visible_slide_and_media_changes": 0,
+      "inherited_text_bound_warnings_on_measured_pages": 4,
+      "scope": "Note-only revision: all slide/media bytes match the committed delivery. Native exports of the five annotated pages and six contact sheets covering all 66 pages inspected. Text-bound warnings concern unchanged shapes; no projector, keyboard, screen-reader or accessibility acceptance."
     }
   ],
   "prior_revision_checks": {
@@ -2076,6 +2091,12 @@
       "pdf_bytes": 3054146,
       "method": "pikepdf 10.18.3 replaced 1,174 image resources whose 8-bit soft masks contained only zero samples with one shared transparent image. Visible images were not resampled or recompressed.",
       "verification": "PDF syntax check passed. All 66 pages matched the native export pixel for pixel at 144 dpi in PyMuPDF. Extracted text, page content streams, outline, 121 internal links, and metadata were unchanged."
+    },
+    {
+      "pdf_sha256": "dd4d1104c3e8a5e2695378446f0331e21b77803be304fd6c8d935c0994bd1a0f",
+      "pdf_bytes": 6042864,
+      "method": "Native PowerPoint PDF export of the same verified candidate; no post-processing.",
+      "verification": "66 nonempty pages; all 122 internal jump destinations and their hit-region intersections match the candidate."
     }
   ],
   "owner_note_publication": {

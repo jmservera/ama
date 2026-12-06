@@ -85,7 +85,7 @@ model and checklist disagreed about the missing documents.
 | Recover previous work | [History retirement and restore receipt](../reference/resources/capstone-history-retirement-2026-12-04.json); exact Git revisions, hashes and prior archive accounting |
 | Read the published research | [Public arXiv v1](https://arxiv.org/abs/2611.38898v1) and [coauthored source package](./thought-leadership/everything-but-the-software/README.md): completed exploratory study with adverse results and explicit limits; public preprint, not peer-review acceptance |
 
-The PPTX and PDF are drafts for owner review. The PPTX has 68 pages (pages 66 and 67 added on 6 December); the PDF is the earlier 66-page native render and needs a Windows Render run to match. Prepared notes, native rendering
+The PPTX and PDF are drafts for owner review. The PPTX has 68 pages (pages 66 and 67 added on 6 December); the PDF has 68 pages and is a LibreOffice Linux preview with restored slide jumps, not a native PowerPoint export; a Windows Render run remains the native check. Prepared notes, native rendering
 and local extraction do not establish rehearsal, human acceptance, measured
 benefits or a fresh rubric score.
 
