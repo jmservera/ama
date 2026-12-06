@@ -24,7 +24,8 @@
     },
     {
       "source": "/mnt/c/Users/juanserv/AppData/Local/ama/capstone-runs/20261206-owner-notes-34292fbf/native-render.json",
-      "stored": "validation/native-render.json",
+      "stored": "validation/native-render-originals.zip",
+      "archive_member": "initial/native-render.json",
       "source_sha256": "e4daee44de9c4981274d33ebdc568e0189631f7c0d52a48ed5e4bd0993366bac",
       "stored_sha256": "e4daee44de9c4981274d33ebdc568e0189631f7c0d52a48ed5e4bd0993366bac",
       "transformation": "none"
@@ -38,7 +39,8 @@
     },
     {
       "source": "/mnt/c/Users/juanserv/AppData/Local/ama/capstone-runs/20261206-owner-notes-final-34292fbf/native-render.json",
-      "stored": "validation/final-native-render.json",
+      "stored": "validation/native-render-originals.zip",
+      "archive_member": "final/native-render.json",
       "source_sha256": "0da5fa421e69b571b2c28a14a1e5138c49c5168617e163068a1197b132438bf6",
       "stored_sha256": "0da5fa421e69b571b2c28a14a1e5138c49c5168617e163068a1197b132438bf6",
       "transformation": "none"
@@ -58,6 +60,19 @@
       "transformation": "none"
     }
   ],
+  "readable_derivatives": [
+    {
+      "stored": "validation/native-render.json",
+      "sha256": "820ca3b858655cab07fe4ac064bd0c08260cc55d7f014e285b08edd2395da453",
+      "transformation": "CRLF/CR to LF only; exact original bytes retained in the archive"
+    },
+    {
+      "stored": "validation/final-native-render.json",
+      "sha256": "2babfc0fe6ea62a5fa3c3fc697c081d140c81c2bc8ec66b7dfc3f90ff157adf4",
+      "transformation": "CRLF/CR to LF only; exact original bytes retained in the archive"
+    }
+  ],
+  "native_original_archive_sha256": "948a3bb5b51b9493652c5bf756f5ea08dd414ca7354d5d29b08f570b557a79f8",
   "original_review_event": "e32b2bb6-de9b-49c3-88e2-17f650ab42da",
   "historical_scratch_pointers": "Locations in original research identify its creation context; use the stored paths in this manifest for durable evidence.",
   "initial_delivery_checks": "validation/delivery-checks.json records the passed pre-correction candidate; final-delivery-checks.json records the published candidate.",
