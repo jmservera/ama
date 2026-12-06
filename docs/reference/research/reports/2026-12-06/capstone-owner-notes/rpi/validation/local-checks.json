@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "tier": "focused",
+  "basis": "Presentation notes, generated deliveries and evidence only; no runtime, infrastructure, spending, security-control or gate-semantic changes.",
+  "results": [
+    {"check": "Invoke-Capstone.ps1 -Action Build", "status": "pass", "slides": 66},
+    {"check": "Invoke-Capstone.ps1 -Action Verify", "status": "pass", "slides": 66},
+    {"check": "Test-NativeShapes.ps1", "status": "pass", "checks": 32},
+    {"check": "Test-DeckInsertion.ps1 with the actual candidate", "status": "pass"},
+    {"check": "Test-SourceHashes.ps1 including current receipt bindings", "status": "pass"},
+    {"check": "python -m unittest tools.test_capstone_pitch_docs -q", "status": "pass", "passed": 36, "failures": 0, "errors": 0},
+    {"check": "python -m pytest -p no:cacheprovider -q tools/capstone/test_render_preview.py", "status": "pass", "passed": 10},
+    {"check": "Direct owner-note and native PDF verification", "status": "pass", "paragraphs": 28, "slides": 66, "internal_pdf_jumps": 122},
+    {"check": "Visual inspection of five annotated pages and six full-deck contact sheets", "status": "complete", "visible_slide_and_media_changes": 0, "human_acceptance": false},
+    {"check": "Final corrected candidate native images versus inspected images", "status": "pass", "pixel_identical_images": 66},
+    {"check": "Final corrected candidate Build/Verify, notes, PDF links, capstone tests and source bindings", "status": "pass", "paragraphs": 28, "slides": 66, "internal_pdf_jumps": 122, "capstone_tests": 36},
+    {"check": "Added local Markdown links and git diff --check", "status": "pass", "links": 18}
+  ],
+  "adverse_outcomes": [
+    "The owner-saved PowerPoint initially produced nine failures and one error in the 36-test suite; the committed package had one stale runbook-receipt failure. The original research record retains both outcomes.",
+    "Windows PowerShell refused the unsigned builder on the WSL path. Its execution policy was not changed. Owner-authorized task-local Linux PowerShell 7.7.0 was downloaded from the official release and its published SHA-256 verified.",
+    "The first generated-note comparison included an old SAY paragraph, which the current route deliberately replaces. The comparison was scoped to the imported owner and answer paragraphs before SAY; all 28 passed.",
+    "The first generated-delivery regression run retained the stale runbook-receipt failure. The source-bound receipt was regenerated from the actual verified output and current runbook; all 36 tests then passed.",
+    "Fresh ICO guidance retrievals returned HTTP 403. Current legal answers use directly retrieved legislation, not an asserted fresh ICO guidance check."
+  ],
+  "limits": {
+    "source_projects_ci": "The inspected workflow paths do not include this documentation/deck-only change; absence is not a successful hosted check.",
+    "hosted_checks": "Not yet observed at this local validation point.",
+    "independent_review": "Pending at this local validation point.",
+    "full_local_gate": "Not run; focused tier applies.",
+    "legal_live_accessibility_and_rehearsal_acceptance": false
+  }
+}

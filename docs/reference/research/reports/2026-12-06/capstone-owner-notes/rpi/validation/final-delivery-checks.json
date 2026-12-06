@@ -1,0 +1,22 @@
+{
+  "candidate_sha256": "4dda0f22e2eee30f52df3ab86aa6f116431eae93976888c889e8d0532ba4acdf",
+  "pdf_sha256": "dd4d1104c3e8a5e2695378446f0331e21b77803be304fd6c8d935c0994bd1a0f",
+  "owner_input_sha256": "a04bb77b5b933524181a0cc11732fbff2d5c504efed3426009d6e3502c3dad47",
+  "slides": 66,
+  "nonempty_notes": 66,
+  "single_pitch_clock": true,
+  "checked_owner_and_answer_paragraphs": 28,
+  "changed_package_parts": [
+    "ppt/notesSlides/notesSlide12.xml",
+    "ppt/notesSlides/notesSlide13.xml",
+    "ppt/notesSlides/notesSlide14.xml",
+    "ppt/notesSlides/notesSlide16.xml",
+    "ppt/notesSlides/notesSlide55.xml"
+  ],
+  "visible_slide_and_media_changes": 0,
+  "internal_pdf_jumps": 122,
+  "all_pdf_jump_destinations_match_pptx": true,
+  "all_pdf_jump_hit_regions_intersect_expected_shapes": true,
+  "native_pngs": 66,
+  "human_acceptance": false
+}

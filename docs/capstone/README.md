@@ -1,7 +1,7 @@
 ---
 title: Capstone Working Set
 description: Current presentation, reproducible sources, pitch, demo and rubric inputs
-ms.date: 2026-12-04
+ms.date: 2026-12-06
 ms.topic: how-to
 ---
 
@@ -88,6 +88,14 @@ model and checklist disagreed about the missing documents.
 The PPTX and PDF are drafts for owner review. Prepared notes, native rendering
 and local extraction do not establish rehearsal, human acceptance, measured
 benefits or a fresh rubric score.
+
+The 6 December rebuild preserves the owner's annotations on pages 11, 12,
+13, 14 and 16 and adds dated answers in the notes. The
+[privacy review follow-up](../reference/regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md#owner-note-follow-up-6-december-2026)
+records the evidence and unresolved questions. Visible slides, media, order
+and speaking timings are unchanged; the matching PDF was exported again
+with native PowerPoint. The [validation receipt](./source/validation.json)
+binds these deliveries to the current source.
 
 The revised story leads with the legal trigger and money at stake, introduces
 employee and resident needs, and compares three options before showing the

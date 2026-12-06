@@ -16720,3 +16720,37 @@ the dated findings already recorded in this log.
 
 * Added [issue 2770 live round 11 note](./research/issue-2770-live-r11-2026-12-06.md) with a per-criterion table; original RPI records are under `research/reports/2026-12-06/issue-2770-live-r11/rpi/`.
 * Updated the index.
+
+## [2026-12-06] query | PowerPoint owner notes and evidence-backed answers
+
+* Transferred the owner's additions on pages 11, 12, 13, 14 and 16 into
+  [the source notes](../capstone/source/slides.json), preserving baseline notes,
+  speech, timings and approval boundaries. Omitted the stray Bhj text with
+  owner confirmation; the edited PowerPoint was not overwritten.
+* Added separate answers on Microsoft 365 residency, the UK Standard catalog,
+  Articles 22A-22C and the staged autonomy rationale. The
+  [privacy review follow-up](./regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md#owner-note-follow-up-6-december-2026)
+  records fresh official checks, catalog/lifecycle conflicts, Article 44A and
+  failed ICO retrieval. Updated the index.
+* Actual tenant geography, model eligibility/quota, live decision/reviewer
+  evidence and Legal/DPO approval remain open. No deck regeneration,
+  deployment, model call or authority change was performed.
+
+## [2026-12-06] update | Generated capstone owner-note deliveries
+
+* Rebuilt the [PowerPoint](../capstone/deck/zava-forward.pptx) and exported
+  its [matching PDF](../capstone/deck/zava-forward.pdf) with native PowerPoint.
+  All 28 owner/answer paragraphs, 66 nonempty notes and 122 internal PDF jump
+  destinations were verified. Only the five annotated note parts changed;
+  visible slides, media and pitch timing remain unchanged.
+* Regenerated the [speaker script](../capstone/pitch/speaker-script.md) and
+  question bank together and refreshed the
+  [source-bound receipt](../capstone/source/validation.json). Preserved the
+  [original research and publication checks](./research/reports/2026-12-06/capstone-owner-notes/rpi/)
+  and updated the index. Native rendering is not rehearsal, legal approval
+  or live-service acceptance.
+* Preserved the complete [independent candidate review](./research/reports/2026-12-06/capstone-owner-notes/rpi/reviews/original-candidate-review.txt)
+  and its [dispositions](./research/reports/2026-12-06/capstone-owner-notes/rpi/reviews/dispositions.json).
+  Clarified declared human source checks, M365 control boundaries, failed
+  retrievals and the brief's named approval responsibilities, then rebuilt
+  and revalidated the matching deliveries.

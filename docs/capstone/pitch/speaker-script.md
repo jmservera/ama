@@ -13,7 +13,7 @@ Jump directly between the timed pages. Use unspoken pages for questions, and ret
 Only the SAY paragraphs are spoken. Actions, source notes and the embedded operational runbook are presenter aids.
 Physical page order is the speaking order; the PDF holds the same sequence.
 Every slide note carries one PITCH CLOCK line for this route; the earlier 23:45 and 24:30 narration plans are retired.
-Candidate SHA-256: `368de3e1b34792159cf4c11b34e6b4eabe0dd7670861b7b39b7e0758725a80eb`. No performed rehearsal or current live acceptance is claimed.
+Candidate SHA-256: `4dda0f22e2eee30f52df3ab86aa6f116431eae93976888c889e8d0532ba4acdf`. No performed rehearsal or current live acceptance is claimed.
 
 ## Audience and decision
 
@@ -256,6 +256,15 @@ the GBP 3,041 benchmark. Test duplicate grants, overlapping blockers, missing
 amounts and forbidden cases before a browser rehearsal.
 
 This task specifies that addition; it does not implement, deploy or approve it.
+
+Update 2026-12-04 (issue 2785): a smaller indicative version is built and
+deployed. The `grant_blocked` field of `/api/stats` and the Overview card read
+"GBP 636,300 of grant blocked by 140 homes waiting on consent or design
+evidence" on image `185285d3a`, labelled synthetic. It uses a fixed demo
+schedule, not deduplicated award or claim amounts, so it is not the Finance
+approved figure above and the schedule needs owner approval. Read the rendered
+amount again before the panel; see the
+[2785 live note](../../reference/research/2026-12-04-issue-2785-live-research.md).
 The primary monetary headline and click-through are Not run, not demo-ready.
 If later implemented and preflighted, read the exact rendered GBP amount and
 distinct-home count with their synthetic and conditional labels; do not put a
@@ -1057,6 +1066,15 @@ the GBP 3,041 benchmark. Test duplicate grants, overlapping blockers, missing
 amounts and forbidden cases before a browser rehearsal.
 
 This task specifies that addition; it does not implement, deploy or approve it.
+
+Update 2026-12-04 (issue 2785): a smaller indicative version is built and
+deployed. The `grant_blocked` field of `/api/stats` and the Overview card read
+"GBP 636,300 of grant blocked by 140 homes waiting on consent or design
+evidence" on image `185285d3a`, labelled synthetic. It uses a fixed demo
+schedule, not deduplicated award or claim amounts, so it is not the Finance
+approved figure above and the schedule needs owner approval. Read the rendered
+amount again before the panel; see the
+[2785 live note](../../reference/research/2026-12-04-issue-2785-live-research.md).
 The primary monetary headline and click-through are Not run, not demo-ready.
 If later implemented and preflighted, read the exact rendered GBP amount and
 distinct-home count with their synthetic and conditional labels; do not put a
