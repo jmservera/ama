@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-06T14:12:38+00:00",
-  "commit": "96e1da23ec8087c671a5a3ba34aeaf147cfbab65",
+  "scored_at": "2026-12-06T14:39:39+00:00",
+  "commit": "5ab0b4e0a04ae14901982fdbb6e4433f38973601",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47658702555",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47661594732",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "b82c51b42a1afb299cfdebbb0af3228cb7ef649e0fe756fcdbe63c87aed27d2d",
+    "solution-code": "f16696622f380622b2d3c649d877b238fa99cd1a2fa6aa65a4fdad01e901c54f",
     "infrastructure": "ef4334c6bb680dde818b0189e2d79703119c58e457022fd7b3ef5b3604bbdb54",
     "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
     "pitch": "cf9ace80bc6a4e5a5eda7929da4ff02205a32659663d3b47a881b75ab05a7466",
@@ -47,7 +47,7 @@
         "src/api/src/zava_forward/api/server.py:1607-1621",
         "src/core/src/zava_forward/core/reference_grounding.py:79-82"
       ],
-      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. Diff touches only a briefing count check, unrelated; ceiling (5) unchanged."
+      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. This diff only fixes a literal CASE-ID placeholder in citation prompts; unrelated to security scope. Ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
@@ -55,7 +55,7 @@
         "src/core/src/zava_forward/core/assistants.py:4046-4086",
         "src/api/tests/test_assistants.py:1692-1706"
       ],
-      "rationale": "Fixed a hold-retry bug where held-unsent tasks consumed real attempts, letting a legitimate finance hold fail prematurely; new HOLD_RETRY_LIMIT separates hold waits from attempt budget, with updated tests proving the corrected bound. Ceiling (5) unchanged."
+      "rationale": "Fixed a hold-retry bug where held-unsent tasks consumed real attempts; new HOLD_RETRY_LIMIT separates hold waits from attempt budget, with updated tests proving the corrected bound. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
@@ -71,7 +71,7 @@
         "docs/capstone/pitch/speaker-script.md:116-122",
         "src/agents/evals/staff-grounding-guide.md"
       ],
-      "rationale": "Evaluation honesty strong and reinforced; this diff's chat_panel sub_agent_failures tracking is a disclosure/reliability fix, not an evaluation-harness change. Ceiling (5) unchanged."
+      "rationale": "Evaluation honesty strong and reinforced; this diff's cite_instruction fix removes a literal CASE-ID placeholder bug in the citation prompt, a grounding-quality improvement but not an evaluation-harness change. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -79,7 +79,7 @@
         "src/core/src/zava_forward/core/chat_panel.py:1261-1272",
         "src/core/src/zava_forward/core/chat_routing.py:107-136"
       ],
-      "rationale": "route_question still dispatches up to three agents in separate spans, a bounded coordination pattern; the new call-limit disclosure (naming agents left unasked) strengthens honest bounded-autonomy reporting without adding autonomous reasoning. Ceiling (5) unchanged."
+      "rationale": "route_question still dispatches up to three agents in separate spans, a bounded coordination pattern; this diff is unrelated to autonomy/orchestration. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
@@ -126,7 +126,7 @@
         "docs/capstone/pitch/questions-and-answers.md:1-20",
         "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "This diff touches only assistants.py hold-retry logic, chat_panel sub-agent disclosure and tests, not capstone docs or the deck. Baseline (4) unchanged."
+      "rationale": "This diff touches only ai_tasks.py citation-prompt logic and its test, not capstone docs or the deck. Baseline (4) unchanged."
     },
     "B7": {
       "score": 5,
