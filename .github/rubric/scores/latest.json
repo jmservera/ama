@@ -2,24 +2,24 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-06T17:58:31+00:00",
-  "commit": "ec2c038c3191145f3ab7b32f6cda2e8b41310e07",
+  "scored_at": "2026-12-06T18:16:43+00:00",
+  "commit": "cb54e79977fd2383b00c2a7aab6d65db237d2b15",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47681714869",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47683053550",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
     "solution-code": "776b48f5562cc580f466e4396120bc08df40eec282b0b4ce41e6887859045042",
     "infrastructure": "ef4334c6bb680dde818b0189e2d79703119c58e457022fd7b3ef5b3604bbdb54",
-    "capstone-deck": "015a4bb2ce3a5f533cf6efde4b664a362d38ff7c2b0b1f4d250f667bf188c0da",
-    "pitch": "e43d2f2fafb98a13cc5df90790c730a69cbecc9eb79e5f085a4f049303f208a9",
+    "capstone-deck": "06285cce701bc3bd99f60ff18369ed97db93ad9e40b9ebc178fafec08350f704",
+    "pitch": "65b713647002b2600c98fb0058d756e912efb2788f2c55bb269a6d9ef5564636",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
   },
-  "total": 86,
+  "total": 87,
   "sections": {
     "A": 35,
-    "B": 26,
+    "B": 27,
     "C": 13,
     "D": 12
   },
@@ -87,7 +87,7 @@
         "docs/capstone/pitch/speaker-script.md:7-67",
         "docs/capstone/pitch/panel-orientation.md:1-60"
       ],
-      "rationale": "New five-block pitch arc plus panel-orientation page state the argument explicitly. Structure strong; no live delivery evidence this run. Unchanged at 4."
+      "rationale": "Five-block pitch arc and panel-orientation framing persist; this diff adds dated owner-note answers inside existing slides, not a structural change to the argument. No live delivery evidence this run. Unchanged at 4."
     },
     "B2": {
       "score": 4,
@@ -95,45 +95,47 @@
         "docs/capstone/demo/runbook.md:409-465",
         "docs/capstone/pitch/panel-orientation.md:49-60"
       ],
-      "rationale": "Depth-on-request structure shows deliberate register calibration, but remains written preparation; no live register-switching evidence this run. Baseline unchanged at 4."
+      "rationale": "Depth-on-request structure unchanged by this diff, which only edits deck notes and two pitch docs for SHA sync and the 2785 figure caveat. No live register-switching evidence. Baseline unchanged at 4."
     },
     "B3": {
       "score": 3,
       "evidence": [
-        "docs/capstone/pitch/speaker-script.md:62-70",
+        "docs/capstone/pitch/speaker-script.md:260-267",
         "docs/capstone/demo/runbook.md:1149-1163"
       ],
-      "rationale": "Demo hook timing tightened; new model-selection doc documents model swap behind the demo but adds no live-delivery or recovery evidence. Baseline unchanged at 3."
+      "rationale": "New paragraph names a smaller indicative grant-blocked figure and flags it unapproved pending owner sign-off, which is careful preparation, but it adds no live demo-hook or recovery evidence. Baseline unchanged at 3."
     },
     "B4": {
       "score": 3,
       "evidence": [
         "docs/capstone/pitch/panel-orientation.md:92-98",
-        "docs/capstone/demo/runbook.md:86-88"
+        "docs/capstone/deck/zava-forward.pptx:slide14"
       ],
-      "rationale": "Panel-conversation guidance adds concrete Q&A composure scripts, useful written preparation, but no live Q&A evidence exists this run. Baseline unchanged at 3."
+      "rationale": "New dated REVIEW ANSWER notes on UK GDPR Articles 22A-22C (slide 14/S13) demonstrate thorough anticipation of a hard question, but remain written preparation with no live Q&A evidence this run. Baseline unchanged at 3."
     },
     "B5": {
       "score": 3,
       "evidence": [
         "docs/capstone/pitch/speaker-script.md:9-12"
       ],
-      "rationale": "Timing reworked for a 40-minute slot, improving planning, but delivery craft still requires live rehearsal/performance not present. Baseline unchanged at 3."
+      "rationale": "Timing and clock marks unchanged by this diff; no live rehearsal or performance evidence added. Baseline unchanged at 3."
     },
     "B6": {
-      "score": 4,
+      "score": 5,
       "evidence": [
-        "docs/capstone/pitch/questions-and-answers.md:1-20",
-        "docs/capstone/demo/runbook.md:1149-1163"
+        "docs/capstone/deck/zava-forward.pptx:slide12",
+        "docs/capstone/deck/zava-forward.pptx:slide16",
+        "docs/reference/regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md:83-140"
       ],
-      "rationale": "This diff touches only ai_tasks.py citation-prompt logic and its test, not capstone docs or the deck. Baseline (4) unchanged."
+      "rationale": "Dated, source-cited answers resolve five owner TODO notes (residency, model catalog/lifecycle, UK processing, Article 22A-22C, L3/L4 gap), naming verified sources and open items. Raised from 4 to 5."
     },
     "B7": {
       "score": 5,
       "evidence": [
-        "docs/capstone/pitch/demo-model-selection-2026-12-06.md:14-33"
+        "docs/capstone/pitch/demo-model-selection-2026-12-06.md:14-33",
+        "docs/capstone/pitch/speaker-script.md:260-267"
       ],
-      "rationale": "New doc shows rigorous evidence use (named eval run IDs, pass rates, explicit sample-size and exclusion limits) reinforcing but not exceeding the existing ceiling of 5. Baseline unchanged."
+      "rationale": "The 2785 update names an exact synthetic GBP figure, its image ID and explicit non-Finance-approved caveat, reinforcing but not exceeding the existing ceiling of 5 for careful evidence framing. Baseline unchanged."
     },
     "C1": {
       "score": 5,
@@ -146,16 +148,18 @@
       "score": 3,
       "evidence": [
         "docs/capstone/pitch/panel-orientation.md:84-90",
-        "docs/capstone/demo/runbook.md:86-88"
+        "docs/capstone/deck/zava-forward.pptx:slide14"
       ],
-      "rationale": "Panel-conversation guidance scripts clarifying questions and honest validated/unvalidated framing directly address C2, but remain prepared, not demonstrated live. Unchanged at 3."
+      "rationale": "Panel-conversation guidance and new dated regulatory-answer notes prepare for disagreement and hard questions, but remain prepared text, not demonstrated live listening or response. Unchanged at 3."
     },
     "C3": {
       "score": 5,
       "evidence": [
-        "docs/capstone/pitch/demo-model-selection-2026-12-06.md:35-44"
+        "docs/capstone/pitch/demo-model-selection-2026-12-06.md:35-44",
+        "docs/capstone/pitch/speaker-script.md:260-267",
+        "docs/reference/regulatory/reviewed-updates/2026-11-28-privacy-residency-rai-review.md:140-146"
       ],
-      "rationale": "New doc states plainly that the Terra/Luna gap is small-sample and indicative, and that cost was not measured, reinforcing intellectual-honesty ceiling already at 5. Baseline unchanged."
+      "rationale": "The new owner-note answers explicitly flag open items (tenant settings unknown, model lifecycle/eligibility unresolved, ICO guidance retrieval failed with HTTP 403, Legal/DPO approval still required) rather than overclaiming, reinforcing the existing ceiling of 5. Baseline unchanged."
     },
     "D1": {
       "score": 5,
