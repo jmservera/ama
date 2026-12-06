@@ -16777,3 +16777,7 @@ the dated findings already recorded in this log.
 * Pages 66 and 67 no longer imply an embeddings score gain; they cite [foundry-eval-history-2026-12-06.md](./research/foundry-eval-history-2026-12-06.md) (no like-for-like before and after; pilot will measure it).
 * Builder fix: the baseline `[Content_Types].xml` used an `ns0:` prefix that LibreOffice cannot load; the build now writes a default namespace.
 * Regenerated the PDF as a 68-page LibreOffice preview with restored jumps (not a native PowerPoint export) and refreshed the validation receipt.
+
+## [2026-12-06] add | Demo sensors stale root cause (issue 2951)
+
+* Added [demo-sensor-stale-research-note.md](./research/reports/2026-12-06/issue-2951-live/demo-sensor-stale-research-note.md): expired 14 day device certificates, hidden failure codes and an old image explain the stale 0355 and 0030 readings; simulator now refuses expired certificates with a named code.

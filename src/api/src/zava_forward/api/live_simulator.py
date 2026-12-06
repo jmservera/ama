@@ -50,6 +50,7 @@ Sleep = Callable[[float], Awaitable[None]]
 FENCED = "RUN_CONTROL_FENCED"
 SKIPPED = "DEVICE_SKIPPED"
 MAX_FAILURE_RATE = 0.9
+CERT_EXPIRED = "DEVICE_CERT_EXPIRED"
 
 
 class SinkError(RuntimeError):
@@ -98,6 +99,22 @@ class StdoutSink:
         return None
 
 
+def _cert_not_after(path: Path) -> datetime | None:
+    """Expiry of a PEM certificate, or None when it cannot be read (the hub then decides)."""
+    try:
+        from cryptography import x509
+
+        return x509.load_pem_x509_certificate(path.read_bytes()).not_valid_after_utc
+    except Exception:  # noqa: BLE001 - unreadable or unsupported file: leave it to the hub
+        return None
+
+
+def _codes_text(codes: Mapping[str, int]) -> str:
+    """Failure codes as one token the diagnostic redaction keeps (it withholds dicts and '_')."""
+    text = "/".join(f"{code.replace('_', '-')}={count}" for code, count in sorted(codes.items()))
+    return text[:120] or "none"
+
+
 class IotHubSink:
     """Per-home simulated device over X.509; at most `max_open` connections are kept open.
 
@@ -111,6 +128,7 @@ class IotHubSink:
         cert_dir: Path,
         max_open: int = 400,
         client_factory: Callable[[str, str, Path, Path], Any] | None = None,
+        now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         activation.validate()
         if not 1 <= max_open <= 1000:
@@ -119,6 +137,7 @@ class IotHubSink:
         self._cert_dir = cert_dir
         self._max_open = max_open
         self._factory = client_factory or _sdk_client
+        self._now = now
         self._clients: dict[str, Any] = {}
 
     async def send(self, device_id: str, message_id: str, body: bytes) -> None:
@@ -127,6 +146,12 @@ class IotHubSink:
         cert, key = self._cert_dir / f"{device_id}.pem", self._cert_dir / f"{device_id}.key"
         if not (cert.is_file() and key.is_file()):
             raise SinkError("DEVICE_CREDENTIAL_MISSING", retryable=False)
+        not_after = _cert_not_after(cert)
+        if not_after is not None and not_after <= self._now():
+            stale = self._clients.pop(device_id, None)
+            if stale is not None:
+                await _quiet_shutdown(stale)
+            raise SinkError(CERT_EXPIRED, retryable=False)
         client = self._clients.get(device_id)
         try:
             if client is None:
@@ -528,7 +553,7 @@ def _report(summary: Summary) -> None:
         summary.failed,
         summary.skipped,
         summary.retries,
-        dict(sorted(summary.codes.items())),
+        _codes_text(summary.codes),
     )
 
 

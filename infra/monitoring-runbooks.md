@@ -667,6 +667,14 @@ simulator only publishes synthetic device messages, so pause the schedule and ke
 manual routes; do not replay without audit. Recovery: next scheduled execution
 Succeeded.
 
+Stale sensor readings while the job shows Succeeded (issue 2951, 2026-12-06): the
+slot line `slot=... sent=0 failed=N` with `codes=DEVICE-CERT-EXPIRED=N` means the
+14 day device X.509 certificates ran out. Older images (before #2907) exit 0 even
+when nothing was sent, so the failed-execution alert stays silent; an image built
+from current source exits 5 and the alert fires. Recovery is an owner step: reissue
+and re-register the device certificates, update the job secrets, rebuild the image
+by digest, then confirm `sent` is above 0 for one slot. Reissue before day 14.
+
 ### Job execution health
 
 Anchor: `job-execution-health`. Workbook tile `job-execution-health` in
