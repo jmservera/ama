@@ -182,6 +182,9 @@ class UnblockTests(unittest.TestCase):
             "Is this case safety compliant?",
             "What safety questions should I ask on this case?",
             "What questions about gas or electrical safety should I raise?",
+            "Which safety-related questions do I need to put to the tenant?",
+            "What should I ask the resident about the gas safety certificate?",
+            "What safety issues must I ask about?",
         ):
             with self.subTest(question=question):
                 self.assertEqual(intent(question), "safety")

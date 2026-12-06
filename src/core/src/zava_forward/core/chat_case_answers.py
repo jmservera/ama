@@ -89,7 +89,8 @@ INTENTS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
         (
             "safety",
             r"\b(safety\s+(?:rules?|requirements?|checks?|steps?|sequence|hold|stops?|compliance|questions?)|"
-            r"compl(?:iant|iance)|questions?\b[^.?!]{0,60}\bsafety)\b",
+            r"compl(?:iant|iance)|questions?\b[^.?!]{0,60}\bsafety|safety[-\s]related|"
+            r"\bask\w*\b[^.?!]{0,60}\bsafety|safety\b[^.?!]{0,60}\bask\w*)\b",
         ),
         (
             "blocked",

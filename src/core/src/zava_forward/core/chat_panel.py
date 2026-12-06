@@ -1261,11 +1261,13 @@ class ChatPanel:
         replies: list[tuple[str | None, str, str]] = []
         failure: Exception | None = None
         receipt.update(model_calls=0, tokens=None)
-        for agent in agents:
+        for position, agent in enumerate(agents):
             if int(receipt["model_calls"]) >= limit:
+                receipt.setdefault("sub_agent_failures", []).extend(agents[position:])
                 break
             agent_system = system_for(agent)
             if len(agent_system) + len(prompt) > MAX_INPUT_CHARS:
+                receipt.setdefault("sub_agent_failures", []).append(agent)
                 continue
             if replies and _over_start_budget(started):
                 receipt.setdefault("sub_agent_failures", []).append(agent)
