@@ -1145,10 +1145,10 @@ remain an owner design decision, not an executable instruction here.
 | `zoneRedundant` (storage ZRS, SQL zone, registry and Container Apps) | `false` | `false` | `false` PLACEHOLDER pending selected-region support and owner decision |
 | `apiMinReplicas` (API minimum, independent of security profile) | `0` | `0` | `0`; explicitly choose `2` for always-on production |
 | Service SKUs | IoT Hub `B1`/1 unit; SQL serverless `GP_S_Gen5`/2 max vCores (`sqlAutoPauseDelayMinutes = 60`); Log Analytics `PerGB2018`; registry Premium; Foundry `S0`; Container Apps Consumption (`monthlyBudget = 300`, `iotHubMonthlyCost = 60`) | same (`serverless` `GP_S_Gen5`/2 max vCores) | IoT Hub `B1`/1 unit; SQL provisioned `GP_Gen5`/2 vCores PLACEHOLDER (`sqlTier = 'provisioned'`, ADR 0002 decision 1); Log Analytics `PerGB2018`; registry Premium; Foundry `S0`; Container Apps Consumption; not a pilot sizing approval |
-| Model SKU/quota inputs (`modelDeployments`) | `standard`: `gpt-4.1-nano`, version `2025-04-14`, `GlobalStandard`, capacity `1` | same (`gpt-4.1-nano`, `2025-04-14`, `GlobalStandard`, capacity `1`), subject to checks | same (`gpt-4.1-nano`, `2025-04-14`, `GlobalStandard`, capacity `1`); `gpt-4.1-nano` and `GP_Gen5` post-date the `2026-10-18` `R4`/`R8`/`R9` snapshot below and remain `Unknown` pending fresh target-subscription checks |
+| Model SKU/quota inputs (`modelDeployments`) | `standard`: `gpt-6.1-terra`, version `2026-10-26`, `GlobalStandard`, capacity `100` (thousand TPM; `gpt-4.1-nano` `2025-04-14`, capacity `1`, is the earlier baseline) | same (`gpt-6.1-terra`, `2026-10-26`, `GlobalStandard`, capacity `100`), subject to checks | same (`gpt-6.1-terra`, `2026-10-26`, `GlobalStandard`, capacity `100`); the model and `GP_Gen5` post-date the `2026-10-18` `R4`/`R8`/`R9` snapshot below and remain `Unknown` pending fresh target-subscription checks |
 | Retention (fixed unless a documented module input exists) | Log Analytics 90 days (development: 31 days for `ContainerAppHTTPLogs` and `ContainerAppSystemLogs` only, via `ordinaryTableRetentionDays`; AI evidence tables stay 90, Refs #2870); SQL PITR 14 days; blob/container soft delete 30 days; ACR 30 days; audit/digest immutability 365 days unlocked; IoT 1 day | same | same; not a legally approved retention schedule |
 | `location` and `sqlLocation` | `uksouth` candidate, recheck | `uksouth` candidate, recheck | empty PLACEHOLDERs retained; pilot `uksouth` selected, separate SQL region unselected |
-| `aiModelLocation`, `aiModelFallbackLocation`, `modelCapacityBudget` | `uksouth`, no fallback, budget 30 | `uksouth`, no fallback, budget 30 | empty model region PLACEHOLDER, no fallback, budget 30 |
+| `aiModelLocation`, `aiModelFallbackLocation`, `modelCapacityBudget` | `uksouth`, no fallback, budget 100 | `uksouth`, no fallback, budget 100 | empty model region PLACEHOLDER, no fallback, budget 100 |
 | `regionCheckReference`, `quotaCheckReference` | empty PLACEHOLDERs | empty PLACEHOLDERs | empty PLACEHOLDERs |
 | Deployable as committed | No: complete placeholders/checks privately | No: complete placeholders/checks privately | No: additionally requires pilot decisions |
 
@@ -1227,7 +1227,8 @@ modules. At historical commit `612cbed7`, those files requested Consumption/inte
 registry Premium. Subsequent repository updates moved `main.pilot.example.bicepparam`
 to provisioned SQL (`sqlTier = 'provisioned'`, `GP_Gen5`) and changed the default
 `modelDeployments` entry to `gpt-4.1-nano` (version `2025-04-14`, `GlobalStandard`,
-capacity `1`); neither `GP_Gen5` nor `gpt-4.1-nano` was queried in the `2026-10-18`
+capacity `1`), and on 2026-12-06 to `gpt-6.1-terra` (version `2026-10-26`,
+`GlobalStandard`, capacity `100`); neither `GP_Gen5` nor the chat model was queried in the `2026-10-18`
 `R4`/`R8`/`R9` snapshot below, so both remain `Unknown` until fresh `R4`, `R8` and
 `R9` queries are recorded on the target subscription. These are template requests, not approved pilot sizing.
 

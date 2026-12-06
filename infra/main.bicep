@@ -141,15 +141,15 @@ param keyVaultPurgeProtection bool = true
 param registryQuarantineEnabled bool = true
 @description('CanNotDelete locks on stateful resources. Required for pilot deployments.')
 param enableLocks bool = false
-@description('Small employee chat model. Model availability and task evaluation must be checked before activation.')
-param chatModelName string = 'gpt-4.1-nano'
+@description('Default employee chat model: Terra, chosen after the 2026-12-06 demo model comparison (docs/capstone/pitch/demo-model-selection-2026-12-06.md). gpt-4.1-nano 2025-04-14 is the earlier baseline. Model availability and task evaluation must be checked before activation.')
+param chatModelName string = 'gpt-6.1-terra'
 @description('Pinned ARM model version, not the combined provider response-model identity.')
-param chatModelVersion string = '2025-04-14'
+param chatModelVersion string = '2026-10-26'
 @allowed(['GlobalStandard', 'Standard'])
 param chatModelSku string = 'GlobalStandard'
-@description('Chat model throughput capacity, not a monetary spending cap. One is the smallest requested allocation.')
+@description('Chat model throughput capacity in thousand tokens per minute, not a monetary spending cap. One is the smallest requested allocation; the demo default is 100.')
 @minValue(1)
-param chatModelCapacity int = 1
+param chatModelCapacity int = 100
 @description('Explicit model override for existing/evaluated stacks. First entry serves standard; second serves capable, or the first serves both when only one is configured. A shared model does not establish capable-tier quality.')
 @minLength(1)
 param modelDeployments array = [
@@ -172,7 +172,7 @@ param aiModelLocation string = location
 param aiModelFallbackLocation string = ''
 @description('Approved total model capacity units for this environment, checked against the quota record. chatModelCapacity must not exceed it. Explicit modelDeployments overrides are checked against it by infra/scripts/region_quota_preflight.py before deployment.')
 @minValue(1)
-param modelCapacityBudget int = 30
+param modelCapacityBudget int = 100
 @description('Map tile URL template for the workbench map (https). Development may use https://tile.openstreetmap.org/{z}/{x}/{y}.png within its usage policy.')
 param tileUrl string = ''
 param tileAttribution string = ''

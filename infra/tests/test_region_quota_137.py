@@ -69,11 +69,11 @@ class PreflightTests(unittest.TestCase):
         "regions": ["uksouth"],
         "quotas": [
             {
-                "name": "model-gpt-4.1-nano",
+                "name": "model-gpt-6.1-terra",
                 "region": "uksouth",
-                "limit": 50,
+                "limit": 200,
                 "used": 2,
-                "requested": 1,
+                "requested": 100,
             }
         ],
     }

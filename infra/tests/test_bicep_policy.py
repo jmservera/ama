@@ -611,10 +611,10 @@ class BicepPolicyTests(unittest.TestCase):
             [
                 {
                     "name": "standard",
-                    "model": "gpt-4.1-nano",
-                    "version": "2025-04-14",
+                    "model": "gpt-6.1-terra",
+                    "version": "2026-10-26",
                     "skuName": "GlobalStandard",
-                    "capacity": 1,
+                    "capacity": 100,
                 }
             ],
         )
