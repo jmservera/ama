@@ -16767,3 +16767,7 @@ the dated findings already recorded in this log.
 
 * Added [UK and EU deployment options note](./research/uk-model-deployment-options-2026-12-06.md) with per-region deployment types and Microsoft data processing wording; updated the index.
 * Added capstone appendix page 67 (model price against quality, and where prompts are processed); delivery history moved to page 68, deck is 68 pages.
+
+## [2026-12-06] add | Foundry staff_reference_grounding eval history
+
+* Added [foundry-eval-history-2026-12-06.md](./research/foundry-eval-history-2026-12-06.md): all 122 Foundry eval runs from the `zava-forward-agents` project in time order, labelled before or after the page embeddings rollout (revision 0000349, 2026-12-05 10:16 UTC), with the like-for-like corrected-harness comparison of Terra, Luna and nano and an explicit list of what is not comparable. Read-only retrieval; updated the index.
