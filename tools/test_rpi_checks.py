@@ -540,6 +540,35 @@ class GateTests(unittest.TestCase):
                 name.endswith(")") and name.split(" (")[1].startswith("test_mssqlstore.")
             )
 
+    def test_every_pinned_sql_test_id_resolves_to_a_real_test(self) -> None:
+        """A renamed test (#2700) left a stale pin that no passing run could ever satisfy."""
+        api = Path(__file__).resolve().parents[1] / "src/api"
+        paths = os.pathsep.join(
+            ["src", "tests", "../core/src", "../agents/src", "../core/tests", "../agents/tests"]
+        )
+        script = (
+            "import sys, unittest\n"
+            "ids = set()\n"
+            "def walk(suite):\n"
+            "    for t in suite:\n"
+            "        walk(t) if isinstance(t, unittest.TestSuite) else ids.add(t.id())\n"
+            "walk(unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:]))\n"
+            "print('\\n'.join(sorted(ids)))\n"
+        )
+        result = subprocess.run(
+            [sys.executable, "-c", script, "test_mssqlstore", gate.SENSOR_MSSQL_SELECTOR],
+            capture_output=True,
+            text=True,
+            cwd=api,
+            env={**os.environ, "PYTHONPATH": paths},
+            check=True,
+        )
+        real = set(result.stdout.split())
+        self.assertFalse([i for i in real if "_FailedTest" in i], real)
+        pinned = {n.split(" (")[1].rstrip(")") for n in gate.SQL_CHAT_REQUIRED_TESTS}
+        pinned |= {n.split(" (")[1].rstrip(")") for n in gate.SENSOR_MSSQL_REQUIRED_TESTS}
+        self.assertEqual(pinned - real, set())
+
     def test_sensor_mssql_discovery_skip_is_exact_and_fail_closed(self) -> None:
         names = gate.SENSOR_MSSQL_REQUIRED_TESTS
         reason = gate.SENSOR_MSSQL_SKIP_REASON

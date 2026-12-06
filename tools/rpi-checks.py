@@ -193,7 +193,7 @@ SQL_CHAT_REQUIRED_TESTS = (
         "test_mssqlstore",
         "MssqlChatDemoMeter",
         "test_demo_path_seeds_synthetic_records_and_admits_exactly_one_call",
-        "test_demo_path_holds_a_second_call_in_the_same_request",
+        "test_demo_path_holds_the_call_after_the_per_request_limit",
         "test_without_the_switch_nothing_is_seeded_and_the_call_is_refused",
         "test_synthetic_price_still_holds_a_live_call_outside_the_demo",
     ),
