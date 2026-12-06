@@ -183,6 +183,14 @@ class TasksMixin:
         self.assertEqual(negated["unresolved"], [])
         self.assertEqual(asserted["unresolved"], ["safety issue is not open on the cases named here"])
 
+    def test_cite_instruction_example_uses_a_real_case_id_for_several_cases(self):
+        sources = {"ZF-2025-0122": ["Stage: Survey booked", "Days in stage: 5"], "ZF-2025-0123": ["Stage: Install"]}
+        several = ai_tasks.cite_instruction(sources)
+        self.assertNotIn("CASE-ID", several)
+        self.assertIn("[[ZF-2025-0122: Stage: Survey booked]]", several)
+        single = ai_tasks.cite_instruction({"ZF-1": ["Stage: Survey booked"]})
+        self.assertIn("for example [[Stage: Survey booked]].", single)
+
     def test_briefing_items_flag_a_wrong_open_safety_count(self):
         facts = [
             dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=1),

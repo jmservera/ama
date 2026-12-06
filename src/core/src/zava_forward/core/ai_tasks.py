@@ -127,11 +127,17 @@ def cite_instruction(sources):
     for cid, labels in sources.items():
         lines.append(f"{cid}: " + "; ".join(labels[:14]))
     multi = len(sources) > 1
+    rule = ai_prompts.CITATION_RULE[1 if multi else 2]
+    if multi:
+        # A literal "CASE-ID" placeholder is copied by the model, so show a real id and label.
+        cid, labels = next(iter(sources.items()))
+        if labels:
+            rule = rule.replace("CASE-ID: Stage: Survey booked", f"{cid}: {labels[0]}")
     return (
         "\n\nCitable facts (cite only these, copied exactly): \n"
         + "\n".join(lines)
         + ai_prompts.CITATION_RULE[0]
-        + ai_prompts.CITATION_RULE[1 if multi else 2]
+        + rule
     )
 
 
