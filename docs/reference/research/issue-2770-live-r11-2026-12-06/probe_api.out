@@ -1,0 +1,177 @@
+{
+ "alerts_status": 200,
+ "coverage_status": "unknown",
+ "precision": {
+  "total": 20,
+  "classified": 0,
+  "false_positives": 0,
+  "unclassified": 20,
+  "false_positive_rate": null,
+  "by_card": [
+   {
+    "card_id": "automated-decision-safeguard",
+    "total": 15,
+    "classified": 0,
+    "false_positives": 0,
+    "false_positive_rate": null
+   },
+   {
+    "card_id": "hazard-awareness-clock",
+    "total": 5,
+    "classified": 0,
+    "false_positives": 0,
+    "false_positive_rate": null
+   }
+  ],
+  "by_home_scope": [
+   {
+    "home_scope": "stock_register",
+    "total": 20,
+    "classified": 0,
+    "false_positives": 0,
+    "false_positive_rate": null
+   }
+  ]
+ },
+ "homes": [
+  {
+   "keys": [
+    "alerts",
+    "home_id"
+   ],
+   "case": null,
+   "alerts": [
+    {
+     "card_id": "hazard-awareness-clock"
+    },
+    {
+     "card_id": "hazard-awareness-clock"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    }
+   ]
+  },
+  {
+   "keys": [
+    "alerts",
+    "home_id"
+   ],
+   "case": null,
+   "alerts": [
+    {
+     "card_id": "hazard-awareness-clock"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    }
+   ]
+  },
+  {
+   "keys": [
+    "alerts",
+    "home_id"
+   ],
+   "case": null,
+   "alerts": [
+    {
+     "card_id": "hazard-awareness-clock"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    },
+    {
+     "card_id": "automated-decision-safeguard"
+    }
+   ]
+  },
+  {
+   "keys": [
+    "alerts",
+    "home_id"
+   ],
+   "case": null,
+   "alerts": [
+    {
+     "card_id": "automated-decision-safeguard"
+    }
+   ]
+  },
+  {
+   "keys": [
+    "alerts",
+    "home_id"
+   ],
+   "case": null,
+   "alerts": [
+    {
+     "card_id": "automated-decision-safeguard"
+    }
+   ]
+  },
+  {
+   "keys": [
+    "alerts",
+    "home_id"
+   ],
+   "case": null,
+   "alerts": [
+    {
+     "card_id": "automated-decision-safeguard"
+    }
+   ]
+  }
+ ],
+ "me": {
+  "status": 200,
+  "role": null,
+  "rule_roles": null,
+  "keys": [
+   "account",
+   "counts",
+   "map",
+   "navigation",
+   "regulatory_output_guard",
+   "services",
+   "staff",
+   "user",
+   "work_queues"
+  ]
+ },
+ "/api/regulatory/status": {
+  "status": 403,
+  "json": {
+   "error": "Your role does not include this."
+  }
+ },
+ "/api/regulatory/inbox": {
+  "status": 403,
+  "json": {
+   "error": "Your role does not include this."
+  }
+ }
+}

@@ -168,6 +168,18 @@ class RuleAlertApi(unittest.TestCase):
                 (name, name, name, case_id, "2026-01-01T00:00:00+00:00", json.dumps(alert)),
             )
 
+    def test_chat_alert_rows_are_role_scoped_scalars_for_the_assistant(self) -> None:
+        self.assertEqual(self.report()[0], 200)
+        owner = self.store.staff["owner@example.test"]
+        rows = self.app.chat_alert_rows(owner, "ZF-1")
+        self.assertTrue(rows)
+        self.assertEqual(rows[0]["result"], "breach risk")
+        self.assertTrue(all(isinstance(v, (str, type(None))) for r in rows for v in r.values()))
+        quality = self.store.staff["quality@example.test"]
+        self.assertEqual(self.app.chat_alert_rows(quality, "ZF-1"), [])
+        self.app.law = None
+        self.assertEqual(self.app.chat_alert_rows(owner, "ZF-1"), [])
+
     def test_alerts_endpoint_returns_ranked_home_groups_and_precision(self) -> None:
         self.assertEqual(self.report()[0], 200)
         self.seed_clones()

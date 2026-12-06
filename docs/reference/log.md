@@ -16716,4 +16716,7 @@ the dated findings already recorded in this log.
 ## [2026-12-06] add | Issue 2736 live probe r358
 
 * Added [issue 2736 live probe note](./research/2026-12-06-issue-2736-live-r358.md) with a per-criterion table and a safety-intent routing fix.
+## [2026-12-06] add | Issue 2770 live round 11
+
+* Added [issue 2770 live round 11 note](./research/issue-2770-live-r11-2026-12-06.md) with a per-criterion table; original RPI records are under `research/reports/2026-12-06/issue-2770-live-r11/rpi/`.
 * Updated the index.

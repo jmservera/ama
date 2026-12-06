@@ -148,6 +148,21 @@ class ChatIsolationTests(Matrix):
             rec["role"] = role
         self.assertEqual(self.api(role, "/api/chat/threads", {"case_id": "ZF-404"})[0], 404)
 
+    def test_alert_rows_reach_prompt_and_facts_and_failure_is_empty(self):
+        role = "Retrofit Programme Manager"
+        tid = self.thread(role)
+        user = self.store.staff[self.email(role)]
+        row = dict(result="breach risk", noticed="ALERT-CANARY", label="synthetic-demo exercise control, not law")
+        iso = ChatIsolation(self.store)
+        self.assertNotIn("regulatory_alerts", iso.build_prompt(user, tid, "hi")[2])
+        iso.alerts = lambda u, case_id: [row]
+        self.assertIn("ALERT-CANARY", iso.build_prompt(user, tid, "hi")[2])
+        case_id = self.store.chat_resume(user, tid)["case_id"]
+        self.assertEqual(iso.case_facts(user, case_id)["regulatory_alerts.0.noticed"], "ALERT-CANARY")
+        iso.alerts = lambda u, case_id: 1 / 0
+        self.assertNotIn("regulatory_alerts", iso.build_prompt(user, tid, "hi")[2])
+        self.assertFalse([k for k in iso.case_facts(user, case_id) if k.startswith("regulatory_alerts")])
+
     def test_memory_lifecycle_gates_the_prompt(self):
         pm, role = "Retrofit Programme Manager", "Quality Inspector"
         tid = self.thread(role, task=self.TASK)
