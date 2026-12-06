@@ -12863,7 +12863,7 @@
             8.0,
             0.3
           ],
-          "text": "Sources: docs/reference/research/uk-model-deployment-options-2026-12-06.md; AI Tokenomics (PR 2922).",
+          "text": "Sources: docs/reference/research/uk-model-deployment-options-2026-12-06.md; docs/reference/resources/ai-tokenomics.md.",
           "size": 12,
           "color": "50655E",
           "bold": false
@@ -12881,10 +12881,10 @@
       "revised_notes": [
         "B33 | Model price, quality and where prompts are processed",
         "SAY IF ASKED: price and quality sit side by side. Terra scored 81% on the 26-question set and costs about GBP 0.76 per million input tokens and 3.81 per million output tokens at Azure list price; Luna scored 73% at about a tenth of the price. We kept Terra for answer quality; this is a trade-off we state, not a saving. Per home, Terra is a planning range of GBP 0.21 to 1.05, about 0.42 at a 75/25 mix and about 0.31 at the measured 88% input split. Nano costs about GBP 0.076 and 0.305 and scored 50%.",
-        "PRICES: Azure Retail Prices API, uksouth, GlobalStandard, retrieved 6 December 2026, converted at the rate the API implies; nano is converted from USD. GBP only. These are list prices, not a Finance-approved exchange rate, and the per-home range is 275,360 tokens at an assumed mix, not a measured cost. Source: docs/reference/resources/ai-tokenomics.md and docs/capstone/pitch/tokenomics-cost-per-home-vs-value.md from PR 2922, which is not yet merged.",
+        "PRICES: Azure Retail Prices API, uksouth, GlobalStandard, retrieved 6 December 2026, converted at the rate the API implies; nano is converted from USD. GBP only. These are list prices, not a Finance-approved exchange rate, and the per-home range is 275,360 tokens at an assumed mix, not a measured cost. Source: docs/reference/resources/ai-tokenomics.md and docs/capstone/pitch/tokenomics-cost-per-home-vs-value.md.",
         "DATA PROCESSING: Microsoft documents three cases. Global types may process data in any Azure region; Data Zone types process within the US, EU or APAC zone; Standard types process within the customer-specified Azure geography, and might move data between regions inside that geography. Data at rest stays in the designated geography for all types. The model catalogue for the subscription, listed on 6 December 2026, shows no DataZoneStandard model in uksouth and no Standard or data zone model in ukwest. Regional Standard in uksouth covers only gpt-4o, gpt-4.1-mini, text-embedding-ada-002 and text-embedding-3-large. Terra, Luna, nano and text-embedding-3-small are GlobalStandard or other tiers there. The EU Data Zone regions swedencentral and francecentral offer Terra, Luna and text-embedding-3-small.",
         "BOUNDARY: the demo uses synthetic data only. Residency for production is an open item that needs a DPO and Legal decision; nothing here is a legal conclusion. The catalogue lists what this subscription could deploy on the retrieval date and can change. Microsoft's page does not name UK as a data zone, so a UK-only guarantee relies on the regional Standard type.",
-        "SOURCES: docs/reference/research/uk-model-deployment-options-2026-12-06.md; docs/capstone/pitch/demo-model-selection-2026-12-06.md; https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/deployment-types."
+        "SOURCES: docs/reference/research/uk-model-deployment-options-2026-12-06.md; docs/capstone/pitch/demo-model-selection-2026-12-06.md; docs/capstone/pitch/tokenomics-cost-per-home-vs-value.md; docs/reference/resources/ai-tokenomics.md; docs/reference/research/terra-token-usage-2026-12-06.md; https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/deployment-types."
       ],
       "notes": "B33 | Model price, quality and where prompts are processed\nAdded in the 6 December price and residency revision. See docs/reference/research/uk-model-deployment-options-2026-12-06.md."
     },

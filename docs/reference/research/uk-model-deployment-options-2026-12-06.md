@@ -46,5 +46,6 @@ Choose the production deployment type and region. Options are a UK-only model on
 
 ## Related
 
-* [AI Tokenomics](../resources/ai-tokenomics.md) holds the Terra list prices (GBP, `uksouth` GlobalStandard, 2026-12-06) in the pricing update on PR 2922, which was not yet merged when this note was written.
+* [Terra, Luna and nano list prices in GBP](../resources/ai-tokenomics.md#terra-luna-and-nano-list-prices-in-gbp-2026-12-06) (`uksouth` GlobalStandard, 2026-12-06), and the [per-home range and value comparison](../../capstone/pitch/tokenomics-cost-per-home-vs-value.md).
+* [Terra token usage on the evaluation requests](./terra-token-usage-2026-12-06.md) gives the measured input and output split.
 * Capstone page 67, "Model price, quality and where prompts are processed", shows these findings.

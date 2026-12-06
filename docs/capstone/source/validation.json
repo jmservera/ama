@@ -2,14 +2,14 @@
   "source_as_of": "2026-12-06",
   "status": "local-package-and-native-pdf-verified",
   "revision": "Owner PowerPoint annotations imported, TODOs and open questions answered with dated qualifications, and matching deliveries regenerated.",
-  "status_limit": "Prepared, not rehearsed or human-accepted. Native PDF and all internal jump destinations checked. No visible slide/media change; tenant residency, model eligibility, live reviewer evidence and Legal/DPO approval remain open.",
+  "status_limit": "Prepared, not rehearsed or human-accepted. Native PDF and all internal jump destinations checked. No visible slide/media change; tenant residency, model eligibility, live reviewer evidence and Legal/DPO approval remain open. The PDF and native_render block describe the earlier 66-page PowerPoint render and were not regenerated for the 6 December pages 66 and 67 (Linux build and Verify only).",
   "validation_tier": "focused: presentation and local authoring only; no runtime, infrastructure, spending, security-control or repository gate-semantic change",
   "package": {
     "status": "pass",
-    "slides": 66,
-    "nonempty_notes": 66,
-    "navigation_actions": 122,
-    "package_members": 356,
+    "slides": 68,
+    "nonempty_notes": 68,
+    "navigation_actions": 128,
+    "package_members": 364,
     "baseline_members": 292,
     "added_media_parts": [
       "ppt/media/icon-assessment.png",
@@ -42,6 +42,8 @@
       "ppt/notesSlides/_rels/notesSlide64.xml.rels",
       "ppt/notesSlides/_rels/notesSlide65.xml.rels",
       "ppt/notesSlides/_rels/notesSlide66.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide67.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide68.xml.rels",
       "ppt/notesSlides/notesSlide55.xml",
       "ppt/notesSlides/notesSlide56.xml",
       "ppt/notesSlides/notesSlide57.xml",
@@ -54,6 +56,8 @@
       "ppt/notesSlides/notesSlide64.xml",
       "ppt/notesSlides/notesSlide65.xml",
       "ppt/notesSlides/notesSlide66.xml",
+      "ppt/notesSlides/notesSlide67.xml",
+      "ppt/notesSlides/notesSlide68.xml",
       "ppt/slides/_rels/slide55.xml.rels",
       "ppt/slides/_rels/slide56.xml.rels",
       "ppt/slides/_rels/slide57.xml.rels",
@@ -66,6 +70,8 @@
       "ppt/slides/_rels/slide64.xml.rels",
       "ppt/slides/_rels/slide65.xml.rels",
       "ppt/slides/_rels/slide66.xml.rels",
+      "ppt/slides/_rels/slide67.xml.rels",
+      "ppt/slides/_rels/slide68.xml.rels",
       "ppt/slides/slide55.xml",
       "ppt/slides/slide56.xml",
       "ppt/slides/slide57.xml",
@@ -77,7 +83,9 @@
       "ppt/slides/slide63.xml",
       "ppt/slides/slide64.xml",
       "ppt/slides/slide65.xml",
-      "ppt/slides/slide66.xml"
+      "ppt/slides/slide66.xml",
+      "ppt/slides/slide67.xml",
+      "ppt/slides/slide68.xml"
     ],
     "changed_members": [
       "[Content_Types].xml",
@@ -111,6 +119,8 @@
       "ppt/notesSlides/_rels/notesSlide64.xml.rels",
       "ppt/notesSlides/_rels/notesSlide65.xml.rels",
       "ppt/notesSlides/_rels/notesSlide66.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide67.xml.rels",
+      "ppt/notesSlides/_rels/notesSlide68.xml.rels",
       "ppt/notesSlides/notesSlide1.xml",
       "ppt/notesSlides/notesSlide10.xml",
       "ppt/notesSlides/notesSlide11.xml",
@@ -174,6 +184,8 @@
       "ppt/notesSlides/notesSlide64.xml",
       "ppt/notesSlides/notesSlide65.xml",
       "ppt/notesSlides/notesSlide66.xml",
+      "ppt/notesSlides/notesSlide67.xml",
+      "ppt/notesSlides/notesSlide68.xml",
       "ppt/notesSlides/notesSlide7.xml",
       "ppt/notesSlides/notesSlide8.xml",
       "ppt/notesSlides/notesSlide9.xml",
@@ -196,6 +208,8 @@
       "ppt/slides/_rels/slide64.xml.rels",
       "ppt/slides/_rels/slide65.xml.rels",
       "ppt/slides/_rels/slide66.xml.rels",
+      "ppt/slides/_rels/slide67.xml.rels",
+      "ppt/slides/_rels/slide68.xml.rels",
       "ppt/slides/slide1.xml",
       "ppt/slides/slide10.xml",
       "ppt/slides/slide11.xml",
@@ -259,6 +273,8 @@
       "ppt/slides/slide64.xml",
       "ppt/slides/slide65.xml",
       "ppt/slides/slide66.xml",
+      "ppt/slides/slide67.xml",
+      "ppt/slides/slide68.xml",
       "ppt/slides/slide7.xml",
       "ppt/slides/slide8.xml",
       "ppt/slides/slide9.xml"
@@ -517,12 +533,12 @@
       43
     ],
     "full_manifest_and_media_verified": true,
-    "candidate_sha256": "4dda0f22e2eee30f52df3ab86aa6f116431eae93976888c889e8d0532ba4acdf",
+    "candidate_sha256": "53141d6bf2a6f87523a924a3a8cb492ddb0e792eb149a2f415e6e6e3e90e4a7f",
     "baseline_sha256": "35bc256cc23e40f44f7791041cebd4c9889a71306608696ff091941359153a73",
     "source_hash_convention": "SHA-256 of UTF-8 bytes with CRLF and CR normalized to LF; BOM and all other bytes preserved.",
-    "manifest_sha256": "ee22e7c62a51848ecaadb8feff85abe0c6dacdbc28627ea5cc888575cc386644",
+    "manifest_sha256": "b7dfdeaf3f780c72be095f256b26b0cdddb5c9cc6bf0953f29ccd92e64e7497f",
     "asset_catalog_sha256": "1597ad43c645a7dbab14a29e7115ada07792e465a79e29933905809398244241",
-    "builder_sha256": "9afc93c909ebddc7c2d3c448929615cf1c8519d3cd2bb0f3704bf3c8ba1700d0",
+    "builder_sha256": "ef8c9b07f10bb9a242f2bb4d1444b128c4ecf5821be1e556628871d8cfcd248b",
     "native_helper_sha256": "9a413886d64aaf0822286a557ad5e1c7088853a7dc14f4f0ad8ba226751c29fc"
   },
   "source_verification": {
@@ -573,7 +589,7 @@
       {
         "slide": 11,
         "name": "Footer navigation",
-        "text": "\r\u00a0",
+        "text": "\r ",
         "bound_height": 22.8,
         "available_height": 14.40000057220459,
         "bound_width": 4.3750396,
@@ -618,7 +634,7 @@
       {
         "slide": 12,
         "name": "Footer navigation",
-        "text": "\r\u00a0",
+        "text": "\r ",
         "bound_height": 22.8,
         "available_height": 14.40000057220459,
         "bound_width": 4.3750396,
@@ -636,7 +652,7 @@
       {
         "slide": 14,
         "name": "Eyebrow",
-        "text": "ACT 3 \u00b7 THE PRODUCT\r\u00a0",
+        "text": "ACT 3 · THE PRODUCT\r ",
         "bound_height": 15.6,
         "available_height": 18.000000953674316,
         "bound_width": 165.37505,
@@ -663,7 +679,7 @@
       {
         "slide": 14,
         "name": "Footer navigation",
-        "text": "\r\u00a0",
+        "text": "\r ",
         "bound_height": 22.8,
         "available_height": 14.40000057220459,
         "bound_width": 4.3750396,
@@ -969,7 +985,7 @@
       {
         "slide": 16,
         "name": "Eyebrow",
-        "text": "ACT 3 \u00b7 THE PRODUCT\r\u00a0",
+        "text": "ACT 3 · THE PRODUCT\r ",
         "bound_height": 15.6,
         "available_height": 18.000000953674316,
         "bound_width": 165.37505,
@@ -996,7 +1012,7 @@
       {
         "slide": 16,
         "name": "Footer navigation",
-        "text": "\r\u00a0",
+        "text": "\r ",
         "bound_height": 22.8,
         "available_height": 14.40000057220459,
         "bound_width": 4.3750396,
@@ -1173,8 +1189,8 @@
   },
   "pitch": {
     "runbook_sha256": "a2c9f6366a9bc40bc39a273108d790d9023133c79a4918d03c5a964b016d236a",
-    "script_sha256": "51e0c643d577c7661e9286cbc11c42fe37185f5dd1371c71b6c5b524b5b71484",
-    "question_bank_sha256": "834d58a5896ba688c33a24c567be98dd8049ce610b180ff015a82fe79672829c",
+    "script_sha256": "f69764f97ac6dfcd12caed4ec9331e9708db85256a6701f2e1c0fdd1c0b67a45",
+    "question_bank_sha256": "5e88106da7436ce6b4fd3156ed28c1fc97fcfa8dd17ce72c98eed9f5be23251e",
     "route_name": "Pitch",
     "physical_pages": [
       1,
@@ -1285,7 +1301,7 @@
         {
           "slide": 11,
           "name": "Footer navigation",
-          "text": "\r\u00a0",
+          "text": "\r ",
           "bound_height": 22.8,
           "available_height": 14.40000057220459,
           "bound_width": 4.3750396,
@@ -1330,7 +1346,7 @@
         {
           "slide": 12,
           "name": "Footer navigation",
-          "text": "\r\u00a0",
+          "text": "\r ",
           "bound_height": 22.8,
           "available_height": 14.40000057220459,
           "bound_width": 4.3750396,
@@ -1348,7 +1364,7 @@
         {
           "slide": 14,
           "name": "Eyebrow",
-          "text": "ACT 3 \u00b7 THE PRODUCT\r\u00a0",
+          "text": "ACT 3 · THE PRODUCT\r ",
           "bound_height": 15.6,
           "available_height": 18.000000953674316,
           "bound_width": 165.37505,
@@ -1375,7 +1391,7 @@
         {
           "slide": 14,
           "name": "Footer navigation",
-          "text": "\r\u00a0",
+          "text": "\r ",
           "bound_height": 22.8,
           "available_height": 14.40000057220459,
           "bound_width": 4.3750396,
@@ -1681,7 +1697,7 @@
         {
           "slide": 16,
           "name": "Eyebrow",
-          "text": "ACT 3 \u00b7 THE PRODUCT\r\u00a0",
+          "text": "ACT 3 · THE PRODUCT\r ",
           "bound_height": 15.6,
           "available_height": 18.000000953674316,
           "bound_width": 165.37505,
@@ -1708,7 +1724,7 @@
         {
           "slide": 16,
           "name": "Footer navigation",
-          "text": "\r\u00a0",
+          "text": "\r ",
           "bound_height": 22.8,
           "available_height": 14.40000057220459,
           "bound_width": 4.3750396,
@@ -1933,7 +1949,7 @@
         {
           "slide": 34,
           "name": "Index B05",
-          "text": "39\u00a0\u00a0\u00a0Technology 62; inference 31; ledger 39",
+          "text": "39   Technology 62; inference 31; ledger 39",
           "bound_width": 249.83,
           "available_width": 408.2400150299072,
           "bound_height": 15.6,
@@ -1943,7 +1959,7 @@
         {
           "slide": 66,
           "name": "Eyebrow",
-          "text": "APPENDIX \u00b7 DELIVERY",
+          "text": "APPENDIX · DELIVERY",
           "bound_width": 131.56,
           "available_width": 434.3999881744385,
           "bound_height": 14.075039,
