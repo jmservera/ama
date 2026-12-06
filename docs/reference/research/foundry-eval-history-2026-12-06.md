@@ -58,7 +58,7 @@ repository was created, changed or deleted, and no credential appears here.
 * Terra, nano and Luna captures ran on revisions `0000359` to `0000363` (image
   `r16-0c08e96db`, then `r17-ce500536d`); both contain the embeddings code.
   The model deployment was switched for each capture, per
-  [the model selection note](../capstone/pitch/demo-model-selection-2026-12-06.md).
+  [the model selection note](../../capstone/pitch/demo-model-selection-2026-12-06.md).
 
 ## Tagged runs
 
