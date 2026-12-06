@@ -95,7 +95,8 @@ const CaseWorkspace = (() => {
       const records = new Map([...app.querySelectorAll(".aimeta[data-record-id]")].map(node => [node.dataset.recordId, node]));
       const draftCount = [...records.values()].filter(node => node.dataset.reviewState === "Not reviewed").length;
       const count = Number(assistant.dataset.waiting || 0) + draftCount;
-      const unknown = assistant.dataset.assistance?.startsWith("AI assistance unavailable");
+      // Disabled AI still leaves a known count when the proposal list loaded; only a failed load is unknown.
+      const unknown = assistant.dataset.assistance?.startsWith("AI assistance unavailable") && !assistant.dataset.countKnown;
       const loading = !assistant.hasAttribute("data-waiting");
       const state = aiMode.workflow ? "Workflow-only mode." : assistant.dataset.assistance || "Loading assistance. Ordinary case work continues.";
       const text = unknown ? `AI review count unavailable.${draftCount ? ` ${draftCount} local drafts to review.` : ""}` : loading ? "AI review count loading." : count ? `${count} AI suggestions waiting for review.` : "No AI suggestions waiting.";
