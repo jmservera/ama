@@ -16712,3 +16712,8 @@ the dated findings already recorded in this log.
 
 * Added [issue 2741 live round 14 note](./research/issue-2741-live-r14-2026-12-06.md) with a per-criterion table.
 * Updated the index.
+
+## [2026-12-06] add | Issue 2736 live probe r358
+
+* Added [issue 2736 live probe note](./research/2026-12-06-issue-2736-live-r358.md) with a per-criterion table and a safety-intent routing fix.
+* Updated the index.

@@ -1,0 +1,21 @@
+{
+ "start_utc": "2026-12-06T03:04:48Z",
+ "asks": [
+  {
+   "case": "ZF-2025-0122",
+   "question": "what questions about gas or electrical safety should I raise",
+   "answer": "Assistant\nOutcome: withheld\nHandled by the General agent. No specialist agent matches this question, so the general agent answers it.\nAnswer origin: Withheld. Cited sources did not support a stated status or figure (no record changed)\n\nThat reply was withheld by a safety check, so it is not shown. No record was changed. Check any status or figure on the case card yourself, or ask the data owner, a person who can help.\n\nSkill: general. Conversation id: CT-41e416990b1b449e. Model calls: 1. Tokens: 4281. Outcome: withheld. Cost: Unknown. Questions in this conversation: 1 of 100. Source: no answer was shown. The reply checks stopped the draft. No record changed.\nSources (0)\n\nReply withheld. Check the case card for recorded facts.\n\nDo not enter personal or sensitive resident information. Chat cannot approve or change records.\nYour work question\nPress Enter to send. Press Shift and Enter for a"
+  },
+  {
+   "case": "ZF-2026-0741",
+   "question": "Which questions should I ask about the safety stop on this case?",
+   "answer": "Assistant\nOutcome: answer\nHandled by the General agent. No specialist agent matches this question, so the general agent answers it.\nAnswer origin: Deterministic decision or workflow rule (not generative AI; no record changed)\n\nThis chat restates the recorded safety items and the workflow safety sequence. A named person decides whether a safety rule is met.\nOpen safety items on the record:\n* Damp and mould, Raised. Owner: Aadi Kapoor.\nSafety stop sequence: hazard referral, then receipt by the responsible owner, then acceptance, then repair evidence, then an independent restart decision by a different person. The chat takes none of these steps.\nRecorded status: Stopped until Aadi Kapoor obtains evidence and an independent decision to restart retrofit work.\nWhat is recorded as stopping this case now, most important first:\n1. Safety review: Retrofit work is stopped for safety review. Owner: "
+  },
+  {
+   "case": "ZF-2026-0741",
+   "question": "What do I need to ask the resident about safety?",
+   "answer": "Assistant\nOutcome: answer\nHandled by the General agent. No specialist agent matches this question, so the general agent answers it.\nAnswer origin: Generative model suggestion (unapproved; check cited sources; no record changed)\n\nYou need to ask the resident about any safety concerns or hazards they are aware of in their home, especially related to the safety review process. Confirm if they have any specific safety issues or hazards that need to be addressed before work can restart, and ensure they understand the ongoing safety investigations and requirements for their property.\n\nOnly the displayed case facts are available. Survey, funding and quality evidence not listed here is unavailable. Open the permitted workflow to check missing facts.\n\nReference copies only; current legal applicability is not verified. A named legal, compliance or professional owner must review consequential use.\n"
+  }
+ ],
+ "end_utc": "2026-12-06T03:07:03Z"
+}
