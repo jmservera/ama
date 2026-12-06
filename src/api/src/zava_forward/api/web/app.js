@@ -485,9 +485,8 @@ async function route() {
     }
   }
   if (nextHash !== displayedHash) delete me.assistantQueueDrafts;
-  if (typeof employeeChat !== "undefined"
-      && (nextHash.split("?")[0] !== displayedHash.split("?")[0]
-        || employeeChat.caseIdFromHash(nextHash) !== employeeChat.caseIdFromHash(displayedHash))) employeeChat.reset();
+  if (nextHash.split("?")[0] !== displayedHash.split("?")[0]
+      && typeof employeeChat !== "undefined") employeeChat.reset();
   displayedHash = nextHash;
   if (caseSession && nextHash.split("?")[0] !== `#/case/${encodeURIComponent(caseSession.id)}`) {
     caseSession.controller?.dispose();
