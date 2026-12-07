@@ -581,8 +581,8 @@ not asking to give the assistant more authority."
 
 The demo profile (`ZF_DEPLOYMENT_PROFILE=demo`, exact match) admits synthetic
 traffic through gates a real customer must decide. The stand-in owner is
-`DEMO-PROFILE-RELEASE-2701`, with a 7-day release limited to 200 calls and
-1,000,000 tokens; it grants no live authority. The
+`DEMO-PROFILE-RELEASE-2701`, with a release valid for 390 days (owner approval 2026-12-07), limited to 400 calls and
+2,000,000 tokens; it grants no live authority. The
 [bypassed-gates note](../../reference/research/issue-2701-demo-bypassed-gates.md)
 holds the full table. The live deployment of this change is unproven.
 

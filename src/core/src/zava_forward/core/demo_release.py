@@ -18,9 +18,11 @@ from . import ai_registry, rai_release
 from . import assistant_release as rel
 
 TASKS = ("priority", "funding_draft", "briefing", "read_document")
-MAX_DAYS = 14
-CALL_LIMIT = 200
-TOKEN_LIMIT = 1_000_000
+# Owner approval 2026-12-07: demo records last to the end of 2027 so demos repeat after the panel.
+MAX_DAYS = 400
+DEFAULT_DAYS = 390
+CALL_LIMIT = 400
+TOKEN_LIMIT = 2_000_000
 ROLE = "Retrofit Programme Manager"
 PROFILE_ENV = "ZF_DEPLOYMENT_PROFILE"
 PROFILE_VALUE = "demo"
@@ -102,7 +104,7 @@ def provision(
     approver_email: str,
     approval_id: str,
     tasks: tuple[str, ...] = TASKS,
-    days: int = 7,
+    days: int = DEFAULT_DAYS,
 ) -> dict[str, str]:
     """Record one bounded active release per task and return {task: release id}."""
     if not 1 <= days <= MAX_DAYS:
@@ -139,7 +141,7 @@ def admit_demo_traffic(
     ai: Any,
     capabilities: tuple[str, ...] | None = None,
     env: Mapping[str, str] | None = None,
-    days: int = 7,
+    days: int = DEFAULT_DAYS,
 ) -> list[str]:
     """Demo profile only: record a bounded release for each task that has no matching one.
 

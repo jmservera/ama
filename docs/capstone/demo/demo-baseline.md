@@ -125,7 +125,7 @@ The planner in `tools/demo_consent_mix.py` fixes the window at 13 days from the 
 | --- | --- | --- | --- |
 | Law store | Sources and provisions | 16 sources and 1,313 provisions, reproduced from the register on 2026-12-03 | Grounded rules answer |
 | Demo release | Approval id | `DEMO-PROFILE-RELEASE-2701`, a stand-in owner that grants no live authority | AI beats |
-| Demo release | Validity | Covers 2026-12-14 09:00 to 11:00 UTC; the module caps a release at 14 days, so a record issued before 2026-11-30 does not cover `D` | AI beats |
+| Demo release | Validity | Covers 2026-12-14 09:00 to 11:00 UTC; the module caps a release at 400 days (owner approval 2026-12-07; it was 14), so the record in force before this change expires 2026-12-13T17:41Z and does not cover `D` | AI beats |
 | Demo release | Re-issue | Never automatic. A person issues a new record, with a named approver, through `assistant_release.record`; the old record is superseded, not edited | AI beats |
 | `assistant_events` | Checkpoint decision | Append-only. Record the row count and the newest event id before a reset and compare after; the count may only grow. No delete, update or truncate | Execution evidence |
 | AI meter | Headroom (issue 2829) | At least 20 calls left in the current UTC quarter-hour window, at least 100 ledger rows left, rows left for the days to the panel at 3,000 rows a day (50,000 row cap), and at most 10 alert rows in the last 3 hours. Read from `GET /api/ai/meter` (manager only). The hold seen in rehearsal was the row cap, not a call limit | Any live AI beat |
@@ -173,7 +173,7 @@ The Overview map count follows the viewport; the case list shows the whole selec
 | Handoff overdue | Due 2026-10-16T08:00Z; overdue for any `D` after that | 59 days |
 | Sensor control window end | `D` plus 7 days or later | 2026-12-21T00:00Z |
 | Reading freshness | Reading within 900 seconds of the clock | Check in preflight at 09:00 UTC |
-| Demo release validity | Issue no earlier than `D` minus 14 days and a named approver | Check in preflight |
+| Demo release validity | Issue a record that covers `D` with a named approver | Check in preflight |
 
 ## Reset rules
 
