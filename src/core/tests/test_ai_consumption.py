@@ -15,6 +15,8 @@ from typing import Any
 from unittest.mock import patch
 
 from zava_forward.core.ai_consumption import (
+    ALERT_ROWS_PER_WINDOW,
+    ALERT_WINDOW,
     COMPONENTS,
     QUALITY,
     UNKNOWN,
@@ -671,6 +673,38 @@ class ConsumptionTests(unittest.TestCase):
                 "reason=price-unknown route=workflow-only"
             ],
         )
+
+    def alert_rows(self) -> list[dict[str, Any]]:
+        return [r for r in self.records() if r["kind"] == "alert"]
+
+    def test_repeated_held_attempts_spend_a_bounded_number_of_alert_rows(self) -> None:
+        burst = ALERT_ROWS_PER_WINDOW * 3
+        with self.assertLogs("zava_forward.core.ai_consumption", "WARNING") as logs:
+            for n in range(burst):
+                with self.assertRaisesRegex(DispatchHeld, "authority-unknown"):
+                    self.ledger.reserve(
+                        self.context(f"scan-{n}", root=reference(f"r{n}")), MODEL, 1, 1
+                    )
+        self.assertEqual(len(logs.output), burst)
+        self.assertEqual(len(self.alert_rows()), ALERT_ROWS_PER_WINDOW)
+        self.assertEqual(self.ledger.alert_rows_suppressed, burst - ALERT_ROWS_PER_WINDOW)
+
+    def test_alert_row_budget_is_per_reason_and_resets_each_window(self) -> None:
+        def burst(reason: str, count: int) -> None:
+            for n in range(count):
+                with self.assertRaisesRegex(DispatchHeld, reason):
+                    attempt = f"{reason}-{self.port.clock}-{n}"
+                    self.ledger.reserve(self.context(attempt, root=reference(attempt)), MODEL, 1, 1)
+
+        burst("authority-unknown", ALERT_ROWS_PER_WINDOW + 2)
+        self.authorize(start=START, end="2026-10-31T06:00:00Z")
+        burst("authority-expired", ALERT_ROWS_PER_WINDOW + 2)
+        reasons = [r["reason"] for r in self.alert_rows()]
+        self.assertEqual(reasons.count("authority-unknown"), ALERT_ROWS_PER_WINDOW)
+        self.assertEqual(reasons.count("authority-expired"), ALERT_ROWS_PER_WINDOW)
+        self.port.clock += ALERT_WINDOW + 1
+        burst("authority-expired", 1)
+        self.assertEqual(len(self.alert_rows()), 2 * ALERT_ROWS_PER_WINDOW + 1)
 
     def test_metadata_canaries_and_historical_output_not_exported(self) -> None:
         self.accepted()

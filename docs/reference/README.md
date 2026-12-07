@@ -116,6 +116,8 @@ reductions, the wait-budget check and a per-criterion proven or unproven table.
 The [live receiver hang note](./research/2026-12-04-issue-2201-live-receiver-hang.md)
 (issue 2201) records the receiver hang, lock and collation causes and fixes.
 
+The [issue 2954 ledger row evidence](./research/2026-12-06-issue-2954-ai-ledger-row-consumption.md) records what spends AI ledger rows on the demo (alert-row bursts), the alert row budget guard and a per-criterion table (#2954).
+
 The [issue 2831 map evidence](./research/2026-12-04-issue-2831-demo-map-live.md) records the marker picker, map/list count label, saved-document dialog fix and a per-criterion table (#2831).
 
 The [issue 2769 case tab text evidence](./research/2026-12-04-issue-2769-case-tab-text-evidence.md) records live word counts per case tab before and after folding record details, with unproven items (#2769).

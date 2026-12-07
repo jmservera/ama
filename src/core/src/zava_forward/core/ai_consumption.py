@@ -27,6 +27,10 @@ LOG = logging.getLogger(__name__)
 SCHEMA = "ai-consumption-v1"
 PARTITION = "ai-consumption"
 MAX_EVENTS = 50000
+# Held attempts repeat (a scanner burst against one unsettled reservation or an uncovered slot).
+# Each owner, reason and route keeps this many alert rows per window; hold and log are unchanged.
+ALERT_WINDOW = 900.0
+ALERT_ROWS_PER_WINDOW = 25
 UNKNOWN = "Unknown"
 REJECTED_USAGE: dict[str, int | None] = dict(
     prompt_tokens=0, completion_tokens=0, total_tokens=0, cached_tokens=0, reasoning_tokens=0
@@ -511,6 +515,7 @@ class Consumption:
         self.port = port
         self._cache_lock = threading.Lock()
         self._rows: list[tuple[float, str, dict[str, Any]]] = []
+        self.alert_rows_suppressed = 0
 
     def _fetch(self, db: Any, since: float | None) -> list[tuple[float, str, dict[str, Any]]]:
         query = "SELECT at, id, body FROM assistant_events WHERE task_id=?"
@@ -609,7 +614,25 @@ class Consumption:
         if kind == "alert":
             fields["at"] = self.port.now(db)
             LOG.warning("AI_LIMIT_BREACH reason=%s route=%s", fields["reason"], fields["route"])
+            if self._alert_row_budget_spent(fields):
+                self.alert_rows_suppressed += 1
+                return
         self.port.event(db, PARTITION, schema=SCHEMA, kind=kind, **fields)
+
+    def _alert_row_budget_spent(self, alert: Mapping[str, Any]) -> bool:
+        """Best effort per process view: the cache is current inside the writing transaction."""
+        same = 0
+        for at, _, body in reversed(self._rows):
+            if at < alert["at"] - ALERT_WINDOW:
+                break
+            if (
+                body["kind"] == "alert"
+                and body["owner"] == alert["owner"]
+                and body["reason"] == alert["reason"]
+                and body["route"] == alert["route"]
+            ):
+                same += 1
+        return same >= ALERT_ROWS_PER_WINDOW
 
     @staticmethod
     def _currency_hold(

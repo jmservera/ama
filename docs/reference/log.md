@@ -16784,3 +16784,6 @@ the dated findings already recorded in this log.
 ## [2026-12-06] add | Issue 2952 law-chat latency and 400 note
 
 * Added [the issue 2952 research note](./research/reports/2026-12-06/issue-2952-law-chat-latency/README.md) with the live App Insights profile, the attribution-conflict fix and a per-criterion evidence table; original RPI records kept under its `rpi/` folder. Updated the index.
+## [2026-12-06] add | Issue 2954 AI ledger row consumption
+
+* Added [the evidence note](./research/2026-12-06-issue-2954-ai-ledger-row-consumption.md) and preserved the original RPI records under `research/reports/2026-12-06/issue-2954/rpi/`. Alert-row bursts were the waste; the ledger now bounds alert rows per owner, reason and route per 15 minutes. Rows to 2026-12-14 remain unproven pending deployment and an owner decision.
