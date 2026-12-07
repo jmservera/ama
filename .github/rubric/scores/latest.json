@@ -2,16 +2,16 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-07T00:10:13+00:00",
-  "commit": "2854f0754cc6c29d01bad8a3d3350914dd612d52",
+  "scored_at": "2026-12-07T02:46:47+00:00",
+  "commit": "79d8838c565025e2202845302b8f25b54fc31722",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47719970357",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47736919594",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "f58f786a31a8f8c9267d8da00ff17cc7a2236f3da445a846e9598ed3128133fd",
-    "infrastructure": "5184e7b0cee03fc7d268476ed7fb38a58d77fa3825b0df149f590456b3c21cc6",
+    "solution-code": "db22f1e006889b8cb55aefa88f0c822ff99b37ba1c2c36b9258c4a88f0275853",
+    "infrastructure": "c85945c360cd6266dae75474a6703728aa758bf61fc92bb13cee5b667ceb8124",
     "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
     "pitch": "c6a4085070aa2777d81769ee45a2d89cb310e2af567130194bf990b1a0ff7c5f",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
@@ -71,7 +71,7 @@
         "docs/capstone/pitch/speaker-script.md:116-122",
         "src/agents/evals/staff-grounding-guide.md"
       ],
-      "rationale": "Evaluation honesty strong and reinforced; this diff's cite_instruction fix removes a literal CASE-ID placeholder bug in the citation prompt, a grounding-quality improvement but not an evaluation-harness change. Ceiling (5) unchanged."
+      "rationale": "Evaluation honesty strong and reinforced; this diff adds staff_grounding_live.py and guide notes to re-run the live grounding eval against the deployed assistant, extending harness tooling without changing the evaluation design. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -126,7 +126,7 @@
         "docs/capstone/deck/zava-forward.pptx:slide66",
         "docs/reference/research/foundry-eval-history-2026-12-06.md:1-20"
       ],
-      "rationale": "Deck pages 66-67 now state an honest, source-cited non-claim about embeddings instead of an unsupported figure, and the PDF build bug (ns0 namespace) is fixed; this strengthens documentation completeness but was already at the 5 ceiling, so unchanged."
+      "rationale": "Deck pages 66-67 state an honest, source-cited non-claim about embeddings instead of an unsupported figure, and the PDF build bug is fixed; this diff is infra/eval-tooling only, unrelated to deck/documentation content. Ceiling (5) unchanged."
     },
     "B7": {
       "score": 5,
