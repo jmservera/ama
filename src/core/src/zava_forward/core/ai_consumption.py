@@ -26,7 +26,7 @@ from . import rai_release
 LOG = logging.getLogger(__name__)
 SCHEMA = "ai-consumption-v1"
 PARTITION = "ai-consumption"
-MAX_EVENTS = 50000
+MAX_EVENTS = 100000  # owner approval 2026-12-07: doubled meter headroom for the demo
 # Held attempts repeat (a scanner burst against one unsettled reservation or an uncovered slot).
 # Each owner, reason and route keeps this many alert rows per window; hold and log are unchanged.
 ALERT_WINDOW = 900.0
