@@ -23,13 +23,14 @@ param sqlTier = 'provisioned' // ADR 0002 decision 1: dedicated provisioned tier
 param sqlVCores = 2 // PLACEHOLDER: size from recorded load result
 param sqlBackupStorageRedundancy = '' // PLACEHOLDER: owner decision; empty follows zoneRedundant
 param sqlBackupRetentionDays = 14 // PLACEHOLDER: PITR window only; legal retention is tracked under #121
+// Default demo/pilot model is Terra (capacity in thousand TPM). gpt-4.1-nano 2025-04-14, capacity 1, is the earlier baseline.
 param modelDeployments = [
   {
     name: 'standard'
-    model: 'gpt-4.1-nano'
-    version: '2025-04-14'
+    model: 'gpt-6.1-terra'
+    version: '2026-10-26'
     skuName: 'GlobalStandard'
-    capacity: 1
+    capacity: 100
   }
 ]
 param apiMinReplicas = 0

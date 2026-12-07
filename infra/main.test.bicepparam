@@ -8,7 +8,7 @@ param location = 'uksouth'
 param sqlLocation = 'uksouth'
 param aiModelLocation = 'uksouth'
 param aiModelFallbackLocation = '' // PLACEHOLDER: optional fallback; set only with a dated region and quota check
-param modelCapacityBudget = 30 // approved model capacity units; must cover modelDeployments and match the quota record
+param modelCapacityBudget = 100 // approved model capacity units; must cover modelDeployments and match the quota record
 param regionCheckReference = '' // PLACEHOLDER: dated capability-check reference
 param quotaCheckReference = '' // PLACEHOLDER: dated quota-check reference for the selected configuration
 param alertEmail = 'platform-alerts@example.invalid' // PLACEHOLDER
@@ -24,13 +24,14 @@ param iotHubMonthlyCost = 60
 param sqlTier = 'serverless' // dev: auto-pause permitted
 param sqlVCores = 2
 param sqlAutoPauseDelayMinutes = 60
+// Default demo/pilot model is Terra (capacity in thousand TPM). gpt-4.1-nano 2025-04-14, capacity 1, is the earlier baseline.
 param modelDeployments = [
   {
     name: 'standard'
-    model: 'gpt-4.1-nano'
-    version: '2025-04-14'
+    model: 'gpt-6.1-terra'
+    version: '2026-10-26'
     skuName: 'GlobalStandard'
-    capacity: 1
+    capacity: 100
   }
 ]
 param apiMinReplicas = 0

@@ -227,7 +227,7 @@ class EnvironmentQuotaParametersTests(unittest.TestCase):
         self.assertEqual(params["chatModelSku"]["allowedValues"], ["GlobalStandard", "Standard"])
         self.assertEqual(params["chatModelSku"]["defaultValue"], "GlobalStandard")
         self.assertEqual(params["chatModelCapacity"]["minValue"], 1)
-        self.assertEqual(params["chatModelCapacity"]["defaultValue"], 1)
+        self.assertEqual(params["chatModelCapacity"]["defaultValue"], 100)
         self.assertEqual(params["iotHubSku"]["allowedValues"], ["B1"])
         self.assertEqual(params["iotHubUnits"]["minValue"], 1)
         self.assertEqual(params["iotHubUnits"]["maxValue"], 1)
@@ -333,10 +333,10 @@ class EnvironmentQuotaParametersTests(unittest.TestCase):
         expected_models = [
             {
                 "name": "standard",
-                "model": "gpt-4.1-nano",
-                "version": "2025-04-14",
+                "model": "gpt-6.1-terra",
+                "version": "2026-10-26",
                 "skuName": "GlobalStandard",
-                "capacity": 1,
+                "capacity": 100,
             }
         ]
         raw_files = {
@@ -826,7 +826,7 @@ class EnvironmentQuotaParametersTests(unittest.TestCase):
         self.assertNotIn(".copilot-tracking/", env_section)
         self.assertIn("../docs/architecture/environment-region-quota-strategy.md", env_section)
         self.assertIn("GP_Gen5", env_section)
-        self.assertIn("gpt-4.1-nano", env_section)
+        self.assertIn("gpt-6.1-terra", env_section)
         self.assertIn(
             "daea1e37adc95f704fba7673883e0b4b6c7b65ab00179b59d8473654ab71f42a", env_section
         )

@@ -291,7 +291,10 @@ class AiEvalTests(unittest.TestCase):
 
         root = Path(__file__).resolve().parents[3]
         record = json.loads((root / "src/agents/evals/serving_region_record.json").read_text())
-        recorded = {(d["model"], d["version"]) for d in record["deployments"]}
+        recorded = {
+            (d["model"], d["version"])
+            for d in record["deployments"] + record.get("observed_after_record", [])
+        }
 
         def pin(path, name_param, version_param):
             text = (root / path).read_text()

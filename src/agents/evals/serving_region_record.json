@@ -25,6 +25,18 @@
    "state": "Succeeded"
   }
  ],
+ "observed_after_record": [
+  {
+   "name": "eval-terra",
+   "model": "gpt-6.1-terra",
+   "version": "2026-10-26",
+   "sku": "GlobalStandard",
+   "capacity": 100,
+   "observed_on": "2026-12-06",
+   "source": "az cognitiveservices account deployment show, resource group ama",
+   "note": "Live demo model after the model comparison; the infra default deploys it as 'standard'. Quota headroom for this SKU could not be retrieved (usage list returned no rows), so it is not confirmed here."
+  }
+ ],
  "quota_headroom": {
   "status": "confirmed",
   "source": "az cognitiveservices usage list -l uksouth, 2026-11-26",
