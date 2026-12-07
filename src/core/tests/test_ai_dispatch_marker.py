@@ -136,6 +136,17 @@ class DispatchWitness(unittest.TestCase):
         )
         return attempts, envelope
 
+    def test_calls_stopped_before_the_first_byte_settle_as_not_sent(self) -> None:
+        self.ai.consumption = Ledger(check="held")
+        self.attempts()
+        self.assertEqual(self.ai.consumption.settled, ["not-sent"])
+        self.ai.consumption = Ledger()
+        self.handed_off(DispatchWithdrawn("fence-stalled"))
+        self.assertEqual(self.ai.consumption.settled, ["not-sent"])
+        self.ai.consumption = Ledger()
+        self.handed_off(OSError("synthetic"))
+        self.assertEqual(self.ai.consumption.settled, ["provider-unavailable"])
+
     def test_withdrawal_timeout_and_http_error_after_handoff_count_one(self) -> None:
         for error, outcome in (
             (

@@ -511,6 +511,17 @@ class ConsumptionTests(unittest.TestCase):
         self.assertEqual(report["failures"], 1)
         self.assertEqual(self.ledger.window_use(START, END), (2, 120))
 
+    def test_call_not_sent_settles_at_zero_and_does_not_hold_the_window(self) -> None:
+        self.authorize()
+        ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        self.ledger.complete(ticket, None, None, "not-sent")
+        done = next(r for r in self.records() if r["kind"] == "completed")
+        self.assertFalse(done["held"])
+        self.assertEqual(done["outcome"], "not-sent")
+        self.assertEqual(amount(done["charge"]), 0)
+        self.complete(self.ledger.reserve(self.context("after-withdrawal"), MODEL, 1000, 100))
+        self.assertEqual(self.report()["unknown_liabilities"], 0)
+
     def test_rate_limit_settlement_keeps_the_reservation_age_guard(self) -> None:
         self.authorize()
         ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)

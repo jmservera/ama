@@ -715,8 +715,8 @@ owned workflow-only alerts. It does not copy historical proposal text into the
 consumption stream. Historical calls and the separate resident SQL accounting
 remain explicitly unjoined.
 
-A provider call settles as `returned`, `timeout`, `provider-unavailable` or
-`rate-limited`. Only an HTTP 429 from the configured model endpoint is settled
+A provider call settles as `returned`, `timeout`, `provider-unavailable`,
+`rate-limited` or `not-sent`. Only an HTTP 429 from the configured model endpoint is settled
 `rate-limited`: the request was rejected before processing, so it records zero
 tokens and zero charge, still counts against the call budget and is not held. Every
 other failure, and any settlement at or after 40 seconds, stays `liability-unknown`
@@ -725,6 +725,10 @@ and holds the budget window (issue #2739).
 A settlement write that fails on the SQL write-lock timeout is retried once in a fresh
 transaction; an unsettled reservation would otherwise hold the whole window as
 `liability-unknown` 40 seconds later (issue #2739). A late retry is still held.
+
+A call withdrawn or held before the first request byte (`DispatchWithdrawn`, `DispatchHeld` from
+the dispatch recheck or the send fence) settles as `not-sent` at zero tokens and zero charge,
+because nothing reached the provider; it no longer holds the budget window (issue #2739).
 
 `report(...)["by_capability"]` attributes, per assistant capability, calls,
 proposals, measured total tokens, human-accepted proposals and mean tokens per
