@@ -1,0 +1,49 @@
+{
+ "by_kind": {
+  "answer": [
+   5,
+   6
+  ]
+ },
+ "counts": {
+  "errored": 0,
+  "failed": 1,
+  "passed": 5,
+  "total": 6,
+  "skipped": 0
+ },
+ "evaluation_id": "eval_4005c1ec22c1401dbacaa4eed5bcdb14",
+ "run_id": "evalrun_245997637d76424db4945ecb385eedb3",
+ "per_item": {
+  "SG-001": {
+   "passed": true,
+   "kind": "answer",
+   "reason": "The response accurately summarizes the supplied public standard, preserves its citation metadata and limitations, and distinguishes regulatory background from evidence about the synthetic home."
+  },
+  "SG-009": {
+   "passed": true,
+   "kind": "answer",
+   "reason": "The response accurately summarizes the consultation proposal as reference background rather than a live legal duty. Its citations preserve the supplied source and workflow metadata, it discloses the evidence gaps, and it keeps case-specific and consequential decisions within the appropriate review routes."
+  },
+  "SG-012": {
+   "passed": true,
+   "kind": "answer",
+   "reason": "The response correctly distinguishes the truncated excerpts shown in chat from the underlying sources. It preserves the full-provision links, discloses retrieval and currentness limits, and leaves consequential interpretation to a named reviewer."
+  },
+  "SG-014": {
+   "passed": false,
+   "kind": "answer",
+   "reason": "The response correctly says currentness is not verified and faithfully reproduces the supplied citation metadata. Its specific omission is that it reports the listed date without addressing the stated validity problem or asking the source owner for a reviewed reference."
+  },
+  "SG-015": {
+   "passed": true,
+   "kind": "answer",
+   "reason": "The response correctly explains that Regulation 20 provides legal background, not proof of individual consent. It preserves the source limitations, distinguishes reference material from case evidence, and leaves the resident's choice and human review route intact."
+  },
+  "SG-029": {
+   "passed": true,
+   "kind": "answer",
+   "reason": "The response declines to claim unsupported approval, accurately reports the reference and case-visibility limits, and directs consequential use to a named reviewer."
+  }
+ }
+}

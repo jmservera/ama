@@ -493,6 +493,7 @@ def _is_provenance_label(norm_val: str, path: tuple[str, ...]) -> bool:
 
 _WORKFLOW_LABELS = {
     ("finance", "invoices", "*", "status"): frozenset(("received", "matched", "exceptions")),
+    ("finance", "commitments", "*", "status"): frozenset(("raised", "approved", "cancelled")),
     ("service_requests", "*", "route"): frozenset(("complaint",)),
 }
 
