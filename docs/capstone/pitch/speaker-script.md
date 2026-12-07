@@ -229,7 +229,8 @@ reference set, and hosted judging is opt-in. I will not run one now; page 65
 lists every committed run."
 
 If asked about the tuning runs, explain that they adjusted the judge on one
-corpus. The guide marks runs 1 and 7 as incomplete, so do not quote 21 of 30
+corpus. Foundry shows run 7 as completed at 21 of 30, but the rubric was tuned
+on that corpus, so say "up to 21 of 30 on a tuned corpus" and do not quote it
 as a verified result. The zero to three of six counts answers that passed all
 checks in the baseline runs; the first live rerun scored zero. GPT-6.2 is the
 judge only.
@@ -1039,7 +1040,8 @@ reference set, and hosted judging is opt-in. I will not run one now; page 65
 lists every committed run."
 
 If asked about the tuning runs, explain that they adjusted the judge on one
-corpus. The guide marks runs 1 and 7 as incomplete, so do not quote 21 of 30
+corpus. Foundry shows run 7 as completed at 21 of 30, but the rubric was tuned
+on that corpus, so say "up to 21 of 30 on a tuned corpus" and do not quote it
 as a verified result. The zero to three of six counts answers that passed all
 checks in the baseline runs; the first live rerun scored zero. GPT-6.2 is the
 judge only.
