@@ -269,6 +269,42 @@ const api = async (path, body) => {
         result = subprocess.run(["node", "-"], input=script, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_case_ai_tab_folds_suggestions_beyond_the_first_three(self) -> None:
+        script = (
+            DOM
+            + shipped_helpers()
+            + r"""
+Object.defineProperty(Node.prototype, "isConnected", {get() {return true;}});
+Object.defineProperty(Node.prototype, "childElementCount", {get() {return this.children.length;}});
+Node.prototype.replaceChildren = function(...c) {this.children = []; this.append(...c);};
+globalThis.location = {hash: "#/case/SYN"};
+globalThis.window = {};
+const restoreBoundFields = () => {}, caseView = async () => {};
+const me = {user: {email: "reviewer@example.test"}, services: {}};
+const make = n => ({id: "P" + n, revision: 1, case_id: "SYN", state: "ready",
+  capability: "assessment-preparation", provenance: [], attempts: 1, version: "1",
+  output: {summary: "S", findings: [], unknowns: []}});
+const proposals = [1, 2, 3, 4, 5].map(make).concat([{...make(6), review: {note: "x"}}]);
+const api = async path => path === "/api/assistants"
+  ? {assistants: [], proactive: false} : {proposals, next_after: null};
+"""
+            + (WEB / "assistants.js").read_text()
+            + r"""
+(async () => {
+  const panel = assistantCasePanel("SYN", {pendingFields: new Map()});
+  await new Promise(resolve => setTimeout(resolve, 20));
+  const fold = panel.querySelector("[data-more-suggestions]");
+  assert.match(fold.querySelector("summary").textContent, /\(2\)/);
+  const open = panel.children.filter(k => k.tagName === "ARTICLE");
+  assert.equal(open.length, 3, "first three waiting cards stay visible");
+  assert.equal(fold.querySelectorAll("article").length, 2);
+  console.log("PASS");
+})().catch(error => {console.error(error); process.exitCode = 1;});
+"""
+        )
+        result = subprocess.run(["node", "-"], input=script, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_api_preserves_outcome_before_http_status_classification(self) -> None:
         source = (WEB / "app.js").read_text()
         script = (

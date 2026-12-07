@@ -16808,3 +16808,6 @@ the dated findings already recorded in this log.
 ## [2026-12-07] update | Issue 2768 queue census r26
 
 * Added [2026-12-07-issue-2768-live-r26.md](./research/2026-12-07-issue-2768-live-r26.md): 6,000-row live census on revision 0000370, oversize-rescan guard, actionable-first page order and a per-criterion table.
+## [2026-12-07] update | Issue 2769 live round 11
+
+* Updated [2026-12-04-issue-2769-case-tab-text-evidence.md](./research/2026-12-04-issue-2769-case-tab-text-evidence.md): AI tab fold and Resident authority fold, live word counts and a per-criterion table.

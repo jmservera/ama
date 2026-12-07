@@ -254,10 +254,18 @@ function assistantCasePanel(id, session) {
       } }, "Refresh proposals"),
         h("a", { href: "#/assistants" }, "Shared role-owned review queue"));
       const reviewed = h("details", {}, h("summary", {}, "Reviewed or stale suggestions"));
+      const VISIBLE_WAITING = 3;
+      const more = h("details", { "data-more-suggestions": "" }, h("summary", {}, "More suggestions waiting for review"));
+      let waiting = 0;
       for (const p of proposals) {
         const card = assistantProposal(p, () => caseView(id), recoverable);
         if ((p.stale && p.review_flag?.status !== "review-suggested") || p.review) reviewed.append(card);
-        else panel.append(card);
+        else if (waiting++ < VISIBLE_WAITING) panel.append(card);
+        else more.append(card);
+      }
+      if (more.childElementCount > 1) {
+        more.querySelector("summary").textContent = `More suggestions waiting for review (${more.childElementCount - 1})`;
+        panel.append(more);
       }
       if (reviewed.childElementCount > 1) panel.append(reviewed);
       if (!proposals.length) panel.append(h("p", {}, "No AI suggestions yet. Ordinary case work is not affected."));
