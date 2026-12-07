@@ -1105,41 +1105,56 @@ class Consumption:
         remaining = min(authority["end"] - now, price["end"] - now, DISPATCH_START_CAP_SECONDS)
         return int(max(0.0, remaining - DISPATCH_DRIFT_MARGIN_SECONDS) * 1000)
 
+    def _dispatch_hold(
+        self, records: list[dict[str, Any]], now: float, rid: str
+    ) -> tuple[dict[str, Any], str | None]:
+        reserved = next(r for r in records if r["kind"] == "reserved" and r["id"] == rid)
+        authority = next(
+            r for r in records if r["kind"] == "authority" and r["id"] == reserved["authority"]
+        )
+        price = next(r for r in records if r["kind"] == "price" and r["id"] == reserved["price"])
+        held = (
+            "authority-expired"
+            if now >= min(authority["end"], price["end"])
+            else "liability-unknown"
+            if now >= reserved["at"] + 40
+            else None
+        )
+        completions = {r["id"]: r for r in records if r["kind"] == "completed"}
+        if not held and any(
+            r["kind"] == "reserved"
+            and set(reserved["budgets"]).intersection(r["budgets"])
+            and (
+                (r["id"] in completions and completions[r["id"]]["held"])
+                or (r["id"] not in completions and now >= r["at"] + 40)
+            )
+            for r in records
+        ):
+            held = "liability-unknown"
+        if not held:
+            held = self._currency_hold(
+                records, set(reserved["budgets"]), price["id"], price["currency"]
+            )
+        if not held and rid in completions:
+            held = "duplicate-attempt"
+        return reserved, held
+
     def dispatch_check(self, rid: str) -> None:
-        """Recheck exclusive expiry after credential acquisition, before the network."""
+        """Recheck exclusive expiry after credential acquisition, before the network.
+
+        The common outcome is no hold, which writes nothing, so it is decided on a lock-free read
+        and never queues behind writers. Any hold repeats the check under the exclusive lock, which
+        records the alert event. The read skips the shared row cache so it cannot invert the cache
+        lock against an open writer."""
+        reading = getattr(self.port, "reading", None)
+        if reading:
+            with reading() as db:
+                records, now = self._fetch(db, None), self.port.now(db)
+            if self._dispatch_hold([r[2] for r in records], now, rid)[1] is None:
+                return
         with self.port.transaction() as db:
-            records, now = self._read(db), self.port.now(db)
-            reserved = next(r for r in records if r["kind"] == "reserved" and r["id"] == rid)
-            authority = next(
-                r for r in records if r["kind"] == "authority" and r["id"] == reserved["authority"]
-            )
-            price = next(
-                r for r in records if r["kind"] == "price" and r["id"] == reserved["price"]
-            )
-            held = (
-                "authority-expired"
-                if now >= min(authority["end"], price["end"])
-                else "liability-unknown"
-                if now >= reserved["at"] + 40
-                else None
-            )
-            completions = {r["id"]: r for r in records if r["kind"] == "completed"}
-            if not held and any(
-                r["kind"] == "reserved"
-                and set(reserved["budgets"]).intersection(r["budgets"])
-                and (
-                    (r["id"] in completions and completions[r["id"]]["held"])
-                    or (r["id"] not in completions and now >= r["at"] + 40)
-                )
-                for r in records
-            ):
-                held = "liability-unknown"
-            if not held:
-                held = self._currency_hold(
-                    records, set(reserved["budgets"]), price["id"], price["currency"]
-                )
-            if not held and rid in completions:
-                held = "duplicate-attempt"
+            records_locked, now = self._read(db), self.port.now(db)
+            reserved, held = self._dispatch_hold(records_locked, now, rid)
             if held:
                 self._event(
                     db,

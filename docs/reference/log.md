@@ -16787,3 +16787,7 @@ the dated findings already recorded in this log.
 ## [2026-12-06] add | Issue 2954 AI ledger row consumption
 
 * Added [the evidence note](./research/2026-12-06-issue-2954-ai-ledger-row-consumption.md) and preserved the original RPI records under `research/reports/2026-12-06/issue-2954/rpi/`. Alert-row bursts were the waste; the ledger now bounds alert rows per owner, reason and route per 15 minutes. Rows to 2026-12-14 remain unproven pending deployment and an owner decision.
+
+## [2026-12-07] add | Law chat lock wait and dispatch check (issue 2956)
+
+* Added [the 2956 note](./research/reports/2026-12-07/issue-2956-law-chat-latency/README.md): `zf.db.lock_wait_ms` instrumentation and a read-first `dispatch_check`; the live under-10 s criterion stays unproven without a deploy.

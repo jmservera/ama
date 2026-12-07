@@ -1144,6 +1144,50 @@ class ConsumptionTests(unittest.TestCase):
         self.assertEqual(self.ledger.window_use(END, "2026-11-02T00:00:00Z"), (0, 0))
         self.assertEqual(opened, ["read", "read"])
 
+    def _with_read_connection(self) -> list[str]:
+        opened: list[str] = []
+        port = self.port
+        real = port.transaction
+
+        @contextmanager
+        def reading() -> Iterator[sqlite3.Connection]:
+            opened.append("read")
+            db = sqlite3.connect(port.path, isolation_level=None)
+            try:
+                yield db
+            finally:
+                db.close()
+
+        @contextmanager
+        def counted() -> Iterator[sqlite3.Connection]:
+            opened.append("write")
+            with real() as db:
+                yield db
+
+        port.reading = reading  # type: ignore[attr-defined]
+        port.transaction = counted  # type: ignore[method-assign]
+        return opened
+
+    def test_dispatch_check_without_a_hold_never_takes_the_write_lock(self) -> None:
+        self.authorize()
+        ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        before = len(self.records())
+        opened = self._with_read_connection()
+        self.ledger.dispatch_check(ticket)
+        self.assertEqual(opened, ["read"])
+        self.assertEqual(len(self.records()), before)
+
+    def test_dispatch_check_with_a_hold_repeats_under_the_lock_and_alerts(self) -> None:
+        self.authorize()
+        ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        self.port.clock = timestamp(END)
+        opened = self._with_read_connection()
+        with self.assertRaisesRegex(DispatchHeld, "authority-expired"):
+            self.ledger.dispatch_check(ticket)
+        self.assertEqual(opened, ["read", "write"])
+        alerts = [r for r in self.records() if r["kind"] == "alert"]
+        self.assertEqual(alerts[-1]["reason"], "authority-expired")
+
     def test_oversize_partition_is_still_held(self) -> None:
         with patch("zava_forward.core.ai_consumption.MAX_EVENTS", 1):
             self.authorize()
