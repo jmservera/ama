@@ -16794,3 +16794,6 @@ the dated findings already recorded in this log.
 ## [2026-12-06] add | Issue 2741 live round 18 briefing proof
 
 * Added [issue-2741-live-r18-2026-12-06.md](./research/issue-2741-live-r18-2026-12-06.md): live proof on revision 0000364, a "Good morning:" lead-in still on item 1, the salutation strip in `briefing_items` with a regression test, and a per-criterion table.
+## [2026-12-06] update | Issue 2741 live round 22
+
+* Added [issue-2741-live-r22-2026-12-06.md](./research/issue-2741-live-r22-2026-12-06.md): live check on revision 0000364, a fix so the record-busy briefing fallback keeps per-item sources, and a per-criterion table.

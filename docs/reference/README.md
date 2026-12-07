@@ -2903,3 +2903,5 @@ The [issue 2741 live round 18 note](./research/issue-2741-live-r18-2026-12-06.md
 The [issue 2770 live round 11 note](./research/issue-2770-live-r11-2026-12-06.md) records live alert-panel proofs on revision 0000357, an assistant alert-context fix with tests and a per-criterion table; AI alert help stays unproven live.
 
 The [issue 2870 Log Analytics cost note](./research/issue-2870-log-analytics-cost-2026-12-05.md) records the measured 24 hour ingestion by table, the development-only SQL audit minimum, 31 day retention for tables without AI records, the Basic Logs decision, the ingestion warning alert and a per-criterion table.
+
+The [issue 2741 live round 22 note](./research/issue-2741-live-r22-2026-12-06.md) records a live re-check, a fix for the record-busy briefing fallback and a per-criterion table.

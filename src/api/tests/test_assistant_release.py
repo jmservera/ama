@@ -1436,6 +1436,11 @@ class TaskReleaseRecord(Base):
             out = self.store.briefing(user)
             self.assertEqual((out["source"], out["recorded"]), ("template", False))
             self.assertEqual(out["reason"], self.store.BRIEFING_BUSY)
+            self.assertEqual(len(out["statements"]), 3)
+            for statement in out["statements"]:
+                self.assertEqual(len(statement["citations"]), 2)
+                self.assertEqual(len(statement["case_refs"]), 1)
+                self.assertTrue(statement["citations"][0].startswith(statement["case_refs"][0]))
             self.assertNotIn(self.store.version, [v[0] for v in self.store._briefings.values()])
             self.store._briefing_busy.clear()
             self.store.audit = lambda *a, **k: (_ for _ in ()).throw(ValueError("other"))
