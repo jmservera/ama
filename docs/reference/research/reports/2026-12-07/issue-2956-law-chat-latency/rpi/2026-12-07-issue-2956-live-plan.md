@@ -7,4 +7,4 @@ Classification: source change, so tier FULL per the brief; the coordinator runs 
 * [x] P3 Tests: the no-hold path opens no `transaction()` and writes no event; a hold still writes the alert and raises `DispatchHeld`; the lock-wait attribute is recorded.
 * [x] P4 Run targeted tests, mypy, ruff; record the criteria table; commit.
 
-Details: [details](../details/2026-12-07-issue-2956-live-details.md).
+Details: [details](2026-12-07-issue-2956-live-details.md).

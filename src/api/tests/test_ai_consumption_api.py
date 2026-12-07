@@ -1062,7 +1062,7 @@ class ConsumptionApi(unittest.TestCase):
                         for r in self.records()
                         if r["kind"] == "output" and r["root"] == latest["root"]
                     )
-                    messages = self.store.chat_resume(self.pm, thread["id"])["messages"]
+                    self.store.chat_resume(self.pm, thread["id"])["messages"]
                     self.assertEqual(
                         output["output"], reference(f"chat:{thread['id']}:{latest['root']}")
                     )
@@ -1080,7 +1080,7 @@ class ConsumptionApi(unittest.TestCase):
                     ]
                     self.assertEqual(len(outputs), 1)
                     self.assertFalse(outputs[0]["eligible"])
-                    messages = self.store.chat_resume(self.pm, thread["id"])["messages"]
+                    self.store.chat_resume(self.pm, thread["id"])["messages"]
                     self.assertEqual(
                         outputs[0]["output"],
                         reference(f"chat:{thread['id']}:{latest['root']}"),
@@ -1094,7 +1094,7 @@ class ConsumptionApi(unittest.TestCase):
                         self.assertIsNone(receipt["tokens"])
                         self.assertEqual(report["unknown_liabilities"], 1)
                         self.assertEqual(report["coverage"], "incomplete")
-                last = self.store.chat_resume(self.pm, thread["id"])["messages"][-1]
+                self.store.chat_resume(self.pm, thread["id"])["messages"][-1]
                 failed = mode == "provider-failure"
                 self.call_join(
                     latest["id"],
@@ -1743,7 +1743,10 @@ class ConsumptionApi(unittest.TestCase):
                     if fault == "other-writer":
                         self.assertEqual([m["seq"] for m in messages], [1, 2, 3])
                         self.assertEqual(messages[-1]["role"], "assistant")
-                        self.assertEqual(outputs[0]["output"], reference(f"chat:{thread['id']}:{outputs[0]['root']}"))
+                        self.assertEqual(
+                            outputs[0]["output"],
+                            reference(f"chat:{thread['id']}:{outputs[0]['root']}"),
+                        )
                         self.assertFalse(outputs[0]["eligible"])
                     else:
                         self.assertEqual(outputs, [])
