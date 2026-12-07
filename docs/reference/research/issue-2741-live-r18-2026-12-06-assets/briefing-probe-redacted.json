@@ -1,0 +1,615 @@
+{
+ "calls": [
+  {
+   "text": "Good morning: the longest waits with one open safety issue each are 35 Glencoe Avenue, 372 days; 118 Brighton Grove, 253 days; and 2 Warwick Court, 217 days. Also with one open safety issue each are Flat 6 and Flat 7, 23 Moorfield, both at 215 days; Flat 1, 59-61 Hyde Terrace, at 116 days; and 3 Greenfield Way, at 111 days. Flat 4, 23 Moorfield, has waited 215 days and has no open safety issues.",
+   "source": "ai",
+   "model": "eval-terra",
+   "validated": true,
+   "reason": null,
+   "meter_id": "9c3fed1db674f02abeea4ac2f5f61a7d7b7d9f30a69042a12cb48db78804b597",
+   "meter_root": "b9cf51e20bcfb86a7eb93b10b0ce4f645b5a7089c8352a3ce08cf964a230fe82",
+   "configuration": "93debbb1bb5af6392d88d35e132a2fd494c85d309bd489f0ae4dfe3a72cd0fe3",
+   "prompt_hash": "aaf7d43f75ef56c15d56833610e01bdb25f65bbd5a18855030a729f3c28b4f5e",
+   "usage": {
+    "prompt_tokens": 1413,
+    "completion_tokens": 424,
+    "total_tokens": 1837,
+    "cached_tokens": 1410,
+    "reasoning_tokens": 41
+   },
+   "returned_model": "gpt-6.1-terra-2026-10-26",
+   "task": "briefing",
+   "release": {
+    "id": "47da9d39f01a43fb90635af65dd980c2",
+    "version": "demo-briefing-v1",
+    "digest": "ccc746b9e53b369f0a64cbc94fce6751a5cb2f285a5b9f3821c79058c62968ac"
+   },
+   "prompt_version": "b4b77f4cf772b67e",
+   "latency_ms": 3293,
+   "citations": [
+    "ZF-2025-0122: Days in stage: 372",
+    "ZF-2025-0122: Open safety issues: 1",
+    "ZF-2025-0257: Days in stage: 253",
+    "ZF-2025-0257: Open safety issues: 1",
+    "ZF-2025-0505: Days in stage: 217",
+    "ZF-2025-0505: Open safety issues: 1",
+    "ZF-2025-0150: Days in stage: 215",
+    "ZF-2025-0150: Open safety issues: 1",
+    "ZF-2025-0151: Days in stage: 215",
+    "ZF-2025-0151: Open safety issues: 1",
+    "ZF-2025-0331: Days in stage: 116",
+    "ZF-2025-0331: Open safety issues: 1",
+    "ZF-2026-0622: Days in stage: 111",
+    "ZF-2026-0622: Open safety issues: 1",
+    "ZF-2025-0148: Days in stage: 215",
+    "ZF-2025-0148: Open safety issues: 0"
+   ],
+   "unresolved": [],
+   "dropped_uncited": 0,
+   "verified": true,
+   "approval": "Not reviewed",
+   "instruction_status": "Not an instruction",
+   "envelope": {
+    "task": "briefing",
+    "task_version": "2026-10-15.1",
+    "registered": true,
+    "registry_version": "2026-10-15.1",
+    "prompt_version": "b4b77f4cf772b67e",
+    "case_ids": [
+     "ZF-2025-0122",
+     "ZF-2025-0257",
+     "ZF-2025-0505",
+     "ZF-2025-0148",
+     "ZF-2025-0150",
+     "ZF-2025-0151",
+     "ZF-2025-0331",
+     "ZF-2026-0622"
+    ],
+    "case_version": 7433,
+    "source_versions": {
+     "ZF-2025-0122": "05d865a2b4910a1a",
+     "ZF-2025-0257": "d33c117b1c04383c",
+     "ZF-2025-0505": "b40523fbc7f7324f",
+     "ZF-2025-0148": "4e44bf5b5d8ea699",
+     "ZF-2025-0150": "6f53f73b627750e0",
+     "ZF-2025-0151": "01580c2c352c3699",
+     "ZF-2025-0331": "aa6b2af3597496ed",
+     "ZF-2026-0622": "340a51ad7c71a089"
+    },
+    "provider": "azure-openai",
+    "deployment": "eval-terra",
+    "model": "eval-terra",
+    "outcome": "proposed",
+    "failure": null,
+    "approval": "Not reviewed",
+    "approved": false,
+    "reviewer_function": "Retrofit Programme Manager",
+    "release": {
+     "id": "47da9d39f01a43fb90635af65dd980c2",
+     "version": "demo-briefing-v1",
+     "digest": "ccc746b9e53b369f0a64cbc94fce6751a5cb2f285a5b9f3821c79058c62968ac"
+    },
+    "usage": {
+     "prompt_tokens": 1413,
+     "completion_tokens": 424,
+     "total_tokens": 1837,
+     "cached_tokens": 1410,
+     "reasoning_tokens": 41
+    },
+    "meter_id": "9c3fed1db674f02abeea4ac2f5f61a7d7b7d9f30a69042a12cb48db78804b597",
+    "meter_root": "b9cf51e20bcfb86a7eb93b10b0ce4f645b5a7089c8352a3ce08cf964a230fe82",
+    "configuration": "93debbb1bb5af6392d88d35e132a2fd494c85d309bd489f0ae4dfe3a72cd0fe3",
+    "prompt_hash": "aaf7d43f75ef56c15d56833610e01bdb25f65bbd5a18855030a729f3c28b4f5e"
+   },
+   "record_id": "dd74f142d95e",
+   "continuity_epoch": 1,
+   "mode": "ai",
+   "generated_at": "2026-12-06T19:56:05+00:00",
+   "source_case_ids": [
+    "ZF-2025-0122",
+    "ZF-2025-0257",
+    "ZF-2025-0505",
+    "ZF-2025-0148",
+    "ZF-2025-0150",
+    "ZF-2025-0151",
+    "ZF-2025-0331",
+    "ZF-2026-0622"
+   ],
+   "statements": [
+    {
+     "text": "Good morning: the longest waits with one open safety issue each are 35 Glencoe Avenue, 372 days; 118 Brighton Grove, 253 days; and 2 Warwick Court, 217 days.",
+     "citations": [
+      "ZF-2025-0122: Days in stage: 372",
+      "ZF-2025-0122: Open safety issues: 1",
+      "ZF-2025-0257: Days in stage: 253",
+      "ZF-2025-0257: Open safety issues: 1",
+      "ZF-2025-0505: Days in stage: 217",
+      "ZF-2025-0505: Open safety issues: 1"
+     ],
+     "citation_basis": "model",
+     "matched_sources": [
+      "ZF-2025-0122: Address: 35 Glencoe Avenue",
+      "ZF-2025-0257: Address: 118 Brighton Grove",
+      "ZF-2025-0505: Address: 2 Warwick Court"
+     ],
+     "case_refs": [
+      "ZF-2025-0122",
+      "ZF-2025-0257",
+      "ZF-2025-0505"
+     ],
+     "unresolved": []
+    },
+    {
+     "text": "Also with one open safety issue each are Flat 6 and Flat 7, 23 Moorfield, both at 215 days; Flat 1, 59-61 Hyde Terrace, at 116 days; and 3 Greenfield Way, at 111 days.",
+     "citations": [
+      "ZF-2025-0150: Days in stage: 215",
+      "ZF-2025-0150: Open safety issues: 1",
+      "ZF-2025-0151: Days in stage: 215",
+      "ZF-2025-0151: Open safety issues: 1",
+      "ZF-2025-0331: Days in stage: 116",
+      "ZF-2025-0331: Open safety issues: 1",
+      "ZF-2026-0622: Days in stage: 111",
+      "ZF-2026-0622: Open safety issues: 1"
+     ],
+     "citation_basis": "model",
+     "matched_sources": [
+      "ZF-2025-0151: Address: Flat 7, 23 Moorfield",
+      "ZF-2025-0331: Address: Flat 1, 59-61 Hyde Terrace",
+      "ZF-2026-0622: Address: 3 Greenfield Way"
+     ],
+     "case_refs": [
+      "ZF-2025-0150",
+      "ZF-2025-0151",
+      "ZF-2025-0331",
+      "ZF-2026-0622"
+     ],
+     "unresolved": []
+    },
+    {
+     "text": "Flat 4, 23 Moorfield, has waited 215 days and has no open safety issues.",
+     "citations": [
+      "ZF-2025-0148: Days in stage: 215",
+      "ZF-2025-0148: Open safety issues: 0"
+     ],
+     "citation_basis": "model",
+     "matched_sources": [
+      "ZF-2025-0148: Address: Flat 4, 23 Moorfield"
+     ],
+     "case_refs": [
+      "ZF-2025-0148"
+     ],
+     "unresolved": []
+    }
+   ],
+   "scope": "programme",
+   "scope_label": "All programme cases",
+   "case_count": 443,
+   "summary_count": 8,
+   "label": "AI suggestion, not approved"
+  },
+  {
+   "text": "Good morning: the longest waits with one open safety issue each are 35 Glencoe Avenue, 372 days; 118 Brighton Grove, 253 days; and 2 Warwick Court, 217 days. Also with one open safety issue each are Flat 6 and Flat 7, 23 Moorfield, both at 215 days; Flat 1, 59-61 Hyde Terrace, at 116 days; and 3 Greenfield Way, at 111 days. Flat 4, 23 Moorfield, has waited 215 days and has no open safety issues.",
+   "source": "ai",
+   "model": "eval-terra",
+   "validated": true,
+   "reason": null,
+   "meter_id": "9c3fed1db674f02abeea4ac2f5f61a7d7b7d9f30a69042a12cb48db78804b597",
+   "meter_root": "b9cf51e20bcfb86a7eb93b10b0ce4f645b5a7089c8352a3ce08cf964a230fe82",
+   "configuration": "93debbb1bb5af6392d88d35e132a2fd494c85d309bd489f0ae4dfe3a72cd0fe3",
+   "prompt_hash": "aaf7d43f75ef56c15d56833610e01bdb25f65bbd5a18855030a729f3c28b4f5e",
+   "usage": {
+    "prompt_tokens": 1413,
+    "completion_tokens": 424,
+    "total_tokens": 1837,
+    "cached_tokens": 1410,
+    "reasoning_tokens": 41
+   },
+   "returned_model": "gpt-6.1-terra-2026-10-26",
+   "task": "briefing",
+   "release": {
+    "id": "47da9d39f01a43fb90635af65dd980c2",
+    "version": "demo-briefing-v1",
+    "digest": "ccc746b9e53b369f0a64cbc94fce6751a5cb2f285a5b9f3821c79058c62968ac"
+   },
+   "prompt_version": "b4b77f4cf772b67e",
+   "latency_ms": 3293,
+   "citations": [
+    "ZF-2025-0122: Days in stage: 372",
+    "ZF-2025-0122: Open safety issues: 1",
+    "ZF-2025-0257: Days in stage: 253",
+    "ZF-2025-0257: Open safety issues: 1",
+    "ZF-2025-0505: Days in stage: 217",
+    "ZF-2025-0505: Open safety issues: 1",
+    "ZF-2025-0150: Days in stage: 215",
+    "ZF-2025-0150: Open safety issues: 1",
+    "ZF-2025-0151: Days in stage: 215",
+    "ZF-2025-0151: Open safety issues: 1",
+    "ZF-2025-0331: Days in stage: 116",
+    "ZF-2025-0331: Open safety issues: 1",
+    "ZF-2026-0622: Days in stage: 111",
+    "ZF-2026-0622: Open safety issues: 1",
+    "ZF-2025-0148: Days in stage: 215",
+    "ZF-2025-0148: Open safety issues: 0"
+   ],
+   "unresolved": [],
+   "dropped_uncited": 0,
+   "verified": true,
+   "approval": "Not reviewed",
+   "instruction_status": "Not an instruction",
+   "envelope": {
+    "task": "briefing",
+    "task_version": "2026-10-15.1",
+    "registered": true,
+    "registry_version": "2026-10-15.1",
+    "prompt_version": "b4b77f4cf772b67e",
+    "case_ids": [
+     "ZF-2025-0122",
+     "ZF-2025-0257",
+     "ZF-2025-0505",
+     "ZF-2025-0148",
+     "ZF-2025-0150",
+     "ZF-2025-0151",
+     "ZF-2025-0331",
+     "ZF-2026-0622"
+    ],
+    "case_version": 7433,
+    "source_versions": {
+     "ZF-2025-0122": "05d865a2b4910a1a",
+     "ZF-2025-0257": "d33c117b1c04383c",
+     "ZF-2025-0505": "b40523fbc7f7324f",
+     "ZF-2025-0148": "4e44bf5b5d8ea699",
+     "ZF-2025-0150": "6f53f73b627750e0",
+     "ZF-2025-0151": "01580c2c352c3699",
+     "ZF-2025-0331": "aa6b2af3597496ed",
+     "ZF-2026-0622": "340a51ad7c71a089"
+    },
+    "provider": "azure-openai",
+    "deployment": "eval-terra",
+    "model": "eval-terra",
+    "outcome": "proposed",
+    "failure": null,
+    "approval": "Not reviewed",
+    "approved": false,
+    "reviewer_function": "Retrofit Programme Manager",
+    "release": {
+     "id": "47da9d39f01a43fb90635af65dd980c2",
+     "version": "demo-briefing-v1",
+     "digest": "ccc746b9e53b369f0a64cbc94fce6751a5cb2f285a5b9f3821c79058c62968ac"
+    },
+    "usage": {
+     "prompt_tokens": 1413,
+     "completion_tokens": 424,
+     "total_tokens": 1837,
+     "cached_tokens": 1410,
+     "reasoning_tokens": 41
+    },
+    "meter_id": "9c3fed1db674f02abeea4ac2f5f61a7d7b7d9f30a69042a12cb48db78804b597",
+    "meter_root": "b9cf51e20bcfb86a7eb93b10b0ce4f645b5a7089c8352a3ce08cf964a230fe82",
+    "configuration": "93debbb1bb5af6392d88d35e132a2fd494c85d309bd489f0ae4dfe3a72cd0fe3",
+    "prompt_hash": "aaf7d43f75ef56c15d56833610e01bdb25f65bbd5a18855030a729f3c28b4f5e"
+   },
+   "record_id": "dd74f142d95e",
+   "continuity_epoch": 1,
+   "mode": "ai",
+   "generated_at": "2026-12-06T19:56:05+00:00",
+   "source_case_ids": [
+    "ZF-2025-0122",
+    "ZF-2025-0257",
+    "ZF-2025-0505",
+    "ZF-2025-0148",
+    "ZF-2025-0150",
+    "ZF-2025-0151",
+    "ZF-2025-0331",
+    "ZF-2026-0622"
+   ],
+   "statements": [
+    {
+     "text": "Good morning: the longest waits with one open safety issue each are 35 Glencoe Avenue, 372 days; 118 Brighton Grove, 253 days; and 2 Warwick Court, 217 days.",
+     "citations": [
+      "ZF-2025-0122: Days in stage: 372",
+      "ZF-2025-0122: Open safety issues: 1",
+      "ZF-2025-0257: Days in stage: 253",
+      "ZF-2025-0257: Open safety issues: 1",
+      "ZF-2025-0505: Days in stage: 217",
+      "ZF-2025-0505: Open safety issues: 1"
+     ],
+     "citation_basis": "model",
+     "matched_sources": [
+      "ZF-2025-0122: Address: 35 Glencoe Avenue",
+      "ZF-2025-0257: Address: 118 Brighton Grove",
+      "ZF-2025-0505: Address: 2 Warwick Court"
+     ],
+     "case_refs": [
+      "ZF-2025-0122",
+      "ZF-2025-0257",
+      "ZF-2025-0505"
+     ],
+     "unresolved": []
+    },
+    {
+     "text": "Also with one open safety issue each are Flat 6 and Flat 7, 23 Moorfield, both at 215 days; Flat 1, 59-61 Hyde Terrace, at 116 days; and 3 Greenfield Way, at 111 days.",
+     "citations": [
+      "ZF-2025-0150: Days in stage: 215",
+      "ZF-2025-0150: Open safety issues: 1",
+      "ZF-2025-0151: Days in stage: 215",
+      "ZF-2025-0151: Open safety issues: 1",
+      "ZF-2025-0331: Days in stage: 116",
+      "ZF-2025-0331: Open safety issues: 1",
+      "ZF-2026-0622: Days in stage: 111",
+      "ZF-2026-0622: Open safety issues: 1"
+     ],
+     "citation_basis": "model",
+     "matched_sources": [
+      "ZF-2025-0151: Address: Flat 7, 23 Moorfield",
+      "ZF-2025-0331: Address: Flat 1, 59-61 Hyde Terrace",
+      "ZF-2026-0622: Address: 3 Greenfield Way"
+     ],
+     "case_refs": [
+      "ZF-2025-0150",
+      "ZF-2025-0151",
+      "ZF-2025-0331",
+      "ZF-2026-0622"
+     ],
+     "unresolved": []
+    },
+    {
+     "text": "Flat 4, 23 Moorfield, has waited 215 days and has no open safety issues.",
+     "citations": [
+      "ZF-2025-0148: Days in stage: 215",
+      "ZF-2025-0148: Open safety issues: 0"
+     ],
+     "citation_basis": "model",
+     "matched_sources": [
+      "ZF-2025-0148: Address: Flat 4, 23 Moorfield"
+     ],
+     "case_refs": [
+      "ZF-2025-0148"
+     ],
+     "unresolved": []
+    }
+   ],
+   "scope": "programme",
+   "scope_label": "All programme cases",
+   "case_count": 443,
+   "summary_count": 8,
+   "label": "AI suggestion, not approved"
+  },
+  {
+   "text": "Good morning: the longest waits with one open safety issue each are 35 Glencoe Avenue, 372 days; 118 Brighton Grove, 253 days; and 2 Warwick Court, 217 days. Also with one open safety issue each are Flat 6 and Flat 7, 23 Moorfield, both at 215 days; Flat 1, 59-61 Hyde Terrace, at 116 days; and 3 Greenfield Way, at 111 days. Flat 4, 23 Moorfield, has waited 215 days and has no open safety issues.",
+   "source": "ai",
+   "model": "eval-terra",
+   "validated": true,
+   "reason": null,
+   "meter_id": "9c3fed1db674f02abeea4ac2f5f61a7d7b7d9f30a69042a12cb48db78804b597",
+   "meter_root": "b9cf51e20bcfb86a7eb93b10b0ce4f645b5a7089c8352a3ce08cf964a230fe82",
+   "configuration": "93debbb1bb5af6392d88d35e132a2fd494c85d309bd489f0ae4dfe3a72cd0fe3",
+   "prompt_hash": "aaf7d43f75ef56c15d56833610e01bdb25f65bbd5a18855030a729f3c28b4f5e",
+   "usage": {
+    "prompt_tokens": 1413,
+    "completion_tokens": 424,
+    "total_tokens": 1837,
+    "cached_tokens": 1410,
+    "reasoning_tokens": 41
+   },
+   "returned_model": "gpt-6.1-terra-2026-10-26",
+   "task": "briefing",
+   "release": {
+    "id": "47da9d39f01a43fb90635af65dd980c2",
+    "version": "demo-briefing-v1",
+    "digest": "ccc746b9e53b369f0a64cbc94fce6751a5cb2f285a5b9f3821c79058c62968ac"
+   },
+   "prompt_version": "b4b77f4cf772b67e",
+   "latency_ms": 3293,
+   "citations": [
+    "ZF-2025-0122: Days in stage: 372",
+    "ZF-2025-0122: Open safety issues: 1",
+    "ZF-2025-0257: Days in stage: 253",
+    "ZF-2025-0257: Open safety issues: 1",
+    "ZF-2025-0505: Days in stage: 217",
+    "ZF-2025-0505: Open safety issues: 1",
+    "ZF-2025-0150: Days in stage: 215",
+    "ZF-2025-0150: Open safety issues: 1",
+    "ZF-2025-0151: Days in stage: 215",
+    "ZF-2025-0151: Open safety issues: 1",
+    "ZF-2025-0331: Days in stage: 116",
+    "ZF-2025-0331: Open safety issues: 1",
+    "ZF-2026-0622: Days in stage: 111",
+    "ZF-2026-0622: Open safety issues: 1",
+    "ZF-2025-0148: Days in stage: 215",
+    "ZF-2025-0148: Open safety issues: 0"
+   ],
+   "unresolved": [],
+   "dropped_uncited": 0,
+   "verified": true,
+   "approval": "Not reviewed",
+   "instruction_status": "Not an instruction",
+   "envelope": {
+    "task": "briefing",
+    "task_version": "2026-10-15.1",
+    "registered": true,
+    "registry_version": "2026-10-15.1",
+    "prompt_version": "b4b77f4cf772b67e",
+    "case_ids": [
+     "ZF-2025-0122",
+     "ZF-2025-0257",
+     "ZF-2025-0505",
+     "ZF-2025-0148",
+     "ZF-2025-0150",
+     "ZF-2025-0151",
+     "ZF-2025-0331",
+     "ZF-2026-0622"
+    ],
+    "case_version": 7433,
+    "source_versions": {
+     "ZF-2025-0122": "05d865a2b4910a1a",
+     "ZF-2025-0257": "d33c117b1c04383c",
+     "ZF-2025-0505": "b40523fbc7f7324f",
+     "ZF-2025-0148": "4e44bf5b5d8ea699",
+     "ZF-2025-0150": "6f53f73b627750e0",
+     "ZF-2025-0151": "01580c2c352c3699",
+     "ZF-2025-0331": "aa6b2af3597496ed",
+     "ZF-2026-0622": "340a51ad7c71a089"
+    },
+    "provider": "azure-openai",
+    "deployment": "eval-terra",
+    "model": "eval-terra",
+    "outcome": "proposed",
+    "failure": null,
+    "approval": "Not reviewed",
+    "approved": false,
+    "reviewer_function": "Retrofit Programme Manager",
+    "release": {
+     "id": "47da9d39f01a43fb90635af65dd980c2",
+     "version": "demo-briefing-v1",
+     "digest": "ccc746b9e53b369f0a64cbc94fce6751a5cb2f285a5b9f3821c79058c62968ac"
+    },
+    "usage": {
+     "prompt_tokens": 1413,
+     "completion_tokens": 424,
+     "total_tokens": 1837,
+     "cached_tokens": 1410,
+     "reasoning_tokens": 41
+    },
+    "meter_id": "9c3fed1db674f02abeea4ac2f5f61a7d7b7d9f30a69042a12cb48db78804b597",
+    "meter_root": "b9cf51e20bcfb86a7eb93b10b0ce4f645b5a7089c8352a3ce08cf964a230fe82",
+    "configuration": "93debbb1bb5af6392d88d35e132a2fd494c85d309bd489f0ae4dfe3a72cd0fe3",
+    "prompt_hash": "aaf7d43f75ef56c15d56833610e01bdb25f65bbd5a18855030a729f3c28b4f5e"
+   },
+   "record_id": "dd74f142d95e",
+   "continuity_epoch": 1,
+   "mode": "ai",
+   "generated_at": "2026-12-06T19:56:05+00:00",
+   "source_case_ids": [
+    "ZF-2025-0122",
+    "ZF-2025-0257",
+    "ZF-2025-0505",
+    "ZF-2025-0148",
+    "ZF-2025-0150",
+    "ZF-2025-0151",
+    "ZF-2025-0331",
+    "ZF-2026-0622"
+   ],
+   "statements": [
+    {
+     "text": "Good morning: the longest waits with one open safety issue each are 35 Glencoe Avenue, 372 days; 118 Brighton Grove, 253 days; and 2 Warwick Court, 217 days.",
+     "citations": [
+      "ZF-2025-0122: Days in stage: 372",
+      "ZF-2025-0122: Open safety issues: 1",
+      "ZF-2025-0257: Days in stage: 253",
+      "ZF-2025-0257: Open safety issues: 1",
+      "ZF-2025-0505: Days in stage: 217",
+      "ZF-2025-0505: Open safety issues: 1"
+     ],
+     "citation_basis": "model",
+     "matched_sources": [
+      "ZF-2025-0122: Address: 35 Glencoe Avenue",
+      "ZF-2025-0257: Address: 118 Brighton Grove",
+      "ZF-2025-0505: Address: 2 Warwick Court"
+     ],
+     "case_refs": [
+      "ZF-2025-0122",
+      "ZF-2025-0257",
+      "ZF-2025-0505"
+     ],
+     "unresolved": []
+    },
+    {
+     "text": "Also with one open safety issue each are Flat 6 and Flat 7, 23 Moorfield, both at 215 days; Flat 1, 59-61 Hyde Terrace, at 116 days; and 3 Greenfield Way, at 111 days.",
+     "citations": [
+      "ZF-2025-0150: Days in stage: 215",
+      "ZF-2025-0150: Open safety issues: 1",
+      "ZF-2025-0151: Days in stage: 215",
+      "ZF-2025-0151: Open safety issues: 1",
+      "ZF-2025-0331: Days in stage: 116",
+      "ZF-2025-0331: Open safety issues: 1",
+      "ZF-2026-0622: Days in stage: 111",
+      "ZF-2026-0622: Open safety issues: 1"
+     ],
+     "citation_basis": "model",
+     "matched_sources": [
+      "ZF-2025-0151: Address: Flat 7, 23 Moorfield",
+      "ZF-2025-0331: Address: Flat 1, 59-61 Hyde Terrace",
+      "ZF-2026-0622: Address: 3 Greenfield Way"
+     ],
+     "case_refs": [
+      "ZF-2025-0150",
+      "ZF-2025-0151",
+      "ZF-2025-0331",
+      "ZF-2026-0622"
+     ],
+     "unresolved": []
+    },
+    {
+     "text": "Flat 4, 23 Moorfield, has waited 215 days and has no open safety issues.",
+     "citations": [
+      "ZF-2025-0148: Days in stage: 215",
+      "ZF-2025-0148: Open safety issues: 0"
+     ],
+     "citation_basis": "model",
+     "matched_sources": [
+      "ZF-2025-0148: Address: Flat 4, 23 Moorfield"
+     ],
+     "case_refs": [
+      "ZF-2025-0148"
+     ],
+     "unresolved": []
+    }
+   ],
+   "scope": "programme",
+   "scope_label": "All programme cases",
+   "case_count": 443,
+   "summary_count": 8,
+   "label": "AI suggestion, not approved"
+  }
+ ],
+ "cases": {
+  "ZF-2025-0122": {
+   "id": "ZF-2025-0122",
+   "stage": "Final checks before ordering",
+   "days_in_stage": 372,
+   "open_hazards": 1
+  },
+  "ZF-2025-0148": {
+   "id": "ZF-2025-0148",
+   "stage": "Waiting for block programme",
+   "days_in_stage": 215,
+   "open_hazards": 0
+  },
+  "ZF-2025-0150": {
+   "id": "ZF-2025-0150",
+   "stage": "Waiting for block programme",
+   "days_in_stage": 215,
+   "open_hazards": 1
+  },
+  "ZF-2025-0151": {
+   "id": "ZF-2025-0151",
+   "stage": "Waiting for block programme",
+   "days_in_stage": 215,
+   "open_hazards": 1
+  },
+  "ZF-2025-0257": {
+   "id": "ZF-2025-0257",
+   "stage": "Final checks before ordering",
+   "days_in_stage": 253,
+   "open_hazards": 1
+  },
+  "ZF-2025-0331": {
+   "id": "ZF-2025-0331",
+   "stage": "Waiting for block programme",
+   "days_in_stage": 116,
+   "open_hazards": 1
+  },
+  "ZF-2025-0505": {
+   "id": "ZF-2025-0505",
+   "stage": "Final checks before ordering",
+   "days_in_stage": 217,
+   "open_hazards": 1
+  },
+  "ZF-2026-0622": {
+   "id": "ZF-2026-0622",
+   "stage": "Final checks before ordering",
+   "days_in_stage": 111,
+   "open_hazards": 1
+  }
+ }
+}

@@ -454,6 +454,7 @@ _ANNOTATIONS = {
     "question_hash": ("hex", "zf.question.sha256"),
     "question_chars": ("count", "zf.question.chars"),
     "rows_read": ("count", "zf.db.rows_read"),
+    "lock_wait_ms": ("count", "zf.db.lock_wait_ms"),
     "failure_reason": ("code", "zf.failure.reason"),
     "input_tokens": ("count", "gen_ai.usage.input_tokens"),
     "output_tokens": ("count", "gen_ai.usage.output_tokens"),

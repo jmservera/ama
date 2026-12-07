@@ -1386,6 +1386,18 @@ class HybridAttributionTests(unittest.TestCase):
             self.store.chat_create_thread(self.user)
         self.assertEqual(calls[0], 1)
 
+    def test_attribution_conflict_keeps_delivered_answer(self) -> None:
+        def failing(system: str, prompt: str) -> str:
+            raise ModelUnavailable("provider-error", calls=1, meter_id="m1", meter_root="root1")
+
+        panel = self.panel(failing)
+        tid = self.store.chat_create_thread(self.user, case_id="ZF-4")["id"]
+        meter = MagicMock()
+        meter.publish_output.return_value = dict(status="conflict", reason="x", cost="Unknown")
+        with patch.object(self.store.ai, "consumption", meter):
+            reply = panel.ask(self.user, tid, "why is this case blocked?", skill="general")
+        self.assertEqual(reply["consumption"]["financial_attribution"]["status"], "conflict")
+
     def test_failed_dispatch_settles_meter_as_ineligible(self) -> None:
         def failing(system: str, prompt: str) -> str:
             raise ModelUnavailable("provider-error", calls=1, meter_id="m1", meter_root="root1")
@@ -1400,7 +1412,7 @@ class HybridAttributionTests(unittest.TestCase):
         pub.assert_called_once()
         args, kwargs = pub.call_args
         self.assertEqual(args[0], "root1")
-        self.assertTrue(args[1].startswith(f"chat:{tid}:"))
+        self.assertEqual(args[1], f"chat:{tid}:{args[0]}")
         self.assertIs(kwargs["eligible"], False)
         self.assertEqual(reply["consumption"]["meter_root"], "root1")
 

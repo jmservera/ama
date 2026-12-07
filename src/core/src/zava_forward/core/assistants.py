@@ -1601,7 +1601,10 @@ class Assistants:
         with telemetry.operation("db.transaction") as observation:
             if observation.span is not None:
                 observation.span.set_attribute("db.system.name", "microsoft.sql_server" if self.mssql else "sqlite")
+            started = time.monotonic()
             with self._transaction() as db:
+                # BEGIN IMMEDIATE has returned, so the elapsed time is the wait for the write lock.
+                observation.annotate(lock_wait_ms=int((time.monotonic() - started) * 1000))
                 yield _TableTrace(db, observation)
 
     @contextmanager

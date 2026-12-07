@@ -16781,3 +16781,19 @@ the dated findings already recorded in this log.
 ## [2026-12-06] add | Demo sensors stale root cause (issue 2951)
 
 * Added [demo-sensor-stale-research-note.md](./research/reports/2026-12-06/issue-2951-live/demo-sensor-stale-research-note.md): expired 14 day device certificates, hidden failure codes and an old image explain the stale 0355 and 0030 readings; simulator now refuses expired certificates with a named code.
+## [2026-12-06] add | Issue 2952 law-chat latency and 400 note
+
+* Added [the issue 2952 research note](./research/reports/2026-12-06/issue-2952-law-chat-latency/README.md) with the live App Insights profile, the attribution-conflict fix and a per-criterion evidence table; original RPI records kept under its `rpi/` folder. Updated the index.
+## [2026-12-06] add | Issue 2954 AI ledger row consumption
+
+* Added [the evidence note](./research/2026-12-06-issue-2954-ai-ledger-row-consumption.md) and preserved the original RPI records under `research/reports/2026-12-06/issue-2954/rpi/`. Alert-row bursts were the waste; the ledger now bounds alert rows per owner, reason and route per 15 minutes. Rows to 2026-12-14 remain unproven pending deployment and an owner decision.
+
+## [2026-12-07] add | Law chat lock wait and dispatch check (issue 2956)
+
+* Added [the 2956 note](./research/reports/2026-12-07/issue-2956-law-chat-latency/README.md): `zf.db.lock_wait_ms` instrumentation and a read-first `dispatch_check`; the live under-10 s criterion stays unproven without a deploy.
+## [2026-12-06] add | Issue 2741 live round 18 briefing proof
+
+* Added [issue-2741-live-r18-2026-12-06.md](./research/issue-2741-live-r18-2026-12-06.md): live proof on revision 0000364, a "Good morning:" lead-in still on item 1, the salutation strip in `briefing_items` with a regression test, and a per-criterion table.
+## [2026-12-06] update | Issue 2741 live round 22
+
+* Added [issue-2741-live-r22-2026-12-06.md](./research/issue-2741-live-r22-2026-12-06.md): live check on revision 0000364, a fix so the record-busy briefing fallback keeps per-item sources, and a per-criterion table.

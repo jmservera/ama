@@ -133,6 +133,19 @@ class TasksMixin:
         self.assertEqual(item["unresolved"], ["safety issue is not open on the cases named here"])
         self.assertEqual((item["citations"], item["citation_basis"]), ([], "none"))
 
+    def test_briefing_items_strip_a_salutation_that_leads_an_item(self):
+        facts = [dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=0)]
+        items, dropped = ai_tasks.briefing_items(
+            [
+                dict(text="Good morning: 1 High Street has waited 5 days.", citations=["ZF-1: Days in stage: 5"], unresolved=[]),
+                dict(text="Hello, ", citations=["ZF-1: Days in stage: 5"], unresolved=[]),
+            ],
+            facts,
+        )
+        self.assertEqual(dropped, 1)
+        (item,) = items
+        self.assertEqual(item["text"], "1 High Street has waited 5 days.")
+
     def test_briefing_items_surface_record_matches_as_labelled_citations(self):
         facts = [dict(id="ZF-1", address="1 High Street", stage="Survey", days=5, open_safety=0)]
         items, _ = ai_tasks.briefing_items(

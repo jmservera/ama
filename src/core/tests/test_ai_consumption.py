@@ -15,9 +15,12 @@ from typing import Any
 from unittest.mock import patch
 
 from zava_forward.core.ai_consumption import (
+    ALERT_ROWS_PER_WINDOW,
+    ALERT_WINDOW,
     COMPONENTS,
     QUALITY,
     UNKNOWN,
+    AttributionConflict,
     CallContext,
     Consumption,
     DispatchHeld,
@@ -671,6 +674,38 @@ class ConsumptionTests(unittest.TestCase):
             ],
         )
 
+    def alert_rows(self) -> list[dict[str, Any]]:
+        return [r for r in self.records() if r["kind"] == "alert"]
+
+    def test_repeated_held_attempts_spend_a_bounded_number_of_alert_rows(self) -> None:
+        burst = ALERT_ROWS_PER_WINDOW * 3
+        with self.assertLogs("zava_forward.core.ai_consumption", "WARNING") as logs:
+            for n in range(burst):
+                with self.assertRaisesRegex(DispatchHeld, "authority-unknown"):
+                    self.ledger.reserve(
+                        self.context(f"scan-{n}", root=reference(f"r{n}")), MODEL, 1, 1
+                    )
+        self.assertEqual(len(logs.output), burst)
+        self.assertEqual(len(self.alert_rows()), ALERT_ROWS_PER_WINDOW)
+        self.assertEqual(self.ledger.alert_rows_suppressed, burst - ALERT_ROWS_PER_WINDOW)
+
+    def test_alert_row_budget_is_per_reason_and_resets_each_window(self) -> None:
+        def burst(reason: str, count: int) -> None:
+            for n in range(count):
+                with self.assertRaisesRegex(DispatchHeld, reason):
+                    attempt = f"{reason}-{self.port.clock}-{n}"
+                    self.ledger.reserve(self.context(attempt, root=reference(attempt)), MODEL, 1, 1)
+
+        burst("authority-unknown", ALERT_ROWS_PER_WINDOW + 2)
+        self.authorize(start=START, end="2026-10-31T06:00:00Z")
+        burst("authority-expired", ALERT_ROWS_PER_WINDOW + 2)
+        reasons = [r["reason"] for r in self.alert_rows()]
+        self.assertEqual(reasons.count("authority-unknown"), ALERT_ROWS_PER_WINDOW)
+        self.assertEqual(reasons.count("authority-expired"), ALERT_ROWS_PER_WINDOW)
+        self.port.clock += ALERT_WINDOW + 1
+        burst("authority-expired", 1)
+        self.assertEqual(len(self.alert_rows()), 2 * ALERT_ROWS_PER_WINDOW + 1)
+
     def test_metadata_canaries_and_historical_output_not_exported(self) -> None:
         self.accepted()
         with self.port.transaction() as db:
@@ -942,6 +977,17 @@ class ConsumptionTests(unittest.TestCase):
             )["eligible"]
         )
 
+    def test_publish_output_reports_conflict_instead_of_raising(self) -> None:
+        self.ledger.output(reference("root"), "chat-1", eligible=False)
+        again = self.ledger.publish_output(reference("root"), "chat-1", eligible=False)
+        self.assertIsNone(again)
+        conflict = self.ledger.publish_output(reference("other-root"), "chat-1", eligible=False)
+        assert conflict is not None
+        self.assertEqual(conflict["status"], "conflict")
+        with self.assertRaises(AttributionConflict):
+            self.ledger.output(reference("other-root"), "chat-1", eligible=False)
+        self.ledger.output(reference("other-root"), "chat-2", eligible=False)
+
     def test_unresolved_withdrawal_is_as_of_scoped_and_sticky_after_restart(self) -> None:
         self.accepted()
         self.bill()
@@ -1097,6 +1143,50 @@ class ConsumptionTests(unittest.TestCase):
         self.assertEqual(self.ledger.window_use(START, END), (1, 0))
         self.assertEqual(self.ledger.window_use(END, "2026-11-02T00:00:00Z"), (0, 0))
         self.assertEqual(opened, ["read", "read"])
+
+    def _with_read_connection(self) -> list[str]:
+        opened: list[str] = []
+        port = self.port
+        real = port.transaction
+
+        @contextmanager
+        def reading() -> Iterator[sqlite3.Connection]:
+            opened.append("read")
+            db = sqlite3.connect(port.path, isolation_level=None)
+            try:
+                yield db
+            finally:
+                db.close()
+
+        @contextmanager
+        def counted() -> Iterator[sqlite3.Connection]:
+            opened.append("write")
+            with real() as db:
+                yield db
+
+        port.reading = reading  # type: ignore[attr-defined]
+        port.transaction = counted  # type: ignore[method-assign]
+        return opened
+
+    def test_dispatch_check_without_a_hold_never_takes_the_write_lock(self) -> None:
+        self.authorize()
+        ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        before = len(self.records())
+        opened = self._with_read_connection()
+        self.ledger.dispatch_check(ticket)
+        self.assertEqual(opened, ["read"])
+        self.assertEqual(len(self.records()), before)
+
+    def test_dispatch_check_with_a_hold_repeats_under_the_lock_and_alerts(self) -> None:
+        self.authorize()
+        ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        self.port.clock = timestamp(END)
+        opened = self._with_read_connection()
+        with self.assertRaisesRegex(DispatchHeld, "authority-expired"):
+            self.ledger.dispatch_check(ticket)
+        self.assertEqual(opened, ["read", "write"])
+        alerts = [r for r in self.records() if r["kind"] == "alert"]
+        self.assertEqual(alerts[-1]["reason"], "authority-expired")
 
     def test_oversize_partition_is_still_held(self) -> None:
         with patch("zava_forward.core.ai_consumption.MAX_EVENTS", 1):

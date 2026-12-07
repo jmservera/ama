@@ -2084,6 +2084,22 @@ class Store(
             self._briefing_busy[key] = (now + self.BRIEFING_BUSY_TTL_S, out)
         return out
 
+    @staticmethod
+    def _template_statements(top):
+        """One cited statement per leading case, so every item carries sources and an openable case."""
+        return [
+            dict(
+                text=f"{c['resident']['name']} ({c['stage'].lower()}, {c['days_in_stage']} days)",
+                citations=[
+                    f"{c['id']}: Stage: {c['stage']}",
+                    f"{c['id']}: Days in stage: {c['days_in_stage']}",
+                ],
+                unresolved=[],
+                case_refs=[c["id"]],
+            )
+            for c in top[:3]
+        ]
+
     def _briefing_unrecorded_answer(self, key, hit, programme, candidates, top, tmpl):
         stale = hit or self._briefings.get(key)
         if stale:
@@ -2110,6 +2126,7 @@ class Store(
             case_count=len(candidates),
             summary_count=len(top[:3]),
             label="Summary by rules",
+            **(dict(statements=self._template_statements(top)) if top else {}),
         )
 
     def briefing(self, user, mode=None):
@@ -2217,19 +2234,7 @@ class Store(
             + ("" if r["verified"] else ". Unverified: its sources do not match the case record"),
         )
         if r["source"] != "ai" and r["approval"] != "Quarantined" and top:
-            out["statements"] = [
-                dict(
-                    text=f"{c['resident']['name']} "
-                    f"({c['stage'].lower()}, {c['days_in_stage']} days)",
-                    citations=[
-                        f"{c['id']}: Stage: {c['stage']}",
-                        f"{c['id']}: Days in stage: {c['days_in_stage']}",
-                    ],
-                    unresolved=[],
-                    case_refs=[c["id"]],
-                )
-                for c in top[:3]
-            ]
+            out["statements"] = self._template_statements(top)
         with self.lock:
             self._briefing_busy.pop(key, None)
             if self.version - ver <= 1:  # only our own comparison record was saved meanwhile

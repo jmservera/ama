@@ -263,6 +263,9 @@ COUNT_WORDS = {
         "zero one two three four five six seven eight nine ten eleven twelve".split()
     )
 }
+SALUTATION = re.compile(
+    r"^\s*(?:good\s+(?:morning|afternoon|evening)|hello|hi|hey)\b[\s,;:!.-]*", re.IGNORECASE
+)
 OPEN_SAFETY_COUNT = re.compile(
     r"\b(\d+|"
     + "|".join(COUNT_WORDS)
@@ -293,6 +296,12 @@ def briefing_items(
     items, dropped = [], 0
     for st in statements:
         text = re.sub(r"\s*,(?=\s*[,.;!?])", "", st["text"]).strip()
+        # A greeting that leads a real item is removed so the item starts with its content.
+        text = SALUTATION.sub("", text)
+        text = text[:1].upper() + text[1:]
+        if not text:
+            dropped += 1
+            continue
         refs: list[str] = []
         unresolved = []
         for u in st.get("unresolved", []):
