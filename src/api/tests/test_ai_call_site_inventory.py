@@ -193,7 +193,7 @@ class LedgerJoinBehaviourTest(unittest.TestCase):
                 self._call(self._ai(ledger), {})
         opened.assert_not_called()
         self.assertEqual(ledger.events[-1][0], "complete")
-        self.assertEqual(ledger.events[-1][3], "provider-unavailable")
+        self.assertEqual(ledger.events[-1][3], "not-sent")
 
 
 if __name__ == "__main__":

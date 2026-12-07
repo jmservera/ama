@@ -1183,7 +1183,13 @@ class Consumption:
 
     def complete_in(self, db: Any, rid: str, value: object, model: object, outcome: str) -> None:
         """Settle once in the caller's transaction (or an owned one); the first completion wins."""
-        if outcome not in ("returned", "timeout", "provider-unavailable", "rate-limited"):
+        if outcome not in (
+            "returned",
+            "timeout",
+            "provider-unavailable",
+            "rate-limited",
+            "not-sent",
+        ):
             raise ValueError("Closed provider outcome required.")
         opaque(rid)
         meter: tuple[str, str, int, str, str] | None = None
@@ -1199,9 +1205,10 @@ class Consumption:
             price = next(
                 r for r in records if r["kind"] == "price" and r["id"] == reservation["price"]
             )
-            # A rate-limit rejection returns no completion and is not billed, so it settles at zero
-            # instead of leaving an unknown liability that holds the rest of the budget window.
-            rejected = outcome == "rate-limited"
+            # A rate-limit rejection returns no completion and is not billed, and a call withdrawn
+            # or held before the first request byte never reached the provider; both settle at
+            # zero instead of leaving an unknown liability that holds the rest of the budget window.
+            rejected = outcome in ("rate-limited", "not-sent")
             used = REJECTED_USAGE if rejected else usage(value)
             safe_model = bounded_model(model)
             charge = self._charge(price, used) if used else None

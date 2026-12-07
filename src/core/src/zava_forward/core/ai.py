@@ -379,6 +379,8 @@ class Ai:
                 outcome = "timeout"
             elif self._model_rate_limit(error):
                 outcome = "rate-limited"
+            elif isinstance(error, (ai_consumption.DispatchWithdrawn, ai_consumption.DispatchHeld)):
+                outcome = "not-sent"  # raised before the first request byte, so nothing is owed
             else:
                 outcome = "provider-unavailable"
             self.consumption.complete(rid, None, None, outcome)

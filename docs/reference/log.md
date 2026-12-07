@@ -16801,3 +16801,6 @@ the dated findings already recorded in this log.
 ## [2026-12-07] update | Foundry eval run status in demo wording
 
 * Read the Foundry Evals API on 2026-12-07: all seven hosted runs of 2026-12-02 are completed (2, 4, 15, 5, 15, 17 and 21 of 30). Updated the runbook, speaker script, panel orientation, Q&A B31 and the staff grounding guide so run 7 is no longer called incomplete; the 21 of 30 figure remains a tuning result on one corpus, not a verified quality score.
+## [2026-12-07] update | Issue 2739 live re-check
+
+* Added [2026-12-07-issue-2739-live-recheck.md](./research/2026-12-07-issue-2739-live-recheck.md): App Insights on revision 0000370, the lock-timeout retry confirmed deployed, a fix so calls withdrawn or held before the first request byte settle at zero (`not-sent`), and a per-criterion table.

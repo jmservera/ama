@@ -1,0 +1,77 @@
+// Q1
+// AppDependencies | where TimeGenerated > ago(3d) | where Name startswith 'invoke_agent' or Name=='chat' | summarize n=count(), failed=countif(Success==false), t0=min(TimeGenerated), t1=max(TimeGenerated) by Name | order by n desc | take 10
+{'Name': 'chat', 'TableName': 'PrimaryResult', 'failed': '4544', 'n': '9315', 't0': '2026-12-04T21:13:02.6254017Z', 't1': '2026-12-07T21:11:56.3165106Z'}
+{'Name': 'invoke_agent employee-assistant', 'TableName': 'PrimaryResult', 'failed': '6', 'n': '5297', 't0': '2026-12-04T21:14:28.8518339Z', 't1': '2026-12-07T21:11:46.6824768Z'}
+{'Name': 'invoke_agent general', 'TableName': 'PrimaryResult', 'failed': '1', 'n': '3621', 't0': '2026-12-04T21:14:31.5631642Z', 't1': '2026-12-07T21:11:50.5682044Z'}
+{'Name': 'invoke_agent funding-evidence', 'TableName': 'PrimaryResult', 'failed': '1512', 'n': '2415', 't0': '2026-12-04T21:14:52.9324337Z', 't1': '2026-12-07T21:11:51.5285763Z'}
+{'Name': 'invoke_agent assessment-preparation', 'TableName': 'PrimaryResult', 'failed': '1947', 'n': '2105', 't0': '2026-12-04T21:34:10.4977029Z', 't1': '2026-12-07T00:03:20.9909805Z'}
+{'Name': 'invoke_agent briefing', 'TableName': 'PrimaryResult', 'failed': '1', 'n': '1199', 't0': '2026-12-04T21:13:02.5346467Z', 't1': '2026-12-07T21:11:10.7858847Z'}
+{'Name': 'invoke_agent quality-evidence', 'TableName': 'PrimaryResult', 'failed': '120', 'n': '1017', 't0': '2026-12-04T21:14:54.9615618Z', 't1': '2026-12-07T21:11:56.3101173Z'}
+{'Name': 'invoke_agent works-resident-coordination', 'TableName': 'PrimaryResult', 'failed': '448', 'n': '621', 't0': '2026-12-04T21:48:02.8025653Z', 't1': '2026-12-06T23:59:37.0515947Z'}
+{'Name': 'invoke_agent gap-check', 'TableName': 'PrimaryResult', 'failed': '14', 'n': '354', 't0': '2026-12-04T21:18:46.0300184Z', 't1': '2026-12-07T11:46:09.0597692Z'}
+{'Name': 'invoke_agent read-document', 'TableName': 'PrimaryResult', 'failed': '4', 'n': '127', 't0': '2026-12-04T21:38:02.3374433Z', 't1': '2026-12-06T23:06:43.2640367Z'}
+
+// Q2
+// AppDependencies | where TimeGenerated > ago(3d) and Name=='chat' and Success==false | extend p=parse_json(Properties) | summarize n=count(), t0=min(TimeGenerated), t1=max(TimeGenerated) by why=tostring(p['otel.status_description']) | order by n desc
+{'TableName': 'PrimaryResult', 'n': '3757', 't0': '2026-12-04T21:38:20.5774194Z', 't1': '2026-12-06T23:09:57.7236553Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'n': '315', 't0': '2026-12-04T21:18:11.6132915Z', 't1': '2026-12-06T01:02:10.7971358Z', 'why': 'HTTPError:http_429'}
+{'TableName': 'PrimaryResult', 'n': '134', 't0': '2026-12-04T21:38:34.7390968Z', 't1': '2026-12-06T23:07:27.1618202Z', 'why': 'DecisionUnavailable:rate-limited'}
+{'TableName': 'PrimaryResult', 'n': '126', 't0': '2026-12-04T22:39:54.5604121Z', 't1': '2026-12-06T23:00:58.6398119Z', 'why': 'ProgrammingError:sql_write_lock_timeout'}
+{'TableName': 'PrimaryResult', 'n': '108', 't0': '2026-12-05T21:26:40.2006734Z', 't1': '2026-12-06T18:02:03.5235848Z', 'why': 'DispatchWithdrawn:refused'}
+{'TableName': 'PrimaryResult', 'n': '61', 't0': '2026-12-04T21:38:17.489702Z', 't1': '2026-12-06T18:00:42.7797584Z', 'why': 'DispatchHeld:authority-expired'}
+{'TableName': 'PrimaryResult', 'n': '31', 't0': '2026-12-04T22:25:30.5121096Z', 't1': '2026-12-06T18:01:17.8363014Z', 'why': 'DispatchWithdrawn:fence-stalled'}
+{'TableName': 'PrimaryResult', 'n': '8', 't0': '2026-12-06T15:03:35.2946337Z', 't1': '2026-12-06T15:30:09.2659454Z', 'why': 'HTTPError:http_400'}
+{'TableName': 'PrimaryResult', 'n': '2', 't0': '2026-12-04T21:38:00.6718423Z', 't1': '2026-12-04T21:50:37.3368023Z', 'why': 'ProgrammingError:sql_error'}
+{'TableName': 'PrimaryResult', 'n': '2', 't0': '2026-12-06T15:03:36.2939009Z', 't1': '2026-12-06T15:04:24.997908Z', 'why': 'DispatchHeld:authority-unknown'}
+
+// Q4
+// AppDependencies | where TimeGenerated > ago(3d) and Name=='invoke_agent general' | extend p=parse_json(Properties) | project TimeGenerated, Success, conv=tostring(p['gen_ai.conversation.id']), prov=tostring(p['gen_ai.provider.name']), kind=tostring(p['zf.model.kind']), tin=tostring(p['gen_ai.usage.input_tokens']) | order by TimeGenerated desc | take 8
+ERR Expecting value: line 1 column 1 (char 0)
+
+// Q5
+// AppDependencies | where TimeGenerated > ago(3d) and Name=='chat' | extend p=parse_json(Properties) | extend why=tostring(p['otel.status_description']) | where why contains 'sql' or why contains 'lock' or why contains '429' or why contains 'liability' or why contains 'authority-unknown' | summarize n=count(), t0=min(TimeGenerated), t1=max(TimeGenerated) by why
+{'TableName': 'PrimaryResult', 'n': '3757', 't0': '2026-12-04T21:38:20.5774194Z', 't1': '2026-12-06T23:09:57.7236553Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'n': '126', 't0': '2026-12-04T22:39:54.5604121Z', 't1': '2026-12-06T23:00:58.6398119Z', 'why': 'ProgrammingError:sql_write_lock_timeout'}
+{'TableName': 'PrimaryResult', 'n': '2', 't0': '2026-12-06T15:03:36.2939009Z', 't1': '2026-12-06T15:04:24.997908Z', 'why': 'DispatchHeld:authority-unknown'}
+{'TableName': 'PrimaryResult', 'n': '315', 't0': '2026-12-04T21:18:11.6132915Z', 't1': '2026-12-06T01:02:10.7971358Z', 'why': 'HTTPError:http_429'}
+{'TableName': 'PrimaryResult', 'n': '2', 't0': '2026-12-04T21:38:00.6718423Z', 't1': '2026-12-04T21:50:37.3368023Z', 'why': 'ProgrammingError:sql_error'}
+
+// Q6
+// AppDependencies | where TimeGenerated > ago(3d) and Name=='chat' | extend p=parse_json(Properties) | extend why=tostring(p['otel.status_description']) | where why contains 'sql' or why contains 'lock' or why contains '429' or why contains 'liability' | project ts=TimeGenerated, why | order by ts desc | take 25
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:09:57.7236553Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:09:48.1919024Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:09:02.6728861Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:08:04.8894923Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:06:44.377621Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:05:09.5302869Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:04:36.8393495Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:03:55.8810492Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:03:25.8567539Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:02:29.7184467Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:01:48.4883053Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:01:42.3634041Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:01:18.1820202Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:00:58.6398119Z', 'why': 'ProgrammingError:sql_write_lock_timeout'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T23:00:34.0973247Z', 'why': 'ProgrammingError:sql_write_lock_timeout'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:59:32.525598Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:59:21.6469056Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:59:04.0758088Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:58:13.8303377Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:58:09.9066106Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:58:09.1402437Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:57:21.9602072Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:56:21.0180769Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:56:18.829548Z', 'why': 'DispatchHeld:liability-unknown'}
+{'TableName': 'PrimaryResult', 'ts': '2026-12-06T22:56:17.7191084Z', 'why': 'DispatchHeld:liability-unknown'}
+
+// Q8
+// AppDependencies | where TimeGenerated > ago(1h) | summarize n=count(), t1=max(TimeGenerated) by Name | order by n desc | take 8
+{'Name': 'db.transaction', 'TableName': 'PrimaryResult', 'n': '55', 't1': '2026-12-07T21:12:30.8512274Z'}
+{'Name': 'reference.read', 'TableName': 'PrimaryResult', 'n': '12', 't1': '2026-12-07T21:12:26.3090952Z'}
+{'Name': 'chat', 'TableName': 'PrimaryResult', 'n': '4', 't1': '2026-12-07T21:12:26.3312458Z'}
+{'Name': 'invoke_agent funding-evidence', 'TableName': 'PrimaryResult', 'n': '2', 't1': '2026-12-07T21:12:26.324426Z'}
+{'Name': 'invoke_agent briefing', 'TableName': 'PrimaryResult', 'n': '1', 't1': '2026-12-07T21:11:10.7858847Z'}
+{'Name': 'invoke_agent employee-assistant', 'TableName': 'PrimaryResult', 'n': '1', 't1': '2026-12-07T21:11:46.6824768Z'}
+{'Name': 'invoke_agent quality-evidence', 'TableName': 'PrimaryResult', 'n': '1', 't1': '2026-12-07T21:11:56.3101173Z'}
+{'Name': 'invoke_agent general', 'TableName': 'PrimaryResult', 'n': '1', 't1': '2026-12-07T21:11:50.5682044Z'}
+
