@@ -567,7 +567,7 @@
     "verification": "68 pages; all 128 fixed slide-jump destinations and hit regions match the candidate."
   },
   "pitch": {
-    "runbook_sha256": "a2c9f6366a9bc40bc39a273108d790d9023133c79a4918d03c5a964b016d236a",
+    "runbook_sha256": "71620345c670d5fd2eef5c3d43644e828bb9e146322ea2c8be861fb45f261006",
     "script_sha256": "efd9867b698dbfa74bad3f47d0c9229ad8ab9d9dfbf18420df46f16331d27f92",
     "question_bank_sha256": "a69570a242d5280d89d1c23487dca8c0452e01af6ad16aedd39c5cad093cc23c",
     "route_name": "Pitch",

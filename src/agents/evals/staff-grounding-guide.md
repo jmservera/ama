@@ -447,6 +447,10 @@ semantic grounding, source classification or expert/legal acceptance.
 Seven hosted runs judged the same 30 cases with `gpt-6.2-sol`; receipts were
 kept outside the repository (the VM is disposable) and are summarised here.
 Run 1 and run 7 receipts were incomplete submissions and were not scored.
+The Foundry Evals API (read 2026-12-07, UTC) lists all seven runs as
+completed, with 2, 4, 15, 5, 15, 17 and 21 of 30 passing, matching the table
+below. Run 7 is therefore confirmed as a completed run; its result is still a
+tuning result on one corpus.
 
 | Run | Change | Pass | Reading |
 | --- | --- | --- | --- |

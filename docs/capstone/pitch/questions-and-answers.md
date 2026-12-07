@@ -782,7 +782,7 @@ B31 | Evaluation runs: what was judged and what passed
 PITCH CLOCK: not on the spoken route; use this page only to answer a question.
 SAY IF ASKED: every committed run used GPT-6.2 as the judge. The six-question runs cover the baseline and pass zero to three, depending on the run; calibration uses constructed controls and tuning uses the 30-case corpus. None is expert or legal acceptance. The tuning row shows seven hosted tuning runs on one corpus, which is why 21 of 30 is not a quality figure.
 EVIDENCE: counts, judge and failed dimensions are read from the staff_grounding result files in src/agents/evals (answer_quality, contract_reassessment, typed_evidence, typed_reassessment, model_pilot, calibration_v3) and from the 3 December live-verification note. The tuning history is in the guide's rubric iteration section; its receipts are outside the repository.
-BOUNDARY: the guide marks tuning runs 1 and 7 as incomplete. The 21 of 30 entry is unverified tuning on one corpus, not a verified target hit, legal accuracy or independent acceptance. Failed-check counts are per run and one item can fail several checks.
+BOUNDARY: Foundry lists all seven tuning runs as completed (read 2026-12-07); the guide's local receipts for runs 1 and 7 stay incomplete. The 21 of 30 entry is tuning on one corpus, not a verified target hit, legal accuracy or independent acceptance. Failed-check counts are per run and one item can fail several checks.
 
 ## Page 66 / B32
 
