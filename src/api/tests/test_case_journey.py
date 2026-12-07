@@ -1375,6 +1375,15 @@ assert.equal(count.textContent, "AI review count unavailable.");
 assert.equal(count.writes, writes + 2);
 workspace.counts();
 assert.equal(count.writes, writes + 2);
+// Allowance exhausted but the proposal list loaded: the count is known and shown.
+assistant.setAttribute("data-waiting", "0");
+assistant.setAttribute("data-count-known", "1");
+workspace.counts();
+assert.equal(count.textContent, "No AI suggestions waiting.");
+assistant.setAttribute("data-waiting", "3");
+workspace.counts();
+assert.equal(count.textContent, "3 AI suggestions waiting for review.");
+assert.match(summary.textContent, /AI assistance unavailable\. Work continues manually\./);
 assert.equal(definitions[1].panel.hidden, true, "summary does not require the AI tab");
 console.log("PASS");
 """

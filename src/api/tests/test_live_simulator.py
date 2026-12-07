@@ -582,6 +582,93 @@ class IotHubSinkTests(unittest.TestCase):
         self.assertNotIn("PRIVATE-KEY-MATERIAL", "".join(logs.output) + repr(ctx.exception))
 
 
+def self_signed_pem(not_after: datetime) -> str:
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.x509.oid import NameOID
+
+    key = ec.generate_private_key(ec.SECP256R1())
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "SYN-A")])
+    cert = (
+        x509.CertificateBuilder()
+        .subject_name(name)
+        .issuer_name(name)
+        .public_key(key.public_key())
+        .serial_number(1)
+        .not_valid_before(not_after - timedelta(days=14))
+        .not_valid_after(not_after)
+        .sign(key, hashes.SHA256())
+    )
+    return cert.public_bytes(serialization.Encoding.PEM).decode()
+
+
+class ExpiredCertificateTests(unittest.TestCase):
+    """Issue 2951: 14 day device certificates expired and the hub refused every send."""
+
+    def setUp(self) -> None:
+        FakeClient.instances = []
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.path = Path(self.dir.name)
+        self.now = datetime(2026, 12, 6, 12, 0, tzinfo=UTC)
+        (self.path / "SYN-A.key").write_text("fixture")
+
+    def sink(self) -> ls.IotHubSink:
+        return ls.IotHubSink(
+            ACTIVATION,
+            self.path,
+            client_factory=lambda host, device, cert, key: FakeClient(),
+            now=lambda: self.now,
+        )
+
+    def test_expired_certificate_is_refused_without_connecting(self) -> None:
+        (self.path / "SYN-A.pem").write_text(self_signed_pem(self.now - timedelta(hours=1)))
+        with self.assertRaises(ls.SinkError) as ctx:
+            run_async(self.sink().send("SYN-A", "m1", b"{}"))
+        self.assertEqual((ctx.exception.code, ctx.exception.retryable), (ls.CERT_EXPIRED, False))
+        self.assertEqual(FakeClient.instances, [])
+
+    def test_valid_certificate_still_sends(self) -> None:
+        (self.path / "SYN-A.pem").write_text(self_signed_pem(self.now + timedelta(days=1)))
+        run_async(self.sink().send("SYN-A", "m1", b"{}"))
+        self.assertEqual(len(FakeClient.instances[0].sent), 1)
+
+    def test_slot_with_only_expired_certificates_fails_once_per_home_and_names_the_code(
+        self,
+    ) -> None:
+        generator = lr.Generator(110)
+        device = generator.reading(HOMES[0], SLOT).device_id
+        (self.path / f"{device}.key").write_text("fixture")
+        (self.path / f"{device}.pem").write_text(self_signed_pem(self.now - timedelta(hours=1)))
+        clock = Clock()
+        summary = run_async(
+            ls.send_slot(
+                HOMES[:1],
+                SLOT,
+                generator,
+                self.sink(),
+                FAST,
+                sleep=clock.sleep,
+                clock=clock.monotonic,
+            )
+        )
+        self.assertEqual((summary.sent, summary.failed, summary.retries), (0, 1, 0))
+        self.assertEqual(summary.codes, {ls.CERT_EXPIRED: 1})
+        self.assertTrue(ls._delivery_failed([summary]))
+
+    def test_failure_codes_survive_diagnostic_redaction(self) -> None:
+        from zava_forward.core.diagnostic_logging import install_diagnostic_redaction
+
+        install_diagnostic_redaction()
+        summary = ls.Summary(datetime(2026, 12, 6, 12, 0, tzinfo=UTC), 1)
+        summary.codes[ls.CERT_EXPIRED] = 257
+        with self.assertLogs("zava_forward.live_simulator", level="INFO") as logs:
+            ls._report(summary)
+        self.assertIn("codes=DEVICE-CERT-EXPIRED=257", logs.output[0])
+        self.assertNotIn("withheld", logs.output[0])
+
+
 class StoreHomesTests(unittest.TestCase):
     def test_json_like_store_lists_open_cases_only(self) -> None:
         from unittest.mock import patch

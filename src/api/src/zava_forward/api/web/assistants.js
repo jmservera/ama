@@ -215,6 +215,7 @@ function assistantCasePanel(id, session) {
       panel.dataset.assistance = registry.disabled
         ? "AI assistance unavailable. Work continues manually."
         : "Assistance available.";
+      panel.dataset.countKnown = "1";
       panel.dataset.waiting = String(proposals.filter(p => p.state === "ready" && p.output && (!p.stale || p.review_flag?.status === "review-suggested")).length);
       panel.append(h("p", {}, "These are synthetic exercise rules. Continue ordinary case work manually when assistance is disabled, failed or stale."));
       for (const a of registry.assistants) {

@@ -113,6 +113,8 @@ const ProgressViews = (() => {
       ["90th percentile time to close", duration(stats.p90_days)],
       ["Cases open now", number(data.current.open)],
       ["Stalled cases now (60+ days in stage)", number(data.current.stalled)],
+      ["Stalled cases missing Design or Consent evidence",
+        `${number(data.current.stalled_missing_design_or_consent)} of ${number(data.current.stalled)} stalled cases`],
       ["Cases with recorded overdue tasks now", number(data.current.overdue)],
     ];
     const cohort = h("section", { class: "card" }, h("h2", {}, "What these figures mean"),
