@@ -545,7 +545,7 @@ the synthetic demo) or production (what a customer must still decide).
 | Documents tab references | Read with AI and gap-check results gain Read saved document and Official source links | Same | Pull request #2707 is open and unmerged. Show it only if it is deployed; otherwise open the reference from chat |
 | Check Documents for Gaps | Microsoft Decision 1.1 answers four yes/no questions (EPC, Survey, Design, Consent) with a probability and a source line; it can abstain | A person checks each item; thresholds are proposals | Direct-client proof only (one call, 44 tokens); application and browser proof not verified. See the [gap-check record](../../reference/research/issue-2618-gap-check-2026-11-30.md) |
 | Read with AI | Describes a permitted document; intact uploads are withheld unless a reviewed derivative exists | Role, release and data-protection review | See the 02:50 fallback below |
-| Foundry evaluation | Seven hosted runs tuned the judge on one 30-case corpus. The guide lists 21 of 30 for run 7, but marks the submission incomplete | Commission a real evaluation and accept residual risk | Do not quote the tuning result as a verified score or as evidence of legal accuracy. See the [evaluation guide](../../../src/agents/evals/staff-grounding-guide.md) |
+| Foundry evaluation | Seven hosted runs tuned the judge on one 30-case corpus. Foundry lists run 7 as completed at 21 of 30 (read 2026-12-07) | Commission a real evaluation and accept residual risk | Do not quote the tuning result as a verified score or as evidence of legal accuracy. See the [evaluation guide](../../../src/agents/evals/staff-grounding-guide.md) |
 | Telemetry | Execution spans, timing, outcome and available usage in Foundry and AI observability | Alert thresholds approved per task | Traces do not prove correctness or invoice cost; missing usage is unknown, not zero |
 
 ### Prompts, clicks and expected evidence
@@ -657,7 +657,8 @@ reference set, and hosted judging is opt-in. I will not run one now; page 65
 lists every committed run."
 
 If asked about the tuning runs, explain that they adjusted the judge on one
-corpus. The guide marks runs 1 and 7 as incomplete, so do not quote 21 of 30
+corpus. Foundry shows run 7 as completed at 21 of 30, but the rubric was tuned
+on that corpus, so say "up to 21 of 30 on a tuned corpus" and do not quote it
 as a verified result. The zero to three of six counts answers that passed all
 checks in the baseline runs; the first live rerun scored zero. GPT-6.2 is the
 judge only.

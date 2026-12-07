@@ -16797,3 +16797,7 @@ the dated findings already recorded in this log.
 ## [2026-12-06] update | Issue 2741 live round 22
 
 * Added [issue-2741-live-r22-2026-12-06.md](./research/issue-2741-live-r22-2026-12-06.md): live check on revision 0000364, a fix so the record-busy briefing fallback keeps per-item sources, and a per-criterion table.
+
+## [2026-12-07] update | Foundry eval run status in demo wording
+
+* Read the Foundry Evals API on 2026-12-07: all seven hosted runs of 2026-12-02 are completed (2, 4, 15, 5, 15, 17 and 21 of 30). Updated the runbook, speaker script, panel orientation, Q&A B31 and the staff grounding guide so run 7 is no longer called incomplete; the 21 of 30 figure remains a tuning result on one corpus, not a verified quality score.

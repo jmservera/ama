@@ -83,8 +83,8 @@ proposed boundary, not an attested one.
 On the evaluation, 30 synthetic reference questions are scored by a separate
 judge model, and the 30 are AI-generated and not expert-reviewed. On the six
 baseline questions, between zero and three passed all seven checks, depending
-on the run. The separate tuning history lists 21 of 30 on one corpus and
-marks runs 1 and 7 incomplete. I don't use that number as a verified result
+on the run. The separate tuning history lists up to 21 of 30 on one tuned
+corpus; Foundry shows those runs as completed. I don't use that number as a verified result
 or as evidence for raising an assistant's autonomy.
 
 ## Where to look
