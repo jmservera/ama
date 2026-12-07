@@ -94,6 +94,7 @@ class ReleaseDenied(PermissionError):
 PM = "Retrofit Programme Manager"
 RC = "Retrofit Coordinator"
 VERSION = "1.0.0"
+OVERSIZE_REASON = "Source capture exceeds bounded input. Review manually."
 SCHEMA_VERSION = "evidence-proposal-v1"
 RULE_VERSION = "synthetic-gaps-2026-10-13-v1"
 PURPOSE = "service:retrofit-evidence-proposals"
@@ -2262,11 +2263,8 @@ class Assistants:
             if traceparent := telemetry.carrier():
                 body["traceparent"] = traceparent
             state = "disabled" if reason else "pending"
-            if self.limits.valid and len(canonical(snapshot)) > self.limits.input_chars - 1500:
-                state, body["reason"] = (
-                    "failed",
-                    "Source capture exceeds bounded input. Review manually.",
-                )
+            if self._oversize(snapshot):
+                state, body["reason"] = "failed", OVERSIZE_REASON
             db.execute(
                 "INSERT INTO assistant_tasks (id,capability,case_id,signature,body,state,fence,owner,lease_until,attempts,not_before,revision) VALUES (?,?,?,?,?,?,0,'',0,0,0,1)",
                 (tid, capability, c["id"], scheduling_signature(snapshot), canonical(body), state),
@@ -2864,6 +2862,10 @@ class Assistants:
                         )
                     except PermissionError:
                         continue
+        # Within a state rank, proposals a person can act on lead the page; the cursor stays the last SQL row.
+        results.sort(
+            key=lambda p: (self._LISTING_RANKS.get(p["state"], self._LISTING_DEFAULT_RANK), not p["actionable"])
+        )
         return dict(
             proposals=results,
             disabled=self.disabled(db),
@@ -3179,6 +3181,9 @@ class Assistants:
                 (*slot, cap, case_id),
             )
 
+    def _oversize(self, snapshot):
+        return self.limits.valid and len(canonical(snapshot)) > self.limits.input_chars - 1500
+
     def _due(self, db, cap, c, snapshot, today, observe=True):
         """Whether a proactive scan may start work. The coarse signature throttles every eligible branch,
         gaps included, only within the current release and continuity scope and only while the slot's task
@@ -3223,6 +3228,11 @@ class Assistants:
                 else:
                     # A person's request services a non-sensor schedule but never the autonomous Quality flag.
                     known = not manual or cap != "quality-evidence"
+        if slot[2] and self._oversize(snapshot):
+            # An unchanged refusal: a changed signature must not add another failed ledger row.
+            held = db.execute("SELECT state,body FROM assistant_tasks WHERE id=?", (slot[2],)).fetchone()
+            if held is not None and held[0] == "failed" and json.loads(held[1]).get("reason") == OVERSIZE_REASON:
+                return False
         if not eligible(cap, snapshot, today, scoped and not known, known):
             return False
         exact = self._task_id(db, cap, c, signature(snapshot))
