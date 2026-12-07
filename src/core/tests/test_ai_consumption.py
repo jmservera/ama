@@ -18,6 +18,7 @@ from zava_forward.core.ai_consumption import (
     COMPONENTS,
     QUALITY,
     UNKNOWN,
+    AttributionConflict,
     CallContext,
     Consumption,
     DispatchHeld,
@@ -941,6 +942,17 @@ class ConsumptionTests(unittest.TestCase):
                 if r["kind"] == "output" and r["output"] == reference("ready-task")
             )["eligible"]
         )
+
+    def test_publish_output_reports_conflict_instead_of_raising(self) -> None:
+        self.ledger.output(reference("root"), "chat-1", eligible=False)
+        again = self.ledger.publish_output(reference("root"), "chat-1", eligible=False)
+        self.assertIsNone(again)
+        conflict = self.ledger.publish_output(reference("other-root"), "chat-1", eligible=False)
+        assert conflict is not None
+        self.assertEqual(conflict["status"], "conflict")
+        with self.assertRaises(AttributionConflict):
+            self.ledger.output(reference("other-root"), "chat-1", eligible=False)
+        self.ledger.output(reference("other-root"), "chat-2", eligible=False)
 
     def test_unresolved_withdrawal_is_as_of_scoped_and_sticky_after_restart(self) -> None:
         self.accepted()

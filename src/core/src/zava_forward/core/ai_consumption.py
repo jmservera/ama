@@ -472,6 +472,10 @@ class LedgerPort(Protocol):
     def event(self, db: Any, tid: str, **body: Any) -> None: ...
 
 
+class AttributionConflict(ValueError):
+    """An output id or root is already attributed differently."""
+
+
 class DispatchHeld(RuntimeError):
     """Safe code only; never provider content."""
 
@@ -1219,6 +1223,9 @@ class Consumption:
         except DispatchHeld as error:
             logging.getLogger(__name__).warning("AI output attribution held (%s)", error)
             return dict(status="unresolved", reason=str(error), cost=UNKNOWN)
+        except AttributionConflict as error:
+            logging.getLogger(__name__).warning("AI output attribution conflict (%s)", error)
+            return dict(status="conflict", reason=str(error), cost=UNKNOWN)
         return None
 
     def output(self, root: str, output: str, *, eligible: bool, db: Any = None) -> None:
@@ -1247,7 +1254,7 @@ class Consumption:
                 or previous["output"] != oid
                 or previous["eligible"] != eligible
             ):
-                raise ValueError("Output attribution is immutable.")
+                raise AttributionConflict("Output attribution is immutable.")
             if previous is None:
                 self._event(
                     conn, "output", root=root, output=oid, eligible=eligible, at=self.port.now(conn)

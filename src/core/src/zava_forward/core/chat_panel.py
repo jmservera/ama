@@ -1601,10 +1601,12 @@ class ChatPanel:
                         "Chat meter reference present but no consumption meter is configured"
                     )
                     return
-                held = meter.publish_output(
-                    receipt["meter_root"], f"chat:{tid}:{message['seq']}", eligible=False, db=db
-                )
-                if held:
+                root = receipt["meter_root"]
+                held = meter.publish_output(root, f"chat:{tid}:{root}", eligible=False, db=db)
+                if held and held["status"] == "conflict":
+                    # The answer was delivered and metered; keep it and surface the conflict.
+                    receipt["financial_attribution"] = held
+                elif held:
                     receipt["financial_attribution"] = held
                     kind, text, cites, model_name = "fallback", FALLBACK, [], "workflow-only"
                     message.update(content=text, evidence=[], model=model_name)
