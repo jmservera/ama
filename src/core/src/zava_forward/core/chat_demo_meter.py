@@ -100,8 +100,13 @@ def _seed(
         # starts in the next slot instead.
         ahead = (moment + SLOT - current).total_seconds()
         if ahead <= BOUNDARY_WAIT:
-            logging.getLogger(__name__).info("Demo meter waiting %.1f s for the next slot", ahead)
+            log = logging.getLogger(__name__)
+            log.info(
+                "Demo meter waiting %.1f s for the next slot (bound %.1f s)", ahead, BOUNDARY_WAIT
+            )
+            began = time.monotonic()
             time.sleep(ahead + 0.05)
+            log.info("Demo meter waited %.2f s", time.monotonic() - began)
             current = datetime.now(UTC)
             moment = current.replace(minute=current.minute // 15 * 15, second=0, microsecond=0)
     # One budget per slot: a settlement the ledger holds as liability-unknown (for example a
