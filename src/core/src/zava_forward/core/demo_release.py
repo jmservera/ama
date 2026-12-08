@@ -17,7 +17,7 @@ from typing import Any
 from . import ai_registry, rai_release
 from . import assistant_release as rel
 
-TASKS = ("priority", "funding_draft", "briefing", "read_document")
+TASKS = ("priority", "funding_draft", "briefing", "read_document", "message")
 # Owner approval 2026-12-07: demo records last to the end of 2027 so demos repeat after the panel.
 MAX_DAYS = 400
 DEFAULT_DAYS = 390

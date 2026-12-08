@@ -16815,3 +16815,6 @@ the dated findings already recorded in this log.
 ## [2026-12-07] add | Issue 2773 live pass r6
 
 * Added [issue 2773 r6 note](./research/2026-12-07-issue-2773-live-r6.md) with its evidence folder: a six-question live evaluation on revision 0000370 (5 of 6 passed), an eight-day withhold table showing the invoice status, route and document source withholds gone live, a local closed commitment status fix and a per-criterion table. The throwaway evaluator and evaluation were deleted.
+## [2026-12-07] update | Issue 2771 live re-proof
+
+* Added [issue-2771-live-2026-12-07.md](./research/issue-2771-live-2026-12-07.md): live re-proof of Draft with AI and Send Email on revision d646b8c2dd0 including the `to` key, the demo release gap for the `message` task and its fix in `demo_release.TASKS`, and a per-criterion table. Updated the row in [issue-2701-demo-bypassed-gates.md](./research/issue-2701-demo-bypassed-gates.md).

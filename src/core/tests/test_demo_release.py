@@ -46,7 +46,14 @@ class DemoRelease(unittest.TestCase):
         )
         return binding
 
-    def test_four_tasks_pass_live_admission_with_a_named_approver(self) -> None:
+    def test_resident_message_task_is_in_the_demo_set(self) -> None:
+        self.assertIn("message", demo_release.TASKS)
+        recorded = demo_release.admit_demo_traffic(
+            self.db, self.now, self.ai, env={"ZF_DEPLOYMENT_PROFILE": "demo"}
+        )
+        self.assertIn("legacy:message", recorded)
+
+    def test_demo_tasks_pass_live_admission_with_a_named_approver(self) -> None:
         self.assertEqual(set(self.provision()), set(demo_release.TASKS))
         for task in demo_release.TASKS:
             with self.subTest(task=task):

@@ -2898,6 +2898,8 @@ The [issue 2771 email draft note](./research/issue-2771-email-draft-2026-12-03.m
 
 The [issue 2771 live verification note](./research/issue-2771-live-verify-2026-12-03.md) records the live Playwright check of Draft with AI and Send Email on revision 0000331, one chat round, App Insights spans and the staff grounding eval (2 of 6), with a per-criterion table.
 
+The [issue 2771 live re-proof note](./research/issue-2771-live-2026-12-07.md) records the live check on revision d646b8c2dd0 including the `to` key, the demo release gap for the `message` task and its fix, and a per-criterion table.
+
 The [issue 2741 live round 7 note](./research/issue-2741-live-r7-2026-12-04.md) records a live re-probe of the My Cases briefing on revision 0000332 (rules path; model dispatch held), two briefing fixes with tests and a per-criterion table.
 
 The [issue 2741 live round 14 note](./research/issue-2741-live-r14-2026-12-06.md) records a live AI-path proof on revision 0000357, an open-safety count check with a test and a per-criterion table.
