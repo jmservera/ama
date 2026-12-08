@@ -36,7 +36,7 @@
     "reserved_tokens": "Retain the value read under the transaction lock."
   },
   "execution_requirements": [
-    "Complete full-tier validation before the SQL/control change; focused UI checks alone do not authorize execution.",
+    "Use focused demo validation, as explicitly directed by the owner after the initial full-gate attempts.",
     "Re-read the current row and configuration; stop on unexpected ceilings, authority or profile.",
     "Use the existing application SQL write lock and one atomic transaction.",
     "Record the owner's authorization, before/after bounds and retained counters in the existing hash-chained audit ledger in the same transaction.",
@@ -45,6 +45,20 @@
     "Verify the signed-in registry and a fresh bounded synthetic request; do not treat historical failed cards as new success.",
     "Leave public simulation, replica count, model settings and deployment unchanged."
   ],
+  "validation_direction": {
+    "date": "2026-12-08",
+    "owner_instruction": "(if you are trying to run the full gate, just dismiss it, we are not running it for the demo changes)",
+    "scope": "This synthetic-demo incident and approved renewal; no production authority.",
+    "focused_checks": [
+      "87 case-journey, accessibility-baseline and content-standard tests passed.",
+      "API mypy passed on 399 source files.",
+      "Two Chromium scenarios passed for the exact edited JavaScript.",
+      "Four renewal transaction tests passed, including idempotence and atomic rollback when auditing fails.",
+      "Live preview matched the original persisted bounds and retained counters."
+    ],
+    "full_gate": "Stopped at the owner's instruction; no passing full receipt is claimed.",
+    "full_assistant_browser_harness": "Failed on the hidden fourth proposal card; not counted as passing."
+  },
   "applied_at": null,
   "audit_reference": null,
   "live_verification": "Not run; renewal has not been applied."

@@ -16854,3 +16854,13 @@ the dated findings already recorded in this log.
   50,000 total calls, 500,000,000 total tokens, expiry 31 December 2027, usage
   retained. It has not been applied; the SQL/control operation requires the
   full tier and an atomic audit record. Updated the index.
+
+## [2026-12-08] query | Owner-directed focused validation for demo renewal
+
+* The owner explicitly stopped the full gate for these demo changes. Its
+  prerequisite refusals are not a passing receipt. The approved renewal keeps
+  atomic auditing, unchanged consumption and all production boundaries.
+* Added the retained one-time procedure and four passing transaction tests
+  beside the [renewal record](./research/reports/2026-12-08/case-assistance-timeout/renewal.json).
+  A live read-only preview confirmed its exact before/after bounds. Application
+  and post-renewal verification are still pending.
