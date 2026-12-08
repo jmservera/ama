@@ -2409,7 +2409,8 @@ async function contractorListView() {
         h("div", { class: "status" }, h("span", { class: "flag", "data-state-cue": "Case status" }, `Status: ${r.status || "Unknown"}`)),
         contractorVisitNoticeBadge(r.needs_notice),
         h("div", {}, `Named contact: ${r.named_contact}`)),
-      h("div", { class: "meta" }, h("div", {}, r.stage), r.next_visit && h("div", {}, `Visit: ${fmtDate(r.next_visit)}`))))) : h("li", { class: "card" }, "No jobs assigned to you.")),
+      h("div", { class: "meta" }, h("div", {}, r.stage), r.next_visit && h("div", {}, `Visit: ${fmtDate(r.next_visit)}`))),
+      specialistViewLink(r.id))) : h("li", { class: "card" }, "No jobs assigned to you.")),
     rows.length < total ? h("p", {}, h("button", { class: "alt", onclick: () => load(true) }, `Show more (${rows.length} of ${total} shown)`)) : null].filter(Boolean));
   const load = async (more) => {
     const d = await api(`/api/cases?limit=${PAGE}&offset=${more ? rows.length : 0}`);
@@ -2434,6 +2435,7 @@ async function contractorCaseView(id) {
   show(h("a", { class: "back", href: "#/" }, "Back to your jobs"),
     h("h1", {}, `${c.home.address}, ${c.home.town} ${c.home.postcode}`),
     h("div", { class: "status-line", role: "status", "data-state-cue": "Case status" }, `Status: ${c.status || "Unknown"}`),
+    specialistViewLink(c.id),
     contractorJumpLinks([["regulatory-supplier-heading", "Requirements and doubt route"], ["contractor-before-visit-heading", "Before you visit"],
       ["contractor-job-details-heading", "The job"], ["contractor-visits-heading", "Visits"]], "Sections of this job"),
     h("section", { class: "card regulatory", id: "regulatory-supplier", "aria-labelledby": "regulatory-supplier-heading" },

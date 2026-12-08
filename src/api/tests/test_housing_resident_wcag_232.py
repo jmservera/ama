@@ -1218,7 +1218,7 @@ class HousingResidentWcag232Tests(unittest.TestCase):
         for expected in (
             "Confirmed: Accepted. Confirmed: Resident decision current",
             "Waiting for resident: Waiting. Waiting for resident: Unknown",
-            "Waiting for resident: None",
+            "None recorded yet",
             "Action needed: Outstanding: SYN browser update.",
             "Version 2.",
             "SR-1: Complaint. Action needed: Open.",
