@@ -129,9 +129,10 @@ The [issue 2768 r10 note](./research/2026-12-04-issue-2768-live-r10.md) re-measu
 The [issue 2768 r26 note](./research/2026-12-07-issue-2768-live-r26.md) is a 6,000-row live census on revision 0000370 with a desktop screenshot, an oversize-rescan guard, actionable-first page order and a per-criterion table (#2768).
 Its 8 December follow-up separates the case-panel paging timeout, exhausted
 1,000-call allowance and unconfigured public simulation on revision 0000374.
-It records the local timeout correction and the applied, audited 50,000-call,
-500,000,000-token renewal with consumption retained. The registry hold cleared;
-a fresh Quality request was admitted but remained pending during bounded checks.
+It records the timeout correction deployed on revision 0000375 and the applied,
+audited 50,000-call, 500,000,000-token renewal with consumption retained.
+Both case panels load after a full refresh. A fresh Quality request passed
+admission but its returned model response was rejected; generation remains unresolved.
 
 The [issue 2784 note](./research/issue-2784-live-2026-12-04.md) records the live demo baseline check (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the unproven items and a per-criterion table (#2784).
 

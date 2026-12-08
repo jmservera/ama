@@ -16875,3 +16875,17 @@ the dated findings already recorded in this log.
   without a release denial but remained pending; no model-output success is claimed.
   Initial registry latency outliers and the separately unconfigured public
   simulation remain.
+
+## [2026-12-08] update | Case assistance fix deployed to ACA
+
+* Added the [deployment record](./research/reports/2026-12-08/case-assistance-timeout/deployment.json)
+  and updated the [incident follow-up](./research/2026-12-07-issue-2768-live-r26.md)
+  and index. Owner-authorized revision 0000375 is Healthy, Running and serving
+  100 percent of traffic. Container startup checks passed; unrelated application
+  settings and the captured registry posture were preserved.
+* Both reported case panels show assistance available after a full document
+  reload. The fresh Quality request later failed validation despite a returned
+  model response and no release denial. This remains unresolved, separately
+  from the deployed timeout fix and the unconfigured public simulation.
+* PR #2968 is open, not merged. The full gate remains stopped at the owner's
+  direction; independent exact-head review is not established.

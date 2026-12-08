@@ -68,8 +68,10 @@
     "quality_request": {
       "id": "844f2a70c7ccb795d725d18acb9aff1008a1466123c325e493194d1c10a37302",
       "case_id": "ZF-2025-0031",
-      "state": "pending",
+      "state_at_admission": "pending",
+      "state": "failed",
       "release_denial": null,
+      "post_deployment_outcome": "Model returned, but output was rejected as failed or malformed evidence.",
       "completed_model_output_verified": false
     },
     "remaining_latency": "One registry read took 15,884 ms. The pagination fix does not remove initial-request latency outliers."
