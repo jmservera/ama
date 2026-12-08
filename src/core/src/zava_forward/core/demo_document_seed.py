@@ -48,8 +48,9 @@ BASELINE_CASE = "ZF-2025-0031"
 BASELINE_STYLE = "baseline-no-design-no-consent"
 BASELINE_MISSING = ("Design", "Consent")
 PIN_MARK = "demo_baseline_pin"
-# Unmarked test and wrong-address uploads that `revert` cannot find; the runbook uses neither.
-BASELINE_STRAY_FILES = ("epc-43-twyford-close.txt", "epic113-probe-pending.txt")
+# The only unmarked uploads that belong on the baseline case; `repair_baseline` retires any other
+# unmarked upload (probe and wrong-address files that `revert` cannot find).
+BASELINE_KEEP_FILES = ("epic113-probe-clean.txt", "demo-assessment-ZF-2025-0031.txt")
 
 
 def gap_style(position: int) -> str | None:
@@ -222,9 +223,10 @@ def revert(store: Any) -> dict[str, Any]:
 def repair_baseline(store: Any) -> dict[str, Any]:
     """Remove seeded Design and Consent records from the baseline case and pin the next action.
 
-    Also retires the unmarked stray uploads in BASELINE_STRAY_FILES, any unmarked upload filed as
-    Design or Consent (a probe upload makes the case journey show Assessment as Done), and replaces
-    a seeded EPC file whose text is older than the current seed text. Other documents stay.
+    Also retires every unmarked, non-generated upload not named in BASELINE_KEEP_FILES (a probe
+    upload filed as Design or Consent makes the case journey show Assessment as Done, and any extra
+    readable file breaks the gap check), and replaces a seeded EPC file whose text is older than the
+    current seed text. Generated documents stay.
     `waiting_on` is set to the case owner (the demo overlay owner) when it names someone else; the
     earlier value is kept under `demo_baseline_pin` and the change is audited with the reason
     `demo baseline reset`.
@@ -245,10 +247,8 @@ def repair_baseline(store: Any) -> dict[str, Any]:
                 for d in docs
                 if isinstance(d, dict)
                 and MARK not in d
-                and (
-                    d.get("name") in BASELINE_STRAY_FILES
-                    or (d.get("kind") in BASELINE_MISSING and not d.get("generated"))
-                )
+                and not d.get("generated")
+                and d.get("name") not in BASELINE_KEEP_FILES
             ]
             _, current = build_text(store._case(BASELINE_CASE), "EPC", BASELINE_STYLE)
             current_sha = hashlib.sha256(current.encode("utf-8")).hexdigest()

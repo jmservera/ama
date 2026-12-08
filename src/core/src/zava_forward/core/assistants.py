@@ -848,6 +848,22 @@ def review_flag(
     return out
 
 
+REJECTION_RULES = frozenset(
+    {
+        "Expected summary, findings and unknowns.",
+        "Summary/output bounds exceeded.",
+        "Cited findings required.",
+        "Unknowns must be bounded strings.",
+        "Invalid finding.",
+        "Missing/unsupported citation.",
+        "Output bounds exceeded after unknown reconciliation.",
+        "Regulatory non-advice or future-law output guard rejected proposal.",
+        "AI unavailable/unverified; use the manual route.",
+        "Output exceeds bounds.",
+    }
+)
+
+
 def validate_output(
     value: Any,
     snapshot: Mapping[str, Any],
@@ -1174,7 +1190,13 @@ def shape_result(
         if isinstance(exc, json.JSONDecodeError):
             reason = "not-json"
         elif type(exc) is ValueError:
-            reason = str(exc)[:120]
+            # The log redactor withholds any string with spaces, so a rule message becomes one token.
+            message = str(exc)
+            reason = (
+                re.sub(r"[^a-z0-9]+", "-", message.lower()).strip("-")
+                if message in REJECTION_RULES
+                else "value-error"
+            )
         else:
             reason = "type-error" if isinstance(exc, TypeError) else "key-error"
         LOG.warning(

@@ -5086,7 +5086,7 @@ API still never guesses a time. Tests: `tests/test_demo_handoff_due_seed.py`.
 `python -m zava_forward.core.demo_document_seed inspect|apply|revert [OWNER]` (default owner Aadi Kapoor, Refs #2767)
 stores synthetic text files (EPC, Survey, Design, Consent) on every case the owner holds, marked `demo_document_seed` so
 `revert` removes them. Two cases in five carry a gap (no Consent file, or a blank Design template with an unsigned
-Consent). ZF-2025-0031 is pinned to EPC and Survey only (Refs #2782) and `repair-baseline` removes its seeded Design and Consent records. Output is counts only. `doc_analysis.DocAnalysis` runs the reading and gap check on a worker thread after an
+Consent). ZF-2025-0031 is pinned to EPC and Survey only (Refs #2782) and `repair-baseline` removes its seeded Design and Consent records and every other unmarked, non-generated upload except `epic113-probe-clean.txt` and `demo-assessment-ZF-2025-0031.txt`. Output is counts only. `doc_analysis.DocAnalysis` runs the reading and gap check on a worker thread after an
 upload (states queued, running, done, failed; `ZF_AUTO_DOC_ANALYSIS=0` disables it) and backs the staff route
 `GET /api/cases/<id>/doc-analysis`, which the Documents panel polls into an `aria-live` region. Tests:
 `tests/test_demo_document_seed.py`, `src/api/tests/test_doc_analysis.py`.
