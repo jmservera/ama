@@ -239,6 +239,49 @@ class RenderTests(unittest.TestCase):
             rsql.connection_string({"server": "s", "database": "d", "auth": "token"})
 
 
+class _Cursor:
+    description = [(name,) for name in rsql.COLUMNS]
+
+    def __init__(self, rows: list[tuple[Any, ...]]) -> None:
+        self.rows = rows
+
+    def execute(self, *_: Any) -> None:
+        pass
+
+    def fetchmany(self, _: int) -> list[tuple[Any, ...]]:
+        return self.rows
+
+
+class _Conn:
+    def __init__(self, rows: list[tuple[Any, ...]]) -> None:
+        self.rows = rows
+
+    def cursor(self) -> _Cursor:
+        return _Cursor(self.rows)
+
+    def close(self) -> None:
+        pass
+
+
+class MalformedRowTests(unittest.TestCase):
+    def _row(self, case_id: str, documents: str) -> tuple[Any, ...]:
+        stamp = datetime(2026, 1, 1, tzinfo=UTC)
+        return (
+            case_id, f"{case_id.lower()}@example.com", 1, "demo", stamp, stamp, 0, "1 High St",
+            "Leeds", "LS1 1AA", "Survey", 0, "[]", None, None, "[]", documents,
+        )  # fmt: skip
+
+    def test_one_malformed_row_is_skipped_for_the_list_but_still_denied_for_one_case(self) -> None:
+        good = json.dumps({"requests": None, "documents": None})
+        rows = [self._row("C-1", "not json"), self._row("C-2", good)]
+        reader = rsql.ShowcaseReader(lambda: _Conn(rows))
+        with self.assertLogs("zava_forward.core.resident_showcase_sql", "WARNING") as logs:
+            self.assertEqual([r.case_id for r in reader.list_rows()], ["C-2"])
+        self.assertIn("case=C-1 code=document_json", logs.output[0])
+        with self.assertRaises(rs.ShowcaseDenied):
+            rsql.ShowcaseReader(lambda: _Conn(rows[:1])).fetch_case("C-1")
+
+
 def _body(email: str, **extra: Any) -> str:
     body = {
         "resident": {"email": email},
