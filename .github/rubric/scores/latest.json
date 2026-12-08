@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-08T01:01:47+00:00",
-  "commit": "11a57a5bd9194d4828f2e0a39eeaf993a43aabec",
+  "scored_at": "2026-12-08T01:44:44+00:00",
+  "commit": "844e0c93401ef8b905597c3f8ae8282543bf81b2",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47958104446",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47964299497",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "cfa6d93b04d732f2316dc68ab77fc587e14d2216709ad0f28b187a7d5572a4c8",
+    "solution-code": "d25d0db572b2632c708592328f22f038f8d7d0b9040c6c219cb768cfabd22fa4",
     "infrastructure": "a2daea4fe202dd39731b2d6ce789c99311dfe1d6d0c6867d5cf421952886fd08",
     "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
     "pitch": "2f72240722923b0e6915ca7079c9cf42a5137cf3af82b7c85b3b6ede44424c36",
@@ -29,10 +29,9 @@
     "A1": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_panel.py:1111-1175",
-        "src/core/src/zava_forward/core/chat_routing.py:79-136"
+        "src/core/src/zava_forward/core/demo_release.py:20"
       ],
-      "rationale": "New _consult sub-agent fan-out and routing agent list keep clean module boundaries with no new coupling or shared mutable state; each sub-agent call isolated with its own span. Ceiling (5) unchanged."
+      "rationale": "Diff only adds the already-registered message task to TASKS; no new coupling or module boundary change. Ceiling (5) unchanged."
     },
     "A2": {
       "score": 5,
@@ -44,42 +43,39 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/api/src/zava_forward/api/server.py:1607-1621",
-        "src/core/src/zava_forward/core/reference_grounding.py:79-82"
+        "src/core/src/zava_forward/core/demo_release.py:20",
+        "src/core/src/zava_forward/core/ai_registry.py:74-77"
       ],
-      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. This diff only fixes a nullable-column SQL defect; unrelated to security scope. Ceiling (5) unchanged."
+      "rationale": "Adds an already role-gated, reviewed legacy task (message) to the bounded demo set; live admission and named-approver rules still apply unchanged. Ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "infra/sql/resident-assistant.sql:13-16",
-        "src/api/tests/test_resident_aoai_sql.py:154-162"
+        "src/core/src/zava_forward/core/demo_release.py:20",
+        "src/core/tests/test_demo_release.py:48-53"
       ],
-      "rationale": "This diff fixes a real defect: expires_at could not be NOT NULL with a DEFAULT on this ledger table; the column is now nullable with an ISNULL fallback preserving the 2026-11-01 default, backed by an updated test proving the refusal path. Narrow, correct, well-tested fix; consistent with ceiling ..."
+      "rationale": "Adds the registered message task to the demo release set with a new test proving live admission and recording; completes a prior gap. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/api/src/zava_forward/api/web/role-screens.js:151-176",
-        "src/api/src/zava_forward/api/web/role-screens.js:372-382"
+        "src/core/src/zava_forward/core/demo_release.py:20"
       ],
-      "rationale": "Parallelizing independent API fetches (Promise.all) reduces latency across multiple role screens, reinforcing operations/performance quality already at ceiling (5). This diff's SQL migration fix is unrelated to operations scope. Unchanged."
+      "rationale": "Diff only adds a task entry to a bounded demo set; no change to observability, reliability, performance or cost paths. Ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
-        "docs/capstone/pitch/speaker-script.md:116-122",
-        "src/agents/evals/staff-grounding-guide.md:450-453"
+        "src/core/tests/test_demo_release.py:48-53"
       ],
-      "rationale": "Evaluation honesty strong and reinforced; this diff touches a SQL ledger-column bug fix, not the evaluation harness or design. Ceiling (5) unchanged."
+      "rationale": "New test proves message task admission and recording in the bounded legacy set; evaluation honesty preserved, no harness or design change. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_panel.py:1261-1272",
-        "src/core/src/zava_forward/core/chat_routing.py:107-136"
+        "src/core/src/zava_forward/core/demo_release.py:20"
       ],
-      "rationale": "route_question still dispatches up to three agents in separate spans, a bounded coordination pattern; this diff is unrelated to autonomy/orchestration. Ceiling (5) unchanged."
+      "rationale": "Diff is unrelated to agent autonomy or orchestration; only extends the bounded legacy demo task tuple. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
@@ -123,10 +119,9 @@
     "B6": {
       "score": 5,
       "evidence": [
-        "docs/capstone/deck/zava-forward.pptx:slide66",
-        "docs/reference/research/foundry-eval-history-2026-12-06.md:1-20"
+        "src/core/src/zava_forward/core/demo_release.py:20"
       ],
-      "rationale": "Deck content remains unchanged by this diff, which is solution-code/infra only (SQL ledger fix). Ceiling (5) unchanged."
+      "rationale": "Deck content remains unchanged by this diff, which only extends the demo_release.TASKS tuple and its tests. Ceiling (5) unchanged."
     },
     "B7": {
       "score": 5,
