@@ -1315,7 +1315,7 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
                 )
             )
 
-            # Tab back into #employee-chat: launcher -> About -> Chat size (Enter).
+            # Tab back through expanded About and its reference link to Chat size.
             page.keyboard.press("Tab")
             self.assertEqual(
                 page.evaluate("() => document.activeElement?.id"), "employee-chat-launcher"
@@ -1329,6 +1329,11 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
                 page.evaluate(
                     "() => document.querySelector('#employee-chat .chat-widget-intro')?.open"
                 )
+            )
+            page.keyboard.press("Tab")
+            self.assertEqual(
+                page.evaluate("() => document.activeElement?.getAttribute('aria-label')"),
+                "Open references (opens new tab)",
             )
             page.keyboard.press("Tab")
             self.assertEqual(
@@ -1574,10 +1579,19 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             )
             question.fill("Keep this draft while I read the references.")
             link = panel.get_by_role("link", name="Open references (opens new tab)")
+            about = panel.locator(".chat-widget-intro")
+            about_summary = about.locator("summary")
+            self.assertFalse(about.evaluate("node => node.open"))
+            self.assertFalse(link.is_visible())
+            self.assertEqual(panel.locator('form a[href="/law.html"]').count(), 0)
             self.assertEqual(panel.locator('[role="log"] article').count(), 0)
+            about_summary.focus()
+            about_summary.press("Enter")
+            self.assertTrue(about.evaluate("node => node.open"))
             for width, height in ((1280, 900), (390, 844)):
                 page.set_viewport_size({"width": width, "height": height})
                 self.assertTrue(link.is_visible())
+                link.scroll_into_view_if_needed()
                 box = link.bounding_box()
                 self.assertIsNotNone(box)
                 assert box is not None
@@ -1586,8 +1600,8 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
                 self.assertGreaterEqual(box["y"], 0)
                 self.assertLessEqual(box["y"] + box["height"], height)
                 self.assertGreaterEqual(box["height"], 24)
-            question.focus()
-            question.press("Shift+Tab")
+            about_summary.focus()
+            about_summary.press("Tab")
             self.assertTrue(link.evaluate("node => node === document.activeElement"))
             self.assertNotEqual(
                 link.evaluate("node => getComputedStyle(node).outlineStyle"), "none"
@@ -1614,6 +1628,14 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             self.assertTrue(panel.is_visible())
             self.assertEqual(question.input_value(), "Keep this draft while I read the references.")
             self.assertEqual(panel.locator('[role="log"] article').count(), 0)
+            about_summary.focus()
+            about_summary.press("Enter")
+            self.assertFalse(link.is_visible())
+            question.focus()
+            question.press("Shift+Tab")
+            self.assertEqual(
+                page.evaluate("() => document.activeElement?.getAttribute('role')"), "log"
+            )
             self.assertEqual(errors, [])
 
     def test_browser_case_assistant_axtree_live_announcements_and_keyboard_turns(self) -> None:
@@ -1706,16 +1728,11 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             ]
             self.assertEqual(len(status_ax), 1)
 
-            # Keyboard order: heading, toolbar, log, references, question, skill, Send.
+            # Keyboard order: heading, collapsed toolbar, log, question, skill, Send.
             for _ in range(4):
                 page.keyboard.press("Tab")
             self.assertEqual(
                 page.evaluate("() => document.activeElement?.getAttribute('role')"), "log"
-            )
-            page.keyboard.press("Tab")
-            self.assertEqual(
-                page.evaluate("() => document.activeElement?.getAttribute('aria-label')"),
-                "Open references (opens new tab)",
             )
             page.keyboard.press("Tab")
             self.assertEqual(
@@ -1770,8 +1787,7 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             self.assertIn("Outcome: answer", log_text)
             self.assertNotIn("Sources (0)", log_text)
 
-            # Move back past reference navigation to the reply's Sources (N) summary.
-            page.keyboard.press("Shift+Tab")
+            # Move back to the reply's Sources (N) summary.
             page.keyboard.press("Shift+Tab")
             self.assertTrue(
                 str(page.evaluate("() => document.activeElement?.textContent")).startswith(

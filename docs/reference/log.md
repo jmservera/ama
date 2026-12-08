@@ -16951,3 +16951,16 @@ the dated findings already recorded in this log.
 * Image-source CI failed on existing chat-reference archive links, which the
   other session is correcting. No passing CI or independent exact-head review
   is claimed. Updated the incident follow-up and index.
+
+## [2026-12-09] update | Chat references inside About
+
+* Moved "Open references" into "About this chat" at the owner's request,
+  retaining the short privacy warning above the question box. The existing
+  read-only viewer, citation rules and draft retention are unchanged.
+* All 81 focused tests pass, including native Chromium visibility, keyboard
+  and navigation checks. Syntax, ruff, format, API mypy and whitespace pass.
+  The original expected failing regression and corrected keyboard expectation
+  remain in the [preserved records](./research/reports/2026-12-09/chat-law-references-about/evidence-manifest.json).
+* After the pre-commit pause, the owner authorized commit, push and a new
+  focused-demo deployment exception. No full gate pass, merge or production
+  rollout is claimed. Deployment and exact-head hosted results follow.

@@ -94,6 +94,9 @@ The [deployment observation](./research/reports/2026-12-08/chat-law-references/d
 confirms the button's source on healthy revision `0000376` and a live read of
 the law viewer. A concurrent rollout included the fix; it was not overwritten
 with this session's older image. Native popup capture remains a live-test limit.
+The [9 December placement follow-up](./research/reports/2026-12-09/chat-law-references-about/evidence-manifest.json)
+preserves the approved move into "About this chat" and its 81 passing focused
+tests. Deployment observations are recorded separately from local validation.
 
 The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
 puts the deck in speaking order for a 40-minute interview: pages 1 to 30 are the

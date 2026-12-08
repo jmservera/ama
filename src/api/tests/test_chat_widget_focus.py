@@ -84,7 +84,7 @@ function harness() {
     const find = (el, tag) => el.tag === tag ? el
       : el.children.map(child => find(child, tag)).find(Boolean);
     return {root, input: find(root, "textarea"), heading: find(root, "h2"),
-      select: find(root, "select"), form: find(root, "form"),
+      select: find(root, "select"), form: find(root, "form"), intro: find(root, "details"),
       log: root.children.find(el => el.attrs.role === "log"),
       error: document.getElementById("employee-chat-error")};
   }
@@ -137,6 +137,8 @@ class ChatWidgetFocusTests(unittest.TestCase):
       assert.equal(link.attrs.target, "_blank");
       assert.equal(link.attrs.rel, "noopener noreferrer");
       assert.match(link.attrs["aria-label"], /opens new tab/);
+      assert.equal(ui.intro.contains(link), true, "Inside About this chat");
+      assert.equal(ui.form.contains(link), false, "No reference control in the composer");
       assert.equal(ui.log.contains(link), false, "Not hidden inside reply sources");
       assert.equal(link.hidden, false);
       return link;

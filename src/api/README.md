@@ -59,8 +59,9 @@ and verifies that refresh preserves the chosen mode.
 
 ## Employee chat references
 
-"Open references" stays visible above the question box, including before the
-first reply and when a reply has no cited provision. It opens the read-only
+"Open references" is inside "About this chat", leaving space above the
+question box for the privacy warning. Expand the notice to use it before the
+first reply or when a reply has no cited provision. It opens the read-only
 law store viewer in a new tab, leaving the conversation and draft in place.
 Stored source status, search and provision text remain in that viewer.
 
