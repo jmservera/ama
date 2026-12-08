@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-07T22:58:00+00:00",
-  "commit": "db770b19401d0451132bbdceaf7c805ac22dbfaf",
+  "scored_at": "2026-12-08T00:13:03+00:00",
+  "commit": "3d061c340cdee56d838920949c352f94f2e9660a",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47938579012",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47950732397",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "693a89afc3d1e32fd1203ee1e3143f1f385850e5cbfd71b6eed0fa672d92960c",
+    "solution-code": "f2b8a7861431efa0332dd39a115d4183c1d3930a67540333c8ab6100f161db31",
     "infrastructure": "c85945c360cd6266dae75474a6703728aa758bf61fc92bb13cee5b667ceb8124",
     "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
     "pitch": "2f72240722923b0e6915ca7079c9cf42a5137cf3af82b7c85b3b6ede44424c36",
@@ -55,7 +55,7 @@
         "src/core/src/zava_forward/core/assistants.py:4046-4086",
         "src/api/tests/test_assistants.py:1692-1706"
       ],
-      "rationale": "Fixed a hold-retry bug where held-unsent tasks consumed real attempts; new HOLD_RETRY_LIMIT separates hold waits from attempt budget, with updated tests proving the corrected bound. Ceiling (5) unchanged."
+      "rationale": "Fixed a hold-retry bug where held-unsent tasks consumed real attempts; new HOLD_RETRY_LIMIT separates hold waits from attempt budget, with updated tests proving the corrected bound. This diff adds a complementary fix deduplicating oversize-refusal rows across scans, consistent with ceiling (5)."
     },
     "A5": {
       "score": 5,
@@ -63,7 +63,7 @@
         "src/api/src/zava_forward/api/web/role-screens.js:151-176",
         "src/api/src/zava_forward/api/web/role-screens.js:372-382"
       ],
-      "rationale": "Parallelizing independent API fetches (Promise.all) reduces latency across multiple role screens, reinforcing operations/performance quality already at ceiling (5). Unchanged."
+      "rationale": "Parallelizing independent API fetches (Promise.all) reduces latency across multiple role screens, reinforcing operations/performance quality already at ceiling (5). This diff's listing sort and suggestion-folding change is UI/UX only; unrelated to operations scope. Unchanged."
     },
     "A6": {
       "score": 5,
@@ -72,7 +72,7 @@
         "src/agents/evals/staff-grounding-guide.md",
         "src/agents/evals/staff-grounding-guide.md:450-453"
       ],
-      "rationale": "Evaluation honesty strong and reinforced; this diff adds staff_grounding_live.py and guide notes to re-run the live grounding eval against the deployed assistant, extending harness tooling without changing the evaluation design. Ceiling (5) unchanged."
+      "rationale": "Evaluation honesty strong and reinforced; this diff touches assistants.py task-dedup logic and a UI fold, not the evaluation harness or design. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -127,7 +127,7 @@
         "docs/capstone/deck/zava-forward.pptx:slide66",
         "docs/reference/research/foundry-eval-history-2026-12-06.md:1-20"
       ],
-      "rationale": "Deck pages 66-67 state an honest, source-cited non-claim about embeddings instead of an unsupported figure, and the PDF build bug is fixed; this diff is infra/eval-tooling only, unrelated to deck/documentation content. Ceiling (5) unchanged."
+      "rationale": "Deck pages 66-67 state an honest, source-cited non-claim about embeddings instead of an unsupported figure, and the PDF build bug is fixed; this diff is solution-code only (UI, backend dedup, projection rule), unrelated to deck/documentation content. Ceiling (5) unchanged."
     },
     "B7": {
       "score": 5,
