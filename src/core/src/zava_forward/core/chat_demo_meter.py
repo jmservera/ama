@@ -22,11 +22,15 @@ TASK = ai_registry.CHAT_TASK
 QUALITY_TASK = "quality-evidence"
 OWNER = "synthetic-demo-owner-" + ai_registry.DEMO_ACTIVATION["accountable_owner"]
 PRICE_SOURCE = "https://azure.microsoft.com/pricing/details/azure-openai/"
-CALLS, TOKENS, AMOUNT = 1000, 10000000, "100"  # hard limit per slot
-WARN_CALLS, WARN_TOKENS = 200, 1000000  # soft limit: the chat shows a warning
+CALLS, TOKENS, AMOUNT = 1000000, 100000000000, "100000"  # hard limit per slot
+WARN_CALLS, WARN_TOKENS = 900000, 90000000000  # soft limit: the chat shows a warning
 SLOT = timedelta(minutes=15)  # an unsettled reservation holds the model only until its slot ends
 BOUNDARY_WAIT = 12.0  # seconds before a slot ends in which a call waits for the next slot
 TEMPERATURE = 0  # the evidence call the employee assistant uses
+# One employee question may consult up to three sub-agents (answer plus one repair each), and
+# the sub-agent runs one level below the general agent (issue #2737).
+CHAT_CALLS_PER_REQUEST = 6
+CHAT_AGENT_DEPTH = 2
 
 
 def ensure(
@@ -37,7 +41,17 @@ def ensure(
 ) -> bool:
     """Idempotently seed this slot's synthetic authority; a no-op without the demo switch."""
     honoured = ai_registry.demo_activation_honoured(TASK, env)  # type: ignore[no-untyped-call]
-    return _seed(store, TASK, honoured, max_tokens, now, "chat", "demo_chat_seeded")
+    return _seed(
+        store,
+        TASK,
+        honoured,
+        max_tokens,
+        now,
+        "chat",
+        "demo_chat_seeded",
+        max_calls=CHAT_CALLS_PER_REQUEST,
+        max_depth=CHAT_AGENT_DEPTH,
+    )
 
 
 def ensure_quality(
@@ -69,6 +83,8 @@ def _seed(
     deployment: str | None = None,
     temperature: float = TEMPERATURE,
     model: str | None = None,
+    max_calls: int = 2,
+    max_depth: int = 1,
 ) -> bool:
     ai = store.ai
     ai.synthetic_price_capabilities = (
@@ -91,10 +107,10 @@ def _seed(
     # reservation orphaned by a restart) stops the model for the rest of that slot only. Authority
     # windows may not overlap, so each slot abuts the next.
     start, end = moment.isoformat(), (moment + SLOT).isoformat()
-    label = f"synthetic-demo-{kind}-{moment.strftime('%Y-%m-%dT%H%M')}"
+    label = f"synthetic-demo-{kind}-v2-{moment.strftime('%Y-%m-%dT%H%M')}"
     configuration = ai.configuration(deployment or ai.fast, temperature, max_tokens)
     # Each ledger write opens a new SQL connection, takes the exclusive write lock and rereads it.
-    seeded = (label, configuration, CALLS, TOKENS, AMOUNT)
+    seeded = (label, configuration, CALLS, TOKENS, AMOUNT, max_calls, max_depth)
     if getattr(ledger, flag, None) == seeded:
         return True
     try:
@@ -124,8 +140,8 @@ def _seed(
             budgets=[
                 dict(id=reference(label + "-budget"), calls=CALLS, tokens=TOKENS, amount=AMOUNT)
             ],
-            max_calls=1,
-            max_depth=1,
+            max_calls=max_calls,
+            max_depth=max_depth,
         )
     except Exception as error:
         # Ledger refusals are fixed text without case data, so the cause can be logged.
@@ -135,6 +151,29 @@ def _seed(
         return False
     setattr(ledger, flag, seeded)
     return True
+
+
+def ensure_assistant(
+    store: Any,
+    capability: str,
+    max_tokens: int,
+    env: Mapping[str, str] | None = None,
+    now: datetime | None = None,
+) -> bool:
+    """The same synthetic slotted meter for an assistant capability, under the owner demo override.
+
+    Without it every scanner attempt for that capability is held with authority-unknown and the
+    live trace fills with failed model calls that never reached the model (issue #2737).
+    """
+    return _seed(
+        store,
+        capability,
+        continuity.demo_owner_override(env),
+        max_tokens,
+        now,
+        f"assistant-{capability}",
+        f"demo_assistant_{capability.replace('-', '_')}_seeded",
+    )
 
 
 def ensure_legacy(
@@ -186,4 +225,36 @@ def usage_warning(store: Any, now: datetime | None = None) -> str | None:
         f"Warning: demo AI usage is high ({calls} calls, {tokens} tokens in this 15-minute "
         f"window). AI answers stop at {CALLS} calls or {TOKENS} tokens and resume in the next "
         "window."
+    )
+
+
+def headroom(ledger: Any, now: datetime | None = None, recent_hours: int = 3) -> dict[str, Any]:
+    """Demo-check view of the meter (issue 2829): this slot's calls left and the ledger row
+    headroom. Read-only; says unavailable rather than guessing when the ledger cannot be read."""
+    current = now or datetime.now(UTC)
+    moment = current.replace(minute=current.minute // 15 * 15, second=0, microsecond=0)
+    start, end = moment.isoformat(), (moment + SLOT).isoformat()
+    recent = (current - timedelta(hours=recent_hours)).isoformat()
+    if ledger is None or not hasattr(ledger, "meter_use"):
+        return dict(available=False, reason="ledger-unavailable")
+    use = ledger.meter_use((start, end), recent)
+    used = sum(use["window_calls_by_capability"].values())
+    return dict(
+        available=True,
+        window=dict(
+            start=start,
+            end=end,
+            calls_limit=CALLS,
+            calls_used=used,
+            calls_left=max(0, CALLS - used),
+            calls_by_capability=use["window_calls_by_capability"],
+        ),
+        ledger=dict(
+            rows=use["rows"], capacity=use["capacity"], rows_left=use["rows_left"], held=use["held"]
+        ),
+        recent=dict(
+            hours=recent_hours,
+            rows_by_kind=use["recent_rows_by_kind"],
+            calls_by_capability=use["recent_calls_by_capability"],
+        ),
     )
