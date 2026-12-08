@@ -1,6 +1,6 @@
 {
   "schema": "owner-approved-demo-allowance-renewal/v1",
-  "status": "approved-not-applied",
+  "status": "applied",
   "scope": {
     "resource_group": "ama",
     "application": "ca-cutover-test-demo-api",
@@ -59,7 +59,19 @@
     "full_gate": "Stopped at the owner's instruction; no passing full receipt is claimed.",
     "full_assistant_browser_harness": "Failed on the hidden fourth proposal card; not counted as passing."
   },
-  "applied_at": null,
-  "audit_reference": null,
-  "live_verification": "Not run; renewal has not been applied."
+  "applied_at": "2026-12-08",
+  "audit_reference": "1ad67d548ce6ae14ef46271cefc3ce138890bce03143f0968c7b2f738c4445fb",
+  "result": "renewal-result.json",
+  "live_verification": {
+    "fresh_connection": "Approved ceilings, unchanged counters and audit hash verified.",
+    "registry": "HTTP 200; disabled null; all five releases in force.",
+    "quality_request": {
+      "id": "844f2a70c7ccb795d725d18acb9aff1008a1466123c325e493194d1c10a37302",
+      "case_id": "ZF-2025-0031",
+      "state": "pending",
+      "release_denial": null,
+      "completed_model_output_verified": false
+    },
+    "remaining_latency": "One registry read took 15,884 ms. The pagination fix does not remove initial-request latency outliers."
+  }
 }

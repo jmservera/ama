@@ -16864,3 +16864,14 @@ the dated findings already recorded in this log.
   beside the [renewal record](./research/reports/2026-12-08/case-assistance-timeout/renewal.json).
   A live read-only preview confirmed its exact before/after bounds. Application
   and post-renewal verification are still pending.
+
+## [2026-12-08] update | Applied audited demo allowance renewal
+
+* Updated the [incident follow-up](./research/2026-12-07-issue-2768-live-r26.md)
+  and index with the applied result. A fresh SQL connection verified the approved
+  ceilings and expiry, unchanged consumption and the atomic audit hash.
+* Preserved the [execution receipt](./research/reports/2026-12-08/case-assistance-timeout/renewal-result.json).
+  The signed-in registry hold cleared. A fresh Quality request was admitted
+  without a release denial but remained pending; no model-output success is claimed.
+  Initial registry latency outliers and the separately unconfigured public
+  simulation remain.
