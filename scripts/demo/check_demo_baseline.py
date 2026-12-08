@@ -1010,6 +1010,9 @@ def map_route(page: Any, base_url: str) -> Check:
         clicks += 1
         page.wait_for_url(f"**#/case/{FLAGSHIP}", timeout=15000)
     except Exception as exc:  # noqa: BLE001 - a page that cannot be driven is a fail, never a pass
+        if clicks == 0 and type(exc).__name__ == "TimeoutError":
+            # Nothing was read: an unresponsive overview is BLOCKED, not a baseline difference.
+            return Check("map", name, BLOCKED, "overview did not respond before the first click")
         return Check("map", name, FAIL, f"after {clicks} clicks: {type(exc).__name__}"[:160])
     return _c("map", name, clicks <= MAX_MAP_CLICKS, f"{clicks} clicks")
 

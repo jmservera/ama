@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
  "task_id": "issue-2784",
  "task_slug": "issue-2784-live",
@@ -33,3 +34,6 @@
  },
  "prioritized_follow_ups": null
 }
+=======
+{"task_id": "2784", "task_slug": "issue-2784-live", "parent_task": null, "mode": "automatic", "active_phase": "Follow-up", "status": "completed", "session_status": "running", "artifact_paths": {"research": ".copilot-tracking/research/2026-12-08-issue-2784-live-research.md", "plan": ".copilot-tracking/plans/2026-12-08-issue-2784-live-plan.md", "details": ".copilot-tracking/details/2026-12-08-issue-2784-live-details.md", "critique": ".copilot-tracking/research/2026-12-08-issue-2784-live-critique.md", "changes": ".copilot-tracking/changes/2026-12-08-issue-2784-live-changes.md", "review": ".copilot-tracking/reviews/2026-12-08-issue-2784-live-review.md"}, "confirmed_decisions": [{"decision": "Research executed, Ready", "status": "done", "evidence": "research file"}, {"decision": "Critique executed, verdict proceed", "status": "done", "evidence": "critique file"}, {"decision": "Review executed once, conformant for scope", "status": "done", "evidence": "review file"}], "blockers": [], "next_action": {"phase": "Follow-up", "action": "owner selects follow-up"}, "prioritized_follow_ups": [{"rank": 1, "task": "Re-run make demo-check when the API is not loaded; read release and consent expiry from SQL", "rationale": "closes exit-0 criterion", "evidence": "research note"}]}
+>>>>>>> 42f52c7246 (test(demo): classify a map overview timeout as BLOCKED, record 8 Dec live re-run)

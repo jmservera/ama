@@ -1,0 +1,2 @@
+# Review 2026-12-08 issue 2784
+Executed once. Outcome: conformant for the delivered scope (map timeout now BLOCKED; 64 unit tests, ruff clean). Open, routed to later work, not re-reviewed: release expiry, consent expiry and AI summary permission need private SQL or a resident sign-in (unproven); live baseline not exit 0 because of API load and required BLOCKED rows; --with-model-call not re-run. Boundary: scripts/demo and docs only; no src.

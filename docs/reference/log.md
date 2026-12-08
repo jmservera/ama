@@ -16826,3 +16826,7 @@ the dated findings already recorded in this log.
 ## [2026-12-08] add | Issue 2783 live re-proof
 
 * Added [issue 2783 re-proof](./research/2026-12-08-issue-2783-demo-baseline-reset-live.md): two live idempotent applies, a transport-timeout fix in the reset script (clean exit 2, `--timeout`) and a per-criterion table with the unproven items.
+
+## [2026-12-08] add | Issue 2784 live re-run
+
+* Added [issue 2784 note](./research/2026-12-08-issue-2784-demo-check-live.md) with two saved outputs: live `make demo-check` runs on revision 646b8c2dd0, a map timeout now classed BLOCKED instead of FAIL, and a per-criterion table.

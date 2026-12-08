@@ -478,6 +478,16 @@ class MapRouteTests(unittest.TestCase):
         self.assertIn("no picker lists", check.detail)
 
 
+class MapRouteUnreadableTests(unittest.TestCase):
+    def test_overview_timeout_before_any_click_is_blocked_not_fail(self) -> None:
+        class SlowPage(FakePage):
+            def goto(self, url: str, wait_until: str = "") -> None:
+                raise TimeoutError("overview")
+
+        check = cdb.map_route(SlowPage(groups=1, broken_markers=0), "https://x.example")
+        self.assertEqual(check.status, cdb.BLOCKED)
+
+
 class LawAnswerTests(unittest.TestCase):
     """Issue 2828: the answer must state the three timescales from grounded provisions."""
 
