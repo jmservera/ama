@@ -6,6 +6,7 @@ principal it connects as holds SELECT on that one view and nothing else.
 """
 
 import json
+import logging
 import re
 from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
@@ -119,7 +120,9 @@ class ShowcaseReader:
     def __init__(self, connect: Callable[[], Any]):
         self._connect = connect
 
-    def _run(self, sql: str, params: tuple[Any, ...]) -> list[ShowcaseRow]:
+    def _run(
+        self, sql: str, params: tuple[Any, ...], skip_denied: bool = False
+    ) -> list[ShowcaseRow]:
         conn = self._connect()
         try:
             cursor = conn.cursor()
@@ -127,12 +130,23 @@ class ShowcaseReader:
             names = [d[0] for d in cursor.description]
             if names != list(COLUMNS):
                 raise ShowcaseDenied("row_shape")
-            return [_shape(names, row) for row in cursor.fetchmany(MAX_MAPPINGS + 2)]
+            shaped = []
+            for row in cursor.fetchmany(MAX_MAPPINGS + 2):
+                try:
+                    shaped.append(_shape(names, row))
+                except ShowcaseDenied as denied:
+                    if not skip_denied:
+                        raise
+                    # One malformed row must not stop every resident; it stays unadmitted.
+                    logging.getLogger(__name__).warning(
+                        "showcase row skipped: case=%s code=%s", row[0], denied.code
+                    )
+            return shaped
         finally:
             conn.close()
 
     def list_rows(self) -> list[ShowcaseRow]:
-        rows = self._run(LIST_SQL, ())
+        rows = self._run(LIST_SQL, (), skip_denied=True)
         if len(rows) > MAX_MAPPINGS:
             raise ShowcaseConfigError("The allowlist supplies more than 1000 showcase mappings.")
         return rows
