@@ -141,7 +141,8 @@ audited 50,000-call, 500,000,000-token renewal with consumption retained.
 Both case panels load after a full refresh. A fresh Quality request passed
 admission but its returned model response was rejected; generation remains unresolved.
 The follow-up hides the optional public simulation card when it is unconfigured,
-without hiding errors from a configured simulator; its rollout is pending.
+without hiding errors from a configured simulator. It is deployed on revision
+0000376 and verified on both reported cases after a full refresh.
 
 The [issue 2784 note](./research/issue-2784-live-2026-12-04.md) records the live demo baseline check (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the unproven items and a per-criterion table (#2784).
 

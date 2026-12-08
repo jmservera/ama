@@ -16913,3 +16913,14 @@ the dated findings already recorded in this log.
 * All 81 focused tests pass, including three Chromium tests. Syntax, ruff,
   formatting, API mypy and whitespace checks pass. This is a focused-tier UI
   change, not a deployment, hosted CI result or independent exact-head review.
+
+## [2026-12-08] update | Disabled simulation card hidden on ACA
+
+* The [follow-up deployment record](./research/reports/2026-12-08/case-assistance-timeout/simulation-visibility-deployment.json)
+  records Healthy revision 0000376 at 100 percent traffic. Both reported cases
+  have no visible simulation heading and retain available assistance panels.
+  The served asset hash matches source; unrelated settings and the captured
+  registry posture were preserved.
+* Image-source CI failed on existing chat-reference archive links, which the
+  other session is correcting. No passing CI or independent exact-head review
+  is claimed. Updated the incident follow-up and index.

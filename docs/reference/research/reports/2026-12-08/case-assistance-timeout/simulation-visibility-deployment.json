@@ -1,0 +1,65 @@
+{
+  "schema": "demo-simulation-visibility-deployment/v1",
+  "date": "2026-12-08",
+  "source_commit": "e87856ca8bb3a117f756a5fed425d8ab2a3ecf05",
+  "application": "ca-cutover-test-demo-api",
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:5471fa58296b2cfbd458c7f2bbca84ae47369a3121c6070a5ed97283509d6b4b",
+  "previous_revision": "ca-cutover-test-demo-api--0000375",
+  "revision": "ca-cutover-test-demo-api--0000376",
+  "created_at": "2026-12-08T23:02:49+00:00",
+  "health": "Healthy",
+  "running": "Running",
+  "traffic_weight": 100,
+  "public_healthz": "HTTP 200; ok",
+  "unrelated_template_configuration_identity_and_scale": "Before/after hashes and replica bounds match.",
+  "registry": {
+    "owner_approved_restricted_window": true,
+    "initial_attempt": "Registry login was refused. The trap restored the captured posture; no image was pushed or app deployment attempted.",
+    "retry": "Image pushed successfully; captured registry posture restored exactly and temporary credentials removed.",
+    "restored_public_network_access": "Disabled",
+    "restored_default_action": "Deny",
+    "restored_ip_rules": [],
+    "restored_export_policy": "disabled"
+  },
+  "validation": {
+    "focused_tests_passed": 89,
+    "api_mypy_files_passed": 399,
+    "python_lint_and_format": "Passed",
+    "javascript_syntax": "Passed",
+    "packaged_container_startup": "Docker controls, negative probes, hardened and plain non-root startup passed.",
+    "browser_record": "simulation-visibility-browser.json",
+    "browser_record_sha256": "c1dff49b61ae9584b841ee2f18c201c8f11d9e0fa14993cb20df4725a915f6a9",
+    "regression_against_previous_javascript": "Fails as expected.",
+    "served_ops_js_sha256": "1e3fb65ea5a5923bda85ce4067448eae10377830a04dc5b4f0c5d480daa55e4e",
+    "served_asset_matches_source": true,
+    "live_cases": [
+      {
+        "id": "ZF-2025-0031",
+        "simulation_http_status": 200,
+        "simulation_state": "unavailable",
+        "reason": "not-configured",
+        "panel_hidden": true,
+        "visible_simulation_headings": 0,
+        "assistance": "Assistance available."
+      },
+      {
+        "id": "ZF-2025-0148",
+        "simulation_http_status": 200,
+        "simulation_state": "unavailable",
+        "reason": "not-configured",
+        "panel_hidden": true,
+        "visible_simulation_headings": 0,
+        "assistance": "Assistance available."
+      }
+    ]
+  },
+  "gates": {
+    "tier": "Focused: optional-panel visibility only; no backend configuration, model, permission or infrastructure source change.",
+    "full_gate": "Not run, as directed by the owner for this demo work.",
+    "image_source_hosted_ci": "Core shard 3/3 failed on 11 broken links in the existing chat-reference evidence copies; other checks were still running. This is not a passing CI receipt.",
+    "failed_job": "https://github.com/jmservera/ama/actions/runs/48182099463/job/147887798974",
+    "independent_exact_head_review": "Not established.",
+    "merge": "Not performed."
+  },
+  "scope": "Presentation only. Simulation remains disabled; the previously observed Quality model-output validation failure is not addressed."
+}
