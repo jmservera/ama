@@ -98,7 +98,7 @@ class Api(Protocol):
 
 
 class HttpApi:
-    def __init__(self, base_url: str, cookie: str, timeout: int = 90) -> None:
+    def __init__(self, base_url: str, cookie: str, timeout: int = 300) -> None:
         self.base, self._cookie, self.timeout = base_url.rstrip("/"), cookie, timeout
 
     def _call(self, method: str, path: str, body: dict[str, Any] | None = None) -> Any:
@@ -115,6 +115,8 @@ class HttpApi:
                 raw = response.read()
         except urllib.error.HTTPError as error:
             raise ApiError(error.code, error.read(200).decode("utf-8", "replace")) from None
+        except (TimeoutError, urllib.error.URLError) as error:
+            raise Refused(f"request failed ({type(error).__name__}); no further writes") from None
         return json.loads(raw) if raw else None
 
     def case(self, case_id: str) -> dict[str, Any]:
@@ -511,6 +513,7 @@ def parse(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--check", action="store_true", help="read only; exit 1 on drift")
     parser.add_argument("--resource-group", default=os.environ.get("ZF_AZURE_RESOURCE_GROUP", ""))
     parser.add_argument("--base-url", default=DEFAULT_URL)
+    parser.add_argument("--timeout", type=int, default=300, help="seconds per API request")
     parser.add_argument("--cookie-file", type=Path, default=DEFAULT_COOKIE)
     parser.add_argument("--demo-date", type=date.fromisoformat, default=DEFAULT_DEMO_DATE)
     parser.add_argument(
@@ -553,7 +556,7 @@ def main(
             if busy:
                 raise Refused(f"rollout in progress: {busy}")
         if api is None:
-            api = HttpApi(args.base_url, args.cookie_file.read_text().strip())
+            api = HttpApi(args.base_url, args.cookie_file.read_text().strip(), args.timeout)
     except (Refused, OSError, RuntimeError) as error:
         print(f"refused: {error}", file=sys.stderr)
         return 2
@@ -564,7 +567,11 @@ def main(
     )
     started = now().strftime("%Y%m%dT%H%M%SZ")
     out = args.out or Path(f"demo-reset-{started}")
-    snapshot = collect(api, cohort)
+    try:
+        snapshot = collect(api, cohort)
+    except Refused as error:
+        print(f"refused: {error}", file=sys.stderr)
+        return 2
     before = plan(snapshot, args.demo_date, args.consent_expiry)
     notes = ["Counts and ids only; no names, documents or tokens are recorded."]
     if args.prune_retry_events:
@@ -582,8 +589,12 @@ def main(
         except (Refused, ApiError) as error:
             print(f"stopped after a failed write: {error}", file=sys.stderr)
             return 2
-        read_model = api.refresh_read_model()
-        after_snapshot = collect(api, cohort)
+        try:
+            read_model = api.refresh_read_model()
+            after_snapshot = collect(api, cohort)
+        except Refused as error:
+            print(f"stopped after writes, re-run to verify: {error}", file=sys.stderr)
+            return 2
         after = plan(after_snapshot, args.demo_date, args.consent_expiry)
         write_json(out / "after.json", after_snapshot)
         (out / "report.md").write_text(
