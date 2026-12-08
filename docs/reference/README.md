@@ -126,6 +126,8 @@ The [issue 2768 r5 note](./research/2026-12-04-issue-2768-live-r5.md) records th
 
 The [issue 2768 r10 note](./research/2026-12-04-issue-2768-live-r10.md) re-measures the live queue read-only on revision 0000347, adds a logged rejection reason for malformed model replies (not deployed) and gives a per-criterion table.
 
+The [issue 2768 r26 note](./research/2026-12-07-issue-2768-live-r26.md) is a 6,000-row live census on revision 0000370 with a desktop screenshot, an oversize-rescan guard, actionable-first page order and a per-criterion table (#2768).
+
 The [issue 2784 note](./research/issue-2784-live-2026-12-04.md) records the live demo baseline check (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the unproven items and a per-criterion table (#2784).
 
 The [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset-live.md) records the live dry run, two idempotent applies, the refusal checks, the idle-revision guard fix and a per-criterion table (#2783).
@@ -2082,6 +2084,7 @@ or infra acceptance claimed.
 | [Issue 2773 live re-run on revision 0000327](./research/2026-12-03-issue-2773-live-r2.md) | Two further live evaluations, remaining isolation withholds, provenance label fix, per-criterion table |
 | [Issue 2773 live proof on revision 0000329](./research/2026-12-03-issue-2773-live-r3.md) | Log proof that the gap.source withhold is gone, remaining withholds and per-criterion table |
 | [Issue 2773 live re-run on revision 0000344](./research/2026-12-04-issue-2773-live-r4.md) | Two further live evaluations, identified invoice status and route withholds, closed workflow label fix and per-criterion table |
+| [Issue 2773 live pass r6 on revision 0000370](./research/2026-12-07-issue-2773-live-r6.md) | Six-question live evaluation (5 of 6 passed), live removal proof for invoice, route and document source withholds, closed commitment status fix, per-criterion table |
 | [Anonymous protected API 401 proof (#2310)](./research/2026-11-25-issue-2310-anonymous-api-401-proof.md) | Existing tests for 401 on browser-style anonymous API requests and Entra page redirect pass locally (45 tests); live demo app redirects anonymous API requests at the platform layer, unproven live |
 | [Capstone pitch Tokenomics status, eighth pass (#435)](./research/capstone-pitch-435-live-2026-11-23c.md) | Stale "batch not run" wording fixed in the spoken script and Q&A brief, computed timing check, criterion 3 tick still unsupported | 2026-11-23 |
 | [Five assistants live demo evidence (#107)](./research/issue-107-live-assistants-evidence-2026-11-18.md) | Two unticked criteria: independent-worker revocation, restart and allowance races proven on local disposable SQL Server 2022 (7 tests) plus SQLite proxies; live demo denies all five assistants with no provider call, approved-release and delivered-build criterion unproven (OQ-017 approver gap) |

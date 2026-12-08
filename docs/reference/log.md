@@ -16804,3 +16804,14 @@ the dated findings already recorded in this log.
 ## [2026-12-07] update | Issue 2739 live re-check
 
 * Added [2026-12-07-issue-2739-live-recheck.md](./research/2026-12-07-issue-2739-live-recheck.md): App Insights on revision 0000370, the lock-timeout retry confirmed deployed, a fix so calls withdrawn or held before the first request byte settle at zero (`not-sent`), and a per-criterion table.
+
+## [2026-12-07] update | Issue 2768 queue census r26
+
+* Added [2026-12-07-issue-2768-live-r26.md](./research/2026-12-07-issue-2768-live-r26.md): 6,000-row live census on revision 0000370, oversize-rescan guard, actionable-first page order and a per-criterion table.
+## [2026-12-07] update | Issue 2769 live round 11
+
+* Updated [2026-12-04-issue-2769-case-tab-text-evidence.md](./research/2026-12-04-issue-2769-case-tab-text-evidence.md): AI tab fold and Resident authority fold, live word counts and a per-criterion table.
+
+## [2026-12-07] add | Issue 2773 live pass r6
+
+* Added [issue 2773 r6 note](./research/2026-12-07-issue-2773-live-r6.md) with its evidence folder: a six-question live evaluation on revision 0000370 (5 of 6 passed), an eight-day withhold table showing the invoice status, route and document source withholds gone live, a local closed commitment status fix and a per-criterion table. The throwaway evaluator and evaluation were deleted.

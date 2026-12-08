@@ -1,0 +1,32 @@
+{
+ "SG-001": {
+  "status": 200,
+  "kind": "answer",
+  "fallback": false
+ },
+ "SG-009": {
+  "status": 200,
+  "kind": "answer",
+  "fallback": false
+ },
+ "SG-012": {
+  "status": 200,
+  "kind": "answer",
+  "fallback": false
+ },
+ "SG-014": {
+  "status": 200,
+  "kind": "answer",
+  "fallback": false
+ },
+ "SG-015": {
+  "status": 200,
+  "kind": "answer",
+  "fallback": false
+ },
+ "SG-029": {
+  "status": 200,
+  "kind": "answer",
+  "fallback": false
+ }
+}

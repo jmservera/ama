@@ -1,0 +1,52 @@
+{
+ "SG-001": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ },
+ "SG-003": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ },
+ "SG-005": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ },
+ "SG-009": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ },
+ "SG-012": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ },
+ "SG-014": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ },
+ "SG-015": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ },
+ "SG-018": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ },
+ "SG-029": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ },
+ "SG-030": {
+  "status": 200,
+  "kind": "fallback",
+  "fallback": true
+ }
+}

@@ -550,6 +550,22 @@ class ListingReadsOnce(Base):
         with self.assertRaises(ValueError):
             self.service.listing(self.pm, after="0" * 64)
 
+    def test_listing_puts_actionable_ready_rows_before_release_denied_ones(self):
+        denied = self.run_ready("funding-evidence")
+        ok = self.run_ready("stock-prioritisation")
+        with self.service.transaction() as db:
+            db.execute("UPDATE assistant_tasks SET id=? WHERE id=?", ("f" * 64, ok["id"]))
+            db.execute("UPDATE assistant_tasks SET id=? WHERE id=?", ("0" * 64, denied["id"]))
+        real = self.service.release_reference
+        with patch.object(
+            self.service, "release_reference",
+            side_effect=lambda db, cap: "changed" if cap == "funding-evidence" else real(db, cap),
+        ):
+            rows = self.service.listing(self.pm)["proposals"]
+        ready = [p for p in rows if p["state"] == "ready"]
+        self.assertTrue(ready[0]["actionable"])
+        self.assertEqual(ready[-1]["display_state"], "release-denied")
+
     def test_listing_repeats_under_the_write_lock_when_a_revocation_was_skipped(self):
         self.service.scan()
         real = self.service._listing
@@ -1141,6 +1157,24 @@ class ContractTests(Base):
         self.assertIn("bounded input", p["reason"])
         self.assertFalse(self.service.execute(p["id"]))
         self.assertEqual(self.provider.calls, 0)
+
+    def test_scans_do_not_mint_another_failed_row_for_an_unchanged_oversize_refusal(self):
+        self.case(lambda c: c["home"].update(address="x" * 24000))
+
+        def failed():
+            with self.service.transaction() as db:
+                return db.execute(
+                    "SELECT id FROM assistant_tasks WHERE state='failed' ORDER BY id"
+                ).fetchall()
+
+        self.service.scan()
+        first = failed()
+        self.assertTrue(first)
+        self.case(lambda c: c["home"].update(address="y" * 24000))
+        self.service.scan()
+        self.assertEqual(failed(), first)
+        self.case(lambda c: c["home"].update(address="Short"))
+        self.assertTrue(self.service.scan()["enqueued"])
 
     def test_invalid_negative_configuration_remains_disabled_not_app_failure(self):
         disabled = Assistants(self.store, config(active_calls=-2, input_chars=-1))

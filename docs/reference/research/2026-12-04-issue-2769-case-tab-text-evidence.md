@@ -43,3 +43,7 @@ Live demo, case ZF-2025-0031, desktop 1440x900. Before is the deployed build; af
 | History | 237 | 237 |
 
 The evidence form sits in a closed details that stays open once opened. The case journey browser check passes (91 axe scans, 0 violations). The designer agent review and the per-criterion table are in `reports/2026-12-05/issue-2769-live-r8/rpi/issue-2769-live-changes.md`.
+
+## Round 11 (AI tab and Resident authority folds)
+
+Live demo, case ZF-2025-0031, desktop 1440x900; before is the deployed build, after routes the local web scripts over live data (`2026-12-07-issue-2769-live-r11/`). Resident 662 to 639 words (representative authority rules moved into a closed details); Quality 462, History 237 and Overview 117 are unchanged. Blockers read 782 before and 565 after because live data differs between runs. The AI tab shows "count unavailable" (113 words) because the demo AI backend returned no proposals, so the first-three-cards fold is proven by a unit test only. The per-criterion table is in `reports/2026-12-07/issue-2769-live/rpi/issue-2769-live-changes.md`. Unproven: design-taste skill (public pages only) and assistive-technology testing (excluded for the demo).
