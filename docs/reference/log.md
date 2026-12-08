@@ -16890,6 +16890,15 @@ the dated findings already recorded in this log.
 * PR #2968 is open, not merged. The full gate remains stopped at the owner's
   direction; independent exact-head review is not established.
 
+## [2026-12-08] update | Hide the unconfigured public simulation card
+
+* Updated the [incident follow-up](./research/2026-12-07-issue-2768-live-r26.md)
+  and index with the owner's conditional-visibility request. The card stays
+  hidden while configuration loads and for `not-configured`; configured
+  failures retain the manual route.
+* All 89 focused tests, API mypy and four Chromium scenarios passed.
+  Publication and ACA rollout are owner-authorized and pending verification.
+
 ## [2026-12-08] query | Persistent employee-chat law references
 
 * Added persistent "Open references" navigation to the existing read-only

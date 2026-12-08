@@ -383,6 +383,55 @@ const api = async (path, body, signal) => {
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_unconfigured_simulation_is_hidden_without_hiding_configured_failures(self) -> None:
+        script = (
+            DOM
+            + shipped_helpers()
+            + r"""
+Node.prototype.replaceChildren = function(...children) {
+  this.children = []; this.append(...children);
+};
+const me = {user: {role: "Retrofit Programme Manager"}};
+const window = {};
+let api;
+"""
+            + (WEB / "ops.js").read_text()
+            + r"""
+(async () => {
+  const states = [
+    {status: "unavailable", reason: "not-configured"},
+    {status: "ready", home: {address: "Fixture", town: "Synthetic"}, view: {readings: []}},
+    {status: "unavailable", reason: "store-unavailable", manual_route: "Use the manual route."},
+    new Error("Network unavailable")
+  ];
+  for (const state of states) {
+    let resolve, reject;
+    api = path => {
+      assert.equal(path, "/api/assistants/simulation/quality");
+      return new Promise((ok, fail) => {resolve = ok; reject = fail;});
+    };
+    const panel = simulationPanel();
+    assert.equal(panel.hidden, true, "no disabled-feature flash while checking configuration");
+    if (state instanceof Error) reject(state);
+    else resolve(state);
+    await new Promise(done => setImmediate(done));
+    const unconfigured = state.reason === "not-configured";
+    assert.equal(panel.hidden, unconfigured);
+    if (state.status === "ready") {
+      assert.equal(panel.querySelectorAll("button").length, 2);
+    } else if (!unconfigured) {
+      assert.match(panel.textContent, /manual route/);
+      assert.match(panel.textContent, /Owner: application support/);
+    }
+  }
+})().catch(error => {console.error(error); process.exitCode = 1;});
+"""
+        )
+        result = subprocess.run(
+            ["node", "-"], input=script, text=True, capture_output=True, timeout=30
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_api_preserves_outcome_before_http_status_classification(self) -> None:
         source = (WEB / "app.js").read_text()
         script = (

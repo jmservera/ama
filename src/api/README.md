@@ -6220,6 +6220,9 @@ home and readings stored in a separate simulation store, never the private worki
   with an explicit code.
 * Routes: `GET /api/assistants/simulation/quality`, `POST .../observe`, `POST .../request`.
   Results stay unapproved proposals and change no case. The panel is labelled synthetic.
+  The case panel stays hidden while configuration is checked and when the route reports
+  `not-configured`. Configured-store failures and failed status requests still show the
+  existing error and manual route; hiding the optional panel does not enable the simulator.
 * Limits: the private captured-data AI route stays off. The seal is in-process, so hostile
   code that reads the key file is out of scope. The real withdrawal and suspension race is
   not made atomic. There is no separate SQL Server login; SQLite files are the boundary.
