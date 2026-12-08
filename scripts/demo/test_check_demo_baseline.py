@@ -7,6 +7,7 @@ import unittest
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import ClassVar
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -245,6 +246,27 @@ class GapCheckTests(unittest.TestCase):
             reader.request("POST", "/api/cases/ZF-2025-0031/gap-check")
         reader.run_gap_check()
         self.assertEqual(ctx.calls, [("POST", "https://x.test/api/cases/ZF-2025-0031/gap-check")])
+
+    def test_gap_post_retries_once_after_a_busy_lock(self) -> None:
+        class Ctx:
+            def __init__(self, statuses: list[int]) -> None:
+                self.statuses = statuses
+
+            def post(self, url: str, **kw: object) -> object:
+                status = self.statuses.pop(0)
+                return type(
+                    "R", (), {"ok": status == 200, "status": status, "json": lambda self: {"n": 1}}
+                )()
+
+        with mock.patch.object(cdb.time, "sleep") as sleep:
+            self.assertEqual(
+                cdb.StaffReader(Ctx([500, 200]), "https://x").run_gap_check(), {"n": 1}
+            )
+            sleep.assert_called_once_with(10)
+            for statuses in ([500, 500], [403]):
+                ctx = Ctx(statuses)
+                with self.assertRaises(RuntimeError):
+                    cdb.StaffReader(ctx, "https://x").run_gap_check()
 
 
 class SensorTests(unittest.TestCase):
@@ -485,6 +507,21 @@ class MapRouteUnreadableTests(unittest.TestCase):
                 raise TimeoutError("overview")
 
         check = cdb.map_route(SlowPage(groups=1, broken_markers=0), "https://x.example")
+        self.assertEqual(check.status, cdb.BLOCKED)
+
+    def test_map_that_never_renders_is_blocked_not_fail(self) -> None:
+        class NeverRenders(FakePage):
+            def locator(self, selector: str, has_text: str = "") -> FakeLocator:
+                loc = super().locator(selector, has_text)
+                if selector == ".map-group":
+                    loc.wait_for = self.raise_timeout  # type: ignore[method-assign]
+                return loc
+
+            @staticmethod
+            def raise_timeout(timeout: int = 0) -> None:
+                raise TimeoutError("map")
+
+        check = cdb.map_route(NeverRenders(groups=0, broken_markers=0), "https://x.example")
         self.assertEqual(check.status, cdb.BLOCKED)
 
 

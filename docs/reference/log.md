@@ -16838,3 +16838,6 @@ the dated findings already recorded in this log.
 ## [2026-12-08] add | Issue 2771 live model draft
 
 * Added [issue 2771 note](./research/issue-2771-live-2026-12-08.md) with its evidence folder: live Draft with AI and Send Email on revision 0000371, a model draft missing the contractor part, a prompt hardening and a per-criterion table.
+## [2026-12-08] add | Issue 2784 demo check r2
+
+* Added [issue 2784 r2 note](./research/2026-12-08-issue-2784-live-r2.md) with its output folder: live runs after the AI hold cleared, a gap-check retry and a slow-map BLOCKED classification in the checker, and a per-criterion table.

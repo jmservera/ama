@@ -1,0 +1,2 @@
+python3 scripts/demo/check_demo_baseline.py --with-model-call --json
+make: *** [Makefile:11: demo-check] Terminated

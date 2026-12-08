@@ -136,6 +136,7 @@ The [issue 2784 live proof](./research/2026-12-04-issue-2784-demo-check-live.md)
 
 The [issue 2784 re-proof of 8 December](./research/2026-12-08-issue-2784-live.md) records a live `make demo-check` run, the `liability-unknown` AI hold that fails the home-page Awaab's Law answers, the checker fix that names the hold and a per-criterion table (#2784).
 The [issue 2784 re-run of 8 December](./research/2026-12-08-issue-2784-demo-check-live.md) records two live runs on revision 646b8c2dd0, the load that made the staff API slow, the map timeout reclassified as BLOCKED and a per-criterion table.
+The [issue 2784 r2 re-proof of 8 December](./research/2026-12-08-issue-2784-live-r2.md) records live runs on build d232683927 after the AI hold cleared, the gap-check retry and slow-map BLOCKED fixes in the checker and a per-criterion table (#2784).
 
 The [issue 2736 notice wording note](./research/2026-12-05-issue-2736-notice-wording.md) records the round 7 judge failures and the fix that stops the withheld notice inventing a reason when nothing was retrieved.
 

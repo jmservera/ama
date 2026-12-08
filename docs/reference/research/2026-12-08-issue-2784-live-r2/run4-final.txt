@@ -1,0 +1,590 @@
+Demo baseline check, 2026-12-08T03:43:31Z, read-only
+
+| Area | Status |
+| --- | --- |
+| deployment | PASS |
+| Aadi | PASS |
+| ZF-2025-0031 | PASS |
+| ZF-2025-0029 | PASS |
+| sensors | BLOCKED |
+| AI | FAIL |
+| wow figure | PASS |
+| time-dependent values | PASS |
+| map | PASS |
+| briefing and second opinion | PASS |
+| runbook and script | PASS |
+
+| Area | Check | Status | Required | Detail |
+| --- | --- | --- | --- | --- |
+| deployment | revisions ca-cutover-test-demo-api | PASS | yes | ca-cutover-test-demo-api--0000371 Healthy/Running 100%; rollback target ca-cutover-test-demo-api--e646b8c2dd0 |
+| deployment | health ca-cutover-test-demo-api | PASS | yes | GET /healthz 200 |
+| deployment | revisions ca-resident-demo | PASS | yes | ca-resident-demo--0000045 Healthy/Activating 100%; rollback target ca-resident-demo--0000044 |
+| deployment | health ca-resident-demo | PASS | yes | GET /healthz 200 |
+| deployment | deployment ca-cutover-test-demo-api | PASS | yes | commit tag d232683927; ZF_CONTAINER_HARDENING=enforced |
+| deployment | deployment ca-resident-demo | PASS | yes | commit tag 48c892d0e; ZF_CONTAINER_HARDENING=enforced |
+| deployment | deployment ca-cutover-test-demo-agents | PASS | yes | commit tag bf9d28f07; ZF_CONTAINER_HARDENING=enforced |
+| deployment | deployment job-cutover-test-demo-load | PASS | yes | digest 51b6a480bd7e; ZF_CONTAINER_HARDENING=enforced |
+| deployment | deployment job-cutover-test-demo-audit | PASS | yes | digest e3b290bfa2af; ZF_CONTAINER_HARDENING=enforced |
+| deployment | deployment job-cutover-test-demo-orch | PASS | yes | digest e3b290bfa2af; ZF_CONTAINER_HARDENING=enforced |
+| deployment | deployment job-live-simulator | PASS | yes | digest 86579345ae97; ZF_CONTAINER_HARDENING=enforced |
+| deployment | deployment job-live-receiver | PASS | yes | digest 86579345ae97; ZF_CONTAINER_HARDENING=enforced |
+| deployment | job job-cutover-test-demo-load | BLOCKED | no | no executions |
+| deployment | job job-cutover-test-demo-audit | PASS | yes | latest Succeeded at 2026-12-08T02:00:00+00:00 |
+| deployment | job job-cutover-test-demo-orch | PASS | yes | latest Succeeded at 2026-12-08T03:40:00+00:00 |
+| deployment | job job-live-simulator | PASS | yes | latest Succeeded at 2026-12-08T03:37:00+00:00 |
+| deployment | job job-live-receiver | PASS | yes | latest Running at 2026-12-08T03:30:00+00:00 |
+| deployment | build commit ca-cutover-test-demo-api | PASS | yes | commit 646b8c2dd0 |
+| deployment | cohort and consent counts | BLOCKED | no | no reader |
+| Aadi | identity | PASS | yes | Aadi Kapoor / Retrofit Programme Manager |
+| Aadi | assigned open cases | PASS | yes | mine 133, want 133 |
+| ZF-2025-0031 | EPC and Survey present, Design and Consent absent | PASS | yes | checklist EPC=True, Survey=True, Design=False, Consent=False |
+| ZF-2025-0031 | gap check reads only the seeded EPC and Survey files | PASS | yes | 0 readable files outside the seed |
+| ZF-2025-0031 | Assessment not done | PASS | yes | survey_status Not surveyed (assumed proxy) |
+| ZF-2025-0031 | Funding and resident agreement blocked | PASS | yes | funding_ok False, resident decision Not yet asked |
+| ZF-2025-0031 | owner and accountable owner are Aadi Kapoor | PASS | yes | owner Aadi Kapoor, handoff accountable Aadi Kapoor |
+| ZF-2025-0031 | handoff to Miguel Garcia overdue and unconfirmed | PASS | yes | status Sent, overdue True, confirmed False |
+| ZF-2025-0031 | 0 AI suggestions | PASS | yes | 0 unreviewed AI proposals for the case |
+| time-dependent values | handoff due date precedes the demo date | PASS | yes | due 2026-10-16, overdue_hours 1267.73 |
+| time-dependent values | days in stage is a number | PASS | yes | days_in_stage 212, read 2026-12-08 |
+| ZF-2025-0031 | only the baseline documents on file | PASS | yes | 0 files outside the baseline |
+| ZF-2025-0031 | Assessment step is not Done | PASS | yes | strip shows Earlier step not confirmed |
+| ZF-2025-0031 | next action wording | PASS | yes | Chase or escalate the overdue handoff to Miguel Garcia. Aadi Kapoor remains accountable. |
+| ZF-2025-0029 | ZF-2025-0029 next action wording | PASS | yes | Chase or escalate the overdue handoff to Miguel Garcia. Daisy Phillips remains accountable. Escalation goes to Aadi Kapoor. |
+| ZF-2025-0031 | EPC and Survey likely present, Design and Consent likely missing | PASS | yes | EPC likely present 0.993, Survey likely present 0.998, Design likely missing 0.0, Consent likely missing 0.0 |
+| ZF-2025-0031 | each item carries a real source | PASS | yes | no source and no 'No X document on file' note: none; a source cited for an absent kind: none |
+| ZF-2025-0031 | 1 model call | PASS | yes | 1 calls |
+| ZF-2025-0031 | case unchanged | PASS | yes | case record compared before and after, clock fields ignored |
+| ZF-2025-0029 | sensor sharing unchecked (employee readings withheld) | PASS | yes | employee view state consent-withheld, readings 0 |
+| ZF-2025-0029 | staff see no 'Reading out of date' alert while sharing is off | PASS | yes | state consent-withheld, freshness unknown |
+| ZF-2025-0029 | AI summary permission unchecked | BLOCKED | no | visible only in the resident app; no staff read path and no resident sign-in supplied |
+| sensors | cohort size and consent mix | PASS | yes | cohort 20 (want 20), granted 10 (want 10), declined 10; states {'consent-withheld': 10, 'fresh': 7, 'offline': 3} |
+| sensors | consent expiry after 14 December | BLOCKED | yes | control expiry is stored in private SQL; no staff API exposes it |
+| sensors | ZF-2025-0030 fresh | PASS | yes | state ok, freshness fresh, latest 2026-12-08T03:45:00Z |
+| sensors | ZF-2025-0355 readings present | PASS | yes | state ok, readings 12 |
+| sensors | ZF-2025-0355 reading within 900 seconds | PASS | yes | freshness fresh |
+| briefing and second opinion | second opinion order and fixed ranks | PASS | yes | (('ZF-2025-0331', 7), ('ZF-2025-0031', 27), ('ZF-2025-0032', 28), ('ZF-2025-0148', 4), ('ZF-2025-0150', 5)) |
+| briefing and second opinion | rules fallback carries its validation failure code | PASS | yes | source template, validated False, code no_cited_items |
+| briefing and second opinion | Programme Manager briefing label follows its source | PASS | yes | source ai, label AI suggestion, not approved, scope programme, removed uncited 0 |
+| AI | law store sources and provisions | PASS | yes | 16 sources, 1313 provisions (want 16/1313) |
+| AI | demo releases in force | PASS | yes | 7 registered tasks carry a release |
+| AI | release expiry covers the demo | BLOCKED | yes | no dated release version |
+| AI | Awaab's Law answer, case page, run 1 | FAIL | yes | 28 s, conversation CT-049323780aec4cc5; wait 28 s over the 20 s budget |
+| AI | Awaab's Law answer, case page, run 2 | PASS | yes | 15 s, conversation CT-79e5350a05eb423c; cited awaabs-law-phase-1-guidance-2025@v1#0006, awaabs-law-regulations-2025@v2#0018 |
+| AI | Awaab's Law answer, case page, run 3 | FAIL | yes | 20 s, conversation CT-9414e83cc47f4074; wait 20 s over the 20 s budget |
+| AI | Awaab's Law answer, home page, run 1 | PASS | yes | 10 s, conversation CT-9cc35db02ae64420; cited awaabs-law-phase-1-guidance-2025@v1#0006, awaabs-law-regulations-2025@v2#0018 |
+| AI | Awaab's Law answer, home page, run 2 | FAIL | yes | 30 s, conversation CT-4a4c1035055c48ef; wait 30 s over the 20 s budget |
+| AI | Awaab's Law answer, home page, run 3 | PASS | yes | 17 s, conversation CT-1f7061b8867e415c; cited awaabs-law-phase-1-guidance-2025@v1#0006 |
+| AI | meter headroom: window calls | PASS | yes | 999991 calls left in this 15-minute window (want at least 20) |
+| AI | meter headroom: ledger rows | PASS | yes | 65620 of 100000 ledger rows left, hold none (want at least 100 and no hold) |
+| AI | meter headroom: rows to the panel | PASS | yes | 65620 rows left; 6.3 days to the panel at 3000 rows a day needs 18847 |
+| AI | meter background alerts | PASS | yes | 76 alert rows in the last 3 hours (want at most 200); calls by capability {'chat-case-conversation': 126, 'briefing': 51, 'read-document': 8, 'message': 4} |
+| wow figure | N overdue unconfirmed handoffs, X chased by Aadi, includes ZF-2025-0031 | PASS | yes | N 4, X 3; ids ZF-2025-0029,ZF-2025-0030,ZF-2025-0031,ZF-2025-0032 |
+| map | map and list count | PASS | yes | map selected 46 (in view 46), list 46 |
+| map | map and list count | PASS | yes | map selected 46 (in view 5), list 46 |
+| map | flagship shares a marker position | PASS | yes | ZF-2025-0031 in the filtered map; 4 homes at its position; shared positions [7, 7, 6] |
+| map | saved document dialog closes on navigation (checkout source) | PASS | yes | grounding reader listens for hashchange |
+| AI | chat shows the conversation id for the Foundry trace lookup (checkout source) | PASS | yes | usage line shows 'Conversation id: CT-...' |
+| map | reach ZF-2025-0031 from the map in 5 clicks or fewer | PASS | yes | 5 clicks |
+| runbook and script | runbook matches the 4 December build | PASS | yes | missing [], stale [] |
+| runbook and script | script matches the 4 December build | PASS | yes | missing [], stale [] |
+
+Summary: 63 PASS, 3 FAIL, 5 BLOCKED, 0 NOT RUN
+[
+ {
+  "area": "deployment",
+  "name": "revisions ca-cutover-test-demo-api",
+  "status": "PASS",
+  "detail": "ca-cutover-test-demo-api--0000371 Healthy/Running 100%; rollback target ca-cutover-test-demo-api--e646b8c2dd0",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "health ca-cutover-test-demo-api",
+  "status": "PASS",
+  "detail": "GET /healthz 200",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "revisions ca-resident-demo",
+  "status": "PASS",
+  "detail": "ca-resident-demo--0000045 Healthy/Activating 100%; rollback target ca-resident-demo--0000044",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "health ca-resident-demo",
+  "status": "PASS",
+  "detail": "GET /healthz 200",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "deployment ca-cutover-test-demo-api",
+  "status": "PASS",
+  "detail": "commit tag d232683927; ZF_CONTAINER_HARDENING=enforced",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "deployment ca-resident-demo",
+  "status": "PASS",
+  "detail": "commit tag 48c892d0e; ZF_CONTAINER_HARDENING=enforced",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "deployment ca-cutover-test-demo-agents",
+  "status": "PASS",
+  "detail": "commit tag bf9d28f07; ZF_CONTAINER_HARDENING=enforced",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "deployment job-cutover-test-demo-load",
+  "status": "PASS",
+  "detail": "digest 51b6a480bd7e; ZF_CONTAINER_HARDENING=enforced",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "deployment job-cutover-test-demo-audit",
+  "status": "PASS",
+  "detail": "digest e3b290bfa2af; ZF_CONTAINER_HARDENING=enforced",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "deployment job-cutover-test-demo-orch",
+  "status": "PASS",
+  "detail": "digest e3b290bfa2af; ZF_CONTAINER_HARDENING=enforced",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "deployment job-live-simulator",
+  "status": "PASS",
+  "detail": "digest 86579345ae97; ZF_CONTAINER_HARDENING=enforced",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "deployment job-live-receiver",
+  "status": "PASS",
+  "detail": "digest 86579345ae97; ZF_CONTAINER_HARDENING=enforced",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "job job-cutover-test-demo-load",
+  "status": "BLOCKED",
+  "detail": "no executions",
+  "required": false
+ },
+ {
+  "area": "deployment",
+  "name": "job job-cutover-test-demo-audit",
+  "status": "PASS",
+  "detail": "latest Succeeded at 2026-12-08T02:00:00+00:00",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "job job-cutover-test-demo-orch",
+  "status": "PASS",
+  "detail": "latest Succeeded at 2026-12-08T03:40:00+00:00",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "job job-live-simulator",
+  "status": "PASS",
+  "detail": "latest Succeeded at 2026-12-08T03:37:00+00:00",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "job job-live-receiver",
+  "status": "PASS",
+  "detail": "latest Running at 2026-12-08T03:30:00+00:00",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "build commit ca-cutover-test-demo-api",
+  "status": "PASS",
+  "detail": "commit 646b8c2dd0",
+  "required": true
+ },
+ {
+  "area": "deployment",
+  "name": "cohort and consent counts",
+  "status": "BLOCKED",
+  "detail": "no reader",
+  "required": false
+ },
+ {
+  "area": "Aadi",
+  "name": "identity",
+  "status": "PASS",
+  "detail": "Aadi Kapoor / Retrofit Programme Manager",
+  "required": true
+ },
+ {
+  "area": "Aadi",
+  "name": "assigned open cases",
+  "status": "PASS",
+  "detail": "mine 133, want 133",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "EPC and Survey present, Design and Consent absent",
+  "status": "PASS",
+  "detail": "checklist EPC=True, Survey=True, Design=False, Consent=False",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "gap check reads only the seeded EPC and Survey files",
+  "status": "PASS",
+  "detail": "0 readable files outside the seed",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "Assessment not done",
+  "status": "PASS",
+  "detail": "survey_status Not surveyed (assumed proxy)",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "Funding and resident agreement blocked",
+  "status": "PASS",
+  "detail": "funding_ok False, resident decision Not yet asked",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "owner and accountable owner are Aadi Kapoor",
+  "status": "PASS",
+  "detail": "owner Aadi Kapoor, handoff accountable Aadi Kapoor",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "handoff to Miguel Garcia overdue and unconfirmed",
+  "status": "PASS",
+  "detail": "status Sent, overdue True, confirmed False",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "0 AI suggestions",
+  "status": "PASS",
+  "detail": "0 unreviewed AI proposals for the case",
+  "required": true
+ },
+ {
+  "area": "time-dependent values",
+  "name": "handoff due date precedes the demo date",
+  "status": "PASS",
+  "detail": "due 2026-10-16, overdue_hours 1267.73",
+  "required": true
+ },
+ {
+  "area": "time-dependent values",
+  "name": "days in stage is a number",
+  "status": "PASS",
+  "detail": "days_in_stage 212, read 2026-12-08",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "only the baseline documents on file",
+  "status": "PASS",
+  "detail": "0 files outside the baseline",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "Assessment step is not Done",
+  "status": "PASS",
+  "detail": "strip shows Earlier step not confirmed",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "next action wording",
+  "status": "PASS",
+  "detail": "Chase or escalate the overdue handoff to Miguel Garcia. Aadi Kapoor remains accountable.",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0029",
+  "name": "ZF-2025-0029 next action wording",
+  "status": "PASS",
+  "detail": "Chase or escalate the overdue handoff to Miguel Garcia. Daisy Phillips remains accountable. Escalation goes to Aadi Kapoor.",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "EPC and Survey likely present, Design and Consent likely missing",
+  "status": "PASS",
+  "detail": "EPC likely present 0.993, Survey likely present 0.998, Design likely missing 0.0, Consent likely missing 0.0",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "each item carries a real source",
+  "status": "PASS",
+  "detail": "no source and no 'No X document on file' note: none; a source cited for an absent kind: none",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "1 model call",
+  "status": "PASS",
+  "detail": "1 calls",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0031",
+  "name": "case unchanged",
+  "status": "PASS",
+  "detail": "case record compared before and after, clock fields ignored",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0029",
+  "name": "sensor sharing unchecked (employee readings withheld)",
+  "status": "PASS",
+  "detail": "employee view state consent-withheld, readings 0",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0029",
+  "name": "staff see no 'Reading out of date' alert while sharing is off",
+  "status": "PASS",
+  "detail": "state consent-withheld, freshness unknown",
+  "required": true
+ },
+ {
+  "area": "ZF-2025-0029",
+  "name": "AI summary permission unchecked",
+  "status": "BLOCKED",
+  "detail": "visible only in the resident app; no staff read path and no resident sign-in supplied",
+  "required": false
+ },
+ {
+  "area": "sensors",
+  "name": "cohort size and consent mix",
+  "status": "PASS",
+  "detail": "cohort 20 (want 20), granted 10 (want 10), declined 10; states {'consent-withheld': 10, 'fresh': 7, 'offline': 3}",
+  "required": true
+ },
+ {
+  "area": "sensors",
+  "name": "consent expiry after 14 December",
+  "status": "BLOCKED",
+  "detail": "control expiry is stored in private SQL; no staff API exposes it",
+  "required": true
+ },
+ {
+  "area": "sensors",
+  "name": "ZF-2025-0030 fresh",
+  "status": "PASS",
+  "detail": "state ok, freshness fresh, latest 2026-12-08T03:45:00Z",
+  "required": true
+ },
+ {
+  "area": "sensors",
+  "name": "ZF-2025-0355 readings present",
+  "status": "PASS",
+  "detail": "state ok, readings 12",
+  "required": true
+ },
+ {
+  "area": "sensors",
+  "name": "ZF-2025-0355 reading within 900 seconds",
+  "status": "PASS",
+  "detail": "freshness fresh",
+  "required": true
+ },
+ {
+  "area": "briefing and second opinion",
+  "name": "second opinion order and fixed ranks",
+  "status": "PASS",
+  "detail": "(('ZF-2025-0331', 7), ('ZF-2025-0031', 27), ('ZF-2025-0032', 28), ('ZF-2025-0148', 4), ('ZF-2025-0150', 5))",
+  "required": true
+ },
+ {
+  "area": "briefing and second opinion",
+  "name": "rules fallback carries its validation failure code",
+  "status": "PASS",
+  "detail": "source template, validated False, code no_cited_items",
+  "required": true
+ },
+ {
+  "area": "briefing and second opinion",
+  "name": "Programme Manager briefing label follows its source",
+  "status": "PASS",
+  "detail": "source ai, label AI suggestion, not approved, scope programme, removed uncited 0",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "law store sources and provisions",
+  "status": "PASS",
+  "detail": "16 sources, 1313 provisions (want 16/1313)",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "demo releases in force",
+  "status": "PASS",
+  "detail": "7 registered tasks carry a release",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "release expiry covers the demo",
+  "status": "BLOCKED",
+  "detail": "no dated release version",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "Awaab's Law answer, case page, run 1",
+  "status": "FAIL",
+  "detail": "28 s, conversation CT-049323780aec4cc5; wait 28 s over the 20 s budget",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "Awaab's Law answer, case page, run 2",
+  "status": "PASS",
+  "detail": "15 s, conversation CT-79e5350a05eb423c; cited awaabs-law-phase-1-guidance-2025@v1#0006, awaabs-law-regulations-2025@v2#0018",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "Awaab's Law answer, case page, run 3",
+  "status": "FAIL",
+  "detail": "20 s, conversation CT-9414e83cc47f4074; wait 20 s over the 20 s budget",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "Awaab's Law answer, home page, run 1",
+  "status": "PASS",
+  "detail": "10 s, conversation CT-9cc35db02ae64420; cited awaabs-law-phase-1-guidance-2025@v1#0006, awaabs-law-regulations-2025@v2#0018",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "Awaab's Law answer, home page, run 2",
+  "status": "FAIL",
+  "detail": "30 s, conversation CT-4a4c1035055c48ef; wait 30 s over the 20 s budget",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "Awaab's Law answer, home page, run 3",
+  "status": "PASS",
+  "detail": "17 s, conversation CT-1f7061b8867e415c; cited awaabs-law-phase-1-guidance-2025@v1#0006",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "meter headroom: window calls",
+  "status": "PASS",
+  "detail": "999991 calls left in this 15-minute window (want at least 20)",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "meter headroom: ledger rows",
+  "status": "PASS",
+  "detail": "65620 of 100000 ledger rows left, hold none (want at least 100 and no hold)",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "meter headroom: rows to the panel",
+  "status": "PASS",
+  "detail": "65620 rows left; 6.3 days to the panel at 3000 rows a day needs 18847",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "meter background alerts",
+  "status": "PASS",
+  "detail": "76 alert rows in the last 3 hours (want at most 200); calls by capability {'chat-case-conversation': 126, 'briefing': 51, 'read-document': 8, 'message': 4}",
+  "required": true
+ },
+ {
+  "area": "wow figure",
+  "name": "N overdue unconfirmed handoffs, X chased by Aadi, includes ZF-2025-0031",
+  "status": "PASS",
+  "detail": "N 4, X 3; ids ZF-2025-0029,ZF-2025-0030,ZF-2025-0031,ZF-2025-0032",
+  "required": true
+ },
+ {
+  "area": "map",
+  "name": "map and list count",
+  "status": "PASS",
+  "detail": "map selected 46 (in view 46), list 46",
+  "required": true
+ },
+ {
+  "area": "map",
+  "name": "map and list count",
+  "status": "PASS",
+  "detail": "map selected 46 (in view 5), list 46",
+  "required": true
+ },
+ {
+  "area": "map",
+  "name": "flagship shares a marker position",
+  "status": "PASS",
+  "detail": "ZF-2025-0031 in the filtered map; 4 homes at its position; shared positions [7, 7, 6]",
+  "required": true
+ },
+ {
+  "area": "map",
+  "name": "saved document dialog closes on navigation (checkout source)",
+  "status": "PASS",
+  "detail": "grounding reader listens for hashchange",
+  "required": true
+ },
+ {
+  "area": "AI",
+  "name": "chat shows the conversation id for the Foundry trace lookup (checkout source)",
+  "status": "PASS",
+  "detail": "usage line shows 'Conversation id: CT-...'",
+  "required": true
+ },
+ {
+  "area": "map",
+  "name": "reach ZF-2025-0031 from the map in 5 clicks or fewer",
+  "status": "PASS",
+  "detail": "5 clicks",
+  "required": true
+ },
+ {
+  "area": "runbook and script",
+  "name": "runbook matches the 4 December build",
+  "status": "PASS",
+  "detail": "missing [], stale []",
+  "required": true
+ },
+ {
+  "area": "runbook and script",
+  "name": "script matches the 4 December build",
+  "status": "PASS",
+  "detail": "missing [], stale []",
+  "required": true
+ }
+]
