@@ -148,7 +148,7 @@ class BaselineCase(unittest.TestCase):
             did = f"stale-{kind}"
             self.store.docstore.put(seed.BASELINE_CASE, did, b"x", "text/plain")
             case["documents"].append({"id": did, "kind": kind, "name": "x.txt", seed.MARK: {}})
-        own = {"id": "own", "kind": "Other", "name": "own.txt", "generated": False}
+        own = {"id": "own", "kind": "Other", "name": "own.txt", "generated": True}
         case["documents"].append(own)
         result = seed.repair_baseline(self.store)
         self.assertEqual(result["files_removed"], 2)
@@ -175,17 +175,19 @@ class BaselineCase(unittest.TestCase):
     def test_repair_retires_unmarked_strays_and_refreshes_an_outdated_epc(self) -> None:
         case = self.store.cases[seed.BASELINE_CASE]
         seed.run(self.store, apply=True)
-        for name in (*seed.BASELINE_STRAY_FILES, "epic113-probe-clean.txt"):
+        strays = ("epc-43-twyford-close.txt", "epic113-probe-pending.txt", "live-proof-p9b.txt")
+        for name in (*strays, *seed.BASELINE_KEEP_FILES):
             self.store.docstore.put(seed.BASELINE_CASE, f"id-{name}", b"x", "text/plain")
             case["documents"].append({"id": f"id-{name}", "kind": "Other", "name": name})
         epc = next(d for d in self.seeded(seed.BASELINE_CASE) if d["kind"] == "EPC")
         epc["content_sha256"] = "outdated"
         result = seed.repair_baseline(self.store)
         names = [d["name"] for d in case["documents"]]
-        self.assertEqual(result["files_removed"], 3)
-        for name in seed.BASELINE_STRAY_FILES:
+        self.assertEqual(result["files_removed"], 4)
+        for name in strays:
             self.assertNotIn(name, names)
-        self.assertIn("epic113-probe-clean.txt", names)
+        for name in seed.BASELINE_KEEP_FILES:
+            self.assertIn(name, names)
         self.assertEqual(self.kinds(), ["EPC", "Survey"])
         self.assertNotIn(epc, case["documents"])
         self.assertEqual(seed.repair_baseline(self.store)["files_removed"], 0)

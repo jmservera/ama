@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import re
 import unittest
 from typing import Any
+from unittest import mock
 
-from zava_forward.core import ai_consumption, assistants
+from zava_forward.core import ai_consumption, assistants, diagnostic_logging
 
 TASK: dict[str, Any] = dict(
     capability="c", version="v", case_id="k", source_signature="s", snapshot={}
@@ -137,8 +139,23 @@ class RejectionLogging(unittest.TestCase):
         self.assertIn("capability=c reason=not-json", line)
         self.assertNotIn("SENTINEL", line)
         line, _ = self.reject('{"summary": "sk-SENTINEL0123456789"}')
-        self.assertIn("reason=Expected summary, findings and unknowns.", line)
+        self.assertIn("reason=expected-summary-findings-and-unknowns", line)
         self.assertNotIn("SENTINEL", line)
+
+    def test_every_rule_reason_survives_log_redaction(self) -> None:
+        for rule in assistants.REJECTION_RULES:
+            code = re.sub(r"[^a-z0-9]+", "-", rule.lower()).strip("-")
+            self.assertEqual(diagnostic_logging._safe_arg(code), code)
+
+    def test_unlisted_value_error_logs_a_fixed_code(self) -> None:
+        with mock.patch.object(
+            assistants, "validate_output", side_effect=ValueError("x sk-SENTINEL")
+        ):
+            result = dict(outcome="returned", source="ai", usage=None, text="{}")
+            with self.assertLogs(assistants.LOG, "WARNING") as logs:
+                assistants.shape_result(TASK, result, LIMITS)
+        self.assertIn("reason=value-error", logs.output[0])
+        self.assertNotIn("SENTINEL", logs.output[0])
 
 
 if __name__ == "__main__":
