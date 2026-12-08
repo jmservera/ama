@@ -317,6 +317,9 @@ function makeDoc(initialHash) {
     }
     vm.runInContext(src, context, { filename: name });
   }
+  if (!vm.runInContext("typeof specialistViewLink", context).includes("function")) {
+    context.specialistViewLink = () => null;
+  }
   await new Promise((resolve) => setTimeout(resolve, 0));
 
   const mockApi = async (path) => {
