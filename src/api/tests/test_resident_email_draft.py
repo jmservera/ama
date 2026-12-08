@@ -62,6 +62,7 @@ class GroundedDraftTests(unittest.TestCase):
         self.assertTrue(self.prompts)
         prompt = self.prompts[-1]
         self.assertIn("What the contractor or reviewer will need ready", prompt)
+        self.assertIn("none left out", prompt)
         resident = self.store.cases["ZF-1"]["resident"]
         for key in ("email", "phone"):
             if resident.get(key):

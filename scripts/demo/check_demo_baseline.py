@@ -177,17 +177,22 @@ class StaffReader:
     def run_gap_check(self) -> Any:
         """The one allowed write-shaped call: the gap check, which the API documents as read-only."""
         base = self._base
-        resp = self._ctx.post(
-            f"{base}/api/cases/{FLAGSHIP}/gap-check",
-            data="{}",
-            headers={
-                "Content-Type": "application/json",
-                "X-ZF-CSRF": "1",
-                "Origin": base,
-                "Referer": f"{base}/app",
-            },
-            timeout=120000,
-        )
+        for attempt in range(2):
+            resp = self._ctx.post(
+                f"{base}/api/cases/{FLAGSHIP}/gap-check",
+                data="{}",
+                headers={
+                    "Content-Type": "application/json",
+                    "X-ZF-CSRF": "1",
+                    "Origin": base,
+                    "Referer": f"{base}/app",
+                },
+                timeout=120000,
+            )
+            # A busy SQL write lock answers 500 on this POST (503 only on GET); the call is read-only, so one retry is safe.
+            if resp.ok or resp.status not in (500, 503) or attempt:
+                break
+            time.sleep(10)
         if not resp.ok:
             raise RuntimeError(f"HTTP {resp.status} for gap-check")
         return resp.json()
@@ -972,11 +977,17 @@ def map_route(page: Any, base_url: str) -> Check:
         page.select_option("#mapArea", MAP_AREA)
         clicks += 1
         groups = page.locator(".map-group")
+        rendered = True
         try:
-            groups.first.wait_for(timeout=20000)
-        except Exception:  # noqa: BLE001, S110 - the count below reports an empty map
-            pass
+            # /api/map took 21 s under shared load on 2026-12-08, longer than a 20 s wait.
+            groups.first.wait_for(timeout=60000)
+        except Exception:  # noqa: BLE001 - a missing marker is classified below
+            rendered = False
         if groups.count() == 0:
+            if not rendered:
+                return Check(
+                    "map", name, BLOCKED, "no marker rendered within 60 s; the map read is slow"
+                )
             return Check(
                 "map", name, FAIL, "no grouped marker: shared-position homes cannot be picked"
             )

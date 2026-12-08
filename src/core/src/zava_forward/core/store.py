@@ -2005,7 +2005,8 @@ class Store(
                 )
             if needs:
                 facts += (
-                    "\nWrite the email around the three lists below, in that order, and mention only "
+                    "\nWrite the email around the three lists below, in that order, with a short "
+                    "paragraph for each of the three and none left out, and mention only "
                     "items that appear in them.\n" + self._needs_text(needs)
                 )
             owner, who = c["owner"], c["resident"]["name"]

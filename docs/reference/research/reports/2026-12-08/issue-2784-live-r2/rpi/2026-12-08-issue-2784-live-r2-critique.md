@@ -1,0 +1,2 @@
+# Critique 2026-12-08 issue 2784 (executed once)
+Verdict: proceed. Plan: add one retry to run_gap_check on HTTP 500/503 only, plus a unit test. Considered and rejected: changing server.py to 503 on POST gap-check (src, full tier, retry-safety of POST not proven for ledger writes); warm-up before the case-page ask (hides cold latency the audience sees). Disposition: no conflicts with owner decisions; applied directly.
