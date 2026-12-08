@@ -10,10 +10,10 @@ CREATE TABLE resident_ai.budget (
   INSERT INTO resident_ai.budget (id, reserved_cents) VALUES (1, 0);
 END;
 GO
--- Expiry is data. Existing rows take the default, so the live ledger keeps its 2026-11-01 expiry.
+-- Expiry is data. The column is nullable because ledger tables refuse a NOT NULL column with a default;
+-- a NULL row keeps the original 2026-11-01 expiry.
 IF COL_LENGTH(N'resident_ai.budget', N'expires_at') IS NULL
-  ALTER TABLE resident_ai.budget ADD expires_at DATETIME2(7) NOT NULL
-    CONSTRAINT df_budget_expires_at DEFAULT '2026-11-01T00:00:00';
+  ALTER TABLE resident_ai.budget ADD expires_at DATETIME2(7) NULL;
 GO
 IF OBJECT_ID(N'resident_ai.attempt', N'U') IS NULL
 CREATE TABLE resident_ai.attempt (
@@ -34,7 +34,7 @@ BEGIN
   IF DATALENGTH(@resident) <> 64 OR @resident COLLATE Latin1_General_100_BIN2 LIKE '%[^a-f0-9]%'
     THROW 51000, 'Invalid accounting identity', 1;
   BEGIN TRANSACTION;
-  SELECT @spent = reserved_cents, @expires = expires_at FROM resident_ai.budget WITH (UPDLOCK, HOLDLOCK) WHERE id = 1;
+  SELECT @spent = reserved_cents, @expires = ISNULL(expires_at, '2026-11-01T00:00:00') FROM resident_ai.budget WITH (UPDLOCK, HOLDLOCK) WHERE id = 1;
   SET @now = SYSUTCDATETIME();
   SELECT @count = COUNT(*) FROM resident_ai.attempt
     WHERE resident = @resident AND reserved_at > DATEADD(HOUR, -1, @now);

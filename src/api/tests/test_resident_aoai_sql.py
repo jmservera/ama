@@ -154,8 +154,10 @@ class AccountingSqlTests(unittest.TestCase):
         self.assertIsNotNone(self.accounting.reserve(resident_key("one")))
         self.q("DELETE FROM resident_ai.budget")
         self.q("INSERT INTO resident_ai.budget (id, reserved_cents) VALUES (1,0)")
-        default = self.q("SELECT expires_at FROM resident_ai.budget")[0][0]
-        self.assertEqual((default.year, default.month, default.day), (2026, 11, 1))
+        self.assertIsNone(self.q("SELECT expires_at FROM resident_ai.budget")[0][0])
+        with self.assertRaises(Exception) as refused:
+            self.accounting.reserve(resident_key("one"))
+        self.assertEqual(refused.exception.args[0], "ledger_expired")
         self.q("UPDATE resident_ai.budget SET expires_at='2999-01-01T00:00:00'")
 
     def test_reapply_keeps_extended_expiry(self) -> None:
