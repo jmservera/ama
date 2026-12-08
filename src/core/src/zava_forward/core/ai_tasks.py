@@ -163,6 +163,22 @@ def resolve(label, sources):
     return norm(rest) in {norm(x) for x in sources[cid]}
 
 
+def expand_marker(marker, sources):
+    """Split a marker that joins several labels of one case with ";" into one marker per label.
+
+    The model often writes [[ZF-1: Days in stage: 372; Open safety issues: 1]]. Every part must be a real
+    label of that case; otherwise the marker is returned whole and stays unresolved."""
+    if resolve(marker, sources) or ";" not in marker:
+        return [marker]
+    prefixed = ": " in marker and marker.split(": ", 1)[0] in sources
+    cid, rest = marker.split(": ", 1) if prefixed else (None, marker)
+    parts = [p.strip() for p in rest.split(";") if p.strip()]
+    if len(parts) < 2 or (cid is None and len(sources) != 1):
+        return [marker]
+    labels = [f"{cid}: {p}" if prefixed else p for p in parts]
+    return labels if all(resolve(x, sources) for x in labels) else [marker]
+
+
 def analyse(text, sources, bullets=False):
     """Split model text into clean text, resolved citations, unresolved citations, dropped uncited bullets."""
     dropped = 0
@@ -176,7 +192,7 @@ def analyse(text, sources, bullets=False):
                     continue
             kept.append(line)
         text = "\n".join(kept)
-    marks = [m.strip() for m in CITE_RE.findall(text)]
+    marks = [x for m in CITE_RE.findall(text) for x in expand_marker(m.strip(), sources)]
     good = list(dict.fromkeys(m for m in marks if resolve(m, sources)))
     bad = list(dict.fromkeys(m for m in marks if not resolve(m, sources)))
     clean = CITE_RE.sub("", text)
