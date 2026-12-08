@@ -60,10 +60,8 @@ PROMPTS = {
 }
 CITATION_RULE = (
     "\nAfter each claim add its source in double square brackets, ",
-    "prefixed with the case id, for example [[CASE-ID: Stage: Survey booked]]. "
-    "Put one label in each pair of brackets and never join labels with semicolons.",
-    "for example [[Stage: Survey booked]]. "
-    "Put one label in each pair of brackets and never join labels with semicolons.",
+    "prefixed with the case id, for example [[CASE-ID: Stage: Survey booked]].",
+    "for example [[Stage: Survey booked]].",
 )
 
 
