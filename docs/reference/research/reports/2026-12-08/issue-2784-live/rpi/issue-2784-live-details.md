@@ -1,0 +1,1 @@
+Phase details: see plan. Edit scripts/demo/check_demo_baseline.py (check_law_answer) and scripts/demo/test_check_demo_baseline.py (LawAnswerTests). Docs: docs/reference/README.md index, docs/reference/log.md append.

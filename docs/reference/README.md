@@ -134,6 +134,8 @@ The [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset
 
 The [issue 2784 live proof](./research/2026-12-04-issue-2784-demo-check-live.md) records two live runs of `make demo-check` (one with `--with-model-call`), the real drift it reports, a per-criterion table and the gap-check fix for a document record with no stored bytes.
 
+The [issue 2784 re-proof of 8 December](./research/2026-12-08-issue-2784-live.md) records a live `make demo-check` run, the `liability-unknown` AI hold that fails the home-page Awaab's Law answers, the checker fix that names the hold and a per-criterion table (#2784).
+
 The [issue 2736 notice wording note](./research/2026-12-05-issue-2736-notice-wording.md) records the round 7 judge failures and the fix that stops the withheld notice inventing a reason when nothing was retrieved.
 
 The [issue 2896 chat reply wording note](./research/2026-12-05-issue-2896-chat-reply-wording.md) records the generic withheld wording, human routes and reference gap disclosure.
@@ -2897,6 +2899,8 @@ The [issue 2736 revision 0000315 note](./research/issue-2736-live-verify3-2026-1
 The [issue 2771 email draft note](./research/issue-2771-email-draft-2026-12-03.md) records the case-grounded Draft with AI on the Resident tab, the Send Email Outlook compose link (client-side, no auto-send), local Playwright proof, the live demo baseline and its per-criterion table.
 
 The [issue 2771 live verification note](./research/issue-2771-live-verify-2026-12-03.md) records the live Playwright check of Draft with AI and Send Email on revision 0000331, one chat round, App Insights spans and the staff grounding eval (2 of 6), with a per-criterion table.
+
+The [issue 2771 live re-proof note](./research/issue-2771-live-2026-12-07.md) records the live check on revision d646b8c2dd0 including the `to` key, the demo release gap for the `message` task and its fix, and a per-criterion table.
 
 The [issue 2741 live round 7 note](./research/issue-2741-live-r7-2026-12-04.md) records a live re-probe of the My Cases briefing on revision 0000332 (rules path; model dispatch held), two briefing fixes with tests and a per-criterion table.
 
