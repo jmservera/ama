@@ -10,6 +10,7 @@ budget decision.
 """
 
 import logging
+import time
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -24,6 +25,7 @@ PRICE_SOURCE = "https://azure.microsoft.com/pricing/details/azure-openai/"
 CALLS, TOKENS, AMOUNT = 1000000, 100000000000, "100000"  # hard limit per slot
 WARN_CALLS, WARN_TOKENS = 900000, 90000000000  # soft limit: the chat shows a warning
 SLOT = timedelta(minutes=15)  # an unsettled reservation holds the model only until its slot ends
+BOUNDARY_WAIT = 12.0  # seconds before a slot ends in which a call waits for the next slot
 TEMPERATURE = 0  # the evidence call the employee assistant uses
 # One employee question may consult up to three sub-agents (answer plus one repair each), and
 # the sub-agent runs one level below the general agent (issue #2737).
@@ -93,6 +95,20 @@ def _seed(
         return False
     current = now or datetime.now(UTC)
     moment = current.replace(minute=current.minute // 15 * 15, second=0, microsecond=0)
+    if now is None:
+        # A call reserved this close to the slot end would be held as authority-expiring, so it
+        # starts in the next slot instead.
+        ahead = (moment + SLOT - current).total_seconds()
+        if ahead <= BOUNDARY_WAIT:
+            log = logging.getLogger(__name__)
+            log.info(
+                "Demo meter waiting %.1f s for the next slot (bound %.1f s)", ahead, BOUNDARY_WAIT
+            )
+            began = time.monotonic()
+            time.sleep(ahead + 0.05)
+            log.info("Demo meter waited %.2f s", time.monotonic() - began)
+            current = datetime.now(UTC)
+            moment = current.replace(minute=current.minute // 15 * 15, second=0, microsecond=0)
     # One budget per slot: a settlement the ledger holds as liability-unknown (for example a
     # reservation orphaned by a restart) stops the model for the rest of that slot only. Authority
     # windows may not overlap, so each slot abuts the next.

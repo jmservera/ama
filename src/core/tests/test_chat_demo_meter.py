@@ -3,6 +3,7 @@ import unittest
 from datetime import UTC, datetime
 from types import SimpleNamespace
 from typing import Any
+from unittest import mock
 
 from zava_forward.core import ai_registry, chat_demo_meter
 
@@ -52,6 +53,29 @@ def store(ledger: FakeLedger | None) -> Any:
 
 
 class ChatDemoMeterTests(unittest.TestCase):
+    def test_a_call_near_the_slot_end_waits_and_is_seeded_in_the_next_slot(self) -> None:
+        ledger = FakeLedger()
+        near_end = datetime(2031, 5, 4, 12, 44, 55, tzinfo=UTC)
+        after = datetime(2031, 5, 4, 12, 45, 0, 100000, tzinfo=UTC)
+        with (
+            mock.patch.object(chat_demo_meter, "datetime") as clock,
+            mock.patch("time.sleep") as sleep,
+        ):
+            clock.now.side_effect = [near_end, after]
+            self.assertTrue(chat_demo_meter.ensure(store(ledger), 600, DEMO_ENV))
+        self.assertAlmostEqual(sleep.call_args.args[0], 5.05, places=2)
+        self.assertEqual(ledger.authorities[0]["start"], "2031-05-04T12:45:00+00:00")
+
+    def test_a_call_early_in_the_slot_does_not_wait(self) -> None:
+        ledger = FakeLedger()
+        with (
+            mock.patch.object(chat_demo_meter, "datetime") as clock,
+            mock.patch("time.sleep") as sleep,
+        ):
+            clock.now.return_value = datetime(2031, 5, 4, 12, 40, 30, tzinfo=UTC)
+            self.assertTrue(chat_demo_meter.ensure(store(ledger), 600, DEMO_ENV))
+        sleep.assert_not_called()
+
     def test_no_switch_records_nothing_and_clears_the_capability(self) -> None:
         ledger = FakeLedger()
         target = store(ledger)
