@@ -192,7 +192,7 @@ function assistantCasePanel(id, session) {
   }
   const routeHash = location.hash.split("?")[0];
   const controller = new AbortController();
-  const deadline = setTimeout(() => controller.abort(), 10000);
+  let deadline = setTimeout(() => controller.abort(), 10000);
   const current = () => panel.isConnected && location.hash.split("?")[0] === routeHash;
   const load = async () => {
     const recoverable = new Map(proposalReviewStates);
@@ -205,6 +205,8 @@ function assistantCasePanel(id, session) {
       const proposals = [...queue.proposals];
       let after = queue.next_after;
       while (after) {
+        clearTimeout(deadline);
+        deadline = setTimeout(() => controller.abort(), 10000);
         const more = await api(`/api/assistants/proposals?case_id=${encodeURIComponent(id)}&after=${encodeURIComponent(after)}`, undefined, controller.signal);
         proposals.push(...more.proposals);
         after = more.next_after;

@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-12-06
+ms.date: 2026-12-08
 ms.topic: overview
 ---
 
@@ -127,6 +127,10 @@ The [issue 2768 r5 note](./research/2026-12-04-issue-2768-live-r5.md) records th
 The [issue 2768 r10 note](./research/2026-12-04-issue-2768-live-r10.md) re-measures the live queue read-only on revision 0000347, adds a logged rejection reason for malformed model replies (not deployed) and gives a per-criterion table.
 
 The [issue 2768 r26 note](./research/2026-12-07-issue-2768-live-r26.md) is a 6,000-row live census on revision 0000370 with a desktop screenshot, an oversize-rescan guard, actionable-first page order and a per-criterion table (#2768).
+Its 8 December follow-up separates the case-panel paging timeout, exhausted
+1,000-call allowance and unconfigured public simulation on revision 0000374.
+It records the local timeout correction and the owner's 50,000-call,
+500,000,000-token renewal approval, which has not been applied.
 
 The [issue 2784 note](./research/issue-2784-live-2026-12-04.md) records the live demo baseline check (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the unproven items and a per-criterion table (#2784).
 

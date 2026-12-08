@@ -305,6 +305,84 @@ const api = async path => path === "/api/assistants"
         result = subprocess.run(["node", "-"], input=script, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_case_ai_tab_deadline_tracks_each_history_page(self) -> None:
+        script = (
+            DOM
+            + shipped_helpers()
+            + r"""
+Object.defineProperty(Node.prototype, "isConnected", {get() {return true;}});
+Object.defineProperty(Node.prototype, "childElementCount", {get() {return this.children.length;}});
+const restoreBoundFields = () => {}, caseView = async () => {};
+const me = {user: {email: "reviewer@example.test"}, services: {}};
+const location = {hash: "#/case/SYN"}, window = {};
+let now = 0, sequence = 0, mode, pageCalls;
+const timers = new Map(), signals = [];
+globalThis.setTimeout = (callback, ms) => {
+  const id = ++sequence;
+  timers.set(id, {at: now + ms, callback});
+  return id;
+};
+globalThis.clearTimeout = id => timers.delete(id);
+function advance(ms) {
+  now += ms;
+  for (const [id, timer] of timers) {
+    if (timer.at <= now) {timers.delete(id); timer.callback();}
+  }
+}
+const tick = () => new Promise(resolve => setImmediate(resolve));
+const api = async (path, body, signal) => {
+  signals.push(signal);
+  if (path === "/api/assistants") return {assistants: [], proactive: false};
+  const page = ++pageCalls;
+  if (mode === "stalled-initial" || (mode === "stalled-page" && page === 2)) {
+    return new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => reject(new Error("Aborted")), {once: true});
+    });
+  }
+  await Promise.resolve();
+  advance(6000);
+  if (signal.aborted) throw new Error("Aborted");
+  return {
+    proposals: [{id: "P" + page, revision: 1, case_id: "SYN", state: "ready",
+      capability: "assessment-preparation", provenance: [], attempts: 1, version: "1",
+      output: {summary: "S", findings: [], unknowns: []}}],
+    next_after: page < 3 ? "cursor-" + page : null
+  };
+};
+"""
+            + (WEB / "assistants.js").read_text()
+            + r"""
+(async () => {
+  for (mode of ["progress", "stalled-initial", "stalled-page"]) {
+    now = 0; pageCalls = 0; signals.length = 0;
+    const panel = assistantCasePanel("SYN", {pendingFields: new Map()});
+    await tick();
+    const status = panel.querySelector('[role="status"]');
+    if (mode === "progress") {
+      assert.equal(now, 18000, "all three history pages finish");
+      assert.match(status.textContent, /^Assistance available/);
+      assert.equal(panel.querySelectorAll("article").length, 3);
+      assert.equal(panel.dataset.waiting, "3", "count includes every page");
+      assert.equal(panel.dataset.countKnown, "1");
+    } else {
+      advance(9999); await tick();
+      assert.match(status.textContent, /^Loading assistance/, mode);
+      advance(1); await tick();
+      assert.match(status.textContent, /Assistance request timed out/, mode);
+      assert.equal(panel.dataset.countKnown, undefined, "partial history is not a full count");
+      assert.equal(signals.at(-1).aborted, true);
+    }
+    assert.equal(timers.size, 0, "deadline cleared after success or failure");
+  }
+  console.log("PASS");
+})().catch(error => {console.error(error); process.exitCode = 1;});
+"""
+        )
+        result = subprocess.run(
+            ["node", "-"], input=script, text=True, capture_output=True, timeout=30
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_api_preserves_outcome_before_http_status_classification(self) -> None:
         source = (WEB / "app.js").read_text()
         script = (

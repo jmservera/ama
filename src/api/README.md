@@ -2,7 +2,7 @@
 title: Zava Forward API and web workbench
 description: Staff features, configuration, local run, honest limits and container checks for the api project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-11-27
+ms.date: 2026-12-08
 ms.topic: reference
 ---
 
@@ -19,6 +19,18 @@ The welcome page embeds its favicon using the existing inline-media path,
 so anonymous visitors need no additional public asset permissions. Other
 pages use the existing release-versioned static assets. Authentication and
 resident host checks are unchanged.
+
+## Case assistance loading
+
+The case panel gives the initial registry/proposal reads and each subsequent
+history page a separate 10-second deadline. Completed pages renew the deadline,
+so a long history does not time out merely because its combined load exceeds
+10 seconds. A stalled request still shows the manual route. Counts and review
+controls appear only after all pages finish.
+
+This loading deadline is separate from task release admission, the shared
+durable allowance and the optional public simulation configuration. Renewing
+the browser deadline changes none of those controls.
 
 ## Map sensor loading
 

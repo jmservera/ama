@@ -16841,3 +16841,16 @@ the dated findings already recorded in this log.
 ## [2026-12-08] add | Issue 2784 demo check r2
 
 * Added [issue 2784 r2 note](./research/2026-12-08-issue-2784-live-r2.md) with its output folder: live runs after the AI hold cleared, a gap-check retry and a slow-map BLOCKED classification in the checker, and a per-criterion table.
+
+## [2026-12-08] query | Case assistance timeout and approved allowance renewal
+
+* Updated the [issue 2768 evidence](./research/2026-12-07-issue-2768-live-r26.md)
+  with signed-in case reads, the read-only stored allowance query and the
+  unconfigured simulation finding. The 1,000-call allowance is exhausted;
+  current task releases are in force, while old denied cards remain historical.
+* Recorded the browser deadline correction, 87 passing targeted tests, two
+  Chromium scenarios and the existing full browser harness failure.
+* Preserved the [owner-approved renewal](./research/reports/2026-12-08/case-assistance-timeout/renewal.json):
+  50,000 total calls, 500,000,000 total tokens, expiry 31 December 2027, usage
+  retained. It has not been applied; the SQL/control operation requires the
+  full tier and an atomic audit record. Updated the index.

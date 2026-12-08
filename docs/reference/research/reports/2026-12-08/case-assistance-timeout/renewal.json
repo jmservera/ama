@@ -1,0 +1,51 @@
+{
+  "schema": "owner-approved-demo-allowance-renewal/v1",
+  "status": "approved-not-applied",
+  "scope": {
+    "resource_group": "ama",
+    "application": "ca-cutover-test-demo-api",
+    "deployment_profile": "demo",
+    "database": "retrofit",
+    "table": "assistant_allowance",
+    "authority_reference": "r18-1288-demo-20261130",
+    "selection": "The existing row selected by Limits().pool; never all allowance rows."
+  },
+  "authorization": {
+    "date": "2026-12-08",
+    "source": "Repository owner's explicit decisions in the incident session",
+    "call_ceiling": "50,000 total calls; retain existing usage",
+    "token_ceiling": "500,000,000 (same allowance ratio as before)",
+    "expires": "2027-12-31T23:59:59Z",
+    "production_authority": false
+  },
+  "observed_before": {
+    "source": "Read-only SELECT through the running API container's existing SQL connection settings",
+    "calls": 1000,
+    "tokens": 10000000,
+    "expires": "2026-12-31T23:59:59Z",
+    "used_calls": 1000,
+    "reserved_tokens": 9046293,
+    "call_capacity_remaining": 0,
+    "token_capacity_remaining": 953707
+  },
+  "approved_after": {
+    "calls": 50000,
+    "tokens": 500000000,
+    "expires": "2027-12-31T23:59:59Z",
+    "used_calls": "Retain the value read under the transaction lock.",
+    "reserved_tokens": "Retain the value read under the transaction lock."
+  },
+  "execution_requirements": [
+    "Complete full-tier validation before the SQL/control change; focused UI checks alone do not authorize execution.",
+    "Re-read the current row and configuration; stop on unexpected ceilings, authority or profile.",
+    "Use the existing application SQL write lock and one atomic transaction.",
+    "Record the owner's authorization, before/after bounds and retained counters in the existing hash-chained audit ledger in the same transaction.",
+    "Do not reset or decrement consumption, rotate the authority to replenish usage, delete history or relax production admission.",
+    "Read back the committed row and audit record on a fresh connection.",
+    "Verify the signed-in registry and a fresh bounded synthetic request; do not treat historical failed cards as new success.",
+    "Leave public simulation, replica count, model settings and deployment unchanged."
+  ],
+  "applied_at": null,
+  "audit_reference": null,
+  "live_verification": "Not run; renewal has not been applied."
+}
