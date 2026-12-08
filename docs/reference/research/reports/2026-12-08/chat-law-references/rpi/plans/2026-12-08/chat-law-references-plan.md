@@ -8,6 +8,10 @@ ms.date: 2026-12-08
 
 ## Task Metadata
 
+Navigation copy: repository links are rebased for this location. The
+[unchanged original](chat-law-references-plan.original.txt) retains its original
+bytes and path context; the preservation manifest records both hashes.
+
 * Task ID and slug: `chat-law-references`
 * Date: 2026-12-08
 
@@ -81,13 +85,13 @@ Details:
   verification remain pending unless separately authorized.
 
 References:
-* [src/api/src/zava_forward/api/web/chat.js](../../../src/api/src/zava_forward/api/web/chat.js): employee adapter.
-* [src/api/src/zava_forward/api/web/law.html](../../../src/api/src/zava_forward/api/web/law.html): viewer destination.
-* [src/api/tests/test_chat_widget_focus.py](../../../src/api/tests/test_chat_widget_focus.py): Node harness.
-* [src/api/tests/test_assistant_panel_a11y_159.py](../../../src/api/tests/test_assistant_panel_a11y_159.py): Chromium harness.
-* [docs/prds/zava-forward-retrofit-programme-demonstrator.md](../../../docs/prds/zava-forward-retrofit-programme-demonstrator.md): SA-003/004/009 and AC-034; draft, not formal acceptance.
-* [docs/reference/research/ux/content-standard.md](../../../docs/reference/research/ux/content-standard.md): existing plain-language and unapproved-source limits.
-* [docs/brds/agentic-retrofit-programme-brd.md](../../../docs/brds/agentic-retrofit-programme-brd.md): NFR-008 as cited by the WCAG baseline; unsigned upstream context, no authority change.
+* [src/api/src/zava_forward/api/web/chat.js](../../../../../../../../../src/api/src/zava_forward/api/web/chat.js): employee adapter.
+* [src/api/src/zava_forward/api/web/law.html](../../../../../../../../../src/api/src/zava_forward/api/web/law.html): viewer destination.
+* [src/api/tests/test_chat_widget_focus.py](../../../../../../../../../src/api/tests/test_chat_widget_focus.py): Node harness.
+* [src/api/tests/test_assistant_panel_a11y_159.py](../../../../../../../../../src/api/tests/test_assistant_panel_a11y_159.py): Chromium harness.
+* [docs/prds/zava-forward-retrofit-programme-demonstrator.md](../../../../../../../../../docs/prds/zava-forward-retrofit-programme-demonstrator.md): SA-003/004/009 and AC-034; draft, not formal acceptance.
+* [docs/reference/research/ux/content-standard.md](../../../../../../../../../docs/reference/research/ux/content-standard.md): existing plain-language and unapproved-source limits.
+* [docs/brds/agentic-retrofit-programme-brd.md](../../../../../../../../../docs/brds/agentic-retrofit-programme-brd.md): NFR-008 as cited by the WCAG baseline; unsigned upstream context, no authority change.
 * [.copilot-tracking/research/2026-12-08/chat-law-references-research.md](../../research/2026-12-08/chat-law-references-research.md): F1-F3.
 
 Dependencies:

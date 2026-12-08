@@ -1,0 +1,32 @@
+{
+  "task_id": "chat-law-references-deploy",
+  "snapshot": "Before owner review of the documentation-only correction and deployment receipt; no new evidence commit yet.",
+  "context": "Byte-preserved Markdown originals are stored as literal text. They retain source-path context without presenting historical links as live navigation.",
+  "records": [
+    {
+      "source": ".copilot-tracking/plans/2026-12-08/chat-law-references-deploy-plan.md",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/plans/2026-12-08/chat-law-references-deploy-plan.original.txt",
+      "source_sha256": "20f5fe50f2049a65fb223afbe8e2981d483ea4574fa01631bf81122d6e918e53",
+      "stored_sha256": "20f5fe50f2049a65fb223afbe8e2981d483ea4574fa01631bf81122d6e918e53",
+      "bytes": 8053
+    },
+    {
+      "source": ".copilot-tracking/changes/2026-12-08/chat-law-references-deploy-changes.md",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/changes/2026-12-08/chat-law-references-deploy-changes.original.txt",
+      "source_sha256": "766e325e96f925ac613248d3d9d89ced7e85f6ce4394865013e54f678996a262",
+      "stored_sha256": "766e325e96f925ac613248d3d9d89ced7e85f6ce4394865013e54f678996a262",
+      "bytes": 5101
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-deploy-state.json",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-deploy-state.json",
+      "source_sha256": "7c183e2538ea8f33085bcd1871b22494ce2aef2c7bcf0dedf2a15acbbe76d76d",
+      "stored_sha256": "7c183e2538ea8f33085bcd1871b22494ce2aef2c7bcf0dedf2a15acbbe76d76d",
+      "bytes": 5037
+    }
+  ],
+  "deployment_receipt": {
+    "path": "docs/reference/research/reports/2026-12-08/chat-law-references/deployment.json",
+    "sha256": "a9f05e2ae27fd423e4d99a10dce42cd67c55ce7b4683114467c56ec09677b941"
+  }
+}

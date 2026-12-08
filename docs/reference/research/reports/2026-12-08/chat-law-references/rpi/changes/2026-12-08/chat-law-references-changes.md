@@ -8,6 +8,10 @@ ms.date: 2026-12-08
 
 ## Metadata
 
+Navigation copy: repository links are rebased for this location. The
+[unchanged original](chat-law-references-changes.original.txt) retains its
+original bytes and path context; the preservation manifest records both hashes.
+
 * Task ID: `chat-law-references`
 * Related plan: [.copilot-tracking/plans/2026-12-08/chat-law-references-plan.md](../../plans/2026-12-08/chat-law-references-plan.md)
 * Date: 2026-12-08
@@ -30,10 +34,10 @@ answer citations. Standard critique Complete/Pass; focused validation tier.
 
 * Related task: `P01-T01`.
 * Files:
-  * [src/api/src/zava_forward/api/web/chat.js](../../../src/api/src/zava_forward/api/web/chat.js)
-  * [src/api/tests/test_chat_widget_focus.py](../../../src/api/tests/test_chat_widget_focus.py)
-  * [src/api/tests/test_assistant_panel_a11y_159.py](../../../src/api/tests/test_assistant_panel_a11y_159.py)
-  * [src/api/README.md](../../../src/api/README.md)
+  * [src/api/src/zava_forward/api/web/chat.js](../../../../../../../../../src/api/src/zava_forward/api/web/chat.js)
+  * [src/api/tests/test_chat_widget_focus.py](../../../../../../../../../src/api/tests/test_chat_widget_focus.py)
+  * [src/api/tests/test_assistant_panel_a11y_159.py](../../../../../../../../../src/api/tests/test_assistant_panel_a11y_159.py)
+  * [src/api/README.md](../../../../../../../../../src/api/README.md)
 * Behavior: native button-styled navigation above the question box opens
   `/law.html` separately, retains the draft and conversation, and persists
   regardless of storage admission or reply citations. Specific saved-document

@@ -1,0 +1,115 @@
+{
+  "schema": "owner-authorized-demo-deployment-observation/v1",
+  "observed_at": "2026-12-08T23:09:18.702956+00:00",
+  "resource_group": "ama",
+  "application": "ca-cutover-test-demo-api",
+  "pull_request": "https://github.com/jmservera/ama/pull/2968",
+  "requested_source_commit": "175044d32dba17852b099e4f4b20b3ab1f023e4d",
+  "source_push": "Completed by this session with explicit owner authorization.",
+  "deployed_source_commit": "e87856ca8bb3a117f756a5fed425d8ab2a3ecf05",
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:5471fa58296b2cfbd458c7f2bbca84ae47369a3121c6070a5ed97283509d6b4b",
+  "rollout_origin": "Another concurrent session deployed a descendant while this session resolved a failed registry publication and archive links. This session did not update the app or overwrite the newer image.",
+  "revision": {
+    "name": "ca-cutover-test-demo-api--0000376",
+    "health": "Healthy",
+    "running": "Running",
+    "traffic_weight": 100,
+    "latest_equals_ready": true,
+    "replicas": [
+      {
+        "containers": [
+          {
+            "name": "api",
+            "ready": true,
+            "restartCount": 0
+          },
+          {
+            "name": "otel-collector",
+            "ready": true,
+            "restartCount": 0
+          },
+          {
+            "name": "http-auth",
+            "ready": true,
+            "restartCount": 0
+          }
+        ],
+        "name": "ca-cutover-test-demo-api--0000376-7467bf6fd9-pbq7k"
+      },
+      {
+        "containers": [
+          {
+            "name": "api",
+            "ready": true,
+            "restartCount": 0
+          },
+          {
+            "name": "otel-collector",
+            "ready": true,
+            "restartCount": 0
+          },
+          {
+            "name": "http-auth",
+            "ready": true,
+            "restartCount": 0
+          }
+        ],
+        "name": "ca-cutover-test-demo-api--0000376-7467bf6fd9-wlphm"
+      }
+    ]
+  },
+  "preserved_settings": {
+    "previous_revision": "ca-cutover-test-demo-api--0000375",
+    "template_equal_excluding_api_image_and_build_commit": true,
+    "normalized_template_sha256": "90c87eb987e7d8acd9bd2ffc4ffd61cd3cb2f7bfc9e36bff3c35e0a140594459",
+    "current_configuration_sha256": "44c2fbaed14449c3222f790b5d85e990ded9251d8740f2a99d939ad7cc99d731",
+    "current_identity_sha256": "979f2da617dc8ba2eaca3d9b7d84c09ee3811679c6a36851b81843402d3e5536",
+    "configuration_identity_historical_comparison": "Not independently established here; this session made no app writes."
+  },
+  "registry": {
+    "first_publication": "Failed before push: isolated Docker config selected rootful socket. The existing trap restored the window. Explicit rootless endpoint probe then passed. No retry or older image deployment after concurrent rollout was detected.",
+    "final_posture": {
+      "exportPolicy": {
+        "status": "disabled"
+      },
+      "networkRuleSet": {
+        "defaultAction": "Deny",
+        "ipRules": [],
+        "virtualNetworkRules": []
+      },
+      "publicNetworkAccess": "Disabled"
+    },
+    "isolated_credentials_removed": true
+  },
+  "validation": {
+    "packaged_image_175044d32": "Existing src/check-container.py passed Docker controls, negative probes, hardened and plain non-root startup. This local image was not deployed.",
+    "healthz": "HTTP 200; ok",
+    "served_chat_sha256": "1582e9d3ffc22db5f7c9bc85372ed079ddf6bb4983542b22e02a78d7acebd8a2",
+    "served_chat_http_status": 200,
+    "deployed_descendant_chat_matches_approved_source": true,
+    "live_control": "Open references visible before any answer; /law.html; target _blank; rel noopener noreferrer.",
+    "draft_preserved_after_activation": true,
+    "verification_draft_cleared": true,
+    "native_popup_live": "Integrated browser intercepted native new-tab activation; no managed popup handle. Native popup behavior passed the parent local Chromium regression, not established live.",
+    "authenticated_viewer": {
+      "heading": "Law store viewer",
+      "search_visible": true,
+      "legal_caveat_visible": true,
+      "sources": 16,
+      "gaps": 4,
+      "opened_source": "Awaab's Law Phase 1 guidance for social landlords",
+      "source_provisions": 61,
+      "opened_provision": "Introduction",
+      "provision_characters": 914
+    },
+    "model_questions_sent": 0
+  },
+  "gates": {
+    "full_gate": "Skipped under explicit current owner focused-demo-exception; not passed.",
+    "hosted_source_run_175044d32": "https://github.com/jmservera/ama/actions/runs/48180949373",
+    "hosted_status": "Failed archive-link test; other checks cancelled/passed. Link-only navigation correction passes the exact two-test guard in a clean tracked-tree candidate; correction not yet committed or remotely validated.",
+    "independent_exact_head_review": "Not established.",
+    "merge": "Not performed.",
+    "new_evidence_commit": "Paused for owner review."
+  }
+}

@@ -1,0 +1,101 @@
+---
+description: Exact-source demo rollout results and gate limits
+ms.date: 2026-12-08
+---
+
+# RPI Changes: Chat law references deployment
+
+## Status
+
+Implementation active for the full P02 deployment plan.
+The source push and packaged image validation completed. A concurrent rollout
+now serves the fix; live source and read-only viewer checks passed. Preservation,
+the archive-navigation correction and its owner-reviewed commit remain.
+
+## Completed Work
+
+### Approved source published
+
+The owner said "push it and deploy it". Commit `175044d32` was pushed to the
+existing branch and PR #2968, without merge. The owner then explicitly selected
+the focused demo exception after the full deployment gate warning.
+
+### P02-T01: Committed API image checked
+
+Built an isolated `git archive` of commit
+`175044d32dba17852b099e4f4b20b3ab1f023e4d` using the existing API Dockerfile.
+The existing packaged checker passed Docker controls, negative probes and
+both hardened/plain non-root startup paths. The packaged chat SHA-256 is
+`1582e9d3ffc22db5f7c9bc85372ed079ddf6bb4983542b22e02a78d7acebd8a2`;
+the build marker equals that full source commit.
+Image tag: `crcutovertestrzsrg.azurecr.io/zava-forward-api:chat-references-175044d32`.
+
+### P02-T02: Newer shared rollout verified
+
+The concurrent revision `0000376` is Healthy/Running, has two ready replicas and
+100 percent traffic, and identifies descendant
+`e87856ca8bb3a117f756a5fed425d8ab2a3ecf05`. Its immutable API image is
+`sha256:5471fa58296b2cfbd458c7f2bbca84ae47369a3121c6070a5ed97283509d6b4b`.
+The templates of `0000375` and `0000376` are identical after excluding only
+the API image and build marker. No app write or older-image overwrite was
+performed here. Current registry public access is Disabled, default Deny,
+no rules, exports disabled. Historical configuration/identity comparison is
+not independently established by this session.
+
+## Validation
+
+* Parent focused suite: 81 tests passed, including three Chromium tests.
+* Exact-head hosted CI: core shard 3/3 failed and several dependent shards were
+  cancelled. Investigating before rollout; no passing aggregate claimed.
+* Full local gate: skipped under the current explicit owner exception.
+* Packaged container checks: passed for the local parent-source image.
+  Live source and viewer checks: passed with the native-popup limitation below.
+* Initial registry publication failed: isolated Docker credentials selected the
+  default rootful socket instead of this machine's rootless context. The helper
+  closed its window; fresh Azure readback confirmed Disabled/Deny, no rules
+  and exports disabled. No image was deployed. Set the observed rootless
+  endpoint explicitly for the isolated credentials before retrying.
+* The rootless endpoint probe passed. Before retrying, Azure showed another
+  session rolling out revision `0000376`. It became Healthy/Running with
+  100 percent traffic and a build marker of descendant `e87856ca8`.
+  This session made no app update and did not publish its older image.
+* Live `/healthz`: HTTP 200, `ok`. Authenticated served chat SHA-256 equals the
+  checked source. The chat visibly has the new link before any answer.
+* The integrated browser did not expose a popup event for native `_blank`
+  activation. The original chat and synthetic unsent draft remained.
+  A same-context authenticated viewer check loaded 16 sources and 4 gaps;
+  the Awaab's Law Phase 1 source opened 61 provisions and its Introduction
+  displayed 914 characters. The legal caveat remained. No model question was
+  sent; the verification draft was cleared.
+* Hosted failure diagnosed: 11 broken links in archived plan/changes copies,
+  introduced by their changed directory depth. Two exact original text copies
+  preserve both original hashes; labelled Markdown navigation derivatives
+  correct the links without regrading any finding. The exact two-test link
+  guard passes in a clean tracked-tree candidate. A whole working-copy run
+  found unrelated ignored scratch `c.md`; it is untouched and not CI evidence.
+
+## Plan Updates
+
+* New child scope is the bounded deployment; the parent's reviewed application
+  implementation remains unchanged. Child critique and Review are skipped by
+  session defaults, not described as passing.
+* Concurrent deployment changed operational choreography only: verify descendant
+  `e87856ca8` rather than regress its separate simulation-panel change. The
+  immutable image and unchanged chat hash support the same requested outcome.
+* Correcting this session's archive-navigation defect is required for hosted
+  CI; no guard or application source is changed by that correction.
+
+## Business Alignment
+
+* None; no business or legal requirement changes.
+
+## Blockers and Remaining Work
+
+* P02-T03 remains: preserve evidence and obtain review before committing it.
+* Honor the owner's pause before any new evidence commit.
+* Pause before committing the archive-navigation correction and deployment
+  evidence. Hosted CI must run again; do not claim the failed/cancelled runs pass.
+
+## Follow-Up Items
+
+* No broader law-retrieval changes.

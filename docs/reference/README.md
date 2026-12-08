@@ -88,6 +88,12 @@ including replies without a cited provision. All 81 focused tests pass.
 The [preservation manifest](./research/reports/2026-12-08/chat-law-references/evidence-manifest.json)
 maps byte-preserved originals and their original path context. Independent
 exact-head review, hosted CI and deployment are not established by this note.
+Labelled navigation copies of the plan and changes rebase repository links;
+their unchanged originals and both sets of hashes remain in the manifest.
+The [deployment observation](./research/reports/2026-12-08/chat-law-references/deployment.json)
+confirms the button's source on healthy revision `0000376` and a live read of
+the law viewer. A concurrent rollout included the fix; it was not overwritten
+with this session's older image. Native popup capture remains a live-test limit.
 
 The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
 puts the deck in speaking order for a 40-minute interview: pages 1 to 30 are the

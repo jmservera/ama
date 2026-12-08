@@ -16914,6 +16914,33 @@ the dated findings already recorded in this log.
   formatting, API mypy and whitespace checks pass. This is a focused-tier UI
   change, not a deployment, hosted CI result or independent exact-head review.
 
+## [2026-12-08] correction | Chat-reference archive navigation
+
+* Hosted CI found 11 unresolved links in the first published plan and changes
+  copies. Their destinations still used the original tracking-folder depth.
+  The application and regression tests were not the failing boundary.
+* Preserved those two originals unchanged as text, with the same hashes.
+  Labelled Markdown navigation copies rebase only repository destinations;
+  the [manifest](./research/reports/2026-12-08/chat-law-references/evidence-manifest.json)
+  records both forms without altering findings or validation history.
+
+## [2026-12-08] query | Live chat-reference rollout verified
+
+* Pushed the approved source commit `175044d32` to PR #2968. The owner explicitly
+  extended the focused demo exception; no full gate pass is claimed.
+* The first image publication failed on an isolated Docker context mismatch.
+  Its registry window was restored. Before retrying, a concurrent session
+  deployed descendant `e87856ca8` as healthy revision `0000376`. This session
+  verified it instead of overwriting newer work with its older image.
+* The [deployment observation](./research/reports/2026-12-08/chat-law-references/deployment.json)
+  records 100 percent traffic, two ready replicas, unchanged revision settings
+  outside API image/build marker, matching served chat bytes and the visible
+  link. The authenticated law viewer showed 16 sources and 4 gaps; a stored
+  Awaab's Law Phase 1 provision opened. Draft retention was checked without a
+  model question. Integrated-browser native popup capture was unavailable.
+* The exact two-test link guard passes in a clean tracked-tree candidate.
+  The earlier hosted failure remains recorded; a new hosted pass is pending.
+
 ## [2026-12-08] update | Disabled simulation card hidden on ACA
 
 * The [follow-up deployment record](./research/reports/2026-12-08/case-assistance-timeout/simulation-visibility-deployment.json)

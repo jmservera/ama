@@ -9,7 +9,7 @@
     "src/api/tests/test_chat_widget_focus.py": "100f4c87c5b74af47ee1f4854e355696a118a4c2bb9552aa61c6df44fb4af462",
     "src/api/tests/test_assistant_panel_a11y_159.py": "6db77f020737c1601a0c360200f17757a373d8b6e64375af568e5e18f5712790"
   },
-  "record_context": "Byte-preserved originals. Relative links retain their source-path context; use the source/stored mapping to locate archived records.",
+  "record_context": "Original records are byte-preserved at each stored path. The two labelled Markdown navigation derivatives rebase links; their unchanged originals use .original.txt so historical link syntax is read as evidence, not live navigation.",
   "validation": {
     "tier": "focused",
     "focused_tests": 81,
@@ -29,7 +29,7 @@
     },
     {
       "source": ".copilot-tracking/plans/2026-12-08/chat-law-references-plan.md",
-      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/plans/2026-12-08/chat-law-references-plan.md",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/plans/2026-12-08/chat-law-references-plan.original.txt",
       "source_sha256": "8d5d324fbdc0c7b32bd46e9b8f9311d0f8c9892941ecb9c2c69780271bd3f2a0",
       "stored_sha256": "8d5d324fbdc0c7b32bd46e9b8f9311d0f8c9892941ecb9c2c69780271bd3f2a0",
       "bytes": 7492
@@ -43,7 +43,7 @@
     },
     {
       "source": ".copilot-tracking/changes/2026-12-08/chat-law-references-changes.md",
-      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/changes/2026-12-08/chat-law-references-changes.md",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/changes/2026-12-08/chat-law-references-changes.original.txt",
       "source_sha256": "220f6d37e9769c8392faeb163ddd3f672e0a1555e29944cd585e34dc72bfddbc",
       "stored_sha256": "220f6d37e9769c8392faeb163ddd3f672e0a1555e29944cd585e34dc72bfddbc",
       "bytes": 4784
@@ -62,5 +62,25 @@
       "stored_sha256": "79f5b4230a77472afab04e02c6c8274032ce17fae8db092a609e7e2dc2181a44",
       "bytes": 3594
     }
-  ]
+  ],
+  "navigation_copies": [
+    {
+      "path": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/plans/2026-12-08/chat-law-references-plan.md",
+      "sha256": "a024821ed23da027db99f7528d524c2d1eb0257f31c766c253a94fb6bf5cc7e4",
+      "original": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/plans/2026-12-08/chat-law-references-plan.original.txt",
+      "transformation": "Label as navigation copy and rebase repository-relative link destinations only; preserve findings, outcomes and validation history."
+    },
+    {
+      "path": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/changes/2026-12-08/chat-law-references-changes.md",
+      "sha256": "b7a38c9345ce4d74972d0c721317e2f622a08dbb5bde23efe1efa8c3456fdbbb",
+      "original": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/changes/2026-12-08/chat-law-references-changes.original.txt",
+      "transformation": "Label as navigation copy and rebase repository-relative link destinations only; preserve findings, outcomes and validation history."
+    }
+  ],
+  "publication_correction": {
+    "hosted_run": "https://github.com/jmservera/ama/actions/runs/48180949373",
+    "failed_test": "test_live_docs_have_no_unresolved_relative_links",
+    "cause": "11 repository-relative links retained their former tracking depth in the first published plan/changes copies.",
+    "source_runtime_changed": false
+  }
 }
