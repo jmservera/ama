@@ -134,6 +134,8 @@ The [issue 2783 live proof](./research/2026-12-04-issue-2783-demo-baseline-reset
 
 The [issue 2784 live proof](./research/2026-12-04-issue-2784-demo-check-live.md) records two live runs of `make demo-check` (one with `--with-model-call`), the real drift it reports, a per-criterion table and the gap-check fix for a document record with no stored bytes.
 
+The [issue 2784 re-proof of 8 December](./research/2026-12-08-issue-2784-live.md) records a live `make demo-check` run, the `liability-unknown` AI hold that fails the home-page Awaab's Law answers, the checker fix that names the hold and a per-criterion table (#2784).
+
 The [issue 2736 notice wording note](./research/2026-12-05-issue-2736-notice-wording.md) records the round 7 judge failures and the fix that stops the withheld notice inventing a reason when nothing was retrieved.
 
 The [issue 2896 chat reply wording note](./research/2026-12-05-issue-2896-chat-reply-wording.md) records the generic withheld wording, human routes and reference gap disclosure.

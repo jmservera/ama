@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import time
@@ -594,6 +595,10 @@ def check_law_answer(entry: str, run: int, answer: dict[str, Any], seconds: floa
     problems = []
     if consumption.get("model_calls") != 1:
         problems.append(f"model calls {consumption.get('model_calls')} (want 1)")
+        outcome = str(consumption.get("provider_outcome") or "")
+        hold = re.search(r"Hold reason: ([a-z-]+)\.", str(answer.get("reply") or ""))
+        if outcome and outcome != "returned":
+            problems.append(f"provider {outcome}" + (f", hold {hold.group(1)}" if hold else ""))
     if answer.get("kind") != "answer" or answer.get("answer_origin") != "generative_model":
         problems.append(
             f"kind {answer.get('kind')}, origin {answer.get('answer_origin')} "

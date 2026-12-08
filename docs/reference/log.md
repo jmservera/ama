@@ -16818,3 +16818,7 @@ the dated findings already recorded in this log.
 ## [2026-12-07] update | Issue 2771 live re-proof
 
 * Added [issue-2771-live-2026-12-07.md](./research/issue-2771-live-2026-12-07.md): live re-proof of Draft with AI and Send Email on revision d646b8c2dd0 including the `to` key, the demo release gap for the `message` task and its fix in `demo_release.TASKS`, and a per-criterion table. Updated the row in [issue-2701-demo-bypassed-gates.md](./research/issue-2701-demo-bypassed-gates.md).
+
+## [2026-12-08] add | Issue 2784 demo check re-proof
+
+* Added [issue 2784 re-proof](./research/2026-12-08-issue-2784-live.md) with its evidence folder: a live `make demo-check` run, the AI ledger hold that fails the home-page Awaab's Law answers, a checker fix that reports the hold, and a per-criterion table. Updated the index.

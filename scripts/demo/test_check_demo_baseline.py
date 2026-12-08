@@ -537,6 +537,21 @@ class LawAnswerTests(unittest.TestCase):
                 self.assertEqual(check.status, cdb.FAIL)
                 self.assertIn(expect.split()[0], check.detail)
 
+    def test_spend_held_fallback_names_the_hold(self) -> None:
+        held = dict(
+            self.GOOD,
+            answer_origin="decision_rule",
+            reply="The stored provisions state these timescales. Hold reason: liability-unknown.",
+            consumption={
+                "model_calls": 0,
+                "thread_id": "CT-1",
+                "provider_outcome": "spend-held",
+            },
+        )
+        check = cdb.check_law_answer("home page", 1, held, 5)
+        self.assertEqual(check.status, cdb.FAIL)
+        self.assertIn("provider spend-held, hold liability-unknown", check.detail)
+
     def test_runs_cover_both_entries_three_times_and_block_on_error(self) -> None:
         asked: list[str] = []
 
