@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-08T05:03:08+00:00",
-  "commit": "298563a7bfd3101d627168153d074cc96c35e1b8",
+  "scored_at": "2026-12-08T09:55:57+00:00",
+  "commit": "5e33b6232646c0ba8b9c41c0006372e3aec4067e",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47990165824",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/48032876621",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "ec7eb2e6b6e360a609ad3d1f8eefb186783ba49d32f51da0f3a2ba8f38653ae1",
+    "solution-code": "848cf5d3bb5ead580f7d20ab0f73620816dc91767b5820db185a9445b2a71cc0",
     "infrastructure": "a2daea4fe202dd39731b2d6ce789c99311dfe1d6d0c6867d5cf421952886fd08",
     "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
     "pitch": "2f72240722923b0e6915ca7079c9cf42a5137cf3af82b7c85b3b6ede44424c36",
@@ -51,17 +51,17 @@
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/demo_release.py:20",
-        "src/core/tests/test_demo_release.py:48-53"
+        "src/core/src/zava_forward/core/chat_demo_meter.py:95-109",
+        "src/core/tests/test_chat_demo_meter.py:56-78"
       ],
-      "rationale": "Adds the registered message task to the demo release set with a new test proving live admission and recording; completes a prior gap. Ceiling (5) unchanged."
+      "rationale": "Diff fixes a boundary gap in the demo chat meter (slot-expiry wait) with two new tests proving both the wait and no-wait paths; narrow, well-covered fix. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/demo_release.py:20"
+        "src/core/src/zava_forward/core/chat_demo_meter.py:28,95-109"
       ],
-      "rationale": "Diff only adds a task entry to a bounded demo set; no change to observability, reliability, performance or cost paths. Ceiling (5) unchanged."
+      "rationale": "Adds a bounded wait and structured log lines around a reliability edge case (slot-boundary expiry) in the demo meter; no metrics/cost model change. Ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
@@ -119,9 +119,9 @@
     "B6": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/demo_release.py:20"
+        "src/core/src/zava_forward/core/chat_demo_meter.py:20"
       ],
-      "rationale": "Deck content remains unchanged by this diff, which only extends the demo_release.TASKS tuple and its tests. Ceiling (5) unchanged."
+      "rationale": "Deck/documentation content unaffected by this diff, which only extends the demo chat meter module and its tests. Ceiling (5) unchanged."
     },
     "B7": {
       "score": 5,
