@@ -154,9 +154,14 @@ const employeeChat = (() => {
     };
     select.append(ui.node("option", "General work help", { value: "general" }));
     input.setAttribute("aria-describedby", "employee-chat-entry-warning employee-chat-error employee-chat-keys");
-    ui.beforeInput.append(ui.node("small",
-      "Do not enter personal or sensitive resident information. Chat cannot approve or change records.",
-      { id: "employee-chat-entry-warning", class: "chat-widget-meta" }));
+    ui.beforeInput.append(
+      ui.node("a", "Open references", {
+        href: "/law.html", target: "_blank", rel: "noopener noreferrer", class: "btn alt",
+        "aria-label": "Open references (opens new tab)",
+      }),
+      ui.node("small",
+        "Do not enter personal or sensitive resident information. Chat cannot approve or change records.",
+        { id: "employee-chat-entry-warning", class: "chat-widget-meta" }));
     input.addEventListener("input", () => {
       if (input.value) {
         input.dataset.caseDirty = "true";

@@ -111,6 +111,61 @@ class ChatWidgetFocusTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_reference_navigation_does_not_depend_on_storage_or_reply_sources(self) -> None:
+        self.run_node(
+            r"""
+(async () => {
+  for (const stored of [true, false]) {
+    const h = harness();
+    h.employee.install();
+    const opening = h.launcher.onclick();
+    h.resolve("/api/chat/skills", {skills: []});
+    h.resolve("/api/chat/status", {warning: "Synthetic only.",
+      retention: "Local.", storage_approved: stored});
+    await turn();
+    await opening;
+    const ui = h.nodes();
+    const findLinks = el => [
+      ...(el.tag === "a" && el.attrs.href === "/law.html" ? [el] : []),
+      ...(el.children || []).flatMap(findLinks)
+    ];
+    function checkLink() {
+      const links = findLinks(ui.root);
+      assert.equal(links.length, 1, "One persistent reference control");
+      const link = links[0];
+      assert.equal(link.textContent, "Open references");
+      assert.equal(link.attrs.target, "_blank");
+      assert.equal(link.attrs.rel, "noopener noreferrer");
+      assert.match(link.attrs["aria-label"], /opens new tab/);
+      assert.equal(ui.log.contains(link), false, "Not hidden inside reply sources");
+      assert.equal(link.hidden, false);
+      return link;
+    }
+    const link = checkLink();
+    for (const citations of [[], [{id: "reference/status", text: "Reference-only.",
+        source_kind: "regulatory-reference"}], [{id: "ZF-1/stage", text: "Waiting"}]]) {
+      ui.input.value = "Question";
+      const sent = ui.form.onsubmit({preventDefault() {}});
+      await turn();
+      if (stored && h.pendingPaths().includes("/api/chat/threads")) {
+        h.resolve("/api/chat/threads", {id: "t1"});
+        await turn();
+      }
+      const path = stored ? "/api/chat/threads/t1/ask" : "/api/chat/unstored-ask";
+      h.resolve(path, {reply: "Check sources.", skill: "general", kind: "answer", citations});
+      await sent;
+      assert.equal(checkLink(), link);
+    }
+    ui.input.value = "Retained draft";
+    link.focus();
+    assert.equal(ui.root.hidden, false);
+    assert.equal(ui.input.value, "Retained draft");
+    h.employee.reset();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
+"""
+        )
+
     def test_delayed_reply_preserves_current_follow_intent_across_layout_changes(self) -> None:
         self.run_node(
             r"""

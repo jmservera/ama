@@ -57,6 +57,17 @@ The synthetic keyboard regression is
 It checks the notes in populated and empty states, including failed requests,
 and verifies that refresh preserves the chosen mode.
 
+## Employee chat references
+
+"Open references" stays visible above the question box, including before the
+first reply and when a reply has no cited provision. It opens the read-only
+law store viewer in a new tab, leaving the conversation and draft in place.
+Stored source status, search and provision text remain in that viewer.
+
+A reply's "Read saved document" control still opens its specific versioned
+provision. A reference availability notice is not a provision and does not
+create a document link. Neither route verifies current legal applicability.
+
 ## Opt-in operational tracing
 
 `ZF_OTEL_EXPORTER=otlp` explicitly initializes the content-free pipeline in API

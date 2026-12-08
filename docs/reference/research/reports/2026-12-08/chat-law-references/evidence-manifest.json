@@ -1,0 +1,66 @@
+{
+  "task_id": "chat-law-references",
+  "date": "2026-12-08",
+  "source_base": "1ee1b79ce7e92c325a4b06f27c2777244da27b42",
+  "implementation_patch_sha256": "785e5dc15fcde672351431a3852fddad39194e60e9a596511a3860ba4110b2b6",
+  "implementation_files": {
+    "src/api/README.md": "ebd338844385b95b2acc066af1b7d031c7778929fa62a13459b1006442757bcf",
+    "src/api/src/zava_forward/api/web/chat.js": "1582e9d3ffc22db5f7c9bc85372ed079ddf6bb4983542b22e02a78d7acebd8a2",
+    "src/api/tests/test_chat_widget_focus.py": "100f4c87c5b74af47ee1f4854e355696a118a4c2bb9552aa61c6df44fb4af462",
+    "src/api/tests/test_assistant_panel_a11y_159.py": "6db77f020737c1601a0c360200f17757a373d8b6e64375af568e5e18f5712790"
+  },
+  "record_context": "Byte-preserved originals. Relative links retain their source-path context; use the source/stored mapping to locate archived records.",
+  "validation": {
+    "tier": "focused",
+    "focused_tests": 81,
+    "browser_tests": 3,
+    "local_review": "Complete/Conformant",
+    "independent_exact_head_review": "not established",
+    "hosted_ci": "not run",
+    "deployment": "not performed"
+  },
+  "records": [
+    {
+      "source": ".copilot-tracking/research/2026-12-08/chat-law-references-research.md",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/research/2026-12-08/chat-law-references-research.md",
+      "source_sha256": "d81a70d28bdf81c4aa5f51259834a2d754d947a74d328cf66e59d7065bcd3e23",
+      "stored_sha256": "d81a70d28bdf81c4aa5f51259834a2d754d947a74d328cf66e59d7065bcd3e23",
+      "bytes": 8973
+    },
+    {
+      "source": ".copilot-tracking/plans/2026-12-08/chat-law-references-plan.md",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/plans/2026-12-08/chat-law-references-plan.md",
+      "source_sha256": "8d5d324fbdc0c7b32bd46e9b8f9311d0f8c9892941ecb9c2c69780271bd3f2a0",
+      "stored_sha256": "8d5d324fbdc0c7b32bd46e9b8f9311d0f8c9892941ecb9c2c69780271bd3f2a0",
+      "bytes": 7492
+    },
+    {
+      "source": ".copilot-tracking/reviews/plans/2026-12-08/chat-law-references-plan-critique.md",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/reviews/plans/2026-12-08/chat-law-references-plan-critique.md",
+      "source_sha256": "346187280c3cd6afb125d63daef604520cd3c97e0c3e96a0dcd142be28957367",
+      "stored_sha256": "346187280c3cd6afb125d63daef604520cd3c97e0c3e96a0dcd142be28957367",
+      "bytes": 2509
+    },
+    {
+      "source": ".copilot-tracking/changes/2026-12-08/chat-law-references-changes.md",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/changes/2026-12-08/chat-law-references-changes.md",
+      "source_sha256": "220f6d37e9769c8392faeb163ddd3f672e0a1555e29944cd585e34dc72bfddbc",
+      "stored_sha256": "220f6d37e9769c8392faeb163ddd3f672e0a1555e29944cd585e34dc72bfddbc",
+      "bytes": 4784
+    },
+    {
+      "source": ".copilot-tracking/reviews/logs/2026-12-08/chat-law-references-review.md",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/reviews/logs/2026-12-08/chat-law-references-review.md",
+      "source_sha256": "3581667ebe0e160e065f2385bd95b77c05e6845158178def66c6d40061a8f725",
+      "stored_sha256": "3581667ebe0e160e065f2385bd95b77c05e6845158178def66c6d40061a8f725",
+      "bytes": 6734
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-state.json",
+      "stored": "docs/reference/research/reports/2026-12-08/chat-law-references/rpi/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-state.json",
+      "source_sha256": "79f5b4230a77472afab04e02c6c8274032ce17fae8db092a609e7e2dc2181a44",
+      "stored_sha256": "79f5b4230a77472afab04e02c6c8274032ce17fae8db092a609e7e2dc2181a44",
+      "bytes": 3594
+    }
+  ]
+}

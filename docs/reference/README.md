@@ -82,6 +82,13 @@ unperformed live smoke are explicit.
 The pilot covers Employee advisory lenses only;
 specialist-worker quality and broader acceptance remain unmeasured.
 
+The [8 December chat-reference review](./research/reports/2026-12-08/chat-law-references/rpi/reviews/logs/2026-12-08/chat-law-references-review.md)
+records persistent "Open references" navigation to the existing law viewer,
+including replies without a cited provision. All 81 focused tests pass.
+The [preservation manifest](./research/reports/2026-12-08/chat-law-references/evidence-manifest.json)
+maps byte-preserved originals and their original path context. Independent
+exact-head review, hosted CI and deployment are not established by this note.
+
 The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
 puts the deck in speaking order for a 40-minute interview: pages 1 to 30 are the
 pitch (context and stakes, options to recommendation, demo, risks, cost and

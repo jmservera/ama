@@ -16889,3 +16889,18 @@ the dated findings already recorded in this log.
   from the deployed timeout fix and the unconfigured public simulation.
 * PR #2968 is open, not merged. The full gate remains stopped at the owner's
   direction; independent exact-head review is not established.
+
+## [2026-12-08] query | Persistent employee-chat law references
+
+* Added persistent "Open references" navigation to the existing read-only
+  law viewer, independent of reply citations and chat storage. It opens a new
+  tab without clearing the conversation or draft. Specific cited-document
+  controls and legal-applicability notices are unchanged.
+* Preserved the [original RPI review](./research/reports/2026-12-08/chat-law-references/rpi/reviews/logs/2026-12-08/chat-law-references-review.md),
+  research, plan, critique, changes and state with a
+  [source-to-copy hash manifest](./research/reports/2026-12-08/chat-law-references/evidence-manifest.json).
+  Earlier test failures and the owner's pre-commit pause and approval remain
+  recorded. Updated the index and API README.
+* All 81 focused tests pass, including three Chromium tests. Syntax, ruff,
+  formatting, API mypy and whitespace checks pass. This is a focused-tier UI
+  change, not a deployment, hosted CI result or independent exact-head review.

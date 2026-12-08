@@ -1524,6 +1524,98 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             )
             self.assertEqual(errors, [])
 
+    def test_browser_reference_navigation_preserves_chat_and_draft(self) -> None:
+        with self._open_authenticated_page() as (page, errors):
+            source: dict[str, Any] = {
+                "id": "synthetic-reference",
+                "title": "Synthetic law-store reference",
+                "status": "reference-only",
+                "completeness": "full",
+                "effective": None,
+                "retrieved": "2026-12-08",
+                "version": 1,
+                "owner": "Synthetic reference owner",
+                "content_hash": "synthetic",
+                "caveats": [],
+            }
+            provision_id = "synthetic-reference@v1#0001"
+            page.context.route(
+                "**/api/law/sources",
+                lambda route: route.fulfill(json={"sources": [source], "gaps": []}),
+            )
+            page.context.route(
+                "**/api/law/sources/synthetic-reference",
+                lambda route: route.fulfill(
+                    json={
+                        "source": source,
+                        "versions": [source],
+                        "provisions": [{"id": provision_id, "heading_path": "Synthetic section"}],
+                    }
+                ),
+            )
+            page.context.route(
+                "**/api/law/provisions/*",
+                lambda route: route.fulfill(
+                    json={
+                        **source,
+                        "id": provision_id,
+                        "heading_path": "Synthetic section",
+                        "text": "Synthetic stored reference text, not law.",
+                    }
+                ),
+            )
+            page.locator("#employee-chat-launcher").click()
+            panel = page.locator("#employee-chat")
+            question = page.locator("#employee-chat-question")
+            question.wait_for(state="visible")
+            page.wait_for_function(
+                "() => document.querySelector('#employee-chat form')"
+                "?.getAttribute('aria-busy') === 'false'"
+            )
+            question.fill("Keep this draft while I read the references.")
+            link = panel.get_by_role("link", name="Open references (opens new tab)")
+            self.assertEqual(panel.locator('[role="log"] article').count(), 0)
+            for width, height in ((1280, 900), (390, 844)):
+                page.set_viewport_size({"width": width, "height": height})
+                self.assertTrue(link.is_visible())
+                box = link.bounding_box()
+                self.assertIsNotNone(box)
+                assert box is not None
+                self.assertGreaterEqual(box["x"], 0)
+                self.assertLessEqual(box["x"] + box["width"], width)
+                self.assertGreaterEqual(box["y"], 0)
+                self.assertLessEqual(box["y"] + box["height"], height)
+                self.assertGreaterEqual(box["height"], 24)
+            question.focus()
+            question.press("Shift+Tab")
+            self.assertTrue(link.evaluate("node => node === document.activeElement"))
+            self.assertNotEqual(
+                link.evaluate("node => getComputedStyle(node).outlineStyle"), "none"
+            )
+            original_url = page.url
+            with page.expect_popup() as popup:
+                link.press("Enter")
+            viewer = popup.value
+            viewer.wait_for_url(f"{self.base_url}/law.html")
+            self.assertTrue(viewer.get_by_role("heading", name="Law store viewer").is_visible())
+            self.assertTrue(
+                viewer.get_by_role("searchbox", name="Search the provisions").is_visible()
+            )
+            viewer.get_by_role("button", name=source["title"], exact=True).click()
+            viewer.get_by_role("button", name="Synthetic section", exact=True).click()
+            self.assertEqual(
+                viewer.locator("#law-out pre").inner_text(),
+                "Synthetic stored reference text, not law.",
+            )
+            self.assertIn("This is not legal advice", viewer.locator("main").inner_text())
+            self.assertIsNone(viewer.evaluate("() => window.opener"))
+            viewer.close()
+            self.assertEqual(page.url, original_url)
+            self.assertTrue(panel.is_visible())
+            self.assertEqual(question.input_value(), "Keep this draft while I read the references.")
+            self.assertEqual(panel.locator('[role="log"] article').count(), 0)
+            self.assertEqual(errors, [])
+
     def test_browser_case_assistant_axtree_live_announcements_and_keyboard_turns(self) -> None:
         case_id = self.wb.case_id
         with self._open_authenticated_page() as (page, errors):
@@ -1614,11 +1706,16 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             ]
             self.assertEqual(len(status_ax), 1)
 
-            # Keyboard Tab order: heading -> About -> Chat size -> Close -> log -> question -> Send.
+            # Keyboard order: heading, toolbar, log, references, question, skill, Send.
             for _ in range(4):
                 page.keyboard.press("Tab")
             self.assertEqual(
                 page.evaluate("() => document.activeElement?.getAttribute('role')"), "log"
+            )
+            page.keyboard.press("Tab")
+            self.assertEqual(
+                page.evaluate("() => document.activeElement?.getAttribute('aria-label')"),
+                "Open references (opens new tab)",
             )
             page.keyboard.press("Tab")
             self.assertEqual(
@@ -1673,7 +1770,8 @@ class AssistantPanelBrowserA11y159Tests(unittest.TestCase):
             self.assertIn("Outcome: answer", log_text)
             self.assertNotIn("Sources (0)", log_text)
 
-            # Shift+Tab into the reply's Sources (N) summary and press Enter to expand cited facts.
+            # Move back past reference navigation to the reply's Sources (N) summary.
+            page.keyboard.press("Shift+Tab")
             page.keyboard.press("Shift+Tab")
             self.assertTrue(
                 str(page.evaluate("() => document.activeElement?.textContent")).startswith(
