@@ -59,7 +59,7 @@ class ChatDemoMeterTests(unittest.TestCase):
         after = datetime(2031, 5, 4, 12, 45, 0, 100000, tzinfo=UTC)
         with (
             mock.patch.object(chat_demo_meter, "datetime") as clock,
-            mock.patch.object(chat_demo_meter.time, "sleep") as sleep,
+            mock.patch("time.sleep") as sleep,
         ):
             clock.now.side_effect = [near_end, after]
             self.assertTrue(chat_demo_meter.ensure(store(ledger), 600, DEMO_ENV))
@@ -70,7 +70,7 @@ class ChatDemoMeterTests(unittest.TestCase):
         ledger = FakeLedger()
         with (
             mock.patch.object(chat_demo_meter, "datetime") as clock,
-            mock.patch.object(chat_demo_meter.time, "sleep") as sleep,
+            mock.patch("time.sleep") as sleep,
         ):
             clock.now.return_value = datetime(2031, 5, 4, 12, 40, 30, tzinfo=UTC)
             self.assertTrue(chat_demo_meter.ensure(store(ledger), 600, DEMO_ENV))
