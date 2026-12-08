@@ -16830,3 +16830,7 @@ the dated findings already recorded in this log.
 ## [2026-12-08] add | Issue 2784 live re-run
 
 * Added [issue 2784 note](./research/2026-12-08-issue-2784-demo-check-live.md) with two saved outputs: live `make demo-check` runs on revision 646b8c2dd0, a map timeout now classed BLOCKED instead of FAIL, and a per-criterion table.
+
+## [2026-12-08] add | Issue 2741 live briefing citations
+
+* Added [issue 2741 note](./research/2026-12-08-issue-2741-briefing-citations-live.md) with its evidence folder: why the live briefing had no checked citations (joined labels in one marker), the local grounding fix and a per-criterion table.

@@ -2,7 +2,7 @@
 
 import unittest
 
-from zava_forward.core.ai_tasks import statement_sources
+from zava_forward.core.ai_tasks import briefing_items, statement_sources
 
 
 class StatementSources(unittest.TestCase):
@@ -338,3 +338,50 @@ class StatementSources(unittest.TestCase):
                         ),
                     ],
                 )
+
+
+class JoinedLabelMarkers(unittest.TestCase):
+    """Issue 2741: a live model joined several labels of one case in a single marker."""
+
+    SOURCES = {
+        "ZF-1": ["Stage: Survey booked", "Days in stage: 372", "Open safety issues: 1"],
+        "ZF-2": ["Stage: Waiting", "Days in stage: 5"],
+    }
+
+    def test_joined_labels_resolve_one_by_one(self) -> None:
+        text = "Fix 35 Glencoe Avenue first. [[ZF-1: Days in stage: 372; Open safety issues: 1]]"
+        [got] = statement_sources(text, self.SOURCES)
+        self.assertEqual(
+            got["citations"], ["ZF-1: Days in stage: 372", "ZF-1: Open safety issues: 1"]
+        )
+        self.assertEqual(got["unresolved"], [])
+
+    def test_joined_markers_become_item_citations(self) -> None:
+        text = (
+            "Safety first at 35 Glencoe Avenue. [[ZF-1: Days in stage: 372; Open safety issues: 1]]"
+        )
+        facts = [
+            dict(
+                id="ZF-1",
+                address="35 Glencoe Avenue",
+                stage="Survey booked",
+                days=372,
+                open_safety=1,
+            )
+        ]
+        items, _ = briefing_items(statement_sources(text, self.SOURCES), facts)
+        self.assertEqual(items[0]["citation_basis"], "model")
+        self.assertEqual(
+            items[0]["citations"], ["ZF-1: Days in stage: 372", "ZF-1: Open safety issues: 1"]
+        )
+        self.assertEqual(items[0]["unresolved"], [])
+
+    def test_a_part_that_is_not_a_label_keeps_the_marker_unresolved(self) -> None:
+        for marker in (
+            "ZF-1: Days in stage: 372; Open safety issues: 9",
+            "ZF-1: Days in stage: 372; Days in stage: 5 invented",
+            "ZF-1: Stage: Waiting; Days in stage: 5",
+        ):
+            with self.subTest(marker=marker):
+                [got] = statement_sources(f"Claim. [[{marker}]]", self.SOURCES)
+                self.assertEqual((got["citations"], got["unresolved"]), ([], [marker]))

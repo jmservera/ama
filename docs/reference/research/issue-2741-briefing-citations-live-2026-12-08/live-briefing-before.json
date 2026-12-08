@@ -1,0 +1,79 @@
+{
+ "source": "ai",
+ "model": "standard",
+ "validated": true,
+ "reason": null,
+ "citations": [],
+ "unresolved": [
+  "ZF-2025-0122: Days in stage: 372; Open safety issues: 1",
+  "ZF-2025-0257: Days in stage: 253; Open safety issues: 1",
+  "ZF-2025-0505: Days in stage: 217; Open safety issues: 1",
+  "ZF-2025-0150: Days in stage: 215; Open safety issues: 1",
+  "ZF-2025-0151: Days in stage: 215; Open safety issues: 1",
+  "ZF-2025-0331: Days in stage: 116; Open safety issues: 1",
+  "ZF-2026-0622: Days in stage: 111; Open safety issues: 1",
+  "ZF-2025-0148: Stage: Waiting for block programme; Days in stage: 215; Open safety issues: 0"
+ ],
+ "verified": false,
+ "dropped_uncited": 0,
+ "scope": "programme",
+ "case_count": 443,
+ "summary_count": 8,
+ "label": "AI suggestion, not approved. Unverified: its sources do not match the case record",
+ "prompt_version": "b4b77f4cf772b67e",
+ "mode": "ai",
+ "task": "briefing",
+ "usage_keys": [
+  "cached_tokens",
+  "completion_tokens",
+  "prompt_tokens",
+  "reasoning_tokens",
+  "total_tokens"
+ ],
+ "has_meter_id": true,
+ "has_meter_root": true,
+ "statements": [
+  {
+   "text": "Please prioritise the open safety issues at 35 Glencoe Avenue (372 days in stage), 118 Brighton Grove (253 days)  and 2 Warwick Court (217 days).",
+   "citations": [],
+   "citation_basis": "none",
+   "case_refs": [
+    "ZF-2025-0122",
+    "ZF-2025-0257",
+    "ZF-2025-0505"
+   ],
+   "unresolved": [
+    "ZF-2025-0122: Days in stage: 372; Open safety issues: 1",
+    "ZF-2025-0257: Days in stage: 253; Open safety issues: 1",
+    "ZF-2025-0505: Days in stage: 217; Open safety issues: 1"
+   ]
+  },
+  {
+   "text": "The remaining cases with open safety issues are Flats 6 and 7, 23 Moorfield (215 days each), Flat 1, 59-61 Hyde Terrace (116 days), and 3 Greenfield Way (111 days).",
+   "citations": [],
+   "citation_basis": "none",
+   "case_refs": [
+    "ZF-2025-0331",
+    "ZF-2026-0622"
+   ],
+   "unresolved": [
+    "ZF-2025-0150: Days in stage: 215; Open safety issues: 1",
+    "ZF-2025-0151: Days in stage: 215; Open safety issues: 1",
+    "ZF-2025-0331: Days in stage: 116; Open safety issues: 1",
+    "ZF-2026-0622: Days in stage: 111; Open safety issues: 1",
+    "215 days is not a days-in-stage figure of the cases named here"
+   ]
+  },
+  {
+   "text": "Flat 4, 23 Moorfield has no open safety issues and has been waiting for the block programme for 215 days.",
+   "citations": [],
+   "citation_basis": "none",
+   "case_refs": [
+    "ZF-2025-0148"
+   ],
+   "unresolved": [
+    "ZF-2025-0148: Stage: Waiting for block programme; Days in stage: 215; Open safety issues: 0"
+   ]
+  }
+ ]
+}
