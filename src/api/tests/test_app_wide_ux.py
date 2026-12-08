@@ -1015,6 +1015,7 @@ CONTRACTOR_STUBS = (
 const fmtDate = value => String(value);
 const contractorVisitNoticeBadge = () => h("span", {}, "No extra notice needed");
 const contractorJumpLinks = () => h("nav", {});
+const specialistViewLink = () => null;
 const contractorOrders = async () => h("section", {}, "Your work orders");
 const routeController = new AbortController();
 const shown = [];

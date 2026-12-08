@@ -263,7 +263,7 @@ function residentPanel(c, id, refresh) {
           h("td", {}, `${panelCue(panelChoiceCues, m.status, "Action needed")}. ${panelReadiness(m.readiness)}`),
           h("td", {}, (m.versions || []).length
             ? m.versions.map((v) => `${panelCue(panelChoiceCues, v.status, "Action needed")}: v${v.version} (${v.answered_by}, recorded by ${v.recorded_by}${v.note ? `: ${v.note}` : ""})`).join("; ")
-            : "Waiting for resident: None")))))),
+            : "None recorded yet")))))),
     recordForm("Record the measure scope", [["measure", "Measure", { options: ["", ...measures.map((m) => m.measure)] }], ["scope", "Exact scope reference"], ["design_version", "Current technical design version", { type: "number" }], ["source", "Supplied scope source reference"]], (b, submitted) => go("scope_record", b, submitted), "Record scope"),
     recordForm("Record what the resident said", [["measure", "Measure", { options: ["", ...measures.map((m) => m.measure)] }], ["context_revision", "Current scope revision", { type: "number" }], ["status", "Their supplied answer", { options: ["", "Waiting", "Accepted", "Declined", "Paused", "Withdrawn"] }], ["answered_by", "Who said it", { options: ["", "The resident", "Their representative"] }], ["source", "Supplied answer source reference"], ["representative_ref", "Reference for the representative, if any"], ["review_ref", "Human review evidence if restarting after a pause or withdrawal"], ["note", "In their words (needed for declined, paused or withdrawn)"]], (b, submitted) => go("decision_record", b, submitted), "Save supplied answer"),
     h("h3", {}, "Representative authority"),
