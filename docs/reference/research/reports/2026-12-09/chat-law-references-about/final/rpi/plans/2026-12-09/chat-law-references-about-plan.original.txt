@@ -1,0 +1,133 @@
+---
+description: "Move reference navigation into the existing chat notice."
+ms.date: "2026-12-09"
+---
+
+# RPI Plan: Chat references inside About this chat
+
+## Task Metadata
+
+* Task ID and slug: `chat-law-references-about`.
+* Plan date: `2026-12-09`.
+
+## Executive Summary
+
+Move the existing reference link into "About this chat". The collapsed notice
+will hide it without taking space from the composer. Planning is complete and
+ready; the existing native disclosure provides the required behavior.
+
+### What You May Not Know
+
+The short privacy warning stays above the question box. Opening references
+still uses a separate tab and must preserve the draft.
+
+## Phase Checklist
+
+P03 changes the employee adapter's link placement and existing regression
+expectations; the shared widget and viewer contract do not change.
+
+<!-- rpi:phase id=P03 -->
+### [x] P03: Keep reference navigation inside the chat notice
+
+Goals:
+* Save composer space without losing keyboard access to reference copies.
+
+Dependencies:
+* Reused widget/source investigation and the owner's placement request.
+
+Changes in the map: employee adapter placement and its existing regression coverage.
+
+<!-- rpi:task id=P03-T01 -->
+#### [x] P03-T01: Relocate and validate reference access
+
+Goals:
+* Users expand About to reach the link, then return to their unchanged draft.
+
+Requirements:
+* `FR-005`, `FR-006`, `NFR-005`, `NFR-006`.
+
+Details:
+* Move the unchanged native anchor into `ui.intro`. Leave the short entry
+  warning in `ui.beforeInput`. No CSS, viewer, citation or backend changes.
+* Extend existing tests only: maximum new test functions zero; removals none.
+  Node owns container ancestry and the stored/unstored citation matrix.
+  Chromium owns collapsed/expanded visibility, keyboard order, visible focus,
+  desktop/mobile bounds, real viewer navigation and retained draft/chat.
+* Run the existing combined chat-focus, grounding-reader, assistant-panel,
+  attribution, accessibility-baseline and content-standard selectors.
+* Run Node syntax, focused ruff lint/format, API mypy and whitespace checks.
+* Update the API README to describe the disclosure location.
+* Focused tier: local navigation-only placement, unchanged permissions, source
+  validation and deployment. Hosted checks on a later published head are not
+  established by this local follow-up.
+
+References:
+* [src/api/src/zava_forward/api/web/chat.js](../../../src/api/src/zava_forward/api/web/chat.js): employee adapter.
+* [src/api/src/zava_forward/api/web/chat-widget.js](../../../src/api/src/zava_forward/api/web/chat-widget.js): native About details.
+* [src/api/tests/test_chat_widget_focus.py](../../../src/api/tests/test_chat_widget_focus.py): state matrix.
+* [src/api/tests/test_assistant_panel_a11y_159.py](../../../src/api/tests/test_assistant_panel_a11y_159.py): browser coverage.
+* [src/api/README.md](../../../src/api/README.md): reference-access documentation.
+
+Dependencies:
+* None.
+
+## User Decisions and Requirements
+
+### Confirmed User Direction
+
+* Put the button inside "About this chat" to save general chat space.
+* Pause before committing for owner review.
+* Continue on the matching active branch/PR without pushing or deploying.
+
+### Planning Decisions and Feedback
+
+| Group | Decision or feedback item | Status | Owner | Rationale and evidence | Impact |
+| --- | --- | --- | --- | --- | --- |
+| D8 | Use the existing native disclosure | Confirmed | Owner/agent | Explicit placement request; widget already exposes `ui.intro` | P03-T01; no shared API change |
+
+## Planning Readiness and Next Step
+
+* Planning execution: Complete. Readiness: Ready. Blockers: none.
+* Participation: agent-owned, inherited automatic session.
+* Critique: skipped by the parent's child default.
+* Implementation and focused checks are complete; await pre-commit owner review.
+
+## Functional Requirements
+
+* `FR-005`: One reference link is inside About, outside the composer and reply
+  log; collapsed About hides it and expanded About exposes it.
+* `FR-006`: Source/storage independence, destination, new-tab isolation,
+  conversation, draft and visible entry warning remain unchanged.
+
+## Non-Functional Requirements
+
+* `NFR-005`: Keyboard users can expand About, focus and activate the link.
+  Collapsed About adds no composer tab stop. Existing focus styling and bounds
+  hold at 1280x900 and 390x844.
+* `NFR-006`: All named focused checks pass. No commit, push or deployment
+  occurs before the owner's required approvals.
+
+## Risks and Open Questions
+
+| Risk | Affected work | Evidence or clearing action | Owner |
+| --- | --- | --- | --- |
+| Hidden native descendants must leave the tab order | P03-T01 | Real Chromium collapsed and expanded keyboard checks | Agent |
+
+## Critique Disposition
+
+* Setting: skip, parent child-task default. Status: skipped, not passed.
+* A new post-implementation Review is also skipped by the child default.
+
+## Artifact Self-Check
+
+* Requirements, task references, test ownership and source boundaries agree.
+* No BRD, PRD or ADR requirement changes; this implements the owner's local
+  layout direction. No separate business-alignment entry is required.
+
+## Follow-Up Items
+
+* None.
+
+## Handoff
+
+P03-T01 is complete. Stop before committing and await the owner's review.

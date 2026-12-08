@@ -1,0 +1,97 @@
+---
+description: "Publication and rollout evidence for the approved chat placement."
+ms.date: "2026-12-09"
+---
+
+# RPI Changes: Deploy chat reference placement
+
+## Status
+
+Full P04 plan in progress. Source publication, package verification and rollout
+are complete. Live checks pass. P04-T03 final documentation publication and
+exact-head hosted observation remain. The owner explicitly approved commit,
+push and a new focused demo exception after reviewing the layout change.
+
+## Completed Work
+
+### P04-T01: Approved source and checked package published
+
+* Committed and pushed `22d0b9d0cd3c3ef6fc484fe83c3a25f7c081b4e0`
+  to the existing PR #2968 after explicit owner approval.
+* Six original P03/P04 records are preserved with verified source-to-copy
+  hashes. The clean tracked-tree documentation link guard passed both tests.
+* Built the exact committed `src/` archive. The existing packaged checker
+  passed Docker controls, negative probes and hardened/plain non-root startup.
+* Packaged build marker equals the full source commit; chat SHA-256 is
+  `25d65cbf97be6d148a6ebd4b1f6aff5e9cf9b647b40947a371b54e0abd51191a`.
+* Independent assessment of this exact commit against `099a969c8`: no
+  significant findings. The reviewer reran 12 lifecycle tests, both JavaScript
+  syntax checks and six evidence hashes. Other recorded tests were not
+  independently rerun.
+* Image publication succeeded on the first attempt through the existing
+  short single-IP window. Immutable digest:
+  `sha256:828756393171b4300c7bf0677e262e28b21263482c5c5be124982ce26d56b76e`.
+  Independent full-posture readback exactly matched Disabled/Deny, no
+  IP/virtual rules and exports disabled. Isolated credentials were removed.
+
+* Preflight: branch `fix/case-assistance-page-timeout`, open PR #2968, source
+  base `099a969c8`. Demo revision `0000376` equals latest ready; no concurrent
+  app activity was reported. Rootless Docker endpoint verified.
+* Registry captured as public Disabled, default Deny, no IP/virtual rules and
+  exports disabled.
+
+### P04-T02: Healthy demo revision serves the approved image
+
+* Image/build-marker update created revision `0000377`. Latest equals latest
+  ready; Healthy/Running, 100 percent traffic, two replicas with every
+  container ready.
+* Full template is identical after excluding only API image and
+  `ZF_BUILD_COMMIT`. Configuration and identity match exactly; the sanitized
+  receipt retains comparison hashes and the preceding digest for rollback.
+* Initial live reads during the readiness transition still served the old
+  asset. After latest-ready advanced, served bytes matched the new image.
+  No success was claimed from the earlier health response alone.
+
+### P04-T03: Live navigation checked; publication observation remains
+
+* Reloaded the signed-in page after checking there was no existing draft.
+  The link is hidden in collapsed About, visible when expanded and reached
+  with Tab using a visible outline. No reference link is in the composer;
+  the short privacy warning stays visible.
+* The read-only viewer and search loaded in a temporary page in the signed-in
+  context. The Awaab's Law Phase 1 Introduction showed 914 characters and
+  the legal caveat. The synthetic draft and original chat stayed intact;
+  the temporary page was closed and the verification draft cleared.
+* Native new-tab activation was not re-observed live. The passing local
+  Chromium regression remains its evidence, not a live-popup claim.
+* Receipt and original independent source-assessment response are retained
+  under the dated report folder. Hosted source-head checks were still running
+  at receipt capture; final documentation-head checks will be recorded on PR #2968.
+
+## Validation
+
+* P03: 81 tests passed, including three Chromium tests; syntax, focused ruff
+  lint/format, API mypy (399 files) and whitespace passed.
+* Packaged image and independent source-head assessment: passed.
+* Initial packaged-byte probe used namespace-package `__file__` and failed
+  because it is null; corrected the operational probe to `importlib.resources`.
+  Package checks were already successful and were not weakened or rerun.
+* Live rollout/layout/viewer checks: passed, with the native-popup limit above.
+* New exact final-head hosted CI: pending.
+* Operational `gh pr checks --json` was unsupported by this installed CLI.
+  Used supported `gh pr view --json statusCheckRollup` instead.
+* Full local gate: explicitly skipped by the owner's current focused demo
+  exception, not passed.
+* No model question or data change is authorized.
+
+## Business Alignment
+
+* None.
+
+## Blockers and Remaining Work
+
+* P04-T03 final documentation publication and exact-head hosted observation.
+
+## Follow-Up Items
+
+* None.

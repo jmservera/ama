@@ -1,0 +1,29 @@
+{
+  "task_id": "chat-law-references-about-deploy",
+  "task_slug": "chat-law-references-about-deploy",
+  "session_name": "Chat law references",
+  "parent_task": {"task_id": "chat-law-references-about", "task_slug": "chat-law-references-about", "state_path": ".copilot-tracking/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-about-state.json"},
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Implement",
+  "status": "active",
+  "session_status": "running",
+  "artifact_paths": {"research": null, "plan": ".copilot-tracking/plans/2026-12-09/chat-law-references-about-deploy-plan.md", "critique": null, "changes": ".copilot-tracking/changes/2026-12-09/chat-law-references-about-deploy-changes.md", "review": null},
+  "documents": {"research": [], "plan": [".copilot-tracking/plans/2026-12-09/chat-law-references-about-deploy-plan.md"], "critique": [], "changes": [".copilot-tracking/changes/2026-12-09/chat-law-references-about-deploy-changes.md"], "review": []},
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "Owner said deploy it, then selected focused-demo-exception authorizing commit/push and deployment of the reviewed P03 layout to ca-cutover-test-demo-api in ama. No production, merge, SQL, model calls or unrelated changes."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "Inherited automatic progression; current explicit deployment authorization."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Planning critique", "status": "skip", "evidence": "Child default."},
+    {"decision": "Review step", "status": "skip", "evidence": "Child RPI Review default; independent publication assessment remains separate."},
+    {"decision": "Research disposition", "status": "reused", "evidence": "P03 complete. Existing image-only rollout procedure read. Fresh Azure latest equals ready 0000376; activity log has no concurrent app writes. Registry Disabled/Deny, no rules, exports disabled. Rootless Docker endpoint verified."},
+    {"decision": "Full gate", "status": "skipped-by-owner-demo-exception", "evidence": "Current structured focused-demo-exception answer; not a full receipt or passing full gate."},
+    {"decision": "Canvas", "status": "current", "evidence": "instanceId rpi-chat-law-references; handle VBGT; extensionId plugin:hve-core:rpi-workflow."}
+  ],
+  "blockers": [],
+  "next_action": {"phase": "Implement", "action": "P04-T01/T02 complete. Revision 0000377 is ready at 100 percent, served hash and live About/viewer checks pass. Finish P04-T03: publish final evidence, assess documentation head and observe exact-head CI."},
+  "prioritized_follow_ups": []
+}

@@ -16964,3 +16964,19 @@ the dated findings already recorded in this log.
 * After the pre-commit pause, the owner authorized commit, push and a new
   focused-demo deployment exception. No full gate pass, merge or production
   rollout is claimed. Deployment and exact-head hosted results follow.
+
+## [2026-12-09] query | About reference placement deployed
+
+* Published reviewed source `22d0b9d0c` and deployed its exact checked image to
+  synthetic demo revision `0000377`: Healthy/Running, 100 percent traffic,
+  two ready replicas. No merge or production rollout occurred.
+* The [receipt](./research/reports/2026-12-09/chat-law-references-about/deployment.json)
+  records matching live source, keyboard access inside About, no composer
+  reference link, retained warning/draft and a read-only stored provision.
+  All unrelated template, configuration and identity values match; the
+  registry's captured closed posture was restored exactly.
+* The [independent source assessment](./research/reports/2026-12-09/chat-law-references-about/independent-source-assessment.json)
+  has no significant findings on that exact source head. Its original
+  response is retained alongside the structured record. Native popup
+  activation was not re-observed live. Hosted checks were pending at receipt
+  capture; final documentation-head results will be recorded on PR #2968.

@@ -1,0 +1,63 @@
+{
+  "task_id": "chat-law-references-about-deploy",
+  "snapshot": "Final operational records",
+  "context": "Original Markdown preserved as literal text with original source-path context, not live navigation.",
+  "records": [
+    {
+      "source": ".copilot-tracking/plans/2026-12-09/chat-law-references-about-plan.md",
+      "stored": "docs/reference/research/reports/2026-12-09/chat-law-references-about/final/rpi/plans/2026-12-09/chat-law-references-about-plan.original.txt",
+      "source_sha256": "1712090d5e8759efae5a3a2e0bfc193ddde35d56e56ab091f39659128d5e18f5",
+      "stored_sha256": "1712090d5e8759efae5a3a2e0bfc193ddde35d56e56ab091f39659128d5e18f5",
+      "bytes": 5251
+    },
+    {
+      "source": ".copilot-tracking/changes/2026-12-09/chat-law-references-about-changes.md",
+      "stored": "docs/reference/research/reports/2026-12-09/chat-law-references-about/final/rpi/changes/2026-12-09/chat-law-references-about-changes.original.txt",
+      "source_sha256": "d8645d7e83d56d601cce1ed84f8fc6b5a711759416cbaf2be7cb629ce4efc970",
+      "stored_sha256": "d8645d7e83d56d601cce1ed84f8fc6b5a711759416cbaf2be7cb629ce4efc970",
+      "bytes": 2912
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-about-state.json",
+      "stored": "docs/reference/research/reports/2026-12-09/chat-law-references-about/final/rpi/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-about-state.json",
+      "source_sha256": "d563f9c6a7c69cff1d6ae373f12317124924a480b6232a1a94c50b33abb44143",
+      "stored_sha256": "d563f9c6a7c69cff1d6ae373f12317124924a480b6232a1a94c50b33abb44143",
+      "bytes": 3921
+    },
+    {
+      "source": ".copilot-tracking/plans/2026-12-09/chat-law-references-about-deploy-plan.md",
+      "stored": "docs/reference/research/reports/2026-12-09/chat-law-references-about/final/rpi/plans/2026-12-09/chat-law-references-about-deploy-plan.original.txt",
+      "source_sha256": "16bac76edf587881032417d1cd4efb8a32e7e00ebc44cde93969ec32eb71d920",
+      "stored_sha256": "16bac76edf587881032417d1cd4efb8a32e7e00ebc44cde93969ec32eb71d920",
+      "bytes": 6508
+    },
+    {
+      "source": ".copilot-tracking/changes/2026-12-09/chat-law-references-about-deploy-changes.md",
+      "stored": "docs/reference/research/reports/2026-12-09/chat-law-references-about/final/rpi/changes/2026-12-09/chat-law-references-about-deploy-changes.original.txt",
+      "source_sha256": "d72c6a3d1e64e54b3e392ddb410d36a0eba96556946be8bd7ddee611174b9ba7",
+      "stored_sha256": "d72c6a3d1e64e54b3e392ddb410d36a0eba96556946be8bd7ddee611174b9ba7",
+      "bytes": 4721
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-about-deploy-state.json",
+      "stored": "docs/reference/research/reports/2026-12-09/chat-law-references-about/final/rpi/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-about-deploy-state.json",
+      "source_sha256": "1ea310f5cd50fa91a6680900aedd37ac78b8f1c9f23f544845c90f823c960cb5",
+      "stored_sha256": "1ea310f5cd50fa91a6680900aedd37ac78b8f1c9f23f544845c90f823c960cb5",
+      "bytes": 3097
+    }
+  ],
+  "additional_evidence": [
+    {
+      "path": "docs/reference/research/reports/2026-12-09/chat-law-references-about/deployment.json",
+      "sha256": "6bc3a327b039646ecca6ab7e571603148d9494e0f5756d5f3c7a87cd1ff5d067"
+    },
+    {
+      "path": "docs/reference/research/reports/2026-12-09/chat-law-references-about/independent-source-assessment.json",
+      "sha256": "8d86a30969fad9552fdaf3c847dd3172ddd4f218790abec6a6e11d6acb97a053"
+    },
+    {
+      "path": "docs/reference/research/reports/2026-12-09/chat-law-references-about/independent-source-assessment.original.txt",
+      "sha256": "733486ae92a403a0a86269c06b9692ad41d254770a6e3031c00b8b234656c648"
+    }
+  ]
+}

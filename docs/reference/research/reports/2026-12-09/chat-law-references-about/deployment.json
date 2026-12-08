@@ -1,0 +1,74 @@
+{
+  "schema": "owner-authorized-demo-deployment-observation/v1",
+  "observed_at": "2026-12-08T23:45:55.600331+00:00",
+  "application": "ca-cutover-test-demo-api",
+  "resource_group": "ama",
+  "pull_request": "https://github.com/jmservera/ama/pull/2968",
+  "source_commit": "22d0b9d0cd3c3ef6fc484fe83c3a25f7c081b4e0",
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:828756393171b4300c7bf0677e262e28b21263482c5c5be124982ce26d56b76e",
+  "previous_revision": "ca-cutover-test-demo-api--0000376",
+  "rollback_image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:5471fa58296b2cfbd458c7f2bbca84ae47369a3121c6070a5ed97283509d6b4b",
+  "revision": {
+    "name": "ca-cutover-test-demo-api--0000377",
+    "latest_equals_ready": true,
+    "health": "Healthy",
+    "running": "Running",
+    "traffic_percent": 100,
+    "ready_replicas": 2,
+    "all_containers_ready": true
+  },
+  "preserved_settings": {
+    "template_equal_excluding_api_image_and_build_commit": true,
+    "normalized_template_sha256": "bbf11ebaa5a6d98b17750728dd87626e47b045affac713cd769d937d9e291795",
+    "configuration_equal": true,
+    "configuration_sha256": "44c2fbaed14449c3222f790b5d85e990ded9251d8740f2a99d939ad7cc99d731",
+    "identity_equal": true,
+    "identity_sha256": "979f2da617dc8ba2eaca3d9b7d84c09ee3811679c6a36851b81843402d3e5536"
+  },
+  "registry": {
+    "publication_attempts": 1,
+    "exact_captured_posture_restored": true,
+    "final_posture": {
+      "defaultAction": "Deny",
+      "exports": "disabled",
+      "ipRules": [],
+      "public": "Disabled",
+      "virtualNetworkRules": []
+    },
+    "isolated_credentials_removed": true
+  },
+  "validation": {
+    "focused_tests": "81 passed, including three Chromium tests",
+    "packaged_container_checks": "Passed Docker controls, negative probes, hardened and plain non-root startup",
+    "health_http_status": 200,
+    "health_body": "ok",
+    "served_chat_http_status": 200,
+    "served_chat_sha256": "25d65cbf97be6d148a6ebd4b1f6aff5e9cf9b647b40947a371b54e0abd51191a",
+    "about_initially_collapsed": true,
+    "reference_hidden_when_collapsed": true,
+    "reference_visible_when_expanded": true,
+    "reference_links_in_composer": 0,
+    "entry_warning_visible": true,
+    "keyboard_focus_and_visible_outline": true,
+    "href": "/law.html",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "authenticated_viewer_and_search": true,
+    "opened_source": "Awaab's Law Phase 1 guidance for social landlords",
+    "opened_provision": "Introduction",
+    "provision_characters": 914,
+    "legal_caveat_visible": true,
+    "chat_and_synthetic_draft_retained": true,
+    "verification_draft_cleared": true,
+    "native_popup_live": "Not re-observed; local Chromium test covers native new-tab activation. Viewer was checked in a temporary page in the signed-in context.",
+    "model_questions_sent": 0
+  },
+  "gates": {
+    "owner_approval": "Current deploy it request followed by focused-demo-exception authorizes commit/push and this synthetic demo rollout.",
+    "full_gate": "Explicitly skipped under current owner focused-demo-exception; not passed.",
+    "independent_source_head": "No significant findings on exact source commit; assessment in independent-source-assessment.json.",
+    "hosted": "Source-head Source projects CI run 48188989450 and rubric run 48188989431 were still running at receipt capture. Final documentation-head results will be reported separately on the PR.",
+    "merge": "Not performed.",
+    "production": "Not authorized or performed."
+  }
+}
