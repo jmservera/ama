@@ -2,16 +2,16 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-08T00:13:03+00:00",
-  "commit": "3d061c340cdee56d838920949c352f94f2e9660a",
+  "scored_at": "2026-12-08T01:01:47+00:00",
+  "commit": "11a57a5bd9194d4828f2e0a39eeaf993a43aabec",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/47950732397",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/47958104446",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "f2b8a7861431efa0332dd39a115d4183c1d3930a67540333c8ab6100f161db31",
-    "infrastructure": "c85945c360cd6266dae75474a6703728aa758bf61fc92bb13cee5b667ceb8124",
+    "solution-code": "cfa6d93b04d732f2316dc68ab77fc587e14d2216709ad0f28b187a7d5572a4c8",
+    "infrastructure": "a2daea4fe202dd39731b2d6ce789c99311dfe1d6d0c6867d5cf421952886fd08",
     "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
     "pitch": "2f72240722923b0e6915ca7079c9cf42a5137cf3af82b7c85b3b6ede44424c36",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
@@ -47,15 +47,15 @@
         "src/api/src/zava_forward/api/server.py:1607-1621",
         "src/core/src/zava_forward/core/reference_grounding.py:79-82"
       ],
-      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. This diff only fixes a literal CASE-ID placeholder in citation prompts; unrelated to security scope. Ceiling (5) unchanged."
+      "rationale": "Removing DISPLAYABLE_SOURCES allowlist widens document access but route stays role-gated and hash-verified; residual-risk disclosure named rather than hidden. This diff only fixes a nullable-column SQL defect; unrelated to security scope. Ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assistants.py:4046-4086",
-        "src/api/tests/test_assistants.py:1692-1706"
+        "infra/sql/resident-assistant.sql:13-16",
+        "src/api/tests/test_resident_aoai_sql.py:154-162"
       ],
-      "rationale": "Fixed a hold-retry bug where held-unsent tasks consumed real attempts; new HOLD_RETRY_LIMIT separates hold waits from attempt budget, with updated tests proving the corrected bound. This diff adds a complementary fix deduplicating oversize-refusal rows across scans, consistent with ceiling (5)."
+      "rationale": "This diff fixes a real defect: expires_at could not be NOT NULL with a DEFAULT on this ledger table; the column is now nullable with an ISNULL fallback preserving the 2026-11-01 default, backed by an updated test proving the refusal path. Narrow, correct, well-tested fix; consistent with ceiling ..."
     },
     "A5": {
       "score": 5,
@@ -63,16 +63,15 @@
         "src/api/src/zava_forward/api/web/role-screens.js:151-176",
         "src/api/src/zava_forward/api/web/role-screens.js:372-382"
       ],
-      "rationale": "Parallelizing independent API fetches (Promise.all) reduces latency across multiple role screens, reinforcing operations/performance quality already at ceiling (5). This diff's listing sort and suggestion-folding change is UI/UX only; unrelated to operations scope. Unchanged."
+      "rationale": "Parallelizing independent API fetches (Promise.all) reduces latency across multiple role screens, reinforcing operations/performance quality already at ceiling (5). This diff's SQL migration fix is unrelated to operations scope. Unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
         "docs/capstone/pitch/speaker-script.md:116-122",
-        "src/agents/evals/staff-grounding-guide.md",
         "src/agents/evals/staff-grounding-guide.md:450-453"
       ],
-      "rationale": "Evaluation honesty strong and reinforced; this diff touches assistants.py task-dedup logic and a UI fold, not the evaluation harness or design. Ceiling (5) unchanged."
+      "rationale": "Evaluation honesty strong and reinforced; this diff touches a SQL ledger-column bug fix, not the evaluation harness or design. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
@@ -127,7 +126,7 @@
         "docs/capstone/deck/zava-forward.pptx:slide66",
         "docs/reference/research/foundry-eval-history-2026-12-06.md:1-20"
       ],
-      "rationale": "Deck pages 66-67 state an honest, source-cited non-claim about embeddings instead of an unsupported figure, and the PDF build bug is fixed; this diff is solution-code only (UI, backend dedup, projection rule), unrelated to deck/documentation content. Ceiling (5) unchanged."
+      "rationale": "Deck content remains unchanged by this diff, which is solution-code/infra only (SQL ledger fix). Ceiling (5) unchanged."
     },
     "B7": {
       "score": 5,
