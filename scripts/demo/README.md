@@ -24,6 +24,8 @@ make demo-reset APPLY=1 ARGS="--out ~/demo-reset-run"   # writes before.json, af
 * Re-reads, refreshes the read model (`/api/progress`; reports `absent` until the wow endpoint of #2785 exists) and writes `after.json` and `report.md` (case ids and counts only).
 * Idempotent: a second `--apply` plans no writes.
 
+Authenticated reads on the demo API can take minutes, so each request waits up to `--timeout` seconds (default 300). A transport error ends the run with exit 2 and a message instead of a traceback; re-run to verify after a failure that follows writes.
+
 ## What it cannot do
 
 The deployed staff API has no route for these, so they are reported as manual findings with the command to run, never claimed as reset: removing the seeded Design and Consent files on ZF-2025-0031 (`demo_document_seed repair-baseline`, SQL principal; it also pins `waiting_on` to the owner), restoring owner and handoff state, the resident sensor choice on ZF-2025-0029, and the 10/10 consent mix and its expiry (`tools/demo_consent_mix.py merge-apply --window-days N --declined ... --granted ...` on a live store, which keeps other controls; `apply` replaces all of them). `--prune-retry-events` is accepted and reports that nothing is deleted.

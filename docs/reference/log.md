@@ -16822,3 +16822,7 @@ the dated findings already recorded in this log.
 ## [2026-12-08] add | Issue 2784 demo check re-proof
 
 * Added [issue 2784 re-proof](./research/2026-12-08-issue-2784-live.md) with its evidence folder: a live `make demo-check` run, the AI ledger hold that fails the home-page Awaab's Law answers, a checker fix that reports the hold, and a per-criterion table. Updated the index.
+
+## [2026-12-08] add | Issue 2783 live re-proof
+
+* Added [issue 2783 re-proof](./research/2026-12-08-issue-2783-demo-baseline-reset-live.md): two live idempotent applies, a transport-timeout fix in the reset script (clean exit 2, `--timeout`) and a per-criterion table with the unproven items.

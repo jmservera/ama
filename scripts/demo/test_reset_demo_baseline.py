@@ -134,6 +134,18 @@ class Guards(unittest.TestCase):
             "revision Healthy/Activating", reset.rollout_in_progress(lambda argv: busy)
         )
 
+    def test_a_slow_api_stops_cleanly_instead_of_a_traceback(self) -> None:
+        api = FakeApi()
+
+        def slow(case_id: str) -> dict[str, Any]:
+            raise reset.Refused("request failed (TimeoutError); no further writes")
+
+        api.case = slow  # type: ignore[method-assign]
+        code, _, err = run(["--target", "demo", "--apply"], api)
+        self.assertEqual(2, code)
+        self.assertIn("refused: request failed", err)
+        self.assertEqual([], api.writes)
+
     def test_apply_cannot_skip_the_rollout_check(self) -> None:
         self.assertEqual(
             2, run(["--target", "demo", "--apply", "--skip-rollout-check"], FakeApi())[0]
