@@ -1,0 +1,208 @@
+{
+  "app": "https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io",
+  "synthetic_demo": true,
+  "cases": {
+    "ZF-2025-0031": {
+      "ai_response_meta": {
+        "label": "AI suggestion, not approved",
+        "source": "ai",
+        "model": "standard",
+        "validated": true,
+        "envelope": {
+          "task": "message",
+          "task_version": "2026-10-15.1",
+          "registered": true,
+          "registry_version": "2026-10-15.1",
+          "prompt_version": "0a6be41a81a76db8",
+          "case_ids": [
+            "ZF-2025-0031"
+          ],
+          "case_version": 7974,
+          "source_versions": {
+            "ZF-2025-0031": "acbc9e1baac23c2b"
+          },
+          "provider": "azure-openai",
+          "deployment": "standard",
+          "model": "standard",
+          "outcome": "proposed",
+          "failure": null,
+          "approval": "Not reviewed",
+          "approved": false,
+          "reviewer_function": "Retrofit Programme Manager",
+          "release": {
+            "id": "7a5ea2ca1122406d992bf1a1c4d838a3",
+            "version": "demo-message-v1",
+            "digest": "b72162d63acceeeea700f1d5bc348b671cc5334cb26bbd32ec8e914ea5a69c96"
+          },
+          "usage": {
+            "prompt_tokens": 517,
+            "completion_tokens": 305,
+            "total_tokens": 822,
+            "cached_tokens": 0,
+            "reasoning_tokens": 155
+          },
+          "meter_id": "bb4c85a766883a212295b3dfbf191dc30d989752bc84c76736ad9eb5888af241",
+          "meter_root": "1319641ac5bb8de9bee6167b09b02f3a629b00599ba281ecc9478bbc89282be4",
+          "configuration": "e2a0f8792c5e7b802e103eeef07c0289dec2649ee1b42d032ac91719b89389ba",
+          "prompt_hash": "adc151fa2c92eef3de7cc5ede9d5419c97d3d8a4de2cf0362942fbf616186ca3"
+        },
+        "instruction_status": "Not an instruction"
+      },
+      "draft_length": 458,
+      "draft_headings": {
+        "What we need to do": false,
+        "What you may need to give us": false,
+        "What the contractor or reviewer will need ready": false
+      },
+      "draft_text": "Dear Kevin,\n\nYour case is waiting for the block programme, and I am responsible for the next step.  The proposed work is external wall insulation for the block and dMEV ventilation. \n\nPlease let us know by text which days and times would suit a visit, and whether you accept the proposed work.  Please also provide a signed consent form.\n\nPlease have the design and agreed access arrangements ready for the contractor or reviewer.\n\nBest wishes,  \nAadi Kapoor",
+      "edit_kept": true,
+      "send_email_button_count": 1,
+      "window_open_calls": 1,
+      "window_open_target_features": [
+        "_blank",
+        "noopener,noreferrer"
+      ],
+      "deeplink_host_path": "outlook.cloud.microsoft.com/mail/deeplink/compose",
+      "deeplink_query_keys": [
+        "subject",
+        "body"
+      ],
+      "deeplink_to_present": false,
+      "deeplink_to_domain": "",
+      "deeplink_subject": "Zava North Homes: next steps for your home improvement works (ZF-2025-0031)",
+      "deeplink_body_has_edit": true,
+      "deeplink_body_has_three_headings": false,
+      "deeplink_raw_has_encoded_ampersand": true,
+      "deeplink_to_raw_has_at_encoded": null,
+      "page_post_requests_after_click": [],
+      "status_line": [
+        "Retrofit Programme Manager. My assigned cases.",
+        "1 AI suggestions waiting for review.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Outlook opened in a new window with this draft. Nothing is sent until you press Send there. If no window appeared, allow pop-ups and try again.",
+        "Showing 227 to 276 of 276 suggestions.",
+        "",
+        "No challenges recorded.",
+        "",
+        "Recorded usage is not available yet. No model calls are permitted.",
+        "Plain-language explanations are shown.",
+        ""
+      ]
+    },
+    "ZF-2025-0150": {
+      "ai_response_meta": {
+        "label": "AI suggestion, not approved",
+        "source": "ai",
+        "model": "standard",
+        "validated": true,
+        "envelope": {
+          "task": "message",
+          "task_version": "2026-10-15.1",
+          "registered": true,
+          "registry_version": "2026-10-15.1",
+          "prompt_version": "0a6be41a81a76db8",
+          "case_ids": [
+            "ZF-2025-0150"
+          ],
+          "case_version": 7975,
+          "source_versions": {
+            "ZF-2025-0150": "6f53f73b627750e0"
+          },
+          "provider": "azure-openai",
+          "deployment": "standard",
+          "model": "standard",
+          "outcome": "proposed",
+          "failure": null,
+          "approval": "Not reviewed",
+          "approved": false,
+          "reviewer_function": "Retrofit Programme Manager",
+          "release": {
+            "id": "7a5ea2ca1122406d992bf1a1c4d838a3",
+            "version": "demo-message-v1",
+            "digest": "b72162d63acceeeea700f1d5bc348b671cc5334cb26bbd32ec8e914ea5a69c96"
+          },
+          "usage": {
+            "prompt_tokens": 494,
+            "completion_tokens": 333,
+            "total_tokens": 827,
+            "cached_tokens": 0,
+            "reasoning_tokens": 168
+          },
+          "meter_id": "58ee0a3fb055e25d834649aa3f7a578161e620cc1052c169a20e7b429cc23c70",
+          "meter_root": "df773c51ddec8d6956f0e808615cc52adf9730a6f1360e47c9184f3c2d900e66",
+          "configuration": "e2a0f8792c5e7b802e103eeef07c0289dec2649ee1b42d032ac91719b89389ba",
+          "prompt_hash": "adc151fa2c92eef3de7cc5ede9d5419c97d3d8a4de2cf0362942fbf616186ca3"
+        },
+        "instruction_status": "Not an instruction"
+      },
+      "draft_length": 559,
+      "draft_headings": {
+        "What we need to do": false,
+        "What you may need to give us": false,
+        "What the contractor or reviewer will need ready": false
+      },
+      "draft_text": "Dear Linda,\n\nYour case is waiting for the block programme, and Helen Marsden is responsible for the next step. \n\nThe proposed work is external wall insulation for the block and dMEV ventilation. \n\nWhen we speak, please let us know what days and times would suit a visit, and whether you accept the proposed work. We can also discuss any communication support you need. We understand you prefer phone contact. \n\nPlease also tell us about any damp and mould, so this can be resolved first, and let us know how access can be arranged.\n\nKind regards,\n\nAadi Kapoor",
+      "edit_kept": true,
+      "send_email_button_count": 1,
+      "window_open_calls": 1,
+      "window_open_target_features": [
+        "_blank",
+        "noopener,noreferrer"
+      ],
+      "deeplink_host_path": "outlook.cloud.microsoft.com/mail/deeplink/compose",
+      "deeplink_query_keys": [
+        "to",
+        "subject",
+        "body"
+      ],
+      "deeplink_to_present": true,
+      "deeplink_to_domain": "example.com",
+      "deeplink_subject": "Zava North Homes: next steps for your home improvement works (ZF-2025-0150)",
+      "deeplink_body_has_edit": true,
+      "deeplink_body_has_three_headings": false,
+      "deeplink_raw_has_encoded_ampersand": true,
+      "deeplink_to_raw_has_at_encoded": true,
+      "page_post_requests_after_click": [],
+      "status_line": [
+        "Retrofit Programme Manager. My assigned cases.",
+        "1 AI suggestions waiting for review.",
+        "",
+        "Automatic checks finished. These are AI suggestions that a person has not approved. Check each item against its document.latency-probe-0.txtSummary: - **Type of document:** Retrofit design and specification document  \n- **Key facts:**  \n  - Related to synthetic retrofit design  \n  - Contains specifications for retrofit work  \n  - Focuses on design details  \n  - Likely technical or planning document  \n  - Filename suggests it may be a probe or test file  \n- **Unclear:** Specific project details, date, or version number are not visibleEPC: uncertain (chance present 73%)Survey: likely present (chance present 100%)Design: uncertain (chance present 67%)Consent: likely missing (chance present 0%)latency-probe-1.txtSummary: - Type of document: Retrofit design and specification document  \n- Key facts:\n  - Contains synthetic (theoretical or simulated) retrofit design details\n  - Focuses on retrofit specifications for a building or system\n  - Likely includes technical information and planning data\n  - No specific date or location information visible\n  - No signatures or approval stamps visible  \n- Unclear:\n  - Exact building or property this applies to\n  - Whether it is a final version or a draftNo gap result from the model. Use the checklist above and read the documents.latency-probe-2.txtSummary: - Type of document: Retrofit design and specification document  \n- Key facts:  \n  - Title includes \"latency-probe-2\" which suggests it may relate to testing or monitoring  \n  - Describes a synthetic retrofit design, indicating a planned or simulated retrofit approach  \n  - Contains specifications for the retrofit work  \n  - Likely technical or engineering details included  \n  - No specific dates, locations, or client details visible  \n- Unclear:  \n  - Exact purpose or scope of the document  \n  - Whether it is a draft or final version  \n  - If it is approved or authorizedNo gap result from the model. Use the checklist above and read the documents.",
+        "",
+        "",
+        "",
+        "",
+        "Outlook opened in a new window with this draft. Nothing is sent until you press Send there. If no window appeared, allow pop-ups and try again.",
+        "Showing 1653 to 1702 of 1702 suggestions.",
+        "",
+        "No challenges recorded.",
+        "",
+        "Recorded usage is not available yet. No model calls are permitted.",
+        "Plain-language explanations are shown.",
+        ""
+      ]
+    }
+  },
+  "authenticated": true,
+  "role": "Retrofit Programme Manager",
+  "listing_shape": "dict:as_of,items,limit,next_cursor,offset,policy_hash,policy_version,ranked_total,sort,total",
+  "case_count": 50,
+  "cases_with_resident_email": [
+    "ZF-2025-0150",
+    "ZF-2025-0331",
+    "ZF-2026-0741"
+  ],
+  "targets": [
+    "ZF-2025-0031",
+    "ZF-2025-0150"
+  ]
+}

@@ -16834,3 +16834,7 @@ the dated findings already recorded in this log.
 ## [2026-12-08] add | Issue 2741 live briefing citations
 
 * Added [issue 2741 note](./research/2026-12-08-issue-2741-briefing-citations-live.md) with its evidence folder: why the live briefing had no checked citations (joined labels in one marker), the local grounding fix and a per-criterion table.
+
+## [2026-12-08] add | Issue 2771 live model draft
+
+* Added [issue 2771 note](./research/issue-2771-live-2026-12-08.md) with its evidence folder: live Draft with AI and Send Email on revision 0000371, a model draft missing the contractor part, a prompt hardening and a per-criterion table.
