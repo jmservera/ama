@@ -1,0 +1,32 @@
+{
+  "task_id": "chat-law-references-about",
+  "task_slug": "chat-law-references-about",
+  "session_name": "Chat law references",
+  "parent_task": {"task_id": "chat-law-references", "task_slug": "chat-law-references", "state_path": ".copilot-tracking/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-state.json"},
+  "child_tasks": [{"task_id": "chat-law-references-about-deploy", "task_slug": "chat-law-references-about-deploy", "state_path": ".copilot-tracking/rpi-sessions/2026-12-08/chat-law-references/chat-law-references-about-deploy-state.json"}],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {"research": null, "plan": ".copilot-tracking/plans/2026-12-09/chat-law-references-about-plan.md", "critique": null, "changes": ".copilot-tracking/changes/2026-12-09/chat-law-references-about-changes.md", "review": null},
+  "documents": {"research": [], "plan": [".copilot-tracking/plans/2026-12-09/chat-law-references-about-plan.md"], "critique": [], "changes": [".copilot-tracking/changes/2026-12-09/chat-law-references-about-changes.md"], "review": []},
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "Owner requests Open references inside About this chat to avoid composer space. Preserve its native new-tab behavior, source independence, draft and privacy notices. Relevant tests and API documentation only; pause before commit. No automatic push/deployment."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "Inherited end-to-end progression, bounded by the retained owner pre-commit pause."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "Inherited."},
+    {"decision": "Subagent use", "status": "none", "evidence": "Small direct layout change; no separate context needed."},
+    {"decision": "Planning critique", "status": "skip", "evidence": "Child default."},
+    {"decision": "Review step", "status": "skip", "evidence": "Child default; validation is not a new independent Review."},
+    {"decision": "Research disposition", "status": "reused", "evidence": "Current chat.js, shared widget, Node state matrix and Chromium tests establish ui.intro as existing native collapsed About this chat details. No shared-widget or CSS change needed. Latest web guidelines fetched; preserve Fluent styling and plain-language/privacy boundaries."},
+    {"decision": "Branch", "status": "current", "evidence": "Clean fix/case-assistance-page-timeout at 099a969c8, matching open PR #2968. Reuse coherent continuing workstream."},
+    {"decision": "Canvas", "status": "current", "evidence": "instanceId rpi-chat-law-references; handle VBGT; extensionId plugin:hve-core:rpi-workflow."},
+    {"decision": "Local acceptance", "status": "satisfied", "evidence": "P03-T01 checked. 81 tests passed including three Chromium tests: collapsed visibility, expanded keyboard access, mobile/desktop bounds, viewer navigation and retained draft. Node syntax, focused lint/format, API mypy (399 files) and whitespace passed. Changes validated but not newly reviewed."},
+    {"decision": "Owner review before commit", "status": "satisfied", "evidence": "After the requested pause, owner said deploy it and selected current focused-demo-exception authorizing commit, push and demo deployment."}
+  ],
+  "blockers": [],
+  "next_action": {"phase": "Implement", "action": "Continue authorized child chat-law-references-about-deploy; P03 remains completed."},
+  "prioritized_follow_ups": []
+}

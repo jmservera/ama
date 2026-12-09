@@ -377,8 +377,11 @@ function simulationPanel() {
     body.replaceChildren(h("p", {}, "Your role does not include this simulation. Ask the quality team. Owner: your team manager. Next action: ask the quality team for the result you need."));
     return box;
   }
+  box.hidden = true;
   const feedback = h("p", { role: "status", "aria-live": "polite" });
   const render = (s) => {
+    box.hidden = s.status === "unavailable" && s.reason === "not-configured";
+    if (box.hidden) return;
     const kids = [h("p", { class: "muted" }, s.label)];
     if (s.status === "unavailable") {
       kids.push(h("p", { role: "status" }, opsOwned(`The simulation is unavailable (${s.reason}). ${s.manual_route}`, OPS_SUPPORT, "refresh to try again, and use the manual route if it continues")));
@@ -424,6 +427,7 @@ function simulationPanel() {
   ask.addEventListener("click", () => run("request", "Requesting proposal"));
   const controls = h("div", {}, observe, " ", ask, feedback);
   api("/api/assistants/simulation/quality").then(render).catch((error) => {
+    box.hidden = false;
     body.replaceChildren(h("p", { class: "err", role: "alert" }, opsOwned(`${error.message || "Simulation unavailable."} Use the manual route.`, OPS_SUPPORT, "refresh to try again, and use the manual route if it continues", error.status)));
   });
   return box;

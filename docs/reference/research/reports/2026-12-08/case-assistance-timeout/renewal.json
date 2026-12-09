@@ -1,0 +1,79 @@
+{
+  "schema": "owner-approved-demo-allowance-renewal/v1",
+  "status": "applied",
+  "scope": {
+    "resource_group": "ama",
+    "application": "ca-cutover-test-demo-api",
+    "deployment_profile": "demo",
+    "database": "retrofit",
+    "table": "assistant_allowance",
+    "authority_reference": "r18-1288-demo-20261130",
+    "selection": "The existing row selected by Limits().pool; never all allowance rows."
+  },
+  "authorization": {
+    "date": "2026-12-08",
+    "source": "Repository owner's explicit decisions in the incident session",
+    "call_ceiling": "50,000 total calls; retain existing usage",
+    "token_ceiling": "500,000,000 (same allowance ratio as before)",
+    "expires": "2027-12-31T23:59:59Z",
+    "production_authority": false
+  },
+  "observed_before": {
+    "source": "Read-only SELECT through the running API container's existing SQL connection settings",
+    "calls": 1000,
+    "tokens": 10000000,
+    "expires": "2026-12-31T23:59:59Z",
+    "used_calls": 1000,
+    "reserved_tokens": 9046293,
+    "call_capacity_remaining": 0,
+    "token_capacity_remaining": 953707
+  },
+  "approved_after": {
+    "calls": 50000,
+    "tokens": 500000000,
+    "expires": "2027-12-31T23:59:59Z",
+    "used_calls": "Retain the value read under the transaction lock.",
+    "reserved_tokens": "Retain the value read under the transaction lock."
+  },
+  "execution_requirements": [
+    "Use focused demo validation, as explicitly directed by the owner after the initial full-gate attempts.",
+    "Re-read the current row and configuration; stop on unexpected ceilings, authority or profile.",
+    "Use the existing application SQL write lock and one atomic transaction.",
+    "Record the owner's authorization, before/after bounds and retained counters in the existing hash-chained audit ledger in the same transaction.",
+    "Do not reset or decrement consumption, rotate the authority to replenish usage, delete history or relax production admission.",
+    "Read back the committed row and audit record on a fresh connection.",
+    "Verify the signed-in registry and a fresh bounded synthetic request; do not treat historical failed cards as new success.",
+    "Leave public simulation, replica count, model settings and deployment unchanged."
+  ],
+  "validation_direction": {
+    "date": "2026-12-08",
+    "owner_instruction": "(if you are trying to run the full gate, just dismiss it, we are not running it for the demo changes)",
+    "scope": "This synthetic-demo incident and approved renewal; no production authority.",
+    "focused_checks": [
+      "87 case-journey, accessibility-baseline and content-standard tests passed.",
+      "API mypy passed on 399 source files.",
+      "Two Chromium scenarios passed for the exact edited JavaScript.",
+      "Four renewal transaction tests passed, including idempotence and atomic rollback when auditing fails.",
+      "Live preview matched the original persisted bounds and retained counters."
+    ],
+    "full_gate": "Stopped at the owner's instruction; no passing full receipt is claimed.",
+    "full_assistant_browser_harness": "Failed on the hidden fourth proposal card; not counted as passing."
+  },
+  "applied_at": "2026-12-08",
+  "audit_reference": "1ad67d548ce6ae14ef46271cefc3ce138890bce03143f0968c7b2f738c4445fb",
+  "result": "renewal-result.json",
+  "live_verification": {
+    "fresh_connection": "Approved ceilings, unchanged counters and audit hash verified.",
+    "registry": "HTTP 200; disabled null; all five releases in force.",
+    "quality_request": {
+      "id": "844f2a70c7ccb795d725d18acb9aff1008a1466123c325e493194d1c10a37302",
+      "case_id": "ZF-2025-0031",
+      "state_at_admission": "pending",
+      "state": "failed",
+      "release_denial": null,
+      "post_deployment_outcome": "Model returned, but output was rejected as failed or malformed evidence.",
+      "completed_model_output_verified": false
+    },
+    "remaining_latency": "One registry read took 15,884 ms. The pagination fix does not remove initial-request latency outliers."
+  }
+}

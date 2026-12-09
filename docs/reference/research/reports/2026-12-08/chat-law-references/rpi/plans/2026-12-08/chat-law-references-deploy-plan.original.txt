@@ -1,0 +1,209 @@
+---
+description: Owner-authorized synthetic demo API rollout
+ms.date: 2026-12-08
+---
+
+# RPI Plan: Chat law references deployment
+
+## Task Metadata
+
+* Task ID and slug: `chat-law-references-deploy`
+* Parent: `chat-law-references`
+* Participation: agent-owned in the existing automatic session
+
+## Executive Summary
+
+Verify the approved chat source from pushed commit `175044d32` in the existing
+synthetic demo API. Another session deployed descendant `e87856ca8` while this
+session's registry publish was stopped. Preserve that newer rollout rather
+than deploying the older image over it. The live chat source matches, and the
+viewer reads real stored provisions without a model call.
+
+### What You May Not Know
+
+The owner explicitly extended the preceding focused demo exception. The full
+gate is skipped, not passed. Exact-head hosted CI is still running.
+Publication needs a short single-IP registry window with verified restoration.
+
+## Phase Checklist
+
+P02 changes the existing API image and its build marker; connections do not change.
+
+<!-- rpi:phase id=P02 -->
+### [ ] P02: Roll out and verify the reference control
+
+Goals:
+* The signed-in deployed chat opens the read-only law viewer without losing a draft.
+
+Dependencies:
+* Parent implementation and owner deployment/validation authorization.
+
+Changes in the map: existing demo API image and build marker.
+
+<!-- rpi:task id=P02-T01 -->
+#### [x] P02-T01: Validate the exact committed image
+
+Goals:
+* A locally verified API container contains the approved source.
+
+Requirements:
+* FR-003, NFR-003.
+
+Details:
+* Build only the committed `src/` context, using the existing Dockerfile and
+  full commit build argument. Run the existing packaged container checker.
+* No source edits, dependency changes or new tests. The parent owns the 81-test
+  regression suite; this task owns packaged startup evidence.
+
+References:
+* [src/api/Dockerfile](../../../src/api/Dockerfile)
+* [src/check-container.py](../../../src/check-container.py)
+* [src/README.md](../../../src/README.md)
+
+Dependencies:
+* None.
+
+<!-- rpi:task id=P02-T02 -->
+#### [x] P02-T02: Verify the shared demo rollout without regression
+
+Goals:
+* One healthy revision serves the approved chat bytes without overwriting newer work.
+
+Requirements:
+* FR-003, NFR-004.
+
+Details:
+* Recheck app latest/ready and activity before writing; stop on a conflicting
+  rollout. Capture settings privately and publish only hashes.
+* Restore the exact captured registry posture in a failure-aware trap; use
+  isolated temporary Docker credentials and remove them after logout.
+* Update image and `ZF_BUILD_COMMIT` only. Require Healthy/Running, ready replicas
+  and 100 percent traffic, then compare template/configuration/identity hashes.
+* A failed rollout does not authorize changing security, auth, SQL or AI settings.
+* Concurrent revision `0000376` contains descendant `e87856ca8`, including the
+  unchanged approved chat source. Observe and validate it instead of writing
+  the older `175044d32` image over it.
+
+References:
+* [infra/README.md](../../../infra/README.md)
+* [docs/reference/research/reports/2026-12-08/case-assistance-timeout/deployment.json](../../../docs/reference/research/reports/2026-12-08/case-assistance-timeout/deployment.json)
+
+Dependencies:
+* P02-T01.
+
+<!-- rpi:task id=P02-T03 -->
+#### [ ] P02-T03: Verify live navigation and preserve the result
+
+Goals:
+* The live button works and its deployment evidence remains available.
+
+Requirements:
+* FR-004, NFR-003, NFR-004.
+
+Details:
+* Check health and the served chat source hash. Reload the signed-in document,
+  open chat and activate the reference link. Check the viewer, legal caveat,
+  original chat and synthetic unsent draft; do not invoke a model.
+* Record current exact-head hosted results without calling pending/skipped
+  checks successful. Independent exact-head review is not established.
+* Preserve the deployment receipt and original child plan/changes/state in the
+  report folder with hashes. Honor the owner's pre-commit review direction for
+  any new evidence commit; do not merge.
+
+References:
+* [src/api/src/zava_forward/api/web/chat.js](../../../src/api/src/zava_forward/api/web/chat.js)
+* [src/api/src/zava_forward/api/web/law.html](../../../src/api/src/zava_forward/api/web/law.html)
+* [docs/reference/method/tracking-retention-policy.md](../../../docs/reference/method/tracking-retention-policy.md)
+
+Dependencies:
+* P02-T02.
+
+## User Decisions and Requirements
+
+### Confirmed User Direction
+
+* Push and deploy the reviewed fix; no merge requested.
+* Use the focused demo exception explicitly selected for this rollout.
+* Pause before committing new, unreviewed changes.
+
+### Planning Decisions and Feedback
+
+| Group | Decision or feedback item | Status | Owner | Rationale and evidence | Impact |
+| --- | --- | --- | --- | --- | --- |
+| D6 | Focused demo exception | confirmed | User | Current structured answer after full-tier warning | P02 proceeds without claiming a full receipt |
+| D7 | Reuse existing image publication procedure | decided | Agent | Previous same-branch rollout and stable preflight | No infrastructure redesign |
+
+## Planning Readiness and Next Step
+
+| Field | Record |
+| --- | --- |
+| Execution and readiness | Complete / Ready |
+| Blockers | None |
+| Critique | skipped; child default |
+| Research | Reused parent and recorded preceding deployment evidence |
+| Next action | Automatic Implement, P02-T01 |
+| Changes record | `.copilot-tracking/changes/2026-12-08/chat-law-references-deploy-changes.md` |
+
+## Goals
+
+* Make the approved reference control available in the synthetic demo.
+
+## Scope and Non-Goals
+
+* Scope: existing `ca-cutover-test-demo-api` in `ama`, one API image.
+* Exclude production, merge, other apps, data changes, approvals and model calls.
+
+## Functional Requirements
+
+* FR-003: Serve the approved chat bytes from commit `175044d32` with a traceable
+  immutable image and full build marker. An already-running descendant is
+  acceptable when its chat bytes match; do not overwrite concurrent updates.
+* FR-004: The signed-in chat opens the existing law viewer in a new tab while
+  preserving its unsent synthetic draft and conversation.
+
+## Non-Functional Requirements
+
+* NFR-003: Existing packaged Docker checks pass; live health is HTTP 200 and
+  served chat bytes equal the committed source.
+* NFR-004: Registry posture and unrelated template/configuration/identity values
+  are unchanged. Retain the immutable image digest, live result and gate limits.
+
+## Risks and Open Questions
+
+| Priority | Risk | Work | Smallest control | Owner |
+| --- | --- | --- | --- | --- |
+| High | Concurrent app/registry operations | P02-T02 | Fresh reads; stop on conflicting state | Agent |
+| High | Registry restore failure | P02-T02 | Trap, explicit failure status and exact readback | Agent |
+| Medium | Existing tab retains old JavaScript | P02-T03 | Full document reload | Agent |
+
+## Dependencies
+
+* Existing Azure CLI/Docker access and the shared signed-in synthetic browser.
+
+## Sources
+
+* Parent approved commit and local Review.
+* Existing Dockerfile, checker and previous deployment record linked above.
+* No BRD/PRD/ADR requirement is added or changed by this operational rollout.
+
+## Critique Disposition
+
+* Skipped under the child-session default; no new application design.
+* Exact removals: none. Maximum new tests: zero. No generated source target.
+
+## Artifact Self-Check
+
+* [x] Scope, tasks, dependencies, requirements, owner exception and risks agree.
+* [x] Plan records local/hosted/live evidence limits and excluded authority.
+
+## Follow-Up Items
+
+* Better reference retrieval remains outside this navigation rollout.
+* Integrated-browser popup interception prevents a managed native new-tab
+  handle. Keep that live limitation separate from the passing local Chromium
+  popup test and the live authenticated viewer/content checks.
+
+## Handoff
+
+The automatic parent continues with P02-T01. No additional application Review
+is requested; the child will validate deployment but not claim a new Review.

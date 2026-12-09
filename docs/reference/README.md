@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-12-06
+ms.date: 2026-12-08
 ms.topic: overview
 ---
 
@@ -82,6 +82,25 @@ unperformed live smoke are explicit.
 The pilot covers Employee advisory lenses only;
 specialist-worker quality and broader acceptance remain unmeasured.
 
+The [8 December chat-reference review](./research/reports/2026-12-08/chat-law-references/rpi/reviews/logs/2026-12-08/chat-law-references-review.md)
+records persistent "Open references" navigation to the existing law viewer,
+including replies without a cited provision. All 81 focused tests pass.
+The [preservation manifest](./research/reports/2026-12-08/chat-law-references/evidence-manifest.json)
+maps byte-preserved originals and their original path context. Independent
+exact-head review, hosted CI and deployment are not established by this note.
+Labelled navigation copies of the plan and changes rebase repository links;
+their unchanged originals and both sets of hashes remain in the manifest.
+The [deployment observation](./research/reports/2026-12-08/chat-law-references/deployment.json)
+confirms the button's source on healthy revision `0000376` and a live read of
+the law viewer. A concurrent rollout included the fix; it was not overwritten
+with this session's older image. Native popup capture remains a live-test limit.
+The [9 December placement follow-up](./research/reports/2026-12-09/chat-law-references-about/evidence-manifest.json)
+preserves the approved move into "About this chat" and its 81 passing focused
+tests. Its [deployment observation](./research/reports/2026-12-09/chat-law-references-about/deployment.json)
+records healthy revision `0000377`, live collapsed/expanded behavior and an
+authenticated viewer read. Native popup activation remains covered locally,
+not re-observed live; final hosted results are reported separately on the PR.
+
 The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
 puts the deck in speaking order for a 40-minute interview: pages 1 to 30 are the
 pitch (context and stakes, options to recommendation, demo, risks, cost and
@@ -127,6 +146,15 @@ The [issue 2768 r5 note](./research/2026-12-04-issue-2768-live-r5.md) records th
 The [issue 2768 r10 note](./research/2026-12-04-issue-2768-live-r10.md) re-measures the live queue read-only on revision 0000347, adds a logged rejection reason for malformed model replies (not deployed) and gives a per-criterion table.
 
 The [issue 2768 r26 note](./research/2026-12-07-issue-2768-live-r26.md) is a 6,000-row live census on revision 0000370 with a desktop screenshot, an oversize-rescan guard, actionable-first page order and a per-criterion table (#2768).
+Its 8 December follow-up separates the case-panel paging timeout, exhausted
+1,000-call allowance and unconfigured public simulation on revision 0000374.
+It records the timeout correction deployed on revision 0000375 and the applied,
+audited 50,000-call, 500,000,000-token renewal with consumption retained.
+Both case panels load after a full refresh. A fresh Quality request passed
+admission but its returned model response was rejected; generation remains unresolved.
+The follow-up hides the optional public simulation card when it is unconfigured,
+without hiding errors from a configured simulator. It is deployed on revision
+0000376 and verified on both reported cases after a full refresh.
 
 The [issue 2784 note](./research/issue-2784-live-2026-12-04.md) records the live demo baseline check (54 PASS, 0 FAIL, 6 BLOCKED, 2 NOT RUN), the unproven items and a per-criterion table (#2784).
 

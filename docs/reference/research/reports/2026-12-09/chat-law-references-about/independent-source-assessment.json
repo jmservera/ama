@@ -1,0 +1,20 @@
+{
+  "task": "chat-law-references-about-deploy",
+  "reviewer": "Independent read-only code-review agent 94c8a542-c3e6-40b5-92be-72adedf0058a",
+  "head": "22d0b9d0cd3c3ef6fc484fe83c3a25f7c081b4e0",
+  "base": "099a969c8867a75c1341cfe352c1833788d0e23a",
+  "scope": "This commit only; employee adapter, shared-widget context, fake-DOM and Chromium regression harnesses, related documentation and evidence.",
+  "outcome": "No significant issues found in the reviewed changes.",
+  "findings": [],
+  "independently_rerun": [
+    "12 fake-DOM/lifecycle tests",
+    "Both JavaScript syntax checks",
+    "All six retained evidence hashes"
+  ],
+  "not_independently_rerun": "The recorded 81-test suite including three Chromium tests, ruff/format and API mypy.",
+  "limits": [
+    "Separate from human approval.",
+    "Full gate remains explicitly skipped under the fresh owner focused-demo-exception.",
+    "No assessment claim for a later head, packaged-image checks, hosted CI, deployment/live behavior or assistive-technology conformance."
+  ]
+}

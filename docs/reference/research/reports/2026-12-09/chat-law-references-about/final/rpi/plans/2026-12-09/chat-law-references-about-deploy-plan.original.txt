@@ -1,0 +1,178 @@
+---
+description: "Owner-authorized deployment of reference navigation inside About."
+ms.date: "2026-12-09"
+---
+
+# RPI Plan: Deploy chat reference placement
+
+## Task Metadata
+
+* Task ID and slug: `chat-law-references-about-deploy`.
+* Parent: `chat-law-references-about`; automatic, agent-owned.
+
+## Executive Summary
+
+Publish the reviewed layout change to PR #2968 and deploy its exact image to
+the existing synthetic demo API. Preserve all unrelated app and registry
+settings. Planning is complete and ready.
+
+### What You May Not Know
+
+The owner selected a new `focused-demo-exception` for this rollout. The full
+gate is skipped, not passed. Production, merging, SQL and model calls are
+excluded.
+
+## Phase Checklist
+
+P04 changes only the existing demo API image and its build marker.
+
+<!-- rpi:phase id=P04 -->
+### [ ] P04: Publish, deploy and verify the approved placement
+
+Goals:
+* The deployed chat exposes reference navigation only inside expanded About.
+
+Dependencies:
+* Completed P03 and current owner commit/push/deployment authorization.
+
+Changes in the map: demo API image and source marker.
+
+<!-- rpi:task id=P04-T01 -->
+#### [x] P04-T01: Publish approved source and verify its package
+
+Goals:
+* A traceable commit and checked image contain the approved link placement.
+
+Requirements:
+* `FR-007`, `NFR-007`.
+
+Details:
+* Preserve original P03 evidence as literal text with source-to-copy hashes.
+  Update knowledge-base navigation/log without changing historical records.
+* Use the authenticated account's repository-local privacy-safe email, commit
+  only owned files and push to the existing branch/PR.
+* Run focused tests and build an isolated archive of exact committed `src/`.
+  Run the existing packaged container checker.
+* Obtain independent exact-head assessment; keep its limits distinct from the
+  skipped child RPI Review. No new tests or source edits are planned.
+
+References:
+* [src/api/Dockerfile](../../../src/api/Dockerfile).
+* [src/check-container.py](../../../src/check-container.py).
+* [.copilot-tracking/changes/2026-12-09/chat-law-references-about-changes.md](../../changes/2026-12-09/chat-law-references-about-changes.md).
+* [docs/reference/method/tracking-retention-policy.md](../../../docs/reference/method/tracking-retention-policy.md).
+
+Dependencies:
+* None.
+
+<!-- rpi:task id=P04-T02 -->
+#### [x] P04-T02: Update only the shared demo API image
+
+Goals:
+* One healthy revision serves the approved source without a settings regression.
+
+Requirements:
+* `FR-007`, `NFR-007`, `NFR-008`.
+
+Details:
+* Recheck latest/ready and resource-group activity immediately before writes.
+  Stop on concurrent changes; never overwrite a newer rollout.
+* Use the existing short single-IP ACR window and explicit rootless endpoint
+  with isolated credentials. Independently compare full captured registry
+  posture after the helper; restoration mismatch is a failure.
+* Deploy by immutable digest and full build commit, targeting only container
+  `api`. Preserve sidecars, configuration, identity and other environment.
+* Verify Healthy/Running, ready replicas and 100 percent traffic. Retain the
+  preceding digest for rollback; no auth/security/SQL/AI setting changes.
+
+References:
+* [infra/README.md](../../../infra/README.md): existing manual demo image rollouts.
+
+Dependencies:
+* P04-T01.
+
+<!-- rpi:task id=P04-T03 -->
+#### [ ] P04-T03: Verify live About navigation and retain results
+
+Goals:
+* The live layout and viewer behavior are verified, with durable evidence.
+
+Requirements:
+* `FR-008`, `NFR-007`, `NFR-008`.
+
+Details:
+* Check health and served chat bytes, reload the signed-in page, assert About
+  hides the link when closed and exposes it when opened, verify the composer
+  no longer contains it and the short warning stays visible.
+* Verify keyboard access, draft retention and the read-only law viewer without
+  sending a question. Report any integrated-browser popup limitation.
+* Retain a deployment receipt and original child records with hashes. Publish
+  final documentation and observe exact-head hosted CI. Do not merge.
+
+References:
+* [src/api/src/zava_forward/api/web/chat.js](../../../src/api/src/zava_forward/api/web/chat.js).
+* [src/api/src/zava_forward/api/web/law.html](../../../src/api/src/zava_forward/api/web/law.html).
+
+Dependencies:
+* P04-T02.
+
+## User Decisions and Requirements
+
+### Confirmed User Direction
+
+* Owner said "deploy it" after the pre-commit review pause.
+* Owner selected `focused-demo-exception`: commit, push and deploy to the
+  existing synthetic demo using focused and packaged-container checks.
+* No merge or production rollout.
+
+### Planning Decisions and Feedback
+
+| Group | Decision or feedback item | Status | Owner | Evidence | Impact |
+| --- | --- | --- | --- | --- | --- |
+| D9 | Current focused demo exception | confirmed | User | Current structured deployment approval | Full gate explicitly skipped |
+
+## Planning Readiness and Next Step
+
+* Execution Complete / Ready; no blockers.
+* Research reused: completed P03, original deployment procedure and fresh
+  Docker/Azure preflight. Existing revision `0000376` is stable.
+* Next: P04-T01; no further routine approval is needed.
+
+## Functional Requirements
+
+* `FR-007`: Deploy the approved committed source as an immutable API image.
+* `FR-008`: Live About contains the reference link; the composer does not.
+  Native viewer navigation preserves chat and draft.
+
+## Non-Functional Requirements
+
+* `NFR-007`: Focused and packaged checks pass, health is HTTP 200, live source
+  matches the commit, and hosted results are reported for the exact final head.
+* `NFR-008`: Registry posture and unrelated app settings remain identical.
+  Retain revision/digest, configuration hashes and explicit gate limitations.
+
+## Risks and Open Questions
+
+| Risk | Work | Control | Owner |
+| --- | --- | --- | --- |
+| Concurrent rollout | P04-T02 | Fresh before-write comparisons | Agent |
+| Registry window restoration | P04-T02 | Trap and independent exact readback | Agent |
+| Cached browser source | P04-T03 | Full page reload and served-byte comparison | Agent |
+
+## Critique Disposition
+
+* Critique and RPI Review skipped by child defaults, not described as passes.
+* Exact test removals none; maximum additions zero; no generated source.
+
+## Artifact Self-Check
+
+* Scope, current authorization, dependency order and evidence boundaries agree.
+* No BRD, PRD or ADR requirement changes.
+
+## Follow-Up Items
+
+* None.
+
+## Handoff
+
+The automatic parent continues through P04 without merging.

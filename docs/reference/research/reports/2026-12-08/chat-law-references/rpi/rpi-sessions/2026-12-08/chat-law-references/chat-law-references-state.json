@@ -1,0 +1,43 @@
+{
+  "task_id": "chat-law-references",
+  "task_slug": "chat-law-references",
+  "session_name": "Chat law references",
+  "parent_task": null,
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "running",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-08/chat-law-references-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-08/chat-law-references-plan.md",
+    "critique": ".copilot-tracking/reviews/plans/2026-12-08/chat-law-references-plan-critique.md",
+    "changes": ".copilot-tracking/changes/2026-12-08/chat-law-references-changes.md",
+    "review": ".copilot-tracking/reviews/logs/2026-12-08/chat-law-references-review.md"
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-08/chat-law-references-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-08/chat-law-references-plan.md"],
+    "critique": [".copilot-tracking/reviews/plans/2026-12-08/chat-law-references-plan-critique.md"],
+    "changes": [".copilot-tracking/changes/2026-12-08/chat-law-references-changes.md"],
+    "review": [".copilot-tracking/reviews/logs/2026-12-08/chat-law-references-review.md"]
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "Restore employee-chat access to LawStore references, with regression tests and related documentation. No deployment, legal-rule change, private data access, unrelated cleanup or automatic push."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "User selected end-to-end."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "User selected end-to-end."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "User selected end-to-end."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "User selected end-to-end."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "User selected end-to-end."},
+    {"decision": "Subagent use", "status": "auto", "evidence": "Direct work by default; separate review only if required by repository gates."},
+    {"decision": "Planning critique", "status": "standard", "evidence": "First-task default."},
+    {"decision": "Review step", "status": "run", "evidence": "First-task default."},
+    {"decision": "Branch and existing work", "status": "current", "evidence": "User selected continue-branch: fix/case-assistance-page-timeout. Preserve existing renewal work; another session committed its result during research."},
+    {"decision": "Research disposition", "status": "executed", "evidence": "Research F1-F3, C1-C4. Wider/Deeper/Contrarian complete; Planning Readiness Ready. Reuse existing /law.html without weakening provision validation."},
+    {"decision": "Canvas", "status": "current", "evidence": "instanceId rpi-chat-law-references; handle VBGT; extensionId plugin:hve-core:rpi-workflow."},
+    {"decision": "Owner review before commit", "status": "satisfied", "evidence": "After pausing with four changed files and passing test results, user replied good, go ahead on 2026-12-08. This authorizes resuming and committing the reviewed fix; no deployment or automatic push."}
+  ],
+  "blockers": [],
+  "next_action": {"phase": "Follow-up", "action": "Preserve original RPI evidence and commit the reviewed local fix; explicit push approval, independent review, hosted CI and deployment remain separate."},
+  "prioritized_follow_ups": []
+}

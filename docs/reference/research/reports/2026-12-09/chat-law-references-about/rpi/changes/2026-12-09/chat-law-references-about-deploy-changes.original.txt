@@ -1,0 +1,42 @@
+---
+description: "Publication and rollout evidence for the approved chat placement."
+ms.date: "2026-12-09"
+---
+
+# RPI Changes: Deploy chat reference placement
+
+## Status
+
+Full P04 plan in progress. P04-T01 begins with preservation and exact-source
+publication. The owner explicitly approved commit, push and a new focused
+demo exception after reviewing the four-file layout change.
+
+## Completed Work
+
+* Preflight: branch `fix/case-assistance-page-timeout`, open PR #2968, source
+  base `099a969c8`. Demo revision `0000376` equals latest ready; no concurrent
+  app activity was reported. Rootless Docker endpoint verified.
+* Registry captured as public Disabled, default Deny, no IP/virtual rules and
+  exports disabled.
+
+## Validation
+
+* P03: 81 tests passed, including three Chromium tests; syntax, focused ruff
+  lint/format, API mypy (399 files) and whitespace passed.
+* Packaged image, independent exact-head assessment, new hosted CI and live
+  rollout: pending.
+* Full local gate: explicitly skipped by the owner's current focused demo
+  exception, not passed.
+* No model question or data change is authorized.
+
+## Business Alignment
+
+* None.
+
+## Blockers and Remaining Work
+
+* P04-T01, P04-T02 and P04-T03 remain.
+
+## Follow-Up Items
+
+* None.

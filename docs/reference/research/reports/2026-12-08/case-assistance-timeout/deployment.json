@@ -1,0 +1,104 @@
+{
+  "schema": "owner-authorized-demo-deployment/v1",
+  "date": "2026-12-08",
+  "resource_group": "ama",
+  "application": "ca-cutover-test-demo-api",
+  "pull_request": "https://github.com/jmservera/ama/pull/2968",
+  "source_commit": "d6418830a870ab8ed0d63f7f1a833b7cc1f8c7bd",
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:5ab9262ff41d716a7bd11f99ca15e20b383df6a9fe2c10ad9076e20bdb12c7e5",
+  "revision": {
+    "name": "ca-cutover-test-demo-api--0000375",
+    "created_at": "2026-12-08T22:40:21+00:00",
+    "health": "Healthy",
+    "running": "Running",
+    "active": true,
+    "traffic_weight": 100,
+    "latest_ready": "ca-cutover-test-demo-api--0000375",
+    "build_commit": "d6418830a870ab8ed0d63f7f1a833b7cc1f8c7bd",
+    "replicas_observed": 2,
+    "all_replica_containers_ready": true,
+    "container_restarts_observed": 0
+  },
+  "previous_revision": "ca-cutover-test-demo-api--0000374",
+  "preserved_settings": {
+    "method": "Hash the complete template with only the API image and ZF_BUILD_COMMIT excluded; compare configuration and identity separately.",
+    "template_before_and_after_sha256": "c6466e4e7fbf16ff0e79db046cc24464a490355f990631e17fab79728e0a471c",
+    "configuration_before_and_after_sha256": "876d1ccf72f2244bbdc3fd2c09c298fcb1b44128a63b35d87900d469d44b76fa",
+    "identity_before_and_after_sha256": "7971d4739fe5ef3b933ca27ae9d2e45629dfb53b28785d3f88498b0c0dad65a7",
+    "min_replicas": 2,
+    "max_replicas": 4,
+    "public_simulation": "Not configured; unchanged."
+  },
+  "registry_window": {
+    "explicit_owner_approval": true,
+    "scope": "One API image push, restricted to this machine's outbound IPv4 address.",
+    "before_and_restored": {
+      "publicNetworkAccess": "Disabled",
+      "networkRuleSet": {
+        "defaultAction": "Deny",
+        "ipRules": [],
+        "virtualNetworkRules": []
+      },
+      "exportPolicy": {
+        "status": "disabled"
+      }
+    },
+    "exact_before_after_comparison": "Passed",
+    "temporary_docker_credentials": "Logged out and removed."
+  },
+  "focused_validation": {
+    "packaged_container": "Docker controls, negative probes, hardened and plain non-root startup passed using src/check-container.py.",
+    "public_healthz": "HTTP 200; body ok.",
+    "served_assistants_js": {
+      "http_status": 200,
+      "sha256": "672fdda513884afd396d8d0806d617c4ea1ff6fec08802215d6892c8d54bca38",
+      "matches_local_source": true
+    },
+    "initial_retained_document": {
+      "case_id": "ZF-2025-0148",
+      "navigation_to_panel_ms": 14198,
+      "result": "Timed out before a full reload; same-document hash navigation retained predeployment JavaScript."
+    },
+    "case_panels": [
+      {
+        "case_id": "ZF-2025-0148",
+        "fresh_document_reload": true,
+        "navigation_to_complete_panel_ms": 19419,
+        "status": "Assistance available. Proactive checks enabled.",
+        "count_known": true,
+        "request_buttons": 5
+      },
+      {
+        "case_id": "ZF-2025-0031",
+        "navigation_to_complete_panel_ms": 8391,
+        "status": "Assistance available. Proactive checks enabled.",
+        "count_known": true,
+        "request_buttons": 5
+      }
+    ],
+    "signed_in_registry": {
+      "http_status": 200,
+      "disabled": null,
+      "assistant_count": 5
+    }
+  },
+  "remaining_quality_failure": {
+    "id": "844f2a70c7ccb795d725d18acb9aff1008a1466123c325e493194d1c10a37302",
+    "case_id": "ZF-2025-0031",
+    "state_at_admission": "pending",
+    "state_after_deployment": "failed",
+    "release_denial": null,
+    "envelope_outcome": "returned",
+    "model": "gpt-6.1-terra-2026-10-26",
+    "has_output": false,
+    "reason": "Failed or malformed evidence proposal; human/manual work required.",
+    "model_generation_fixed": false
+  },
+  "gates": {
+    "full_local_gate": "Stopped at the owner's explicit direction for these demo changes.",
+    "source_ci_run": "https://github.com/jmservera/ama/actions/runs/48178491857",
+    "hosted_checks_snapshot": "25 of 30 checks succeeded; five were still running when recorded.",
+    "independent_exact_head_review": "Not established.",
+    "merge": "Not authorized or performed."
+  }
+}

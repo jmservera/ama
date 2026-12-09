@@ -1,0 +1,18 @@
+[
+  {
+    "scenario": "not-configured",
+    "passed": true
+  },
+  {
+    "scenario": "configured",
+    "passed": true
+  },
+  {
+    "scenario": "configured-error",
+    "passed": true
+  },
+  {
+    "scenario": "network-error",
+    "passed": true
+  }
+]

@@ -16841,3 +16841,142 @@ the dated findings already recorded in this log.
 ## [2026-12-08] add | Issue 2784 demo check r2
 
 * Added [issue 2784 r2 note](./research/2026-12-08-issue-2784-live-r2.md) with its output folder: live runs after the AI hold cleared, a gap-check retry and a slow-map BLOCKED classification in the checker, and a per-criterion table.
+
+## [2026-12-08] query | Case assistance timeout and approved allowance renewal
+
+* Updated the [issue 2768 evidence](./research/2026-12-07-issue-2768-live-r26.md)
+  with signed-in case reads, the read-only stored allowance query and the
+  unconfigured simulation finding. The 1,000-call allowance is exhausted;
+  current task releases are in force, while old denied cards remain historical.
+* Recorded the browser deadline correction, 87 passing targeted tests, two
+  Chromium scenarios and the existing full browser harness failure.
+* Preserved the [owner-approved renewal](./research/reports/2026-12-08/case-assistance-timeout/renewal.json):
+  50,000 total calls, 500,000,000 total tokens, expiry 31 December 2027, usage
+  retained. It has not been applied; the SQL/control operation requires the
+  full tier and an atomic audit record. Updated the index.
+
+## [2026-12-08] query | Owner-directed focused validation for demo renewal
+
+* The owner explicitly stopped the full gate for these demo changes. Its
+  prerequisite refusals are not a passing receipt. The approved renewal keeps
+  atomic auditing, unchanged consumption and all production boundaries.
+* Added the retained one-time procedure and four passing transaction tests
+  beside the [renewal record](./research/reports/2026-12-08/case-assistance-timeout/renewal.json).
+  A live read-only preview confirmed its exact before/after bounds. Application
+  and post-renewal verification are still pending.
+
+## [2026-12-08] update | Applied audited demo allowance renewal
+
+* Updated the [incident follow-up](./research/2026-12-07-issue-2768-live-r26.md)
+  and index with the applied result. A fresh SQL connection verified the approved
+  ceilings and expiry, unchanged consumption and the atomic audit hash.
+* Preserved the [execution receipt](./research/reports/2026-12-08/case-assistance-timeout/renewal-result.json).
+  The signed-in registry hold cleared. A fresh Quality request was admitted
+  without a release denial but remained pending; no model-output success is claimed.
+  Initial registry latency outliers and the separately unconfigured public
+  simulation remain.
+
+## [2026-12-08] update | Case assistance fix deployed to ACA
+
+* Added the [deployment record](./research/reports/2026-12-08/case-assistance-timeout/deployment.json)
+  and updated the [incident follow-up](./research/2026-12-07-issue-2768-live-r26.md)
+  and index. Owner-authorized revision 0000375 is Healthy, Running and serving
+  100 percent of traffic. Container startup checks passed; unrelated application
+  settings and the captured registry posture were preserved.
+* Both reported case panels show assistance available after a full document
+  reload. The fresh Quality request later failed validation despite a returned
+  model response and no release denial. This remains unresolved, separately
+  from the deployed timeout fix and the unconfigured public simulation.
+* PR #2968 is open, not merged. The full gate remains stopped at the owner's
+  direction; independent exact-head review is not established.
+
+## [2026-12-08] update | Hide the unconfigured public simulation card
+
+* Updated the [incident follow-up](./research/2026-12-07-issue-2768-live-r26.md)
+  and index with the owner's conditional-visibility request. The card stays
+  hidden while configuration loads and for `not-configured`; configured
+  failures retain the manual route.
+* All 89 focused tests, API mypy and four Chromium scenarios passed.
+  Publication and ACA rollout are owner-authorized and pending verification.
+
+## [2026-12-08] query | Persistent employee-chat law references
+
+* Added persistent "Open references" navigation to the existing read-only
+  law viewer, independent of reply citations and chat storage. It opens a new
+  tab without clearing the conversation or draft. Specific cited-document
+  controls and legal-applicability notices are unchanged.
+* Preserved the [original RPI review](./research/reports/2026-12-08/chat-law-references/rpi/reviews/logs/2026-12-08/chat-law-references-review.md),
+  research, plan, critique, changes and state with a
+  [source-to-copy hash manifest](./research/reports/2026-12-08/chat-law-references/evidence-manifest.json).
+  Earlier test failures and the owner's pre-commit pause and approval remain
+  recorded. Updated the index and API README.
+* All 81 focused tests pass, including three Chromium tests. Syntax, ruff,
+  formatting, API mypy and whitespace checks pass. This is a focused-tier UI
+  change, not a deployment, hosted CI result or independent exact-head review.
+
+## [2026-12-08] correction | Chat-reference archive navigation
+
+* Hosted CI found 11 unresolved links in the first published plan and changes
+  copies. Their destinations still used the original tracking-folder depth.
+  The application and regression tests were not the failing boundary.
+* Preserved those two originals unchanged as text, with the same hashes.
+  Labelled Markdown navigation copies rebase only repository destinations;
+  the [manifest](./research/reports/2026-12-08/chat-law-references/evidence-manifest.json)
+  records both forms without altering findings or validation history.
+
+## [2026-12-08] query | Live chat-reference rollout verified
+
+* Pushed the approved source commit `175044d32` to PR #2968. The owner explicitly
+  extended the focused demo exception; no full gate pass is claimed.
+* The first image publication failed on an isolated Docker context mismatch.
+  Its registry window was restored. Before retrying, a concurrent session
+  deployed descendant `e87856ca8` as healthy revision `0000376`. This session
+  verified it instead of overwriting newer work with its older image.
+* The [deployment observation](./research/reports/2026-12-08/chat-law-references/deployment.json)
+  records 100 percent traffic, two ready replicas, unchanged revision settings
+  outside API image/build marker, matching served chat bytes and the visible
+  link. The authenticated law viewer showed 16 sources and 4 gaps; a stored
+  Awaab's Law Phase 1 provision opened. Draft retention was checked without a
+  model question. Integrated-browser native popup capture was unavailable.
+* The exact two-test link guard passes in a clean tracked-tree candidate.
+  The earlier hosted failure remains recorded; a new hosted pass is pending.
+
+## [2026-12-08] update | Disabled simulation card hidden on ACA
+
+* The [follow-up deployment record](./research/reports/2026-12-08/case-assistance-timeout/simulation-visibility-deployment.json)
+  records Healthy revision 0000376 at 100 percent traffic. Both reported cases
+  have no visible simulation heading and retain available assistance panels.
+  The served asset hash matches source; unrelated settings and the captured
+  registry posture were preserved.
+* Image-source CI failed on existing chat-reference archive links, which the
+  other session is correcting. No passing CI or independent exact-head review
+  is claimed. Updated the incident follow-up and index.
+
+## [2026-12-09] update | Chat references inside About
+
+* Moved "Open references" into "About this chat" at the owner's request,
+  retaining the short privacy warning above the question box. The existing
+  read-only viewer, citation rules and draft retention are unchanged.
+* All 81 focused tests pass, including native Chromium visibility, keyboard
+  and navigation checks. Syntax, ruff, format, API mypy and whitespace pass.
+  The original expected failing regression and corrected keyboard expectation
+  remain in the [preserved records](./research/reports/2026-12-09/chat-law-references-about/evidence-manifest.json).
+* After the pre-commit pause, the owner authorized commit, push and a new
+  focused-demo deployment exception. No full gate pass, merge or production
+  rollout is claimed. Deployment and exact-head hosted results follow.
+
+## [2026-12-09] query | About reference placement deployed
+
+* Published reviewed source `22d0b9d0c` and deployed its exact checked image to
+  synthetic demo revision `0000377`: Healthy/Running, 100 percent traffic,
+  two ready replicas. No merge or production rollout occurred.
+* The [receipt](./research/reports/2026-12-09/chat-law-references-about/deployment.json)
+  records matching live source, keyboard access inside About, no composer
+  reference link, retained warning/draft and a read-only stored provision.
+  All unrelated template, configuration and identity values match; the
+  registry's captured closed posture was restored exactly.
+* The [independent source assessment](./research/reports/2026-12-09/chat-law-references-about/independent-source-assessment.json)
+  has no significant findings on that exact source head. Its original
+  response is retained alongside the structured record. Native popup
+  activation was not re-observed live. Hosted checks were pending at receipt
+  capture; final documentation-head results will be recorded on PR #2968.

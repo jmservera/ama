@@ -2,7 +2,7 @@
 title: Zava Forward API and web workbench
 description: Staff features, configuration, local run, honest limits and container checks for the api project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-11-27
+ms.date: 2026-12-08
 ms.topic: reference
 ---
 
@@ -19,6 +19,18 @@ The welcome page embeds its favicon using the existing inline-media path,
 so anonymous visitors need no additional public asset permissions. Other
 pages use the existing release-versioned static assets. Authentication and
 resident host checks are unchanged.
+
+## Case assistance loading
+
+The case panel gives the initial registry/proposal reads and each subsequent
+history page a separate 10-second deadline. Completed pages renew the deadline,
+so a long history does not time out merely because its combined load exceeds
+10 seconds. A stalled request still shows the manual route. Counts and review
+controls appear only after all pages finish.
+
+This loading deadline is separate from task release admission, the shared
+durable allowance and the optional public simulation configuration. Renewing
+the browser deadline changes none of those controls.
 
 ## Map sensor loading
 
@@ -44,6 +56,18 @@ The synthetic keyboard regression is
 `python3 src/api/checks/regulatory_ux_check.py` from the repository root.
 It checks the notes in populated and empty states, including failed requests,
 and verifies that refresh preserves the chosen mode.
+
+## Employee chat references
+
+"Open references" is inside "About this chat", leaving space above the
+question box for the privacy warning. Expand the notice to use it before the
+first reply or when a reply has no cited provision. It opens the read-only
+law store viewer in a new tab, leaving the conversation and draft in place.
+Stored source status, search and provision text remain in that viewer.
+
+A reply's "Read saved document" control still opens its specific versioned
+provision. A reference availability notice is not a provision and does not
+create a document link. Neither route verifies current legal applicability.
 
 ## Opt-in operational tracing
 
@@ -6197,6 +6221,9 @@ home and readings stored in a separate simulation store, never the private worki
   with an explicit code.
 * Routes: `GET /api/assistants/simulation/quality`, `POST .../observe`, `POST .../request`.
   Results stay unapproved proposals and change no case. The panel is labelled synthetic.
+  The case panel stays hidden while configuration is checked and when the route reports
+  `not-configured`. Configured-store failures and failed status requests still show the
+  existing error and manual route; hiding the optional panel does not enable the simulator.
 * Limits: the private captured-data AI route stays off. The seal is in-process, so hostile
   code that reads the key file is out of scope. The real withdrawal and suspension race is
   not made atomic. There is no separate SQL Server login; SQLite files are the boundary.
