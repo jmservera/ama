@@ -1,6 +1,6 @@
 {
   "task_id": "assessment-demo-document",
-  "snapshot": "Preserved RPI research, plan, critique, changes, cancelled review and session states before PR publication and ACA deployment.",
+  "snapshot": "Final preserved RPI records and ACA deployment receipt (revision ca-cutover-test-demo-api--0000381).",
   "context": "Byte-preserved Markdown originals are stored as literal text so historical relative links do not act as broken live navigation.",
   "records": [
     {
@@ -20,8 +20,8 @@
     {
       "source": ".copilot-tracking/plans/2026-12-09/assessment-demo-document-plan.md",
       "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/rpi/plans/2026-12-09/assessment-demo-document-plan.original.txt",
-      "source_sha256": "52b963ffc4b99ca7a4a473350708967c75ba640b375a665ac25de53735bdfad1",
-      "stored_sha256": "52b963ffc4b99ca7a4a473350708967c75ba640b375a665ac25de53735bdfad1",
+      "source_sha256": "c1f3fa8da5fabe82d9eaf193cd69da4b663851c1f8613fefeb262f528bc6b39d",
+      "stored_sha256": "c1f3fa8da5fabe82d9eaf193cd69da4b663851c1f8613fefeb262f528bc6b39d",
       "bytes": 15004
     },
     {
@@ -34,9 +34,9 @@
     {
       "source": ".copilot-tracking/changes/2026-12-09/assessment-demo-document-changes.md",
       "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/rpi/changes/2026-12-09/assessment-demo-document-changes.original.txt",
-      "source_sha256": "6e0bafa5498e7ea4ea055ae0197aa22376ea4b72f638ecbd3dce1dfb97b0fbab",
-      "stored_sha256": "6e0bafa5498e7ea4ea055ae0197aa22376ea4b72f638ecbd3dce1dfb97b0fbab",
-      "bytes": 9046
+      "source_sha256": "c092b9a7817a3d8c4926f76e0d8ab5e64917831cf250d5e37a286005ca278891",
+      "stored_sha256": "c092b9a7817a3d8c4926f76e0d8ab5e64917831cf250d5e37a286005ca278891",
+      "bytes": 10180
     },
     {
       "source": ".copilot-tracking/reviews/logs/2026-12-09/assessment-demo-document-review.md",
@@ -55,9 +55,13 @@
     {
       "source": ".copilot-tracking/rpi-sessions/2026-12-09/pas2035-generation/assessment-demo-document-state.json",
       "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/rpi/rpi-sessions/2026-12-09/pas2035-generation/assessment-demo-document-state.json",
-      "source_sha256": "02e4fcab6a10ac9fd1633da06825c6d331cda9b7e2b200afe2c9b62f4a529350",
-      "stored_sha256": "02e4fcab6a10ac9fd1633da06825c6d331cda9b7e2b200afe2c9b62f4a529350",
-      "bytes": 4112
+      "source_sha256": "a171ff3d3772d1243886080ffc529bf9c94f18f237d7abf2a2381b73f6990ccc",
+      "stored_sha256": "a171ff3d3772d1243886080ffc529bf9c94f18f237d7abf2a2381b73f6990ccc",
+      "bytes": 4199
     }
-  ]
+  ],
+  "deployment_receipt": {
+    "path": "docs/reference/research/reports/2026-12-09/assessment-demo-document/deployment.json",
+    "sha256": "2ac28d2056415a779c526a2233e225b11bf628eeaa691a811f836a658b0d76e5"
+  }
 }

@@ -104,7 +104,10 @@ The [9 December assessment preparation draft report](./research/reports/2026-12-
 preserves the PAS 2035-style HTML export research, plan, critique, cancelled
 review, post-review fixes and hybrid AI pre-fill/readiness checks alongside the
 [43 Twyford Close offline example](../demo/zf-2026-0973/assessment-draft-43-twyford-close.html),
-with 120 focused tests passing.
+with 120 focused tests passing. Its
+[deployment receipt](./research/reports/2026-12-09/assessment-demo-document/deployment.json)
+records healthy revision `0000381` on `ca-cutover-test-demo-api` with exact
+preserved settings and closed ACR readback.
 
 The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
 puts the deck in speaking order for a 40-minute interview: pages 1 to 30 are the

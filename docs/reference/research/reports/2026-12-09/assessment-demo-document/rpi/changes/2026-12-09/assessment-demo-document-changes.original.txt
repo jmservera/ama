@@ -13,7 +13,7 @@ ms.date: 2026-12-09
 
 ## Execution Status
 
-P01, P02 and P03-T01 local implementation and focused validation complete (120 tests passing). P03-T02 publication and ACA rollout active under owner approval.
+Complete for all requested scope (`P01`, `P02`, `P03`). PR #2971 opened and `ca-cutover-test-demo-api--0000381` is Healthy/Running at 100% traffic. Full gate and independent review remain explicitly skipped per owner direction; PR remains unmerged.
 
 ## Completed Work
 
@@ -56,6 +56,14 @@ P01, P02 and P03-T01 local implementation and focused validation complete (120 t
 * Added six `Microsoft Decision 1.1` `noul` readiness questions (`_assessment_readiness`) under `gap_check` contracts and bounds, plus structured generative PAS 2035 field-candidate and cross-document discrepancy checks (`_assessment_prefill`) verified deterministically against `[S#, line #]` anchors while locking human-only sign-off and consent rows.
 * Added Section 10 to the report and updated `docs/capstone/demo/runbook.md` to explain the honest three-tier split across coded rules, Decision 1.1 and generative AI.
 * Validation: 120 focused tests passed (including real Chromium download/print, `test_content_standard`, `test_accessibility_baseline`, `test_epic104_bounded_ai_invariants`, `test_gap_check`, `test_documents`, `test_assessment_report`, `test_assistants.ApiTests`), plus Ruff, JS syntax, API strict mypy (399 files) and Core mypy excluding the unchanged `device_provision.py:127` warning (459 files).
+
+### PR #2971 publication and ACA deployment (`P03-T02`)
+
+* Related task: `P03-T02`.
+* Committed runtime source `9dc377ba6bee5b9beac994169f62ec234a06d7c8`, opened PR #2971, built `crcutovertestrzsrg.azurecr.io/zava-forward-api:demo-9dc377ba6bee` and passed `src/check-container.py` and `tools/check-deployed-image-provenance.py`.
+* Pushed `sha256:bfebab676942977abd7f77ab9db842378e6671663210cc6716c4261f1e0d5b75` through the trapped single-IP ACR window; readback confirmed exact closed posture (`Disabled`/`Deny`, exports disabled, no IP rules).
+* Updated `ca-cutover-test-demo-api` container `api` and `ZF_BUILD_COMMIT` only. Revision `ca-cutover-test-demo-api--0000381` is `Healthy` and `Running` with 2 ready replicas and 100% traffic; normalized template, configuration and identity SHA-256 hashes match `0000380`. Direct and edge `/healthz` return 200 and unauthenticated export returns 401.
+* Added `Executable doesn't exist` `skipTest` guard in `test_assistants.py` for non-browser CI unit shards without changing runtime image sources.
 
 ## Implementation-Time Plan Updates
 

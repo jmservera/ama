@@ -168,7 +168,7 @@ Dependencies:
 * P01-T01, P01-T02, P01-T03.
 
 <!-- rpi:phase id=P03 -->
-### [ ] P03: Add hybrid AI PAS 2035 assistance and deploy to ACA
+### [x] P03: Add hybrid AI PAS 2035 assistance and deploy to ACA
 
 Goals:
 * Add opt-in Decision 1.1 readiness triage and cited generative field-candidate / cross-document discrepancy checks alongside the zero-token template draft, then publish and deploy to `ca-cutover-test-demo-api`.
@@ -194,7 +194,7 @@ Dependencies:
 * P02-T01.
 
 <!-- rpi:task id=P03-T02 -->
-#### [ ] P03-T02: Preserve evidence, open PR, push image via trapped ACR window and roll out ACA
+#### [x] P03-T02: Preserve evidence, open PR, push image via trapped ACR window and roll out ACA
 
 Requirements:
 * FR-001, FR-004, NFR-001.

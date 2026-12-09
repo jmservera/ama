@@ -16997,3 +16997,16 @@ the dated findings already recorded in this log.
   [evidence manifest](./research/reports/2026-12-09/assessment-demo-document/evidence-manifest.json)
   with 120 passing focused tests; owner approved branch publication and
   focused-demo ACA rollout without the full local gate.
+
+## [2026-12-09] query | Assessment preparation draft deployed to ACA
+
+* Opened PR #2971 from `9dc377ba6` and deployed checked image
+  `sha256:bfebab676942977abd7f77ab9db842378e6671663210cc6716c4261f1e0d5b75` to
+  `ca-cutover-test-demo-api--0000381` (Healthy/Running, 2 ready replicas, 100
+  percent traffic, rollback `0000380`).
+* Direct and edge `/healthz` return 200 and unauthenticated export returns 401;
+  normalized template, configuration and identity hashes match `0000380` and
+  closed ACR posture was verified after the trapped push window.
+* Retained the [deployment receipt](./research/reports/2026-12-09/assessment-demo-document/deployment.json)
+  and added a Chromium-absent `skipTest` guard in `test_assistants.py` for
+  non-browser CI unit shards without changing runtime image code.

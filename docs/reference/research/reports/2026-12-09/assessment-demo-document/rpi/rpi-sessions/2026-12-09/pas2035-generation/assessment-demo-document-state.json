@@ -9,9 +9,9 @@
   },
   "child_tasks": [],
   "mode": "automatic",
-  "active_phase": "Implement",
-  "status": "active",
-  "session_status": "running",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "stopped",
   "artifact_paths": {
     "research": ".copilot-tracking/research/2026-12-09/assessment-demo-document-research.md",
     "plan": ".copilot-tracking/plans/2026-12-09/assessment-demo-document-plan.md",
@@ -42,6 +42,6 @@
     {"decision":"Canvas","status":"current","evidence":"instanceId rpi-pas2035-generation; handle RWJ1; extensionId plugin:hve-core:rpi-workflow"}
   ],
   "blockers": [],
-  "next_action": {"phase":"Implement","action":"Implement P03-T01 hybrid PAS 2035 AI layer, validate locally, then P03-T02 publish and deploy to ca-cutover-test-demo-api."},
+  "next_action": {"phase":"Follow-up","action":"Completed P01-P03, opened PR #2971, and deployed ca-cutover-test-demo-api--0000381. Sign in to employee.zavahomes.org.uk to exercise the live proposal download and ?ai=1 checks; merge awaits owner decision."},
   "prioritized_follow_ups": []
 }

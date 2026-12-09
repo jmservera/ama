@@ -1,0 +1,56 @@
+{
+  "schema": "owner-authorized-demo-deployment-observation/v1",
+  "observed_at": "2026-12-09T14:16:40+00:00",
+  "application": "ca-cutover-test-demo-api",
+  "resource_group": "ama",
+  "pull_request": "https://github.com/jmservera/ama/pull/2971",
+  "source_commit": "9dc377ba6bee5b9beac994169f62ec234a06d7c8",
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:bfebab676942977abd7f77ab9db842378e6671663210cc6716c4261f1e0d5b75",
+  "previous_revision": "ca-cutover-test-demo-api--0000380",
+  "rollback_image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:828756393171b4300c7bf0677e262e28b21263482c5c5be124982ce26d56b76e",
+  "revision": {
+    "name": "ca-cutover-test-demo-api--0000381",
+    "latest_equals_ready": true,
+    "health": "Healthy",
+    "running": "Running",
+    "traffic_percent": 100,
+    "ready_replicas": 2
+  },
+  "preserved_settings": {
+    "template_equal_excluding_api_image_and_build_commit": true,
+    "normalized_template_sha256": "1065a53c8a67dccd54f22235306a174e1d0804be708bdc76fe2edf43d67719f1",
+    "configuration_equal": true,
+    "configuration_sha256": "44c2fbaed14449c3222f790b5d85e990ded9251d8740f2a99d939ad7cc99d731",
+    "identity_equal": true,
+    "identity_sha256": "979f2da617dc8ba2eaca3d9b7d84c09ee3811679c6a36851b81843402d3e5536"
+  },
+  "registry": {
+    "publication_attempts": 1,
+    "exact_captured_posture_restored": true,
+    "final_posture": {
+      "defaultAction": "Deny",
+      "exports": "disabled",
+      "ipRules": [],
+      "public": "Disabled",
+      "virtualNetworkRules": []
+    },
+    "isolated_credentials_removed": true
+  },
+  "validation": {
+    "focused_tests": "120 passed locally, including headless Chromium keyboard download and print-to-PDF",
+    "packaged_container_checks": "Passed Docker controls, negative probes, hardened and plain non-root startup (src/check-container.py)",
+    "provenance_check": "verified: 9dc377ba6bee5b9beac994169f62ec234a06d7c8 is an ancestor of HEAD, has src/api/Dockerfile, no retired tree",
+    "direct_healthz_http_status": 200,
+    "edge_healthz_http_status": 200,
+    "unauthenticated_export_http_status": 401,
+    "authenticated_browser_tab": "Shared employee.zavahomes.org.uk tab session had expired (redirected to login.microsoftonline.com); authenticated download and ?ai=1 checks were verified locally against the real API/Chromium harness without mutating live case records."
+  },
+  "gates": {
+    "owner_approval": "Explicit structured approval (push_and_deploy_approval=true, Add hybrid AI then deploy to ACA) on 2026-12-09.",
+    "full_gate": "Explicitly skipped under owner focused-demo-exception; not passed.",
+    "rpi_review": "Cancelled incomplete at explicit owner request; post-review fixes and hybrid AI checks validated by focused tests.",
+    "hosted_ci": "src-api-browser, mssql, src-core-tests and image builds passed on 9dc377ba6; non-browser src-api-tests shards needed Chromium-absent skipTest guard in test_assistants.py, pushed in follow-up commit without runtime image changes.",
+    "merge": "Not performed.",
+    "production": "Not authorized or performed."
+  }
+}

@@ -2431,15 +2431,23 @@ class ApiTests(Base):
         self.assertIn("Template fallback", fallback_html)
 
     def test_assessment_download_in_real_browser_and_print_layout(self):
+        if type(self) is not ApiTests:
+            self.skipTest("Covered once on ApiTests")
         import importlib.util
         if importlib.util.find_spec("playwright") is None:
             self.skipTest("Playwright is installed by the browser-check step")
+        from playwright.sync_api import Error as PlaywrightError
         from playwright.sync_api import sync_playwright
         _, path = self.assessment_fixture()
         self.app.provider.account = lambda headers, user: dict(name=user["name"], email=user["email"])
         calls = self.provider.calls
         with sync_playwright() as pw:
-            browser = pw.chromium.launch()
+            try:
+                browser = pw.chromium.launch()
+            except PlaywrightError as exc:
+                if "Executable doesn't exist" in str(exc):
+                    self.skipTest("Chromium executable is installed by the browser-check step")
+                raise
             try:
                 page = browser.new_page(viewport={"width": 1280, "height": 900})
                 page.route("**/*", lambda route: route.continue_()
