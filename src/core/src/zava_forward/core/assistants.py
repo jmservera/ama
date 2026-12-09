@@ -993,6 +993,10 @@ class Limits:
         try:
             for key, default in self.DEFAULTS.items():
                 setattr(self, key, int(env.get(f"ZF_ASSIST_{key.upper()}", default)))
+            if "ZF_ASSIST_LEASE" not in env:
+                self.lease = max(self.lease, self.timeout + 30)
+            if "ZF_ASSIST_OUTPUT_CHARS" not in env and self.output_tokens > 2000:
+                self.output_chars = max(self.output_chars, 32000)
             self.calls = int(env.get("ZF_ASSIST_CALL_ALLOWANCE", "0"))
             self.tokens = int(env.get("ZF_ASSIST_TOKEN_ALLOWANCE", "0"))
             expiry = datetime.fromisoformat(env.get("ZF_ASSIST_EXPIRES", "").replace("Z", "+00:00"))
@@ -1003,13 +1007,13 @@ class Limits:
                 scan_interval=(5, 3600),
                 scan_size=(1, 100),
                 input_chars=(1000, 24000),
-                output_chars=(1000, 16000),
-                output_tokens=(100, 2000),
-                timeout=(1, 40),
+                output_chars=(1000, 64000),
+                output_tokens=(100, 65536),
+                timeout=(1, 120),
                 active_calls=(1, 4),
                 attempts=(1, ATTEMPT_CEILING),
                 backoff=(1, 3600),
-                lease=(10, 120),
+                lease=(10, 180),
             )
             self.valid = (
                 1 <= len(self.authority) <= 120
@@ -1177,8 +1181,13 @@ def shape_result(
         text = result.get("text")
         if not isinstance(text, str) or len(text) > limits.output_chars:
             raise ValueError("Output exceeds bounds.")
+        stripped = text.strip()
+        if stripped.startswith("```"):
+            lines = stripped.splitlines()
+            if len(lines) >= 2 and lines[-1].strip() == "```":
+                stripped = "\n".join(lines[1:-1]).strip()
         output = validate_output(
-            json.loads(text),
+            json.loads(stripped),
             task["snapshot"],
             limits.output_chars,
             guard_telemetry=guard_telemetry,

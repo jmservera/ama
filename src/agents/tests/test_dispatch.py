@@ -279,6 +279,23 @@ class MessageTests(unittest.TestCase):
         raw["timeout"] = 999
         with self.assertRaises(ValueError):
             TaskMessage.from_json(json.dumps(raw))
+        reasoning_limits = assistants.Limits(
+            dict(
+                ZF_ASSIST_AUTHORITY="op",
+                ZF_ASSIST_CALL_ALLOWANCE="10",
+                ZF_ASSIST_TOKEN_ALLOWANCE="1000000",
+                ZF_ASSIST_EXPIRES="2999-01-01T00:00:00Z",
+                ZF_ASSIST_OUTPUT_TOKENS="50000",
+                ZF_ASSIST_TIMEOUT="90",
+            )
+        )
+        widened = TaskMessage.from_task(make_task(), reasoning_limits)
+        self.assertEqual(TaskMessage.from_json(widened.to_json()), widened)
+        fenced = "```json\n" + good_text() + "\n```"
+        shaped = AgentWorker(lambda *a: returned(fenced)).handle(widened, reasoning_limits)
+        assert shaped is not None
+        self.assertIsNone(shaped.failure)
+        self.assertIsNotNone(shaped.output)
 
     def test_task_message_has_only_the_allowed_keys(self) -> None:
         task = dict(make_task(), email="a@b.c", resident="private")

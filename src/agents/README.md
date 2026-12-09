@@ -973,13 +973,13 @@ token allowances before configuring these settings.
 | `ZF_ASSIST_SCAN_INTERVAL` | 60 seconds | 5-3600 |
 | `ZF_ASSIST_SCAN_SIZE` | 20 cases | 1-100; keyset cursor visits subsequent open cases |
 | `ZF_ASSIST_INPUT_CHARS` | 12000 | 1000-24000 including system and evidence prompts |
-| `ZF_ASSIST_OUTPUT_CHARS` | 8000 | 1000-16000; typed summary/findings/unknowns validation |
-| `ZF_ASSIST_OUTPUT_TOKENS` | 600 | 100-2000 |
-| `ZF_ASSIST_TIMEOUT` | 20 seconds | 1-40; bounded wall-clock dispatch wait; late output is not used |
+| `ZF_ASSIST_OUTPUT_CHARS` | 8000 | 1000-64000; typed summary/findings/unknowns validation |
+| `ZF_ASSIST_OUTPUT_TOKENS` | 600 | 100-65536 |
+| `ZF_ASSIST_TIMEOUT` | 20 seconds | 1-120; bounded wall-clock dispatch wait; late output is not used |
 | `ZF_ASSIST_ACTIVE_CALLS` | 2 | 1-4 local physical call slots and shared unexpired SQL attempt slots |
 | `ZF_ASSIST_ATTEMPTS` | 2 | 1-3 per immutable proposal key |
 | `ZF_ASSIST_BACKOFF` | 30 seconds | 1-3600, multiplied by the completed attempt count |
-| `ZF_ASSIST_LEASE` | 60 seconds | 10-120, at least timeout + 5 seconds |
+| `ZF_ASSIST_LEASE` | 60 seconds | 10-180, at least timeout + 5 seconds (auto-raises to timeout + 30 when unset) |
 
 All replicas must use the same approved effective authority and limits.
 SQL serializes reservations under the existing transaction/application-lock
