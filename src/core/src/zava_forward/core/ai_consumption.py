@@ -37,6 +37,7 @@ REJECTED_USAGE: dict[str, int | None] = dict(
 )
 DISPATCH_START_CAP_SECONDS = 8.0
 DISPATCH_DRIFT_MARGIN_SECONDS = 1.0
+RESERVATION_MAX_AGE_SECONDS = 150.0
 COMPONENTS = ("hosting", "review", "correction", "assurance", "support")
 QUALITY = ("critical_misses", "unsupported_claims", "overrides", "reopened_cases")
 EVENT_FIELDS = {
@@ -1032,7 +1033,7 @@ class Consumption:
                     prior = [r for r in reservations if budget["id"] in r["budgets"]]
                     if any(
                         (r["id"] in completions and completions[r["id"]]["held"])
-                        or (r["id"] not in completions and now >= r["at"] + 40)
+                        or (r["id"] not in completions and now >= r["at"] + RESERVATION_MAX_AGE_SECONDS)
                         for r in prior
                     ):
                         held = "liability-unknown"
@@ -1117,7 +1118,7 @@ class Consumption:
             "authority-expired"
             if now >= min(authority["end"], price["end"])
             else "liability-unknown"
-            if now >= reserved["at"] + 40
+            if now >= reserved["at"] + RESERVATION_MAX_AGE_SECONDS
             else None
         )
         completions = {r["id"]: r for r in records if r["kind"] == "completed"}
@@ -1126,7 +1127,7 @@ class Consumption:
             and set(reserved["budgets"]).intersection(r["budgets"])
             and (
                 (r["id"] in completions and completions[r["id"]]["held"])
-                or (r["id"] not in completions and now >= r["at"] + 40)
+                or (r["id"] not in completions and now >= r["at"] + RESERVATION_MAX_AGE_SECONDS)
             )
             for r in records
         ):
@@ -1217,7 +1218,7 @@ class Consumption:
                 (model != reservation["model"] and not rejected)
                 or used is None
                 or charge is None
-                or self.port.now(db) >= reservation["at"] + 40
+                or self.port.now(db) >= reservation["at"] + RESERVATION_MAX_AGE_SECONDS
             ):
                 reason = "liability-unknown"
             elif (

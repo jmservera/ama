@@ -525,7 +525,7 @@ class ConsumptionTests(unittest.TestCase):
     def test_rate_limit_settlement_keeps_the_reservation_age_guard(self) -> None:
         self.authorize()
         ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
-        self.port.clock += 40
+        self.port.clock += 150
         self.ledger.complete(ticket, None, None, "rate-limited")
         self.assertTrue(next(r for r in self.records() if r["kind"] == "completed")["held"])
         with self.assertRaisesRegex(DispatchHeld, "liability-unknown"):
@@ -597,13 +597,21 @@ class ConsumptionTests(unittest.TestCase):
     def test_stale_reservation_cannot_dispatch_or_clear_its_hold(self) -> None:
         self.authorize()
         ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
-        self.port.clock += 40
+        self.port.clock += 150
         with self.assertRaisesRegex(DispatchHeld, "liability-unknown"):
             self.ledger.dispatch_check(ticket)
         self.complete(ticket)
         self.assertTrue(next(r for r in self.records() if r["kind"] == "completed")["held"])
         with self.assertRaisesRegex(DispatchHeld, "liability-unknown"):
             self.ledger.reserve(self.context("late-retry"), MODEL, 1000, 100)
+
+    def test_ninety_second_reasoning_call_settles_cleanly_without_hold(self) -> None:
+        self.authorize()
+        ticket = self.ledger.reserve(self.context(), MODEL, 1000, 100)
+        self.port.clock += 90
+        self.complete(ticket)
+        self.assertFalse(next(r for r in self.records() if r["kind"] == "completed")["held"])
+        self.assertEqual(self.report()["unknown_liabilities"], 0)
 
     def test_pre_network_check_observes_intersecting_budget_hold(self) -> None:
         self.authorize()
