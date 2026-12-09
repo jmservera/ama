@@ -2,18 +2,18 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-09T07:55:37+00:00",
-  "commit": "9377cb5aebf2b7ef3825db72b6ed63934e8d4aee",
+  "scored_at": "2026-12-09T18:36:33+00:00",
+  "commit": "288a91f1e6b5a8ba6d31ef0f2f9e3d9c13057412",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/48255327928",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/48373588072",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "350893c814919cff6cb159eee42597eed9aeedf8489e23c2f910f1b3e39a2ac5",
+    "solution-code": "aaca563a2efa7fe973f1cd5884ccb557d9ee122fa83b41f0db372bb66878472d",
     "infrastructure": "a2daea4fe202dd39731b2d6ce789c99311dfe1d6d0c6867d5cf421952886fd08",
     "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
-    "pitch": "2f72240722923b0e6915ca7079c9cf42a5137cf3af82b7c85b3b6ede44424c36",
+    "pitch": "7758eb3718437632ff5150698b4f0d5d85fa3d1c269f4326e30383ef96fb2c97",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
   },
   "total": 87,
@@ -43,39 +43,40 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/demo_release.py:20",
-        "src/core/src/zava_forward/core/ai_registry.py:74-77"
+        "src/core/src/zava_forward/core/assistants.py:2900-2960",
+        "src/core/src/zava_forward/core/assessment_report.py:1-40"
       ],
-      "rationale": "Adds an already role-gated, reviewed legacy task (message) to the bounded demo set; live admission and named-approver rules still apply unchanged. Ceiling (5) unchanged."
+      "rationale": "New assessment-document feature enforces consent/redaction/scan gating, SHA-256 revalidation and human-only sign-off before any AI path; reinforces existing ceiling (5), no new risk introduced."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_demo_meter.py:95-109",
-        "src/core/tests/test_chat_demo_meter.py:56-78"
+        "src/api/src/zava_forward/api/server.py:1707-1736",
+        "src/core/tests/test_assessment_report.py"
       ],
-      "rationale": "Diff fixes a boundary gap in the demo chat meter (slot-expiry wait) with two new tests proving both the wait and no-wait paths; narrow, well-covered fix. Ceiling (5) unchanged."
+      "rationale": "New assessment-preparation download capability implemented end to end with extensive test coverage of edge cases (stale, rejected, consent-withdrawn, storage outage). Reinforces ceiling (5), no gap disclosed that lowers it."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_demo_meter.py:28,95-109"
+        "src/core/src/zava_forward/core/documents.py:166-173",
+        "src/core/tests/test_documents.py:85-96"
       ],
-      "rationale": "Adds a bounded wait and structured log lines around a reliability edge case (slot-boundary expiry) in the demo meter; no metrics/cost model change. Ceiling (5) unchanged."
+      "rationale": "Diff fixes a reliability gap distinguishing true BlobNotFound from other storage errors (container missing, transient failure), with a new parametrized test proving both paths. Narrow, well-covered fix; ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
-        "src/core/tests/test_demo_release.py:48-53"
+        "src/core/src/zava_forward/core/assessment_report.py:200-260"
       ],
-      "rationale": "New test proves message task admission and recording in the bounded legacy set; evaluation honesty preserved, no harness or design change. Ceiling (5) unchanged."
+      "rationale": "Not the focus of this diff (demo_release.py/model-choice evaluation unchanged this run). Baseline ceiling unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/demo_release.py:20"
+        "src/core/src/zava_forward/core/assistants.py:2788-2850"
       ],
-      "rationale": "Diff is unrelated to agent autonomy or orchestration; only extends the bounded legacy demo task tuple. Ceiling (5) unchanged."
+      "rationale": "New readiness/prefill helpers are bounded, abstain-by-default calls with explicit fallback, not autonomous agentic orchestration; does not change this criterion's evidence. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
@@ -83,7 +84,7 @@
         "docs/capstone/pitch/speaker-script.md:7-67",
         "docs/capstone/pitch/panel-orientation.md:1-60"
       ],
-      "rationale": "Five-block pitch arc persists; this diff only corrects embeddings wording on deck pages 66-67 and fixes PDF/PPTX build bugs, not the argument structure. No live delivery evidence this run. Unchanged at 4."
+      "rationale": "Five-block pitch arc persists; this diff does not touch speaker-script or panel-orientation content, only a runbook demo-walkthrough addition and code. No live delivery evidence this run. Unchanged at 4."
     },
     "B2": {
       "score": 4,
@@ -91,23 +92,21 @@
         "docs/capstone/demo/runbook.md:409-465",
         "docs/capstone/pitch/panel-orientation.md:49-60"
       ],
-      "rationale": "Depth-on-request structure unchanged; this diff only touches embeddings-claim wording and a SHA sync, not register calibration. No live evidence. Baseline unchanged at 4."
+      "rationale": "Depth-on-request structure unchanged; this diff adds an optional demo walkthrough section to the runbook but does not touch register calibration. No live evidence. Baseline unchanged at 4."
     },
     "B3": {
       "score": 3,
       "evidence": [
-        "docs/capstone/pitch/speaker-script.md:260-267",
-        "docs/capstone/demo/runbook.md:1149-1163"
+        "docs/capstone/demo/runbook.md:973-1030"
       ],
-      "rationale": "This diff is confined to the appendix embeddings/eval-history correction and PDF/PPTX build fixes; it adds no demo-hook or recovery evidence. Baseline unchanged at 3."
+      "rationale": "New optional demo section documents an assessment-preparation download hook, but it is procedural guidance, not live delivery or recovery evidence. Baseline unchanged at 3."
     },
     "B4": {
       "score": 3,
       "evidence": [
-        "docs/capstone/pitch/panel-orientation.md:92-98",
-        "docs/capstone/deck/zava-forward.pptx:slide14"
+        "docs/capstone/pitch/panel-orientation.md:92-98"
       ],
-      "rationale": "REVIEW ANSWER notes on GDPR/residency remain from the prior run; this diff does not touch Q&A material. No live Q&A evidence this run. Baseline unchanged at 3."
+      "rationale": "Q&A material (panel-orientation.md, questions-and-answers.md) not touched by this diff. No live Q&A evidence this run. Baseline unchanged at 3."
     },
     "B5": {
       "score": 3,
@@ -119,18 +118,17 @@
     "B6": {
       "score": 5,
       "evidence": [
-        "src/api/README.md:23-33,60-70",
-        "src/api/tests/test_assistant_panel_a11y_159.py:1534-1639"
+        "src/api/README.md:5-20",
+        "src/core/README.md:5-32"
       ],
-      "rationale": "Diff adds two new README sections (case assistance loading, employee chat references) documenting the exact UX behavior proven by new browser tests. Documentation remains clear, scoped and navigable; still serves the reader. Ceiling (5) unchanged."
+      "rationale": "Both READMEs gain clear, scoped sections documenting the new download endpoints and CLI exactly matching the shipped behavior and tests. Documentation remains navigable and serves the reader. Ceiling (5) unchanged."
     },
     "B7": {
       "score": 5,
       "evidence": [
-        "docs/capstone/pitch/questions-and-answers.md:792-801",
-        "docs/reference/research/foundry-eval-history-2026-12-06.md:95-120"
+        "docs/capstone/pitch/questions-and-answers.md:792-801"
       ],
-      "rationale": "The new eval-history note gives explicit numbers for why old-vs-corrected harness scores cannot be compared (4/26 vs 21/26 on identical Terra replies), reinforcing rigorous evidence framing already at ceiling (5). Unchanged."
+      "rationale": "Pitch evidence content (Q&A, eval-history numbers) not touched by this diff. Unchanged at ceiling (5)."
     },
     "C1": {
       "score": 5,
@@ -149,12 +147,9 @@
     "C3": {
       "score": 5,
       "evidence": [
-        "docs/reference/research/foundry-eval-history-2026-12-06.md:95-133",
-        "docs/capstone/source/slides.json:12461-12478",
-        "docs/capstone/pitch/questions-and-answers.md:785",
-        "src/agents/evals/staff-grounding-guide.md:450-453"
+        "docs/capstone/pitch/questions-and-answers.md:785"
       ],
-      "rationale": "Withdrawing an unsupported embeddings-benefit claim and explicitly stating 'we do not claim an embeddings score increase' with full before/after caveats is a direct act of intellectual honesty, reinforcing the existing ceiling of 5. Baseline unchanged."
+      "rationale": "Intellectual-honesty pitch evidence (embeddings-claim withdrawal) not touched by this diff. Baseline unchanged at ceiling (5)."
     },
     "D1": {
       "score": 5,
