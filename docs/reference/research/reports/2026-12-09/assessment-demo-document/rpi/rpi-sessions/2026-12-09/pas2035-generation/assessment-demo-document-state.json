@@ -1,0 +1,47 @@
+{
+  "task_id": "assessment-demo-document",
+  "task_slug": "assessment-demo-document",
+  "session_name": "PAS 2035 generation verification",
+  "parent_task": {
+    "task_id": "pas2035-generation",
+    "task_slug": "pas2035-generation",
+    "state_path": ".copilot-tracking/rpi-sessions/2026-12-09/pas2035-generation/pas2035-generation-state.json"
+  },
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "stopped",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-09/assessment-demo-document-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-09/assessment-demo-document-plan.md",
+    "critique": ".copilot-tracking/reviews/plans/2026-12-09/assessment-demo-document-plan-critique.md",
+    "changes": ".copilot-tracking/changes/2026-12-09/assessment-demo-document-changes.md",
+    "review": ".copilot-tracking/reviews/logs/2026-12-09/assessment-demo-document-review.md"
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-09/assessment-demo-document-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-09/assessment-demo-document-plan.md"],
+    "critique": [".copilot-tracking/reviews/plans/2026-12-09/assessment-demo-document-plan-critique.md"],
+    "changes": [".copilot-tracking/changes/2026-12-09/assessment-demo-document-changes.md"],
+    "review": [".copilot-tracking/reviews/logs/2026-12-09/assessment-demo-document-review.md"]
+  },
+  "confirmed_decisions": [
+    {"decision":"Automatic session scope","status":"current","evidence":"User requests an assessment-assistant downloadable demo draft, grounded in supplied EPC/survey, marking incomplete parts. HTML format confirmed. No professional approval, live deployment, new spending authority or permission changes."},
+    {"decision":"Automatic progression boundary","status":"through-review","evidence":"User selected end-to-end in working-mode form 2026-12-09."},
+    {"decision":"Research decision participation","status":"agent-owned","evidence":"End-to-end selection."},
+    {"decision":"Planning decision participation","status":"agent-owned","evidence":"End-to-end selection."},
+    {"decision":"Review decision participation","status":"agent-owned","evidence":"End-to-end selection."},
+    {"decision":"Follow-up decision participation","status":"agent-owned","evidence":"End-to-end selection."},
+    {"decision":"Planning critique","status":"standard","evidence":"First implementation task; one critique announced at intake and user selected end-to-end."},
+    {"decision":"Review step","status":"skip","evidence":"Review was started but stopped incomplete at explicit user request on 2026-12-09: stop the review, it's taking too long. No passing review or publication approval is implied."},
+    {"decision":"Subagent use","status":"none","evidence":"Bounded direct fixes after user cancelled the review; do not restart review or delegate further."},
+    {"decision":"Correction validation","status":"focused-only","evidence":"User: fix the findings, and don't run a full gate. No full gate will run; deployment and publication are not authorized."},
+    {"decision":"Correction completion","status":"local-only","evidence":"P02-T01 complete: 78 focused tests passed including real browser download/print; API mypy and affected lint/format passed. Core mypy retains one unchanged unused-ignore. Corrected example regenerated. Review remains cancelled. No full gate, push or deployment."},
+    {"decision":"Hybrid AI and ACA deployment","status":"approved","evidence":"User selected scope='Add hybrid AI (Decision 1.1 readiness + cited generative pre-fill/conflicts) then deploy to ACA' and push_and_deploy_approval=true on 2026-12-09."},
+    {"decision":"Canvas","status":"current","evidence":"instanceId rpi-pas2035-generation; handle RWJ1; extensionId plugin:hve-core:rpi-workflow"}
+  ],
+  "blockers": [],
+  "next_action": {"phase":"Follow-up","action":"Completed P01-P03, opened PR #2971, and deployed ca-cutover-test-demo-api--0000381. Sign in to employee.zavahomes.org.uk to exercise the live proposal download and ?ai=1 checks; merge awaits owner decision."},
+  "prioritized_follow_ups": []
+}

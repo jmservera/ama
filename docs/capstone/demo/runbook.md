@@ -1,7 +1,7 @@
 ---
 title: Capstone Demo and Recovery Runbook
 description: Employee-led demo with checked cases, prioritisation, document and assistant evidence, map, telemetry, resident permissions and contractor access
-ms.date: 2026-12-04
+ms.date: 2026-12-09
 ms.topic: how-to
 ---
 
@@ -969,6 +969,62 @@ guard and the deterministic checklist (`Need: Design`, `Need: Consent`). A saved
 dated, same-fixture model result can replace a live wait only after it exists
 and has been source-checked. The current reader prompt lists at most six facts
 and flags unclear content; never say it finds everything that is missing.
+
+### Optional assessment document demonstration: ZF-2026-0973
+
+Use the supplied [EPC](../../demo/zf-2026-0973/epc-43-twyford-close.txt) and
+[survey](../../demo/zf-2026-0973/retrofit-survey-43-twyford-close.txt) for
+43 Twyford Close. An immediately usable
+[assessment preparation draft](../../demo/zf-2026-0973/assessment-draft-43-twyford-close.html)
+is included. Open that HTML file in a browser and print to save as PDF.
+This offline example is template-generated from those two files, without AI.
+
+When demonstrating the implemented proposal workflow, file the synthetic inputs
+as EPC and Survey on the matching case through the ordinary upload flow.
+Wait for clean scans and ensure the existing consent/derivative controls permit
+the synthetic text. Open AI assistance and request an Assessment preparation
+proposal. Its current proposal card exposes two native HTML links:
+
+* `Download assessment preparation draft (HTML)` assembles the deterministic
+  template draft with zero extra model calls.
+* `Download AI-assisted PAS 2035 draft (HTML)` (`?ai=1`) adds one Microsoft
+  Decision 1.1 `noul` readiness check (six PAS 2035 evidence questions) and one
+  generative pre-fill/conflict check that maps free-text surveyor notes into
+  eight PAS 2035 field candidates and cross-document discrepancies, verified by
+  code against exact `[S#, line #]` anchors while locking human-only sign-off
+  and consent rows.
+
+Point to Section 10 of the report to give the panel the honest three-way split:
+
+* Coded rules and templates win (0 tokens) on provenance, SHA-256 hashes,
+  consent/scan controls and copying structured database fields. AI does not
+  help there, and AI never calculates RdSAP/ventilation physics, measures an
+  unmeasured loft, or signs off as Assessor, Coordinator or Resident.
+* Microsoft Decision 1.1 (`decision` deployment) helps on semantic readiness
+  triage when surveyors phrase missing evidence differently in free text. On
+  43 Twyford Close it separates checked boiler/flue and access items from the
+  unmeasured loft depth, missing ventilation flow rates, blank accreditation
+  number and absent Medium-Term Improvement Plan in one low-token call without
+  generating prose.
+* The generative model (`standard` deployment) helps propose structured field
+  candidates from unstructured notes and reconcile conflicts across files (EPC
+  100 mm loft assumption and cavity-wall recommendation versus the survey's
+  unmeasured loft, omitted cavity walls, front-only trickle vents and seized
+  hallway radiator valve). Because small models can over-generalise, code
+  verifies every `[S#, line #]` anchor and falls back to the deterministic
+  template whenever AI is off, withheld or unverified.
+
+Say: "Rules own structure, hashes and human boundaries at zero token cost.
+Decision 1.1 scores readiness questions across free-text surveys in one compact
+call, and the generative model proposes line-cited field candidates and
+cross-document conflicts. Missing site measurements stay missing, and neither
+model can sign off PAS 2035."
+
+If a proposal is stale or held, request fresh evidence through the normal route.
+If source text is withheld, restore the required permission or reviewed
+derivative; do not relabel an intact document to bypass the hold. The report
+marks unavailable text as incomplete. A storage outage is an error, not
+evidence that a section is clear.
 
 ### 04:30-07:00 | Ground the Employee assistant in official sources and contrast rules with generative AI
 

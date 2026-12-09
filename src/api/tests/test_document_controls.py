@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 import test_mvp
 import test_ui_support as ui_support
@@ -750,6 +751,7 @@ class HttpScanGate(ui_support.Base):
     """The scan gate as seen through the HTTP routes, with a Defender-style blob store."""
 
     def setUp(self):
+        self.enterContext(patch.object(self.app.doc_analysis, "schedule", return_value=False))
         self.blob = DefenderBlob()
         self.saved = (self.store.docstore, self.store.scanner)
         self.store.docstore = AzureBlobDocumentStore(

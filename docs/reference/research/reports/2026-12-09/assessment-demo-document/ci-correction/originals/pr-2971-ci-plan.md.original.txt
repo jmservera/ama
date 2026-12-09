@@ -1,0 +1,194 @@
+---
+description: Minimal test-isolation correction for PR 2971
+ms.date: 2026-12-09
+---
+
+# RPI Plan: PR 2971 CI correction
+
+## Task Metadata
+
+* Task: `pr-2971-ci`, 2026-12-09.
+* Participation: agent-owned, user selected end-to-end.
+
+## Executive Summary
+
+Isolate the automatic document-analysis scheduler in `HttpScanGate` so the
+explicit scan assertions have a deterministic owner. Also resolve review
+finding RV-001 by applying the existing authority and privacy checks before
+each opt-in model stage. Preserve evidence; publication is blocked while the
+security-change full gate is excluded by owner direction.
+
+### What You May Not Know
+
+The original test can pass locally and still fail in CI because the worker
+and explicit request race. This plan does not roll back storage error handling.
+
+## Phase Checklist
+
+P01 changes `HttpScanGate`; P02 moves the existing assessment authority/privacy
+guard ahead of both model stages. No application connections change.
+
+<!-- rpi:phase id=P01 -->
+### [ ] P01: Restore deterministic scan-gate coverage
+
+Goals:
+* Make the explicit rescan test reliable without weakening its expectations.
+
+Dependencies:
+* Research F1-F3 and the forced-order reproduction.
+
+Changes in the map: `HttpScanGate` test isolation and retained PR evidence.
+
+<!-- rpi:task id=P01-T01 -->
+#### [x] P01-T01: Isolate automatic scheduling in the HTTP scan fixture
+
+Goals:
+* Only explicit fixture actions can advance its synthetic Defender scan.
+
+Requirements:
+* FR-001, NFR-001.
+
+Details:
+* Use unittest's cleanup-scoped patch on this fixture's scheduler, returning
+  False as the normal disabled-scheduling result.
+* Retain existing HTTP 400, download 404, blob deletion and metadata removal
+  assertions. Keep automatic-analysis tests separate and unchanged.
+* Existing tests own this regression. Remove none; add no duplicate tests.
+  Canonical target is the test fixture; no generated runtime target.
+* The forced-order reproduction is semantic evidence. Hosted API shards and
+  the existing automatic-analysis suite provide regression evidence.
+
+References:
+* [src/api/tests/test_document_controls.py](../../../src/api/tests/test_document_controls.py):
+  `HttpScanGate`.
+* [src/api/tests/test_doc_analysis.py](../../../src/api/tests/test_doc_analysis.py):
+  separate worker and opt-out coverage.
+* [docs/prds/zava-forward-retrofit-programme-demonstrator.md](../../../docs/prds/zava-forward-retrofit-programme-demonstrator.md):
+  inherited unsigned FR-013/030 and AC-016/032 remain unchanged; this is a
+  test correction, not new requirements delivery.
+
+Dependencies:
+* None.
+
+<!-- rpi:task id=P01-T02 -->
+#### [ ] P01-T02: Preserve evidence and establish merge eligibility
+
+Goals:
+* Give the owner a corrected PR with observed exact-head CI before merge.
+
+Requirements:
+* FR-002, NFR-001.
+
+Details:
+* Preserve original research, plan, critique, changes and review evidence with
+  hashes under the existing assessment report collection. Update its index
+  note and append-only log without overwriting earlier outcomes.
+* No full local gate. Use exact-head CI/CD, one independent review and no
+  force push or approval bypass. Push requires owner approval.
+* The original PR has no linked delivery issue; do not invent closure links.
+
+References:
+* [docs/reference/research/reports/2026-12-09/assessment-demo-document/evidence-manifest.json](../../../docs/reference/research/reports/2026-12-09/assessment-demo-document/evidence-manifest.json):
+  existing retained originals.
+* [docs/reference/memory.md](../../../docs/reference/memory.md):
+  tracking and evidence convention; context, not proof.
+
+Dependencies:
+* P01-T01.
+
+<!-- rpi:phase id=P02 -->
+### [x] P02: Stop opt-in dispatch after authority or privacy changes
+
+Goals:
+* Resolve the independently found consent-ordering defect without changing
+  existing permissions, consent rules, source controls or AI event shape.
+
+Dependencies:
+* Accepted RV-001 in the completed review.
+
+Changes in the map: existing `assessment_document` currentness guard.
+
+<!-- rpi:task id=P02-T01 -->
+#### [x] P02-T01: Refresh existing guards before both AI stages
+
+Goals:
+* Stop both stages after source-read withdrawal, and stop pre-fill after
+  readiness-time withdrawal.
+
+Requirements:
+* FR-003, NFR-002.
+
+Details:
+* Reuse the final proposal/authority/privacy comparison through a local
+  helper; invoke before readiness, before pre-fill and before export return.
+* Extend the existing source-read regression to default and AI downloads.
+  Add one readiness-time withdrawal regression. Remove no tests; maximum
+  additions one test method. No generated output target.
+* Use focused failing-then-passing regressions and static checks; no full
+  gate per owner. Security-sensitive scope requires a full receipt before
+  publication under repository policy, so push and merge remain blocked.
+
+References:
+* [src/core/src/zava_forward/core/assistants.py](../../../src/core/src/zava_forward/core/assistants.py):
+  `assessment_document`.
+* [src/api/tests/test_assistants.py](../../../src/api/tests/test_assistants.py):
+  current consent-withdrawal and opt-in assessment regressions.
+
+Dependencies:
+* None.
+
+## User Decisions and Requirements
+
+* User requested PR fixes and merge, and selected end-to-end.
+* User explicitly requested no full gate and reliance on CI/CD.
+* RV-001 is an in-scope PR defect, not permission for new AI authority.
+
+| Group | Decision or feedback item | Status | Owner | Evidence and impact |
+| --- | --- | --- | --- | --- |
+| D1 | Patch the scheduler only in the fixture | Decided | Agent | Research F2; no runtime change |
+| D2 | Use hosted CI/CD as merge gate | Confirmed | User | Current instruction |
+| D3 | Push correction branch and merge after checks | Confirmed | User | Explicit approval in current form |
+
+## Planning Readiness and Next Step
+
+Ready for local P02 correction of RV-001. Original standard critique remains
+complete and is not rerun. Remote publication is blocked by the required full
+security-change gate, which the owner excluded.
+
+## Functional Requirements
+
+* FR-001: eliminate the test race while retaining existing scan assertions.
+* FR-002: retain evidence and merge only after observed exact-head checks pass.
+* FR-003: authority/privacy changes stop subsequent opt-in model dispatch.
+
+## Non-Functional Requirements
+
+* NFR-001: P01 remains fixture-only; no full local gate, unrelated cleanup or policy bypass.
+* NFR-002: P02 reuses existing checks and preserves audit/meter payload shape;
+  no publication without the security-change full receipt.
+
+## Risks and Open Questions
+
+| Risk | Affected task | Control |
+| --- | --- | --- |
+| Patch leaks into other tests | P01-T01 | unittest cleanup-scoped instance patch |
+| CI exposes another failure | P01-T02 | Diagnose directly; never treat skips as passes |
+
+## Critique Disposition
+
+Standard critique Complete, Pass, no findings. Output:
+`.copilot-tracking/reviews/plans/2026-12-09/pr-2971-ci-plan-critique.md`.
+
+## Artifact Self-Check
+
+Scope, requirements, dependencies, test ownership and no-full-gate direction
+are recorded. BRD/PRD/ADR authority is unchanged; no business feature is added.
+
+## Follow-Up Items
+
+* None.
+
+## Handoff
+
+Continue automatically after critique, using
+`.copilot-tracking/changes/2026-12-09/pr-2971-ci-changes.md`.

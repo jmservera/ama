@@ -16980,3 +16980,77 @@ the dated findings already recorded in this log.
   response is retained alongside the structured record. Native popup
   activation was not re-observed live. Hosted checks were pending at receipt
   capture; final documentation-head results will be recorded on PR #2968.
+
+## [2026-12-09] update | Downloadable PAS 2035 assessment preparation draft and hybrid AI checks
+
+* Added a standalone printable HTML assessment-preparation draft renderer and
+  authenticated proposal export (`GET /api/assistants/proposals/{id}/assessment.html`),
+  preserving source SHA-256 hashes, consent/derivative/redaction controls,
+  explicit missing measurements, and separate existing AI notes, plus an
+  [offline 43 Twyford Close example](../demo/zf-2026-0973/assessment-draft-43-twyford-close.html).
+* Added opt-in `?ai=1` hybrid PAS 2035 assistance combining six Microsoft
+  Decision 1.1 `noul` readiness questions with eight citation-verified
+  generative PAS 2035 field candidates and cross-document discrepancy checks,
+  retaining human-only sign-off and consent rows and deterministic template
+  fallback.
+* Preserved all eight RPI records in the
+  [evidence manifest](./research/reports/2026-12-09/assessment-demo-document/evidence-manifest.json)
+  with 120 passing focused tests; owner approved branch publication and
+  focused-demo ACA rollout without the full local gate.
+
+## [2026-12-09] query | Assessment preparation draft deployed to ACA
+
+* Opened PR #2971 from `9dc377ba6` and deployed checked image
+  `sha256:bfebab676942977abd7f77ab9db842378e6671663210cc6716c4261f1e0d5b75` to
+  `ca-cutover-test-demo-api--0000381` (Healthy/Running, 2 ready replicas, 100
+  percent traffic, rollback `0000380`).
+* Direct and edge `/healthz` return 200 and unauthenticated export returns 401;
+  normalized template, configuration and identity hashes match `0000380` and
+  closed ACR posture was verified after the trapped push window.
+* Retained the [deployment receipt](./research/reports/2026-12-09/assessment-demo-document/deployment.json)
+  and added a Chromium-absent `skipTest` guard in `test_assistants.py` for
+  non-browser CI unit shards without changing runtime image code.
+
+## [2026-12-09] query | PR 2971 scan-test race
+
+* Reproduced API shard 4/4's 404-versus-400 failure by making the queued
+  automatic document-analysis worker run before the explicit malicious-file
+  rescan. The worker had already removed the file; storage error handling was
+  not the cause.
+* Isolated the scheduler in `HttpScanGate` with unittest-managed cleanup.
+  Existing malware refusal, download denial and metadata/blob removal checks
+  remain unchanged, as do production sources and automatic-analysis tests.
+* Retained the [correction evidence](./research/reports/2026-12-09/assessment-demo-document/ci-correction/evidence-manifest.json).
+  The owner requested no full local gate and approved push and merge after
+  passing CI/CD and independent assessment. Final outcomes are on PR #2971.
+
+* Subsequent independent review found that opt-in assessment downloads checked
+  consent again only after both model calls. The local correction refreshes
+  proposal, authority and privacy checks before each model stage and before
+  returning the export. Both withdrawal regressions failed before the fix;
+  18 focused tests pass afterward, with Ruff and API mypy passing. Core mypy
+  retains its existing `device_provision.py:127` unused-ignore error.
+* The owner excluded the full gate and then requested deployment. No full
+  gate, push, merge or deployment occurred: the consent-sensitive change
+  requires the full security-change receipt before publication. The later
+  correction has focused validation but no independent exact-head assessment.
+
+## [2026-12-09] query | PR 2971 consent-refresh fix reviewed and deployed to ACA
+
+* The owner explicitly approved deployment without the full local gate so live
+  assessment testing could proceed, relying on targeted tests, independent
+  review and hosted CI/CD.
+* Independent exact-head code review of `be6146394` across `origin/main...HEAD`
+  reported no significant issues in `require_current()`, the withdrawal
+  regressions or `HttpScanGate` scheduler isolation.
+* Built `crcutovertestrzsrg.azurecr.io/zava-forward-api:demo-be6146394b0b`,
+  passed `src/check-container.py` and `tools/check-deployed-image-provenance.py`,
+  pushed `sha256:9181d2f14b79dbc1d2d6e2f6ef41c35609175fb842886a5149821b4606b382fd`
+  through the trapped single-IP ACR window and verified closed ACR readback.
+* Updated `ca-cutover-test-demo-api` container `api` and `ZF_BUILD_COMMIT` to
+  revision `ca-cutover-test-demo-api--0000382` (Healthy/Running, 2 ready
+  replicas, 100 percent traffic, rollback `0000381`), preserving normalized
+  template, configuration and identity hashes and passing `demo_preflight.py`
+  (17 pass, 0 fail). Retained the
+  [deployment receipt](./research/reports/2026-12-09/assessment-demo-document/ci-correction/deployment.json);
+  the full local gate remains unrun.

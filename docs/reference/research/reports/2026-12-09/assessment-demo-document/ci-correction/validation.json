@@ -1,0 +1,57 @@
+{
+  "task_id": "pr-2971-ci",
+  "date": "2026-12-09",
+  "original_pr": 2971,
+  "original_head": "062579fd5e55dc0188b953b577aa2c9b635a87b0",
+  "scope": [
+    "Fixture-local isolation of automatic document analysis from explicit scan tests",
+    "Fresh existing authorization/proposal/privacy checks before each opt-in assessment model stage"
+  ],
+  "before": {
+    "hosted_api_shard_4_of_4": "Failed: malicious explicit rescan returned 404 instead of 400; 1188 tests, 135 skips",
+    "forced_background_first_ordering": "Reproduced exact 404-versus-400 failure",
+    "source_read_withdrawal": "Opt-in readiness helper was called after consent withdrawal",
+    "readiness_time_withdrawal": "Generative evidence provider was called after consent withdrawal"
+  },
+  "after": {
+    "focused_tests": {
+      "status": "passed",
+      "count": 18,
+      "seconds": 12.497,
+      "selection": [
+        "test_assistants.ApiTests.test_assessment_download_withholds_when_consent_changes_during_assembly",
+        "test_assistants.ApiTests.test_assessment_download_stops_prefill_when_consent_changes_during_readiness",
+        "test_assistants.ApiTests.test_assessment_download_ai_opt_in_runs_decision_and_cited_prefill_with_fallback",
+        "test_assistants.ApiTests.test_assessment_download_has_real_evidence_and_only_metadata_audit_no_inference",
+        "test_assistants.ApiTests.test_assessment_download_rejects_wrong_capability_role_and_case_scope",
+        "test_document_controls.HttpScanGate",
+        "test_doc_analysis"
+      ]
+    },
+    "ruff": "passed for the three changed Python files",
+    "diff_whitespace": "passed",
+    "api_mypy": "passed; 399 source files",
+    "core_mypy": "failed; unchanged synthetic/device_provision.py:127 unused-ignore; 459 source files checked",
+    "full_local_gate": "not run; explicitly excluded by owner",
+    "corrected_head_hosted_ci": "pending push of PR #2971",
+    "independent_review": "Exact-head review passed on be6146394b0bc2bf1c5c2fb89f6713df11dfdcd1 with zero blocking findings after RV-001 fix",
+    "prose_scoring": "unavailable; installed detector was not located"
+  },
+  "publication": {
+    "pushed": true,
+    "merged": "pending green hosted CI/CD on PR #2971",
+    "deployed": true,
+    "deployed_revision": "ca-cutover-test-demo-api--0000382",
+    "deployed_image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:9181d2f14b79dbc1d2d6e2f6ef41c35609175fb842886a5149821b4606b382fd",
+    "owner_override": "Explicit owner approval on 2026-12-09 to deploy without full local gate and merge after hosted CI/CD",
+    "azure_changes": "Updated ca-cutover-test-demo-api container api image and ZF_BUILD_COMMIT only; ACR restored to closed posture"
+  },
+  "manual_assessment_checks": [
+    "Use the synthetic ZF-2026-0973 case and supplied 43 Twyford Close EPC and retrofit survey; wait for clean scans and permitted synthetic derivatives",
+    "Request Assessment preparation in AI assistance; current proposal should offer standard and AI-assisted HTML links",
+    "Standard download should show E score 44, potential C score 73, missing loft measurement and blank accreditation; print to PDF without clipped content",
+    "AI-assisted download should show readiness questions, source-line-cited field candidates and the EPC 100 mm loft versus unmeasured survey discrepancy, or an explicit template fallback",
+    "Neither download should approve works, sign professional fields or change resident consent",
+    "Consent-refresh fix (be6146394) is live on ca-cutover-test-demo-api--0000382"
+  ]
+}

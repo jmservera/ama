@@ -1,0 +1,59 @@
+{
+  "task_id": "pas2035-generation",
+  "task_slug": "pas2035-generation",
+  "session_name": "PAS 2035 generation verification",
+  "parent_task": null,
+  "child_tasks": [
+    {
+      "task_id": "assessment-demo-document",
+      "task_slug": "assessment-demo-document",
+      "state_path": ".copilot-tracking/rpi-sessions/2026-12-09/pas2035-generation/assessment-demo-document-state.json"
+    }
+  ],
+  "mode": "manual",
+  "active_phase": "Research",
+  "status": "completed",
+  "session_status": "stopped",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-09/pas2035-generation-research.md",
+    "plan": null,
+    "critique": null,
+    "changes": null,
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-09/pas2035-generation-research.md"],
+    "plan": [],
+    "critique": [],
+    "changes": [],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {
+      "decision": "Research-only scope",
+      "status": "current",
+      "evidence": "User asked whether PAS 2035 assessments are correctly generated; no implementation or live generation authorized."
+    },
+    {
+      "decision": "Subagent use",
+      "status": "none",
+      "evidence": "One continuous generation trace is handled directly."
+    },
+    {
+      "decision": "Canvas",
+      "status": "current",
+      "evidence": "instanceId rpi-pas2035-generation; handle RWJ1; extensionId plugin:hve-core:rpi-workflow"
+    },
+    {
+      "decision": "Research outcome",
+      "status": "executed",
+      "evidence": "F1-F4 in the research artifact: metadata-only report, fixed synthetic seed text and bounded evidence-checklist assistant. 46 focused tests and isolated in-memory reproduction passed. Live document bytes and professional PAS acceptance remain unverified. No planning handoff requested."
+    }
+  ],
+  "blockers": [],
+  "next_action": {
+    "phase": "Research",
+    "action": "No further action required for the source-based answer; fresh live file verification or implementation needs a separate request."
+  },
+  "prioritized_follow_ups": []
+}

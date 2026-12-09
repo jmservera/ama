@@ -1704,6 +1704,36 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                             "assistant-proposals.csv", [proposal_export_row(p) for p in every]
                         )
                     parts = url.path.strip("/").split("/")
+                    if (
+                        len(parts) == 5
+                        and parts[:3] == ["api", "assistants", "proposals"]
+                        and parts[4] == "assessment.html"
+                    ):
+                        if self.command == "HEAD":
+                            return self._json(
+                                405,
+                                {
+                                    "error": "This document is available by GET only. "
+                                    "Owner: the person downloading. Next action: use the "
+                                    "assessment draft download link."
+                                },
+                                extra={"Allow": "GET", "Cache-Control": "no-store"},
+                            )
+                        if set(q) - {"ai"} or q.get("ai", ["0"])[0] not in ("", "0", "1"):
+                            raise ValueError("Choose ai=0 or ai=1 for the assessment draft.")
+                        with_ai = q.get("ai", ["0"])[0] == "1"
+                        name, raw = app.assistants.assessment_document(u, parts[3], with_ai=with_ai)
+                        return self._send(
+                            200,
+                            raw,
+                            "text/html; charset=utf-8",
+                            {
+                                "Content-Disposition": f'attachment; filename="{name}"',
+                                "Cache-Control": "no-store",
+                                "Content-Security-Policy": "default-src 'none'; "
+                                "style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
+                            },
+                        )
                     if len(parts) == 4 and parts[:3] == ["api", "assistants", "proposals"]:
                         return self._json(
                             200,

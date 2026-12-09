@@ -1,0 +1,35 @@
+### 1. Verdict
+
+No significant issues found in the reviewed changes.
+
+- **RV-001 (`assessment_document` & regressions):** Resolved cleanly with no new bugs, race conditions, lock/semaphore leaks, or regressions. `require_current()` in `/home/jmservera/source/ama/src/core/src/zava_forward/core/assistants.py` sequentially re-evaluates `self.detail(user, tid)` and `self.authorize(db, user, "assessment-preparation", cid)` on short-lived connections (never nested and never held across model or storage I/O) and verifies actionability, proposal revision, and the full `documents` + `resident` digest before `_assessment_readiness`, before `_assessment_prefill`, and before returning/auditing the rendered draft. Both regression tests in `/home/jmservera/source/ama/src/api/tests/test_assistants.py` (`test_assessment_download_withholds_when_consent_changes_during_assembly` for `""` and `"?ai=1"`, and `test_assessment_download_stops_prefill_when_consent_changes_during_readiness`) accurately exercise source-read and readiness-stage consent withdrawal and verify downstream stages and audit logging do not run.
+- **`HttpScanGate` scheduler isolation:** Resolved cleanly in `/home/jmservera/source/ama/src/api/tests/test_document_controls.py` via `self.enterContext(patch.object(self.app.doc_analysis, "schedule", return_value=False))`, preventing background `DocAnalysis` workers from racing explicit `/api/cases/ZF-3/rescan-doc` assertions while restoring state via `TestCase` cleanup.
+
+### 2. Scope Inspected
+
+- Exact HEAD commit `be6146394b0bc2bf1c5c2fb89f6713df11dfdcd1` and full executable diff `origin/main...HEAD` (`9dc377ba6`, `062579fd5`, `be6146394`) in `/home/jmservera/source/ama`:
+  - `/home/jmservera/source/ama/src/core/src/zava_forward/core/assistants.py` (`assessment_document`, `_assessment_readiness`, `_assessment_prefill`, `detail`, `_view`, `authorize`, `_read_connection`, `transaction`, `call_slots`)
+  - `/home/jmservera/source/ama/src/core/src/zava_forward/core/assessment_report.py`
+  - `/home/jmservera/source/ama/src/core/src/zava_forward/core/documents.py`
+  - `/home/jmservera/source/ama/src/api/src/zava_forward/api/server.py`
+  - `/home/jmservera/source/ama/src/api/src/zava_forward/api/web/assistants.js`
+  - `/home/jmservera/source/ama/src/api/tests/test_assistants.py`
+  - `/home/jmservera/source/ama/src/api/tests/test_document_controls.py`
+  - `/home/jmservera/source/ama/src/core/tests/test_assessment_report.py`
+  - `/home/jmservera/source/ama/src/core/tests/test_documents.py`
+- Supporting invariants in `/home/jmservera/source/ama/src/core/src/zava_forward/core/data_protection.py`, `/home/jmservera/source/ama/src/core/src/zava_forward/core/gap_check.py`, `/home/jmservera/source/ama/src/core/src/zava_forward/core/chat_demo_meter.py`, `/home/jmservera/source/ama/src/core/src/zava_forward/core/doc_analysis.py`, `/home/jmservera/source/ama/src/core/src/zava_forward/core/store.py`, `/home/jmservera/source/ama/src/api/tests/test_ui_support.py`, and `/home/jmservera/source/ama/src/core/tests/dataset.py`.
+- Read-only static inspection only; no tests executed, no files modified, and no subagents spawned.
+
+### 3. SHA-256 Hashes (`origin/main...HEAD` Executable Source & Test Files)
+
+```text
+2a24bd48557e76c646da1ed7ad030ba9d6b4993872e46828f7b8380d87eae0c7  /home/jmservera/source/ama/src/api/src/zava_forward/api/server.py
+c7081a8aee4008e8946a26416d908ee186dffd3d64329975552cd40b74062f06  /home/jmservera/source/ama/src/api/src/zava_forward/api/web/assistants.js
+5738ceabae7eda23fa0a47c1430ce2ea02399787521e9bcf5c55278a9067aa23  /home/jmservera/source/ama/src/api/tests/test_assistants.py
+48589c27f853a94088f578d5a4ef3e51679b7c92b0a89156be2850aee85f1cdb  /home/jmservera/source/ama/src/api/tests/test_document_controls.py
+479e654f6e66167a4ba9185d57d1033f2f6fc35b89acec85c747b16f4de360b3  /home/jmservera/source/ama/src/core/src/zava_forward/core/assessment_report.py
+9925b311cb1ca6b8725495ef6ebfca809b8842d05bec12f3baecba8a9f247fc2  /home/jmservera/source/ama/src/core/src/zava_forward/core/assistants.py
+eeeb0b1d7b46f627696e537bda59b1e09fbefc8c5c980b91b73e69fa7b7d3d01  /home/jmservera/source/ama/src/core/src/zava_forward/core/documents.py
+ddbba01904205343eac2e71d6d3ea87165729cc8f6f047541012d96aa0d5f05d  /home/jmservera/source/ama/src/core/tests/test_assessment_report.py
+5ed414e383bee51abb8d2049ab5aa7a5b56c8c16066dc858168ffc5d2df0b94b  /home/jmservera/source/ama/src/core/tests/test_documents.py
+```
