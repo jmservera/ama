@@ -1,0 +1,65 @@
+---
+description: Standard plan critique for the assessment demo document
+ms.date: 2026-12-09
+---
+
+# RPI Plan Critique: Downloadable assessment draft
+
+## Metadata
+
+* Task ID: assessment-demo-document
+* Plan: .copilot-tracking/plans/2026-12-09/assessment-demo-document-plan.md
+* Critique execution: Complete
+* Depth: standard, default announced at intake
+* Type: initial
+* Assessment: direct; the plan has one phase.
+
+## Inputs and Criterion Boundary
+
+User's HTML/end-to-end choices; the supplied EPC/survey and runbook; research F5-F6; plan P01-T01 to P01-T03 and FR-001 to FR-004/NFR-001 to NFR-003. No implementation or live-system claims.
+
+## Lens Assessments
+
+| Lens | Scope | Reasoning effort and source | Status | Candidates |
+| --- | --- | --- | --- | --- |
+| Coverage | All requirements and P01 tasks | direct | Complete | 0 adopted; user-visible document and workflow both covered |
+| Evidence | Research F5-F6 and cited contracts | direct | Complete | 0 adopted; deterministic extracts and unchanged model contract match source |
+| Executability | Dependencies, test ownership and gates | direct | Complete | 0 adopted; local implementation and example can precede publication gates |
+| Risk | Portable output, source controls and professional boundary | direct | Complete | 1 adopted: PC-001; remaining risks have explicit controls |
+
+## Coverage Assessment
+
+FR-001 to FR-004 and NFR-001 to NFR-003 map to the three tasks. The offline example supplements rather than replaces the assistant download.
+
+## Verdict
+
+Revise. No Critical or High findings; one Medium requirement contradiction needs a direct planner correction.
+
+## Findings
+
+### PC-001 [Medium]: The no-write requirement would exclude export audit metadata
+
+* Related IDs: NFR-003, P01-T02, P01-T03.
+* Evidence: plan NFR-003 says "No extra ... data write"; supplied PRD NFR-004 covers exports; existing document downloads record audit metadata.
+* Concern: the literal no-write rule conflicts with retaining an export audit event.
+* Impact: an implementation could omit auditability or violate its own stated scope.
+* Smallest useful change: prohibit case/domain/model writes while explicitly permitting an export audit metadata event without document text.
+* Action owner: planning parent.
+* Exact resolving evidence: revised NFR-003 and P01-T02/P01-T03 include metadata-only audit and a no-case-mutation/no-extra-inference test.
+* Decision route: direct planner correction; no new authority or user choice is needed.
+
+## Strengths and Residual Risk
+
+No new inference or approval authority. Text-only evidence and point-in-time downloaded copies are accepted limits. New authenticated export still requires full-tier publication evidence.
+
+## Questions or Blocking Evidence Gaps
+
+None established.
+
+## Limitations
+
+The assessment is of supplied source evidence and the plan, not implemented behavior.
+
+## Recommended Next Action
+
+Planning parent resolves PC-001 directly, then implementation may start. No user response required.

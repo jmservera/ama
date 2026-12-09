@@ -1,0 +1,98 @@
+---
+description: Implementation evidence for downloadable assessment drafts
+ms.date: 2026-12-09
+---
+
+# RPI Changes: Downloadable assessment draft
+
+## Metadata
+
+* Task ID: `assessment-demo-document`
+* Related plan: [.copilot-tracking/plans/2026-12-09/assessment-demo-document-plan.md](../../plans/2026-12-09/assessment-demo-document-plan.md)
+* Declared scope: full plan, `P01-T01` to `P01-T03`.
+
+## Execution Status
+
+P01, P02 and P03-T01 local implementation and focused validation complete (120 tests passing). P03-T02 publication and ACA rollout active under owner approval.
+
+## Completed Work
+
+### Source-attributed printable report
+
+* Related task: `P01-T01`.
+* [src/core/src/zava_forward/core/assessment_report.py](../../../src/core/src/zava_forward/core/assessment_report.py) provides an inert standalone HTML renderer and explicit-file CLI.
+* Evidence excerpts retain source-line links, assumptions, missing measurements and professional review gaps. Existing AI notes are separate from template output.
+* Validation: three focused renderer tests passed, including the actual supplied files, unavailable evidence and HTML injection.
+
+### Guarded proposal download
+
+* Related task: `P01-T02`.
+* [src/core/src/zava_forward/core/assistants.py](../../../src/core/src/zava_forward/core/assistants.py), [src/api/src/zava_forward/api/server.py](../../../src/api/src/zava_forward/api/server.py) and [src/api/src/zava_forward/api/web/assistants.js](../../../src/api/src/zava_forward/api/web/assistants.js) provide the current-proposal export.
+* Captured file hashes, current consent/derivative controls and release/case/role checks gate quoted content. A final revision/privacy check withholds an assembly whose authority changed. Audit records metadata only.
+* Seven focused API tests passed; the first browser attempt exposed a missing `account` method in the existing test identity double, not an application failure. The browser test supplies the missing fixture method.
+
+### Demonstrable output and focused validation
+
+* Related task: `P01-T03`.
+* [docs/demo/zf-2026-0973/assessment-draft-43-twyford-close.html](../../../docs/demo/zf-2026-0973/assessment-draft-43-twyford-close.html) is generated from the supplied two files using the shipped CLI. It includes no AI notes.
+* Core/API READMEs and [docs/capstone/demo/runbook.md](../../../docs/capstone/demo/runbook.md) describe the actual proposal-card workflow and offline fallback.
+* Eleven new focused test methods across one new core test file and the existing API suite. Final combined suite: 297 tests, 84 skipped, no failures. Real Chromium download/keyboard/print test ran and passed, not skipped. No production service or paid model call used.
+
+### Corrected already-identified export findings
+
+* Related task: `P02-T01`; explicitly requested by the owner after cancelling Review.
+* Azure downloads now map only an explicit case-insensitive `x-ms-error-code: BlobNotFound` 404 to a missing file. Container/ambiguous 404s propagate as storage errors and do not audit a successful export.
+* Legacy non-generated documents receive the same upload hold as new ones. Canonical and legacy derivative labels, including surrounding whitespace, choose reviewed text without exposing the original; missing derivative metadata remains held.
+* Ventilation matches whole words rather than `prevent`/`events`. Template preparation annotations are separate from verbatim source gaps.
+* HEAD returns 405/Allow GET without calling assembly, reading source bytes or creating a download audit entry.
+* The supplied HTML example and directly related READMEs were refreshed.
+* Validation: 78 focused tests passed, including existing document storage regressions, export authorization/privacy, mandatory web baselines and real Chromium keyboard download/print. API bare mypy passed (399 files). Core bare mypy again reported only the unchanged `device_provision.py:127` unused-ignore. Affected Python Ruff passed; formatting applied.
+* The original cancelled Review is preserved. These corrections were validated but not independently reviewed.
+
+### Hybrid Decision 1.1 + generative PAS 2035 pre-fill (`P03-T01`)
+
+* Related task: `P03-T01`; approved by the owner alongside ACA rollout authorization.
+* Kept default `GET /api/assistants/proposals/{id}/assessment.html` at zero extra model calls and added opt-in `?ai=1` (`Download AI-assisted PAS 2035 draft (HTML)`) on current `assessment-preparation` cards.
+* Added six `Microsoft Decision 1.1` `noul` readiness questions (`_assessment_readiness`) under `gap_check` contracts and bounds, plus structured generative PAS 2035 field-candidate and cross-document discrepancy checks (`_assessment_prefill`) verified deterministically against `[S#, line #]` anchors while locking human-only sign-off and consent rows.
+* Added Section 10 to the report and updated `docs/capstone/demo/runbook.md` to explain the honest three-tier split across coded rules, Decision 1.1 and generative AI.
+* Validation: 120 focused tests passed (including real Chromium download/print, `test_content_standard`, `test_accessibility_baseline`, `test_epic104_bounded_ai_invariants`, `test_gap_check`, `test_documents`, `test_assessment_report`, `test_assistants.ApiTests`), plus Ruff, JS syntax, API strict mypy (399 files) and Core mypy excluding the unchanged `device_provision.py:127` warning (459 files).
+
+## Implementation-Time Plan Updates
+
+PC-001 clarified the no-write boundary to allow metadata-only export auditing, not case/domain mutation or extra inference. Planning is ready; original critique verdict is preserved.
+
+The owner cancelled the long-running review, then requested fixes for its identified candidates and no full gate. Direct bounded source reads confirm Azure 404 ambiguity, legacy derivative/raw-content fallback, substring-based ventilation matching, mixed template/verbatim gap labels and HEAD-triggered export assembly. P02-T01 records these corrections without broadening the assessment or restarting review.
+
+## Business Alignment
+
+* None. Assessment-style draft only; not full delivery of the unsigned technical requirements or operational PAS conformity.
+
+## Validation Record
+
+* Passed: three renderer tests and seven focused export tests; changed Python Ruff after formatting; API bare mypy (399 files).
+* Failed initial development checks: formatting (corrected); a root-directory mypy invocation had no configured target and was replaced by the required project invocation.
+* Core bare mypy reported one pre-existing unused-ignore at `synthetic/device_provision.py`, importing the installed typed Azure package; no changed-file type errors were reported. The file hash equals `origin/main` (`74f4a54e0d5a6f470772a4497869d68d63431c4f0e2a533b1e275f0d65952d4d`). A supplemental diagnostic invocation used an unsupported Boolean flag and did not run; the mandatory bare result remains failed.
+* Browser validation: fixture identity corrected; a subsequent attempt targeted Survey rather than AI assistance. The corrected actual AI assistance tab passed keyboard-activated HTML download, source-content checks, narrow-screen overflow check and Chromium print-to-PDF with no extra model call.
+* First combined regression run: 297 tests, 84 skipped, one browser fixture/navigation error as described; other tests passed. Final combined rerun pending.
+* Final combined rerun: passed, 297 tests in 23.454 seconds, 84 skipped; existing optional SQL/fixture skips do not establish SQL platform coverage.
+* Supplemental core diagnostic `python3 -m mypy --disable-error-code unused-ignore`: passed, 459 files. This is not a replacement for the failed bare command or complete gate.
+* Final Ruff, format checks, JavaScript syntax and diff whitespace checks passed.
+* Changed-web review against freshly fetched guidelines: native link, semantic headings/source lists, explicit status text, skip link, focus styles, text wrapping and print rules. Added anchor scroll margins; no remaining changed-scope finding. Repository sentence case and ASCII punctuation take precedence over generic title-case/curly-quote advice. No accessibility conformance claim.
+* Remaining: relevant regression suites, web baseline/content checks, isolated real-browser download, full gate, independent review and owner push permission.
+
+## Pre-Review Reconciliation
+
+All P01/P02 markers and completed entries reconciled. Review was cancelled by the user and was not restarted. Corrections have focused validation only; no full-gate or independent-review acceptance is claimed.
+
+## Blockers
+
+* Full-tier publication: independent exact-head review, a complete external gate receipt, required human/hosted approvals and explicit owner push permission are not yet established.
+* Core bare mypy: unchanged environment-sensitive unused-ignore diagnostic. Do not repair unrelated code or report it as passing.
+
+## Remaining Work
+
+No remaining requested local corrections. No further review or full gate will be run; publication and deployment remain unestablished.
+
+## Follow-Up Items
+
+None.

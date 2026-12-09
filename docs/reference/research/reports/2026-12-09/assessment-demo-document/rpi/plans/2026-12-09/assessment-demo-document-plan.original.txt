@@ -1,0 +1,276 @@
+---
+description: Implementation plan for a downloadable synthetic assessment preparation document
+ms.date: 2026-12-09
+---
+
+# RPI Plan: Downloadable assessment draft
+
+## Task Metadata
+
+* Task ID and slug: `assessment-demo-document`
+* Date: 2026-12-09
+* Participation: agent-owned, user selected end-to-end.
+
+## Executive Summary
+
+Add a real printable HTML report to current assessment-preparation proposals. Structure sourced evidence into assessment-style sections, retain explicit missing information and professional review requirements, and keep AI notes separate from quoted source facts. Generate an offline example from the supplied two synthetic files using the same renderer.
+
+Planning is complete and ready after its standard critique correction. No model prompt, schema, call allowance or approval authority changes.
+
+### What You May Not Know
+
+The report's layout and source extracts are deterministic. Only the existing proposal notes come from AI; the report must not imply that the specialist read source text it never received. Missing evidence is a supported output, not an error disguised as a complete assessment.
+
+## Phase Checklist
+
+### After
+
+```mermaid
+flowchart LR
+    accTitle: Downloadable assessment preparation
+    accDescr: The proposal card uses an authorized download route, which combines existing notes and permitted evidence through a printable renderer.
+    subgraph UI["Employee workbench"]
+        card["Proposal download link: added P01"]
+    end
+    subgraph API["Authenticated API"]
+        route["Assessment HTML export: added P01, corrected P02"]
+        proposal["Existing current proposal authorization"]
+    end
+    subgraph CORE["Core document assembly"]
+        render["Source-attributed report renderer: added P01, corrected P02"]
+        sources["Existing scanned document store: corrected P02"]
+    end
+    card -->|requests| route
+    route -->|checks| proposal
+    route -->|uses| render
+    render -->|reads permitted evidence from| sources
+    classDef added stroke-dasharray:6 4,stroke-width:2px
+    class card,route,render added
+```
+
+<!-- rpi:phase id=P01 -->
+### [x] P01: Deliver the assessment preparation download
+
+Goals:
+* Provide an inspectable document in the assistant workflow and an immediately reusable synthetic example.
+
+Dependencies:
+* Completed research F5-F6; existing proposal and source controls.
+
+Changes in the map: adds the download link, export route and report renderer.
+
+<!-- rpi:task id=P01-T01 -->
+#### [x] P01-T01: Assemble source-attributed printable reports
+
+Goals:
+* Produce substantive assessment-style sections with source references and visible incompleteness.
+
+Requirements:
+* FR-001, FR-002, FR-003, NFR-001, NFR-002.
+
+Details:
+* Reuse exact source lines and preserve conflicting/assumed/missing observations.
+* Include property/scope, occupancy/access, energy/fabric/condition, ventilation/moisture, proposed measures, missing design/medium-term plan, professional review and source register.
+* No model dispatch; distinguish template extracts from existing AI notes.
+* Pure renderer and a small CLI accept explicit text files for the offline example.
+
+References:
+* [docs/demo/zf-2026-0973/retrofit-survey-43-twyford-close.txt](../../../docs/demo/zf-2026-0973/retrofit-survey-43-twyford-close.txt): missing loft measurement.
+* [docs/brds/agentic-retrofit-programme-brd.md](../../../docs/brds/agentic-retrofit-programme-brd.md): unsigned FR-009/010, AC-012/014; labels and separate competent professional approvals, not a claim of full requirement delivery.
+* [docs/prds/zava-forward-retrofit-programme-demonstrator.md](../../../docs/prds/zava-forward-retrofit-programme-demonstrator.md): unsigned FR-013/030 and AC-016/032, technical stage and interpretable exports.
+* [docs/adrs/0005-regulatory-compliance-assistant.md](../../../docs/adrs/0005-regulatory-compliance-assistant.md): reference/approval boundary.
+
+Dependencies:
+* None.
+
+<!-- rpi:task id=P01-T02 -->
+#### [x] P01-T02: Expose the report through current assessment proposals
+
+Goals:
+* Authorized users download a report without widening role, case or model permissions.
+
+Requirements:
+* FR-001, FR-003, NFR-001, NFR-003.
+
+Details:
+* A GET beneath the existing proposal resource uses `Assistants.detail`; wrong capability, stale/not-actionable proposal or unavailable release refuses.
+* Read only captured document IDs whose current clean bytes match the captured hash. Respect existing consent/derivative checks; use only reviewed text when redacted, never raw originals in that case.
+* Unsupported, withheld, placeholder, missing or bounded-out content is explicitly marked incomplete. Storage failures remain errors. No extra inference and no case/domain mutation.
+* Escape all dynamic HTML. Download has attachment MIME/filename, no-store caching and no executable scripts or remote assets.
+* Record export audit metadata without document text. No case/domain edits or extra AI dispatch are performed.
+* Native download link beside the existing assessment notes; no other capability gets this action.
+
+Guidance:
+* Use `AssessmentSource` and `render_assessment` in [src/core/src/zava_forward/core/assessment_report.py](../../../src/core/src/zava_forward/core/assessment_report.py).
+
+References:
+* [src/core/src/zava_forward/core/assistants.py](../../../src/core/src/zava_forward/core/assistants.py): current `detail` authorization.
+* [src/core/src/zava_forward/core/gap_check.py](../../../src/core/src/zava_forward/core/gap_check.py): existing source eligibility controls.
+* [src/api/src/zava_forward/api/server.py](../../../src/api/src/zava_forward/api/server.py): existing proposal read/export routes.
+
+Dependencies:
+* P01-T01.
+
+<!-- rpi:task id=P01-T03 -->
+#### [x] P01-T03: Demonstrate, document and validate
+
+Goals:
+* Verify the actual downloaded file and provide an immediately usable example with an accurate demo walkthrough.
+
+Requirements:
+* FR-004, NFR-001, NFR-002, NFR-003.
+
+Details:
+* Canonical code: core renderer and API/UI integration. Generated target: one HTML example alongside the supplied EPC/survey.
+* Maximum test additions: two focused files, at most twelve behavioral cases total. Prefer existing API/browser harnesses; no test removals.
+* Semantic checks: source values/line references, unmeasured loft and blank accreditation, no fabricated sign-offs, malicious HTML inert, held/redacted sources, same-case authorization, stale source denial and no extra model calls.
+* Verify metadata-only export auditing while case/domain state remains unchanged.
+* Regression checks: relevant assistant API/UI tests, accessibility baseline/content standard, core/API bare mypy and affected Ruff/format checks.
+* Use a real local browser against isolated synthetic data to obtain a download and inspect HTML. No public login or deployment.
+* Update API/core usage documentation and the supplied runbook with accurate source/AI distinctions.
+* Classify as full tier: a new portable document export crosses an authenticated data-output boundary. Complete gate and external receipt remain publication requirements; do not claim focused tests replace them.
+* Preserve original research, critique, plan, changes and independent review under reports before publication. Owner permission is required before push; no merge or deployment.
+
+References:
+* [docs/capstone/demo/runbook.md](../../../docs/capstone/demo/runbook.md): demonstration source.
+* [src/api/tests/test_assistants.py](../../../src/api/tests/test_assistants.py): isolated non-billable proposal/API fixture.
+* [src/README.md](../../../src/README.md): exact-head gate and publication evidence.
+
+Dependencies:
+* P01-T01, P01-T02.
+
+<!-- rpi:phase id=P02 -->
+### [x] P02: Correct already-identified export findings
+
+Goals:
+* Correct the cancelled review's concrete candidates without restarting review or running a full gate.
+
+Dependencies:
+* P01; explicit owner request on 2026-12-09.
+
+Changes in the map: corrects export, renderer and document-store behavior without changing connections.
+
+<!-- rpi:task id=P02-T01 -->
+#### [x] P02-T01: Fix source controls, error classification and report attribution
+
+Requirements:
+* FR-002, NFR-001, NFR-003; owner requests focused validation only.
+
+Details:
+* Distinguish an explicit Azure BlobNotFound from infrastructure or ambiguous 404 failures.
+* Apply existing upload holds to legacy records with missing generated metadata, and honor the legacy derivative alias when choosing reviewed text.
+* Match ventilation words rather than arbitrary substrings; label template-generated missing-source notes separately from verbatim source gaps.
+* Reject export HEAD probes without assembling or auditing a download.
+* Extend existing focused tests, regenerate the example and run affected tests, lint, formatting and project type checks only.
+* Preserve the cancelled review outcome. No new review, full gate, push or deployment.
+
+Dependencies:
+* P01-T01, P01-T02, P01-T03.
+
+<!-- rpi:phase id=P03 -->
+### [ ] P03: Add hybrid AI PAS 2035 assistance and deploy to ACA
+
+Goals:
+* Add opt-in Decision 1.1 readiness triage and cited generative field-candidate / cross-document discrepancy checks alongside the zero-token template draft, then publish and deploy to `ca-cutover-test-demo-api`.
+
+Dependencies:
+* P01, P02; explicit owner approval on 2026-12-09 (`push_and_deploy_approval=true`).
+
+Changes in the map: adds opt-in `?ai=1` hybrid model checks on the export route and deploys the built API image to `ca-cutover-test-demo-api`.
+
+<!-- rpi:task id=P03-T01 -->
+#### [x] P03-T01: Implement hybrid Decision 1.1 + generative PAS 2035 pre-fill with deterministic fallback
+
+Requirements:
+* FR-001, FR-002, FR-003, NFR-001, NFR-002.
+
+Details:
+* Keep default `GET /api/assistants/proposals/{id}/assessment.html` at 0 extra model calls; add `?ai=1` opt-in link on current `assessment-preparation` cards.
+* Run one `Microsoft Decision 1.1` `noul` readiness check over clean, consented text under `gap_check` contracts and bounds.
+* Run one `assessment-preparation` generative pre-fill/conflict check returning source/line-referenced PAS 2035 field candidates, cross-document discrepancies and follow-up questions; deterministically verify every source/line reference and regulatory/forbidden-action constraint, excluding human-only sign-off fields, and fall back to the deterministic template if unavailable or unverified.
+* Document the honest three-tier split (coded rules vs Decision 1.1 vs generative AI) in the report and runbook.
+
+Dependencies:
+* P02-T01.
+
+<!-- rpi:task id=P03-T02 -->
+#### [ ] P03-T02: Preserve evidence, open PR, push image via trapped ACR window and roll out ACA
+
+Requirements:
+* FR-001, FR-004, NFR-001.
+
+Details:
+* Run focused tests, lint, formatting, mypy, and packaged container checks (`src/check-container.py`).
+* Preserve RPI records under `docs/reference/research/reports/2026-12-09/assessment-demo-document/rpi/`, commit with privacy-safe email, push `feat/assessment-demo-document` and open a PR to `main` without merging.
+* Recheck `ca-cutover-test-demo-api` revision/activity, push immutable digest via trapped single-IP ACR window restoring exact posture, update container `api` and `ZF_BUILD_COMMIT` only, and verify live health and live PAS 2035 draft behavior.
+
+Dependencies:
+* P03-T01.
+
+## User Decisions and Requirements
+
+* Generate an assessment-like document for demonstration, even when supplied evidence is incomplete.
+* Mark missing parts, use the supplied EPC/survey, retain professional approval boundaries.
+* HTML download and end-to-end progression confirmed by the user's form response.
+* No live deployment requested.
+* 2026-12-09: stop the review; subsequently fix the identified findings without a full gate. No further review is authorized.
+
+| Group | Decision or feedback item | Status | Owner | Rationale |
+| --- | --- | --- | --- | --- |
+| D7 | Template report with existing AI notes; no wider dispatch | Confirmed | Agent | Research F6; preserves existing model contracts |
+| D8 | Full-tier validation classification | Confirmed | Agent | New authenticated portable document output; uncertainty takes full tier |
+
+## Planning Readiness and Next Step
+
+* Planning execution: complete.
+* Planning Readiness: Ready after direct correction PC-001.
+* Continuation: automatic implementation when critique gates pass.
+* Plan: `.copilot-tracking/plans/2026-12-09/assessment-demo-document-plan.md`.
+* Changes: `.copilot-tracking/changes/2026-12-09/assessment-demo-document-changes.md`.
+
+## Functional Requirements
+
+* FR-001: Current assessment proposals expose an actual self-contained HTML download.
+* FR-002: Sections attribute supplied facts, preserve missing/conflicting observations and distinguish unsupported professional conclusions.
+* FR-003: Report is explicitly synthetic, incomplete and not PAS compliance/sign-off; existing assistant notes retain their origin.
+* FR-004: Same renderer generates an offline example using the supplied EPC and survey; runbook describes use.
+
+## Non-Functional Requirements
+
+* NFR-001: Existing authorization, clean-source, derivative/consent and freshness boundaries are preserved; source text is inert and HTML-escaped.
+* NFR-002: Readable semantic print layout with no dependencies, scripts or external requests.
+* NFR-003: No extra model call, role change, case approval, case/domain mutation or spending authority. Metadata-only export audit is permitted and required.
+
+## Risks and Open Questions
+
+* Downloaded files are point-in-time drafts, not automatically refreshed; include source hashes and generation time.
+* Text-only evidence is supported initially. PDF/image/OCR requires the existing reviewed-text path; do not invent extraction.
+* Missing full-gate prerequisites block publication, not generation of a clearly labelled local example.
+
+## Dependencies
+
+* Existing installed core/API distributions and local non-billable test harnesses.
+
+## Sources
+
+* [.copilot-tracking/research/2026-12-09/assessment-demo-document-research.md](../../research/2026-12-09/assessment-demo-document-research.md), F5-F6.
+
+## Critique Disposition
+
+* Setting: standard, announced at intake.
+* Status: Complete; original verdict Revise, preserved in `.copilot-tracking/reviews/plans/2026-12-09/assessment-demo-document-plan-critique.md`.
+* PC-001: resolved directly by clarifying NFR-003 and requiring metadata-only audit plus no-case-mutation coverage in P01-T02/P01-T03.
+* No Critical/High findings or unresolved required corrections.
+
+## Artifact Self-Check
+
+* Scope, source/AI distinction, test ownership and generated output are fixed.
+* Implementation and focused validation complete; publication gates remain separate.
+
+## Follow-Up Items
+
+* None.
+
+## Handoff
+
+P02-T01 is complete with 78 focused tests passing, including the real Chromium download/print check. No full gate or further review ran. Publication approval and deployment are not established. API bare mypy passes; core bare mypy retains the one unchanged environment-sensitive unused-ignore error.

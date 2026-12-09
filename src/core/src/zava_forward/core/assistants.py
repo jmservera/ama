@@ -2788,6 +2788,258 @@ class Assistants:
         with self.transaction() as db:
             return self._view(db, user, tid, history_offset)
 
+    def _assessment_readiness(self, sources):
+        from . import ai_registry, assessment_report, gap_check
+        from .ai import DecisionUnavailable, DispatchDenied, InputRefused
+
+        readable = [s for s in sources if s.text is not None]
+        if not readable:
+            return assessment_report.abstain_readiness(
+                "No clean, consented text document is available for Decision 1.1 readiness checks."
+            )
+        problems = gap_check.release_problems()
+        if problems or not ai_registry.is_dispatch_enabled(gap_check.TASK, self.env):
+            return assessment_report.abstain_readiness(
+                "Decision 1.1 readiness check is not enabled in this environment."
+            )
+        share = max(1, gap_check.MAX_TEXT // len(readable) - 24)
+        bundle = "\n".join(
+            f"--- Document {n} ---\n{(s.text or '')[:share]}"
+            for n, s in enumerate(readable, 1)
+        )[: gap_check.MAX_TEXT]
+        try:
+            task_contracts.enforce(gap_check.TASK, dict(document_text=bundle))
+        except task_contracts.ContractRefusal:
+            return assessment_report.abstain_readiness(
+                "Source text contains restricted identifiers and is not sent to Decision 1.1."
+            )
+        decision_fn = getattr(self.store.ai, "decision", None)
+        if not callable(decision_fn):
+            return assessment_report.abstain_readiness(
+                "Decision 1.1 client is not configured; manual checklist preserved."
+            )
+        try:
+            gap_check._DEFAULT_BOUND.reserve()
+        except gap_check.BoundSpent:
+            return assessment_report.abstain_readiness(
+                "Decision 1.1 demo call bound is spent; manual checklist preserved."
+            )
+        try:
+            got = decision_fn(bundle, assessment_report.build_readiness_questions())
+            tokens = int(got.get("tokens") or 0)
+            gap_check._DEFAULT_BOUND.settle(tokens)
+        except DecisionUnavailable as exc:
+            return assessment_report.abstain_readiness(
+                f"Decision 1.1 did not answer ({exc.reason}); manual checklist preserved."
+            )
+        except (DispatchDenied, InputRefused):
+            return assessment_report.abstain_readiness(
+                "Decision 1.1 dispatch was refused by data-protection bounds."
+            )
+        except Exception:
+            return assessment_report.abstain_readiness(
+                "Decision 1.1 was unavailable; manual checklist preserved."
+            )
+        return assessment_report.parse_readiness_check(
+            got.get("answers"), model=got.get("model"), tokens=tokens
+        )
+
+    def _assessment_prefill(self, case_id, sources):
+        from . import assessment_report, chat_demo_meter
+
+        built = assessment_report.build_prefill_prompt(case_id, sources)
+        if built is None:
+            return assessment_report.abstain_prefill(
+                "No clean, consented text document is available for generative pre-fill."
+            )
+        system, prompt = built
+        if task_contracts.prohibited_in("assessment-preparation", prompt):
+            return assessment_report.abstain_prefill(
+                "Source text contains restricted identifiers and is not sent to generative AI."
+            )
+        if not self.call_slots.acquire(blocking=False):
+            return assessment_report.abstain_prefill(
+                "Assistant call slots are busy; deterministic template preserved."
+            )
+        try:
+            chat_demo_meter.ensure_assistant(
+                self.store, "assessment-preparation", self.limits.output_tokens, env=self.env
+            )
+            config_fn = getattr(self.store.ai, "configuration", None)
+            cfg = (
+                config_fn(self.store.ai.fast, 0, self.limits.output_tokens)
+                if callable(config_fn)
+                else ai_consumption.reference("assessment-preparation-prefill")
+            )
+            call_id = uuid.uuid4().hex
+            ctx = ai_consumption.CallContext(
+                ai_consumption.reference(call_id),
+                ai_consumption.reference(call_id),
+                "assessment-preparation",
+                "retrofit-case",
+                cfg,
+                ai_consumption.reference(system),
+            )
+            with ai_consumption.call_context(ctx):
+                res = self.provider(
+                    system, prompt, self.limits.output_tokens, self.limits.timeout
+                )
+        except Exception:
+            return assessment_report.abstain_prefill(
+                "Generative model call failed; deterministic template preserved."
+            )
+        finally:
+            self.call_slots.release()
+        if not isinstance(res, Mapping):
+            return assessment_report.abstain_prefill(
+                "Malformed provider response; deterministic template preserved."
+            )
+        usage = ai_consumption.usage(res.get("usage"))
+        tokens = int(usage["total_tokens"]) if usage else 0
+        model = ai_consumption.safe_identity(res.get("model"))
+        if res.get("source") != "ai" or res.get("outcome") != "returned":
+            outcome = str(res.get("outcome") or "unavailable")
+            return assessment_report.abstain_prefill(
+                f"Generative model unavailable ({outcome}); deterministic template preserved.",
+                model=model,
+                tokens=tokens,
+            )
+        raw_text = res.get("text")
+        if not isinstance(raw_text, str) or len(raw_text) > self.limits.output_chars:
+            return assessment_report.abstain_prefill(
+                "Generative output exceeded bounds; deterministic template preserved.",
+                outcome="withheld",
+                model=model,
+                tokens=tokens,
+            )
+        return assessment_report.parse_prefill(
+            raw_text, sources, model=model, tokens=tokens
+        )
+
+    def assessment_document(self, user, tid, *, with_ai=False):
+        from . import assessment_report, data_protection
+        from .doc_controls import is_clean_upload
+
+        p = self.detail(user, tid)
+        refusal = (
+            "This assessment draft is not current or available. Owner: the retrofit coordinator. "
+            "Next action: request a fresh assessment-preparation proposal and check its sources."
+        )
+        if p["capability"] != "assessment-preparation" or not p["actionable"]:
+            raise ValueError(refusal)
+        self.store._doc_role(user, "download")
+        cid = p["case_id"]
+        with self._read_connection() as db:
+            c = self.authorize(db, user, "assessment-preparation", cid)
+        privacy = digest(dict(documents=c["documents"], resident=c.get("resident")))
+        current = {d["id"]: d for d in c["documents"]}
+        captured = p["snapshot"]["sources"].get("documents", [])
+        if len(captured) > assessment_report.MAX_SOURCES:
+            raise ValueError(
+                "Too many sources for this bounded draft. Owner: the retrofit coordinator. "
+                "Next action: prepare a smaller reviewed evidence set."
+            )
+        sources = []
+        total = 0
+        for ref in captured:
+            did = ref["id"]
+            doc = current.get(did)
+            if not doc or doc.get("content_sha256") != ref.get("content_sha256"):
+                raise ValueError(refusal)
+            base = dict(
+                id=str(did), name=str(doc.get("name") or did),
+                kind=str(ref.get("kind") or "Unknown"),
+                version=str(ref.get("version") or "Not recorded"),
+                sha256=str(ref.get("content_sha256") or "Not recorded"),
+            )
+            note, text = "", None
+            if doc.get("generated"):
+                note = "Legacy generated placeholder; no assessment text was stored."
+            elif not is_clean_upload(doc):
+                note = "Content scan is not clean. Ask the document owner to resolve it."
+            else:
+                hold = data_protection.document_model_hold(
+                    dict(doc, generated=False), self.env, case_id=cid, doc_id=str(did),
+                    resident_consent=(c.get("resident") or {}).get("ai_data_use_consent"),
+                )
+                if hold:
+                    note = "Withheld by the existing consent/derivative controls. " + hold
+                else:
+                    try:
+                        raw = self.store.docstore.get(cid, did)
+                    except KeyError:
+                        note = "Stored file is missing. Ask the document owner to restore it."
+                    else:
+                        if hashlib.sha256(raw).hexdigest() != ref.get("content_sha256"):
+                            raise ValueError(refusal)
+                        derivative = (
+                            doc.get("ai_derivative") if "ai_derivative" in doc
+                            else doc.get("derivative")
+                        )
+                        if isinstance(derivative, str):
+                            derivative = derivative.strip()
+                        if derivative == "reviewed_redacted":
+                            candidate = doc.get("derivative_text")
+                            if isinstance(candidate, str) and candidate.strip():
+                                text = candidate
+                                note = "Reviewed redacted text only; original text is not included."
+                            else:
+                                note = "Reviewed redacted text is missing; original text is withheld."
+                        elif not str(doc.get("mime") or "").startswith("text/plain"):
+                            note = "No supported text extraction. Obtain reviewed redacted text."
+                        elif len(raw) > assessment_report.MAX_DOCUMENT_BYTES:
+                            note = "File exceeds the draft text limit; a person must review it."
+                        else:
+                            try:
+                                text = raw.decode("utf-8")
+                            except UnicodeDecodeError:
+                                note = "Not valid UTF-8 text; obtain reviewed text."
+                            else:
+                                note = "Quoted synthetic source text, not independently verified."
+            text_bytes = (text or "").encode("utf-8")
+            if len(text_bytes) > assessment_report.MAX_DOCUMENT_BYTES or (
+                total + len(text_bytes) > assessment_report.MAX_TOTAL_BYTES
+            ):
+                text, text_bytes = None, b""
+                note = "Text exceeds the bounded report limit; a person must review it."
+            total += len(text_bytes)
+            sources.append(assessment_report.AssessmentSource(
+                **base, text=text, note=note,
+                text_sha256=hashlib.sha256(text_bytes).hexdigest() if text is not None else "",
+            ))
+        output = p.get("output") or {}
+        notes = [
+            output.get("summary", ""),
+            *[f"{f['text']} Sources: {', '.join(f['citations'])}."
+              for f in output.get("findings", [])],
+            *[f"Unknown: {u}" for u in output.get("unknowns", [])],
+        ]
+        readiness = self._assessment_readiness(sources) if with_ai else None
+        prefill = self._assessment_prefill(cid, sources) if with_ai else None
+        home = p["snapshot"]["sources"]["home"]
+        html = assessment_report.render_assessment(
+            cid, ", ".join(str(home[k]) for k in ("address", "town", "postcode") if home.get(k)),
+            sources, created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            evidence_at=datetime.fromtimestamp(p["created_at"], timezone.utc).isoformat(timespec="seconds"),
+            proposal_id=p["id"], ai_notes=[n for n in notes if n],
+            readiness=readiness, prefill=prefill,
+        )
+        latest = self.detail(user, tid)
+        with self._read_connection() as db:
+            c = self.authorize(db, user, "assessment-preparation", cid)
+        if (not latest["actionable"] or latest["revision"] != p["revision"]
+                or privacy != digest(dict(documents=c["documents"], resident=c.get("resident")))):
+            raise ValueError(refusal)
+        detail = f"proposal={tid} revision={p['revision']} sources={len(sources)}"
+        if with_ai and readiness is not None and prefill is not None:
+            detail += (
+                f" ai=1 decision={readiness.source}:{readiness.outcome}"
+                f" prefill={prefill.source}:{prefill.outcome}"
+            )
+        self.store.audit(user["email"], "download_assessment_draft", cid, detail)
+        prefix = "assessment-draft-ai-" if with_ai else "assessment-draft-"
+        return f"{prefix}{tid[:12]}.html", html.encode("utf-8")
+
     # Ready and waiting proposals precede history, so failed and disabled rows do not bury the queue.
     _LISTING_RANKS = {"ready": 0, "pending": 1, "leased": 1, "stale": 3, "failed": 4, "disabled": 5}
     _LISTING_DEFAULT_RANK = 2

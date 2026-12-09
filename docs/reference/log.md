@@ -16980,3 +16980,20 @@ the dated findings already recorded in this log.
   response is retained alongside the structured record. Native popup
   activation was not re-observed live. Hosted checks were pending at receipt
   capture; final documentation-head results will be recorded on PR #2968.
+
+## [2026-12-09] update | Downloadable PAS 2035 assessment preparation draft and hybrid AI checks
+
+* Added a standalone printable HTML assessment-preparation draft renderer and
+  authenticated proposal export (`GET /api/assistants/proposals/{id}/assessment.html`),
+  preserving source SHA-256 hashes, consent/derivative/redaction controls,
+  explicit missing measurements, and separate existing AI notes, plus an
+  [offline 43 Twyford Close example](../demo/zf-2026-0973/assessment-draft-43-twyford-close.html).
+* Added opt-in `?ai=1` hybrid PAS 2035 assistance combining six Microsoft
+  Decision 1.1 `noul` readiness questions with eight citation-verified
+  generative PAS 2035 field candidates and cross-document discrepancy checks,
+  retaining human-only sign-off and consent rows and deterministic template
+  fallback.
+* Preserved all eight RPI records in the
+  [evidence manifest](./research/reports/2026-12-09/assessment-demo-document/evidence-manifest.json)
+  with 120 passing focused tests; owner approved branch publication and
+  focused-demo ACA rollout without the full local gate.

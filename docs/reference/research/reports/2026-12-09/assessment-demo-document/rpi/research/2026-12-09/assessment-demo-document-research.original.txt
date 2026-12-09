@@ -1,0 +1,127 @@
+---
+description: Source-grounded downloadable assessment draft for the synthetic demo
+ms.date: 2026-12-09
+---
+
+# Task Research: Downloadable assessment draft
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-09 |
+| Output mode | convergence |
+| Researcher | RPI Research |
+
+## Executive Summary
+
+Research supports a printable assessment-preparation document attached to an existing current assessment proposal. Use a deterministic report layout with attributed source excerpts and clearly separate the existing AI notes. This avoids changing model inputs, release contracts or spending limits.
+
+## What You May Not Know
+
+The earlier investigation found that legacy report records are metadata placeholders, and the specialist currently produces an evidence checklist. This implementation must add a real document without relabelling those placeholders as assessments.
+
+## Findings
+
+### F5: The supplied evidence contains an unresolved loft-insulation measurement
+
+The EPC reports 100 mm loft insulation on 2026-08-18. The survey dated 2026-09-08 explicitly says that depth was not measured. The draft must preserve both source statements rather than treating the newer survey as confirmation of the EPC value.
+
+* Questions: Q4, Q5.
+* Evidence state: evidence-backed finding.
+* Evidence: C11 and C12.
+* Confidence and limits: supplied synthetic text only; not a site inspection.
+
+### F6: A proposal download can add the document without widening AI dispatch
+
+The specialist already stores a bounded output, a case/source signature, document IDs and hashes, and current release/role checks. Add a read-only HTML export for the assessment capability only. Reuse its authorized detail lookup and the current clean, permitted synthetic/redacted document bytes. No additional inference is needed to assemble the document.
+
+Report sections use attributed extracts, not invented professional conclusions. State missing evidence per section and preserve source statements declaring assumptions, absent measurements or missing credentials. Retain the full included source text with line references. The AI notes remain labelled separately; the template must not imply that the model read the document bodies.
+
+* Questions: Q4-Q6.
+* Evidence state: evidence-backed finding and implementation recommendation.
+* Evidence: C13-C16.
+* Confidence and limits: integration verified at source; behavior still requires implementation tests.
+
+## Recommendation and Alternatives
+
+The owner selected printable HTML. Select a deterministic report attached to the existing assistant proposal, with source-cited extracts, explicit gaps, source hashes and separate AI notes. Also generate a downloadable offline example from the supplied two files through the same renderer, labelled as a template with no model call.
+
+Rejected alternatives: changing the model schema/prompt and release identity would widen the existing bounded task unnecessarily; writing an unlabelled static report alone would not satisfy the requested assistant workflow; PDF/Word dependencies are unnecessary for the selected HTML format.
+
+## Scope and Questions
+
+* Goal: add an assessment-assistant document that resembles a PAS 2035 preparation report, with sourced facts and explicit missing sections, downloadable for the demo.
+* Acceptance: actual assistant workflow exposes a real HTML download; case evidence is attributed; missing/conflicting information remains explicit; no invented professional findings, consent or approval; supplied case is demonstrable.
+* Exclusions: professional conformity claims, live deployment, new spending authority, permission changes and alterations to source EPC/survey facts.
+* Audience: owner demonstrating the synthetic employee workflow.
+
+| ID | Question | Source | Status |
+| --- | --- | --- | --- |
+| Q4 | Which existing source-reading and download contracts can safely support a report? | Implementation need | Answered by F6 |
+| Q5 | How can the report preserve evidence gaps and professional boundaries? | User request and F5 | Answered by F5-F6 |
+| Q6 | Which focused tests and review establish an actual downloadable demo? | Verification need | Answered: pure rendering, authenticated export, hostile text/held sources, supplied-file regression and real-browser download |
+
+## Decisions and Feedback
+
+| Group | Decision or feedback item | Status | Owner | Rationale |
+| --- | --- | --- | --- | --- |
+| D4 | End-to-end automatic progression | Confirmed | User | Working-mode form, 2026-12-09 |
+| D5 | Standalone printable HTML, Save as PDF through browser printing | Confirmed | User | Format form, 2026-12-09 |
+| D6 | Independent main-based branch | Confirmed | Scope | Assessment work is unrelated to open scaling PR |
+
+## Risks and Open Questions
+
+* Existing specialist snapshots contain metadata rather than document bodies. Reusing content must preserve role, scanning, derivative and bounded-input safeguards.
+* No licensed PAS standard or professional acceptance is held; this is a labelled preparation draft.
+
+## Planning Readiness and Next Step
+
+| Field | Record |
+| --- | --- |
+| Research disposition | Executed, complete |
+| Decision participation | Agent-owned, user selected end-to-end |
+| Planning Readiness | Ready; F5-F6 define the bounded approach |
+| Research depth and helpers | Completed three-wave cycle; no research helpers |
+| Blockers | None established |
+| Output mode and planning support | Convergence, supports planning when evidence is adequate |
+| Continuation owner | Automatic RPI session |
+| Next action | Automatic transition to Plan; no further intake choice needed |
+| Primary evidence file | .copilot-tracking/research/2026-12-09/assessment-demo-document-research.md |
+
+## Research Record
+
+### Method and Boundaries
+
+* Posture: balanced, default.
+* Root: .copilot-tracking/research; date from user message 2026-12-09.
+* Prior knowledge: continues Q1-Q3, F1-F4, C1-C10 and W1 in pas2035-generation-research.md.
+* Candidate areas: core assistant proposal records, document analysis and bounded AI contracts; API export routes and assistant panel; existing focused tests.
+* No private working datasets or live case changes.
+
+### Extensions and Participation
+
+| Candidate | Disposition | Scope |
+| --- | --- | --- |
+| Repository instructions | Selected | Topic branch, existing controls, validation and evidence retention |
+| Web Interface Guidelines | Selected and fetched 2026-12-09 | Relevant changed UI only; Fluent/content standards take precedence |
+| Public-page design skills | Skipped | Existing employee application, not a public landing-page redesign |
+| RPI Research | Selected | Source investigation and evidence |
+
+### Research Cycle Log
+
+Cycle 2:
+
+* Wider: read supplied EPC/survey, runbook, existing document analysis and assistant UI/export routes. Reflection: this needs a real document export, not another placeholder or a public-page redesign.
+* Deeper: traced proposal freshness/release checks, clean document reads and data-protection derivative rules. Reflection: preserve the existing model contract and generate a deterministic report around its existing notes.
+* Contrarian: considered changing the model schema or providing only a static file. Neither is needed: current proposal export plus the same renderer for an offline example addresses both workflow and immediate demo use. Source contents must never be treated as instructions or professional approvals.
+* Synthesis: select F6, keep source readings and model notes distinct, defer live deployment/professional completeness. No further research cycle is needed before planning.
+
+### Evidence Log
+
+| ID | Source and locator | Claim or finding |
+| --- | --- | --- |
+| C11 | docs/demo/zf-2026-0973/epc-43-twyford-close.txt `ENERGY RATING`, `BUILDING FABRIC`, `ASSESSOR` | Synthetic EPC E44/C73, 71 square metres, assumed insulation fields and missing accreditation number |
+| C12 | docs/demo/zf-2026-0973/retrofit-survey-43-twyford-close.txt `FINDINGS BY MEASURE`, `SURVEYOR SIGN-OFF` | Three proposed measures; loft measurement missing; signed findings, not a complete professional PAS assessment |
+| C13 | src/core/src/zava_forward/core/assistants.py `Assistants.detail`, proposal projection | Role/case checks, captured source signature, current task/release state |
+| C14 | src/api/src/zava_forward/api/server.py `/api/assistants/proposals`; src/api/src/zava_forward/api/web/assistants.js `assistantProposal` | Existing authenticated proposal reads and per-card actions support a scoped download |
+| C15 | src/core/src/zava_forward/core/gap_check.py `run`, `_run`; src/core/src/zava_forward/core/data_protection.py `document_model_hold` | Clean-scan, consent and derivative checks; report assembly adds no dispatch |
+| C16 | docs/reference/research/ux/content-standard.md `AI suggestion wording`; docs/reference/research/ux/design-system.md `Design tokens` | Label template/AI origins separately; preserve native interaction and existing app styling |

@@ -1,0 +1,193 @@
+---
+description: Read-only verification of assessment generation and its professional approval boundary
+ms.date: 2026-12-09
+---
+
+# Task Research: PAS 2035 assessment generation verification
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-09 |
+| Researcher | RPI Research |
+| Output mode | research-only |
+
+## Executive Summary
+
+The application does not currently generate completed PAS 2035 assessments. The legacy report entry downloads as a short metadata-only text file; the seeded replacement survey is invented demonstration text. The assessment assistant prepares an evidence checklist, not a professional assessment.
+
+The bounded source investigation is complete: 46 existing tests passed, and an isolated in-memory reproduction confirmed the four-line placeholder response. Those checks establish implemented demo behavior, not PAS conformity. The shared application's rendered survey tab was inspected, but a document download failed, so deployed file contents remain unverified.
+
+## What You May Not Know
+
+The document list can show "Have: Survey" while the technical panel says "No design recorded yet". Presence of a document is not a technical sign-off.
+
+## Findings
+
+### F1: The generated report is a placeholder, not a PAS 2035 assessment
+
+The dataset builder creates `Retrofit assessment report.pdf` metadata with `generated=True`. `Store.get_document` serves those records as `.txt`, containing only name, case/address, filing date/author and kind. It does not construct an assessment body or a PDF.
+
+* Questions: Q1, Q3.
+* Evidence state: evidence-backed finding.
+* Evidence: C1, C2.
+* Confidence and limits: high for the checked-out source; a live download failed.
+
+An isolated call using invented case facts returned:
+
+```text
+Retrofit assessment report.pdf
+Case SYN-PAS-CHECK: Synthetic home, SYN 1AA
+Filed 2026-12-09 by Synthetic assessor
+Type: Survey
+```
+
+The returned name was `Retrofit assessment report.txt` and the MIME type was `text/plain`. This directly confirms the source trace without opening a dataset or calling Azure.
+
+### F2: The assistant prepares evidence checks, while the seed invents survey prose
+
+The assessment specialist's declared purpose is "Prepare a survey/design evidence checklist". Its source capture includes selected case fields and document metadata/hashes, not the document bodies. The separate seed tool hardcodes a short survey stating that no damp or asbestos was found; it labels the text synthetic and does not derive these statements from the property's surveys.
+
+* Questions: Q1, Q3.
+* Evidence state: evidence-backed finding.
+* Evidence: C3, C4.
+* Confidence and limits: high for implementation scope; no live specialist request was made.
+
+The seeded EPC is always D (62), potential B (84); the complete seeded design always lists loft insulation, cavity wall insulation and an air source heat pump. An in-memory comparison confirmed that changing case EPC/survey facts leaves these document bodies unchanged when the case identity/address and seed style stay fixed. These are labelled synthetic fixtures, not property-specific professional findings.
+
+### F3: The live page does not establish professional completion
+
+The supplied case's cached rendered page shows Assessment Done and a report entry but also "No design recorded yet". The original report has unknown legacy source/version/reason. Downloading its bytes failed. This observation does not establish that the current server returned the displayed state during this investigation.
+
+* Questions: Q2, Q3.
+* Evidence state: partially supported claim.
+* Evidence: B1.
+* Confidence and limits: direct UI observation, not fresh server or file-content verification.
+
+### F4: Existing safeguards do not establish assessment completeness
+
+The four-item checklist records document presence. Generated placeholders explicitly satisfy that presence check. The separate AI gap check asks whether EPC, Survey, Design and signed Consent content appears in readable documents; it does not assess the full PAS standard.
+
+Separate named technical sign-offs and design-change invalidation exist. However, the source calls its role mapping a proposal, assigns the assessment sign-off to Quality Inspector and returns no technical-sign-off blockers when the case has no `technical` record. These mechanisms cannot be treated as proof of the BRD's professional-assessment requirement.
+
+* Questions: Q2, Q3.
+* Evidence state: evidence-backed finding.
+* Evidence: C5, C6, C7, C8.
+* Confidence and limits: high for source behavior. Professional applicability, licensed-standard conformity and a fresh live assessment remain unverified.
+
+## Recommendation and Alternatives
+
+This is a verification question, not authorization to change or deploy code.
+
+| Option | Benefit | Limitation | Disposition |
+| --- | --- | --- | --- |
+| Describe the current files as synthetic placeholders and the assistant as assessment preparation | Accurately describes observed implementation | Does not deliver a professional assessment | Supported description |
+| Treat the document-presence badges or passing unit tests as PAS assessment acceptance | None established | Neither checks substantive PAS requirements | Unsupported |
+| Establish a property-specific assessment and professional review workflow | Could address the original requirement | Needs separate scope, applicable standard and competent assessor/coordinator validation | Not undertaken |
+
+## Scope and Questions
+
+* Goal: determine whether the demonstrator generates the claimed PAS 2035 assessments correctly.
+* Audience: repository owner checking the current demo.
+* In scope: assessment generation code, focused tests, existing source documentation and read-only inspection of the shared employee application.
+* Out of scope: live generation, paid inference, deployment, source changes and professional certification.
+* Criteria: actual generated content and provenance, source-grounding, draft labels, professional approval and observed behavior.
+
+| ID | Question | Source | Status |
+| --- | --- | --- | --- |
+| Q1 | What does the assessment-generation path actually produce? | User question | Answered by F1 and F2 |
+| Q2 | Do available tests and an existing demo example support correctness? | Verification need | Bounded answer in F3 and F4; live bytes unverified |
+| Q3 | Is the output a PAS 2035 assessment or a bounded draft requiring professional work? | Case-study approval boundary | Answered by F1, F2 and F4; no completed assessment established |
+
+## Decisions and Feedback
+
+| Group | Decision or feedback item | Status | Owner | Rationale |
+| --- | --- | --- | --- | --- |
+| D1 | Read-only research with no phase advancement | Confirmed | User | The user asked a verification question, not for implementation. |
+| D2 | Inspect the supplied employee case as an example, without generating anything | Confirmed | Agent | Existing browser context is sufficient to begin; findings will state coverage limits. |
+| D3 | Close the bounded question without implementation | Confirmed | User request boundary | No unresolved decision changes the source-based answer; professional acceptance remains outside this investigation. |
+
+## Risks and Open Questions
+
+* The deployed revision may differ from the checked-out branch.
+* The local regulatory collection contains an overview, not the licensed PAS 2035 standard.
+* Fresh deployed file inspection requires a functioning authenticated download. No authentication workaround was attempted.
+* A property-specific completeness assessment needs the applicable standard, real source evidence and competent professional review; none can be inferred from these fixture tests.
+
+## Planning Readiness and Next Step
+
+| Field | Record |
+| --- | --- |
+| Research disposition | Executed; bounded source investigation complete |
+| Decision participation | User-owned; read-only question establishes the research boundary |
+| Planning Readiness | Not applicable; research-only |
+| Research depth and helpers | One completed Wider, Deeper and Contrarian cycle; no helpers |
+| Blockers | Live document-byte verification unavailable; licensed-standard professional acceptance outside scope |
+| Output mode and planning support | Research-only; no planning handoff |
+| Continuation owner | User |
+| Required gates or confirmations | No code change, generation, deployment, paid inference or professional approval performed |
+| Next action | Answer the verification question and stop; no planning handoff requested |
+| Primary evidence file | .copilot-tracking/research/2026-12-09/pas2035-generation-research.md; date from current user message |
+
+## Research Record
+
+### Method and Boundaries
+
+* Posture: balanced, default; adjacent standards context is relevant to the word "correctly".
+* Evidence root: .copilot-tracking/research; resolved primary path recorded above.
+* Initial candidates: core assessment/domain code, API document rendering and assessment tests; local PAS overview and official source if a standards claim needs checking.
+* Prior knowledge: original case study and addendum already read in this conversation. The regulatory index identifies licensed PAS content as a source gap. Seven-day cross-session cloud summary search found no matching record; an explicit local SQLite search also found no matching record after the cloud query's local fallback failed.
+* Limits: do not activate generation, change case data, inspect private datasets or assert professional compliance.
+
+### Extensions and Participation
+
+| Candidate | Disposition | Scope |
+| --- | --- | --- |
+| Repository instructions | Selected | Evidence hierarchy, read-only question, approval boundaries |
+| RPI Research | Selected | Research evidence and continuation |
+| Scientific critical thinking | Skipped | This is application-output verification, not appraisal of a scientific claim |
+| Telemetry triage | Skipped | No missing-trace claim was supplied |
+| Web design and accessibility | Skipped | No UI changes or design review requested |
+
+No intake clarification is needed to begin read-only verification. No subagents are used because this is one continuous trace.
+
+### Research Cycle Log
+
+#### Cycle 1
+
+* Wider: semantic search found synthetic report creation, professional-approval requirements and the bounded assessment-preparation capability. Reflection: report generation and evidence preparation must be assessed separately.
+* Deeper: traced the dataset report entry through `Store.get_document`, inspected assistant capture and seed text, and read the shared case's survey tab. Reflection: no full assessment body exists on the legacy path; current live byte verification failed.
+* Contrarian: inspected named-person technical sign-offs and document-availability guards; ran existing tests and an isolated placeholder/seed reproduction. Counter-evidence establishes useful workflow and storage safeguards, but generated placeholders still satisfy document-presence checks and the tests do not establish assessment content or PAS conformity.
+* Synthesis: accept the distinction between placeholders, seeded text, specialist checklists and professional assessment. Reject the inference that file names, presence badges or passing fixture tests prove PAS completion. Defer fresh live byte verification and professional conformity assessment.
+* Re-entry: no further source search is needed to answer the bounded generation question. Reopen for a specific uploaded assessment, restored live download or an explicitly requested implementation/completeness scope.
+
+### Evidence Log
+
+| ID | Source and locator | Claim or finding |
+| --- | --- | --- |
+| C1 | tools/synthetic-data/retrofit-flow/zava-forward-year-one/generator/build_mvp_dataset.py `documents` construction | Legacy survey report metadata has a PDF name and `generated=True`; direct source read. |
+| C2 | src/core/src/zava_forward/core/store.py `Store.get_document` | Generated records return only metadata as text/plain `.txt`; direct source read. |
+| C3 | src/core/src/zava_forward/core/assistants.py `REGISTRY`, `capture`, `eligible` | Assessment capability prepares a checklist from bounded facts and metadata; direct source read. |
+| C4 | src/core/src/zava_forward/core/demo_document_seed.py `build_text` | Survey prose is fixed invented demonstration content; direct source read. |
+| C5 | docs/brds/agentic-retrofit-programme-brd.md `FR-010` | Requirements distinguish assessor and coordinator approval; requirement, not proof of delivery. |
+| C6 | src/core/src/zava_forward/core/gap_check.py `ITEMS` | Four document-presence/content questions, not a PAS compliance assessment. |
+| C7 | src/core/src/zava_forward/core/signoffs.py `SIGNOFFS`, `missing_items`, `SignoffMixin` | Proposed role mapping, independent-person checks and version invalidation; absent technical record returns stock queries without technical-sign-off blockers; direct source read. |
+| C8 | src/core/src/zava_forward/core/store.py `Store.checklist`; src/core/tests/test_technical_evidence_usability.py `test_clean_and_generated_documents_satisfy_evidence` | Generated placeholders count toward document presence; source and passing focused test. |
+| C9 | src/core/tests/test_documents.py; src/core/tests/test_demo_document_seed.py; src/api/tests/test_gap_check.py; src/core/tests/test_technical_evidence_usability.py | 46 existing tests passed in 1.478 seconds on 2026-12-09. Runner emitted an unclosed SQLite connection ResourceWarning. |
+| C10 | src/core/src/zava_forward/core/store.py `Store.get_document`; src/core/src/zava_forward/core/demo_document_seed.py `build_text` | Direct isolated in-memory reproduction confirmed four metadata lines, text/plain and fixed seeded bodies. Loaded module path matched this checkout. |
+| B1 | Shared employee page, case ZF-2025-0148, Survey and assessment tab | Rendered state inspected 2026-12-09; report download failed with `TypeError: Failed to fetch`. |
+| W1 | [BSI PAS 2035 overview](https://www.bsigroup.com/en-GB/insights-and-media/insights/brochures/pas-2035-retrofitting-dwellings-for-improved-energy-efficiency/) | Retrieved 2026-12-09; standards-body overview describes a whole-house retrofit process, not a software-output certification. Full licensed clauses were not retrieved. |
+
+### Validation and Artifact Self-Check
+
+Executed from the repository root:
+
+```bash
+PYTHONPATH=src/api/tests:src/core/tests:src/agents/tests python3 -m unittest test_documents test_demo_document_seed test_gap_check test_technical_evidence_usability -q
+```
+
+* Questions are answered within the stated source/live limits; evidence and inferences are distinguished.
+* All three research waves completed; no helpers, model calls or live generation were used.
+* Original implementation behavior was reproduced with invented in-memory facts, not private working data.
+* The report does not certify PAS compliance or professional sign-off.
+* Research-only mode has no planning or implementation handoff.
+* Prose detector was not found in the installed plugin/skill locations checked; file scoring was unavailable.

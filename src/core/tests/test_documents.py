@@ -35,7 +35,7 @@ class FakeBlob:
             self.blobs[path] = body
             return 201, {}, b""
         if method == "GET":
-            return (200, {}, self.blobs[path]) if path in self.blobs else (404, {}, b"")
+            return (200, {}, self.blobs[path]) if path in self.blobs else (404, {"x-ms-error-code": "BlobNotFound"}, b"")
         if method == "DELETE":
             return (202, {}, b"") if self.blobs.pop(path, None) is not None else (404, {}, b"")
         return 405, {}, b""
@@ -84,6 +84,18 @@ class BlobStoreTests(unittest.TestCase):
             AzureBlobDocumentStore(self.URL, "case-docs", transport=FakeBlob(token_status=403), env={}).put("ZF-1", "a", b"x", "text/plain")
         with self.assertRaises(DocumentStoreError):
             AzureBlobDocumentStore(self.URL, "case-docs", sas="s=1", transport=FakeBlob(put_status=500)).put("ZF-1", "a", b"x", "text/plain")
+
+    def test_only_explicit_blob_not_found_is_a_missing_document(self):
+        for code in ("BlobNotFound", "ContainerNotFound", "ResourceNotFound", None):
+            with self.subTest(code=code):
+                headers = {"X-Ms-Error-Code": code} if code else {}
+                store = AzureBlobDocumentStore(
+                    self.URL, "case-docs", sas="s=1",
+                    transport=lambda *args: (404, headers, b""),
+                )
+                expected = KeyError if code == "BlobNotFound" else DocumentStoreError
+                with self.assertRaises(expected):
+                    store.get("ZF-1", "missing")
 
     def test_config_is_validated_and_ids_cannot_escape(self):
         for url, cont in (("http://x.example", "c-1"), ("", "c-1"), (self.URL, "Bad_Name")):

@@ -2,9 +2,39 @@
 title: Zava Forward core library
 description: Domain, store, ledger, law store, chat storage and synthetic-data documentation for the core project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-12-01
+ms.date: 2026-12-09
 ms.topic: reference
 ---
+
+## Assessment preparation documents
+
+The assessment report renderer creates a self-contained, printable HTML draft.
+It quotes source statements with line references, versions and SHA-256 hashes,
+and leaves measurements, design work and professional reviews incomplete.
+Template preparation gaps are separate from verbatim gaps quoted from sources.
+It does not certify PAS 2035 conformity or reproduce the licensed standard.
+Existing assistant notes are labelled separately; default rendering makes no
+model call. When opt-in AI checks are supplied (`ReadinessCheck` and
+`GenerativePrefill`), the renderer also formats six Microsoft Decision 1.1
+`noul` readiness scores and eight citation-verified PAS 2035 form-field
+candidates while keeping sign-off, Medium-Term Improvement Plan and consent
+rows locked as human-only boundaries.
+
+Generate the offline synthetic example from explicit files:
+
+```bash
+python3 -m zava_forward.core.assessment_report \
+  --case-id ZF-2026-0973 \
+  --address '43 Twyford Close, Cramlington, NE23 1PH' \
+  --epc docs/demo/zf-2026-0973/epc-43-twyford-close.txt \
+  --survey docs/demo/zf-2026-0973/retrofit-survey-43-twyford-close.txt \
+  --output docs/demo/zf-2026-0973/assessment-draft-43-twyford-close.html
+```
+
+Run from the repository root with core installed. Open the output in a browser;
+print to save as PDF. This CLI reads only the named files, not a working dataset.
+It supplies no AI notes, checks no operational permissions and is for the
+explicit synthetic fixture only.
 
 ## Opt-in operational tracing
 

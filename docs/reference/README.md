@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-12-08
+ms.date: 2026-12-09
 ms.topic: overview
 ---
 
@@ -100,6 +100,11 @@ tests. Its [deployment observation](./research/reports/2026-12-09/chat-law-refer
 records healthy revision `0000377`, live collapsed/expanded behavior and an
 authenticated viewer read. Native popup activation remains covered locally,
 not re-observed live; final hosted results are reported separately on the PR.
+The [9 December assessment preparation draft report](./research/reports/2026-12-09/assessment-demo-document/evidence-manifest.json)
+preserves the PAS 2035-style HTML export research, plan, critique, cancelled
+review, post-review fixes and hybrid AI pre-fill/readiness checks alongside the
+[43 Twyford Close offline example](../demo/zf-2026-0973/assessment-draft-43-twyford-close.html),
+with 120 focused tests passing.
 
 The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
 puts the deck in speaking order for a 40-minute interview: pages 1 to 30 are the

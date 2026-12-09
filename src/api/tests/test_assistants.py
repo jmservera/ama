@@ -1,5 +1,6 @@
 """Proposal contracts and independent-connection races. No billable provider calls."""
 import copy
+import hashlib
 import json
 import os
 import re
@@ -2198,6 +2199,281 @@ class ApiTests(Base):
                 return response.status, json.load(response)
         except urllib.error.HTTPError as error:
             return error.code, json.load(error)
+
+    def assessment_fixture(self, documents=None):
+        if documents is None:
+            demo = Path(__file__).resolve().parents[3] / "docs/demo/zf-2026-0973"
+            documents = [
+                (kind, (demo / name).read_bytes(), {})
+                for kind, name in (
+                    ("EPC", "epc-43-twyford-close.txt"),
+                    ("Survey", "retrofit-survey-43-twyford-close.txt"),
+                )
+            ]
+        docs = []
+        for i, (kind, raw, extra) in enumerate(documents):
+            did = f"ASSESS-{i}"
+            self.store.docstore.put("ZF-1", did, raw, "text/plain")
+            doc = dict(id=did, name=f"{kind}.txt", kind=kind, version=1,
+                       mime="text/plain", content_sha256=hashlib.sha256(raw).hexdigest(),
+                       generated=False, scan=dict(status="clean"), ai_derivative="synthetic_safe")
+            doc.update(extra)
+            docs.append(doc)
+        self.case(lambda c: c.update(documents=docs))
+        p = self.run_ready("assessment-preparation")
+        return p, f"/api/assistants/proposals/{p['id']}/assessment.html"
+
+    def test_assessment_download_has_real_evidence_and_only_metadata_audit_no_inference(self):
+        p, path = self.assessment_fixture()
+        p = self.verify(p)
+        self.service.review(self.pm, p["id"], "accept", p["revision"], "Draft review only.")
+        before, calls = self.domain(), self.provider.calls
+        with patch.object(self.service, "assessment_document") as assemble:
+            request = urllib.request.Request(self.url + path, method="HEAD")
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                urllib.request.urlopen(request)
+            with error.exception as response:
+                self.assertEqual(response.code, 405)
+                self.assertEqual(response.headers["Allow"], "GET")
+                self.assertEqual(response.read(), b"")
+            assemble.assert_not_called()
+        self.assertEqual(before, self.domain())
+        with urllib.request.urlopen(self.url + path) as response:
+            self.assertEqual(response.headers.get_content_type(), "text/html")
+            self.assertIn("attachment;", response.headers["Content-Disposition"])
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+            html = response.read().decode()
+        for text in ("E (score 44)", "Existing insulation depth: not recorded.",
+                     "Assessor accreditation number: (left blank on this copy)",
+                     "AI suggestion, not approved", "Template draft, not approved",
+                     "not the full text reproduced here"):
+            self.assertIn(text, html)
+        after = self.domain()
+        self.assertEqual(before[:3] + before[4:], after[:3] + after[4:])
+        self.assertEqual(self.provider.calls, calls)
+        events = [e for e in self.store.audit_entries() if e["action"] == "download_assessment_draft"]
+        self.assertEqual(len(events), 1)
+        self.assertIn(p["id"], events[0]["detail"])
+        self.assertNotIn("Twyford", events[0]["detail"])
+
+    def test_assessment_download_rejects_wrong_capability_role_and_case_scope(self):
+        other = self.run_ready("funding-evidence")
+        self.assertEqual(self.request(f"/api/assistants/proposals/{other['id']}/assessment.html")[0], 400)
+        _, path = self.assessment_fixture()
+        self.user = self.people["Contractor"]
+        self.assertEqual(self.request(path)[0], 403)
+        self.user = self.pm
+        with self.service.transaction() as db:
+            current = dict(self.pm, case_ids=[])
+            db.execute("UPDATE staff SET body=? WHERE email=?", (canonical(current), self.pm["email"]))
+        self.assertEqual(self.request(path)[0], 403)
+
+    def test_assessment_download_rejects_stale_and_rejected_proposals(self):
+        _, path = self.assessment_fixture()
+        self.case(lambda c: c["documents"][0].update(version=2))
+        self.assertEqual(self.request(path)[0], 400)
+        p = self.run_ready("assessment-preparation")
+        self.service.review(self.pm, p["id"], "reject", p["revision"], "Check evidence.")
+        self.assertEqual(self.request(f"/api/assistants/proposals/{p['id']}/assessment.html")[0], 400)
+
+    def test_assessment_download_never_falls_back_to_redacted_original(self):
+        _, path = self.assessment_fixture([
+            ("EPC", b"Address: SECRET-RAW", dict(
+                ai_derivative="reviewed_redacted", derivative_text="Address: Reviewed synthetic home")),
+            ("Survey", b"SECRET-RAW-SURVEY", dict(
+                ai_derivative="reviewed_redacted", derivative_text="")),
+        ])
+        with urllib.request.urlopen(self.url + path) as response:
+            html = response.read().decode()
+        self.assertIn("Reviewed synthetic home", html)
+        self.assertIn("original text is withheld", html)
+        self.assertNotIn("SECRET-RAW", html)
+
+        def legacy_metadata(c):
+            for doc in c["documents"]:
+                doc["derivative"] = " " + doc.pop("ai_derivative") + " "
+                doc.pop("generated")
+
+        self.case(legacy_metadata)
+        with urllib.request.urlopen(self.url + path) as response:
+            html = response.read().decode()
+        self.assertIn("Reviewed synthetic home", html)
+        self.assertIn("original text is withheld", html)
+        self.assertNotIn("SECRET-RAW", html)
+        self.case(lambda c: c["documents"][0].pop("derivative"))
+        with urllib.request.urlopen(self.url + path) as response:
+            html = response.read().decode()
+        self.assertIn("Withheld by the existing consent/derivative controls", html)
+        self.assertNotIn("SECRET-RAW", html)
+        self.assertNotIn("Reviewed synthetic home", html)
+        self.case(lambda c: c["resident"].update(ai_data_use_consent="withdrawn"))
+        with urllib.request.urlopen(self.url + path) as response:
+            html = response.read().decode()
+        self.assertIn("Withheld by the existing consent/derivative controls", html)
+        self.assertNotIn("Reviewed synthetic home", html)
+
+    def test_assessment_download_detects_changed_bytes_and_propagates_storage_outages(self):
+        _, path = self.assessment_fixture()
+        from zava_forward.core.documents import AzureBlobDocumentStore, DocumentStoreError
+        with patch.object(self.store.docstore, "get", side_effect=DocumentStoreError("offline")):
+            self.assertEqual(self.request(path)[0], 503)
+        azure = AzureBlobDocumentStore(
+            "https://synthetic.blob.core.windows.net", "case-docs", sas="s=1",
+            transport=lambda *args: (404, {"x-ms-error-code": "ContainerNotFound"}, b""),
+        )
+        with patch.object(self.store, "docstore", azure):
+            self.assertEqual(self.request(path)[0], 503)
+        self.store.docstore.put("ZF-1", "ASSESS-0", b"tampered", "text/plain")
+        self.assertEqual(self.request(path)[0], 400)
+        self.assertFalse(any(e["action"] == "download_assessment_draft" for e in self.store.audit_entries()))
+
+    def test_assessment_download_labels_placeholder_missing_and_unsupported_sources(self):
+        _, path = self.assessment_fixture()
+        binary, large = b"%PDF-1.4 synthetic", b"x" * 64001
+        self.store.docstore.put("ZF-1", "PDF", binary, "application/pdf")
+        self.store.docstore.put("ZF-1", "LARGE", large, "text/plain")
+        self.case(lambda c: c["documents"].extend([
+            dict(id="OLD", kind="Design", name="Legacy.pdf", generated=True, version=1),
+            dict(id="MISSING", kind="Survey", name="Missing.txt", generated=False, version=1,
+                 content_sha256="abc", scan=dict(status="clean"), ai_derivative="synthetic_safe"),
+            dict(id="PDF", kind="Survey", name="Survey.pdf", generated=False, version=1,
+                 content_sha256=hashlib.sha256(binary).hexdigest(), mime="application/pdf",
+                 scan=dict(status="clean"), ai_derivative="synthetic_safe"),
+            dict(id="LARGE", kind="Survey", name="Large.txt", generated=False, version=1,
+                 content_sha256=hashlib.sha256(large).hexdigest(), mime="text/plain",
+                 scan=dict(status="clean"), ai_derivative="synthetic_safe"),
+        ]))
+        # Capture the added metadata, rather than trying to export a stale proposal.
+        p = self.run_ready("assessment-preparation")
+        path = f"/api/assistants/proposals/{p['id']}/assessment.html"
+        with urllib.request.urlopen(self.url + path) as response:
+            html = response.read().decode()
+        self.assertIn("Legacy generated placeholder", html)
+        self.assertIn("Stored file is missing", html)
+        self.assertIn("No supported text extraction", html)
+        self.assertIn("File exceeds the draft text limit", html)
+        self.assertIn("Text unavailable: incomplete evidence", html)
+
+    def test_assessment_download_withholds_when_consent_changes_during_assembly(self):
+        _, path = self.assessment_fixture()
+        get = self.store.docstore.get
+        changed = False
+
+        def withdraw(cid, did):
+            nonlocal changed
+            raw = get(cid, did)
+            if not changed:
+                changed = True
+                self.case(lambda c: c["resident"].update(ai_data_use_consent="withdrawn"))
+            return raw
+
+        with patch.object(self.store.docstore, "get", side_effect=withdraw):
+            self.assertEqual(self.request(path)[0], 400)
+
+    def test_assessment_download_ai_opt_in_runs_decision_and_cited_prefill_with_fallback(self):
+        p, path = self.assessment_fixture()
+        self.assertEqual(self.request(path + "?ai=2")[0], 400)
+        self.assertEqual(self.request(path + "?other=1")[0], 400)
+        decision_answers = {
+            "boiler_site_check": 0.91,
+            "resident_access_needs": 0.94,
+            "measured_loft_depth": 0.05,
+            "whole_house_ventilation": 0.08,
+            "assessor_accreditation": 0.03,
+            "pas2035_design_plan": 0.04,
+        }
+        prefill_body = json.dumps({
+            "candidates": [
+                {"field_id": "loft_insulation_evidence", "status": "cited",
+                 "proposed_value": "Hatch 500x500 mm; existing depth not measured.",
+                 "source": 2, "line": 28},
+            ],
+            "discrepancies": [
+                {"summary": "EPC states 100 mm loft insulation; survey did not measure it.",
+                 "refs": [{"source": 1, "line": 19}, {"source": 2, "line": 28}],
+                 "owner_role": "Retrofit Assessor"},
+            ],
+            "follow_up_questions": ["Measure existing loft insulation depth on site."],
+        })
+        before = self.domain()
+        with (
+            patch.object(self.service, "env", {
+                **self.service.env,
+                "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+                "ZF_DEPLOYMENT_PROFILE": "demo",
+            }),
+            patch.object(self.store.ai, "decision", create=True,
+                         return_value=dict(model="microsoft-decision-1.1",
+                                           answers=decision_answers, tokens=96)) as dec_mock,
+            patch.object(self.provider, "evidence",
+                         return_value=dict(text=prefill_body, provider="local-test-double",
+                                           deployment="standard", model="gpt-6.1-terra",
+                                           source="ai", outcome="returned",
+                                           usage=dict(prompt_tokens=200, completion_tokens=80,
+                                                      total_tokens=280))) as gen_mock,
+        ):
+            with urllib.request.urlopen(self.url + path + "?ai=1") as response:
+                self.assertIn("assessment-draft-ai-", response.headers["Content-Disposition"])
+                html = response.read().decode()
+            self.assertEqual((dec_mock.call_count, gen_mock.call_count), (1, 1))
+        for text in ("11. PAS 2035 readiness check (Microsoft Decision 1.1)",
+                     "12. Cited PAS 2035 field candidates and cross-document conflicts",
+                     "91%", "5%", "[S2, line 28]", "Human-only boundary"):
+            self.assertIn(text, html)
+        after = self.domain()
+        self.assertEqual(before[:3] + before[4:], after[:3] + after[4:])
+        events = [e for e in self.store.audit_entries() if e["action"] == "download_assessment_draft"]
+        self.assertEqual(len(events), 1)
+        self.assertIn("ai=1 decision=decision:returned prefill=ai:returned", events[0]["detail"])
+        # Default Provider output does not match PAS 2035 pre-fill schema -> safe template fallback, HTTP 200.
+        with urllib.request.urlopen(self.url + path + "?ai=1") as response:
+            fallback_html = response.read().decode()
+        self.assertIn("Template fallback", fallback_html)
+
+    def test_assessment_download_in_real_browser_and_print_layout(self):
+        import importlib.util
+        if importlib.util.find_spec("playwright") is None:
+            self.skipTest("Playwright is installed by the browser-check step")
+        from playwright.sync_api import sync_playwright
+        _, path = self.assessment_fixture()
+        self.app.provider.account = lambda headers, user: dict(name=user["name"], email=user["email"])
+        calls = self.provider.calls
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            try:
+                page = browser.new_page(viewport={"width": 1280, "height": 900})
+                page.route("**/*", lambda route: route.continue_()
+                           if route.request.url.startswith(self.url + "/") else route.abort())
+                page.goto(self.url + "/app#/case/ZF-1?tab=ai")
+                link = page.get_by_role("link", name="Download assessment preparation draft (HTML)")
+                link.wait_for()
+                ai_link = page.get_by_role("link", name="Download AI-assisted PAS 2035 draft (HTML)")
+                ai_link.wait_for()
+                self.assertEqual(link.get_attribute("href"), path)
+                self.assertEqual(ai_link.get_attribute("href"), path + "?ai=1")
+                link.focus()
+                with page.expect_download() as downloaded:
+                    page.keyboard.press("Enter")
+                download = downloaded.value
+                self.assertTrue(download.suggested_filename.endswith(".html"))
+                self.assertIsNone(download.failure())
+                saved = self.root / download.suggested_filename
+                download.save_as(saved)
+                html = saved.read_text()
+                self.assertIn("E (score 44)", html)
+                self.assertIn("Existing insulation depth: not recorded.", html)
+                report = browser.new_page(viewport={"width": 390, "height": 844})
+                report.goto(saved.as_uri())
+                report.get_by_role("heading", name="Whole-dwelling retrofit assessment preparation").wait_for()
+                self.assertTrue(report.evaluate(
+                    "document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
+                report.emulate_media(media="print")
+                pdf = report.pdf()
+                self.assertTrue(pdf.startswith(b"%PDF-"))
+                self.assertGreater(len(pdf), 10000)
+                self.assertEqual(self.provider.calls, calls)
+            finally:
+                browser.close()
 
     def test_forecast_http_is_read_only_and_bounded(self):
         before = self.domain()

@@ -166,8 +166,9 @@ class AzureBlobDocumentStore(DocumentStore):
             raise DocumentStoreError(f"storage refused the upload (HTTP {status})")
 
     def get(self, case_id, doc_id):
-        status, _, body = self.transport("GET", self._url(case_id, doc_id), self._headers(), None)
-        if status == 404:
+        status, headers, body = self.transport("GET", self._url(case_id, doc_id), self._headers(), None)
+        error_code = next((v for k, v in headers.items() if k.lower() == "x-ms-error-code"), None)
+        if status == 404 and error_code == "BlobNotFound":
             raise KeyError(doc_id)
         if status != 200:
             raise DocumentStoreError(f"storage refused the download (HTTP {status})")

@@ -2,9 +2,42 @@
 title: Zava Forward API and web workbench
 description: Staff features, configuration, local run, honest limits and container checks for the api project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-12-08
+ms.date: 2026-12-09
 ms.topic: reference
 ---
+
+## Downloadable assessment preparation
+
+Current assessment-preparation proposal cards include two download links:
+`Download assessment preparation draft (HTML)` (`GET /api/assistants/proposals/{id}/assessment.html`,
+zero extra model calls) and `Download AI-assisted PAS 2035 draft (HTML)`
+(`GET /api/assistants/proposals/{id}/assessment.html?ai=1`). Both return an
+attachment with no-store caching. Accepted draft reviews remain drafts, not
+professional approval. Chat replies alone do not create this download. HEAD
+requests receive 405 without generating or auditing an export.
+
+The standard report combines template-arranged source quotations with separately
+labelled existing AI notes and changes no case record. With `?ai=1`, the route
+adds one bounded Microsoft Decision 1.1 `noul` readiness check across six PAS 2035
+evidence questions and one generative pre-fill/discrepancy check whose proposed
+field values and cross-document conflicts must resolve to real `[S#, line #]`
+anchors; human-only sign-off and consent rows stay locked, and unavailable or
+unverified model responses fall back to the deterministic template.
+Source access retains current role, case, release, scan, consent and derivative
+controls. Captured hashes must match stored bytes. Only permitted UTF-8 text or
+reviewed redacted text is included; redacted originals never serve as fallback.
+Legacy derivative labels use the same reviewed-text path; a missing legacy
+upload flag does not exempt intact text from the existing hold.
+Placeholders, missing files and unsupported or oversized content remain explicit
+gaps. Storage failures return an error rather than a successful empty report.
+For Azure storage, only an explicit `BlobNotFound` is treated as a missing file;
+container failures and ambiguous 404 responses remain errors.
+The source limits are 20 documents, 64,000 bytes per text and 256,000 bytes total.
+Downloads record audit metadata without document text.
+
+The [offline example](../../docs/demo/zf-2026-0973/assessment-draft-43-twyford-close.html)
+uses the same renderer but contains no AI notes. Open it and print to PDF.
+Neither route establishes a completed PAS 2035 assessment or permission to work.
 
 ## Browser tab icons
 
