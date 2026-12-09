@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-08T19:09:58+00:00",
-  "commit": "72f4cf198bc642c0f2542878f7302f1e8bafab87",
+  "scored_at": "2026-12-09T07:55:37+00:00",
+  "commit": "9377cb5aebf2b7ef3825db72b6ed63934e8d4aee",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/48137481403",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/48255327928",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "f1ce043d455d6c1dfbbfcac94b60d86c450cb2d51498eba0e35dd23911350261",
+    "solution-code": "350893c814919cff6cb159eee42597eed9aeedf8489e23c2f910f1b3e39a2ac5",
     "infrastructure": "a2daea4fe202dd39731b2d6ce789c99311dfe1d6d0c6867d5cf421952886fd08",
     "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
     "pitch": "2f72240722923b0e6915ca7079c9cf42a5137cf3af82b7c85b3b6ede44424c36",
@@ -119,9 +119,10 @@
     "B6": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_demo_meter.py:20"
+        "src/api/README.md:23-33,60-70",
+        "src/api/tests/test_assistant_panel_a11y_159.py:1534-1639"
       ],
-      "rationale": "Deck/documentation content unaffected by this diff, which only extends the demo chat meter module and its tests. Ceiling (5) unchanged."
+      "rationale": "Diff adds two new README sections (case assistance loading, employee chat references) documenting the exact UX behavior proven by new browser tests. Documentation remains clear, scoped and navigable; still serves the reader. Ceiling (5) unchanged."
     },
     "B7": {
       "score": 5,
