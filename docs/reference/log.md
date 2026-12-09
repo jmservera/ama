@@ -17010,3 +17010,27 @@ the dated findings already recorded in this log.
 * Retained the [deployment receipt](./research/reports/2026-12-09/assessment-demo-document/deployment.json)
   and added a Chromium-absent `skipTest` guard in `test_assistants.py` for
   non-browser CI unit shards without changing runtime image code.
+
+## [2026-12-09] query | PR 2971 scan-test race
+
+* Reproduced API shard 4/4's 404-versus-400 failure by making the queued
+  automatic document-analysis worker run before the explicit malicious-file
+  rescan. The worker had already removed the file; storage error handling was
+  not the cause.
+* Isolated the scheduler in `HttpScanGate` with unittest-managed cleanup.
+  Existing malware refusal, download denial and metadata/blob removal checks
+  remain unchanged, as do production sources and automatic-analysis tests.
+* Retained the [correction evidence](./research/reports/2026-12-09/assessment-demo-document/ci-correction/evidence-manifest.json).
+  The owner requested no full local gate and approved push and merge after
+  passing CI/CD and independent assessment. Final outcomes are on PR #2971.
+
+* Subsequent independent review found that opt-in assessment downloads checked
+  consent again only after both model calls. The local correction refreshes
+  proposal, authority and privacy checks before each model stage and before
+  returning the export. Both withdrawal regressions failed before the fix;
+  18 focused tests pass afterward, with Ruff and API mypy passing. Core mypy
+  retains its existing `device_provision.py:127` unused-ignore error.
+* The owner excluded the full gate and then requested deployment. No full
+  gate, push, merge or deployment occurred: the consent-sensitive change
+  requires the full security-change receipt before publication. The later
+  correction has focused validation but no independent exact-head assessment.

@@ -1,0 +1,179 @@
+---
+description: Bounded investigation of the failing document-rescan regression
+ms.date: 2026-12-09
+---
+
+# Task Research: PR 2971 CI diagnosis
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-09 |
+| Researcher | RPI parent, direct |
+| Output mode | convergence |
+
+## Executive Summary
+
+PR #2971's failing assertion is a test race with automatic document analysis.
+A forced worker ordering reproduces the exact 404-versus-400 failure. Research
+is complete; production scan and storage behavior need no change.
+
+## What You May Not Know
+
+The failing assertion concerns document rescanning, not the new browser download.
+The preceding Chromium skip correction does not address this failure.
+
+## Findings
+
+### F1: Hosted failure is a rescan status mismatch
+
+`HttpScanGate.test_malicious_tag_removes_the_upload_and_the_blob` receives 404
+instead of 400. The shard ran 1,188 tests with one failure and 135 skips.
+
+* Question: Q1.
+* Evidence state: evidence-backed finding.
+* Evidence: W1, failed job summary and assertion.
+* Confidence: high for the observed failure; cause is not yet established.
+
+### F2: The background worker can remove the document first
+
+The upload route schedules `DocAnalysis._job`. Its `read_document` calls
+`ensure_scanned`, which deletes a document when Defender reports malicious.
+The test changes the fake verdict immediately after upload, so that worker
+can win the race with the explicit rescan request. Waiting for the queued
+worker after setting the malicious verdict reproduces the exact assertion.
+
+* Questions: Q1, Q2.
+* Evidence state: evidence-backed finding.
+* Evidence: C2-C4 and the forced-order local reproduction on 2026-12-09.
+* Confidence: high; the isolated original test passes under other scheduling.
+* Implication: isolate automatic scheduling in this explicit scan-gate fixture.
+  Keep the existing 400, download denial and metadata/blob removal assertions.
+
+### F3: The correction can remain test-only
+
+The production missing-blob distinction is unrelated to the observed 404.
+The fake already emits `BlobNotFound`. Separate automatic-analysis tests cover
+the worker and opt-out behavior. Test-only isolation changes no scanner,
+permission or release control, so the correction takes focused validation.
+The original PR's recorded full-gate exception remains separate and unchanged.
+
+* Questions: Q2, Q3.
+* Evidence state: evidence-backed finding.
+* Evidence: C3-C5; original PR body and repository validation tiers.
+* Confidence: high for correction scope, not a new whole-feature acceptance claim.
+
+## Recommendation and Alternatives
+
+Select a fixture-local patch of `self.app.doc_analysis.schedule` returning False,
+restored through unittest cleanup. Do not change runtime behavior, HTTP status
+expectations or storage error handling. An environment-wide disable would affect
+unrelated tests; sleeps or status alternatives would hide the race.
+
+## Scope and Questions
+
+* Goal: correct PR #2971's failing check and establish merge eligibility.
+* Audience: repository owner and PR reviewers.
+* In scope: failing test, document-store contract and directly related callers.
+* Out of scope: live deployment, new functionality and approval-policy changes.
+* Criteria: regression reproduces, minimal correction passes focused checks,
+  original controls remain intact and exact-head hosted checks pass.
+
+| ID | Question | Source | Status |
+| --- | --- | --- | --- |
+| Q1 | What caused the rescan 404? | Hosted failure | Answered, F2 |
+| Q2 | Which correction preserves missing-blob versus outage handling? | PR storage change | Answered, F3 |
+| Q3 | What gates apply before merge? | Repository workflow | Answered, F3 |
+
+## Decisions and Feedback
+
+| Group | Decision or feedback item | Status | Owner | Rationale |
+| --- | --- | --- | --- | --- |
+| D1 | End-to-end automatic work | Confirmed | User | Working-mode answer |
+| D2 | Focused internal research | Confirmed | Agent | One named failing test and supplied CI evidence |
+| D3 | Reuse current clean topic branch | Confirmed | Agent | Continuing the same open PR |
+
+## Risks and Open Questions
+
+Do not weaken the new storage-outage distinction to satisfy an obsolete fake.
+Independent review and current hosted results remain outstanding.
+
+## Planning Readiness and Next Step
+
+| Field | Record |
+| --- | --- |
+| Research disposition | executed, complete |
+| Decision participation | agent-owned, automatic mode |
+| Planning Readiness | Ready; F1-F3 answer Q1-Q3 |
+| Research depth and helpers | Wider, Deeper and Contrarian complete; no helpers |
+| Blockers | None beyond pending investigation |
+| Output mode and planning support | convergence; supports planning when ready |
+| Continuation owner | Automatic RPI parent |
+| Required gates | Focused validation, independent review, hosted CI pending |
+| Next action | Plan the fixture-local isolation and focused regression checks |
+| Primary evidence file | .copilot-tracking/research/2026-12-09/pr-2971-ci-research.md; date from current user message |
+
+## Research Record
+
+### Method and Boundaries
+
+Focused posture replaces balanced because this is a bounded internal CI
+correction. Evidence root is `.copilot-tracking/research/2026-12-09/`.
+Prior implementation evidence was read for context, not accepted as a passing
+review. No external research or private datasets are needed.
+
+### Extensions and Participation
+
+| Candidate | Disposition | Scope |
+| --- | --- | --- |
+| Repository instructions and AGENTS.md | Selected | Branch, evidence, validation and prose |
+| address-pr-comments | Selected | Active PR and unresolved feedback |
+| Web design skills | Skipped | No web edit planned |
+| Security assessment skills | Skipped | No vulnerability audit requested |
+
+User confirmed end-to-end; no unresolved material research choice requires input.
+
+### Research Cycle Log
+
+#### Cycle 1
+
+##### Wider
+
+Read PR state, feedback, previous correction and the failed shard. No unresolved
+review threads; the only failed check is API shard 4/4. Reflection: investigate
+the rescan fixture rather than repeating the browser installation fix.
+
+##### Deeper
+
+C2-C4 establish the upload-worker-read-rescan deletion path. An isolated run
+passed, while forced ordering failed with 404 != 400. Reflection: this is
+scheduling-dependent, not a permanently incorrect route response.
+
+##### Contrarian
+
+Checked `FakeBlob` and Azure missing-object handling: both already agree on
+`BlobNotFound`. Checked the separate automatic-analysis suite and the runtime
+opt-out switch. Reflection: preserve those behaviors; test-local scheduling
+isolation is narrower than changing the service or accepting either status.
+
+##### Synthesis and Re-entry
+
+Accepted the race explanation and fixture isolation. Rejected storage rollback,
+weaker assertions, sleeps and global environment changes. No further cycle is
+needed: a deterministic reproduction and direct trace answer every question.
+
+### Evidence Log
+
+| ID | Claim or finding | Source or location | Retrieved and version | Confidence |
+| --- | --- | --- | --- | --- |
+| W1 | Rescan returned 404 instead of 400 | https://github.com/jmservera/ama/actions/runs/48322391241/job/148368437702 | 2026-12-09, head 062579fd5 | High |
+| C1 | Prior review was cancelled, not passed | .copilot-tracking/reviews/logs/2026-12-09/assessment-demo-document-review.md `Parent Decision Record` | Not applicable | High |
+| C2 | Upload schedules worker | src/api/src/zava_forward/api/server.py `rescan-doc` and upload dispatch | Not applicable | High |
+| C3 | Worker reads and rescans pending documents | src/core/src/zava_forward/core/doc_analysis.py `DocAnalysis._job`; src/core/src/zava_forward/core/doc_controls.py `_scan_stored`, `rescan_document` | Not applicable | High |
+| C4 | Test exposes a mutable malicious verdict | src/api/tests/test_document_controls.py `HttpScanGate`; src/core/tests/test_documents.py `FakeBlob` | Not applicable | High |
+| C5 | Separate automatic-analysis coverage exists | src/api/tests/test_doc_analysis.py | Not applicable | High |
+
+### Artifact Self-Check
+
+All questions have evidence-backed answers; source IDs, alternatives,
+participation, limits and all three waves are recorded. No helpers or private
+data were used. Research remained read-only except its artifact and workflow state.

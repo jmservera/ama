@@ -2355,20 +2355,54 @@ class ApiTests(Base):
         self.assertIn("Text unavailable: incomplete evidence", html)
 
     def test_assessment_download_withholds_when_consent_changes_during_assembly(self):
+        for suffix in ("", "?ai=1"):
+            with self.subTest(suffix=suffix):
+                self.case(lambda c: c["resident"].update(ai_data_use_consent="granted"))
+                _, path = self.assessment_fixture([
+                    ("Survey", f"Synthetic survey {suffix}".encode(), {}),
+                ])
+                get = self.store.docstore.get
+                changed = False
+
+                def withdraw(cid, did):
+                    nonlocal changed
+                    raw = get(cid, did)
+                    if not changed:
+                        changed = True
+                        self.case(lambda c: c["resident"].update(ai_data_use_consent="withdrawn"))
+                    return raw
+
+                with (
+                    patch.object(self.store.docstore, "get", side_effect=withdraw),
+                    patch.object(self.service, "_assessment_readiness", return_value=None) as readiness,
+                    patch.object(self.service, "_assessment_prefill", return_value=None) as prefill,
+                ):
+                    self.assertEqual(self.request(path + suffix)[0], 400)
+                    readiness.assert_not_called()
+                    prefill.assert_not_called()
+
+    def test_assessment_download_stops_prefill_when_consent_changes_during_readiness(self):
         _, path = self.assessment_fixture()
-        get = self.store.docstore.get
-        changed = False
 
-        def withdraw(cid, did):
-            nonlocal changed
-            raw = get(cid, did)
-            if not changed:
-                changed = True
-                self.case(lambda c: c["resident"].update(ai_data_use_consent="withdrawn"))
-            return raw
+        def withdraw(*_args):
+            self.case(lambda c: c["resident"].update(ai_data_use_consent="withdrawn"))
+            return dict(model="microsoft-decision-1.1", answers={}, tokens=0)
 
-        with patch.object(self.store.docstore, "get", side_effect=withdraw):
-            self.assertEqual(self.request(path)[0], 400)
+        with (
+            patch.object(self.service, "env", {
+                **self.service.env,
+                "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+                "ZF_DEPLOYMENT_PROFILE": "demo",
+            }),
+            patch.object(self.store.ai, "decision", create=True, side_effect=withdraw) as readiness,
+            patch.object(self.provider, "evidence") as prefill,
+        ):
+            self.assertEqual(self.request(path + "?ai=1")[0], 400)
+            self.assertEqual(readiness.call_count, 1)
+            prefill.assert_not_called()
+        self.assertFalse(any(
+            e["action"] == "download_assessment_draft" for e in self.store.audit_entries()
+        ))
 
     def test_assessment_download_ai_opt_in_runs_decision_and_cited_prefill_with_fallback(self):
         p, path = self.assessment_fixture()

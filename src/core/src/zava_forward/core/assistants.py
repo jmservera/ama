@@ -2932,6 +2932,17 @@ class Assistants:
         with self._read_connection() as db:
             c = self.authorize(db, user, "assessment-preparation", cid)
         privacy = digest(dict(documents=c["documents"], resident=c.get("resident")))
+
+        def require_current():
+            latest = self.detail(user, tid)
+            with self._read_connection() as db:
+                current_case = self.authorize(db, user, "assessment-preparation", cid)
+            if (not latest["actionable"] or latest["revision"] != p["revision"]
+                    or privacy != digest(dict(
+                        documents=current_case["documents"], resident=current_case.get("resident")
+                    ))):
+                raise ValueError(refusal)
+
         current = {d["id"]: d for d in c["documents"]}
         captured = p["snapshot"]["sources"].get("documents", [])
         if len(captured) > assessment_report.MAX_SOURCES:
@@ -3014,8 +3025,12 @@ class Assistants:
               for f in output.get("findings", [])],
             *[f"Unknown: {u}" for u in output.get("unknowns", [])],
         ]
-        readiness = self._assessment_readiness(sources) if with_ai else None
-        prefill = self._assessment_prefill(cid, sources) if with_ai else None
+        readiness, prefill = None, None
+        if with_ai:
+            require_current()
+            readiness = self._assessment_readiness(sources)
+            require_current()
+            prefill = self._assessment_prefill(cid, sources)
         home = p["snapshot"]["sources"]["home"]
         html = assessment_report.render_assessment(
             cid, ", ".join(str(home[k]) for k in ("address", "town", "postcode") if home.get(k)),
@@ -3024,12 +3039,7 @@ class Assistants:
             proposal_id=p["id"], ai_notes=[n for n in notes if n],
             readiness=readiness, prefill=prefill,
         )
-        latest = self.detail(user, tid)
-        with self._read_connection() as db:
-            c = self.authorize(db, user, "assessment-preparation", cid)
-        if (not latest["actionable"] or latest["revision"] != p["revision"]
-                or privacy != digest(dict(documents=c["documents"], resident=c.get("resident")))):
-            raise ValueError(refusal)
+        require_current()
         detail = f"proposal={tid} revision={p['revision']} sources={len(sources)}"
         if with_ai and readiness is not None and prefill is not None:
             detail += (

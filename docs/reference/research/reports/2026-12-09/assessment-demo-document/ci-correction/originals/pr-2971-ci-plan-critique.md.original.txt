@@ -1,0 +1,58 @@
+# RPI Plan Critique: PR 2971 CI correction
+
+## Metadata
+
+* Task ID: pr-2971-ci.
+* Date: 2026-12-09.
+* Plan: .copilot-tracking/plans/2026-12-09/pr-2971-ci-plan.md.
+* Critique execution: Complete.
+* Depth: standard, default.
+* Type: initial.
+
+## Inputs and Criterion Boundary
+
+One-phase test-only correction; research F1-F3, current owner direction,
+HttpScanGate and automatic-analysis source trace. No full local gate.
+
+## Lens Assessments
+
+| Lens | Scope | Reasoning effort and source | Status | Candidates |
+| --- | --- | --- | --- | --- |
+| Coverage | FR-001/002, NFR-001, P01 | direct | Complete | 0 adopted |
+| Evidence | Research F1-F3 and fixture | direct | Complete | 0 adopted |
+| Executability | P01-T01/T02 | direct | Complete | 0 adopted |
+| Risk | Patch isolation, publication | direct | Complete | 0 adopted |
+
+## Coverage Assessment
+
+| IDs | Coverage | Evidence |
+| --- | --- | --- |
+| FR-001, P01-T01 | Covered | Fixture patch retains real explicit scan assertions |
+| FR-002, P01-T02 | Covered | Evidence, exact-head CI and permission-gated publication |
+| NFR-001 | Covered | Instance cleanup; no production edit or full gate |
+
+## Verdict
+
+Pass. The narrow patch addresses the reproduced race, retains malware refusal
+coverage and leaves asynchronous worker behavior to its separate test suite.
+
+## Findings
+
+None.
+
+## Strengths and Residual Risk
+
+The forced ordering distinguishes a race from a storage-contract regression.
+Hosted CI may expose other failures; the plan makes those blockers, not passes.
+
+## Questions or Blocking Evidence Gaps
+
+None. Owner approved pushing and merging after passing checks.
+
+## Limitations
+
+Plan credibility only; not a passing implementation review or hosted check.
+
+## Recommended Next Action
+
+Implement P01-T01. No user response required.

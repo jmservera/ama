@@ -24,7 +24,9 @@ field values and cross-document conflicts must resolve to real `[S#, line #]`
 anchors; human-only sign-off and consent rows stay locked, and unavailable or
 unverified model responses fall back to the deterministic template.
 Source access retains current role, case, release, scan, consent and derivative
-controls. Captured hashes must match stored bytes. Only permitted UTF-8 text or
+controls. Current proposal, authority and privacy checks run before each
+opt-in AI stage and before the export returns; a change stops later stages
+and refuses the download. Captured hashes must match stored bytes. Only permitted UTF-8 text or
 reviewed redacted text is included; redacted originals never serve as fallback.
 Legacy derivative labels use the same reviewed-text path; a missing legacy
 upload flag does not exempt intact text from the existing hold.

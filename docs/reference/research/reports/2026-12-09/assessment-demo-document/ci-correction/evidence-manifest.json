@@ -1,0 +1,56 @@
+{
+  "task_id": "pr-2971-ci",
+  "date": "2026-12-09",
+  "snapshot": "Local-only CI race and consent-ordering correction; no push, merge, deployment or full gate",
+  "records": [
+    {
+      "source": ".copilot-tracking/research/2026-12-09/pr-2971-ci-research.md",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-research.md.original.txt",
+      "source_sha256": "d6ec71332b075c9a2f1b2a6a6ba28cc95a4f0a16bf7ed6a1f851f56f5b5472af",
+      "stored_sha256": "d6ec71332b075c9a2f1b2a6a6ba28cc95a4f0a16bf7ed6a1f851f56f5b5472af",
+      "bytes": 8281
+    },
+    {
+      "source": ".copilot-tracking/plans/2026-12-09/pr-2971-ci-plan.md",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-plan.md.original.txt",
+      "source_sha256": "64b6105f659479074a1d7d6e73c382aa0faeda75aae541a29955d0e3777b4141",
+      "stored_sha256": "64b6105f659479074a1d7d6e73c382aa0faeda75aae541a29955d0e3777b4141",
+      "bytes": 7300
+    },
+    {
+      "source": ".copilot-tracking/reviews/plans/2026-12-09/pr-2971-ci-plan-critique.md",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-plan-critique.md.original.txt",
+      "source_sha256": "27812e20f84464a1f6b7ed9ac37f65c15cdb9a8cc4f7628b2e4864d0d9ea7e9e",
+      "stored_sha256": "27812e20f84464a1f6b7ed9ac37f65c15cdb9a8cc4f7628b2e4864d0d9ea7e9e",
+      "bytes": 1795
+    },
+    {
+      "source": ".copilot-tracking/changes/2026-12-09/pr-2971-ci-changes.md",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-changes.md.original.txt",
+      "source_sha256": "daad6019b6f6cb57c8a1c5b20e2c872f3c4146a3fbf6c882b72c9d67019201e3",
+      "stored_sha256": "daad6019b6f6cb57c8a1c5b20e2c872f3c4146a3fbf6c882b72c9d67019201e3",
+      "bytes": 3668
+    },
+    {
+      "source": ".copilot-tracking/reviews/logs/2026-12-09/pr-2971-ci-review.md",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-review.md.original.txt",
+      "source_sha256": "c6cd5426c34b92f61efcae8959f2a8a3453e4a66fff3ff375f565522dff94ba7",
+      "stored_sha256": "c6cd5426c34b92f61efcae8959f2a8a3453e4a66fff3ff375f565522dff94ba7",
+      "bytes": 4544
+    },
+    {
+      "source": ".copilot-tracking/reviews/logs/2026-12-09/pr-2971-ci-independent.original.txt",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-independent.original.txt",
+      "source_sha256": "1c07c7e63a1b9c6641e4f8e86da8a0f3680e69078e31008a7bf615e12fcaf5ac",
+      "stored_sha256": "1c07c7e63a1b9c6641e4f8e86da8a0f3680e69078e31008a7bf615e12fcaf5ac",
+      "bytes": 3762
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-09/pr-2971-ci/pr-2971-ci-state.json",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-state.json",
+      "source_sha256": "e5090126bee43cf0f7624382bad4fb6f8723880effdba851af725f7cf07249c1",
+      "stored_sha256": "e5090126bee43cf0f7624382bad4fb6f8723880effdba851af725f7cf07249c1",
+      "bytes": 4853
+    }
+  ]
+}

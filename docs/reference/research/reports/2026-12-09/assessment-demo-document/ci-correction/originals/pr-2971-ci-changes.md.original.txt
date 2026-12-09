@@ -1,0 +1,81 @@
+---
+description: Test-only correction and merge evidence for PR 2971
+ms.date: 2026-12-09
+---
+
+# RPI Changes: PR 2971 CI correction
+
+## Scope and Status
+
+Full P01 scope; fixture correction applied after the standard critique passed.
+Owner approved push and merge after checks. No full local gate.
+
+## P01-T01: Deterministic explicit scan tests
+
+`HttpScanGate` now uses `enterContext(patch.object(...))` to isolate its app's
+automatic-analysis scheduler until unittest cleanup. Existing explicit scan,
+download refusal and deletion assertions are unchanged. No production code,
+environment-wide switch or worker test was changed.
+
+## P01-T02: Evidence and merge eligibility
+
+Index and append-only log now point to the correction evidence. Original
+research, plan, critique and changes will be copied with source-to-copy hashes
+before commit. Independent assessment and exact-head hosted CI remain pending.
+
+## Validation
+
+* Original hosted API shard: failed, one assertion among 1,188 tests.
+* Isolated original test: passed under local scheduling.
+* Forced background-first ordering: reproduced the exact 404 != 400 failure.
+* Full local gate: not run, explicitly excluded by owner.
+* Corrected fixture plus separate automatic-analysis suite: 13 tests passed
+  in 4.640 seconds. These were focused sanity checks, not the merge gate.
+* Affected-test Ruff and `git diff --check`: passed.
+* Corrected exact-head CI/CD: pending.
+
+## Business Alignment
+
+No business requirement is changed. P02 restores the existing consent and
+current-authority boundary rather than adding an exception or new capability.
+
+## Review-Driven Plan Update
+
+RV-001 is accepted. P02-T01 applies the existing currentness/privacy check
+before both model stages and before returning the download. No new authority
+is introduced. This expands the correction from fixture-only to
+consent-sensitive runtime behavior; repository policy requires the full tier.
+Owner direction excludes that gate, so no full gate will run and remote
+publication/merge remain blocked.
+
+## P02-T01: Fresh checks before each opt-in model stage
+
+The existing final proposal-revision, current-authority and resident/document
+privacy comparison is now one local `require_current` helper. It runs before
+readiness, before pre-fill and before returning the export. An existing
+regression now covers default and AI download withdrawal during source reads;
+one new regression covers withdrawal during the readiness call.
+
+Both regression scenarios failed before the runtime correction. The final
+focused run passed 18 tests in 12.497 seconds, including positive AI download,
+zero-inference default download, role/scope denial, the scan fixture and the
+independent automatic-analysis suite. A first draft reused the same proposal
+across subtests and failed in fixture setup; distinct synthetic source text
+fixed that test setup before the intended pre-fix failure was confirmed.
+
+Ruff and whitespace checks passed. API bare mypy passed, 399 files. Core bare
+mypy still reports the unchanged unused-ignore at
+`synthetic/device_provision.py:127`, 459 files checked; this is not reported as
+a passing type check. No full local gate ran.
+
+## Latest Owner Direction and Publication Limit
+
+User: "dismiss full validation, deploy it and tell me what to test for the assessment".
+No deployment occurred. The accepted consent-sensitive correction remains
+subject to the repository's full validation requirement, which cannot be
+satisfied by the excluded gate or replaced with a claimed CI pass.
+No push, merge, configuration change or Azure rollout was performed.
+
+## Blockers and Follow-Up
+
+No source blocker; remote checks remain pending.

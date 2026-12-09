@@ -1,0 +1,99 @@
+---
+description: Assessment of the PR 2971 CI correction and source candidate
+ms.date: 2026-12-09
+---
+
+# Review: PR 2971 CI correction
+
+## Executive Summary
+
+Review execution: Complete. Outcome: Defects found.
+The fixture correction passed 13 focused sanity tests; exact-head hosted
+CI/CD remains the owner-selected merge gate. No full local gate will run.
+
+## Findings and Proposed Routes
+
+### RV-001 [High]: Consent changes are checked after model dispatch
+
+Expected: changed case authority or consent stops later document-text dispatch.
+Observed: `assessment_document` invokes readiness and pre-fill before refreshing
+the case and proposal. Withdrawal during source reads or the first model call
+can therefore be detected only after text has already reached the next model.
+Evidence: src/core/src/zava_forward/core/assistants.py `assessment_document`,
+`_assessment_readiness`, `_assessment_prefill`; current tests cover default
+download withdrawal but not opt-in dispatch withdrawal.
+
+Resolution: refresh the existing authorization, proposal-revision and privacy
+checks before each model stage as well as before returning the report. Prove
+that source-read withdrawal prevents both stages and readiness-time withdrawal
+prevents pre-fill.
+
+Route: rpi-implement, accepted as an in-scope PR issue. The scan-fixture
+correction itself has no blocking finding.
+
+## Parent Decision Record
+
+### Current Disposition
+
+Complete assessment, Defects found. RV-001 accepted for correction; merge
+remains ineligible until that finding and exact-head CI are resolved.
+
+### Decision History
+
+| Event | Subject | Source | Status | Rationale |
+| --- | --- | --- | --- | --- |
+| RD-001 | Participation | Current end-to-end choice | agent-owned | User confirmed mode |
+| RD-002 | Merge validation | User | Hosted CI/CD | Full local gate explicitly excluded |
+| RD-003 | Remote actions | User form | Approved conditionally | Push then merge after CI and independent assessment |
+| RD-004 | Walkthrough | Automatic mode | skipped-auto | No unresolved user choice |
+| RD-005 | RV-001 route | Parent verified source | Accepted: implement | Existing consent guarantee needs earlier checks |
+| RD-006 | Execution and outcome | Parent | Complete; Defects found | One high finding blocks merge |
+| RD-007 | RV-001 local correction | Focused regressions | Implemented and validated locally | Source-read and readiness-time withdrawal now stop later AI stages |
+| RD-008 | Publication | Repository full-tier requirement | Blocked | No full receipt; owner excludes full gate and requests deployment |
+
+## Validation Evidence
+
+* Original CI: one failed API shard; 404 != 400 in explicit malicious rescan.
+* Forced ordering: reproduced that exact race before the correction.
+* Corrected scan fixture and automatic-analysis suite: 13 tests passed.
+* Ruff on corrected test and diff whitespace: passed.
+* Hosted results for correction: pending.
+* Full local gate: intentionally not run.
+* Post-review correction: 18 focused tests passed; not independently reviewed.
+* API bare mypy: passed, 399 files.
+* Core bare mypy: failed at unchanged device_provision.py:127 unused-ignore,
+  459 files checked.
+
+## Review Record
+
+### Scope and Evidence
+
+* Task: pr-2971-ci; depth standard, default.
+* Current plan, research, critique and changes use this task's date and slug.
+* Candidate: PR #2971 source plus the uncommitted fixture isolation.
+* Original cancelled review and full-gate exception remain historical.
+
+### Opening Review State
+
+P01-T01 is complete. P01-T02's source/evidence work is ready; hosted validation
+and remote merge are continuation gates, not completed actions.
+
+### Acceptance and Change Coverage
+
+Independent code-review agent assessed the complete executable PR diff, the
+fixture correction, related authorization/model-dispatch paths and tests.
+Parent verified the reported consent ordering directly. P01-T01 is consistent
+with its intended explicit-scan isolation. P01-T02 still needs evidence
+preservation and observed exact-head CI. No other material finding was returned.
+
+### Limitations
+
+No live deployment or professional PAS 2035 acceptance is assessed.
+
+### Reviewer Self-Check
+
+One independent assessment and parent reconciliation completed. No full gate,
+deployment or professional acceptance claimed. Original cancelled review
+remains unchanged. Independent reviewer used host-default model and effort.
+The later RV-001 correction has focused validation only; this record does not
+relabel it as independently reviewed or clear publication gates.
