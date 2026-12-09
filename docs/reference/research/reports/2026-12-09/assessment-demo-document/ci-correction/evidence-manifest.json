@@ -1,7 +1,7 @@
 {
   "task_id": "pr-2971-ci",
   "date": "2026-12-09",
-  "snapshot": "Local-only CI race and consent-ordering correction; no push, merge, deployment or full gate",
+  "snapshot": "CI race and consent-ordering fix reviewed on exact head be6146394 and deployed to ca-cutover-test-demo-api--0000382 under owner demo override; full local gate not run",
   "records": [
     {
       "source": ".copilot-tracking/research/2026-12-09/pr-2971-ci-research.md",
@@ -51,6 +51,38 @@
       "source_sha256": "e5090126bee43cf0f7624382bad4fb6f8723880effdba851af725f7cf07249c1",
       "stored_sha256": "e5090126bee43cf0f7624382bad4fb6f8723880effdba851af725f7cf07249c1",
       "bytes": 4853
+    },
+    {
+      "source": ".copilot-tracking/reviews/logs/2026-12-09/pr-2971-ci-exact-head-review.original.txt",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-exact-head-review.original.txt",
+      "source_sha256": "9d10bd51abd512d6ff943cd63bfdf8f7d1b0aadce3c314a5d522a2a2fd00bf46",
+      "stored_sha256": "9d10bd51abd512d6ff943cd63bfdf8f7d1b0aadce3c314a5d522a2a2fd00bf46",
+      "bytes": 4450
+    },
+    {
+      "source": ".copilot-tracking/changes/2026-12-09/pr-2971-ci-changes.md",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-changes-post-deploy.md.original.txt",
+      "source_sha256": "0fe359b21d3baab8185de7ee4900b224e33598708a9adb2045f5f7625b9f89de",
+      "stored_sha256": "0fe359b21d3baab8185de7ee4900b224e33598708a9adb2045f5f7625b9f89de",
+      "bytes": 4149
+    },
+    {
+      "source": ".copilot-tracking/reviews/logs/2026-12-09/pr-2971-ci-review.md",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-review-post-deploy.md.original.txt",
+      "source_sha256": "a2315982efa62c81b7ce167aa1d984e099e74058020cf9b10b5335468577031b",
+      "stored_sha256": "a2315982efa62c81b7ce167aa1d984e099e74058020cf9b10b5335468577031b",
+      "bytes": 4769
+    },
+    {
+      "source": ".copilot-tracking/rpi-sessions/2026-12-09/pr-2971-ci/pr-2971-ci-state.json",
+      "stored": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/originals/pr-2971-ci-state-post-deploy.json",
+      "source_sha256": "1352e9550e7f148a655a75930869824727b79d89b7228dcf2a64f546aeafc0f9",
+      "stored_sha256": "1352e9550e7f148a655a75930869824727b79d89b7228dcf2a64f546aeafc0f9",
+      "bytes": 3912
     }
-  ]
+  ],
+  "deployment_receipt": {
+    "path": "docs/reference/research/reports/2026-12-09/assessment-demo-document/ci-correction/deployment.json",
+    "sha256": "8819f91adf6d0bef2600664a041e8ba22a958f794ae24dff2b72f24a72bed140"
+  }
 }

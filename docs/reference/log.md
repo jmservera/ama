@@ -17034,3 +17034,23 @@ the dated findings already recorded in this log.
   gate, push, merge or deployment occurred: the consent-sensitive change
   requires the full security-change receipt before publication. The later
   correction has focused validation but no independent exact-head assessment.
+
+## [2026-12-09] query | PR 2971 consent-refresh fix reviewed and deployed to ACA
+
+* The owner explicitly approved deployment without the full local gate so live
+  assessment testing could proceed, relying on targeted tests, independent
+  review and hosted CI/CD.
+* Independent exact-head code review of `be6146394` across `origin/main...HEAD`
+  reported no significant issues in `require_current()`, the withdrawal
+  regressions or `HttpScanGate` scheduler isolation.
+* Built `crcutovertestrzsrg.azurecr.io/zava-forward-api:demo-be6146394b0b`,
+  passed `src/check-container.py` and `tools/check-deployed-image-provenance.py`,
+  pushed `sha256:9181d2f14b79dbc1d2d6e2f6ef41c35609175fb842886a5149821b4606b382fd`
+  through the trapped single-IP ACR window and verified closed ACR readback.
+* Updated `ca-cutover-test-demo-api` container `api` and `ZF_BUILD_COMMIT` to
+  revision `ca-cutover-test-demo-api--0000382` (Healthy/Running, 2 ready
+  replicas, 100 percent traffic, rollback `0000381`), preserving normalized
+  template, configuration and identity hashes and passing `demo_preflight.py`
+  (17 pass, 0 fail). Retained the
+  [deployment receipt](./research/reports/2026-12-09/assessment-demo-document/ci-correction/deployment.json);
+  the full local gate remains unrun.

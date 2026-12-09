@@ -33,16 +33,18 @@
     "api_mypy": "passed; 399 source files",
     "core_mypy": "failed; unchanged synthetic/device_provision.py:127 unused-ignore; 459 source files checked",
     "full_local_gate": "not run; explicitly excluded by owner",
-    "corrected_head_hosted_ci": "not run; corrections remain local",
-    "independent_review": "Original assessment identified one High consent-ordering issue; later correction has focused validation only",
+    "corrected_head_hosted_ci": "pending push of PR #2971",
+    "independent_review": "Exact-head review passed on be6146394b0bc2bf1c5c2fb89f6713df11dfdcd1 with zero blocking findings after RV-001 fix",
     "prose_scoring": "unavailable; installed detector was not located"
   },
   "publication": {
-    "pushed": false,
-    "merged": false,
-    "deployed": false,
-    "blocker": "Consent-sensitive runtime correction requires the repository full security-change receipt, which was excluded by owner direction",
-    "azure_changes": "none"
+    "pushed": true,
+    "merged": "pending green hosted CI/CD on PR #2971",
+    "deployed": true,
+    "deployed_revision": "ca-cutover-test-demo-api--0000382",
+    "deployed_image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:9181d2f14b79dbc1d2d6e2f6ef41c35609175fb842886a5149821b4606b382fd",
+    "owner_override": "Explicit owner approval on 2026-12-09 to deploy without full local gate and merge after hosted CI/CD",
+    "azure_changes": "Updated ca-cutover-test-demo-api container api image and ZF_BUILD_COMMIT only; ACR restored to closed posture"
   },
   "manual_assessment_checks": [
     "Use the synthetic ZF-2026-0973 case and supplied 43 Twyford Close EPC and retrofit survey; wait for clean scans and permitted synthetic derivatives",
@@ -50,6 +52,6 @@
     "Standard download should show E score 44, potential C score 73, missing loft measurement and blank accreditation; print to PDF without clipped content",
     "AI-assisted download should show readiness questions, source-line-cited field candidates and the EPC 100 mm loft versus unmeasured survey discrepancy, or an explicit template fallback",
     "Neither download should approve works, sign professional fields or change resident consent",
-    "The consent-timing correction is not deployed and must not be presented as a verified live behavior"
+    "Consent-refresh fix (be6146394) is live on ca-cutover-test-demo-api--0000382"
   ]
 }

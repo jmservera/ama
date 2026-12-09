@@ -1,0 +1,58 @@
+{
+  "schema": "owner-authorized-demo-deployment-observation/v1",
+  "observed_at": "2026-12-09T18:00:58+00:00",
+  "application": "ca-cutover-test-demo-api",
+  "resource_group": "ama",
+  "pull_request": "https://github.com/jmservera/ama/pull/2971",
+  "source_commit": "be6146394b0bc2bf1c5c2fb89f6713df11dfdcd1",
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:9181d2f14b79dbc1d2d6e2f6ef41c35609175fb842886a5149821b4606b382fd",
+  "previous_revision": "ca-cutover-test-demo-api--0000381",
+  "rollback_image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:bfebab676942977abd7f77ab9db842378e6671663210cc6716c4261f1e0d5b75",
+  "revision": {
+    "name": "ca-cutover-test-demo-api--0000382",
+    "latest_equals_ready": true,
+    "health": "Healthy",
+    "running": "Running",
+    "traffic_percent": 100,
+    "ready_replicas": 2
+  },
+  "preserved_settings": {
+    "template_equal_excluding_api_image_and_build_commit": true,
+    "normalized_template_sha256": "fc3d96e5af5f484dfe985350647bc5936c01780258274f03f3738d5c793d51ad",
+    "configuration_equal": true,
+    "configuration_sha256": "876d1ccf72f2244bbdc3fd2c09c298fcb1b44128a63b35d87900d469d44b76fa",
+    "identity_equal": true,
+    "identity_sha256": "7971d4739fe5ef3b933ca27ae9d2e45629dfb53b28785d3f88498b0c0dad65a7"
+  },
+  "registry": {
+    "publication_attempts": 2,
+    "first_attempt_note": "Isolated DOCKER_CONFIG omitted rootless socket context before push; EXIT trap restored exact closed posture.",
+    "exact_captured_posture_restored": true,
+    "final_posture": {
+      "defaultAction": "Deny",
+      "exports": "disabled",
+      "ipRules": [],
+      "public": "Disabled",
+      "virtualNetworkRules": []
+    },
+    "isolated_credentials_removed": true
+  },
+  "validation": {
+    "focused_tests": "18 passed locally in 12.497s covering source-read and readiness-time consent withdrawal, positive ?ai=1 export, zero-inference default export, role/scope denial, HttpScanGate and test_doc_analysis",
+    "independent_exact_head_review": "No significant issues found on be6146394b0bc2bf1c5c2fb89f6713df11dfdcd1 across full executable diff origin/main...HEAD",
+    "packaged_container_checks": "Passed Docker controls, negative probes, hardened and plain non-root startup (src/check-container.py)",
+    "provenance_check": "verified: be6146394b0bc2bf1c5c2fb89f6713df11dfdcd1 is an ancestor of HEAD, has src/api/Dockerfile, no retired tree",
+    "demo_preflight": "17 pass, 0 fail, 2 unavailable (job-cutover-test-demo-load has no executions; private SQL not reachable from host)",
+    "direct_healthz_http_status": 200,
+    "edge_healthz_http_status": 200,
+    "unauthenticated_export_http_status": 401,
+    "unauthenticated_ai_export_http_status": 401
+  },
+  "gates": {
+    "owner_approval": "Explicit owner authorization on 2026-12-09 to dismiss full local validation, deploy to ACA, push and merge PR #2971 once hosted CI/CD passes.",
+    "full_gate": "Explicitly skipped by owner direction (Delivery Decision 2026-11-22 and explicit session override); not claimed as passed.",
+    "independent_review": "Exact-head review passed on be6146394b0bc2bf1c5c2fb89f6713df11dfdcd1 with zero blocking findings.",
+    "hosted_ci": "Pending push of final documentation/receipt commit; PR merge gated on green hosted CI/CD.",
+    "production": "Not authorized or performed."
+  }
+}

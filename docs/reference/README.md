@@ -109,11 +109,13 @@ with 120 focused tests passing. Its
 records healthy revision `0000381` on `ca-cutover-test-demo-api` with exact
 preserved settings and closed ACR readback.
 The [PR #2971 CI correction](./research/reports/2026-12-09/assessment-demo-document/ci-correction/evidence-manifest.json)
-records a forced reproduction of the upload-worker/rescan test race and
-fixture-local scheduler isolation, plus the independent review's consent-ordering
-finding and local correction. The correction passes 18 focused tests but is
-not pushed, merged or deployed; the full security-change gate remains unmet
-and was not run.
+records a forced reproduction of the upload-worker/rescan test race,
+fixture-local scheduler isolation, the independent review's consent-ordering
+finding, and the verified `be6146394` fix (18 focused tests and exact-head
+independent review passing). Its
+[deployment receipt](./research/reports/2026-12-09/assessment-demo-document/ci-correction/deployment.json)
+records healthy revision `0000382` on `ca-cutover-test-demo-api` under the
+owner's explicit demo validation override, with the full local gate not run.
 
 The [3 December product-argument revision](../capstone/source/review-2026-12-03.md)
 puts the deck in speaking order for a 40-minute interview: pages 1 to 30 are the
