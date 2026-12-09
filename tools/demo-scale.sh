@@ -42,7 +42,7 @@ case "$cmd" in
     exit 0
     ;;
   min)
-    [[ "$value" =~ ^[01]$ ]] || { echo "min must be 0 or 1" >&2; exit 2; }
+    [[ "$value" =~ ^[012]$ ]] || { echo "min must be 0, 1 or 2" >&2; exit 2; }
     ;;
   cooldown)
     [[ "$value" =~ ^[0-9]+$ ]] && [ "$value" -le 3600 ] || { echo "cooldown must be 0-3600" >&2; exit 2; }
