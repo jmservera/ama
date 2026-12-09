@@ -648,9 +648,7 @@ def _render_ai_sections(
         )
         for cand in prefill.candidates:
             c_refs = cand.refs or (
-                ((cand.source_num, cand.line_num),)
-                if cand.source_num and cand.line_num
-                else ()
+                ((cand.source_num, cand.line_num),) if cand.source_num and cand.line_num else ()
             )
             anchor = (
                 " ".join(
