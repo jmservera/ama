@@ -1033,7 +1033,10 @@ class Consumption:
                     prior = [r for r in reservations if budget["id"] in r["budgets"]]
                     if any(
                         (r["id"] in completions and completions[r["id"]]["held"])
-                        or (r["id"] not in completions and now >= r["at"] + RESERVATION_MAX_AGE_SECONDS)
+                        or (
+                            r["id"] not in completions
+                            and now >= r["at"] + RESERVATION_MAX_AGE_SECONDS
+                        )
                         for r in prior
                     ):
                         held = "liability-unknown"
