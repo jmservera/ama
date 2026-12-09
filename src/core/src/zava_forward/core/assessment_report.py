@@ -20,6 +20,7 @@ MAX_DOCUMENT_BYTES = 64_000
 MAX_TOTAL_BYTES = 256_000
 MAX_SOURCES = 20
 MAX_PROMPT_CHARS = 6_000
+MAX_DECISION_CHARS = 2_500
 PRESENT_AT = 0.8
 MISSING_AT = 0.2
 OWNER_ROLES = ("Retrofit Assessor", "Retrofit Coordinator", "Resident Liaison Officer")
@@ -64,6 +65,7 @@ class FieldCandidate:
     status: str
     source_num: int | None = None
     line_num: int | None = None
+    refs: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -89,40 +91,32 @@ PAS2035_READINESS_SPECS: tuple[tuple[str, str, str], ...] = (
     (
         "boiler_site_check",
         "Boiler position, gas route and flue clearance checked on site",
-        "Do the documents confirm that the existing gas boiler position, gas pipe route and "
-        "flue clearance were checked on site?",
+        "Boiler position, gas pipe route and flue clearance checked on site?",
     ),
     (
         "resident_access_needs",
         "Resident visit timing and notice requirement recorded",
-        "Do the documents record the resident's preferred visit timing and required notice "
-        "period for access?",
+        "Resident preferred visit timing and notice period recorded?",
     ),
     (
         "measured_loft_depth",
         "On-site measurement of existing loft insulation depth",
-        "Do the documents record an actual on-site measurement of existing loft insulation "
-        "depth taken during the survey? A note that it was not recorded or an older EPC "
-        "entry does not count.",
+        "Survey measured existing loft insulation depth on site (not left unrecorded)?",
     ),
     (
         "whole_house_ventilation",
         "Measured extract flow rates and trickle vents on all windows",
-        "Do the documents record measured extract fan flow rates and background trickle vents "
-        "on both front and rear windows? Working fans without flow rates or front-only vents "
-        "do not count.",
+        "Measured extract fan flow rates and trickle vents on both front and rear windows?",
     ),
     (
         "assessor_accreditation",
         "Complete EPC assessor accreditation number",
-        "Do the documents include a complete, non-blank EPC assessor accreditation number?",
+        "Complete, non-blank EPC assessor accreditation number recorded?",
     ),
     (
         "pas2035_design_plan",
         "Completed PAS 2035 Medium-Term Improvement Plan and design",
-        "Do the documents include a completed PAS 2035 Medium-Term Improvement Plan and "
-        "coordinated retrofit design specification? General EPC recommendations or survey "
-        "measure proposals alone do not count.",
+        "Completed PAS 2035 Medium-Term Improvement Plan and retrofit design included?",
     ),
 )
 
@@ -152,8 +146,10 @@ PREFILL_SYSTEM = (
     "'Resident Liaison Officer'}],follow_up_questions:[string]}. "
     "Rules: never invent measurements, compliance, consent or approvals; if a measurement "
     "was not recorded or left blank, say so explicitly; every 'cited' candidate must point "
-    "to one real (source, line) integer pair from numbered_lines; every discrepancy must "
-    "point to 1 to 4 real (source, line) pairs. Plain English, no legal advice."
+    "to one real (source, line) integer pair from numbered_lines (multiple entries for the "
+    "same field_id are allowed when citing multiple lines); include at most 8 discrepancies "
+    "(each pointing to 1 to 4 real (source, line) pairs) and at most 8 follow_up_questions. "
+    "Plain English, no legal advice."
 )
 
 
@@ -229,6 +225,25 @@ li { margin-block: .4rem; } dt { font-weight: 600; } dd { margin: 0 0 .5rem; }
 
 def build_readiness_questions() -> dict[str, dict[str, str]]:
     return {qid: {"type": "noul", "instructions": text} for qid, _, text in PAS2035_READINESS_SPECS}
+
+
+def compact_readiness_bundle(
+    sources: Sequence[AssessmentSource], max_chars: int = MAX_DECISION_CHARS
+) -> str:
+    """Compact readable sources so the 6-question request fits Decision 1.1's 1,000-token cap."""
+    readable = [s for s in sources if s.text is not None]
+    if not readable:
+        return ""
+    share = max(1, max_chars // len(readable) - 12)
+    chunks: list[str] = []
+    for n, source in enumerate(readable, 1):
+        lines = [
+            line.strip().lstrip("* ").strip()
+            for line in (source.text or "").splitlines()
+            if line.strip() and not line.strip().isupper()
+        ]
+        chunks.append(f"Doc {n}:\n" + "\n".join(lines)[:share])
+    return "\n".join(chunks)[:max_chars]
 
 
 def _classify_probability(prob: float | None) -> str:
@@ -403,11 +418,11 @@ def parse_prefill(
     raw_questions = parsed["follow_up_questions"]
     if (
         not isinstance(raw_candidates, list)
-        or len(raw_candidates) > 16
+        or len(raw_candidates) > 64
         or not isinstance(raw_discrepancies, list)
-        or len(raw_discrepancies) > 8
+        or len(raw_discrepancies) > 24
         or not isinstance(raw_questions, list)
-        or len(raw_questions) > 8
+        or len(raw_questions) > 24
     ):
         return abstain_prefill(
             "Generative output exceeded PAS 2035 candidate bounds; template preserved.",
@@ -415,7 +430,8 @@ def parse_prefill(
             model=model,
             tokens=tokens,
         )
-    by_field: dict[str, FieldCandidate] = {}
+    values_by_field: dict[str, list[str]] = {}
+    refs_by_field: dict[str, list[tuple[int, int]]] = {}
     for entry in raw_candidates:
         if not isinstance(entry, Mapping):
             return abstain_prefill(
@@ -427,9 +443,9 @@ def parse_prefill(
         fid = entry.get("field_id")
         status = entry.get("status")
         proposed = _safe_model_text(entry.get("proposed_value"))
-        if not isinstance(fid, str) or fid not in field_labels or fid in by_field or not proposed:
+        if not isinstance(fid, str) or fid not in field_labels or not proposed:
             return abstain_prefill(
-                "Unsupported, duplicate or unsafe PAS 2035 field candidate; template preserved.",
+                "Unsupported or unsafe PAS 2035 field candidate; template preserved.",
                 outcome="withheld",
                 model=model,
                 tokens=tokens,
@@ -444,16 +460,37 @@ def parse_prefill(
                     model=model,
                     tokens=tokens,
                 )
-            by_field[fid] = FieldCandidate(fid, field_labels[fid], proposed, "cited", snum, lnum)
-        elif status == "missing":
-            by_field[fid] = FieldCandidate(fid, field_labels[fid], proposed, "missing")
-        else:
+            refs_list = refs_by_field.setdefault(fid, [])
+            if (snum, lnum) not in refs_list:
+                refs_list.append((snum, lnum))
+        elif status != "missing":
             return abstain_prefill(
                 "PAS 2035 field candidate used an unknown status; template preserved.",
                 outcome="withheld",
                 model=model,
                 tokens=tokens,
             )
+        vals = values_by_field.setdefault(fid, [])
+        if proposed not in vals:
+            vals.append(proposed)
+    by_field: dict[str, FieldCandidate] = {}
+    for fid, vals in values_by_field.items():
+        combined = " ".join(v if v.endswith((".", "!", "?", ";")) else f"{v}." for v in vals)
+        merged_val = _safe_model_text(combined, limit=1200)
+        if not merged_val:
+            return abstain_prefill(
+                "Merged PAS 2035 field candidate exceeded bounds; template preserved.",
+                outcome="withheld",
+                model=model,
+                tokens=tokens,
+            )
+        f_refs = tuple(refs_by_field.get(fid, ()))
+        if f_refs:
+            by_field[fid] = FieldCandidate(
+                fid, field_labels[fid], merged_val, "cited", f_refs[0][0], f_refs[0][1], f_refs
+            )
+        else:
+            by_field[fid] = FieldCandidate(fid, field_labels[fid], merged_val, "missing")
     candidates = tuple(
         by_field.get(
             fid,
@@ -523,8 +560,8 @@ def parse_prefill(
         tokens=max(0, tokens),
         reason="",
         candidates=candidates,
-        discrepancies=tuple(discrepancies),
-        follow_up_questions=tuple(questions),
+        discrepancies=tuple(discrepancies[:8]),
+        follow_up_questions=tuple(questions[:8]),
     )
 
 
@@ -610,10 +647,17 @@ def _render_ai_sections(
             '<th scope="col">Source anchor</th></tr></thead><tbody>'
         )
         for cand in prefill.candidates:
+            c_refs = cand.refs or (
+                ((cand.source_num, cand.line_num),)
+                if cand.source_num and cand.line_num
+                else ()
+            )
             anchor = (
-                f'<a class="ref" href="#source-{cand.source_num}-L{cand.line_num}">'
-                f"[S{cand.source_num}, line {cand.line_num}]</a>"
-                if cand.status == "cited" and cand.source_num and cand.line_num
+                " ".join(
+                    f'<a class="ref" href="#source-{snum}-L{lnum}">[S{snum}, line {lnum}]</a>'
+                    for snum, lnum in c_refs
+                )
+                if cand.status == "cited" and c_refs
                 else "Missing / manual check"
             )
             parts.append(

@@ -2811,11 +2811,7 @@ class Assistants:
             return assessment_report.abstain_readiness(
                 "Decision 1.1 readiness check is not enabled in this environment."
             )
-        share = max(1, gap_check.MAX_TEXT // len(readable) - 24)
-        bundle = "\n".join(
-            f"--- Document {n} ---\n{(s.text or '')[:share]}"
-            for n, s in enumerate(readable, 1)
-        )[: gap_check.MAX_TEXT]
+        bundle = assessment_report.compact_readiness_bundle(sources)
         try:
             task_contracts.enforce(gap_check.TASK, dict(document_text=bundle))
         except task_contracts.ContractRefusal:

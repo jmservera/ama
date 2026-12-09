@@ -132,6 +132,20 @@ class AssessmentReportTests(unittest.TestCase):
                 {
                     "candidates": [
                         {
+                            "field_id": "property_archetype",
+                            "status": "cited",
+                            "proposed_value": "Mid terrace house, built ~1957",
+                            "source": 1,
+                            "line": 9,
+                        },
+                        {
+                            "field_id": "property_archetype",
+                            "status": "cited",
+                            "proposed_value": "Total floor area 71 square metres.",
+                            "source": 1,
+                            "line": 11,
+                        },
+                        {
                             "field_id": "loft_insulation_evidence",
                             "status": "cited",
                             "proposed_value": "500x500 mm hatch; depth not measured on site.",
@@ -176,6 +190,8 @@ class AssessmentReportTests(unittest.TestCase):
             "12. Cited PAS 2035 field candidates and cross-document conflicts (Generative AI)",
             "92%",
             "4%",
+            "[S1, line 9]",
+            "[S1, line 11]",
             "[S2, line 28]",
             "[S1, line 19]",
             "Human-only boundary",
