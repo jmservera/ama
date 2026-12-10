@@ -1,17 +1,18 @@
 {
   "scope": "Demo-only exception; not a full receipt",
+  "navigation_update": "On 2026-12-10 the owner approved correcting links in the retained plan and changes record. Their source hashes remain historical; copy hashes identify the corrected files.",
   "copies": [
     {
       "source_path": ".copilot-tracking/plans/2026-12-10/priority-fallback-demo-deploy-plan.md",
       "copied_path": "docs/reference/research/reports/2026-12-10/priority-fallback-demo-deploy/rpi/priority-fallback-demo-deploy-plan.md",
       "source_sha256": "e7540e4f103924ead2c0166d08d816955c75e33ec52a836faf47ef849da00f98",
-      "copy_sha256": "e7540e4f103924ead2c0166d08d816955c75e33ec52a836faf47ef849da00f98"
+      "copy_sha256": "c68baf7a5a5123edd3cc9018c246a9fe98748c5dd52e25c59fdd2fb0d067a1de"
     },
     {
       "source_path": ".copilot-tracking/changes/2026-12-10/priority-fallback-demo-deploy-changes.md",
       "copied_path": "docs/reference/research/reports/2026-12-10/priority-fallback-demo-deploy/rpi/priority-fallback-demo-deploy-changes.md",
       "source_sha256": "33e132ad8848c4ec1dea23441d957bf7f5774be665fc9b36d37917a80532390c",
-      "copy_sha256": "33e132ad8848c4ec1dea23441d957bf7f5774be665fc9b36d37917a80532390c"
+      "copy_sha256": "d4b4fe6eb7dbda869cd38a642533a9efb553a7f06f17628f4cadb181ed7d7968"
     },
     {
       "source_path": ".copilot-tracking/rpi-sessions/2026-12-10/priority-suggestion-latency/priority-fallback-demo-deploy-state.json",

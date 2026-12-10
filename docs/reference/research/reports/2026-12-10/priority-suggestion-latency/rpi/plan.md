@@ -26,7 +26,7 @@ Goals: Reuse the same portfolio screening data in each coherent phase.
 
   Details: Pass the existing out-of-scope snapshot explicitly to each caller of the screening helper. Add fixed-name trace stages before and after the model, as requested in the follow-up. Add at most two tests to the existing priority test file, covering scan reuse, freshness across phases, and span timing and metadata boundaries. No removals, generated targets or public API changes.
 
-  References: [Research](../../research/2026-12-10/priority-suggestion-latency-research.md); [Store](../../../src/core/src/zava_forward/core/store.py); [projection](../../../src/core/src/zava_forward/core/projection.py).
+  References: [Research](./research.md); [Store](../../../../../../../src/core/src/zava_forward/core/store.py); [projection](../../../../../../../src/core/src/zava_forward/core/projection.py).
 
   Dependencies: none.
 
@@ -48,7 +48,7 @@ Goals: Verify the candidate and measure the live result without publishing to Gi
 
   Details: Run focused core tests, lint and type checking, retain independent scoped review and commit the reviewed candidate locally. Owner approved the named synthetic-demo exception: full local gate not run. Verify activity and current ready revision before rollout. Publish through the approved single-IP default-deny registry window, restoring public access, export policy and IP rules. Change only the API image and revision suffix. Record health, rollback and live timing evidence. No model, database or app configuration changes.
 
-  References: [Local gate](../../../src/README.md#local-rpi-gate).
+  References: [Local gate](../../../../../../../src/README.md#local-rpi-gate).
 
   Dependencies: P01-T01; targeted checks, independent scoped assessment and explicit demo-only approval before rollout.
 

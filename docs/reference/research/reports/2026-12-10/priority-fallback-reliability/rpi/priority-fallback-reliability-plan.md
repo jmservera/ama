@@ -36,7 +36,7 @@ actual private content continues to be rejected or withheld.
 Goals: Apply the same bounded citation-content rule in validation and rendering.
 
 Requirements: FR-002, FR-003, NFR-003, NFR-004; PRD-2026-AMA48-001 PR-007 in
-[docs/prds/zava-forward-retrofit-programme-demonstrator.md](../../../docs/prds/zava-forward-retrofit-programme-demonstrator.md)
+[docs/prds/zava-forward-retrofit-programme-demonstrator.md](../../../../../../../docs/prds/zava-forward-retrofit-programme-demonstrator.md)
 (in-review, unsigned; advisory-only product direction unchanged).
 
 Details: Add at most four focused regression tests in the existing priority
@@ -48,10 +48,10 @@ existing item filter. Reuse per-case screening only inside this one render
 to avoid duplicate scans when projecting the comparison. Remove nothing. Canonical targets are existing core
 source, tests and core README; no generated source or web changes.
 
-References: [src/core/src/zava_forward/core/store.py](../../../src/core/src/zava_forward/core/store.py),
-[src/core/src/zava_forward/core/ai_tasks.py](../../../src/core/src/zava_forward/core/ai_tasks.py),
-[src/core/tests/test_priority_validation_failure.py](../../../src/core/tests/test_priority_validation_failure.py),
-[research](../../research/2026-12-10/priority-fallback-reliability-research.md).
+References: [src/core/src/zava_forward/core/store.py](../../../../../../../src/core/src/zava_forward/core/store.py),
+[src/core/src/zava_forward/core/ai_tasks.py](../../../../../../../src/core/src/zava_forward/core/ai_tasks.py),
+[src/core/tests/test_priority_validation_failure.py](../../../../../../../src/core/tests/test_priority_validation_failure.py),
+[research](./priority-fallback-reliability-research.md).
 
 Dependencies: none.
 
@@ -68,8 +68,8 @@ core Ruff, changed-test formatting, bare core mypy and whitespace checks.
 Do not treat the known baseline mypy failure as a new pass. Run no full gate.
 Retain original evidence and changed-file hashes, not private matched values.
 
-References: [src/core/pyproject.toml](../../../src/core/pyproject.toml),
-[src/core/README.md](../../../src/core/README.md).
+References: [src/core/pyproject.toml](../../../../../../../src/core/pyproject.toml),
+[src/core/README.md](../../../../../../../src/core/README.md).
 
 Dependencies: P03-T01.
 

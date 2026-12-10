@@ -2,9 +2,9 @@
 
 ## P01-T01: Reuse visibility screening within each phase
 
-[Store](../../../src/core/src/zava_forward/core/store.py) now passes one portfolio screening snapshot through preparation and a fresh snapshot through recommendation rendering. Candidate selection, model input, case-level visibility checks, citations and review behavior are unchanged.
+[Store](../../../../../../../src/core/src/zava_forward/core/store.py) now passes one portfolio screening snapshot through preparation and a fresh snapshot through recommendation rendering. Candidate selection, model input, case-level visibility checks, citations and review behavior are unchanged.
 
-[Regression tests](../../../src/core/tests/test_priority_validation_failure.py) verify one scan before the model phase and one afterward. The priority, data-protection and ranking suites passed 68 tests. Ruff and `git diff --check` passed. Core mypy reported the same unused ignore at `synthetic/device_provision.py:127` on `origin/main` and the candidate.
+[Regression tests](../../../../../../../src/core/tests/test_priority_validation_failure.py) verify one scan before the model phase and one afterward. The priority, data-protection and ranking suites passed 68 tests. Ruff and `git diff --check` passed. Core mypy reported the same unused ignore at `synthetic/device_provision.py:127` on `origin/main` and the candidate.
 
 The local priority handler processed a 443-case synthetic fixture in 0.097 s with reuse versus 1.020 s without, with identical returned items, policy order, source and overlap. Portfolio scans fell from 48 (including the two explicit initial snapshots in the unshared harness) to 2. The benchmark used rules-only mode and did not exercise live SQL or model latency.
 

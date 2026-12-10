@@ -4,7 +4,7 @@
 ## Metadata
 
 * Task ID: priority-fallback-demo-deploy
-* Related plan: [.copilot-tracking/plans/2026-12-10/priority-fallback-demo-deploy-plan.md](../../plans/2026-12-10/priority-fallback-demo-deploy-plan.md)
+* Related plan: [retained plan](./priority-fallback-demo-deploy-plan.md)
 * Implementation date: 2026-12-10
 
 ## Execution Status
