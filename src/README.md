@@ -2,7 +2,7 @@
 title: Zava Forward source projects
 description: Index of the isolated src projects, the dependency rule, local commands and image properties defined by ADR 0006
 author: AMA programme
-ms.date: 2026-10-27
+ms.date: 2026-12-10
 ms.topic: reference
 ---
 
@@ -69,11 +69,18 @@ alone cannot downgrade them, mixed changes take the strictest applicable tier an
 takes the full tier. Workflow, gate-tool, dependency-manifest and Dockerfile
 edits are classified by what they actually change, never by file name alone
 and never as categorically safe (see the
-[classification rule](#hosted-ci-versus-local-gate-coverage-issue-1294)). Do not treat a partial receipt as full-tier evidence. For the full tier,
+[classification rule](#hosted-ci-versus-local-gate-coverage-issue-1294)).
+The owner may approve the [demo-only quick-fix exception](#demo-only-quick-fix-exception)
+below. Otherwise these requirements apply without exception.
+Do not treat a partial receipt as full-tier evidence. For the full tier,
 finish implementation
-and the original RPI Review, commit the candidate and dated evidence, then run
+and the original RPI Review, commit the candidate, then run
 from the repository root with Python 3.12, Node, Docker, Azure CLI/offline Bicep,
-actionlint, ShellCheck and Trivy 0.76.0 available on PATH:
+actionlint, ShellCheck and Trivy 0.76.0 available on PATH.
+
+Keep working RPI records in ignored tracking under the
+[summary-first retention policy](../docs/reference/method/tracking-retention-policy.md);
+the gate does not require copying them into the knowledge base. Run:
 
 ```bash
 git fetch origin main
@@ -149,6 +156,41 @@ Verification defaults to requiring full coverage; `--required-scope partial`
 explicitly accepts partial coverage and never upgrades it to a full claim.
 Measured wall-clock times for the speed controls are not yet recorded; see
 [gate speed controls](#gate-speed-controls-issue-470).
+
+#### Demo-only quick-fix exception
+
+Owner decision (2026-12-10): the owner may explicitly waive or defer the
+complete Local RPI gate and its verified full receipt for a specific quick fix
+deployed to the synthetic demo environment. This includes fixes whose
+deployment or affected code would normally require the full tier. The demo is
+not production; this exception never applies to production, real resident data
+or a claim of production readiness.
+
+* Obtain explicit owner approval for the named fix and demo deployment target.
+  A request for speed, standing demo access or this policy alone is not approval.
+  Approval covers that candidate and deployment only; a changed candidate or
+  another target needs renewed approval.
+* Before deployment, record the approval and reason, source commit, exact demo
+  resource, checks waived or deferred, remaining risks and the last known-good
+  revision or image for rollback. Keep the record with the task's retained
+  evidence and link it from the PR when available. Name an owner and follow-up
+  checkpoint for any deferred validation.
+* Run relevant targeted regression tests and the affected lint/type checks.
+  Record actual results, including failures, skips and unavailable checks.
+  This exception waives only the complete local gate and full-receipt
+  requirement, not those targeted checks, independent review, applicable
+  hosted CI, branch protection or approval to push, merge or deploy.
+* After deployment, verify demo health and the changed behaviour. Roll back to
+  the recorded known-good revision or image if those checks fail; retain the
+  deployment result, smoke evidence and any rollback outcome.
+
+Under this approval, an unrun full gate or missing full-gate-only prerequisite
+does not block the named demo deployment. Report "demo-only owner override;
+full local gate not run" rather than a passing gate or a full receipt. Keep
+existing adverse evidence. The runner and receipt verifier remain unchanged:
+do not fabricate a receipt, relabel partial coverage or disable a security
+control. Legal, privacy, resident consent and professional approval boundaries
+remain in force. Without explicit approval, use the normal gate policy.
 
 #### Hosted CI versus local gate coverage (issue #1294)
 
@@ -643,7 +685,9 @@ tier's evidence under the [local RPI gate](#local-rpi-gate) policy for the
 committed final candidate before publication. Full-tier candidates require the
 complete gate and its current-main, exact-head receipt; focused-tier candidates
 require relevant unit and focused checks, not a full receipt. Neither tier
-replaces human/hosted approval gates.
+replaces human/hosted approval gates. The
+[demo-only quick-fix exception](#demo-only-quick-fix-exception) can waive the
+full local gate and receipt for the explicitly approved demo deployment only.
 
 ## Images
 

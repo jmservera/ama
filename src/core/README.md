@@ -2,7 +2,7 @@
 title: Zava Forward core library
 description: Domain, store, ledger, law store, chat storage and synthetic-data documentation for the core project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-12-09
+ms.date: 2026-12-10
 ms.topic: reference
 ---
 
@@ -53,6 +53,15 @@ entry and exit), `priority.prepare.visibility` (candidate privacy checks), and
 priority`. After the model path, `priority.publish` covers saving the result
 and `priority.publish.view` measures preparing the returned view. These stages
 carry only the fixed `zf.stage` label.
+
+Priority validation screens citation values separately from fixed field names
+only when the full label resolves against that case's allowed sources.
+Unknown labels and data-derived contact/history prefixes remain fully screened,
+as do free-text explanations. The returned items and workflow comparison use
+fresh role-scoped checks, with reuse limited to that one render.
+`validation_failure=withheld_value` adds a content-free
+`validation_failure_part` of `reason` or `citation`; other failures leave it null.
+These fields describe rejected output without storing the rejected phrase.
 
 ## Staff reference grounding
 

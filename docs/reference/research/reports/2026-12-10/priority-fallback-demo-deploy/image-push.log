@@ -1,0 +1,38 @@
+The push refers to repository [crcutovertestrzsrg.azurecr.io/zava-forward-api]
+eeeeee4261ce: Waiting
+6e0ba8ba0487: Waiting
+7fd1ebe418b5: Waiting
+44136fa355b3: Waiting
+eeeeee4261ce: Waiting
+6e0ba8ba0487: Waiting
+7fd1ebe418b5: Waiting
+44136fa355b3: Waiting
+6e0ba8ba0487: Layer already exists
+7fd1ebe418b5: Layer already exists
+44136fa355b3: Waiting
+86a9e13e035d: Waiting
+f9d2fb07d6f0: Waiting
+eeeeee4261ce: Waiting
+d15ec66dc829: Waiting
+4f4fb700ef54: Waiting
+44136fa355b3: Already exists
+86a9e13e035d: Layer already exists
+f9d2fb07d6f0: Waiting
+eeeeee4261ce: Waiting
+4f4fb700ef54: Layer already exists
+caca1ee66ece: Layer already exists
+af988de3346e: Waiting
+f9d2fb07d6f0: Layer already exists
+98a04873c157: Waiting
+3578b34067bd: Waiting
+d15ec66dc829: Layer already exists
+af988de3346e: Waiting
+98a04873c157: Waiting
+3578b34067bd: Waiting
+eeeeee4261ce: Pushed
+13ac6d7010d1: Waiting
+3578b34067bd: Pushed
+98a04873c157: Pushed
+13ac6d7010d1: Pushed
+af988de3346e: Pushed
+demo-fallback-78d71f8fb223: digest: sha256:50289a31669277839172209afa414c9a9f49b25818bdbeb173159d87eb7d1996 size: 856

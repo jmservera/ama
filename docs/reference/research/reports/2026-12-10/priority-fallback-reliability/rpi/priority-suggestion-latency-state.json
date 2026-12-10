@@ -1,0 +1,30 @@
+{
+  "task_id": "priority-suggestion-latency",
+  "task_slug": "priority-suggestion-latency",
+  "session_name": "Priority suggestion latency",
+  "parent_task": null,
+  "child_tasks": [{"task_id": "priority-fallback-reliability", "task_slug": "priority-fallback-reliability", "state_path": ".copilot-tracking/rpi-sessions/2026-12-10/priority-suggestion-latency/priority-fallback-reliability-state.json"}],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "stopped",
+  "artifact_paths": {"research": ".copilot-tracking/research/2026-12-10/priority-suggestion-latency-research.md", "plan": ".copilot-tracking/plans/2026-12-10/priority-suggestion-latency-plan.md", "critique": ".copilot-tracking/reviews/plans/2026-12-10/priority-suggestion-latency-plan-critique.md", "changes": ".copilot-tracking/changes/2026-12-10/priority-suggestion-latency-changes.md", "review": ".copilot-tracking/reviews/logs/2026-12-10/priority-suggestion-latency-review.md"},
+  "documents": {"research": [".copilot-tracking/research/2026-12-10/priority-suggestion-latency-research.md"], "plan": [".copilot-tracking/plans/2026-12-10/priority-suggestion-latency-plan.md"], "critique": [".copilot-tracking/reviews/plans/2026-12-10/priority-suggestion-latency-plan-critique.md"], "changes": [".copilot-tracking/changes/2026-12-10/priority-suggestion-latency-changes.md"], "review": [".copilot-tracking/reviews/logs/2026-12-10/priority-suggestion-latency-review.md"]},
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "User requested logs, tests, a fix and demo deployment, with no Git push before manual verification. Preserve suggestion and screening semantics."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "User explicitly asked to research, implement and deploy."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "Automatic default."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "Automatic default."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "Automatic default."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "Automatic default."},
+    {"decision": "Planning critique", "status": "standard", "evidence": "First task default."},
+    {"decision": "Review step", "status": "run", "evidence": "First task default."},
+    {"decision": "Canvas", "status": "current", "evidence": "rpi-priority-suggestion-latency; XD24; plugin:hve-core:rpi-workflow"},
+    {"decision": "Research disposition", "status": "executed", "evidence": "Ready for Plan; C1–C3 in the primary research artifact."},
+    {"decision": "Demo-only exception", "status": "approved", "evidence": "Owner explicitly approved the priority latency and tracing deployment to the synthetic demo API; no Git push before manual verification."},
+    {"decision": "Demo session acceptance", "status": "accepted", "evidence": "Review RD-003 through RD-006. Healthy pinned revision priority-a98fb372f-v2; AI results 42.002 s and 29.452 s versus 78.62 to 88.04 s baseline; public UI order/citations confirmed; all new trace stages present; registry controls restored; dated originals and source/copy hashes retained. One guarded fallback retained. No Git push or human approval claimed."}
+  ],
+  "blockers": [],
+  "next_action": {"phase": "Follow-up", "action": "Local follow-up complete; owner manual review next. Child changes validated but not independently reviewed, committed, pushed or deployed."},
+  "prioritized_follow_ups": []
+}

@@ -2258,6 +2258,7 @@ class Store(
         ranks = self._ranking()
         reason_ok = True if user is None else projection.can_see_reason(user)
         out_of_scope = projection.out_of_scope_values(self, user)
+        screening = {}
 
         def _visible_cid(cid):
             c = self.cases.get(cid)
@@ -2269,6 +2270,30 @@ class Store(
                 return projection.own_case(user, c)
             return user.get("role") in projection.STAFF_ROLES
 
+        def screened_text(cid, reason, cites):
+            if cid not in screening:
+                withheld = (
+                    frozenset()
+                    if user is None
+                    else projection.withheld_scope_values(self, user, [cid], out_of_scope)
+                )
+                screening[cid] = (withheld, ai_tasks.source_labels(self.cases[cid], reason_ok))
+            withheld, labels = screening[cid]
+            safe_cites = [
+                ct
+                for ct in (cites or [])
+                if (reason_ok or not str(ct).strip().casefold().startswith("support reason:"))
+                and not projection.contains_withheld_value(
+                    ai_tasks.priority_citation_content(ct, labels), withheld
+                )
+            ]
+            safe_reason = (
+                projection.NOTE_HELD
+                if projection.contains_withheld_value(reason, withheld)
+                else reason
+            )
+            return dict(reason=safe_reason, cites=safe_cites)
+
         def row(cid, reason=None, cites=None):
             c = self.cases[cid]
             r = dict(
@@ -2279,24 +2304,7 @@ class Store(
                 rank=ranks[cid]["rank"] if cid in ranks else None,
             )
             if reason is not None:
-                withheld = (
-                    frozenset()
-                    if user is None
-                    else projection.withheld_scope_values(self, user, [cid], out_of_scope)
-                )
-                safe_cites = [
-                    ct
-                    for ct in (cites or [])
-                    if (reason_ok or not str(ct).strip().casefold().startswith("support reason:"))
-                    and not projection.contains_withheld_value(ct, withheld)
-                ]
-                safe_reason = (
-                    projection.NOTE_HELD
-                    if projection.contains_withheld_value(reason, withheld)
-                    else reason
-                )
-                r["reason"] = safe_reason
-                r["cites"] = safe_cites
+                r.update(screened_text(cid, reason, cites))
                 r["reason_origin"] = origin
             return r
 
@@ -2316,6 +2324,12 @@ class Store(
             )
         )
         base = dict(rec)
+        if rec.get("workflow_items") is not None:
+            base["workflow_items"] = [
+                dict(i, **screened_text(i["case_id"], i["reason"], i.get("cites")))
+                for i in rec["workflow_items"]
+                if _visible_cid(i["case_id"])
+            ]
         if user is not None:
             if not reason_ok and base.get("reason"):
                 base["reason"] = projection.NOTE_HELD
@@ -2426,10 +2440,16 @@ class Store(
                 return False
             for i in items:
                 cw = withheld_by_cid.get(i["case_id"], all_withheld)
-                if projection.contains_withheld_value(i.get("reason"), cw) or any(
-                    projection.contains_withheld_value(ct, cw) for ct in i.get("cites", [])
+                if projection.contains_withheld_value(i.get("reason"), cw):
+                    failure.update(code="withheld_value", part="reason")
+                    return False
+                if any(
+                    projection.contains_withheld_value(
+                        ai_tasks.priority_citation_content(ct, sources[i["case_id"]]), cw
+                    )
+                    for ct in i.get("cites", [])
                 ):
-                    failure["code"] = "withheld_value"
+                    failure.update(code="withheld_value", part="citation")
                     return False
             return True
 
@@ -2475,6 +2495,9 @@ class Store(
                 model=r["model"],
                 validated=r["validated"],
                 validation_failure=validation_failure,
+                validation_failure_part=(
+                    failure.get("part") if validation_failure == "withheld_value" else None
+                ),
                 n=n,
                 items=items,
                 deterministic=det,

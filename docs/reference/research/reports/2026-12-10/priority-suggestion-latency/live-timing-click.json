@@ -1,0 +1,19 @@
+{
+  "revision": "ca-cutover-test-demo-api--priority-a98fb372f-v2",
+  "source_commit": "a98fb372fe440919948b35d4851c3bf1004e6532",
+  "started_utc": "2026-12-10T12:21:59.161406+00:00",
+  "base_url": "https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io",
+  "auth_diagnostics": {
+    "host": "login.microsoftonline.com",
+    "path": "/bccd6ad2-b77b-461c-bbc5-5b032e7930ba/oauth2/v2.0/authorize",
+    "email_submitted": true,
+    "password_submitted": true,
+    "visible_email_inputs": 0,
+    "visible_password_inputs": 1,
+    "aad_error_codes": [],
+    "has_mfa_prompt": false,
+    "has_password_error": false
+  },
+  "error": "RuntimeError",
+  "finished_utc": "2026-12-10T12:25:00.803862+00:00"
+}

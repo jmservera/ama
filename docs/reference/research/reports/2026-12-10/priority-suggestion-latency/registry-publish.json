@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-10T12:09:45.095834+00:00",
+  "before": {
+    "default": "Deny",
+    "exports": "disabled",
+    "ips": [],
+    "public": "Disabled"
+  },
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api:demo-a98fb372fe44",
+  "approval": "Owner-approved short single-IP demo image publishing window",
+  "digest": "sha256:2444af0746772bf8784e620da663a3d61f9829a39b054878b6dc3ad388421dac",
+  "after": {
+    "default": "Deny",
+    "exports": "disabled",
+    "ips": [],
+    "public": "Disabled"
+  },
+  "restored": true,
+  "finished_utc": "2026-12-10T12:10:19.048968+00:00",
+  "restoration_errors": []
+}

@@ -1,0 +1,47 @@
+## Verdict: Pass
+
+No significant issues found in the reviewed changes. This is a bounded code-review verdict, not a full-gate receipt or deployment verification.
+
+### Assessed scope
+
+Only the local staged/unstaged changes against HEAD `a98fb372fe440919948b35d4851c3bf1004e6532` in:
+
+- `/home/jmservera/source/ama/src/core/src/zava_forward/core/ai_tasks.py`
+- `/home/jmservera/source/ama/src/core/src/zava_forward/core/store.py`
+- `/home/jmservera/source/ama/src/core/tests/test_priority_validation_failure.py`
+- `/home/jmservera/source/ama/src/core/README.md`
+
+The scoped changes were staged; the scoped unstaged diff was empty. Concurrent changes elsewhere were excluded.
+
+### Evidence actually verified
+
+Read the complete four-file diff, the candidate-hash manifest, and surrounding citation-validation, projection, AI execution, continuity and priority-rendering code.
+
+Nine existing priority-validation tests passed using an adapted, memory-only persistence fixture on Python **3.14.4**, with filesystem-write and network guards.
+
+Additional in-memory probes passed for:
+
+- All 18 fixed citation prefixes: metadata-only collisions were exempted, but actual values remained screened.
+- Unresolved labels and dynamic prefixes retaining full-string screening.
+- Current-role screening of `items`, `final_items` and `workflow_items`, without modifying retained recommendation evidence.
+- Fresh source resolution between renders and per-case reuse confined to one render.
+- Filtering missing cases and disallowed roles before workflow source lookup.
+
+### Candidate hashes
+
+**Verified:** each working-tree SHA-256 matched both the staged bytes and the corresponding entry in `/home/jmservera/source/ama/docs/reference/research/reports/2026-12-10/priority-fallback-reliability/rpi/source-copy-hashes.json`.
+
+| File | SHA-256 |
+|---|---|
+| `/home/jmservera/source/ama/src/core/src/zava_forward/core/ai_tasks.py` | `5b767aac9727165d87c41b4f9f554ae38f3ce97b1003f315f6c96257eabd7036` |
+| `/home/jmservera/source/ama/src/core/src/zava_forward/core/store.py` | `f0a305d58d9289edca6b40864868bc9522fcb66707604d319ad8daaba5e14610` |
+| `/home/jmservera/source/ama/src/core/tests/test_priority_validation_failure.py` | `dc9ba372429ecb38d999bf84a6d62fd9f37b40293669d1563cdff0cbfd159dce` |
+| `/home/jmservera/source/ama/src/core/README.md` | `6f654716c3581f097eff0344ef85e18df4559f859b58245cb47e53b0b0b12cd8` |
+
+### Residual validation limits
+
+The supplied Python **3.12** image results—256 tests, comprising 189 passes and 67 owned-loopback MSSQL opt-in skips—were **not independently reproduced**. Supplied Ruff/format passes and the reported existing mypy unused-ignore baseline were not independently rerun.
+
+The independent execution used adapted memory-only persistence, so it establishes no filesystem-persistence, SQL/MSSQL, live-provider, deployed-service or full-gate coverage. The demo-only full-gate exception was supplied context, not independently validated.
+
+No source, staging, Git history or cloud resources were changed. No deployment, push or review-artifact files were produced.

@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-12-10T12:10:53.366138+00:00",
+  "source_commit": "a98fb372fe440919948b35d4851c3bf1004e6532",
+  "classification": "demo-only owner override; full local gate not run",
+  "before_revision": "ca-cutover-test-demo-api--0000387",
+  "before_image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:3ae8bc50fd15a6518a5bb60da27d4ad92b7feeec0483bd2917d517a5875e967b",
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:2444af0746772bf8784e620da663a3d61f9829a39b054878b6dc3ad388421dac",
+  "template_invariant_before": "df69eeec7c948646106a51bebebc5261eab7342f519f8bdc76b5823ec66c1357",
+  "revision": "ca-cutover-test-demo-api--priority-a98fb372f",
+  "health": {
+    "healthState": "Healthy",
+    "runningState": "Running",
+    "trafficWeight": 100,
+    "provisioningState": "Provisioned"
+  },
+  "template_invariant_after": "df69eeec7c948646106a51bebebc5261eab7342f519f8bdc76b5823ec66c1357",
+  "smoke": {
+    "/livez": 401,
+    "/healthz": 200,
+    "/api/me": 401
+  },
+  "error": "RuntimeError: Unauthenticated health or auth boundary smoke failed",
+  "rollback": {
+    "healthState": "Healthy",
+    "runningState": "Running",
+    "trafficWeight": 100,
+    "provisioningState": "Provisioned"
+  },
+  "finished_utc": "2026-12-10T12:12:34.203291+00:00"
+}

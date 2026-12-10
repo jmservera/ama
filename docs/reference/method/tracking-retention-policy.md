@@ -1,35 +1,58 @@
 ---
 title: Tracking Retention Policy
-description: Explicit preservation, durable source ownership and reversible generated-output cleanup
-ms.date: 2026-12-04
+description: Summary-first knowledge retention, working-record boundaries and reversible cleanup
+ms.date: 2026-12-10
 ms.topic: reference
 ---
 
 ## Ownership and Boundaries
 
-Use `.copilot-tracking/` as ignored local scratch for active research, plans,
-details, changes and critique/Review work. Before publication, preserve required
-original records under `docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/`,
-retaining category/date subdirectories, source-to-copy SHA-256 values, original
-outcomes and linked evidence needed to substantiate the claim. Summaries in the
-log or memory are navigation, not substitutes for original evidence.
-Keep sensitive originals in approved private custody rather than copying them
-into public reports; publish a labelled safe derivative and custody reference.
-Unknown-active RPI records and adverse findings stay intact until explicitly
-selected and preserved. Completion, age, duplication or an unreferenced path
-alone does not authorize deletion. Preserve original RPI evidence and the
-[selected-tier local publication gate](../../../src/README.md#local-rpi-gate),
-independent review, hosted checks and human approval requirements.
+Owner decision (2026-12-10): keep the knowledge base for useful summaries and
+important future context, not execution history. This current policy replaces
+earlier automatic promotion rules, including dated conventions in memory and
+historical reports. It does not rewrite those historical records.
 
-Promote reusable builders to `tools/` and durable evidence to the appropriate
-`docs/` area. Keep editable sources and pinned input baselines distinct from
-regenerable outputs. Final deck delivery locations remain unchanged. For new
-runs, put heavy generated previews, candidate packages, exports and transient
-validation output in explicit external scratch or an approved artifact store
-by default; retain dated tracking records of commands, inputs and outcomes.
-This does not authorize moving or deleting existing records automatically.
+Promote a concise summary only when a verified finding, decision with its
+rationale, constraint or unresolved risk will affect future work. Prefer
+updating the existing synthesis. Include the source and uncertainty needed to
+use the finding responsibly; do not restate a run's chronology. Add nothing
+when the task produces no useful new context. Use `research/reports/` for a
+standalone synthesis that readers need, not a folder for every task or run.
+
+Keep full research/plan/change/review records, approvals, logs, traces,
+screenshots, receipts, snapshots, copied inputs, hashes and repeated attempts
+in ignored `.copilot-tracking/` or the workflow's approved external artifact
+store. Preserve adverse outcomes there alongside later results. Completing an
+RPI loop, PR, deployment or deck does not require copying or committing its
+working records into `docs/reference/`; do not force-add ignored scratch.
+
+Retain an evidence file outside scratch only when a specific owner request or
+explicit legal, assessment or operational requirement identifies the artifact
+that must remain available. Record that reason and keep only the necessary
+material in the appropriate existing location or approved durable artifact
+store. A generic audit-trail claim is not an exception. Keep private material
+in approved private custody, with only a safe reference where needed.
+A workflow's standard working-record template does not by itself require
+publication or durable promotion.
+
+The [selected-tier local publication gate](../../../src/README.md#local-rpi-gate),
+independent review, hosted checks and human approvals still apply. Keep the
+underlying working evidence available until its review and approval gates are
+complete; a summary cannot turn missing or failing evidence into a pass.
+Authoritative external gate receipts remain external. Any specifically
+required durable artifact must be retrievable, not left only on a disposable VM.
+
+Promote reusable builders to `tools/`. Editable sources, pinned inputs and
+requested final deliverables keep their existing ownership and delivery paths.
+Put heavy generated previews, candidate packages and exports in external
+scratch or an approved artifact store. Existing records stay intact unless
+separately selected under the Explicit Cleanup Contract below; this policy
+does not authorize deletion, movement or historical rewriting.
 
 ## 2026-12-04 Whole-Folder Retirement
+
+This section records a historical selection. Its future-working convention
+is superseded by the summary-first policy above; the retained files stay intact.
 
 The owner selected the entire existing tracking folder for retirement after
 consolidation into the knowledge-base log and memory, confirmed a backup in

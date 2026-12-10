@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from dataset import DATA
 from telemetry_support import capture_telemetry
-from zava_forward.core import projection, telemetry
+from zava_forward.core import ai_tasks, projection, telemetry
 from zava_forward.core.store import Store
 
 
@@ -96,6 +96,90 @@ class PriorityValidationFailure(unittest.TestCase):
     def test_workflow_only_has_no_failure_class(self) -> None:
         rec = self.store.ai_priority(self.user, mode="workflow-only")
         self.assertIsNone(rec["validation_failure"])
+
+    def test_resolving_citation_metadata_does_not_match_an_unrelated_note(self) -> None:
+        for value in ("Resident decision", "Open safety issues"):
+            self.store.cases["ZF-5"]["contacts"].append(
+                dict(at="2026-12-01T10:00:00", channel="Phone", outcome=value)
+            )
+        cites = [
+            label
+            for label in ai_tasks.source_labels(self.store.cases["ZF-4"], True)
+            if label.startswith(("Resident decision:", "Open safety issues:"))
+        ]
+        reply = json.dumps([dict(case_id="ZF-4", reason="Safety needs attention.", cites=cites)])
+
+        rec = self.run_with(reply)
+
+        self.assertEqual(rec["source"], "ai")
+        self.assertTrue(rec["validated"])
+        self.assertEqual(rec["items"][0]["cites"], cites)
+        self.assertIsNone(rec["validation_failure"])
+        self.assertIsNone(rec["validation_failure_part"])
+
+    def test_actual_withheld_reason_and_resolving_citation_still_fail(self) -> None:
+        canary = "SYNTH-PRIVATE-CANARY"
+        self.store.cases["ZF-4"]["finance"] = dict(note=canary)
+        original = ai_tasks.source_labels
+
+        def labels(case: Any, reason_ok: bool = False) -> list[str]:
+            return list(original(case, reason_ok)) + [f"Document: {canary}"]
+
+        for part in ("reason", "citation"):
+            with self.subTest(part=part), patch.object(ai_tasks, "source_labels", new=labels):
+                reply = json.dumps(
+                    [
+                        dict(
+                            case_id="ZF-4",
+                            reason=f"Review {canary}." if part == "reason" else "Review safety.",
+                            cites=[f"Document: {canary}"]
+                            if part == "citation"
+                            else ["Open safety issues: 1"],
+                        )
+                    ]
+                )
+                rec = self.run_with(reply)
+                self.assertEqual(rec["source"], "template")
+                self.assertEqual(rec["validation_failure"], "withheld_value")
+                self.assertEqual(rec["validation_failure_part"], part)
+                self.assertNotIn(canary, json.dumps(rec))
+                saved = json.loads(Path(self.store.live_path).read_text())
+                self.assertEqual(saved["recommendations"][-1]["validation_failure_part"], part)
+
+    def test_unresolved_or_dynamic_citation_metadata_is_still_screened(self) -> None:
+        for citation, sources, withheld in (
+            ("Resident decision: Not recorded", ["Open safety issues: 1"], "resident decision"),
+            (
+                "Contact SYNTH-PRIVATE: Completed",
+                ["Contact SYNTH-PRIVATE: Completed"],
+                "synth-private",
+            ),
+        ):
+            with self.subTest(citation=citation):
+                content = ai_tasks.priority_citation_content(citation, sources)
+                self.assertTrue(projection.contains_withheld_value(content, [withheld]))
+
+    def test_publication_rechecks_citation_visibility_for_current_role(self) -> None:
+        canary = "SYNTH-ADJUSTMENT-CANARY"
+        self.store.cases["ZF-4"]["resident"]["adjustment"] = canary
+        reply = json.dumps(
+            [
+                dict(
+                    case_id="ZF-4",
+                    reason="Safety needs attention.",
+                    cites=["Open safety issues: 1", f"Extra support: {canary}"],
+                )
+            ]
+        )
+        rec = self.run_with(reply)
+        self.assertEqual(rec["source"], "ai")
+        self.assertIn(f"Extra support: {canary}", rec["items"][0]["cites"])
+
+        self.user["role"] = "Retrofit Coordinator"
+        refreshed = self.store.latest_priority(self.user)
+
+        self.assertEqual(refreshed["items"][0]["cites"], ["Open safety issues: 1"])
+        self.assertNotIn(canary, json.dumps(refreshed))
 
     def test_priority_reuses_screening_within_each_phase(self) -> None:
         events: list[str] = []
