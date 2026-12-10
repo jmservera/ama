@@ -2134,9 +2134,14 @@ class ConfigurationTests(unittest.TestCase):
         self.assertFalse(Limits({}).proactive)
         for setting in (dict(active_calls=99), dict(attempts=0), dict(call_allowance=0),
                         dict(token_allowance=1), dict(lease=10, timeout=20),
+                        dict(output_tokens=70000), dict(timeout=121),
                         dict(expires="not a date"), dict(expires="2099-01-01T00:00:00"), dict(authority="")):
             with self.subTest(setting=setting):
                 self.assertFalse(Limits(config(**setting)).valid)
+        widened = Limits(config(output_tokens=50000, timeout=90))
+        self.assertTrue(widened.valid)
+        self.assertEqual((widened.output_tokens, widened.timeout, widened.lease), (50000, 90, 120))
+        self.assertEqual(widened.output_chars, 32000)
 
     def test_ai_envelope_preserves_actual_usage_and_missing_is_null(self):
         class Response:

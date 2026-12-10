@@ -59,7 +59,7 @@ function assistantProposal(p, reload, recoverable = new Map(), session = caseSes
   const note = h("textarea", { id: `proposal-reason-${p.id}`, name: "review-reason", autocomplete: "off", "aria-label": "Reason", maxlength: "1000" });
   const error = h("p", { id: `proposal-error-${p.id}`, class: "field-error", role: "status" });
   const verified = h("input", { type: "checkbox", id: `verified-${p.id}` });
-  const editing = h("textarea", { name: "edited-proposal", autocomplete: "off", "aria-label": "Edited proposal (technical JSON format)", maxlength: "16000" },
+  const editing = h("textarea", { name: "edited-proposal", autocomplete: "off", "aria-label": "Edited proposal (technical JSON format)", maxlength: "64000" },
     JSON.stringify(p.output, null, 2));
   const clearError = () => {
     error.textContent = "";

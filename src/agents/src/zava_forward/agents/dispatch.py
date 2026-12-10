@@ -87,8 +87,8 @@ class TaskMessage:
         if (
             type(max_tokens) is not int
             or type(timeout) is not int
-            or not 1 <= timeout <= 40
-            or not 1 <= max_tokens <= 2000
+            or not 1 <= timeout <= 120
+            or not 1 <= max_tokens <= 65536
         ):
             raise ValueError("Task message bounds are invalid.")
         return cls(
