@@ -661,6 +661,13 @@ const api = async (path, body) => {
       const sending = button.events.click(); await tick();
       await button.events.click();
       assert.equal(pathCalls.length, 1, family + " pending");
+      let replacementButton;
+      if (family === "invoke") {
+        const replacement = assistantCasePanel("SYN", caseSession);
+        replacement.isConnected = true; app.replaceChildren(replacement); await tick();
+        replacementButton = app.querySelector("[data-assistant-request]");
+        assert.equal(replacementButton.disabled, true, "replacement keeps pending request blocked");
+      }
       if (family === "priority") {
         assert.equal(pathCalls[0].body.response, "acknowledgement");
         assert.match(app.textContent, /Recording your draft review/);
@@ -676,6 +683,8 @@ const api = async (path, body) => {
       const currentButton = family === "priority"
         ? app.querySelectorAll("button").find(b => b.textContent === "Reject") : button;
       assert.equal(currentButton.disabled, blocked, family + "/" + outcome);
+      if (replacementButton)
+        assert.equal(replacementButton.disabled, blocked, "replacement follows request outcome");
       if (family === "priority")
         assert.equal(app.querySelector("#pri-why").value, "Keep this reason");
       if (blocked) {

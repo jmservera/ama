@@ -228,41 +228,52 @@ function assistantCasePanel(id, session) {
       panel.dataset.countKnown = "1";
       panel.dataset.waiting = String(proposals.filter(p => p.state === "ready" && p.output && (!p.stale || p.review_flag?.status === "review-suggested")).length);
       panel.append(h("p", {}, "These are synthetic exercise rules. Continue ordinary case work manually when assistance is disabled, failed or stale."));
-      for (const a of registry.assistants) {
-        session.assistantRequests ||= new Map();
-        const request = h("button", { class: "alt", disabled: session.assistantRequests.has(a.id), "data-assistant-request": a.id, onclick: async () => {
-          if (session.assistantRequests.has(a.id) || session.historyBarrier) return;
-          session.assistantRequests.set(a.id, "pending");
-          request.disabled = true;
-          let recorded = false;
-          try {
-            await api(`/api/assistants/${a.id}/invoke`, { case_id: id });
-            recorded = true;
-            session.assistantRequests.set(a.id, "check-history");
+      session.assistantRequests ||= new Map();
+      const picker = h("select", { id: "assistant-picker", onchange: () => syncRequest() },
+        registry.assistants.map(a => h("option", { value: a.id }, assistantNames[a.id])));
+      picker.value = registry.assistants[0]?.id ?? "";
+      let request;
+      const syncRequest = () => {
+        request.dataset.assistantRequest = picker.value;
+        request.disabled = !picker.value || session.assistantRequests.has(picker.value);
+      };
+      const requestAssistance = async () => {
+        const id_ = picker.value;
+        if (!id_ || session.assistantRequests.has(id_) || session.historyBarrier) return;
+        session.assistantRequests.set(id_, "pending");
+        syncRequest();
+        let recorded = false;
+        try {
+          await api(`/api/assistants/${id_}/invoke`, { case_id: id });
+          recorded = true;
+          session.assistantRequests.set(id_, "check-history");
+          requireCaseHistory(session);
+          await caseView(id);
+        } catch (e) {
+          const checkHistory = recorded || mutationNeedsHistory(e);
+          if (checkHistory) {
+            session.assistantRequests.set(id_, "check-history");
             requireCaseHistory(session);
-            await caseView(id);
-          } catch (e) {
-            const checkHistory = recorded || mutationNeedsHistory(e);
-            if (checkHistory) {
-              session.assistantRequests.set(a.id, "check-history");
-              requireCaseHistory(session);
-            } else session.assistantRequests.delete(a.id);
-            if (caseSession !== session) return;
-            app.querySelectorAll("[data-assistant-request]").forEach(button => {
-              if (button.dataset.assistantRequest === a.id) button.disabled = checkHistory;
-            });
-            const message = checkHistory ? assistantOwned(`Refresh and check proposal history before requesting again. ${e.message}`, ASSISTANT_SUPPORT, "refresh and check the proposal history before requesting again") : assistantOwned(e.message, ASSISTANT_SUPPORT, "refresh to try again, then tell application support if it continues", e.status);
-            if (panel.isConnected) status.textContent = message;
-            else workspaceStatus.textContent = message;
-          }
-        } }, `Request ${assistantNames[a.id]}`);
-        panel.append(request);
-      }
-      panel.append(h("button", { class: "alt", onclick: async () => {
-        try { await caseView(id); }
-        catch (error) { if (current()) status.textContent = assistantOwned(`Could not refresh proposals. ${error.message}`, ASSISTANT_SUPPORT, "refresh again, then tell application support if it continues", error.status); }
-      } }, "Refresh proposals"),
-        h("a", { href: "#/assistants" }, "Shared role-owned review queue"));
+          } else session.assistantRequests.delete(id_);
+          if (caseSession !== session) return;
+          syncRequest();
+          app.querySelectorAll("[data-assistant-request]").forEach(button => {
+            if (button.dataset.assistantRequest === id_) button.disabled = checkHistory;
+          });
+          const message = checkHistory ? assistantOwned(`Refresh and check proposal history before requesting again. ${e.message}`, ASSISTANT_SUPPORT, "refresh and check the proposal history before requesting again") : assistantOwned(e.message, ASSISTANT_SUPPORT, "refresh to try again, then tell application support if it continues", e.status);
+          if (panel.isConnected) status.textContent = message;
+          else workspaceStatus.textContent = message;
+        }
+      };
+      request = h("button", { class: "alt", "data-assistant-request": "", onclick: requestAssistance }, "Request");
+      syncRequest();
+      panel.append(h("div", { class: "assistant-actions" },
+        h("label", { for: "assistant-picker" }, "Assistant"), picker, request,
+        h("button", { class: "alt icon-btn", title: "Refresh proposals", "aria-label": "Refresh proposals", onclick: async () => {
+          try { await caseView(id); }
+          catch (error) { if (current()) status.textContent = assistantOwned(`Could not refresh proposals. ${error.message}`, ASSISTANT_SUPPORT, "refresh again, then tell application support if it continues", error.status); }
+        } }, h("span", { "aria-hidden": "true" }, "\u21bb")),
+        h("a", { href: "#/assistants" }, "Shared role-owned review queue")));
       const reviewed = h("details", {}, h("summary", {}, "Reviewed or stale suggestions"));
       const VISIBLE_WAITING = 3;
       const more = h("details", { "data-more-suggestions": "" }, h("summary", {}, "More suggestions waiting for review"));
@@ -279,7 +290,7 @@ function assistantCasePanel(id, session) {
       }
       if (reviewed.childElementCount > 1) panel.append(reviewed);
       if (!proposals.length) panel.append(h("p", {}, "No AI suggestions yet. Ordinary case work is not affected."));
-      else panel.append(h("p", {}, h("a", { class: "btn alt", href: `/api/assistants/proposals.csv?case_id=${encodeURIComponent(id)}`, download: "assistant-proposals.csv" }, "Download suggestions for Excel"), " The file is a read-only copy; changes in it are not imported back."));
+      else panel.append(h("p", { class: "assistant-export" }, h("a", { class: "btn alt", href: `/api/assistants/proposals.csv?case_id=${encodeURIComponent(id)}`, download: "assistant-proposals.csv" }, "Download suggestions for Excel"), " The file is a read-only copy; changes in it are not imported back."));
       restoreBoundFields([...session.pendingFields.values()], panel, "proposal", session);
     } catch (e) {
       if (current()) {
