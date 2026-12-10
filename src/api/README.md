@@ -5174,13 +5174,28 @@ Both `/ask` and legacy `/messages` use the cited panel; `/messages` retains
 uncited answers and memory prompting are intentionally removed from that HTTP
 route. Direct memory lifecycle/assembly remains separately testable and off by
 default; neither HTTP route activates it. Sources are complete JSON, bounded
-to 16,000 combined system/prompt characters, with at most 12 user questions /
+to 32,000 combined system/prompt characters, with at most 12 user questions /
 4,000 history characters and a 1,000-character new question. Selected advisory
-skill instructions count toward the same combined system/prompt cap.
+skill instructions and citation hints count toward the same combined system/prompt
+cap, including the widest consulted-agent instructions. Older history gives way
+before ranked reference excerpts. When the full reference bundle cannot fit,
+chat keeps whole excerpts in retrieval order with their authority, dates, hashes
+and caveats, and states any budget omission in the reference status. If no excerpt
+fits, the case/workflow-only reply explicitly reports that references were omitted.
+Case facts are not truncated. The separate 30,000-character source JSON contract
+and the provider's 128 KiB serialized-request cap remain enforced.
 Completion-time source checks apply the same skill filter as dispatch.
-Oversize returns
-workflow-only. There is one provider attempt, no retries, default 600 output
-tokens. These caps do not approve role budgets, token prices, spend or expiry.
+Oversize returns workflow-only. Each responding agent gets one initial attempt
+and at most one citation/format repair if it fits, within the unchanged
+six-call request cap and agent depth of two. Output remains capped at 600 tokens
+per call, including reasoning tokens for reasoning models. The larger input cap
+does not change output, question, history, stored
+message, role, meter or spend limits; more input can consume more admitted tokens.
+For the configured `gpt-6.1-terra-2026-10-26` demo model, the provider byte bound
+plus 600 output tokens is below its
+[documented context window](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-61)
+(checked 11 December 2026). Recheck model limits before changing deployments.
+These caps do not approve role budgets, token prices, spend or expiry.
 
 `ChatModel` requires admission before and after dispatch. The server requires
 registered live authority and the existing continuity/release gate. No approved

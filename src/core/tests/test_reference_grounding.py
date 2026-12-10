@@ -16,6 +16,7 @@ from unittest.mock import patch
 
 from regulatory_fixture import Fixture
 from zava_forward.core import assistants, chat_panel, diagnostic_logging, projection, task_contracts
+from zava_forward.core.ai import MAX_TEXT_BYTES, Ai
 from zava_forward.core.chat_panel import (
     REFERENCE_LIMIT_NOTE,
     WITHHELD,
@@ -739,6 +740,145 @@ class ReferenceGroundingTests(unittest.TestCase):
                 oversized = ask(self.f.references)
             self.assertEqual(oversized["kind"], "fallback", oversized)
             self.assertEqual(len(captured), calls)
+
+    def budget_chat(
+        self,
+        bundle: dict[str, Any],
+        facts: dict[str, str],
+        *,
+        cap: int | None = None,
+        history: str = "",
+        on_model: Callable[[], None] | None = None,
+    ) -> tuple[dict[str, Any], list[tuple[str, str]]]:
+        captured: list[tuple[str, str]] = []
+
+        def model(system: str, prompt: str) -> str:
+            captured.append((system, prompt))
+            sources = self.prompt_sources(prompt)
+            if on_model is not None:
+                on_model()
+            cites = [
+                key for key in sources if key.startswith("reference/") and key != "reference/status"
+            ]
+            return (
+                typed_reply(QUOTE, cites[:1])
+                if cites
+                else json.dumps(dict(answer="Synthetic record.", citations=["ZF-1/stage"]))
+            )
+
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        if history:
+            self.f.store.chat_add_message(self.f.user, tid, "user", history)
+        with (
+            patch.object(chat_panel, "permitted_sources", return_value=facts),
+            patch.object(
+                chat_panel, "MAX_INPUT_CHARS", chat_panel.MAX_INPUT_CHARS if cap is None else cap
+            ),
+        ):
+            reply = ChatPanel(self.f.iso, model, references=lambda *_: copy.deepcopy(bundle)).ask(
+                self.f.user, tid, "Explain this record.", skill="general"
+            )
+        return reply, captured
+
+    @staticmethod
+    def prompt_sources(prompt: str) -> dict[str, str]:
+        sources: dict[str, str] = json.loads(
+            prompt.split("<<UNTRUSTED sources\n", 1)[1].split("\nUNTRUSTED>>", 1)[0]
+        )
+        return sources
+
+    def test_doubled_context_retains_references_within_provider_and_output_caps(self) -> None:
+        bundle = self.f.references("general", "synthetic safety")
+        for value, count in (
+            ("Synthetic evidence. " * 20, 45),
+            ('Synthetic "\u00e9" evidence. ' * 18, 30),
+        ):
+            with self.subTest(value=value[:25]):
+                facts = {"ZF-1/stage": "Synthetic record."}
+                facts.update({f"ZF-1/evidence.{i}": value for i in range(count)})
+                reply, captured = self.budget_chat(bundle, facts)
+                self.assertEqual(reply["kind"], "answer", reply)
+                system, prompt = captured[0]
+                self.assertGreater(len(system) + len(prompt), 16000)
+                self.assertLessEqual(len(system) + len(prompt), 32000)
+                sent = self.prompt_sources(prompt)
+                self.assertEqual(json.loads(sent[f"reference/{PID}"]), bundle["sources"][0])
+                self.assertTrue(all(sent[key] == text for key, text in facts.items()))
+                task_contracts.enforce(
+                    chat_panel.TASK,
+                    {"question": "Explain this record.", "case_facts": json.dumps(sent)},
+                )
+                body = Ai.provider_body(  # type: ignore[no-untyped-call]
+                    system, prompt, chat_panel.OUTPUT_TOKENS, 0, True
+                )
+                self.assertLessEqual(len(body), MAX_TEXT_BYTES)
+                self.assertEqual(json.loads(body)["max_completion_tokens"], 600)
+                self.assertNotIn(REFERENCE_LIMIT_NOTE, reply["reply"])
+
+    def test_old_history_gives_way_before_reference_excerpts(self) -> None:
+        bundle = self.f.references("general", "synthetic safety")
+        facts = {"ZF-1/stage": "Synthetic record."}
+        _, baseline = self.budget_chat(bundle, facts)
+        cap = sum(map(len, baseline[0]))
+        reply, captured = self.budget_chat(
+            bundle, facts, cap=cap, history="Earlier synthetic question. " * 70
+        )
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertEqual(captured, baseline)
+        self.assertEqual(reply["consumption"]["history_chars"], 0)
+        self.assertNotIn(REFERENCE_LIMIT_NOTE, reply["reply"])
+
+    def test_reference_subset_keeps_provenance_and_revalidates_original_retrieval(self) -> None:
+        single = self.f.references("general", "synthetic safety")
+        facts = {"ZF-1/stage": "Synthetic record."}
+        _, baseline = self.budget_chat(single, facts)
+        cap = sum(map(len, baseline[0])) + 250
+        bundle = copy.deepcopy(single)
+        bundle["sources"].append(dict(bundle["sources"][0], id="synthetic-second", text=QUOTE * 8))
+        reply, captured = self.budget_chat(bundle, facts, cap=cap)
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertEqual(len(captured), 1)
+        sent = self.prompt_sources(captured[0][1])
+        self.assertEqual(json.loads(sent[f"reference/{PID}"]), single["sources"][0])
+        self.assertNotIn("reference/synthetic-second", sent)
+        self.assertIn("omitted", sent["reference/status"])
+        self.assertIn("omitted", reply["reply"])
+        self.assertNotIn(REFERENCE_LIMIT_NOTE, reply["reply"])
+        self.assertLessEqual(sum(map(len, captured[0])), cap)
+
+        def changed() -> None:
+            bundle["sources"][0]["content_hash"] = "changed"
+
+        changed_reply, _ = self.budget_chat(bundle, facts, cap=cap, on_model=changed)
+        self.assertEqual(changed_reply["kind"], "withheld", changed_reply)
+        self.assertEqual(changed_reply["consumption"]["withhold_reason"], "scope-changed")
+
+    def test_oversized_first_reference_does_not_starve_a_later_fitting_excerpt(self) -> None:
+        single = self.f.references("general", "synthetic safety")
+        facts = {"ZF-1/stage": "Synthetic record."}
+        _, baseline = self.budget_chat(single, facts)
+        bundle = copy.deepcopy(single)
+        bundle["sources"].insert(0, dict(bundle["sources"][0], id="oversized", text=QUOTE * 100))
+        reply, captured = self.budget_chat(bundle, facts, cap=sum(map(len, baseline[0])) + 250)
+        self.assertEqual(reply["kind"], "answer", reply)
+        sent = self.prompt_sources(captured[0][1])
+        self.assertIn(f"reference/{PID}", sent)
+        self.assertNotIn("reference/oversized", sent)
+
+    def test_reference_fitting_respects_source_contract_even_with_prompt_headroom(self) -> None:
+        bundle = self.f.references("general", "synthetic safety")
+        facts = {"ZF-1/stage": "Synthetic record.", "ZF-1/evidence": "x" * 27500}
+        bundle["sources"].insert(0, dict(bundle["sources"][0], id="oversized", text=QUOTE * 60))
+        reply, captured = self.budget_chat(bundle, facts, cap=40000)
+        self.assertEqual(reply["kind"], "answer", reply)
+        sent = self.prompt_sources(captured[0][1])
+        self.assertIn(f"reference/{PID}", sent)
+        self.assertNotIn("reference/oversized", sent)
+        self.assertLessEqual(len(json.dumps(sent, sort_keys=True)), 30000)
+        facts["ZF-1/evidence"] = "x" * 30001
+        refused, calls = self.budget_chat(bundle, facts, cap=40000)
+        self.assertEqual(refused["kind"], "fallback", refused)
+        self.assertEqual(calls, [])
 
     def test_typed_contract_accepts_reasonable_variants_and_keeps_unusable_rejected(self) -> None:
         allowed = {

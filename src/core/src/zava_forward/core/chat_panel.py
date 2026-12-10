@@ -540,7 +540,7 @@ def _annotate_outcome(outcome: str, receipt: dict[str, Any]) -> None:
     )
 
 
-MAX_INPUT_CHARS = 16000
+MAX_INPUT_CHARS = 32000
 MAX_HISTORY_CHARS = 4000
 SAVE_LOCK_RETRIES = 2
 MAX_QUESTION_CHARS = 1000
@@ -1757,7 +1757,6 @@ class ChatPanel:
                 reference_bundle = self.references(skill if isinstance(skill, str) else GENERAL, "")
             if reference_bundle is not None:
                 reference_retrieved = bool(reference_bundle["sources"])
-                sources = {**sources, **citation_sources(reference_bundle)}
                 ref_hashes.update(
                     {f"reference/{s['id']}": s["content_hash"] for s in reference_bundle["sources"]}
                 )
@@ -1773,13 +1772,13 @@ class ChatPanel:
                         for s in reference_bundle["sources"]
                     }
                 )
+            retrieved_bundle = reference_bundle
             kept = [
                 m
                 for m in thread["messages"]
                 if m["role"] == "user" and m.get("actor_role") == user["role"]
             ]
             history_rows: list[str] = []
-            history = ""
             for message in reversed(kept[-CONTEXT_MESSAGES:]):
                 row = f"user: {message['content']}"
                 candidate = "\n".join([row, *history_rows])
@@ -1787,21 +1786,7 @@ class ChatPanel:
                 if len(expanded) > MAX_HISTORY_CHARS:
                     break
                 history_rows.insert(0, row)
-                history = expanded
-            source_json = json.dumps(sources, sort_keys=True)
-            parts = [block("sources", source_json, len(source_json))]
-            if history:
-                parts.append(history)
-            parts.append("Question: " + neutralise(masked, MAX_QUESTION_CHARS))
-            prompt = "\n\n".join(parts)
-            system = SYSTEM
-            case_system = SYSTEM
-            if reference_bundle is not None:
-                system += " " + REFERENCE_INSTRUCTIONS
-                if law_question:
-                    system += law_instruction(reference_bundle)
-                if isinstance(skill, str):
-                    system += REFERENCE_REPLY_INSTRUCTIONS
+            skill_instruction = ""
             if isinstance(skill, str):
                 purpose = (
                     "General work guidance" if skill == GENERAL else REGISTRY[skill]["purpose"]
@@ -1809,30 +1794,6 @@ class ChatPanel:
                 skill_instruction = (
                     f" Selected advisory skill: {skill}. Purpose: {purpose}. {BOUNDARY}"
                 )
-                system += skill_instruction
-                case_system += skill_instruction
-            law_tail = (
-                law_timescale_request(reference_bundle)
-                if law_question and reference_bundle is not None
-                else ""
-            )
-            if (
-                reference_bundle is not None
-                and len(system) + len(prompt) + len(citation_hint(sources)) + len(law_tail)
-                > MAX_INPUT_CHARS
-            ):
-                sources = case_sources
-                reference_bundle = None
-                references_omitted = True
-                system = case_system
-                source_json = json.dumps(sources, sort_keys=True)
-                parts[0] = block("sources", source_json, len(source_json))
-                prompt = "\n\n".join(parts)
-            if reference_bundle is not None and isinstance(skill, str):
-                prompt = f"{prompt}\n\n{citation_hint(sources)}"
-                if law_tail:
-                    # The small model ignores the system-prompt hint, so the user turn carries it.
-                    prompt = f"{prompt}\n\n{law_tail}"
             sub_agents = [
                 a for a in (routing or {}).get("agents", []) if skill == GENERAL and a in REGISTRY
             ]
@@ -1849,21 +1810,68 @@ class ChatPanel:
                     f"Purpose: {REGISTRY[agent]['purpose']}. {BOUNDARY} {SUB_AGENT_NOTE}"
                 )
 
+            def compose() -> tuple[dict[str, str], str, str, str, str]:
+                selected = dict(case_sources)
+                system = SYSTEM
+                if reference_bundle is not None:
+                    selected.update(citation_sources(reference_bundle))
+                    system += " " + REFERENCE_INSTRUCTIONS
+                    if law_question:
+                        system += law_instruction(reference_bundle)
+                    if isinstance(skill, str):
+                        system += REFERENCE_REPLY_INSTRUCTIONS
+                system += skill_instruction
+                source_json = json.dumps(selected, sort_keys=True)
+                parts = [block("sources", source_json, len(source_json))]
+                joined = "\n".join(history_rows)
+                history = block("thread", joined, len(joined)) if joined else ""
+                if history:
+                    parts.append(history)
+                parts.append("Question: " + neutralise(masked, MAX_QUESTION_CHARS))
+                if reference_bundle is not None and isinstance(skill, str):
+                    parts.append(citation_hint(selected))
+                    if law_question and (tail := law_timescale_request(reference_bundle)):
+                        parts.append(tail)
+                return selected, source_json, "\n\n".join(parts), system, history
+
+            source_limit = task_contracts.CONTRACTS[TASK]["fields"]["case_facts"]["max_length"]
+
+            def fits() -> bool:
+                widest = max([len(system), *(len(system_for(a)) for a in sub_agents)])
+                return len(source_json) <= source_limit and widest + len(prompt) <= MAX_INPUT_CHARS
+
+            sources, source_json, prompt, system, history = compose()
+            while history_rows and not fits():
+                history_rows.pop(0)
+                sources, source_json, prompt, system, history = compose()
+            if reference_bundle is not None and not fits():
+                budget_bundle = dict(
+                    reference_bundle,
+                    gaps=[
+                        *reference_bundle["gaps"],
+                        "Some reference excerpts were omitted to fit the input budget; "
+                        "the supplied references are incomplete.",
+                    ],
+                )
+                selected_references: list[dict[str, Any]] = []
+                for source in reference_bundle["sources"]:
+                    reference_bundle = dict(budget_bundle, sources=[*selected_references, source])
+                    sources, source_json, prompt, system, history = compose()
+                    if fits():
+                        selected_references.append(source)
+                reference_bundle = (
+                    dict(budget_bundle, sources=selected_references)
+                    if selected_references
+                    else None
+                )
+                references_omitted = reference_bundle is None
+                sources, source_json, prompt, system, history = compose()
+
             try:
                 task_contracts.enforce(TASK, {"question": masked, "case_facts": source_json})
             except task_contracts.ContractRefusal:
                 receipt["model_calls"] = 0
                 return finish("fallback", FALLBACK, [], model_name)
-            widest = max([len(system), *(len(system_for(a)) for a in sub_agents)])
-            while history_rows and widest + len(prompt) > MAX_INPUT_CHARS:
-                # Older turns give way before the call is refused for size.
-                history_rows.pop(0)
-                trimmed = ""
-                if history_rows:
-                    joined = "\n".join(history_rows)
-                    trimmed = block("thread", joined, len(joined))
-                prompt = prompt.replace(history + "\n\n", trimmed + "\n\n" if trimmed else "", 1)
-                history = trimmed
             receipt.update(context_chars=len(system) + len(prompt), history_chars=len(history))
             observation = telemetry.current()
             if observation is not None:
@@ -1873,7 +1881,7 @@ class ChatPanel:
                     prompt_sha256=reference(system),
                     source_count=len(sources),
                 )
-            if len(system) + len(prompt) > MAX_INPUT_CHARS:
+            if not fits():
                 return finish("fallback", LIMIT_REACHED, [], model_name)
             try:
                 receipt["model_calls"] = 1
@@ -1952,9 +1960,10 @@ class ChatPanel:
                 current_bundle = self.references(
                     skill if isinstance(skill, str) else GENERAL, reference_query
                 )
-                current_sources = {**current_sources, **citation_sources(current_bundle)}
-                if current_bundle != reference_bundle:
+                current_sources = {**current_sources, **citation_sources(reference_bundle)}
+                if current_bundle != retrieved_bundle:
                     replies, kind, text = [(None, "", system)], "withheld", WITHHELD
+                    receipt["withhold_reason"] = "scope-changed"
             if current["role"] != user["role"] or current_sources != sources:
                 replies, kind, text = [(None, "", system)], "withheld", WITHHELD
                 receipt["withhold_reason"] = "scope-changed"
