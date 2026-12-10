@@ -2,16 +2,16 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-09T18:36:33+00:00",
-  "commit": "288a91f1e6b5a8ba6d31ef0f2f9e3d9c13057412",
+  "scored_at": "2026-12-10T00:19:56+00:00",
+  "commit": "021c9857ae9dc0dfa9473be2d45b3bbc23ace8f1",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/48373588072",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/48437210635",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "aaca563a2efa7fe973f1cd5884ccb557d9ee122fa83b41f0db372bb66878472d",
-    "infrastructure": "a2daea4fe202dd39731b2d6ce789c99311dfe1d6d0c6867d5cf421952886fd08",
+    "solution-code": "2bc08ab669414c8e6436f03e9d4b03db1c3b680207a2cdcf40d9625c74853497",
+    "infrastructure": "38440f1d33472ddfff065fbb49b7cc19d549d3df900fdd77c16ecffb6fb2b0c3",
     "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
     "pitch": "7758eb3718437632ff5150698b4f0d5d85fa3d1c269f4326e30383ef96fb2c97",
     "thought-leadership": "39eb3c52782e39f87a2ea9dad978b438e3d6b88854f1bd11a3e244f858a3a3dc"
@@ -29,9 +29,10 @@
     "A1": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/demo_release.py:20"
+        "src/core/src/zava_forward/core/assessment_report.py:230-245",
+        "src/core/src/zava_forward/core/assistants.py:2811-2818"
       ],
-      "rationale": "Diff only adds the already-registered message task to TASKS; no new coupling or module boundary change. Ceiling (5) unchanged."
+      "rationale": "Diff extracts compact_readiness_bundle() as a named helper (replacing inline bundling in assistants.py) and merges duplicate field candidates rather than rejecting them; a bounded refactor and bug fix, not a structural redesign. Ceiling (5) unchanged."
     },
     "A2": {
       "score": 5,
@@ -43,40 +44,40 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assistants.py:2900-2960",
-        "src/core/src/zava_forward/core/assessment_report.py:1-40"
+        "src/core/src/zava_forward/core/assistants.py:993-1020",
+        "src/core/tests/test_assistants.py:2134-2144"
       ],
-      "rationale": "New assessment-document feature enforces consent/redaction/scan gating, SHA-256 revalidation and human-only sign-off before any AI path; reinforces existing ceiling (5), no new risk introduced."
+      "rationale": "Output char/token/timeout caps are widened for reasoning models but remain hard-enforced and newly tested; fenced JSON output is stripped then validated strictly. No new unmitigated AI risk. Ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/api/src/zava_forward/api/server.py:1707-1736",
-        "src/core/tests/test_assessment_report.py"
+        "src/agents/tests/test_dispatch.py:282-301",
+        "src/core/tests/test_ai_consumption.py:608-615"
       ],
-      "rationale": "New assessment-preparation download capability implemented end to end with extensive test coverage of edge cases (stale, rejected, consent-withdrawn, storage outage). Reinforces ceiling (5), no gap disclosed that lowers it."
+      "rationale": "New end-to-end test proves a widened reasoning-model task (90s/50000 tokens) dispatches, settles and parses fenced JSON without a false hold; a working path, not a gap. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/documents.py:166-173",
-        "src/core/tests/test_documents.py:85-96"
+        "src/core/src/zava_forward/core/ai_consumption.py:40-41",
+        "src/agents/src/zava_forward/agents/runtime.py:43"
       ],
-      "rationale": "Diff fixes a reliability gap distinguishing true BlobNotFound from other storage errors (container missing, transient failure), with a new parametrized test proving both paths. Narrow, well-covered fix; ceiling (5) unchanged."
+      "rationale": "Reservation max-age (40s to 150s) and worker heartbeat max-age (120s to 300s) are raised and retested so longer reasoning calls no longer trip liability-unknown holds; a measured reliability fix. Ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assessment_report.py:200-260"
+        "src/core/src/zava_forward/core/assistants.py:1177-1189"
       ],
-      "rationale": "Not the focus of this diff (demo_release.py/model-choice evaluation unchanged this run). Baseline ceiling unchanged."
+      "rationale": "Adds fenced-code-block stripping before JSON parsing so reasoning-model output validates; a compatibility fix, not a new evaluation harness or model-choice justification. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/assistants.py:2788-2850"
+        "src/core/src/zava_forward/core/assessment_report.py:443-480"
       ],
-      "rationale": "New readiness/prefill helpers are bounded, abstain-by-default calls with explicit fallback, not autonomous agentic orchestration; does not change this criterion's evidence. Ceiling (5) unchanged."
+      "rationale": "Field-candidate merging (accepting multiple cited lines per field instead of rejecting duplicates) refines the existing bounded prefill flow; not a new autonomous orchestration pattern. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
@@ -118,10 +119,10 @@
     "B6": {
       "score": 5,
       "evidence": [
-        "src/api/README.md:5-20",
-        "src/core/README.md:5-32"
+        "infra/README.md:1540-1542",
+        "src/agents/README.md:973-985"
       ],
-      "rationale": "Both READMEs gain clear, scoped sections documenting the new download endpoints and CLI exactly matching the shipped behavior and tests. Documentation remains navigable and serves the reader. Ceiling (5) unchanged."
+      "rationale": "README tables are updated to match widened heartbeat/timeout/token values, keeping documentation accurate; no new capstone documentation section added. Ceiling (5) unchanged; deck present so cap_without does not apply."
     },
     "B7": {
       "score": 5,
