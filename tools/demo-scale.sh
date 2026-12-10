@@ -42,7 +42,7 @@ case "$cmd" in
     exit 0
     ;;
   min)
-    [[ "$value" =~ ^[01]$ ]] || { echo "min must be 0 or 1" >&2; exit 2; }
+    [[ "$value" =~ ^[012]$ ]] || { echo "min must be 0, 1 or 2" >&2; exit 2; }
     ;;
   cooldown)
     [[ "$value" =~ ^[0-9]+$ ]] && [ "$value" -le 3600 ] || { echo "cooldown must be 0-3600" >&2; exit 2; }
@@ -55,9 +55,18 @@ failed=0
 while IFS=$'\t' read -r name min max cool; do
   [ -n "$name" ] || continue
   if [ "$cmd" = min ]; then
-    args=(az containerapp update -g "$rg" -n "$name" --min-replicas "$value")
-    # A maximum below the new minimum is invalid, so raise it.
-    [ "${max:-0}" -ge "$value" ] || args+=(--max-replicas "$value")
+    target_min=$value
+    # ca-resident-demo uses a process-bound SessionCodec (resident-demo.bicep maxReplicas: 1).
+    if [ "$name" = "ca-resident-demo" ] && [ "$target_min" -gt 1 ]; then
+      target_min=1
+    fi
+    args=(az containerapp update -g "$rg" -n "$name" --min-replicas "$target_min")
+    if [ "$name" = "ca-resident-demo" ]; then
+      args+=(--max-replicas 1)
+    elif [ "${max:-0}" -lt "$target_min" ]; then
+      # A maximum below the new minimum is invalid, so raise it.
+      args+=(--max-replicas "$target_min")
+    fi
   else
     url="https://management.azure.com/subscriptions/$sub/resourceGroups/$rg/providers/Microsoft.App/containerApps/$name?api-version=2025-01-01"
     args=(az rest --method patch --url "$url" --body "{\"properties\":{\"template\":{\"scale\":{\"cooldownPeriod\":$value}}}}")
