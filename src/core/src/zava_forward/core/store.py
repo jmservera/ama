@@ -35,6 +35,7 @@ from . import (
     ranking_publication,
     stock,
     taskqueues,
+    telemetry,
     tokenomics,
 )
 from .finance import FinanceMixin
@@ -2256,6 +2257,7 @@ class Store(
             challenge["challenge_ids"] = []
         ranks = self._ranking()
         reason_ok = True if user is None else projection.can_see_reason(user)
+        out_of_scope = projection.out_of_scope_values(self, user)
 
         def _visible_cid(cid):
             c = self.cases.get(cid)
@@ -2280,7 +2282,7 @@ class Store(
                 withheld = (
                     frozenset()
                     if user is None
-                    else projection.withheld_scope_values(self, user, [cid])
+                    else projection.withheld_scope_values(self, user, [cid], out_of_scope)
                 )
                 safe_cites = [
                     ct
@@ -2309,7 +2311,8 @@ class Store(
             frozenset()
             if user is None
             else projection.withheld_scope_values(
-                self, user, rec.get("case_ids") or [i["case_id"] for i in rec.get("items", [])]
+                self, user, rec.get("case_ids") or [i["case_id"] for i in rec.get("items", [])],
+                out_of_scope,
             )
         )
         base = dict(rec)
@@ -2377,7 +2380,7 @@ class Store(
 
     def ai_priority(self, user, n=5, mode=None):
         n = max(1, min(10, int(n)))
-        with self.lock:
+        with telemetry.stage("priority.prepare"), self.lock:
             ranks = self._ranking()
             mine = sorted(
                 (
@@ -2399,12 +2402,15 @@ class Store(
             hazard_ids = [c["id"] for c in cand if any(not h["released"] for h in c["hazards"])]
             tmpl_items = self._heuristic_priority(cand, n, ok)
             policy_version = ranking.CURRENT["version"]
-            withheld_by_cid = {
-                c["id"]: projection.withheld_scope_values(self, user, [c["id"]]) for c in cand
-            }
-            all_withheld = (
-                frozenset().union(*withheld_by_cid.values()) if withheld_by_cid else frozenset()
-            )
+            with telemetry.stage("priority.prepare.visibility"):
+                out_of_scope = projection.out_of_scope_values(self, user)
+                withheld_by_cid = {
+                    c["id"]: projection.withheld_scope_values(self, user, [c["id"]], out_of_scope)
+                    for c in cand
+                }
+                all_withheld = (
+                    frozenset().union(*withheld_by_cid.values()) if withheld_by_cid else frozenset()
+                )
         tmpl = json.dumps(tmpl_items)
         sysmsg, prompt = ai_prompts.render("priority", n=n, facts=facts)
 
@@ -2427,8 +2433,9 @@ class Store(
                     return False
             return True
 
-        self.audit(user["email"], "ai_run_start", "-", f"priority_recommendation n={n}")
-        epoch0 = self.continuity_epoch()
+        with telemetry.stage("priority.preflight"):
+            self.audit(user["email"], "ai_run_start", "-", f"priority_recommendation n={n}")
+            epoch0 = self.continuity_epoch()
         r = self.ai.run(
             "priority", sysmsg, prompt + ai_tasks.priority_cite_instruction(sources), tmpl, True, check=valid, off=ai_tasks.workflow_only(mode)
         )
@@ -2525,9 +2532,11 @@ class Store(
                         overlap=len({i["case_id"] for i in tmpl_items} & set(det)),
                     )
                     self.save()
-            return self._rec_view(rec, user)
+            with telemetry.stage("priority.publish.view"):
+                return self._rec_view(rec, user)
 
-        return self.continuity_publish("priority", epoch0, r["source"], publish)
+        with telemetry.stage("priority.publish"):
+            return self.continuity_publish("priority", epoch0, r["source"], publish)
 
     def _heuristic_priority(self, cand, n, ok=False):
         """Template used when no model is available: a different, simpler view from the ranking policy."""

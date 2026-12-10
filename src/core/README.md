@@ -47,6 +47,13 @@ SQL audit/consent/release/consumption remain authoritative. No prompts, outputs,
 SQL text, business identifiers or model reasoning are added to diagnostics.
 Agent 365 and direct Azure export are deferred.
 
+The staff priority suggestion adds `priority.prepare` (including store lock
+entry and exit), `priority.prepare.visibility` (candidate privacy checks), and
+`priority.preflight` (start audit and continuity read) before `invoke_agent
+priority`. After the model path, `priority.publish` covers saving the result
+and `priority.publish.view` measures preparing the returned view. These stages
+carry only the fixed `zf.stage` label.
+
 ## Staff reference grounding
 
 The API injects `ReferenceGrounding(law)` into the five specialists and Employee

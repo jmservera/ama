@@ -6,8 +6,11 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 from dataset import DATA
+from telemetry_support import capture_telemetry
+from zava_forward.core import projection, telemetry
 from zava_forward.core.store import Store
 
 
@@ -93,6 +96,61 @@ class PriorityValidationFailure(unittest.TestCase):
     def test_workflow_only_has_no_failure_class(self) -> None:
         rec = self.store.ai_priority(self.user, mode="workflow-only")
         self.assertIsNone(rec["validation_failure"])
+
+    def test_priority_reuses_screening_within_each_phase(self) -> None:
+        events: list[str] = []
+        scan = projection._out_of_scope_values
+        run = self.store.ai.run
+
+        def record_scan(*args: Any, **kwargs: Any) -> Any:
+            events.append("screen")
+            return scan(*args, **kwargs)
+
+        def record_run(*args: Any, **kwargs: Any) -> Any:
+            events.append("model phase")
+            return run(*args, **kwargs)
+
+        with (
+            patch.object(projection, "_out_of_scope_values", side_effect=record_scan),
+            patch.object(self.store.ai, "run", side_effect=record_run),
+        ):
+            rec = self.store.ai_priority(self.user, mode="workflow-only")
+
+        self.assertGreater(len(rec["items"]), 1)
+        self.assertEqual(events, ["screen", "model phase", "screen"])
+        self.assertTrue(all(item["cites"] for item in rec["items"]))
+
+    def test_priority_trace_separates_preparation_and_publication(self) -> None:
+        with capture_telemetry() as captured:
+            with telemetry.operation("http.server", method="POST"):
+                self.store.ai_priority(self.user, mode="workflow-only")
+            spans = {span.name: span for span in captured.spans.get_finished_spans()}
+
+        root = spans["POST"]
+        prepare = spans["stage priority.prepare"]
+        preflight = spans["stage priority.preflight"]
+        agent = spans["invoke_agent priority"]
+        publish = spans["stage priority.publish"]
+        for span in (prepare, preflight, agent, publish):
+            self.assertEqual(span.parent, root.context)
+        for stage, parent in (
+            ("priority.prepare.visibility", prepare),
+            ("priority.publish.view", publish),
+        ):
+            span = spans[f"stage {stage}"]
+            self.assertEqual(span.parent, parent.context)
+        for stage in (
+            "priority.prepare",
+            "priority.prepare.visibility",
+            "priority.preflight",
+            "priority.publish",
+            "priority.publish.view",
+        ):
+            self.assertEqual(dict(spans[f"stage {stage}"].attributes or {}), {"zf.stage": stage})
+        for before, after in ((prepare, preflight), (preflight, agent), (agent, publish)):
+            end, start = before.end_time, after.start_time
+            assert end is not None and start is not None
+            self.assertLessEqual(end, start)
 
 
 if __name__ == "__main__":
