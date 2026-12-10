@@ -1,0 +1,15 @@
+{
+  "source_base_commit": "a98fb372fe440919948b35d4851c3bf1004e6532",
+  "source_is_uncommitted": true,
+  "candidate_sha256": {
+    "src/core/src/zava_forward/core/ai_tasks.py": "5b767aac9727165d87c41b4f9f554ae38f3ce97b1003f315f6c96257eabd7036",
+    "src/core/src/zava_forward/core/store.py": "f0a305d58d9289edca6b40864868bc9522fcb66707604d319ad8daaba5e14610",
+    "src/core/tests/test_priority_validation_failure.py": "dc9ba372429ecb38d999bf84a6d62fd9f37b40293669d1563cdff0cbfd159dce",
+    "src/core/README.md": "6f654716c3581f097eff0344ef85e18df4559f859b58245cb47e53b0b0b12cd8"
+  },
+  "snapshot_sha256": "78d71f8fb223494300b254d966ac7b730ec772455c53ef4a999c84f898820561",
+  "build_marker": "a98fb372fe44-dirty-78d71f8fb223",
+  "image_tag": "crcutovertestrzsrg.azurecr.io/zava-forward-api:demo-fallback-78d71f8fb223",
+  "image_id": "sha256:50289a31669277839172209afa414c9a9f49b25818bdbeb173159d87eb7d1996",
+  "build_succeeded": true
+}

@@ -17054,3 +17054,88 @@ the dated findings already recorded in this log.
   (17 pass, 0 fail). Retained the
   [deployment receipt](./research/reports/2026-12-09/assessment-demo-document/ci-correction/deployment.json);
   the full local gate remains unrun.
+
+## [2026-12-10] query | Allow owner-approved demo quick-fix gate exceptions
+
+* Added the owner's requested [demo-only quick-fix exception](../../src/README.md#demo-only-quick-fix-exception)
+  to the Local RPI gate policy and aligned the
+  [repository instructions](../../.github/copilot-instructions.md). Indexed
+  the decision in the [knowledge-base guide](./README.md).
+* Explicit approval can waive or defer the complete local gate and full
+  receipt for a named fix and synthetic demo target, including an otherwise
+  full-tier deployment. Targeted checks, independent review and applicable
+  hosted CI remain required, with recorded risks, smoke checks and rollback.
+* The exception does not authorize production use, real resident data,
+  weakened security controls or a standing bypass. It changes no runner,
+  receipt-verifier or workflow implementation and authorizes no deployment
+  in this documentation task.
+
+## [2026-12-10] query | Deploy and time the priority suggestion optimization
+
+* The owner approved this named synthetic-demo deployment without the full
+  local gate, with no Git push until manual review. The four-file candidate
+  was committed locally as `a98fb372fe440919948b35d4851c3bf1004e6532`.
+* Reused privacy-screening snapshots separately before and after the model
+  call; added five fixed-name priority trace stages. Targeted tests passed
+  99 cases locally and 99 inside the built image. Independent scoped review
+  passed with explicit coverage limits; core mypy retains the reproduced
+  baseline unused-ignore error. Hosted CI and the full local gate did not run.
+* Published the immutable image through the approved single-IP registry window.
+  Public access, default Deny, export policy and IP rules were restored and
+  read back. Revision `ca-cutover-test-demo-api--priority-a98fb372f-v2` is
+  Healthy/Running with 100 percent traffic; the normalized template is unchanged
+  apart from the API image and revision suffix. Retained the
+  [deployment and rollback evidence](./research/reports/2026-12-10/priority-suggestion-latency/deployment-live.json).
+* Authenticated AI samples took 42.002 s and 29.452 s, versus the 78.62 to
+  88.04 s baseline. A 35.025 s public sample safely fell back on
+  `withheld_value` validation. The final public UI showed five cited cases in
+  the response order; no proposal was accepted, edited or rejected.
+* The [exact traces](./research/reports/2026-12-10/priority-suggestion-latency/live-traces.json)
+  now expose the initial preparation and final response-view work. The
+  [public timing and UI check](./research/reports/2026-12-10/priority-suggestion-latency/live-timing-public-confirmation.json)
+  and original adverse smoke/auth/fallback evidence remain retained. Further
+  privacy-view and SQL latency work is outside this candidate. No Git push
+  or PR occurred; owner manual verification is next.
+
+## [2026-12-10] query | Correct a priority validation false rejection locally
+
+* Reproduced `withheld_value` when a resolving citation's fixed field name
+  matched an unrelated contact note. Current allowed static labels now screen
+  their values, while unknown/data-derived labels and explanations retain full
+  screening. The exact phrase from historical live failures remains unknown.
+* Added only a finite reason/citation failure-part diagnostic. Fresh response
+  projection also screens stored workflow comparison text, fixing a role-refresh
+  case where the visible item was screened but its comparison was not.
+* The [local validation record](./research/reports/2026-12-10/priority-fallback-reliability/validation.json)
+  records 189 passing tests in the deployed Python 3.12 image, 67 opt-in MSSQL
+  skips, passing lint/format checks and the unchanged baseline mypy error.
+  Full local gate, new independent review and hosted CI did not run.
+* Preserved original child RPI records and source/copy hashes separately from
+  the earlier deployment evidence. No new commit, Git push or deployment.
+
+## [2026-12-10] query | Deploy the priority citation correction for owner testing
+
+* Owner approved the named synthetic-demo deployment under the targeted-check
+  exception. Independent review passed for the exact four candidate hashes;
+  the built wheel passed 189 focused tests, with 67 opt-in MSSQL skips.
+* The [deployment record](./research/reports/2026-12-10/priority-fallback-demo-deploy/deployment.json)
+  binds the uncommitted source snapshot and immutable image. Registry controls
+  were restored; the new revision is Healthy/Running at 100 percent, with no
+  non-image template change. An overlong revision name was rejected before
+  any resource change, then corrected.
+* Authenticated priority smoke returned five cited items in 56.316 seconds,
+  but still used rules because explanation screening rejected the answer.
+  The new finite diagnostic identifies `withheld_value` / `reason`; historical
+  failures cannot all be attributed to the corrected citation metadata.
+* No full gate, Git commit/push or proposal review action. Owner testing is
+  next. Routine working detail belongs in tracking; durable deployment facts
+  and required original evidence are distinct from shared learnings.
+
+## [2026-12-10] decision | Keep knowledge retention summary-first
+
+* Owner requested only useful summaries and important future context in the
+  knowledge base. Working RPI records, logs and intermediate evidence stay in
+  ignored tracking or their approved artifact store, without routine promotion.
+* Updated the [retention policy](./method/tracking-retention-policy.md) and its
+  repository, delivery-agent and mentor-deck callers. Validation and approval
+  requirements remain; no existing reports were removed or moved.

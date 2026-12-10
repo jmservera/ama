@@ -1,0 +1,50 @@
+{
+  "task": "priority-fallback-reliability",
+  "scope": "Local validation only; not a full gate receipt or independent review",
+  "original_reference_context": "Relative links inside unchanged original records use source_path as their context",
+  "copies": [
+    {
+      "source_path": ".copilot-tracking/research/2026-12-10/priority-fallback-reliability-research.md",
+      "copied_path": "docs/reference/research/reports/2026-12-10/priority-fallback-reliability/rpi/priority-fallback-reliability-research.md",
+      "source_sha256": "6eb3949f209c346bdb7660bb302f4de517f8ffda45387178901d0062fc74e423",
+      "copy_sha256": "6eb3949f209c346bdb7660bb302f4de517f8ffda45387178901d0062fc74e423"
+    },
+    {
+      "source_path": ".copilot-tracking/plans/2026-12-10/priority-fallback-reliability-plan.md",
+      "copied_path": "docs/reference/research/reports/2026-12-10/priority-fallback-reliability/rpi/priority-fallback-reliability-plan.md",
+      "source_sha256": "69a30aed56bedc88810305bc027f3b234dc5b3e7bc7e0744fc9cd25f4eda517e",
+      "copy_sha256": "69a30aed56bedc88810305bc027f3b234dc5b3e7bc7e0744fc9cd25f4eda517e"
+    },
+    {
+      "source_path": ".copilot-tracking/changes/2026-12-10/priority-fallback-reliability-changes.md",
+      "copied_path": "docs/reference/research/reports/2026-12-10/priority-fallback-reliability/rpi/priority-fallback-reliability-changes.md",
+      "source_sha256": "f8ccd77271f46eadc03a657c128b9f56102815c6f33b9880b6926b3967f0e7de",
+      "copy_sha256": "f8ccd77271f46eadc03a657c128b9f56102815c6f33b9880b6926b3967f0e7de"
+    },
+    {
+      "source_path": ".copilot-tracking/rpi-sessions/2026-12-10/priority-suggestion-latency/priority-fallback-reliability-state.json",
+      "copied_path": "docs/reference/research/reports/2026-12-10/priority-fallback-reliability/rpi/priority-fallback-reliability-state.json",
+      "source_sha256": "e198f904e98d93ee7f02ca0d1f43719fe8d5f1c009fead969457dcde7df36d9f",
+      "copy_sha256": "e198f904e98d93ee7f02ca0d1f43719fe8d5f1c009fead969457dcde7df36d9f"
+    },
+    {
+      "source_path": ".copilot-tracking/rpi-sessions/2026-12-10/priority-suggestion-latency/priority-suggestion-latency-state.json",
+      "copied_path": "docs/reference/research/reports/2026-12-10/priority-fallback-reliability/rpi/priority-suggestion-latency-state.json",
+      "source_sha256": "e53fa7b952246aaa4621e6ee6b6aa3dc9a1b4204b786d8f640f7d22f3f8ee852",
+      "copy_sha256": "e53fa7b952246aaa4621e6ee6b6aa3dc9a1b4204b786d8f640f7d22f3f8ee852"
+    },
+    {
+      "source_path": ".copilot-tracking/reviews/logs/2026-12-10/priority-suggestion-latency-review.md",
+      "copied_path": "docs/reference/research/reports/2026-12-10/priority-fallback-reliability/rpi/priority-suggestion-latency-review.md",
+      "source_sha256": "d73afafb20871c1ad4e5b450a50b1820c07bcade53d76e3c28a63f9b92b10065",
+      "copy_sha256": "d73afafb20871c1ad4e5b450a50b1820c07bcade53d76e3c28a63f9b92b10065"
+    }
+  ],
+  "candidate_sha256": {
+    "src/core/src/zava_forward/core/ai_tasks.py": "5b767aac9727165d87c41b4f9f554ae38f3ce97b1003f315f6c96257eabd7036",
+    "src/core/src/zava_forward/core/store.py": "f0a305d58d9289edca6b40864868bc9522fcb66707604d319ad8daaba5e14610",
+    "src/core/tests/test_priority_validation_failure.py": "dc9ba372429ecb38d999bf84a6d62fd9f37b40293669d1563cdff0cbfd159dce",
+    "src/core/README.md": "6f654716c3581f097eff0344ef85e18df4559f859b58245cb47e53b0b0b12cd8"
+  },
+  "validation_sha256": "119f2f8f2aab8b55581fcb86522ed4a46d9fa60fae9b01766027be3037a3aa79"
+}

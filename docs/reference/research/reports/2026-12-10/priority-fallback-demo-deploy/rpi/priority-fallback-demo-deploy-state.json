@@ -1,0 +1,45 @@
+{
+  "task_id": "priority-fallback-demo-deploy",
+  "task_slug": "priority-fallback-demo-deploy",
+  "session_name": "Priority suggestion latency",
+  "parent_task": {
+    "task_id": "priority-fallback-reliability",
+    "task_slug": "priority-fallback-reliability",
+    "state_path": ".copilot-tracking/rpi-sessions/2026-12-10/priority-suggestion-latency/priority-fallback-reliability-state.json"
+  },
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "stopped",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-10/priority-fallback-reliability-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-10/priority-fallback-demo-deploy-plan.md",
+    "critique": null,
+    "changes": ".copilot-tracking/changes/2026-12-10/priority-fallback-demo-deploy-changes.md",
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-10/priority-fallback-reliability-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-10/priority-fallback-demo-deploy-plan.md"],
+    "critique": [],
+    "changes": [".copilot-tracking/changes/2026-12-10/priority-fallback-demo-deploy-changes.md"],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {"decision":"Automatic session scope","status":"current","evidence":"Owner 2026-12-10: deploy it so that I can test it. Deploy the hash-bound fallback correction only to ama/ca-cutover-test-demo-api; no source changes, Git staging mutations, commit or push."},
+    {"decision":"Automatic progression boundary","status":"through-review","evidence":"Continuing automatic deployment workstream; explicit current request."},
+    {"decision":"Research disposition","status":"satisfied-and-skipped","evidence":"Reused completed correction research and validation, verified four matching hashes, current healthy revision, empty 30-minute RG activity and restored registry baseline."},
+    {"decision":"Planning critique","status":"skip","evidence":"Child default."},
+    {"decision":"Review step","status":"skip","evidence":"Child RPI Review default only; independent pre-deployment review required and running as 20aadb5a-07a3-41d6-b419-632b47228422."},
+    {"decision":"Research decision participation","status":"agent-owned","evidence":"Inherited automatic mode."},
+    {"decision":"Planning decision participation","status":"agent-owned","evidence":"Inherited automatic mode."},
+    {"decision":"Review decision participation","status":"agent-owned","evidence":"Inherited automatic mode."},
+    {"decision":"Follow-up decision participation","status":"agent-owned","evidence":"Inherited automatic mode."},
+    {"decision":"Demo-only exception","status":"approved","evidence":"Current named deployment request continues the owner's no-full-gate direction and approved temporary single-IP registry method. src/README.md demo-only exception checked."},
+    {"decision":"Deployment acceptance","status":"satisfied","evidence":"Independent bounded review Pass, all four hashes match. Built wheel: 189 pass, 67 opt-in MSSQL skips. ca-cutover-test-demo-api--priority-fb-78d71f8fb223 Healthy/Running, 100 percent; template invariant unchanged; registry restored. Authenticated 200 and finite new diagnostic verified. One live sample still fell back on withheld_value/reason in 56.316 seconds; no claim all fallbacks are fixed. No source commit, staging mutation or Git push."}
+  ],
+  "blockers": [],
+  "next_action": {"phase":"Follow-up","action":"Demo deployed; owner testing next. No Git push. Disclose the remaining reason-screening fallback and explain why excessive routine detail was retained beside deployment evidence."},
+  "prioritized_follow_ups": []
+}

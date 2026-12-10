@@ -2,7 +2,7 @@
 title: Zava Forward core library
 description: Domain, store, ledger, law store, chat storage and synthetic-data documentation for the core project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-12-09
+ms.date: 2026-12-10
 ms.topic: reference
 ---
 
@@ -46,6 +46,36 @@ synthetic receipt](../../infra/monitoring-runbooks.md#explicit-otlp-instrumentat
 SQL audit/consent/release/consumption remain authoritative. No prompts, outputs,
 SQL text, business identifiers or model reasoning are added to diagnostics.
 Agent 365 and direct Azure export are deferred.
+
+The staff priority suggestion adds `priority.prepare` (including store lock
+entry and exit), `priority.prepare.visibility` (candidate privacy checks), and
+`priority.preflight` (start audit and continuity read) before `invoke_agent
+priority`. After the model path, `priority.publish` covers saving the result
+and `priority.publish.view` measures preparing the returned view. These stages
+carry only the fixed `zf.stage` label.
+
+Priority validation screens citation values separately from fixed field names
+only when the full label resolves against that case's allowed sources.
+Unknown labels and data-derived contact/history prefixes remain fully screened,
+as do free-text explanations. The returned items and workflow comparison use
+fresh role-scoped checks, with reuse limited to that one render.
+`validation_failure=withheld_value` adds a content-free
+`validation_failure_part` of `reason` or `citation`; other failures leave it null.
+These fields describe rejected output without storing the rejected phrase.
+
+Preparation and response rendering each use a fresh, phase-local memo for
+Unicode text normalization and static path/reference-phrase analysis. The
+string collector preserves traversal order without allocating intermediate
+lists at every nested node. Permission decisions, case projections and
+withheld sets are still recalculated; no privacy snapshot crosses the model call.
+
+Priority review requests can send `"response": "acknowledgement"` to return
+only `id`, `status` and `recorded: true`, after the existing decision, audit and
+financial-attribution writes complete. Omitting it retains the full response.
+The employee panel submits asynchronously, announces progress immediately and
+then replaces the reviewed proposal with its confirmation. It does not rebuild
+the proposal or start another expensive read. Failed or uncertain writes keep
+the existing check-history path; no review write is fire-and-forget.
 
 ## Staff reference grounding
 

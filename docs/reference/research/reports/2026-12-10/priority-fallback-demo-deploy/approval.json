@@ -1,0 +1,34 @@
+{
+  "task": "priority-fallback-demo-deploy",
+  "date": "2026-12-10",
+  "owner_request": "deploy it so that I can test it",
+  "named_fix": "Priority fallback reliability: resolving static citation metadata screening and fresh comparison projection",
+  "reason": "Make the tested local correction available for owner testing",
+  "target": "ama/ca-cutover-test-demo-api",
+  "source_base_commit": "a98fb372fe440919948b35d4851c3bf1004e6532",
+  "source_is_uncommitted": true,
+  "source_binding": "../priority-fallback-reliability/rpi/source-copy-hashes.json",
+  "classification": "demo-only owner override; full local gate not run",
+  "waived_or_deferred": [
+    "Complete local gate and verified full receipt waived for this named synthetic demo deployment",
+    "Hosted CI unrun for unpublished candidate; required for ordinary delivery after owner review"
+  ],
+  "targeted_validation": "189 passing tests in deployed Python 3.12 runtime, 67 owned-loopback MSSQL opt-in skips; Ruff/format pass; only unchanged baseline mypy failure",
+  "independent_review": "Pass from independent code-review agent 20aadb5a-07a3-41d6-b419-632b47228422; exact four hashes verified against staged and working bytes. Original response retained with its independent-probe and validation limits",
+  "registry_window": "Previously approved method: temporarily enable exports/public access with one operator IPv4 rule and default Deny, then restore and verify captured controls",
+  "registry_before": {"public":"Disabled","default":"Deny","exports":"disabled","ips":[]},
+  "rollback": {
+    "revision": "ca-cutover-test-demo-api--priority-a98fb372f-v2",
+    "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:2444af0746772bf8784e620da663a3d61f9829a39b054878b6dc3ad388421dac",
+    "condition": "Failed health or changed-behavior smoke; refuse to overwrite a concurrent deployment"
+  },
+  "remaining_risks": [
+    "Local fixtures do not prove live SQL/model behavior",
+    "A real private-value validation failure remains an intentional fallback",
+    "Registry publishing briefly enables export/public-endpoint controls under a single-IP allowlist"
+  ],
+  "deferred_validation_owner": "Repository owner and delivery agent",
+  "follow_up_checkpoint": "Owner tests this demo revision before any Git push or ordinary PR delivery",
+  "git_push": "Not authorized",
+  "production": "Not authorized"
+}

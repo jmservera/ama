@@ -1,7 +1,7 @@
 ---
 title: Project Knowledge Base
 description: Entry point and index for the AMA Case Study 48 second brain, routing agents and people to the right evidence for each task
-ms.date: 2026-12-09
+ms.date: 2026-12-10
 ms.topic: overview
 ---
 
@@ -20,6 +20,38 @@ Topic hubs work like the Maps of Content used in personal knowledge
 management: short pages that point to clusters of related material.
 
 ## How to Use This Knowledge Base
+
+Apply the [summary-first retention policy](./method/tracking-retention-policy.md)
+(owner decision, 10 December): retain only useful findings, decisions,
+constraints and unresolved risks that help future work. Prefer updating an
+existing synthesis; add nothing when there is no new context. Working RPI
+records, reviews, logs and intermediate attempts stay in ignored tracking or
+their approved artifact store, not new per-run reports folders.
+
+The owner-approved [demo-only quick-fix exception](../../src/README.md#demo-only-quick-fix-exception)
+(10 December) allows an explicit, per-deployment waiver or deferral of the full
+local RPI gate and receipt for a synthetic demo quick fix. Targeted checks,
+retained approval and risk evidence, post-deployment smoke checks and rollback
+remain required. This is not a production exception or standing permission to
+deploy; independent review and applicable hosted CI remain separate gates.
+
+The [10 December priority latency deployment evidence](./research/reports/2026-12-10/priority-suggestion-latency/deployment-live.json)
+records the named demo-only rollout. Successful authenticated AI requests took
+42.002 s and [29.452 s through the public employee URL](./research/reports/2026-12-10/priority-suggestion-latency/live-timing-public-confirmation.json),
+against 78.62 to 88.04 s baseline requests. The
+[exact trace comparison](./research/reports/2026-12-10/priority-suggestion-latency/live-traces.json)
+includes the new preparation and publication spans and an intervening privacy
+validation fallback. Owner manual review remains required before Git push.
+
+The [priority fallback correction](./research/reports/2026-12-10/priority-fallback-reliability/validation.json)
+reproduces a citation-field metadata collision and records the local correction,
+actual-value/privacy regressions and explicit validation limits. The candidate
+also rechecks stored workflow comparison text when the reader's role changes.
+The [owner-approved deployment](./research/reports/2026-12-10/priority-fallback-demo-deploy/deployment.json)
+now runs that correction as `priority-fb-78d71f8fb223`, Healthy at 100 percent.
+The authenticated smoke verified the new diagnostic field but still fell back
+on explanation screening (`withheld_value` / `reason`). The deployed correction
+does not establish that all intermittent fallbacks are resolved. Git is unpushed.
 
 The 4 December owner-approved disclosure cleanup removes personal SME routing
 from the discovery brief and September research's public derivative, replaces
@@ -52,9 +84,9 @@ The owner also retired the existing `.copilot-tracking/` tree after confirming
 a separate private backup. The [consolidation log](./log.md#2026-12-04-retire--tracking-working-tree-and-consolidate-project-knowledge)
 summarizes its research, requirements, delivery, assurance and presentation
 workstreams without replacing original evidence or regrading older outcomes.
-[Project Memory](./memory.md#tracking-and-evidence-2026-12-04) records the chosen
-working convention: ignored scratch, with publication-critical originals
-preserved under [reports](./research/reports/). The
+[Project Memory](./memory.md#tracking-and-evidence-2026-12-04) records the
+4 December convention, superseded for new work by the summary-first policy
+above. Historical originals remain under [reports](./research/reports/). The
 [retention policy](./method/tracking-retention-policy.md#2026-12-04-whole-folder-retirement)
 and [validation record](./research/reports/2026-12-04/tracking-retirement/validation.json)
 give private recovery and validation limits. Maintained citations now point to

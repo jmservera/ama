@@ -67,7 +67,7 @@ def norm(s):
     return " ".join(str(s).split()).casefold()
 
 
-def source_labels(c, reason_ok=False):
+def source_labels(c: dict[str, Any], reason_ok: bool = False) -> list[str]:
     """Every citable fact of a case, as display labels."""
     export_fields.prompt_case(c)
     r, h = c["resident"], c["home"]
@@ -161,6 +161,24 @@ def resolve(label, sources):
     if cid is None:
         return False
     return norm(rest) in {norm(x) for x in sources[cid]}
+
+
+def priority_citation_content(citation: str, sources: list[str]) -> str:
+    """Screen values, not fixed field metadata, only for currently resolving labels."""
+    label = norm(citation)
+    field, separator, value = label.partition(":")
+    if (
+        separator
+        and field in (
+            "stage", "days in stage", "waiting on", "owner", "resident decision",
+            "preferred contact", "address", "home type", "epc band", "built",
+            "measures", "funding", "funding route", "open safety issues",
+            "safety issue", "extra support", "unavailable", "document",
+        )
+        and label in {norm(source) for source in sources}
+    ):
+        return value.strip()
+    return citation
 
 
 def expand_marker(marker, sources):

@@ -1,0 +1,17 @@
+SQL trailing results not drained exc=AttributeError
+SQL cursor not closed exc=AttributeError
+SQL trailing results not drained exc=AttributeError
+SQL cursor not closed exc=AttributeError
+{"timestamp":"2026-12-10T14:30:28.895141+00:00","severity_text":"WARNING","severity_number":13,"body":"Invalid trace context ignored.","attributes":{},"resource":{}}
+{"timestamp":"2026-12-10T14:30:28.895296+00:00","severity_text":"WARNING","severity_number":13,"body":"Invalid trace context ignored.","attributes":{},"resource":{}}
+{"timestamp":"2026-12-10T14:30:28.895375+00:00","severity_text":"WARNING","severity_number":13,"body":"Invalid trace context ignored.","attributes":{},"resource":{}}
+{"timestamp":"2026-12-10T14:30:28.895458+00:00","severity_text":"WARNING","severity_number":13,"body":"Invalid trace context ignored.","attributes":{},"resource":{}}
+{"timestamp":"2026-12-10T14:30:28.899863+00:00","severity_text":"INFO","severity_number":9,"body":"agent-call skill=funding-draft qhash=859346d297926792 chars=55 sources=0 groups=none tables=none rows=0 calls=0 outcome=fallback reason=template-fallback","attributes":{},"resource":{"service.name":"test","service.version":"test"},"trace_id":"000c49dfc1a5bdff0934255e19249b3d","span_id":"767a9be7fc6a65ef"}
+{"timestamp":"2026-12-10T14:30:28.921721+00:00","severity_text":"INFO","severity_number":9,"body":"agent-call skill=assessment-preparation qhash=16fe5335b7855c48 chars=81 sources=2 groups=case_notes tables=cases rows=1 calls=0 outcome=withheld reason=unsupported-number","attributes":{},"resource":{}}
+{"timestamp":"2026-12-10T14:30:28.922202+00:00","severity_text":"INFO","severity_number":9,"body":"agent-call skill=assessment-preparation qhash=16fe5335b7855c48 chars=81 sources=2 groups=case_notes tables=cases_notes rows=7 calls=1 outcome=withheld reason=unsupported-number","attributes":{},"resource":{}}
+{"timestamp":"2026-12-10T14:30:28.922509+00:00","severity_text":"INFO","severity_number":9,"body":"agent-call skill=general qhash=8e35c2cd3bf6641b chars=1 sources=0 groups=none tables=none rows=0 calls=0 outcome=unknown reason=none","attributes":{},"resource":{}}
+{"timestamp":"2026-12-10T14:30:28.923388+00:00","severity_text":"INFO","severity_number":9,"body":"agent-call skill=briefing qhash=e5c6246b17e3f27c chars=30 sources=0 groups=none tables=none rows=0 calls=0 outcome=fallback reason=template-fallback","attributes":{},"resource":{"service.name":"test","service.version":"test"},"trace_id":"bee844b90cd04707e526f9deb550f35a","span_id":"77d17937211ddc7a"}
+----------------------------------------------------------------------
+Ran 256 tests in 13.967s
+
+OK (skipped=67)

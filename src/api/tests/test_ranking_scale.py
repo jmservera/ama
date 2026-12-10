@@ -5,6 +5,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
@@ -199,6 +200,15 @@ class SmallApiTests(ApiBase):
         rec = self.post("/api/ai/priority", {"n": 3})[1]
         with self.assertRaises(PermissionError):
             self.store.resolve_priority(self.store.staff["pam@example.test"], rec["id"], "accept")
+
+    def test_compact_review_response_and_invalid_mode(self):
+        rec = self.post("/api/ai/priority", {"n": 3, "mode": "workflow-only"})[1]
+        path = f"/api/ai/priority/{rec['id']}/reject"
+        self.assertEqual(self.post(path, {"reason": "SYN review", "response": "unknown"})[0], 400)
+        with patch.object(self.store, "_rec_view", side_effect=AssertionError("Must not render")):
+            code, ack = self.post(path, {"reason": "SYN review", "response": "acknowledgement"})
+        self.assertEqual((code, ack), (200, dict(id=rec["id"], status="Rejected", recorded=True)))
+        self.assertTrue(self.store.verify_audit())
 
     def test_paging_arguments(self):
         code, d = self.get("/api/cases?view=all&limit=7&offset=5")

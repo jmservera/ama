@@ -1,0 +1,100 @@
+{
+  "task": "priority-fallback-reliability",
+  "date": "2026-12-10",
+  "scope": "Local priority citation validation and response projection correction",
+  "base_commit": "a98fb372fe440919948b35d4851c3bf1004e6532",
+  "classification": {
+    "tier_for_ordinary_publication": "full",
+    "basis": "Privacy-sensitive screening behavior; this is targeted development validation, not a full receipt",
+    "full_gate_run": false,
+    "hosted_ci_observed_for_candidate": false,
+    "new_independent_review_run": false,
+    "deployed": false,
+    "pushed": false,
+    "committed": false
+  },
+  "finding": {
+    "observed_live_sample": "Three of six recent priority invocations failed validation; latest inspected recommendation recorded withheld_value with zero dropped citations",
+    "proven_reproduction": "An unrelated contact note matching a fixed citation field name caused an otherwise resolving answer to fail withheld_value",
+    "historical_matched_phrase": null,
+    "limitation": "The reproduction does not establish that every historical fallback has this cause",
+    "correction": "Screen the value of a currently resolving static citation; retain full screening for reasons, unknown or data-derived labels",
+    "coupled_discovery": "Fresh role projection hid the displayed adjustment citation but previously retained it in workflow_items; both lists now use the same fresh screening",
+    "diagnostic": "validation_failure_part is reason or citation only when validation_failure is withheld_value; otherwise null",
+    "unchanged": [
+      "Raw AI output screening",
+      "Case scopes and source resolution",
+      "Ranking and human approval",
+      "AI consumption and Assistants.event shapes"
+    ]
+  },
+  "validation": [
+    {
+      "check": "Before-correction priority validation regressions",
+      "tool_execution": "109",
+      "result": "expected failures",
+      "details": "Nine tests: metadata collision failed; helper and diagnostic absent; role-refresh found raw workflow comparison citation"
+    },
+    {
+      "check": "Initial expanded local test invocation",
+      "tool_execution": "110",
+      "result": "failed harness",
+      "details": "Incorrect persistence fixture path and nonexistent test_ranking_policy selector; corrected without relaxing assertions"
+    },
+    {
+      "check": "Initial changed-file format and type checks",
+      "tool_executions": ["111", "113"],
+      "result": "failed then corrected",
+      "details": "Formatter requested one test expression reflow; two test typing errors were fixed by annotating the existing source-label API. Final checks retain only the unchanged baseline mypy error"
+    },
+    {
+      "check": "First container invocation",
+      "tool_execution": "118",
+      "result": "failed harness",
+      "details": "Three existing source-inspection tests lacked their API source mount; added read-only API source mount"
+    },
+    {
+      "check": "Focused tests in deployed Python 3.12 runtime with candidate source",
+      "tool_execution": "119",
+      "result": "passed with explicit opt-in skips",
+      "runtime_image": "sha256:2444af0746772bf8784e620da663a3d61f9829a39b054878b6dc3ad388421dac",
+      "network": "none",
+      "filesystem": "read-only candidate source mounts; ephemeral /tmp",
+      "runner": "python -m unittest -q",
+      "modules": [
+        "test_priority_validation_failure",
+        "test_priority_order",
+        "test_data_protection",
+        "test_withheld_overfire_2736",
+        "test_ranking_tiebreak_audit",
+        "test_telemetry",
+        "test_agent_diagnostics"
+      ],
+      "discovered": 256,
+      "passed": 189,
+      "skipped": 67,
+      "skip_reason": "opt-in owned loopback SQL Server; ZF_RESIDENT_MSSQL not enabled",
+      "duration_seconds": 14.739,
+      "reported_warnings": "Existing SQL fake-cursor cleanup and deliberate invalid trace context warnings"
+    },
+    {
+      "check": "Changed core Python Ruff, changed-test format and git diff --check",
+      "tool_execution": "117",
+      "result": "passed"
+    },
+    {
+      "check": "Bare python3 -m mypy from src/core",
+      "tool_execution": "116",
+      "result": "failed unchanged baseline",
+      "checked_files": 459,
+      "new_errors": 0,
+      "baseline": "synthetic/device_provision.py:127 unused-ignore"
+    },
+    {
+      "check": "Prose detector",
+      "result": "unavailable",
+      "details": "CLAUDE_PLUGIN_ROOT unset and no installed sloptrim/scripts/detect.py found; no dependencies installed"
+    }
+  ],
+  "next_action": "Owner reviews and tests the local uncommitted candidate; no new deployment or Git push is authorized by this record"
+}

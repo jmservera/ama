@@ -1,0 +1,54 @@
+{
+  "task": "priority-suggestion-latency",
+  "scope": "synthetic demo only",
+  "approval": {
+    "candidate": "a98fb372fe440919948b35d4851c3bf1004e6532",
+    "target": "ama/ca-cutover-test-demo-api",
+    "reason": "Reduce priority suggestion latency and expose the uninstrumented preparation and publication work.",
+    "owner_direction": "Go ahead and do it like you always did",
+    "registry_window": "Temporarily enable exports and public access with one operator IPv4 rule and default Deny, publish the reviewed image, then restore the captured settings.",
+    "git_push": "Not authorized until the owner manually verifies functionality and improvement."
+  },
+  "validation": {
+    "classification": "demo-only owner override; full local gate not run",
+    "targeted_tests": "99 passed",
+    "ruff": "passed",
+    "whitespace": "passed",
+    "mypy": "Only the unchanged baseline unused-ignore error in synthetic/device_provision.py:127 remained.",
+    "independent_review": "Pass; no significant issues in the four candidate files.",
+    "hosted_ci": "Not run for this unpublished local commit.",
+    "deferred_validation_owner": "Repository owner and delivery agent",
+    "follow_up_checkpoint": "Owner manual review before any Git push; apply ordinary publication checks before PR delivery."
+  },
+  "review": {
+    "reviewer": "Independent code-review agent 39e307b4-c617-44a0-98c4-16988d0ff6d2",
+    "source_base": "84c4dc83601b27882c171edae82ecabb842baefe",
+    "files": [
+      "src/core/README.md",
+      "src/core/src/zava_forward/core/store.py",
+      "src/core/src/zava_forward/core/telemetry.py",
+      "src/core/tests/test_priority_validation_failure.py"
+    ],
+    "verdict": "Pass",
+    "residual_limits": [
+      "The tests check separate screening phases but do not inject a newly withheld value mid-call.",
+      "Live SQL persistence and model latency were not exercised by the local fixture."
+    ]
+  },
+  "rollback": {
+    "revision": "ca-cutover-test-demo-api--0000387",
+    "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:3ae8bc50fd15a6518a5bb60da27d4ad92b7feeec0483bd2917d517a5875e967b",
+    "condition": "Health or changed-behavior checks fail; do not overwrite a concurrent owner's rollout."
+  },
+  "registry_before": {
+    "public": "Disabled",
+    "default": "Deny",
+    "exports": "disabled",
+    "ip_rules": []
+  },
+  "remaining_risks": [
+    "Small synthetic handler measurements do not establish live improvement.",
+    "The publish window temporarily enables export and public endpoint controls but keeps single-IP allowlisting and default deny.",
+    "The full local gate and hosted CI do not cover this demo-only deployment."
+  ]
+}

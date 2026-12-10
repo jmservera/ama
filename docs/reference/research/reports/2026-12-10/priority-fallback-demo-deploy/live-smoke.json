@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-12-10T14:36:50.688714+00:00",
+  "scope": "Synthetic demo; counts and finite status fields only",
+  "review_actions": "none",
+  "authenticated_me_status": 200,
+  "priority_http_status": 200,
+  "priority_seconds": 56.316,
+  "source": "template",
+  "validated": false,
+  "validation_failure": "withheld_value",
+  "validation_failure_part": "reason",
+  "changed_contract_present": true,
+  "item_count": 5,
+  "cited_item_count": 5,
+  "outcome": "passed authenticated changed-contract smoke",
+  "finished_utc": "2026-12-10T14:37:54.695041+00:00"
+}

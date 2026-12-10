@@ -13,13 +13,13 @@ by the owner, or every remaining issue is merged or blocked on a human (see
 Liveness and stop decision). Coordinate and verify; do not implement issue work in the
 coordinator's own session.
 
-The RPI loop is mandatory for every issue, with no exception for small,
-documentation-only or follow-up issues. An issue is not delivered until its PR
-carries byte-preserved originals of the loop's research, plan, changes and review
-artifacts under `docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/`,
-with source-to-copy SHA-256 identities. `.copilot-tracking/` is ignored local
-scratch. Follow the [tracking retention policy](../../docs/reference/method/tracking-retention-policy.md)
-for promotion and recovery. Never merge a PR that lacks its original evidence.
+The RPI loop is mandatory for every issue, including small, documentation-only
+and follow-up issues. Keep its original working records in ignored
+`.copilot-tracking/` or the approved artifact store, available for required
+review and approval. Follow the summary-first
+[tracking retention policy](../../docs/reference/method/tracking-retention-policy.md):
+do not require reports copies or committed working artifacts as a delivery gate.
+The loop and its validation must still actually run.
 
 ## Owner delegation
 
@@ -648,7 +648,7 @@ exact-head review, required hosted CI, failure handling and human approvals.
 No failing or missing check within the selected tier can be waived by using
 the other tier or by a green result elsewhere.
 
-For the full tier, commit implementation and original dated RPI evidence,
+For the full tier, complete the RPI Review and commit implementation,
 then run `python3 tools/rpi-checks.py --all --base <current-origin-main-sha>
 --out <new-external-directory>`. The runner's reviewed base remains current
 `origin/main`, including for a stacked child: its receipt covers the whole
@@ -872,14 +872,14 @@ remains subject to the tracking retention policy.
    receipt evidence as well. Never overwrite adverse receipts or fabricate
    check contexts. Each loop keeps its
    own `.copilot-tracking/` per worktree; do not share tracking state between
-   worktrees. The RPI artifacts are part of the delivery: promote byte-preserved
-   originals to the task's `docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/`
-   directory, retain source-to-copy hashes, and commit them on the issue branch
-   for publication in the same PR. Do not force-add ignored scratch.
+   worktrees. Keep original RPI artifacts and adverse results in that working
+   evidence, available to the coordinator. Promote a concise finding only
+   when it meets the retention policy; do not create a reports folder or
+   commit working artifacts merely because the issue is delivered.
    Never commit secrets or unrelated tracking files from
    other work. Set the issue to In progress on the
    board when the loop starts and to In review when its PR opens. Track each session's tmux name, log
-   and required outputs: a frozen clean commit, original RPI artifacts and
+   and required outputs: a frozen clean commit, accessible original RPI artifacts and
    selected-tier validation evidence, plus a verified external full receipt
    when full tier applies.
    A session that fails to start, exits without them or hangs is retried once
@@ -1002,14 +1002,14 @@ remains subject to the tracking retention policy.
    base (including a verifying full receipt when full tier applies),
    the independent assessment is current, the latest review verdict is
    Pass for that exact head with no open blocking finding, the PR links its issue, it touches no
-   human blocker, and the RPI evidence check below passes. RPI evidence check:
-   `gh pr diff {n} --name-only` lists, for this issue, at least one file under
-   each of the task's `docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/`
-   subdirectories `research/`, `plans/`, `changes/` and `reviews/`; the promoted
-   files match their original source hashes, the review
-   artifact records a verdict against the acceptance criteria, and the session
-   log shows the loop ran. A failed check blocks the merge even when CI is
-   green. When `allow_auto_merge` is true, run
+   human blocker, and the RPI evidence check below passes. Inspect the issue's
+   original research, plan, changes and review in its ignored working records
+   or approved artifact store; verify source identity, a review verdict against
+   acceptance criteria and session evidence that the loop ran. Record relevant
+   checks, outcomes and remaining limits in the PR description. Do not require
+   knowledge-base files or committed artifact copies in the PR diff. Missing
+   actual evidence still blocks merge even when CI is green.
+   When `allow_auto_merge` is true, run
    `gh pr merge {n} --auto --squash`; otherwise wait for green checks and run
    `gh pr merge {n} --squash --delete-branch`. Green hosted checks and
    `MERGEABLE` never satisfy missing selected-tier evidence (see Liveness and

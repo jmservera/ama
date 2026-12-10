@@ -1,0 +1,42 @@
+{
+  "task_id": "priority-fallback-reliability",
+  "task_slug": "priority-fallback-reliability",
+  "session_name": "Priority suggestion latency",
+  "parent_task": {
+    "task_id": "priority-suggestion-latency",
+    "task_slug": "priority-suggestion-latency",
+    "state_path": ".copilot-tracking/rpi-sessions/2026-12-10/priority-suggestion-latency/priority-suggestion-latency-state.json"
+  },
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Follow-up",
+  "status": "completed",
+  "session_status": "stopped",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-10/priority-fallback-reliability-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-10/priority-fallback-reliability-plan.md",
+    "critique": null,
+    "changes": ".copilot-tracking/changes/2026-12-10/priority-fallback-reliability-changes.md",
+    "review": null
+  },
+  "documents": {
+    "research": [".copilot-tracking/research/2026-12-10/priority-fallback-reliability-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-10/priority-fallback-reliability-plan.md"], "critique": [], "changes": [".copilot-tracking/changes/2026-12-10/priority-fallback-reliability-changes.md"], "review": []
+  },
+  "confirmed_decisions": [
+    {"decision": "Automatic session scope", "status": "current", "evidence": "Owner requested investigation and correction of intermittent priority rules fallback. Local core implementation, regression tests and directly related documentation/evidence only; preserve privacy, actual AI provenance, ranking, model gates and human approval. No Git push before manual check. New deployment not assumed."},
+    {"decision": "Automatic progression boundary", "status": "through-review", "evidence": "Inherited automatic participation; owner explicitly requested investigation and fixing."},
+    {"decision": "Research decision participation", "status": "agent-owned", "evidence": "Inherited automatic default."},
+    {"decision": "Planning decision participation", "status": "agent-owned", "evidence": "Inherited automatic default."},
+    {"decision": "Review decision participation", "status": "agent-owned", "evidence": "Inherited automatic default."},
+    {"decision": "Follow-up decision participation", "status": "agent-owned", "evidence": "Inherited automatic default."},
+    {"decision": "Planning critique", "status": "skip", "evidence": "Follow-up task default; original critique preserved in parent."},
+    {"decision": "Review step", "status": "skip", "evidence": "Follow-up task default; local focused assessment may inform implementation without a second session Review."},
+    {"decision": "Subagent use", "status": "none", "evidence": "Single continuous validation trace; direct investigation and focused tests suffice."},
+    {"decision": "Git branch", "status": "reuse", "evidence": "fix/priority-suggestion-latency remains local and unpublished, no PR. Coherent priority workstream. Preserve unrelated dirty documentation and policy edits; do not move, stage or commit them."},
+    {"decision": "Local acceptance", "status": "satisfied", "evidence": "P03 complete. The false rejection now passes; actual reason/citation values, unknown/dynamic metadata and fresh role visibility are covered. 189 tests passed, 67 owned-loopback MSSQL opt-in tests skipped; lint/format pass. Mypy retains only its previously reproduced unchanged baseline error. Validation record: docs/reference/research/reports/2026-12-10/priority-fallback-reliability/validation.json. Child changes validated but not independently reviewed. No source commit, full gate, hosted CI, Git push or deployment."}
+  ],
+  "blockers": [],
+  "next_action": {"phase": "Follow-up", "action": "Local scope complete. Owner can inspect and test the uncommitted candidate; no Git push or new deployment before authorization. Child changes validated but not independently reviewed."},
+  "prioritized_follow_ups": []
+}

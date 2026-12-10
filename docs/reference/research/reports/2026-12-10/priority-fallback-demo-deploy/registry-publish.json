@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-10T14:32:27.345912+00:00",
+  "before": {
+    "default": "Deny",
+    "exports": "disabled",
+    "ips": [],
+    "public": "Disabled"
+  },
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api:demo-fallback-78d71f8fb223",
+  "approval": "Owner-approved same-demo single-IP registry window",
+  "restored": true,
+  "digest": "sha256:50289a31669277839172209afa414c9a9f49b25818bdbeb173159d87eb7d1996",
+  "after": {
+    "default": "Deny",
+    "exports": "disabled",
+    "ips": [],
+    "public": "Disabled"
+  },
+  "restoration_errors": [],
+  "finished_utc": "2026-12-10T14:32:57.886084+00:00"
+}

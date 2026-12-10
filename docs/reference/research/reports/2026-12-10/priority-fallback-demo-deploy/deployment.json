@@ -1,0 +1,55 @@
+{
+  "started_utc": "2026-12-10T14:35:51.914058+00:00",
+  "classification": "demo-only owner override; full local gate not run",
+  "before_revision": "ca-cutover-test-demo-api--priority-a98fb372f-v2",
+  "before_image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:2444af0746772bf8784e620da663a3d61f9829a39b054878b6dc3ad388421dac",
+  "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:50289a31669277839172209afa414c9a9f49b25818bdbeb173159d87eb7d1996",
+  "revision": "ca-cutover-test-demo-api--priority-fb-78d71f8fb223",
+  "template_invariant_before": "df69eeec7c948646106a51bebebc5261eab7342f519f8bdc76b5823ec66c1357",
+  "prior_attempts": [
+    {
+      "started_utc": "2026-12-10T14:34:01.989663+00:00",
+      "classification": "demo-only owner override; full local gate not run",
+      "before_revision": "ca-cutover-test-demo-api--priority-a98fb372f-v2",
+      "before_image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:2444af0746772bf8784e620da663a3d61f9829a39b054878b6dc3ad388421dac",
+      "image": "crcutovertestrzsrg.azurecr.io/zava-forward-api@sha256:50289a31669277839172209afa414c9a9f49b25818bdbeb173159d87eb7d1996",
+      "revision": "ca-cutover-test-demo-api--priority-fallback-78d71f8fb223",
+      "template_invariant_before": "df69eeec7c948646106a51bebebc5261eab7342f519f8bdc76b5823ec66c1357",
+      "outcome": "CLI rejected before resource change",
+      "error_code": "ContainerAppInvalidRevisionName",
+      "detail": "Combined app/revision name exceeded Azure's 54-character limit; two CLI attempts, no revision created"
+    }
+  ],
+  "health": {
+    "healthState": "Healthy",
+    "runningState": "Running",
+    "provisioningState": "Provisioned",
+    "trafficWeight": 100
+  },
+  "template_invariant_after": "df69eeec7c948646106a51bebebc5261eab7342f519f8bdc76b5823ec66c1357",
+  "smoke": {
+    "/healthz": 200,
+    "/livez": 401,
+    "/api/me": 401
+  },
+  "outcome": "healthy; authenticated changed contract verified; explanation-screening fallback remains observed",
+  "finished_utc": "2026-12-10T14:36:47.463982+00:00",
+  "authenticated_smoke": {
+    "started_utc": "2026-12-10T14:36:50.688714+00:00",
+    "scope": "Synthetic demo; counts and finite status fields only",
+    "review_actions": "none",
+    "authenticated_me_status": 200,
+    "priority_http_status": 200,
+    "priority_seconds": 56.316,
+    "source": "template",
+    "validated": false,
+    "validation_failure": "withheld_value",
+    "validation_failure_part": "reason",
+    "changed_contract_present": true,
+    "item_count": 5,
+    "cited_item_count": 5,
+    "outcome": "passed authenticated changed-contract smoke",
+    "finished_utc": "2026-12-10T14:37:54.695041+00:00"
+  },
+  "source_provenance_note": "Uncommitted snapshot; API commit parser reports unknown. Exact image digest and four-file hashes bind the source."
+}

@@ -1,0 +1,13 @@
+{
+  "revision": "ca-cutover-test-demo-api--priority-a98fb372f-v2",
+  "source_commit": "a98fb372fe440919948b35d4851c3bf1004e6532",
+  "started_utc": "2026-12-10T12:25:28.551358+00:00",
+  "base_url": "https://ca-cutover-test-demo-api.happyriver-ace49996.uksouth.azurecontainerapps.io",
+  "authenticated_status": 200,
+  "authenticated_livez": 200,
+  "elapsed_seconds": 0.051,
+  "http_status": 403,
+  "trace_id": "cb612b20bf654c6a82394cb75e950f52",
+  "error": "RuntimeError",
+  "finished_utc": "2026-12-10T12:25:47.783445+00:00"
+}

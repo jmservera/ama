@@ -35,6 +35,7 @@ from . import (
     ranking_publication,
     stock,
     taskqueues,
+    telemetry,
     tokenomics,
 )
 from .finance import FinanceMixin
@@ -2248,6 +2249,7 @@ class Store(
     REC_LABEL = "AI suggestion, not approved"
     REC_ACTIONS = {"accept": "Accepted", "edit": "Edited", "reject": "Rejected"}
 
+    @projection.visibility_text_memo()
     def _rec_view(self, rec, user=None):
         from .resident_decisions import priority_challenge_state, challenge_references_visible
 
@@ -2256,6 +2258,8 @@ class Store(
             challenge["challenge_ids"] = []
         ranks = self._ranking()
         reason_ok = True if user is None else projection.can_see_reason(user)
+        out_of_scope = projection.out_of_scope_values(self, user)
+        screening = {}
 
         def _visible_cid(cid):
             c = self.cases.get(cid)
@@ -2267,6 +2271,30 @@ class Store(
                 return projection.own_case(user, c)
             return user.get("role") in projection.STAFF_ROLES
 
+        def screened_text(cid, reason, cites):
+            if cid not in screening:
+                withheld = (
+                    frozenset()
+                    if user is None
+                    else projection.withheld_scope_values(self, user, [cid], out_of_scope)
+                )
+                screening[cid] = (withheld, ai_tasks.source_labels(self.cases[cid], reason_ok))
+            withheld, labels = screening[cid]
+            safe_cites = [
+                ct
+                for ct in (cites or [])
+                if (reason_ok or not str(ct).strip().casefold().startswith("support reason:"))
+                and not projection.contains_withheld_value(
+                    ai_tasks.priority_citation_content(ct, labels), withheld
+                )
+            ]
+            safe_reason = (
+                projection.NOTE_HELD
+                if projection.contains_withheld_value(reason, withheld)
+                else reason
+            )
+            return dict(reason=safe_reason, cites=safe_cites)
+
         def row(cid, reason=None, cites=None):
             c = self.cases[cid]
             r = dict(
@@ -2277,24 +2305,7 @@ class Store(
                 rank=ranks[cid]["rank"] if cid in ranks else None,
             )
             if reason is not None:
-                withheld = (
-                    frozenset()
-                    if user is None
-                    else projection.withheld_scope_values(self, user, [cid])
-                )
-                safe_cites = [
-                    ct
-                    for ct in (cites or [])
-                    if (reason_ok or not str(ct).strip().casefold().startswith("support reason:"))
-                    and not projection.contains_withheld_value(ct, withheld)
-                ]
-                safe_reason = (
-                    projection.NOTE_HELD
-                    if projection.contains_withheld_value(reason, withheld)
-                    else reason
-                )
-                r["reason"] = safe_reason
-                r["cites"] = safe_cites
+                r.update(screened_text(cid, reason, cites))
                 r["reason_origin"] = origin
             return r
 
@@ -2309,10 +2320,17 @@ class Store(
             frozenset()
             if user is None
             else projection.withheld_scope_values(
-                self, user, rec.get("case_ids") or [i["case_id"] for i in rec.get("items", [])]
+                self, user, rec.get("case_ids") or [i["case_id"] for i in rec.get("items", [])],
+                out_of_scope,
             )
         )
         base = dict(rec)
+        if rec.get("workflow_items") is not None:
+            base["workflow_items"] = [
+                dict(i, **screened_text(i["case_id"], i["reason"], i.get("cites")))
+                for i in rec["workflow_items"]
+                if _visible_cid(i["case_id"])
+            ]
         if user is not None:
             if not reason_ok and base.get("reason"):
                 base["reason"] = projection.NOTE_HELD
@@ -2377,7 +2395,7 @@ class Store(
 
     def ai_priority(self, user, n=5, mode=None):
         n = max(1, min(10, int(n)))
-        with self.lock:
+        with telemetry.stage("priority.prepare"), projection.visibility_text_memo(), self.lock:
             ranks = self._ranking()
             mine = sorted(
                 (
@@ -2399,12 +2417,15 @@ class Store(
             hazard_ids = [c["id"] for c in cand if any(not h["released"] for h in c["hazards"])]
             tmpl_items = self._heuristic_priority(cand, n, ok)
             policy_version = ranking.CURRENT["version"]
-            withheld_by_cid = {
-                c["id"]: projection.withheld_scope_values(self, user, [c["id"]]) for c in cand
-            }
-            all_withheld = (
-                frozenset().union(*withheld_by_cid.values()) if withheld_by_cid else frozenset()
-            )
+            with telemetry.stage("priority.prepare.visibility"):
+                out_of_scope = projection.out_of_scope_values(self, user)
+                withheld_by_cid = {
+                    c["id"]: projection.withheld_scope_values(self, user, [c["id"]], out_of_scope)
+                    for c in cand
+                }
+                all_withheld = (
+                    frozenset().union(*withheld_by_cid.values()) if withheld_by_cid else frozenset()
+                )
         tmpl = json.dumps(tmpl_items)
         sysmsg, prompt = ai_prompts.render("priority", n=n, facts=facts)
 
@@ -2420,15 +2441,22 @@ class Store(
                 return False
             for i in items:
                 cw = withheld_by_cid.get(i["case_id"], all_withheld)
-                if projection.contains_withheld_value(i.get("reason"), cw) or any(
-                    projection.contains_withheld_value(ct, cw) for ct in i.get("cites", [])
+                if projection.contains_withheld_value(i.get("reason"), cw):
+                    failure.update(code="withheld_value", part="reason")
+                    return False
+                if any(
+                    projection.contains_withheld_value(
+                        ai_tasks.priority_citation_content(ct, sources[i["case_id"]]), cw
+                    )
+                    for ct in i.get("cites", [])
                 ):
-                    failure["code"] = "withheld_value"
+                    failure.update(code="withheld_value", part="citation")
                     return False
             return True
 
-        self.audit(user["email"], "ai_run_start", "-", f"priority_recommendation n={n}")
-        epoch0 = self.continuity_epoch()
+        with telemetry.stage("priority.preflight"):
+            self.audit(user["email"], "ai_run_start", "-", f"priority_recommendation n={n}")
+            epoch0 = self.continuity_epoch()
         r = self.ai.run(
             "priority", sysmsg, prompt + ai_tasks.priority_cite_instruction(sources), tmpl, True, check=valid, off=ai_tasks.workflow_only(mode)
         )
@@ -2468,6 +2496,9 @@ class Store(
                 model=r["model"],
                 validated=r["validated"],
                 validation_failure=validation_failure,
+                validation_failure_part=(
+                    failure.get("part") if validation_failure == "withheld_value" else None
+                ),
                 n=n,
                 items=items,
                 deterministic=det,
@@ -2525,9 +2556,11 @@ class Store(
                         overlap=len({i["case_id"] for i in tmpl_items} & set(det)),
                     )
                     self.save()
-            return self._rec_view(rec, user)
+            with telemetry.stage("priority.publish.view"):
+                return self._rec_view(rec, user)
 
-        return self.continuity_publish("priority", epoch0, r["source"], publish)
+        with telemetry.stage("priority.publish"):
+            return self.continuity_publish("priority", epoch0, r["source"], publish)
 
     def _heuristic_priority(self, cand, n, ok=False):
         """Template used when no model is available: a different, simpler view from the ranking policy."""
@@ -2580,13 +2613,20 @@ class Store(
                 return None
             return self._rec_view(mine[-1], user)
 
-    def resolve_priority(self, user, rec_id, action, reason="", items=None):
+    def resolve_priority(
+        self, user, rec_id, action, reason="", items=None, *, acknowledge_only=False
+    ):
         if action not in self.REC_ACTIONS:
             raise ValueError("Choose accept, edit or reject.")
         reason = (reason or "").strip()[:300]
         if action in ("edit", "reject") and not reason:
             raise ValueError("Say why.")
         from .resident_decisions import priority_review, mark_priority_committed, _actor
+
+        def result(record):
+            if acknowledge_only:
+                return dict(id=record["id"], status=record["status"], recorded=True)
+            return self._rec_view(record, user)
 
         with self.lock:
             _actor(self, user)
@@ -2607,7 +2647,7 @@ class Store(
             if rec["status"] != "Proposed":
                 repaired = self._repair_ai_review(rec, action, self.REC_ACTIONS[action])
                 if repaired is not None:
-                    return self._rec_view(repaired, user)
+                    return result(repaired)
                 raise ValueError("This suggestion has already been answered.")
             if action != "reject" and rec["source"] == "ai":
                 if not self.ai_epoch_current(rec) or self.continuity_suspension("priority"):
@@ -2670,7 +2710,7 @@ class Store(
                 mark_priority_committed(self)
                 if metered:
                     self.ai.consumption.review(rec_id, disposition, intent=intent)
-                return self._rec_view(rec, user)
+                return result(rec)
 
     def _repair_ai_review(self, rec, action, status):
         """Repair only financial attribution confirmed by the persisted human disposition."""

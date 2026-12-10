@@ -600,6 +600,7 @@ const restoreBoundFields = () => {};
 const show = (...nodes) => app.replaceChildren(...nodes.flat().filter(n => n && n.nodeType));
 document.querySelectorAll = () => [];
 let pathCalls = [], failure, finish, caseLoads = 0, deferProcurement = false, oldReads = [];
+let badAck = false;
 const caseView = async () => {caseLoads++;};
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const recommendation = {id: "SYN", status: "Proposed", items: [], deterministic: []};
@@ -611,10 +612,10 @@ const api = async (path, body) => {
     if (deferProcurement) return new Promise(resolve => oldReads.push(resolve));
     return {items: [], total: 0, offset: 0, limit: 20};
   }
-  pathCalls.push(path);
+  pathCalls.push({path, body});
   await new Promise(resolve => {finish = resolve;});
   if (failure) throw failure;
-  return {};
+  return {id: badAck ? "SYN-wrong" : recommendation.id, status: "Rejected", recorded: true};
 };
 """
             + "function priorityPanel"
@@ -624,9 +625,12 @@ const api = async (path, body) => {
             + r"""
 (async () => {
   for (const family of ["priority", "invoke", "procurement"]) {
-    for (const outcome of ["committed", "uncertain", "refusal", "transport"]) {
+    for (const outcome of ["committed", "uncertain", "refusal", "transport",
+      ...(family === "priority" ? ["success", "bad-ack"] : [])]) {
       pathCalls = []; oldReads = [];
-      failure = outcome === "transport" ? new TypeError("Connection lost")
+      badAck = outcome === "bad-ack";
+      failure = ["success", "bad-ack"].includes(outcome) ? null
+        : outcome === "transport" ? new TypeError("Connection lost")
         : Object.assign(new Error("Synthetic outcome"), {status: 409,
           ...(outcome === "refusal" ? {} : {outcome})});
       app.children = [];
@@ -657,7 +661,17 @@ const api = async (path, body) => {
       const sending = button.events.click(); await tick();
       await button.events.click();
       assert.equal(pathCalls.length, 1, family + " pending");
+      if (family === "priority") {
+        assert.equal(pathCalls[0].body.response, "acknowledgement");
+        assert.match(app.textContent, /Recording your draft review/);
+      }
       finish(); await sending;
+      if (outcome === "success") {
+        assert.match(app.textContent, /Rejected as a draft. Recorded in the audit log/);
+        assert.doesNotMatch(app.textContent, /Recording your draft review/);
+        assert.equal(app.querySelector("#pri-why"), undefined);
+        continue;
+      }
       const blocked = outcome !== "refusal";
       const currentButton = family === "priority"
         ? app.querySelectorAll("button").find(b => b.textContent === "Reject") : button;

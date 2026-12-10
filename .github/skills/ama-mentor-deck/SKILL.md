@@ -31,7 +31,7 @@ The deck is built with the hve-core `powerpoint` skill. Load that skill for the 
 10. Record the run:
     * Write `changes/build-validate-iteration-N.md` with the delta, edits, review decisions, validation results and hash.
     * Update `research/primary-research.md` for the storyline and any new evidence.
-    * Preserve required original authoring and review records under `docs/reference/research/reports/`, following the retention policy; do not force-add ignored working files.
+    * Keep authoring, review and validation working records in ignored scratch. Apply the [summary-first retention policy](../../../docs/reference/method/tracking-retention-policy.md) before adding shared findings; a deck run alone does not justify a reports folder or copied artifacts.
     * Update the deck row in `docs/reference/README.md`.
     * Append a dated entry to `docs/reference/log.md`, and flag any contradiction the run found rather than silently resolving it.
 11. Do not commit unless the owner asks. Report the delta covered, the slides changed, the accepted and rejected review findings, the validation results, the delivery path and anything left open.

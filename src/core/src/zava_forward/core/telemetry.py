@@ -49,6 +49,11 @@ StageName = Literal[
     "listing.views.sensors",
     "listing.views.visibility",
     "listing.views.guard",
+    "priority.prepare",
+    "priority.prepare.visibility",
+    "priority.preflight",
+    "priority.publish",
+    "priority.publish.view",
 ]
 _STAGES = frozenset(get_args(StageName))
 CAPABILITIES = frozenset(

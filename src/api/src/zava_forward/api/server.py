@@ -3419,11 +3419,21 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                     from zava_forward.core.resident_decisions import ResidentCommittedError
                     from zava_forward.core.sqlstore import CommittedReloadError
 
+                    response_mode = body.get("response")
+                    if response_mode not in (None, "acknowledgement"):
+                        raise ValueError(
+                            "Choose acknowledgement or omit response for full details."
+                        )
                     try:
                         return self._json(
                             200,
                             s.resolve_priority(
-                                u, parts[3], parts[4], body.get("reason", ""), body.get("items")
+                                u,
+                                parts[3],
+                                parts[4],
+                                body.get("reason", ""),
+                                body.get("items"),
+                                acknowledge_only=response_mode == "acknowledgement",
                             ),
                         )
                     except (ResidentCommittedError, CommittedReloadError) as error:

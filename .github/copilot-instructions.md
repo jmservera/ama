@@ -36,8 +36,8 @@ Zava Forward demonstrator, infrastructure and supporting tools.
 * `docs/presentations/` holds the final, validated presentation decks. Deck
   working files (content YAML, research, validation images and change logs)
   use ignored scratch under `.copilot-tracking/ppt/{YYYY-MM-DD}/{deck-name}/`.
-  Preserve required original authoring/review records under `docs/reference/research/reports/`
-  before publication, following the tracking retention policy below. After a deck
+  Keep authoring/review working records in ignored scratch, following the
+  summary-first tracking retention policy below. After a deck
   passes validation, copy the generated PPTX from its `slide-deck/` folder to
   `docs/presentations/{deck-name}.pptx` as the delivery copy, replacing the
   previous version of the same deck, and list it in the index. Use the
@@ -114,7 +114,17 @@ unobserved hosted workflow is not a successful check: state what ran and what
 did not, and keep any local-only coverage as a direct local check. The
 [guide](../src/README.md#hosted-ci-versus-local-gate-coverage-issue-1294)
 holds the coverage comparison and examples.
-For the complete gate: commit the implementation and dated original RPI evidence, then run
+
+Owner exception (2026-12-10): apply the
+[demo-only quick-fix exception](../src/README.md#demo-only-quick-fix-exception)
+when the owner explicitly approves it for a named fix and synthetic demo
+target. For that deployment only, it takes precedence over the full local
+gate, verified full receipt and full-gate-only prerequisite publication blocks
+below. Follow its approval, targeted-check, evidence, smoke and rollback
+requirements. It grants no standing deployment authority and no production
+exception; other review, hosted CI, security and human approval gates remain.
+
+For the complete gate: finish the RPI Review, commit the implementation, then run
 `python3 tools/rpi-checks.py --all --base <reviewed-main-sha>
 --out <new-external-directory>`. Keep the final receipt external and verify it
 with `--verify-receipt <receipt.json> --base <current-origin-main-sha>` immediately
@@ -129,12 +139,12 @@ skip token, fabricated status or protection change.
 For generated-output storage and any cleanup, follow the
 [tracking retention policy](../docs/reference/method/tracking-retention-policy.md).
 `.copilot-tracking/` is ignored scratch, not the published evidence store.
-Preserve publication-critical original RPI records under
-`docs/reference/research/reports/{YYYY-MM-DD}/{task}/rpi/` before committing,
-including adverse findings and source-to-copy hashes; summaries do not replace them.
-It requires explicit archive/restore-backed selection and preserves original
-RPI evidence and all publication/review gates above; it grants no automatic
-historical deletion authority.
+Keep working RPI records, reviews, logs, receipts, snapshots and intermediate
+attempts there or in their approved external artifact store. Do not copy or
+commit them into `docs/reference/research/reports/` as a routine delivery step.
+Promote only useful summaries and important future context under the policy's
+admission rule. This changes storage, not validation or approval requirements;
+it grants no authority to delete or move existing records.
 
 ## Web Development Guidance
 
@@ -241,8 +251,14 @@ of being rediscovered.
 * Integrate new findings into the existing synthesis or project document.
   Create a new page only when no existing page can hold the topic, and follow
   the placement rules in the index.
-* File durable answers, comparisons and findings back into the knowledge base
-  with their evidence rather than leaving them in chat history.
+* Retain a concise summary only when a verified finding, decision, constraint
+  or unresolved risk will help future work. Prefer the existing synthesis;
+  add nothing when there is no useful new context.
+* Keep execution history in ignored tracking, not the knowledge base. A task,
+  RPI loop, review, PR, deployment or deck run does not by itself justify a
+  reports folder or copied artifacts. Retain a named evidence file elsewhere
+  only for a specific owner request or explicit external requirement; follow
+  the tracking retention policy, not a blanket "preserve all evidence" rule.
 * When a knowledge base file is added, moved, retired or materially changed,
   update the index and append an entry to `docs/reference/log.md`. Never
   rewrite earlier log entries.

@@ -21,11 +21,12 @@ need see a "held" marker in place of staff-written notes and contact outcomes.
 import os
 import re
 import unicodedata
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from contextlib import contextmanager
 from contextvars import ContextVar
 from copy import deepcopy
-from typing import Any
+from functools import lru_cache
+from typing import Any, NamedTuple
 
 from . import taskqueues
 from .doc_controls import is_available_case_document
@@ -329,12 +330,49 @@ _ISO_DATE_RE = re.compile(
 )
 
 
+class _VisibilityTextMemo(NamedTuple):
+    normalized: dict[str, str]
+    skip_ai_path: Callable[[tuple[str, ...]], bool]
+    sensitive_path: Callable[[tuple[str, ...]], bool]
+    generic_reference: Callable[[str], bool]
+
+
+_VISIBILITY_TEXT_MEMO: ContextVar[_VisibilityTextMemo | None] = ContextVar(
+    "visibility_text_memo", default=None
+)
+
+
+@contextmanager
+def visibility_text_memo() -> Iterator[None]:
+    """Reuse pure text and static metadata analysis within one privacy-check phase."""
+    memo = _VisibilityTextMemo(
+        {},
+        lru_cache(maxsize=None)(_skip_ai_generated_path),
+        lru_cache(maxsize=None)(_is_high_sensitivity_path),
+        lru_cache(maxsize=None)(_is_generic_reference_phrase),
+    )
+    token = _VISIBILITY_TEXT_MEMO.set(memo)
+    try:
+        yield
+    finally:
+        _VISIBILITY_TEXT_MEMO.reset(token)
+
+
 def normalize_visibility_text(value: Any) -> str:
     if value is None:
         return ""
-    raw = unicodedata.normalize("NFKC", str(value))
+    source = str(value)
+    memo = _VISIBILITY_TEXT_MEMO.get()
+    if memo is not None:
+        cached = memo.normalized.get(source)
+        if cached is not None:
+            return cached
+    raw = unicodedata.normalize("NFKC", source)
     cleaned = "".join(ch for ch in raw if unicodedata.category(ch) != "Cf")
-    return " ".join(cleaned.split()).casefold()
+    normalized = " ".join(cleaned.split()).casefold()
+    if memo is not None:
+        memo.normalized[source] = normalized
+    return normalized
 
 
 _BENIGN_VISIBILITY_TOKENS = frozenset(
@@ -400,25 +438,30 @@ def _collect_case_strings(
     skip_ai_fields: bool = True,
     path: tuple[str, ...] = (),
 ) -> list[tuple[tuple[str, ...], str]]:
-    if skip_ai_fields and _skip_ai_generated_path(path):
-        return []
-    if isinstance(obj, str):
-        return [(path, obj)]
-    if isinstance(obj, Mapping):
-        out: list[tuple[tuple[str, ...], str]] = []
-        for k, v in obj.items():
-            out.extend(
-                _collect_case_strings(v, skip_ai_fields=skip_ai_fields, path=path + (str(k),))
-            )
-        return out
-    if isinstance(obj, list | tuple):
-        out = []
-        for item in obj:
-            out.extend(
-                _collect_case_strings(item, skip_ai_fields=skip_ai_fields, path=path + ("*",))
-            )
-        return out
-    return []
+    memo = _VISIBILITY_TEXT_MEMO.get()
+    skip_path = memo.skip_ai_path if memo is not None else _skip_ai_generated_path
+    out: list[tuple[tuple[str, ...], str]] = []
+    _collect_case_strings_into(obj, path, out, skip_path if skip_ai_fields else None)
+    return out
+
+
+def _collect_case_strings_into(
+    node: Any,
+    path: tuple[str, ...],
+    out: list[tuple[tuple[str, ...], str]],
+    skip_path: Callable[[tuple[str, ...]], bool] | None,
+) -> None:
+    if skip_path is not None and skip_path(path):
+        return
+    if isinstance(node, str):
+        out.append((path, node))
+    elif isinstance(node, Mapping):
+        for key, value in node.items():
+            _collect_case_strings_into(value, path + (str(key),), out, skip_path)
+    elif isinstance(node, list | tuple):
+        child_path = path + ("*",)
+        for value in node:
+            _collect_case_strings_into(value, child_path, out, skip_path)
 
 
 def _is_high_sensitivity_path(path: tuple[str, ...]) -> bool:
@@ -537,6 +580,9 @@ def withheld_case_values(
     """Return normalized case strings present in raw_detail that are absent from projected_detail."""
     if raw_detail is None:
         return ()
+    memo = _VISIBILITY_TEXT_MEMO.get()
+    sensitive_path = memo.sensitive_path if memo is not None else _is_high_sensitivity_path
+    generic_reference = memo.generic_reference if memo is not None else _is_generic_reference_phrase
     raw_items = _collect_case_strings(raw_detail, skip_ai_fields=True)
     visible_items = (
         _collect_case_strings(projected_detail, skip_ai_fields=True)
@@ -556,10 +602,10 @@ def withheld_case_values(
             or _is_one_word_upload_reason(nv, path)
             or _is_provenance_label(nv, path)
             or _is_closed_workflow_label(nv, path)
-            or _is_generic_reference_phrase(nv)
+            or generic_reference(nv)
         ):
             continue
-        high_sens = _is_high_sensitivity_path(path)
+        high_sens = sensitive_path(path)
         min_len = 3 if high_sens else 5
         if len(nv) < min_len or (nv.isdigit() and len(nv) < 5):
             continue
@@ -629,6 +675,9 @@ def _out_of_scope_values(store: Any, user: Mapping[str, Any] | None) -> dict[str
     many scopes computes them once and passes them as `out_of_scope`."""
     if user is None:
         return {}
+    memo = _VISIBILITY_TEXT_MEMO.get()
+    sensitive_path = memo.sensitive_path if memo is not None else _is_high_sensitivity_path
+    generic_reference = memo.generic_reference if memo is not None else _is_generic_reference_phrase
     user_dict = dict(user)
     contractor = is_contractor(user_dict)
     cases_map: Mapping[str, Any] = getattr(store, "cases", {}) or {}
@@ -638,7 +687,7 @@ def _out_of_scope_values(store: Any, user: Mapping[str, Any] | None) -> dict[str
             continue
         values: set[str] = set()
         for path, val in _collect_case_strings(other_case, skip_ai_fields=True):
-            if not (_is_high_sensitivity_path(path) or (contractor and path == ("resident", "name"))):
+            if not (sensitive_path(path) or (contractor and path == ("resident", "name"))):
                 continue
             nv = normalize_visibility_text(val)
             if (
@@ -649,7 +698,7 @@ def _out_of_scope_values(store: Any, user: Mapping[str, Any] | None) -> dict[str
                 or _is_one_word_upload_reason(nv, path)
                 or _is_provenance_label(nv, path)
                 or _is_closed_workflow_label(nv, path)
-                or _is_generic_reference_phrase(nv)
+                or generic_reference(nv)
             ):
                 continue
             if not contractor and re.match(r"^zf-\d+$", nv):
