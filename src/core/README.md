@@ -63,6 +63,20 @@ fresh role-scoped checks, with reuse limited to that one render.
 `validation_failure_part` of `reason` or `citation`; other failures leave it null.
 These fields describe rejected output without storing the rejected phrase.
 
+Preparation and response rendering each use a fresh, phase-local memo for
+Unicode text normalization and static path/reference-phrase analysis. The
+string collector preserves traversal order without allocating intermediate
+lists at every nested node. Permission decisions, case projections and
+withheld sets are still recalculated; no privacy snapshot crosses the model call.
+
+Priority review requests can send `"response": "acknowledgement"` to return
+only `id`, `status` and `recorded: true`, after the existing decision, audit and
+financial-attribution writes complete. Omitting it retains the full response.
+The employee panel submits asynchronously, announces progress immediately and
+then replaces the reviewed proposal with its confirmation. It does not rebuild
+the proposal or start another expensive read. Failed or uncertain writes keep
+the existing check-history path; no review write is fire-and-forget.
+
 ## Staff reference grounding
 
 The API injects `ReferenceGrounding(law)` into the five specialists and Employee

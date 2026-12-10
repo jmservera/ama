@@ -3,6 +3,7 @@
 import copy
 import json
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,68 @@ class PriorityValidationFailure(unittest.TestCase):
         path.write_text(json.dumps(data))
         self.user = data["staff"][0]
         self.store: Any = Store(str(path))  # type: ignore[no-untyped-call]
+
+    def test_normalization_memo_is_exact_and_phase_local(self) -> None:
+        values = [None, "", "  Ａ\u200bＢＣ\tStraße  ", "İ", "a  b", 42]
+        expected = [projection.normalize_visibility_text(value) for value in values]
+        original = unicodedata.normalize
+        with patch.object(unicodedata, "normalize", wraps=original) as normalize:
+            with projection.visibility_text_memo():
+                for _ in range(3):
+                    self.assertEqual(
+                        [projection.normalize_visibility_text(value) for value in values], expected
+                    )
+                self.assertEqual(normalize.call_count, len(values) - 1)
+            projection.normalize_visibility_text(values[2])
+            self.assertEqual(normalize.call_count, len(values))
+
+    def test_normalization_memo_restores_outer_context_after_failure(self) -> None:
+        original = unicodedata.normalize
+        with patch.object(unicodedata, "normalize", wraps=original) as normalize:
+            with projection.visibility_text_memo():
+                projection.normalize_visibility_text("SYN")
+                with self.assertRaisesRegex(RuntimeError, "SYN failure"):
+                    with projection.visibility_text_memo():
+                        projection.normalize_visibility_text("SYN")
+                        raise RuntimeError("SYN failure")
+                projection.normalize_visibility_text("SYN")
+                self.assertEqual(normalize.call_count, 2)
+            projection.normalize_visibility_text("SYN")
+            self.assertEqual(normalize.call_count, 3)
+
+    def test_metadata_memo_reuses_analysis_without_caching_mutable_case_values(self) -> None:
+        raw: dict[str, Any] = {
+            "notes": ["SYN private alpha"] * 100,
+            "funding": {"draft": "SYN generated text"},
+            "documents": [{"summary": "SYN generated summary", "title": "SYN visible title"}],
+        }
+        expected = projection._collect_case_strings(raw)
+        with (
+            patch.object(
+                projection, "_skip_ai_generated_path", wraps=projection._skip_ai_generated_path
+            ) as skip,
+            patch.object(
+                projection, "_is_high_sensitivity_path", wraps=projection._is_high_sensitivity_path
+            ) as sensitive,
+            patch.object(
+                projection,
+                "_is_generic_reference_phrase",
+                wraps=projection._is_generic_reference_phrase,
+            ) as reference,
+        ):
+            with projection.visibility_text_memo():
+                for _ in range(3):
+                    self.assertEqual(projection._collect_case_strings(raw), expected)
+                    self.assertIn("syn private alpha", projection.withheld_case_values(raw, {}))
+                self.assertLess(skip.call_count, 20)
+                self.assertLess(sensitive.call_count, 5)
+                self.assertLess(reference.call_count, 5)
+                raw["notes"].append("SYN private beta")
+                self.assertIn("syn private beta", projection.withheld_case_values(raw, {}))
+            before = skip.call_count
+            with projection.visibility_text_memo():
+                projection._collect_case_strings(raw)
+            self.assertGreater(skip.call_count, before)
 
     def run_with(self, text: str | None) -> dict[str, Any]:
         def fake_run(

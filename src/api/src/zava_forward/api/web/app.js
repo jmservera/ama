@@ -832,15 +832,32 @@ function priorityPanel() {
       if (rec.status === "Proposed") {
         const why = h("input", { id: "pri-why", type: "text", placeholder: "Reason (needed to edit or reject)", maxlength: 300 });
         const keep = rec.items.map((i) => h("input", { type: "checkbox", checked: true, "aria-label": `Keep ${i.resident}` }));
+        const reviewStatus = h("p", { role: "status", "aria-live": "polite" });
         const act = (action) => async () => {
           if (pending || checkHistory) return;
           const items = rec.items.filter((_, n) => keep[n].checked).map((i) => ({ case_id: i.case_id, reason: i.reason }));
           pending = true;
           const buttons = [...box.querySelectorAll("button")].map(button => ({ button, disabled: button.disabled }));
           buttons.forEach(({ button }) => { button.disabled = true; });
-          try { paint(await api(`/api/ai/priority/${rec.id}/${action}`, { reason: why.value, items })); }
+          reviewStatus.textContent = "Recording your draft review. You can keep using your case list.";
+          try {
+            const ack = await api(`/api/ai/priority/${rec.id}/${action}`, {
+              reason: why.value, items, response: "acknowledgement",
+            });
+            const expected = { accept: "Accepted", edit: "Edited", reject: "Rejected" }[action];
+            if (ack.id !== rec.id || ack.status !== expected || ack.recorded !== true) {
+              checkHistory = true;
+              throw new Error("The confirmation could not be checked. Reload the workspace and check priority review history.");
+            }
+            paint(null);
+            const confirmed = h("p", { role: "status", "aria-live": "polite", tabindex: "-1" },
+              `${ack.status} as a draft. Recorded in the audit log. This is not an approval, consent or safety decision.`);
+            box.append(confirmed);
+            if (box.isConnected) confirmed.focus();
+          }
           catch (e) {
-            checkHistory = mutationNeedsHistory(e);
+            checkHistory ||= mutationNeedsHistory(e);
+            reviewStatus.textContent = "";
             if (!checkHistory) buttons.forEach(({ button, disabled }) => { button.disabled = disabled; });
             box.append(h("p", { role: "status" }, checkHistory
               ? `Reload the workspace and check priority review history before another action. ${e.message}` : e.message));
@@ -848,6 +865,7 @@ function priorityPanel() {
         };
         kids.push(h("div", { class: "row" }, h("label", { for: "pri-why" }, "Your reason"), why),
           h("div", { class: "row" }, h("span", { class: "muted" }, "To edit, untick cases to drop:"), rec.items.map((i, n) => h("label", {}, keep[n], ` ${i.resident}`))),
+          reviewStatus,
           h("div", { class: "row" }, h("button", { disabled: checkHistory || rec.actionable === false, onclick: act("accept") }, "Accept"), h("button", { class: "alt", disabled: checkHistory || rec.actionable === false, onclick: act("edit") }, "Edit"),
             h("button", { class: "alt", disabled: checkHistory, onclick: act("reject") }, "Reject")));
       } else {

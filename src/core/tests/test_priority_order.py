@@ -70,6 +70,37 @@ class PriorityFixture(unittest.TestCase):
 
 
 class JsonPriorityOrder(PriorityFixture):
+    def test_compact_review_persists_without_rendering_private_details(self) -> None:
+        for action, status in (("accept", "Accepted"), ("edit", "Edited"), ("reject", "Rejected")):
+            with self.subTest(action=action):
+                rec = self.store.ai_priority(self.sam, mode="workflow-only")
+                cases = copy.deepcopy(self.store.cases)
+                with patch.object(
+                    self.store, "_rec_view", side_effect=AssertionError("Must not render")
+                ):
+                    ack = self.store.resolve_priority(
+                        self.sam,
+                        rec["id"],
+                        action,
+                        "SYN review",
+                        rec["items"][:1],
+                        acknowledge_only=True,
+                    )
+                self.assertEqual(ack, dict(id=rec["id"], status=status, recorded=True))
+                reopened = self.open_store()
+                saved = next(r for r in reopened.data["recommendations"] if r["id"] == rec["id"])
+                self.assertEqual(saved["status"], status)
+                self.assertEqual(reopened.cases, cases)
+                self.assertTrue(reopened.verify_audit())
+
+    def test_compact_review_does_not_acknowledge_failed_save(self) -> None:
+        rec = self.store.ai_priority(self.sam, mode="workflow-only")
+        with patch.object(self.store, "save", side_effect=RuntimeError("SYN failed save")):
+            with self.assertRaisesRegex(RuntimeError, "SYN failed save"):
+                self.store.resolve_priority(self.sam, rec["id"], "accept", acknowledge_only=True)
+        saved = next(r for r in self.open_store().data["recommendations"] if r["id"] == rec["id"])
+        self.assertEqual(saved["status"], "Proposed")
+
     def test_batch_in_one_save_keeps_creation_order_despite_id_order(self) -> None:
         for rid in ("zzz000000001", "mmm000000002", "aaa000000003"):
             self.add(self.store, rid, self.sam)

@@ -2249,6 +2249,7 @@ class Store(
     REC_LABEL = "AI suggestion, not approved"
     REC_ACTIONS = {"accept": "Accepted", "edit": "Edited", "reject": "Rejected"}
 
+    @projection.visibility_text_memo()
     def _rec_view(self, rec, user=None):
         from .resident_decisions import priority_challenge_state, challenge_references_visible
 
@@ -2394,7 +2395,7 @@ class Store(
 
     def ai_priority(self, user, n=5, mode=None):
         n = max(1, min(10, int(n)))
-        with telemetry.stage("priority.prepare"), self.lock:
+        with telemetry.stage("priority.prepare"), projection.visibility_text_memo(), self.lock:
             ranks = self._ranking()
             mine = sorted(
                 (
@@ -2612,13 +2613,20 @@ class Store(
                 return None
             return self._rec_view(mine[-1], user)
 
-    def resolve_priority(self, user, rec_id, action, reason="", items=None):
+    def resolve_priority(
+        self, user, rec_id, action, reason="", items=None, *, acknowledge_only=False
+    ):
         if action not in self.REC_ACTIONS:
             raise ValueError("Choose accept, edit or reject.")
         reason = (reason or "").strip()[:300]
         if action in ("edit", "reject") and not reason:
             raise ValueError("Say why.")
         from .resident_decisions import priority_review, mark_priority_committed, _actor
+
+        def result(record):
+            if acknowledge_only:
+                return dict(id=record["id"], status=record["status"], recorded=True)
+            return self._rec_view(record, user)
 
         with self.lock:
             _actor(self, user)
@@ -2639,7 +2647,7 @@ class Store(
             if rec["status"] != "Proposed":
                 repaired = self._repair_ai_review(rec, action, self.REC_ACTIONS[action])
                 if repaired is not None:
-                    return self._rec_view(repaired, user)
+                    return result(repaired)
                 raise ValueError("This suggestion has already been answered.")
             if action != "reject" and rec["source"] == "ai":
                 if not self.ai_epoch_current(rec) or self.continuity_suspension("priority"):
@@ -2702,7 +2710,7 @@ class Store(
                 mark_priority_committed(self)
                 if metered:
                     self.ai.consumption.review(rec_id, disposition, intent=intent)
-                return self._rec_view(rec, user)
+                return result(rec)
 
     def _repair_ai_review(self, rec, action, status):
         """Repair only financial attribution confirmed by the persisted human disposition."""
