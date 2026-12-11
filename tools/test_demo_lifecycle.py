@@ -2,6 +2,7 @@ import contextlib
 import copy
 import importlib.util
 import io
+import json
 import subprocess
 import unittest
 from pathlib import Path
@@ -68,7 +69,7 @@ class FakeAzure(demo.Azure):
         }
         self.complete_immediately = False
 
-    def call(self, *args, write=False):
+    def call(self, *args, write=False, retry_not_found=False):
         args = list(args)
         if write:
             self.writes.append(args)
@@ -429,6 +430,57 @@ class DemoLifecycleTests(unittest.TestCase):
             demo.Demo(self.azure).wait("SQL Online at S0", predicate)
         self.assertIn("2400s elapsed", out.getvalue())
         self.assertIn("1200s remaining", out.getvalue())
+
+    def test_sql_transition_retries_resource_not_found_without_replaying_update(self):
+        error = subprocess.CalledProcessError(
+            3, ["az"], stderr="ERROR: (ResourceNotFound) database was not found."
+        )
+        original = copy.deepcopy(self.azure.sql)
+        pending = dict(original, requested="S0")
+        ready = dict(pending, current="S0")
+        success = subprocess.CompletedProcess(["az"], 0, stdout=json.dumps(ready))
+        for existing in (False, True):
+            responses = [error, success]
+            if not existing:
+                responses = [
+                    subprocess.CompletedProcess(["az"], 0, stdout=json.dumps(original)),
+                    subprocess.CompletedProcess(["az"], 0, stdout=""),
+                    *responses,
+                ]
+            with (
+                self.subTest(existing=existing),
+                patch.object(demo.subprocess, "run", side_effect=responses) as run,
+                patch.object(demo.time, "sleep") as sleep,
+                contextlib.redirect_stderr(io.StringIO()) as err,
+            ):
+                lifecycle = demo.Demo(demo.Azure("pinned", True))
+                if existing:
+                    self.assertEqual(ready, lifecycle.settle_sql(pending))
+                else:
+                    lifecycle.scale_sql("S0")
+            commands = [call.args[0] for call in run.call_args_list]
+            self.assertEqual(
+                0 if existing else 1,
+                sum(command[1:4] == ["sql", "db", "update"] for command in commands),
+            )
+            sleep.assert_called_once_with(5)
+            self.assertIn("retry 1/4", err.getvalue())
+
+    def test_missing_sql_retries_only_with_transition_context_and_stays_bounded(self):
+        error = subprocess.CalledProcessError(
+            3, ["az"], stderr="ERROR: (ResourceNotFound) database was not found."
+        )
+        for transitioning in (False, True):
+            with (
+                self.subTest(transitioning=transitioning),
+                patch.object(demo.subprocess, "run", side_effect=error) as run,
+                patch.object(demo.time, "sleep") as sleep,
+                contextlib.redirect_stderr(io.StringIO()),
+                self.assertRaises(subprocess.CalledProcessError),
+            ):
+                demo.Demo(demo.Azure("pinned", True)).db(retry_not_found=transitioning)
+            self.assertEqual(5 if transitioning else 1, run.call_count)
+            self.assertEqual(4 if transitioning else 0, sleep.call_count)
 
     def test_start_skips_activation_when_scale_update_already_activated_revision(self):
         self.azure.fail = lambda a: a[:3] == ["containerapp", "revision", "activate"]

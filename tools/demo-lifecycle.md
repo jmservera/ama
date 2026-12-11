@@ -26,7 +26,9 @@ SQL changes can take several minutes. Increase the timeout if Azure needs longer
 Transient read failures, including ARM 503 responses that Azure CLI reports as
 HTML/JSON parsing errors, are retried up to four times with 5, 10, 20 and 40-second
 delays. Read commands have a two-minute limit per attempt; write commands have a
-30-minute limit and are not automatically repeated. Permanent errors still stop
+30-minute limit and are not automatically repeated. While polling a confirmed
+SQL tier change, a temporary `ResourceNotFound` also receives these bounded
+retries; an initial missing database fails immediately. Permanent errors still stop
 the operation. After an interrupted pause or start, repeat the same command:
 saved SQL capacity and parked job schedules are retained.
 Tag updates can take time to appear in Azure reads. The script waits for saved

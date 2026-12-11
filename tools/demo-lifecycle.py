@@ -42,7 +42,9 @@ class Azure:
         self.subscription = subscription
         self.apply = apply
 
-    def call(self, *args: str, write: bool = False) -> Any:
+    def call(
+        self, *args: str, write: bool = False, retry_not_found: bool = False
+    ) -> Any:
         command = [
             "az",
             *args,
@@ -67,8 +69,13 @@ class Azure:
                 )
                 break
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
-                transient = isinstance(exc, subprocess.TimeoutExpired) or bool(
-                    TRANSIENT_ERROR.search(str(exc.stderr or ""))
+                transient = (
+                    isinstance(exc, subprocess.TimeoutExpired)
+                    or bool(TRANSIENT_ERROR.search(str(exc.stderr or "")))
+                    or (
+                        retry_not_found
+                        and "(ResourceNotFound)" in str(exc.stderr or "")
+                    )
                 )
                 if write or not transient or attempt == 4:
                     raise
@@ -88,7 +95,7 @@ class Demo:
         self.az = azure
         self.timeout = timeout
 
-    def db(self) -> dict[str, Any]:
+    def db(self, *, retry_not_found: bool = False) -> dict[str, Any]:
         return self.az.call(
             "sql",
             "db",
@@ -103,6 +110,7 @@ class Demo:
             "{id:id,tags:tags,sku:sku,status:status,maxSizeBytes:maxSizeBytes,"
             "elasticPoolId:elasticPoolId,current:currentServiceObjectiveName,"
             "requested:requestedServiceObjectiveName}",
+            retry_not_found=retry_not_found,
         )
 
     def app(self, name: str) -> dict[str, Any]:
@@ -223,7 +231,7 @@ class Demo:
 
         def settled() -> bool:
             nonlocal db
-            db = self.db()
+            db = self.db(retry_not_found=True)
             return db["status"] == "Online" and db["requested"] == db["current"]
 
         self.wait(
@@ -313,7 +321,8 @@ class Demo:
 
     def scale_sql(self, objective: str) -> None:
         db = self.settle_sql(self.db())
-        if db["current"] != objective:
+        changing = db["current"] != objective
+        if changing:
             self.az.call(
                 "sql",
                 "db",
@@ -331,7 +340,7 @@ class Demo:
             )
 
         def ready() -> bool:
-            db = self.db()
+            db = self.db(retry_not_found=changing)
             return (
                 db["current"] == db["requested"] == objective
                 and db["status"] == "Online"
