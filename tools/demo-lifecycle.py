@@ -10,7 +10,7 @@ import shlex
 import subprocess
 import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from functools import partial
 from typing import Any
 
@@ -245,6 +245,59 @@ class Demo:
         apps = {name: self.app(name) for name in (API, RESIDENT, AGENTS)}
         jobs = {name: self.job(name) for name in JOBS}
         return db, apps, jobs
+
+    def status(self) -> None:
+        db, apps, jobs = self.snapshot()
+        capacity = db["sku"].get("capacity")
+        dtus = f", {capacity} DTUs" if capacity is not None else ""
+        print(f"\nSQL: {SERVER}/{DATABASE}")
+        print(f"  Current: {db['current']}{dtus} ({db['status']})")
+        if db["requested"] != db["current"]:
+            print(f"  Changing to: {db['requested']}")
+        saved = (db.get("tags") or {}).get(SQL_TAG)
+        print(f"  Restore on start: {saved or db['current']}")
+
+        print("\nContainer apps:")
+        rows = []
+        for name, app in apps.items():
+            revisions = self.revisions(name)
+            active = [r for r in revisions if r["active"]]
+            replicas = sum(r["replicas"] or 0 for r in revisions)
+            health = ", ".join(sorted({r["health"] or "Unknown" for r in active}))
+            state = health if active else ("Draining" if replicas else "Paused")
+            scale = app["scale"]
+            rows.append(
+                (
+                    name,
+                    state,
+                    str(replicas),
+                    f"{scale['minReplicas']}/{scale['maxReplicas']}",
+                )
+            )
+        print_table(("App", "State", "Replicas", "Min/max"), rows)
+
+        print("\nIoT jobs:")
+        rows = []
+        for name, job in jobs.items():
+            parked = job["cron"] == NEVER
+            saved_cron = (job.get("tags") or {}).get(CRON_TAG)
+            schedule = (
+                (saved_cron.replace("_", " ") if saved_cron else "Missing restore tag")
+                if parked
+                else job["cron"]
+            )
+            rows.append(
+                (
+                    name,
+                    "Paused" if parked else "Scheduled",
+                    str(len(self.running(name))),
+                    schedule,
+                )
+            )
+        print_table(
+            ("Job", "Schedule state", "Running", "Cron (restored on start if paused)"),
+            rows,
+        )
 
     def preflight(self) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         db, apps, jobs = self.snapshot()
@@ -513,6 +566,20 @@ class Demo:
         return False
 
 
+def print_table(headers: tuple[str, ...], rows: Sequence[tuple[str, ...]]) -> None:
+    widths = [
+        max(len(row[index]) for row in [headers, *rows])
+        for index in range(len(headers))
+    ]
+    for row in [headers, *rows]:
+        print(
+            "  "
+            + "  ".join(
+                value.ljust(width) for value, width in zip(row, widths)
+            ).rstrip()
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("status", "pause", "start"))
@@ -550,12 +617,7 @@ def main(argv: list[str] | None = None) -> int:
         demo = Demo(azure, args.timeout)
         print(f"Subscription: {subscription}; resource group: {GROUP}")
         if args.action == "status":
-            db, apps, jobs = demo.snapshot()
-            print(json.dumps({"sql": db, "apps": apps, "jobs": jobs}, indent=2))
-            for name in apps:
-                print(name, json.dumps(demo.revisions(name)))
-            for name in jobs:
-                print(name, "running executions:", json.dumps(demo.running(name)))
+            demo.status()
             return 0
         db, apps, jobs = demo.preflight()
         print(json.dumps({"sql": db, "apps": apps, "jobs": jobs}, indent=2))

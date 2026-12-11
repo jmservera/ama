@@ -17,6 +17,9 @@ python3 tools/demo-lifecycle.py start
 python3 tools/demo-lifecycle.py start --apply
 ```
 
+`status` prints SQL capacity and its restore target, app state and replica counts,
+and IoT job schedules and running execution counts. It does not change resources.
+
 Without `--apply`, pause and start only read Azure and print the planned commands.
 Use `--subscription <id>` to select a subscription explicitly. `--timeout 3600`
 sets each convergence wait (one hour by default). Existing SQL tier changes finish

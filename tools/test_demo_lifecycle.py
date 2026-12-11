@@ -319,6 +319,33 @@ class DemoLifecycleTests(unittest.TestCase):
                 )
             self.assertIn("ready rollout", err.getvalue())
 
+    def test_status_summarizes_paused_resources_without_json_or_writes(self):
+        self.pause()
+        self.azure.sql["sku"]["capacity"] = 10
+        self.azure.writes.clear()
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.demo.status()
+        text = out.getvalue()
+        self.assertIn("Current: S0, 10 DTUs (Online)", text)
+        self.assertIn("Restore on start: S3", text)
+        self.assertIn("Paused", text)
+        self.assertIn("*/7 * * * *", text)
+        self.assertIn("Replicas", text)
+        self.assertNotIn("{", text)
+        self.assertEqual([], self.azure.writes)
+
+    def test_status_exposes_transitions_draining_and_running_jobs(self):
+        self.azure.sql["requested"] = "S0"
+        self.azure.revisions[demo.API][0].update(active=False, replicas=1)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.demo.status()
+        text = out.getvalue()
+        self.assertIn("Changing to: S0", text)
+        self.assertIn("Draining", text)
+        self.assertIn("Healthy", text)
+        self.assertIn("Scheduled", text)
+        self.assertEqual([], self.azure.writes)
+
     def test_azure_pins_subscription_and_propagates_cli_failure(self):
         azure = demo.Azure("pinned", True)
         error = subprocess.CalledProcessError(1, ["az"], stderr="denied")
