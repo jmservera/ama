@@ -18,8 +18,17 @@ python3 tools/demo-lifecycle.py start --apply
 ```
 
 Without `--apply`, pause and start only read Azure and print the planned commands.
-Use `--subscription <id>` to select a subscription explicitly. `--timeout 900`
-sets each convergence wait; each Azure CLI call also has a 30-minute limit.
+Use `--subscription <id>` to select a subscription explicitly. `--timeout 3600`
+sets each convergence wait (one hour by default). Existing SQL tier changes finish
+before the script continues; progress is printed every 30 seconds while waiting.
+SQL changes can take several minutes. Increase the timeout if Azure needs longer.
+
+Transient read failures, including ARM 503 responses that Azure CLI reports as
+HTML/JSON parsing errors, are retried up to four times with 5, 10, 20 and 40-second
+delays. Read commands have a two-minute limit per attempt; write commands have a
+30-minute limit and are not automatically repeated. Permanent errors still stop
+the operation. After an interrupted pause or start, repeat the same command:
+saved SQL capacity and parked job schedules are retained.
 
 | Resource | Pause | Start |
 | --- | --- | --- |
@@ -40,6 +49,9 @@ Deactivating revisions prevents HTTP and queue autoscalers from waking apps;
 setting only minimum replicas to zero would not. Apps cannot serve requests
 while paused. Start activates the current app configuration and can create a
 revision to set the required replica limits; it does not deploy an image.
+Scale updates can activate their new revision automatically. The script checks
+the current revision state and activates only when needed, so a partially
+completed start can be repeated.
 
 Original SQL capacity is stored remotely as `zf-demo-original-sql-objective`
 on the database, so it survives loss of this machine. Repeat pauses preserve it.

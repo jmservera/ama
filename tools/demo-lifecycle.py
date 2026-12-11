@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shlex
 import subprocess
 import sys
@@ -24,6 +25,12 @@ NEVER = "0 0 30 2 *"
 SQL_TAG = "zf-demo-original-sql-objective"
 CRON_TAG = "zf-paused-cron"
 OBJECTIVES = {"S0", "S1", "S2", "S3", "S4", "S6", "S7", "S9", "S12"}
+TRANSIENT_ERROR = re.compile(
+    r"\b(?:429|500|502|503|504)\b|service\s*unavailable|too\s*many\s*requests|"
+    r"bad gateway|gateway\s*timeout|connection (?:reset|aborted)|"
+    r"temporar(?:y|ily) (?:unavailable|failure)|read timed out",
+    re.IGNORECASE,
+)
 
 
 class LifecycleError(RuntimeError):
@@ -49,14 +56,35 @@ class Azure:
             print(("" if self.apply else "PREVIEW ") + shlex.join(command), flush=True)
             if not self.apply:
                 return None
-        result = subprocess.run(
-            command, check=True, capture_output=True, text=True, timeout=1800
-        )
+        for attempt in range(5):
+            try:
+                result = subprocess.run(
+                    command,
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    timeout=1800 if write else 120,
+                )
+                break
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+                transient = isinstance(exc, subprocess.TimeoutExpired) or bool(
+                    TRANSIENT_ERROR.search(str(exc.stderr or ""))
+                )
+                if write or not transient or attempt == 4:
+                    raise
+                delay = 5 * 2**attempt
+                print(
+                    f"Transient Azure read failure; retry {attempt + 1}/4 in {delay}s: "
+                    f"{shlex.join(command)}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                time.sleep(delay)
         return json.loads(result.stdout) if result.stdout.strip() else None
 
 
 class Demo:
-    def __init__(self, azure: Azure, timeout: int = 900) -> None:
+    def __init__(self, azure: Azure, timeout: int = 3600) -> None:
         self.az = azure
         self.timeout = timeout
 
@@ -166,13 +194,38 @@ class Demo:
         if not self.az.apply:
             print(f"PREVIEW wait for {description}")
             return
-        deadline = time.monotonic() + self.timeout
+        started = last_report = time.monotonic()
+        deadline = started + self.timeout
+        print(f"Waiting for {description} (up to {self.timeout}s)...", flush=True)
         while not predicate():
-            if time.monotonic() >= deadline:
+            now = time.monotonic()
+            if now >= deadline:
                 raise LifecycleError(
                     f"Timed out waiting for {description}; state tags retained."
                 )
+            if now - last_report >= 30:
+                print(
+                    f"Still waiting for {description}: {int(now - started)}s elapsed, "
+                    f"{int(deadline - now)}s remaining.",
+                    flush=True,
+                )
+                last_report = now
             time.sleep(5)
+
+    def settle_sql(self, db: dict[str, Any]) -> dict[str, Any]:
+        if db["status"] == "Online" and db["requested"] == db["current"]:
+            return db
+
+        def settled() -> bool:
+            nonlocal db
+            db = self.db()
+            return db["status"] == "Online" and db["requested"] == db["current"]
+
+        self.wait(
+            f"SQL existing tier change {db['current']} -> {db['requested']} to finish",
+            settled,
+        )
+        return db
 
     def snapshot(self) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         db = self.db()
@@ -192,9 +245,9 @@ class Demo:
                 "Expected standalone Standard DTU SQL with maximum size <=250 GiB."
             )
         if db["status"] != "Online" or db["requested"] != db["current"]:
-            raise LifecycleError(
-                "SQL is not Online or a tier change is already in progress."
-            )
+            self.settle_sql(db)
+            if self.az.apply:
+                db, apps, jobs = self.snapshot()
         saved = (db.get("tags") or {}).get(SQL_TAG)
         if saved is not None and saved not in OBJECTIVES:
             raise LifecycleError(
@@ -254,7 +307,8 @@ class Demo:
         )
 
     def scale_sql(self, objective: str) -> None:
-        if self.db()["current"] != objective:
+        db = self.settle_sql(self.db())
+        if db["current"] != objective:
             self.az.call(
                 "sql",
                 "db",
@@ -302,18 +356,21 @@ class Demo:
             revision = result if self.az.apply else f"<new-{name}-revision>"
         else:
             revision = expected["latest"]
-        self.az.call(
-            "containerapp",
-            "revision",
-            "activate",
-            "-g",
-            GROUP,
-            "-n",
-            name,
-            "--revision",
-            revision,
-            write=True,
-        )
+        if not any(
+            item["name"] == revision and item["active"] for item in self.revisions(name)
+        ):
+            self.az.call(
+                "containerapp",
+                "revision",
+                "activate",
+                "-g",
+                GROUP,
+                "-n",
+                name,
+                "--revision",
+                revision,
+                write=True,
+            )
 
         def ready() -> bool:
             app = self.app(name)
@@ -452,7 +509,10 @@ def main(argv: list[str] | None = None) -> int:
         "--subscription", help="Azure subscription ID (default: current az account)."
     )
     parser.add_argument(
-        "--timeout", type=int, default=900, help="Convergence timeout in seconds."
+        "--timeout",
+        type=int,
+        default=3600,
+        help="Convergence timeout in seconds (default: 3600; SQL scaling can be slow).",
     )
     args = parser.parse_args(argv)
     if args.timeout <= 0:

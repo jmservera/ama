@@ -171,7 +171,7 @@ class FakeAzure(demo.Azure):
 class DemoLifecycleTests(unittest.TestCase):
     def setUp(self):
         self.azure = FakeAzure()
-        self.demo = demo.Demo(self.azure)
+        self.demo = demo.Demo(self.azure, timeout=900)
         self.output = contextlib.redirect_stdout(io.StringIO())
         self.output.__enter__()
         self.addCleanup(self.output.__exit__, None, None, None)
@@ -262,7 +262,6 @@ class DemoLifecycleTests(unittest.TestCase):
             lambda a: a.sql.update(elasticPoolId="/pool"),
             lambda a: a.sql.update(maxSizeBytes=500 * 1024**3),
             lambda a: a.sql["sku"].update(tier="GeneralPurpose"),
-            lambda a: a.sql.update(requested="S1"),
             lambda a: a.sql["tags"].update({demo.SQL_TAG: "broken"}),
             lambda a: a.apps[demo.API].update(ready="old-revision"),
             lambda a: a.apps[demo.API].update(mode="Multiple"),
@@ -328,6 +327,130 @@ class DemoLifecycleTests(unittest.TestCase):
         ):
             azure.call("sql", "db", "show")
         self.assertIn("pinned", run.call_args.args[0])
+
+    def test_arm_html_503_read_is_retried_with_backoff(self):
+        error = subprocess.CalledProcessError(
+            1,
+            ["az"],
+            stderr="HTTPError: Service Unavailable(<html>AzureResourceManager</html>)\n"
+            "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes",
+        )
+        success = subprocess.CompletedProcess(["az"], 0, stdout='{"latest":"ready"}')
+        with (
+            patch.object(
+                demo.subprocess, "run", side_effect=[error, error, success]
+            ) as run,
+            patch.object(demo.time, "sleep") as sleep,
+            contextlib.redirect_stderr(io.StringIO()) as err,
+        ):
+            result = demo.Azure("pinned", True).call("containerapp", "show")
+        self.assertEqual({"latest": "ready"}, result)
+        self.assertEqual(3, run.call_count)
+        self.assertEqual([5, 10], [call.args[0] for call in sleep.call_args_list])
+        self.assertIn("retry 2/4", err.getvalue())
+
+    def test_read_retry_exhaustion_and_timeout_are_bounded(self):
+        for error in (
+            subprocess.CalledProcessError(1, ["az"], stderr="HTTP 503"),
+            subprocess.TimeoutExpired(["az"], 120),
+        ):
+            with (
+                self.subTest(error=type(error)),
+                patch.object(demo.subprocess, "run", side_effect=error) as run,
+                patch.object(demo.time, "sleep") as sleep,
+                contextlib.redirect_stderr(io.StringIO()),
+                self.assertRaises(type(error)),
+            ):
+                demo.Azure("pinned", True).call("containerapp", "show")
+            self.assertEqual(5, run.call_count)
+            self.assertEqual(
+                [5, 10, 20, 40], [call.args[0] for call in sleep.call_args_list]
+            )
+
+    def test_permanent_failures_and_ambiguous_writes_are_not_retried(self):
+        for write, message in (
+            (False, "AuthorizationFailed: access denied"),
+            (
+                False,
+                "JSONDecodeError: Expecting property name enclosed in double quotes",
+            ),
+            (True, "Service Unavailable (503)"),
+        ):
+            error = subprocess.CalledProcessError(1, ["az"], stderr=message)
+            with (
+                self.subTest(write=write, message=message),
+                patch.object(demo.subprocess, "run", side_effect=error) as run,
+                patch.object(demo.time, "sleep") as sleep,
+                self.assertRaises(subprocess.CalledProcessError),
+            ):
+                demo.Azure("pinned", True).call(
+                    "containerapp", "job", "start", write=write
+                )
+            self.assertEqual(1, run.call_count)
+            sleep.assert_not_called()
+
+    def test_preflight_waits_existing_sql_change_and_preserves_original_capacity(self):
+        self.azure.sql["requested"] = "S0"
+        self.azure.sql["tags"][demo.SQL_TAG] = "S3"
+        pending = copy.deepcopy(self.azure.sql)
+        settled = copy.deepcopy(pending)
+        settled["current"] = "S0"
+        with (
+            patch.object(
+                self.demo, "db", side_effect=[pending, pending, settled, settled]
+            ),
+            patch.object(demo.time, "sleep") as sleep,
+        ):
+            db, _, _ = self.demo.preflight()
+        self.assertEqual("S0", db["current"])
+        self.assertEqual("S3", db["tags"][demo.SQL_TAG])
+        self.assertEqual([], self.azure.writes)
+        sleep.assert_called_once_with(5)
+
+    def test_new_sql_change_is_polled_until_online_at_requested_objective(self):
+        original = copy.deepcopy(self.azure.sql)
+        pending = dict(original, requested="S0")
+        ready = dict(pending, current="S0")
+        with (
+            patch.object(self.demo, "db", side_effect=[original, pending, ready]),
+            patch.object(demo.time, "sleep") as sleep,
+        ):
+            self.demo.scale_sql("S0")
+        self.assertEqual(1, len(self.azure.writes))
+        sleep.assert_called_once_with(5)
+
+    def test_default_wait_allows_slow_sql_and_reports_progress(self):
+        predicate = unittest.mock.Mock(side_effect=[False, False, True])
+        with (
+            patch.object(demo.time, "monotonic", side_effect=[0, 1200, 2400]),
+            patch.object(demo.time, "sleep"),
+            contextlib.redirect_stdout(io.StringIO()) as out,
+        ):
+            demo.Demo(self.azure).wait("SQL Online at S0", predicate)
+        self.assertIn("2400s elapsed", out.getvalue())
+        self.assertIn("1200s remaining", out.getvalue())
+
+    def test_start_skips_activation_when_scale_update_already_activated_revision(self):
+        self.azure.fail = lambda a: a[:3] == ["containerapp", "revision", "activate"]
+        expected = self.demo.app(demo.API)
+        self.demo.start_app(demo.API, 2, expected)
+        self.assertEqual(2, self.azure.revisions[demo.API][0]["replicas"])
+        self.assertFalse(
+            [
+                a
+                for a in self.azure.writes
+                if a[:3] == ["containerapp", "revision", "activate"]
+            ]
+        )
+
+    def test_start_activates_inactive_revision_when_scale_already_matches(self):
+        self.azure.apps[demo.RESIDENT]["scale"] = {"minReplicas": 1, "maxReplicas": 1}
+        self.azure.revisions[demo.RESIDENT][0].update(active=False, replicas=0)
+        self.demo.start_app(demo.RESIDENT, 1, self.demo.app(demo.RESIDENT))
+        self.assertEqual(
+            [["containerapp", "revision", "activate"]],
+            [a[:3] for a in self.azure.writes],
+        )
 
 
 if __name__ == "__main__":
