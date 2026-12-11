@@ -4,7 +4,7 @@
 ## Metadata
 
 * Task ID: priority-fallback-reliability
-* Related plan: [.copilot-tracking/plans/2026-12-10/priority-fallback-reliability-plan.md](../../plans/2026-12-10/priority-fallback-reliability-plan.md)
+* Related plan: [retained plan](./priority-fallback-reliability-plan.md)
 * Implementation date: 2026-12-10
 
 ## Execution Status
@@ -42,17 +42,17 @@ The known baseline core mypy error must be reported separately.
 
 ### Resolving metadata is separate from case values
 
-P03-T01: [src/core/src/zava_forward/core/ai_tasks.py](../../../src/core/src/zava_forward/core/ai_tasks.py)
+P03-T01: [src/core/src/zava_forward/core/ai_tasks.py](../../../../../../../src/core/src/zava_forward/core/ai_tasks.py)
 provides a shared, current-label-bound static metadata distinction.
-[src/core/src/zava_forward/core/store.py](../../../src/core/src/zava_forward/core/store.py)
+[src/core/src/zava_forward/core/store.py](../../../../../../../src/core/src/zava_forward/core/store.py)
 uses it in validation and fresh response projection, including the workflow
 comparison. Reasons and actual values stay screened; raw AI output remains
 conservatively screened. Only `reason` or `citation` is persisted as additional
 failure detail. No ranking, approval, meter or assistant event shape changed.
 
-[src/core/tests/test_priority_validation_failure.py](../../../src/core/tests/test_priority_validation_failure.py)
+[src/core/tests/test_priority_validation_failure.py](../../../../../../../src/core/tests/test_priority_validation_failure.py)
 adds four focused tests, including private-value, dynamic-prefix, persistence
-and role-refresh checks. [src/core/README.md](../../../src/core/README.md)
+and role-refresh checks. [src/core/README.md](../../../../../../../src/core/README.md)
 documents the contract. The existing per-phase scan test also passes.
 
 Validation: 256 tests discovered in the existing Python 3.12 demo image with
@@ -63,9 +63,9 @@ in `synthetic/device_provision.py`; it does not pass.
 
 ### Local evidence and publication limits
 
-P03-T02: [validation record](../../../docs/reference/research/reports/2026-12-10/priority-fallback-reliability/validation.json)
+P03-T02: [validation record](../validation.json)
 retains successful and adverse validation summaries, explicit SQL skips and
-the unchanged baseline type-check failure. Original RPI copies and generated
+the unchanged baseline type-check failure. RPI records and generated
 source/copy hashes accompany the record. Knowledge index and append-only log
 link the result without overwriting concurrent policy work.
 

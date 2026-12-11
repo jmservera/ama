@@ -9,6 +9,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 from regulatory_fixture import Fixture
 from zava_forward.core import chat_panel, gap_check, telemetry
@@ -53,6 +54,18 @@ class AwaabsLawAnswerTests(unittest.TestCase):
 
     def test_intent_matches_the_demo_question_only(self) -> None:
         self.assertTrue(law_requirements_question(QUESTION))
+        for question in (
+            "How does Awaab's law apply to this case?",
+            "Is Awaab's law applicable here?",
+            "Explain the applicability of Awaab's law.",
+        ):
+            with self.subTest(question=question):
+                self.assertTrue(law_requirements_question(question))
+                bundle = self.f.references("general", question)
+                self.assertTrue(bundle["sources"])
+                self.assertTrue(
+                    all(s["source_id"].startswith("awaabs-law") for s in bundle["sources"])
+                )
         self.assertFalse(law_requirements_question("Which case is blocked?"))
         self.assertFalse(law_requirements_question("Is there damp in the kitchen?"))
 
@@ -62,6 +75,46 @@ class AwaabsLawAnswerTests(unittest.TestCase):
         for source in bundle["sources"]:
             found |= set(timescale_markers(source["text"]))
         self.assertGreaterEqual(len(found), 3, found)
+
+    def test_applicability_question_keeps_law_excerpts_with_large_case_context(self) -> None:
+        question = "How does Awaab's law apply to this case?"
+        captured: list[tuple[str, str]] = []
+        bundle = self.f.references("general", question)
+        cites = [f"reference/{source['id']}" for source in bundle["sources"]]
+        draft = dict(
+            answer=(
+                "Emergency hazards need investigation and safety work within 24 hours. "
+                "Significant hazards need investigation within 10 working days, then "
+                "safety work within 5 working days."
+            ),
+            citations=cites,
+            basis="reference",
+            record_scope="workflow/visibility",
+            reference_scope="reference/status",
+            handoff=dict(
+                text="Ask a named legal, compliance or professional owner to review it.",
+                citations=["reference/status"],
+            ),
+        )
+
+        def model(system: str, prompt: str) -> str:
+            captured.append((system, prompt))
+            return json.dumps(draft)
+
+        facts = {"ZF-1/stage": "Synthetic record."}
+        facts.update({f"ZF-1/evidence.{i}": "Synthetic case evidence. " * 12 for i in range(50)})
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        with patch.object(chat_panel, "permitted_sources", return_value=facts):
+            reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
+                self.f.user, tid, question, skill="general"
+            )
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertEqual(reply["answer_origin"], "generative_model", reply)
+        self.assertEqual(len(captured), 1)
+        self.assertGreater(sum(map(len, captured[0])), 16000)
+        self.assertLessEqual(sum(map(len, captured[0])), 32000)
+        self.assertTrue(all(cite in captured[0][1] for cite in cites))
+        self.assertNotIn(chat_panel.REFERENCE_LIMIT_NOTE, reply["reply"])
 
     def test_windowed_excerpt_keeps_a_late_timescale(self) -> None:
         text = "x " * 900 + "\n" + "Landlords must act within 5 working days. " + "y " * 50

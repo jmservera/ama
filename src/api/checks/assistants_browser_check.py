@@ -515,6 +515,11 @@ def main(axe_path: Path | None = None, out: Path | None = None):
         passed.append(name)
         print(f"PASS {name}")
 
+    def open_card(card):
+        card.evaluate(
+            "element => { const details = element.closest('details'); if (details) details.open = true; }"
+        )
+
     def scan(page, state):
         if axe is None:
             return
@@ -553,15 +558,10 @@ def main(axe_path: Path | None = None, out: Path | None = None):
             page.click("button[type=submit]")
             page.wait_for_selector("nav:not([hidden])")
             page.goto(base + "/app#/case/ZF-1?tab=ai")
-            expect(
-                page.get_by_role(
-                    "button", name="Request Stock facts and prioritisation", exact=True
-                )
-            ).to_be_visible()
+            expect(page.get_by_role("button", name="Request", exact=True)).to_be_visible()
             check(
-                "five distinct case-card controls",
-                page.locator("#case-panel-ai > section.card button:has-text('Request ')").count()
-                == 5,
+                "five distinct case-card assistant options",
+                page.locator("#case-panel-ai > section.card #assistant-picker option").count() == 5,
             )
             names = (
                 "Stock facts and prioritisation",
@@ -575,8 +575,9 @@ def main(axe_path: Path | None = None, out: Path | None = None):
             domain = before.execute("SELECT id,body FROM cases ORDER BY id").fetchall()
             before.close()
             for cap, name in zip(REGISTRY, names):
-                page.get_by_role("button", name=f"Request {name}", exact=True).click()
-                page.wait_for_selector(f"article h3:has-text('{name}')")
+                page.get_by_label("Assistant", exact=True).select_option(label=name)
+                page.get_by_role("button", name="Request", exact=True).click()
+                page.wait_for_selector(f"article h3:has-text('{name}')", state="attached")
                 p = next(
                     p for p in app.assistants.listing(pm)["proposals"] if p["capability"] == cap
                 )
@@ -598,11 +599,15 @@ def main(axe_path: Path | None = None, out: Path | None = None):
             card = page.locator("article").filter(
                 has=page.locator("h3", has_text="Stock facts and prioritisation")
             )
+            open_card(card)
             card.get_by_label("Reason", exact=True).fill(
                 "Checked each cited source and retained unknowns."
             )
             card.get_by_label("I checked the cited sources", exact=False).check()
+            previous = card.element_handle()
             card.get_by_role("button", name="Record human source verification").click()
+            page.wait_for_function("old => !old.isConnected", arg=previous)
+            open_card(card)
             expect(card.get_by_role("button", name="Accept", exact=True)).to_be_enabled()
             card.get_by_role("button", name="Edit", exact=True).click()
             editing = card.get_by_label("Edited proposal (technical JSON format)", exact=True)
@@ -614,6 +619,7 @@ def main(axe_path: Path | None = None, out: Path | None = None):
             previous = editing.element_handle()
             page.get_by_role("button", name="Refresh proposals", exact=True).click()
             page.wait_for_function("old => !old.isConnected", arg=previous)
+            open_card(card)
             expect(editing).to_have_value(json.dumps(pending_output))
             expect(card.get_by_label("Reason", exact=True)).to_have_value(
                 "Pending source review reason"
@@ -652,6 +658,7 @@ def main(axe_path: Path | None = None, out: Path | None = None):
                 previous = editing.element_handle()
                 page.get_by_role("button", name="Refresh proposals", exact=True).click()
                 page.wait_for_function("old => !old.isConnected", arg=previous)
+                open_card(card)
                 expect(editing).to_have_value(json.dumps(pending_output))
                 expect(editing).to_be_visible()
                 for label in ("Accept", "Edit", "Save edited proposal"):
@@ -678,6 +685,7 @@ def main(axe_path: Path | None = None, out: Path | None = None):
             previous = editing.element_handle()
             page.get_by_role("button", name="Refresh proposals", exact=True).click()
             page.wait_for_function("old => !old.isConnected", arg=previous)
+            open_card(card)
             expect(editing).to_have_value(json.dumps(pending_output))
             expect(card.get_by_role("button", name="Save edited proposal")).to_be_enabled()
             scan(page, "restored-editor/ready-own-verification")
@@ -687,10 +695,12 @@ def main(axe_path: Path | None = None, out: Path | None = None):
             expect(page.locator("#outcome")).to_have_value("")
             page.get_by_role("tab", name="AI assistance", exact=False).click()
             expect(editing).to_have_value(json.dumps(pending_output))
+            open_card(card)
             expect(card.get_by_label("Reason", exact=True)).to_have_value(
                 "Pending source review reason"
             )
             check("unrelated successful action preserves async review edits", True)
+            expect(page.get_by_role("button", name="Refresh proposals", exact=True)).to_be_visible()
             pending_loads = []
             page.route("**/api/assistants/proposals?**", lambda route: pending_loads.append(route))
             page.get_by_role("button", name="Refresh proposals", exact=True).click()
@@ -709,11 +719,16 @@ def main(axe_path: Path | None = None, out: Path | None = None):
                     "Loading assistance. Ordinary case controls remain available.", exact=True
                 )
             ).to_be_visible()
+            for _ in range(100):
+                if len(pending_loads) >= 2:
+                    break
+                page.wait_for_timeout(50)
             check("two independent proposal loads are pending", len(pending_loads) == 2)
             for pending in pending_loads:
                 pending.fulfill(response=pending.fetch())
             page.unroute("**/api/assistants/proposals?**")
             expect(editing).to_have_value(json.dumps(pending_output))
+            open_card(card)
             expect(card.get_by_label("Reason", exact=True)).to_have_value(
                 "Pending source review reason"
             )
@@ -738,6 +753,8 @@ def main(axe_path: Path | None = None, out: Path | None = None):
             )
             check("concurrent revision fixture records source review", revised.status == 200)
             page.get_by_role("button", name="Refresh proposals", exact=True).click()
+            expect(editing).not_to_have_value(json.dumps(pending_output))
+            open_card(card)
             expect(card.get_by_role("button", name="Accept", exact=True)).to_be_enabled()
             expect(card.get_by_label("Reason", exact=True)).to_have_value("")
             check(
@@ -753,6 +770,7 @@ def main(axe_path: Path | None = None, out: Path | None = None):
                 "Pending source review reason"
             )
             page.get_by_role("button", name="Refresh proposals", exact=True).click()
+            open_card(card)
             expect(recovery.get_by_label("Earlier Reason", exact=True)).to_have_value(
                 "Pending source review reason"
             )
@@ -775,6 +793,7 @@ def main(axe_path: Path | None = None, out: Path | None = None):
                 != "Unsent JSON during own source verification",
             )
             page.get_by_role("button", name="Refresh proposals", exact=True).click()
+            open_card(card)
             expect(
                 recovery.get_by_label("Earlier Edited proposal (technical JSON format)", exact=True)
             ).to_have_value(json.dumps(own_pending))
@@ -809,9 +828,10 @@ def main(axe_path: Path | None = None, out: Path | None = None):
                 ),
             )
             store.ai.bad = "citation"
-            page.get_by_role(
-                "button", name="Request Stock facts and prioritisation", exact=True
-            ).click()
+            page.get_by_label("Assistant", exact=True).select_option(
+                label="Stock facts and prioritisation"
+            )
+            page.get_by_role("button", name="Request", exact=True).click()
             page.wait_for_timeout(100)
             p = next(
                 p
@@ -820,10 +840,12 @@ def main(axe_path: Path | None = None, out: Path | None = None):
             )
             app.assistants.execute(p["id"])
             page.get_by_role("button", name="Refresh proposals", exact=True).click()
-            page.wait_for_selector("article >> text=failed.")
+            failed_card = page.locator(f'article[data-proposal-id="{p["id"]}"]')
+            expect(failed_card).to_contain_text("failed.")
+            open_card(failed_card)
             check(
                 "malformed citation shows failed and manual route",
-                "human/manual work required" in page.locator("#app").inner_text(),
+                "human/manual work required" in failed_card.inner_text(),
             )
             app.assistants = Assistants(store, {})
             page.get_by_role("button", name="Refresh proposals", exact=True).click()
@@ -834,6 +856,7 @@ def main(axe_path: Path | None = None, out: Path | None = None):
                 "disabled configuration does not block manual case access",
                 page.locator("h1").count() == 1,
             )
+            page.once("dialog", lambda dialog: dialog.accept())
             page.get_by_role("link", name="Shared role-owned review queue").click()
             page.wait_for_selector("h1:has-text('Role-owned assistant proposals')")
             check(

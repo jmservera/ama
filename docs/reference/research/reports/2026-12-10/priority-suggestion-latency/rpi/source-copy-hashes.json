@@ -1,4 +1,5 @@
 {
+  "navigation_update": "On 2026-12-10 the owner approved correcting links in the retained plan and changes record. Their sha256 values remain the historical source hashes; copy_sha256 identifies each corrected file.",
   "copies": [
     {
       "source": ".copilot-tracking/research/2026-12-10/priority-suggestion-latency-research.md",
@@ -8,7 +9,8 @@
     {
       "source": ".copilot-tracking/plans/2026-12-10/priority-suggestion-latency-plan.md",
       "copy": "docs/reference/research/reports/2026-12-10/priority-suggestion-latency/rpi/plan.md",
-      "sha256": "98336255298c50f686037c8e087aabc2460e7a2428029729a03bc0802fe33922"
+      "sha256": "98336255298c50f686037c8e087aabc2460e7a2428029729a03bc0802fe33922",
+      "copy_sha256": "5f3057c5e65281897bee59a0f3fba7bed90e3d559e5f9a91b15689275f340d1d"
     },
     {
       "source": ".copilot-tracking/reviews/plans/2026-12-10/priority-suggestion-latency-plan-critique.md",
@@ -18,7 +20,8 @@
     {
       "source": ".copilot-tracking/changes/2026-12-10/priority-suggestion-latency-changes.md",
       "copy": "docs/reference/research/reports/2026-12-10/priority-suggestion-latency/rpi/changes.md",
-      "sha256": "5fd009044c00babd0f8eaa0a7cc94b380deafa6c11243f6a97d013e012a885de"
+      "sha256": "5fd009044c00babd0f8eaa0a7cc94b380deafa6c11243f6a97d013e012a885de",
+      "copy_sha256": "f05aa3862745df7aac68ba34fd03321fa847573b5b94106b1c88e76133f4f5d9"
     },
     {
       "source": ".copilot-tracking/reviews/logs/2026-12-10/priority-suggestion-latency-review.md",

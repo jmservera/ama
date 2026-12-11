@@ -43,8 +43,8 @@ to finish without unresolved blockers before publication. Build from the base
 source tree with only the candidate source/readme overlaid. Test ownership
 remains in the preceding correction; remove no tests and add none.
 
-References: [validation](../../../docs/reference/research/reports/2026-12-10/priority-fallback-reliability/validation.json),
-[src/api/Dockerfile](../../../src/api/Dockerfile).
+References: [validation](../../priority-fallback-reliability/validation.json),
+[src/api/Dockerfile](../../../../../../../src/api/Dockerfile).
 
 Dependencies: completed fallback correction.
 
@@ -61,8 +61,8 @@ exports/public access/IP rules in a finally block and checking readback.
 Refuse a concurrent revision change. Update only the API image and revision
 suffix; verify the collector and normalized template are unchanged.
 
-References: [demo exception](../../../src/README.md#demo-only-quick-fix-exception),
-[previous publisher evidence](../../../docs/reference/research/reports/2026-12-10/priority-suggestion-latency/registry-publish.json).
+References: [demo exception](../../../../../../../src/README.md#demo-only-quick-fix-exception),
+[previous publisher evidence](../../priority-suggestion-latency/registry-publish.json).
 
 Dependencies: P04-T01.
 
@@ -81,7 +81,7 @@ accept/edit/reject a proposal. Roll back on failed health/behavior checks,
 unless another deployment intervened. Retain original review and rollout
 records, approval, hashes and adverse results. Remove owned temporary helpers.
 
-References: [previous healthy smoke](../../../docs/reference/research/reports/2026-12-10/priority-suggestion-latency/deployment-live.json).
+References: [previous healthy smoke](../../priority-suggestion-latency/deployment-live.json).
 
 Dependencies: P04-T02.
 

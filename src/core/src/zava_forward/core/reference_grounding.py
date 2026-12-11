@@ -35,7 +35,7 @@ LAW_REQUIRED_ROLE = {
 _LAW_NAME = re.compile(r"awaab|hazards? in social housing|damp\s+(?:and|&)\s+mou?ld", re.I)
 _LAW_ASK = re.compile(
     r"\b(?:requires?|required|requirements?|timescales?|time\s*frames?|deadlines?|how\s+long|"
-    r"how\s+quickly|within\s+how\s+many)\b",
+    r"how\s+quickly|within\s+how\s+many|appl(?:y|ies|icable|icability))\b",
     re.I,
 )
 NOTICE = (
@@ -142,7 +142,7 @@ def source_text(source: Mapping[str, Any]) -> str:
 
 
 def law_requirements_question(question: str) -> bool:
-    """A question asking what Awaab's Law (or its damp and mould duties) requires or by when."""
+    """A question about Awaab's Law applicability, duties or timescales."""
     return bool(_LAW_NAME.search(question) and _LAW_ASK.search(question))
 
 

@@ -42,6 +42,9 @@ against 78.62 to 88.04 s baseline requests. The
 [exact trace comparison](./research/reports/2026-12-10/priority-suggestion-latency/live-traces.json)
 includes the new preparation and publication spans and an intervening privacy
 validation fallback. Owner manual review remains required before Git push.
+On 10 December the owner approved correcting links in the retained priority
+RPI plans and change records; their manifests distinguish the corrected copy
+hashes from the historical source hashes.
 
 The [priority fallback correction](./research/reports/2026-12-10/priority-fallback-reliability/validation.json)
 reproduces a citation-field metadata collision and records the local correction,

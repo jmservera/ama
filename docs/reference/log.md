@@ -17139,3 +17139,9 @@ the dated findings already recorded in this log.
 * Updated the [retention policy](./method/tracking-retention-policy.md) and its
   repository, delivery-agent and mentor-deck callers. Validation and approval
   requirements remain; no existing reports were removed or moved.
+
+## [2026-12-10] correction | Fix retained priority record links
+
+* At the owner's request, corrected links in the three retained priority RPI
+  plans and change records. Their source-copy manifests retain historical
+  source hashes and record the changed copy hashes.
