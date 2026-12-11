@@ -184,11 +184,16 @@ class Demo:
             write=True,
         )
         if self.az.apply:
-            tags = self.az.call("tag", "list", "--resource-id", resource_id)[
-                "properties"
-            ]["tags"]
-            if (delete and key in tags) or (not delete and tags.get(key) != value):
-                raise LifecycleError(f"Restore tag verification failed: {key}")
+
+            def persisted() -> bool:
+                tags = self.az.call("tag", "list", "--resource-id", resource_id)[
+                    "properties"
+                ]["tags"]
+                return key not in tags if delete else tags.get(key) == value
+
+            self.wait(
+                f"restore tag {key} {'removed' if delete else 'saved'}", persisted
+            )
 
     def wait(self, description: str, predicate: Callable[[], bool]) -> None:
         if not self.az.apply:
@@ -201,7 +206,7 @@ class Demo:
             now = time.monotonic()
             if now >= deadline:
                 raise LifecycleError(
-                    f"Timed out waiting for {description}; state tags retained."
+                    f"Timed out waiting for {description}; inspect status before retrying."
                 )
             if now - last_report >= 30:
                 print(
@@ -580,7 +585,7 @@ def main(argv: list[str] | None = None) -> int:
         if isinstance(exc, subprocess.CalledProcessError) and exc.stderr:
             print(exc.stderr.strip(), file=sys.stderr)
         print(
-            "Partial changes may remain; restore tags are retained for retry.",
+            "Partial changes may remain; inspect status and existing restore tags before retrying.",
             file=sys.stderr,
         )
         return 1

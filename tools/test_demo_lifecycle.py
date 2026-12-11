@@ -452,6 +452,39 @@ class DemoLifecycleTests(unittest.TestCase):
             [a[:3] for a in self.azure.writes],
         )
 
+    def test_restore_tag_verification_waits_for_merge_and_delete_propagation(self):
+        for delete in (False, True):
+            with self.subTest(delete=delete):
+                azure = FakeAzure()
+                if delete:
+                    azure.sql["tags"][demo.SQL_TAG] = "S3"
+                stale_tags = copy.deepcopy(azure.sql["tags"])
+                original_call = azure.call
+                stale = True
+
+                def delayed_read(
+                    *args,
+                    write=False,
+                    original_call=original_call,
+                    stale_tags=stale_tags,
+                ):
+                    nonlocal stale
+                    if args[:2] == ("tag", "list") and stale:
+                        stale = False
+                        return {"properties": {"tags": stale_tags}}
+                    return original_call(*args, write=write)
+
+                with (
+                    patch.object(azure, "call", side_effect=delayed_read),
+                    patch.object(demo.time, "sleep") as sleep,
+                ):
+                    demo.Demo(azure).tag(
+                        azure.sql["id"], demo.SQL_TAG, "S3", delete=delete
+                    )
+                self.assertEqual(1, len(azure.writes))
+                sleep.assert_called_once_with(5)
+                self.assertEqual(not delete, demo.SQL_TAG in azure.sql["tags"])
+
 
 if __name__ == "__main__":
     unittest.main()

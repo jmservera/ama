@@ -29,6 +29,8 @@ delays. Read commands have a two-minute limit per attempt; write commands have a
 30-minute limit and are not automatically repeated. Permanent errors still stop
 the operation. After an interrupted pause or start, repeat the same command:
 saved SQL capacity and parked job schedules are retained.
+Tag updates can take time to appear in Azure reads. The script waits for saved
+or removed restore tags to become visible rather than failing on a stale read.
 
 | Resource | Pause | Start |
 | --- | --- | --- |
