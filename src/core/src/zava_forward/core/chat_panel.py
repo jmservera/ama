@@ -953,8 +953,15 @@ def numeric_draft_blockers(
         for alias in (cite, cite.removeprefix("reference/"))
     }
     if checked and identifiers:
-        pattern = "|".join(re.escape(cite) for cite in sorted(identifiers, key=len, reverse=True))
-        normalized = re.sub(rf"(?<![\w/@#-])(?:{pattern})(?![\w/@#-])", " ", normalized)
+        citation_tokens = {
+            f"{left}{cite}{right}{punctuation}"
+            for cite in identifiers
+            for left, right in (("", ""), ("[", "]"), ("(", ")"), ("`", "`"), ("<", ">"))
+            for punctuation in ("", ".", ",", ";", ":", "!", "?")
+        }
+        normalized = re.sub(
+            r"\S+", lambda match: " " if match[0] in citation_tokens else match[0], normalized
+        )
     checks = (
         ("untyped", typed_reference),
         ("citations", checked),

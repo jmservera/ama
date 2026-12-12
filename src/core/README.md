@@ -139,9 +139,12 @@ status, regulatory-output, action-claim or financial publication guards. It is
 not legal advice, applicability verification or authority to act.
 Legacy/untyped replies remain strict. The numeric exception also requires no
 digit next to a letter or underscore anywhere in the normalized reply. This
-check ignores only complete checked reference citation IDs (including their
-accepted `reference/` form), which are source metadata rather than numeric
-claims. Unknown IDs and IDs with attached identifier text remain checked.
+check ignores only standalone checked reference citation tokens (including
+their accepted `reference/` form). Plain IDs, IDs paired in square or angle
+brackets, parentheses or backticks, and one trailing sentence punctuation mark
+are accepted. These are source metadata rather than numeric claims. No part of
+a larger whitespace-delimited token is exempt: unknown IDs and IDs joined to
+other text remain checked.
 This conservatively excludes attached units and other mixed identifiers. It is
 a lexical precaution, not complete status verification; existing status checks
 can miss glued forms outside this exception. Normally grounded replies remain

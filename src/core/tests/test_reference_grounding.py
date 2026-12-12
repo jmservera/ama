@@ -1163,11 +1163,18 @@ class ReferenceGroundingTests(unittest.TestCase):
         },
     )
     def test_numeric_demo_mode_does_not_treat_checked_inline_citation_ids_as_claims(self) -> None:
-        for citation in (PID, f"reference/{PID}"):
+        for citation in (
+            f"{PID}.",
+            f"[{PID}].",
+            f"(reference/{PID}).",
+            f"`{PID}`.",
+            f"<{PID}>.",
+            f"[reference/{PID}].",
+        ):
             with self.subTest(citation=citation):
                 reply = self.ask_case(
                     lambda *_, citation=citation: typed_reply(
-                        f"Review at 777001 hours. Source: [{citation}].", [PID]
+                        f"Review at 777001 hours. Source: {citation}", [PID]
                     ),
                     question="Explain the reference.",
                     skill="general",
@@ -1191,6 +1198,13 @@ class ReferenceGroundingTests(unittest.TestCase):
             f"{SID}@v2#777001",
             f"{PID}/777001",
             f"unknown/{PID}",
+            f"{PID}.pdf",
+            f"{PID}:published",
+            f"pdf.{PID}",
+            f"{PID}.2",
+            f"{PID},published",
+            f"{PID};published",
+            f"{PID}(pdf)",
         ):
             with self.subTest(citation=citation):
                 with self.assertLogs("zava_forward.core.chat_panel", level="WARNING") as logs:
@@ -1207,6 +1221,16 @@ class ReferenceGroundingTests(unittest.TestCase):
                 self.assertIn("number-word", diagnostic["numeric_draft_blockers"])
                 self.assertNotIn(citation, json.dumps(diagnostic) + " ".join(logs.output))
                 self.assertNotIn("777001", json.dumps(diagnostic) + " ".join(logs.output))
+        reply = self.ask_case(
+            lambda *_: typed_reply(
+                f"Review at 777001 hours. Source: [{PID}].",
+                [PID, "reference/not-stored@v1#777002"],
+            ),
+            question="Explain the reference.",
+            skill="general",
+        )
+        self.assertNotEqual(reply["answer_source"], "generative-demo-unverified", reply)
+        self.assertNotIn("777001", reply["reply"])
 
     @patch.dict(
         os.environ,
