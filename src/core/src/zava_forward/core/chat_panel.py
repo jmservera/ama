@@ -937,36 +937,37 @@ def unsupported_reason(tokens: list[str]) -> str:
     return "unsupported-number" if has_number else "unsupported-status"
 
 
+GLUE_BOUNDARY = re.compile(r"(?<=\d)(?=[^\W\d])|(?<=[^\W\d])(?=\d)|_")
+
+
+def glued_status_claims(text: str) -> bool:
+    """True when a digit or underscore hides a status word from the word-edge status check.
+
+    "approved2026" and "2026_approved" carry no word edge, so the lexical status check misses them.
+    Splitting at those boundaries and comparing status words exposes only that glue. Timestamps,
+    ordinals, units and identifiers such as v1 or D1 reveal nothing and stay allowed.
+    """
+
+    def status_words(value: str) -> set[str]:
+        return {token for token in claim_tokens(value) if not any(c.isdigit() for c in token)}
+
+    return bool(
+        status_words(GLUE_BOUNDARY.sub(" ", normalise_policy_text(text))) - status_words(text)
+    )
+
+
 def numeric_draft_blockers(
     text: str,
     unsupported: list[str],
-    citations: list[str],
     *,
     typed_reference: bool,
     checked: bool,
 ) -> list[str]:
-    normalized = normalise_policy_text(text)
-    identifiers = {
-        alias
-        for cite in citations
-        if cite.startswith("reference/") and cite != "reference/status"
-        for alias in (cite, cite.removeprefix("reference/"))
-    }
-    if checked and identifiers:
-        citation_tokens = {
-            f"{left}{cite}{right}{punctuation}"
-            for cite in identifiers
-            for left, right in (("", ""), ("[", "]"), ("(", ")"), ("`", "`"), ("<", ">"))
-            for punctuation in ("", ".", ",", ";", ":", "!", "?")
-        }
-        normalized = re.sub(
-            r"\S+", lambda match: " " if match[0] in citation_tokens else match[0], normalized
-        )
     checks = (
         ("untyped", typed_reference),
         ("citations", checked),
         ("claim-class", unsupported_reason(unsupported) == "unsupported-number"),
-        ("number-word", not re.search(r"\d[^\W\d]|[^\W\d]\d", normalized)),
+        ("number-word", not glued_status_claims(text)),
         ("demo-flag", os.environ.get("ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT") == "synthetic-demo-only"),
         ("demo-profile", ai_registry.demo_activation_honoured("chat-case-conversation")),
         ("reply-size", len(text) + len(UNVERIFIED_NUMERIC_NOTE) + 2 <= MAX_CONTENT),
@@ -2193,7 +2194,6 @@ class ChatPanel:
                             numeric_blockers := numeric_draft_blockers(
                                 parsed[0],
                                 unsupported,
-                                parsed[1],
                                 typed_reference=typed_reference,
                                 checked=checked,
                             )

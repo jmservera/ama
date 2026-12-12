@@ -1191,20 +1191,12 @@ class ReferenceGroundingTests(unittest.TestCase):
             "ZF_DEPLOYMENT_PROFILE": "demo",
         },
     )
-    def test_numeric_demo_mode_checks_unknown_and_modified_inline_citation_ids(self) -> None:
-        for citation in (
-            f"{PID}_approved",
-            f"approved{PID}",
-            f"{SID}@v2#777001",
-            f"{PID}/777001",
-            f"unknown/{PID}",
-            f"{PID}.pdf",
-            f"{PID}:published",
-            f"pdf.{PID}",
-            f"{PID}.2",
-            f"{PID},published",
-            f"{PID};published",
-            f"{PID}(pdf)",
+    def test_numeric_demo_mode_checks_status_words_glued_to_inline_citation_ids(self) -> None:
+        for citation, blocker in (
+            (f"{PID}_approved", "number-word"),
+            (f"{PID}.approved", "claim-class"),
+            (f"{PID}:certified", "claim-class"),
+            (f"{PID}(secured)", "claim-class"),
         ):
             with self.subTest(citation=citation):
                 with self.assertLogs("zava_forward.core.chat_panel", level="WARNING") as logs:
@@ -1218,7 +1210,7 @@ class ReferenceGroundingTests(unittest.TestCase):
                 self.assertNotEqual(reply["answer_source"], "generative-demo-unverified", reply)
                 self.assertNotIn("777001", reply["reply"])
                 diagnostic = reply["consumption"]["withhold_diagnostic"]
-                self.assertIn("number-word", diagnostic["numeric_draft_blockers"])
+                self.assertIn(blocker, diagnostic["numeric_draft_blockers"])
                 self.assertNotIn(citation, json.dumps(diagnostic) + " ".join(logs.output))
                 self.assertNotIn("777001", json.dumps(diagnostic) + " ".join(logs.output))
         reply = self.ask_case(
@@ -1264,8 +1256,8 @@ class ReferenceGroundingTests(unittest.TestCase):
             "ZF_DEPLOYMENT_PROFILE": "demo",
         },
     )
-    def test_numeric_demo_mode_rejects_number_tokens_with_attached_letters(self) -> None:
-        for token in ("2026approved", "777001m", "2026_approved", "approved_2026", "approved2026"):
+    def test_numeric_demo_mode_rejects_status_words_glued_to_numbers(self) -> None:
+        for token in ("2026approved", "2026_approved", "approved_2026", "approved2026"):
             with self.subTest(token=token):
                 reply = self.ask_case(
                     lambda *_, token=token: typed_reply(
@@ -1276,6 +1268,31 @@ class ReferenceGroundingTests(unittest.TestCase):
                 )
                 self.assertNotEqual(reply["answer_source"], "generative-demo-unverified", reply)
                 self.assertNotIn(token, reply["reply"])
+
+    @patch.dict(
+        os.environ,
+        {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        },
+    )
+    def test_numeric_demo_mode_publishes_timestamps_units_and_mixed_labels(self) -> None:
+        for text in (
+            "Awareness was recorded at 2026-12-04T10:15:00Z; allow 777001 hours.",
+            "The 12th and 3rd reviews take 24h or 777001m.",
+            "Stage D1 and phase1 notes mention 777001 hours.",
+            f"Review at 777001 hours (see {PID}, section 1.4).",
+            f"Review at 777001 hours. Sources: {PID}; {PID}.",
+        ):
+            with self.subTest(text=text):
+                reply = self.ask_case(
+                    lambda *_, text=text: typed_reply(text, [PID]),
+                    question="Explain the reference.",
+                    skill="general",
+                )
+                self.assertEqual(reply["answer_source"], "generative-demo-unverified", reply)
+                self.assertIn(text, reply["reply"])
 
     def test_unusable_first_reply_gets_one_repair_retry(self) -> None:
         stage = self.case_stage()

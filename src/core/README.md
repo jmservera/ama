@@ -137,24 +137,22 @@ grounded origin. Its content-free receipt diagnostic and warning log contain no
 unsupported values. This mode does not bypass role, isolation, source-contract,
 status, regulatory-output, action-claim or financial publication guards. It is
 not legal advice, applicability verification or authority to act.
-Legacy/untyped replies remain strict. The numeric exception also requires no
-digit next to a letter or underscore anywhere in the normalized reply. This
-check ignores only standalone checked reference citation tokens (including
-their accepted `reference/` form). Plain IDs, IDs paired in square or angle
-brackets, parentheses or backticks, and one trailing sentence punctuation mark
-are accepted. These are source metadata rather than numeric claims. No part of
-a larger whitespace-delimited token is exempt: unknown IDs and IDs joined to
-other text remain checked.
-This conservatively excludes attached units and other mixed identifiers. It is
-a lexical precaution, not complete status verification; existing status checks
-can miss glued forms outside this exception. Normally grounded replies remain
-unchanged.
+Legacy/untyped replies remain strict. The numeric exception also holds a reply
+when a digit or underscore hides a status word, for example `approved2026` or
+`2026_approved`, because the word-edge status check cannot see those forms. The
+check splits the reply at digit/letter and underscore boundaries and withholds it
+only if that reveals a status word the unsplit text did not show. Timestamps such
+as `2026-12-04T10:15:00Z`, ordinals, units and identifiers such as `v1` or `D1`
+reveal nothing and are allowed. It is a lexical precaution, not complete status
+verification; existing status checks can miss glued forms outside this exception.
+Normally grounded replies remain unchanged.
 
 When numeric publication is held, `withhold_diagnostic.numeric_draft_blockers`
 and the `chat-numeric-draft-blocked` log distinguish untyped replies, unchecked
-citations, mixed claim classes, number/word adjacency, disabled demo switches
-and reply size. These contain fixed reason codes, never claim values, citation
-IDs or model text. They are receipt/log diagnostics, not meter-event fields.
+citations, mixed claim classes, glued status words (`number-word`), disabled demo
+switches and reply size. These contain fixed reason codes, never claim values,
+citation IDs or model text. They are receipt/log diagnostics, not meter-event
+fields.
 
 Case chat includes at most three hazards from the employee's existing
 role-projected case view, selecting unreleased hazards before historical entries.
