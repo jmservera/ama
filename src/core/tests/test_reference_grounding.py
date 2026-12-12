@@ -985,6 +985,56 @@ class ReferenceGroundingTests(unittest.TestCase):
                 allowed | {"workflow/visibility": "x" * MAX_CONTENT},
             )
 
+    def test_citation_cap_keeps_reference_and_figure_sources(self) -> None:
+        notes = ("alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india")
+        law = "reference/awaabs-law-phase-1-guidance-2025@v1#0006"
+        allowed = {
+            **{f"ZF-1/{name}": f"Recorded {name} note." for name in notes},
+            "ZF-1/due": "Due 2026-09-23T09:00:00Z",
+            law: "Investigate within 24 hours of becoming aware.",
+            "reference/status": json.dumps(
+                {"notice": "Reference copies only.", "status": "reference-only", "gaps": []}
+            ),
+            "workflow/visibility": "Only the displayed case facts are available.",
+        }
+        answer = "Due 2026-09-23T09:00:00Z. Investigate within 24 hours of becoming aware."
+        cited = [*(f"ZF-1/{name}" for name in notes), "ZF-1/due", law]
+        parsed = chat_panel.parse_reference_reply(typed_reply(answer, cited), allowed)
+        assert parsed is not None
+        shown = parsed.sections[0][1]
+        self.assertTrue(parsed.checked)
+        self.assertLessEqual(len(shown), 8)
+        self.assertIn(law, shown)
+        self.assertIn("ZF-1/due", shown)
+        self.assertEqual(
+            chat_panel.unsupported_claims(answer, [allowed[c] for c in parsed.support]), []
+        )
+
+    def test_citation_cap_reserves_a_share_for_documents_without_crowding_out_figures(self) -> None:
+        notes = ("alpha", "bravo", "charlie", "delta", "echo", "foxtrot")
+        docs = ("reference/doc-a@v1#0001", "reference/doc-b@v1#0001", "reference/doc-c@v1#0001")
+        allowed = {
+            **{f"ZF-1/{name}": f"Recorded {name} note." for name in notes},
+            "ZF-1/due": "Due 2026-09-23T09:00:00Z",
+            docs[0]: "Plain background text.",
+            docs[1]: "Investigate within 24 hours of becoming aware.",
+            docs[2]: "More plain background text.",
+            "reference/status": json.dumps(
+                {"notice": "Reference copies only.", "status": "reference-only", "gaps": []}
+            ),
+            "workflow/visibility": "Only the displayed case facts are available.",
+        }
+        answer = "Due 2026-09-23T09:00:00Z. Investigate within 24 hours of becoming aware."
+        cited = [*(f"ZF-1/{name}" for name in notes), "ZF-1/due", *docs]
+        shown = chat_panel._citations(cited, answer, allowed)[0]
+        self.assertEqual(len(shown), 8)
+        self.assertEqual([c for c in shown if c.startswith("reference/")], [docs[0], docs[1]])
+        self.assertIn("ZF-1/due", shown)
+        self.assertNotIn(docs[2], shown)
+        self.assertEqual(
+            shown, [c for c in cited if c in shown], "model order is preserved after trimming"
+        )
+
     def case_stage(self) -> str:
         context: dict[str, Any] = self.f.iso.case_context(self.f.user, "ZF-1")  # type: ignore[no-untyped-call]
         return str(context["stage"])

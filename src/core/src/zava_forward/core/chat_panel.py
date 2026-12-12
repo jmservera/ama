@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import re
 import time
@@ -526,6 +527,7 @@ HISTORY_POLICY = "user-only; assistant claims are not current evidence"
 MAX_SOURCES = 60
 MAX_VALUE = 200
 MAX_CITATIONS = 12
+REFERENCE_SHARE = 0.2
 TASK = "chat-case-conversation"
 
 
@@ -1113,6 +1115,31 @@ def _relevant(answer: str, keys: list[str], allowed: dict[str, str], limit: int)
     return chosen or [k for _, k in scored[:2]]
 
 
+def _cap_citations(cites: list[str], answer: str, allowed: dict[str, str], limit: int) -> list[str]:
+    """Trim to limit while reserving a share for reference documents over case data.
+
+    A case fact cannot support a statutory timescale, so a reply that cites many facts before its
+    reference documents must not lose them. Up to REFERENCE_SHARE of the slots, rounded up, go to
+    the cited reference documents that state a figure the answer uses first. The other slots go to
+    sources that state such a figure, then to the rest in the model's order.
+    """
+    if len(cites) <= limit:
+        return cites
+    stated = claim_tokens(answer)
+
+    def states_figure(cite: str) -> bool:
+        return bool(claim_tokens(allowed[cite]) & stated)
+
+    references = sorted(
+        (c for c in cites if c.startswith("reference/") and c != "reference/status"),
+        key=lambda c: not states_figure(c),
+    )
+    keep = set(references[: math.ceil(REFERENCE_SHARE * limit)])
+    rest = sorted((c for c in cites if c not in keep), key=lambda c: not states_figure(c))
+    keep.update(rest[: limit - len(keep)])
+    return [cite for cite in cites if cite in keep]
+
+
 def _citations(raw: object, answer: str, allowed: dict[str, str]) -> tuple[list[str], bool, bool]:
     """Resolved citations, whether every one resolved, and whether a bare record id was widened."""
     items = raw if isinstance(raw, list) else []
@@ -1127,7 +1154,7 @@ def _citations(raw: object, answer: str, allowed: dict[str, str]) -> tuple[list[
             cites.extend(_relevant(answer, found, allowed, 6))
         else:
             cites.extend(found)
-    cites = list(dict.fromkeys(cites))[: MAX_CITATIONS - 4]
+    cites = _cap_citations(list(dict.fromkeys(cites)), answer, allowed, MAX_CITATIONS - 4)
     return cites, not lost and bool(cites), whole
 
 

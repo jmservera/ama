@@ -119,7 +119,13 @@ before checks, then publishes the same flat reply and citation array.
 Each authored section is checked against only its own citations; the
 mandatory notice cannot support an unrelated status or figure. All assembled
 text is checked for isolation, action and regulatory violations. The union
-of citations and assembled text stay within the existing limits.
+of citations and assembled text stay within the existing limits. When a
+section cites more sources than fit, 20% of the slots, rounded up, are
+reserved for cited reference documents (those stating a figure the section
+uses first), because a case fact cannot support a statutory timescale. The
+remaining slots go to sources that state a figure or status the section uses,
+then to the rest in the model's order. Documents beyond the reserved share
+compete with case facts on the same ranking.
 
 For synthetic demonstrations only, an operator can set
 `ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT=synthetic-demo-only` alongside the existing
