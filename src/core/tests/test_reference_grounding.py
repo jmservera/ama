@@ -1257,7 +1257,16 @@ class ReferenceGroundingTests(unittest.TestCase):
         },
     )
     def test_numeric_demo_mode_rejects_status_words_glued_to_numbers(self) -> None:
-        for token in ("2026approved", "2026_approved", "approved_2026", "approved2026"):
+        for token in (
+            "2026approved",
+            "2026_approved",
+            "approved_2026",
+            "approved2026",
+            "2026approvedm",
+            "mapproved2026",
+            "appro2ved",
+            "approved\u200b2026",
+        ):
             with self.subTest(token=token):
                 reply = self.ask_case(
                     lambda *_, token=token: typed_reply(

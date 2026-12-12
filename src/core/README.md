@@ -138,14 +138,16 @@ unsupported values. This mode does not bypass role, isolation, source-contract,
 status, regulatory-output, action-claim or financial publication guards. It is
 not legal advice, applicability verification or authority to act.
 Legacy/untyped replies remain strict. The numeric exception also holds a reply
-when a digit or underscore hides a status word, for example `approved2026` or
-`2026_approved`, because the word-edge status check cannot see those forms. The
-check splits the reply at digit/letter and underscore boundaries and withholds it
-only if that reveals a status word the unsplit text did not show. Timestamps such
-as `2026-12-04T10:15:00Z`, ordinals, units and identifiers such as `v1` or `D1`
-reveal nothing and are allowed. It is a lexical precaution, not complete status
-verification; existing status checks can miss glued forms outside this exception.
-Normally grounded replies remain unchanged.
+when a digit or underscore hides a status word, for example `approved2026`,
+`2026_approved` or `2026approvedm`, because the word-edge status check cannot
+see those forms. Each run of word characters that holds a digit or underscore is
+joined with those characters removed and searched for any status word from the
+same list the status check uses. Timestamps such as `2026-12-04T10:15:00Z`,
+ordinals, units and identifiers such as `v1` or `D1` contain none and are
+allowed. This is conservative: a status word inside a longer digit-bearing
+identifier is also held. It is a lexical precaution, not complete status
+verification; existing status checks can miss glued forms outside this
+exception. Normally grounded replies remain unchanged.
 
 When numeric publication is held, `withhold_diagnostic.numeric_draft_blockers`
 and the `chat-numeric-draft-blocked` log distinguish untyped replies, unchecked

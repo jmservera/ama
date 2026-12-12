@@ -513,9 +513,13 @@ ACTION_CLAIM = re.compile(
     r"(?:(?:their|his|her)\s+)?consent\b",
     re.I,
 )
+STATUS_WORDS = (
+    r"secur(?:ed|e)|funded|approved|complete[d]?(?!\s+details\b)|compliant|passed|cleared|verified"
+    r"|certified|safe|signed|consented|resolved|accepted|confirmed|guaranteed"
+)
 STATUS_CLAIM = re.compile(
-    r"\b(?:secur(?:ed|e)|funded|approved|complete[d]?(?!\s+details\b)|compliant|passed|cleared|verified"
-    r"|certified|safe|signed|consented|resolved|accepted|confirmed|guaranteed)\b|(?<![\w.])(?P<lead>[-+\u2212])?(?:(?:gbp|usd|eur)\s?|[£$€])?(?P<num>[-+\u2212]?(?:\d+(?:[.,]\d+)*|\.\d+)(?:e[+-]\d+)?[^\W_]*)",
+    r"\b(?:" + STATUS_WORDS + r")\b"
+    r"|(?<![\w.])(?P<lead>[-+\u2212])?(?:(?:gbp|usd|eur)\s?|[£$€])?(?P<num>[-+\u2212]?(?:\d+(?:[.,]\d+)*|\.\d+)(?:e[+-]\d+)?[^\W_]*)",
     re.I,
 )
 HISTORY_POLICY = "user-only; assistant claims are not current evidence"
@@ -937,22 +941,21 @@ def unsupported_reason(tokens: list[str]) -> str:
     return "unsupported-number" if has_number else "unsupported-status"
 
 
-GLUE_BOUNDARY = re.compile(r"(?<=\d)(?=[^\W\d])|(?<=[^\W\d])(?=\d)|_")
+GLUED_STATUS = re.compile(STATUS_WORDS, re.I)
+DIGIT_OR_UNDERSCORE_RUN = re.compile(r"\w*[\d_]\w*")
 
 
 def glued_status_claims(text: str) -> bool:
     """True when a digit or underscore hides a status word from the word-edge status check.
 
-    "approved2026" and "2026_approved" carry no word edge, so the lexical status check misses them.
-    Splitting at those boundaries and comparing status words exposes only that glue. Timestamps,
-    ordinals, units and identifiers such as v1 or D1 reveal nothing and stay allowed.
+    "approved2026", "2026_approved" and "2026approvedm" carry no word edge, so the lexical status
+    check misses them. Each run of word characters that holds a digit or underscore is joined with
+    those characters removed and searched for any status word. Timestamps, ordinals, units and
+    identifiers such as v1 or D1 contain none and stay allowed.
     """
-
-    def status_words(value: str) -> set[str]:
-        return {token for token in claim_tokens(value) if not any(c.isdigit() for c in token)}
-
-    return bool(
-        status_words(GLUE_BOUNDARY.sub(" ", normalise_policy_text(text))) - status_words(text)
+    return any(
+        GLUED_STATUS.search(re.sub(r"[\d_]+", "", run))
+        for run in DIGIT_OR_UNDERSCORE_RUN.findall(normalise_policy_text(text))
     )
 
 
