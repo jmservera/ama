@@ -22,6 +22,7 @@ provider code.
   (lexical support check on listed status words and complete numeric tokens such as
   `40.5m`; an unlisted paraphrase or synonym can still pass, so it is not semantic grounding).
   A narrow negative standard-text caveat is exempt only for a cited partial reference.
+  An explicitly enabled synthetic demo may show a numeric-only failure as an unverified draft.
 * Refusal and action-claim checks are lexical, not semantic safety guarantees.
 """
 
@@ -29,6 +30,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import time
 import unicodedata
@@ -40,6 +42,7 @@ from typing import Any
 
 from zava_forward.core import (
     agent_diagnostics,
+    ai_registry,
     chat_demo_meter,
     gap_check,
     projection,
@@ -309,6 +312,12 @@ RULES_ONLY_NOTE = (
     "No record was changed. A person decides next steps."
 )
 GAP_SOURCE = "decision-gap-check"
+UNVERIFIED_NUMERIC_NOTE = (
+    "Unverified AI draft - synthetic demo only. Some numbers could not be matched to the "
+    "cited sources. Numbers, dates and deadlines may be wrong. Do not rely on this draft "
+    "to decide legal applicability or deadlines. Ask a named legal or compliance owner "
+    "to check it. No records have been changed."
+)
 SOURCE_LABELS = {
     "decision-rules": (
         "Deterministic decision or workflow rule (not generative AI; no record changed)"
@@ -319,6 +328,10 @@ SOURCE_LABELS = {
     ),
     "generative-grounded": (
         "Generative model suggestion (unapproved; check cited sources; no record changed)"
+    ),
+    "generative-demo-unverified": (
+        "Unverified generative AI draft (synthetic demo only; numeric source check failed; "
+        "may be wrong; no record changed)"
     ),
     "withheld": "Withheld: the reply checks stopped the draft (no record changed)",
     "withheld-unsupported": (
@@ -341,6 +354,7 @@ ANSWER_ORIGINS = {
     "decision-rules-fallback": "decision_rule",
     "reference-rules": "decision_rule",
     "generative-grounded": "generative_model",
+    "generative-demo-unverified": "generative_model_unverified",
     "decision-gap-check": "decision_model",
     "withheld": "withheld",
     "withheld-unsupported": "withheld",
@@ -1649,6 +1663,9 @@ class ChatPanel:
                 warning = chat_demo_meter.usage_warning(store)
                 if warning:
                     text = f"{text}\n{warning}"
+            if source == "generative-demo-unverified" and len(text) > MAX_CONTENT:
+                kind, text, cites = "withheld", WITHHELD, []
+                receipt["withhold_reason"] = "reply-bounds"
             sql = hasattr(store, "assistant_connection")
 
             def save_answer() -> dict[str, Any]:
@@ -1747,6 +1764,7 @@ class ChatPanel:
         reference_bundle = None
         isolation_gate = ("none", "none", None, "none")
         unsupported_tokens: list[str] = []
+        unverified_numeric = False
         guard_violations: tuple[str, ...] = ()
         reply_chars = 0
         unanswered: list[str] = []
@@ -2133,12 +2151,36 @@ class ChatPanel:
                             guard_violations = tuple(guard_decision.violations)
                             kind, text = "withheld", WITHHELD
                             receipt["withhold_reason"] = "regulatory-output-guard"
-                        elif unsupported:
+                        elif unsupported and not (
+                            checked
+                            and unsupported_reason(unsupported) == "unsupported-number"
+                            and os.environ.get("ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT")
+                            == "synthetic-demo-only"
+                            and ai_registry.demo_activation_honoured("chat-case-conversation")
+                            and len(parsed[0]) + len(UNVERIFIED_NUMERIC_NOTE) + 2 <= MAX_CONTENT
+                        ):
                             kind, text = "withheld", UNGROUNDED
                             receipt["withhold_reason"] = unsupported_reason(unsupported)
                         else:
                             kind, cites = "answer", parsed[1]
                             text = redact(parsed[0])[0]
+                            if unsupported:
+                                unverified_numeric = True
+                                text = f"{UNVERIFIED_NUMERIC_NOTE}\n\n{text}"
+                                receipt["unverified_draft_diagnostic"] = withhold_diagnostic(
+                                    "demo-unverified-number",
+                                    unsupported=unsupported,
+                                    guard_violations=(),
+                                    reply_chars=reply_chars,
+                                    output_tokens=int(
+                                        (receipt.get("tokens") or {}).get("completion_tokens") or 0
+                                    ),
+                                )
+                                logging.getLogger(__name__).warning(
+                                    "chat-unverified-numeric-draft skill=%s unsupported=%s",
+                                    skill,
+                                    len(unsupported),
+                                )
                             if not checked:
                                 text += "\n\n" + SOURCES_UNCHECKED_NOTE
                             if not typed_reference:
@@ -2176,7 +2218,7 @@ class ChatPanel:
                 diagnostic["reply_chars"],
                 diagnostic["output_tokens"],
             )
-        source = None
+        source = "generative-demo-unverified" if unverified_numeric else None
         if rules_first:
             rules = self._rules_answer(user, case_id, masked, skill)
             if rules:

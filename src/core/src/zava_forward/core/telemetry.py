@@ -497,7 +497,13 @@ def _raising_frame(exc: BaseException) -> str:
     return where if _SAFE_DETAIL.fullmatch(where) else "unknown"
 
 
-_GENERATIVE = {"ai", "generative-grounded", "generative_model"}
+_GENERATIVE = {
+    "ai",
+    "generative-grounded",
+    "generative_model",
+    "generative-demo-unverified",
+    "generative_model_unverified",
+}
 _DECISION_MODEL = {"decision-gap-check", "decision_model"}
 _DECISION_RULE = {"decision-rules", "decision-rules-fallback", "reference-rules", "decision_rule"}
 

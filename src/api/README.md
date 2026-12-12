@@ -1137,6 +1137,14 @@ changes or denied access clear the dialog and abort stale UI results.
 Denials during skill loading, thread creation or asking remove case context
 and return focus to the workspace; session expiry returns to sign-in instead.
 
+The default-off synthetic-demo numeric warning mode is documented in
+[core's staff reference grounding](../core/README.md#staff-reference-grounding).
+When explicitly enabled, chat labels a numeric-check failure as an unverified
+generative draft, warns that numbers, dates and deadlines may be wrong, and
+saves the warning in the reply. It does not claim that the draft passed
+grounding or that a legal deadline is verified. Other output and access guards
+remain in force.
+
 AI answers carry "AI suggestion, not approved"; the shared widget distinguishes
 workflow-only replies without claiming they are AI-generated. Citations show permitted
 record fields or named `workflow/` sources; cited AI output is still not

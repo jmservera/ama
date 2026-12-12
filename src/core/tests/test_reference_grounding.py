@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import os
 import tempfile
 import unittest
 from collections.abc import Callable
@@ -15,7 +16,14 @@ from typing import Any
 from unittest.mock import patch
 
 from regulatory_fixture import Fixture
-from zava_forward.core import assistants, chat_panel, diagnostic_logging, projection, task_contracts
+from zava_forward.core import (
+    assistants,
+    chat_panel,
+    diagnostic_logging,
+    projection,
+    task_contracts,
+    telemetry,
+)
 from zava_forward.core.ai import MAX_TEXT_BYTES, Ai
 from zava_forward.core.chat_panel import (
     REFERENCE_LIMIT_NOTE,
@@ -982,11 +990,15 @@ class ReferenceGroundingTests(unittest.TestCase):
         return str(context["stage"])
 
     def ask_case(
-        self, model: Callable[..., Any], question: str = "What is blocking funding?"
+        self,
+        model: Callable[..., Any],
+        question: str = "What is blocking funding?",
+        *,
+        skill: str = "funding-evidence",
     ) -> Any:
         tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
         return ChatPanel(self.f.iso, model, references=self.f.references).ask(
-            self.f.user, tid, question, skill="funding-evidence"
+            self.f.user, tid, question, skill=skill
         )
 
     def test_bare_case_id_citation_is_shown_with_case_sources_not_withheld(self) -> None:
@@ -1003,6 +1015,144 @@ class ReferenceGroundingTests(unittest.TestCase):
         self.assertIn("ZF-1/stage", calls[0])
         self.assertNotIn(chat_panel.SOURCES_UNCHECKED_NOTE, reply["reply"])
         self.assertIn("ZF-1/stage", [c["id"] for c in reply["citations"]])
+
+    def test_numeric_demo_draft_requires_all_explicit_demo_switches(self) -> None:
+        enabled = {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        }
+        for overrides in (
+            {"ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": ""},
+            {"ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "true"},
+            {"ZF_CHAT_DEMO_ACTIVATION": ""},
+            {"ZF_DEPLOYMENT_PROFILE": ""},
+            {"ZF_DEPLOYMENT_PROFILE": "production"},
+        ):
+            with self.subTest(overrides=overrides), patch.dict(os.environ, enabled | overrides):
+                reply = self.ask_case(
+                    lambda *_: typed_reply("Review at 777001 hours.", [PID]),
+                    question="Explain the reference.",
+                    skill="general",
+                )
+                self.assertNotEqual(reply["answer_source"], "generative-demo-unverified")
+                self.assertNotIn("777001", reply["reply"])
+
+    @patch.dict(
+        os.environ,
+        {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        },
+    )
+    def test_numeric_demo_draft_is_warned_persisted_and_not_replaced_by_law_rules(self) -> None:
+        question = "Does Awaab's Law apply to this case, and what is the deadline?"
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        panel = ChatPanel(
+            self.f.iso,
+            lambda *_: typed_reply("Review at 777001 hours.", [PID]),
+            references=self.f.references,
+        )
+        with (
+            patch.object(chat_panel, "missing_law_timescales", return_value=["24 hours"]),
+            self.assertLogs("zava_forward.core.chat_panel", level="WARNING") as logs,
+        ):
+            reply = panel.ask(self.f.user, tid, question, skill="general")
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertEqual(reply["answer_source"], "generative-demo-unverified", reply)
+        self.assertEqual(reply["answer_origin"], "generative_model_unverified")
+        self.assertTrue(reply["reply"].startswith(chat_panel.UNVERIFIED_NUMERIC_NOTE))
+        self.assertIn("Review at 777001 hours.", reply["reply"])
+        self.assertIn("numeric source check failed", reply["answer_source_label"])
+        self.assertIn(f"reference/{PID}", [c["id"] for c in reply["citations"]])
+        messages = self.f.store.chat_resume(self.f.user, tid)["messages"]
+        self.assertEqual(messages[-1]["content"], reply["reply"])
+        diagnostic = reply["consumption"]["unverified_draft_diagnostic"]
+        self.assertEqual(diagnostic["unsupported_classes"], ["number"])
+        self.assertNotIn("777001", json.dumps(diagnostic) + " ".join(logs.output))
+        self.assertEqual(telemetry.model_kind(reply["answer_source"]), "generative")
+        with patch(
+            "zava_forward.core.chat_demo_meter.usage_warning", return_value="x" * MAX_CONTENT
+        ):
+            bounded = panel.ask(self.f.user, tid, question, skill="general")
+        self.assertEqual(bounded["kind"], "withheld")
+        self.assertEqual(bounded["consumption"]["withhold_reason"], "reply-bounds")
+        self.assertNotIn("777001", bounded["reply"])
+
+    @patch.dict(
+        os.environ,
+        {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        },
+    )
+    def test_numeric_demo_draft_keeps_status_action_and_regulatory_guards(self) -> None:
+        for draft in (
+            "The funding is secured.",
+            "The funding is secured for 777001 hours.",
+            "I have approved the work for 777001 hours.",
+            "The statutory duty is satisfied after 777001 hours.",
+        ):
+            with self.subTest(draft=draft):
+                reply = self.ask_case(
+                    lambda *_, draft=draft: typed_reply(draft, [PID]),
+                    question="Explain the reference.",
+                    skill="general",
+                )
+                self.assertNotEqual(reply["answer_source"], "generative-demo-unverified", reply)
+                self.assertNotIn(draft, reply["reply"])
+                self.assertNotIn("777001", reply["reply"])
+
+    @patch.dict(
+        os.environ,
+        {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        },
+    )
+    def test_numeric_demo_draft_keeps_citation_and_isolation_guards(self) -> None:
+        for citations in (["ZF-9/invented"], [PID]):
+            with (
+                self.subTest(citations=citations),
+                patch.object(
+                    self.f.iso,
+                    "_withheld",
+                    wraps=self.f.iso._withheld,
+                    side_effect=(
+                        (lambda _user, _thread, text: "777001" in text)
+                        if citations == [PID]
+                        else None
+                    ),
+                ),
+            ):
+                reply = self.ask_case(
+                    lambda *_, citations=citations: typed_reply(
+                        "Review at 777001 hours.", citations
+                    ),
+                    question="Explain the reference.",
+                    skill="general",
+                )
+                self.assertNotEqual(reply["answer_source"], "generative-demo-unverified", reply)
+                self.assertNotIn("777001", reply["reply"])
+
+    @patch.dict(
+        os.environ,
+        {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        },
+    )
+    def test_numeric_demo_mode_does_not_relabel_grounded_answers(self) -> None:
+        reply = self.ask_case(
+            lambda *_: typed_reply(QUOTE, [PID]), question="Explain the reference.", skill="general"
+        )
+        self.assertEqual(reply["answer_source"], "generative-grounded", reply)
+        self.assertNotIn(chat_panel.UNVERIFIED_NUMERIC_NOTE, reply["reply"])
+        self.assertNotIn("unverified_draft_diagnostic", reply["consumption"])
 
     def test_unusable_first_reply_gets_one_repair_retry(self) -> None:
         stage = self.case_stage()

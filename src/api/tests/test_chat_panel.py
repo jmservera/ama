@@ -1382,6 +1382,25 @@ class PanelTests(roles.Matrix):
             expect(
                 page.get_by_role("log", name="Employee assistant conversation")
             ).to_have_attribute("aria-live", "polite")
+            page.route(
+                "**/api/chat/threads/*/ask",
+                lambda route: route.fulfill(
+                    json={
+                        "kind": "answer",
+                        "reply": chat_panel.UNVERIFIED_NUMERIC_NOTE + "\n\nReview at 777001 hours.",
+                        "skill": "general",
+                        "model": "synthetic",
+                        "answer_source": "generative-demo-unverified",
+                    }
+                ),
+            )
+            question.fill("Explain the reference")
+            question.press("Enter")
+            draft = page.locator(".chat-widget-assistant").last
+            expect(draft).to_contain_text("Unverified generative AI draft")
+            expect(draft).to_contain_text(chat_panel.UNVERIFIED_NUMERIC_NOTE)
+            expect(draft).not_to_contain_text("grounded on case rules and records")
+            page.unroute("**/api/chat/threads/*/ask")
             page.route("**/api/chat/threads/*/ask", lambda route: route.abort())
             question.fill("Keep my unsent question")
             question.press("Enter")
@@ -1773,8 +1792,18 @@ class AttributionRenderTests(unittest.TestCase):
             {"kind": "withheld", "model": "m-1", "consumption": called, "label": "Workflow-only"},
             {"kind": "abstain", "model": "workflow-only", "workflow_only": True, "label": "L"},
             {"kind": "refused", "model": "workflow-only", "workflow_only": True},
+            {
+                "kind": "answer",
+                "model": "m-1",
+                "answer_source": "generative-demo-unverified",
+                "reply": "Unverified AI draft - synthetic demo only. Numbers may be wrong.",
+                "consumption": {
+                    "model_calls": 1,
+                    "grounding_sources": ["synthetic-reference@v1#0001"],
+                },
+            },
         )
-        rules, fallback, gen, legacy_gen, legacy_rules, withheld, abstain, refused = (
+        rules, fallback, gen, legacy_gen, legacy_rules, withheld, abstain, refused, unverified = (
             g["text"] for g in got
         )
         self.assertIn(
@@ -1804,6 +1833,19 @@ class AttributionRenderTests(unittest.TestCase):
             gen,
         )
         self.assertIn("generative AI model (m-1) grounded on case rules and records", gen)
+        self.assertIn(
+            "Answer origin: Unverified generative AI draft (synthetic demo only; "
+            "numeric source check failed; may be wrong; no record changed)",
+            unverified,
+        )
+        self.assertIn(
+            "Unverified AI draft - synthetic demo only. Numbers may be wrong.", unverified
+        )
+        self.assertIn("Numbers, dates and deadlines may be wrong.", unverified)
+        self.assertNotIn("grounded on case rules and records", unverified)
+        self.assertIn("Cited reference documents (numeric check failed)", unverified)
+        self.assertNotIn("Grounded on reference documents", unverified)
+        self.assertNotIn("not generative AI", unverified)
         self.assertIn(
             "Answer origin: Generative model suggestion (unapproved; check cited sources; no record changed)",
             legacy_gen,
