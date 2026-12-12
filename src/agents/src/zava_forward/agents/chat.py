@@ -33,7 +33,7 @@ AI_SUSPENDED = "ai-suspended"
 ALLOWANCE_USED = "allowance-used"
 SPEND_HELD = "spend-held"
 BUDGET_HOLDS = frozenset({"call-budget-limit", "token-budget-limit", "money-budget-limit"})
-CHAT_MAX_TOKENS = 600
+CHAT_MAX_TOKENS = 5000
 CHAT_TIMEOUT = 20
 
 

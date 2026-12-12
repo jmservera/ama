@@ -119,6 +119,10 @@ cost below an unestablished quality floor as a saving.
 
 The adapter preserves validated usage independently per invocation, including
 failure or completion-time admission revocation; no shared last-call state.
+Employee chat allows up to 5,000 completion tokens per call, including hidden
+reasoning on reasoning models. The same bound reaches the provider request
+and financial reservation. Explicit smaller adapter limits remain supported;
+other task limits, call/depth caps and spend admission are unchanged.
 Admission callback exceptions before dispatch report `admission-check-failed`
 with zero model calls. Completion callback exceptions report
 `completion-check-failed` with the provider's known calls and validated usage;

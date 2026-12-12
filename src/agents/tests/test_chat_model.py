@@ -96,6 +96,24 @@ class ChatModelTests(unittest.TestCase):
         model = ChatModel(worker(dict(outcome="returned", text="hello")), admission=lambda: None)
         self.assertEqual(model("s", "p"), ModelReply("hello"))
 
+    def test_completion_budget_reaches_reasoning_provider_without_changing_overrides(self) -> None:
+        for override, expected in ((None, 5000), (600, 600)):
+            with self.subTest(override=override):
+                ledger = Ledger()
+                model, transport = metered_model(ledger)
+                if override is not None:
+                    model.max_tokens = override
+                with (
+                    patch.object(Ai, "_reasoning", return_value=True),
+                    patch.object(ledger, "reserve", wraps=ledger.reserve) as reserve,
+                ):
+                    model("s", "p")
+                body = json.loads(transport.call_args.args[0].data)
+                self.assertEqual(body["max_completion_tokens"], expected)
+                self.assertEqual(reserve.call_args.args[3], expected)
+                self.assertEqual(body["reasoning_effort"], "low")
+                self.assertNotIn("max_tokens", body)
+
     def test_every_failure_is_model_unavailable_without_provider_text(self) -> None:
         for result in (
             RuntimeError("secret provider detail"),
