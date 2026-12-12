@@ -513,6 +513,24 @@ class ReferenceGroundingTests(unittest.TestCase):
         only = {"finance": {"commitments": [{"status": "Approved"}]}}
         self.assertEqual(projection.withheld_case_values(only, {}), ())
 
+    def test_not_recorded_grant_state_is_not_a_private_value_but_other_fields_stay_private(
+        self,
+    ) -> None:
+        store = SimpleNamespace(
+            cases={
+                "ZF-9": {
+                    "grants": [{"state": "Not recorded"}, {"state": "Held for Dave Smith"}],
+                }
+            }
+        )
+        values = projection.out_of_scope_values(store, self.f.user)["ZF-9"]
+        self.assertNotIn("not recorded", values)
+        self.assertIn("held for dave smith", values)
+        only = {"grants": [{"state": "Not recorded"}]}
+        self.assertEqual(projection.withheld_case_values(only, {}), ())
+        sensitive = {"resident": {"adjustment": "Not recorded"}}
+        self.assertIn("not recorded", projection.withheld_case_values(sensitive, {}))
+
     def test_an_ordinary_upload_reason_elsewhere_does_not_withhold_an_answer(self) -> None:
         self.f.store.cases["ZF-2"].setdefault("documents", []).append({"reason": "review"})
         draft = typed_reply("Review the syn-free items with the surveyor.", ["workflow/boundaries"])

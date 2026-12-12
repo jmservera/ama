@@ -245,6 +245,9 @@ REFERENCE_REPLY_INSTRUCTIONS = (
     "Every citation must be copied exactly from a key in the sources block, for example "
     '"CASE-ID/stage" or "workflow/boundaries"; a bare CASE-ID is not a valid citation, and '
     "the case id alone never counts. Use basis case when the answer rests on case facts. "
+    "Put citation IDs only in the citations arrays, not in answer or handoff text. "
+    "Use unnumbered prose or bullets, not numbered headings or lists. Copy dates and times "
+    "exactly as supplied in the cited source; do not reformat them or add numeric labels. "
     "Return only the JSON object, with no code fence or text around it. "
     'For abstention return only {"answer":"","citations":[]}.'
 )

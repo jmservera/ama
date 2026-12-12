@@ -129,6 +129,9 @@ separate from release of a retrofit hold. A closed scalar allowlist carries cate
 service classification, awareness time, recorded response deadline, clock
 label/basis and owner. Safeguarding clock labels remain neutral for employees
 without reason visibility. Reports, notes and hazard history are excluded.
+The closed grant state `Not recorded` is a shared workflow label only at
+`grants.*.state`, so it cannot block a citation about missing hazard classification.
+Unknown grant values and the same words in sensitive fields remain screened.
 The same bounded hazard context survives specialist chat lenses.
 Applicability answers should explain which cited conditions match or remain
 unknown before handing off the unresolved question. Recorded operational

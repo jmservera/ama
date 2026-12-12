@@ -538,6 +538,7 @@ _WORKFLOW_LABELS = {
     ("finance", "invoices", "*", "status"): frozenset(("received", "matched", "exceptions")),
     ("finance", "commitments", "*", "status"): frozenset(("raised", "approved", "cancelled")),
     ("service_requests", "*", "route"): frozenset(("complaint",)),
+    ("grants", "*", "state"): frozenset(("not recorded",)),
 }
 
 

@@ -206,6 +206,53 @@ class AwaabsLawAnswerTests(unittest.TestCase):
                 else:
                     self.assertIn("No service response deadline", reply["reply"])
 
+    def test_projected_hazard_classification_does_not_collide_with_another_grant_state(
+        self,
+    ) -> None:
+        with self.f.store.lock:
+            self.f.store._case("ZF-2")["grants"] = [{"state": "Not recorded"}]
+            self.f.store.save()
+
+        def model(_system: str, prompt: str) -> str:
+            sources = json.loads(
+                prompt.split("<<UNTRUSTED sources\n", 1)[1].split("\nUNTRUSTED>>", 1)[0]
+            )
+            cite = "ZF-1/hazards.0.classification"
+            self.assertIn("not recorded", sources[cite].casefold())
+            reference = next(
+                key
+                for key in sources
+                if key.startswith("reference/awaabs-law-phase-1-guidance-2025")
+            )
+            return json.dumps(
+                dict(
+                    answer=(
+                        f"The recorded hazard classification is: {sources[cite]}. "
+                        "If it is an emergency hazard, the guidance gives 24 hours; "
+                        "for a significant hazard, investigation within 10 working days "
+                        "and safety work within 5 working days after investigation."
+                    ),
+                    citations=[cite, reference],
+                    basis="case",
+                    record_scope="workflow/visibility",
+                    reference_scope="reference/status",
+                    handoff=dict(
+                        text="Ask the hazard owner to confirm the service classification.",
+                        citations=["ZF-1/hazards.0.owner"],
+                    ),
+                )
+            )
+
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
+            self.f.user,
+            tid,
+            "Does Awaab's Law apply to this case, and what is the deadline?",
+            skill="general",
+        )
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertEqual(reply["answer_origin"], "generative_model", reply)
+
     @patch.dict("os.environ", {"ZF_REASON_ROLES": "Building Safety Liaison"})
     def test_no_reason_role_chat_never_sends_safeguarding_clock_labels(self) -> None:
         self.assertFalse(projection.can_see_reason(self.f.user))
