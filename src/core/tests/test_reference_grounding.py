@@ -325,7 +325,7 @@ class ReferenceGroundingTests(unittest.TestCase):
 
     def test_case_chat_falls_back_to_rules_when_typed_reply_is_unusable(self) -> None:
         truncated = typed_reply("The case is blocked.", ["workflow/boundaries"])[:60]
-        capped = {"prompt_tokens": 9000, "completion_tokens": 600, "total_tokens": 9600}
+        capped = {"prompt_tokens": 9000, "completion_tokens": 5000, "total_tokens": 14000}
 
         def cut_off(*_: str) -> chat_panel.ModelReply:
             return chat_panel.ModelReply(truncated, usage=capped)
@@ -341,6 +341,35 @@ class ReferenceGroundingTests(unittest.TestCase):
                     self.f.user, tid, "What is blocking this case?", skill="general"
                 )
                 self.assertEqual(reply["kind"], expected, reply)
+
+    def test_rules_fallback_uses_the_effective_adapter_completion_bound(self) -> None:
+        class CutOff:
+            def __init__(self, max_tokens: int, used: int) -> None:
+                self.max_tokens = max_tokens
+                self.used = used
+
+            def __call__(self, *_: str) -> chat_panel.ModelReply:
+                return chat_panel.ModelReply(
+                    typed_reply("The case is blocked.", ["workflow/boundaries"])[:60],
+                    usage=dict(
+                        prompt_tokens=9000,
+                        completion_tokens=self.used,
+                        total_tokens=9000 + self.used,
+                    ),
+                )
+
+        for bound, used, expected in (
+            (5000, 700, "withheld"),
+            (5000, 5000, "answer"),
+            (600, 600, "answer"),
+        ):
+            with self.subTest(bound=bound, used=used):
+                tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+                reply = ChatPanel(
+                    self.f.iso, CutOff(bound, used), references=self.f.references
+                ).ask(self.f.user, tid, "What is blocking this case?", skill="general")
+                self.assertEqual(reply["kind"], expected, reply)
+                self.assertEqual(reply["consumption"]["role_limits"]["output_tokens"], bound)
 
     def test_withheld_with_nothing_retrieved_invents_no_reason(self) -> None:
         empty: dict[str, Any] = {"sources": [], "status": {}}
@@ -830,7 +859,7 @@ class ReferenceGroundingTests(unittest.TestCase):
                     system, prompt, chat_panel.OUTPUT_TOKENS, 0, True
                 )
                 self.assertLessEqual(len(body), MAX_TEXT_BYTES)
-                self.assertEqual(json.loads(body)["max_completion_tokens"], 600)
+                self.assertEqual(json.loads(body)["max_completion_tokens"], 5000)
                 self.assertNotIn(REFERENCE_LIMIT_NOTE, reply["reply"])
 
     def test_old_history_gives_way_before_reference_excerpts(self) -> None:

@@ -629,12 +629,14 @@ class PanelTests(roles.Matrix):
         status = self.api(ROLE, "/api/chat/status")[1]
         limits = status["limits"]
         self.assertEqual((limits["calls_per_request"], limits["memory_used"]), (6, False))
+        self.assertEqual(limits["output_tokens"], 5000)
         self.assertEqual(
             (limits["context_chars"], limits["history_chars"]),
             (chat_panel.MAX_INPUT_CHARS, chat_panel.MAX_HISTORY_CHARS),
         )
         roles_report = status["role_limits"]
         self.assertEqual(roles_report[ROLE]["calls_per_request"], 6)
+        self.assertEqual(roles_report[ROLE]["output_tokens"], 5000)
         self.assertEqual(status["your_role_limits"], roles_report[ROLE])
         for role in ("Contractor", "Application Administrator"):
             self.assertEqual(
@@ -1553,7 +1555,7 @@ class DemoActivationGuardrailPersistenceTests(Base):
         )
         try:
             with call_context(context):
-                return self.live.ai.evidence("system", "question", 600)  # type: ignore[no-any-return]
+                return self.live.ai.evidence("system", "question", chat_panel.OUTPUT_TOKENS)  # type: ignore[no-any-return]
         finally:
             self.reply = self.cited_reply
 

@@ -21,7 +21,7 @@ from unittest.mock import patch
 import release_support
 
 # The installed agents distribution lacks a py.typed marker.
-from zava_forward.agents.chat import ChatModel  # type: ignore[import-untyped]
+from zava_forward.agents.chat import CHAT_MAX_TOKENS, ChatModel  # type: ignore[import-untyped]
 from zava_forward.agents.dispatch import (  # type: ignore[import-untyped]
     AgentWorker,
     ResultMessage,
@@ -127,9 +127,11 @@ class ConsumptionApi(unittest.TestCase):
         capability: str,
         deployment: str = "standard",
         temperature: float = 0,
-        output: int = 600,
+        output: int | None = None,
         **extra: Any,
     ) -> None:
+        if output is None:
+            output = CHAT_MAX_TOKENS if capability == TASK else 600
         meter = self.service.consumption
         price = meter.price(
             source="https://prices.azure.com/api/retail/prices",
@@ -1034,7 +1036,8 @@ class ConsumptionApi(unittest.TestCase):
                 receipt = answer["consumption"]
                 latest = [r for r in self.records() if r["kind"] == "reserved"][-1]
                 self.assertEqual(
-                    latest["configuration"], self.inner.configuration("standard", 0, 600)
+                    latest["configuration"],
+                    self.inner.configuration("standard", 0, CHAT_MAX_TOKENS),
                 )
                 self.assertEqual(latest["prompt"], reference(SYSTEM))
                 self.assertEqual(latest["attempt"], latest["root"])
@@ -1108,7 +1111,7 @@ class ConsumptionApi(unittest.TestCase):
                     held=failed,
                     eligible=False,
                     output=reference(f"chat:{thread['id']}:{contexts[0].root}"),
-                    configuration=self.inner.configuration("standard", 0, 600),
+                    configuration=self.inner.configuration("standard", 0, CHAT_MAX_TOKENS),
                     prompt=reference(SYSTEM),
                     root=contexts[0].root,
                     attempt=contexts[0].root,

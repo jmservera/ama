@@ -568,7 +568,7 @@ MAX_HISTORY_CHARS = 4000
 SAVE_LOCK_RETRIES = 2
 MAX_QUESTION_CHARS = 1000
 MAX_THREAD_TURNS = 100
-OUTPUT_TOKENS = 600
+OUTPUT_TOKENS = 5000
 CHAT_ROLES = (
     "Retrofit Coordinator",
     "Resident Liaison Officer",
@@ -630,19 +630,22 @@ def _retry_lock_busy[T](what: str, save: Callable[[], T]) -> T:
             )
 
 
-def role_limits(role: object = None) -> dict[str, Any]:
+def role_limits(role: object = None, *, output_tokens: int | None = None) -> dict[str, Any]:
     """Bounds for one role. Any role not listed gets no model calls and no chat access."""
     allowed = role in CHAT_ROLES
     return dict(
         access=allowed,
         calls_per_request=CALLS_PER_REQUEST if allowed else 0,
         turns_per_thread=MAX_THREAD_TURNS if allowed else 0,
-        output_tokens=OUTPUT_TOKENS if allowed else 0,
+        output_tokens=(OUTPUT_TOKENS if output_tokens is None else output_tokens) if allowed else 0,
     )
 
 
-def all_role_limits() -> dict[str, dict[str, Any]]:
-    return {role: role_limits(role) for role in (*CHAT_ROLES, *NO_CHAT_ROLES)}
+def all_role_limits(*, output_tokens: int | None = None) -> dict[str, dict[str, Any]]:
+    return {
+        role: role_limits(role, output_tokens=output_tokens)
+        for role in (*CHAT_ROLES, *NO_CHAT_ROLES)
+    }
 
 
 @dataclass(frozen=True)
@@ -1175,6 +1178,13 @@ class ChatPanel:
             guard_telemetry if guard_telemetry is not None else GuardTelemetry()
         )
 
+    @property
+    def output_tokens(self) -> int:
+        bound = getattr(self.model, "max_tokens", OUTPUT_TOKENS)
+        if not isinstance(bound, int) or isinstance(bound, bool) or bound < 1:
+            raise ValueError("The chat model completion bound must be a positive integer.")
+        return bound
+
     @staticmethod
     def _source_kind(cite: str) -> str:
         if cite.startswith("reference/"):
@@ -1380,8 +1390,7 @@ class ChatPanel:
         receipt["tokens"] = _sum_usage(receipt.get("tokens"), valid_usage(result.usage))
         return result.text
 
-    @staticmethod
-    def _receipt(tid: str, role: object = None) -> dict[str, Any]:
+    def _receipt(self, tid: str, role: object = None) -> dict[str, Any]:
         return dict(
             thread_id=tid,
             task=TASK,
@@ -1395,7 +1404,7 @@ class ChatPanel:
             history_limit_chars=MAX_HISTORY_CHARS,
             memory_used=False,
             calls_per_request=role_limits(role)["calls_per_request"],
-            role_limits=role_limits(role),
+            role_limits=role_limits(role, output_tokens=self.output_tokens),
             thread_turns_used=0,
             thread_turn_limit=MAX_THREAD_TURNS,
             context_chars=0,
@@ -1595,7 +1604,7 @@ class ChatPanel:
 
         def save_question() -> tuple[dict[str, Any], int, int]:
             with store.lock:
-                limits = role_limits(user.get("role"))
+                limits = role_limits(user.get("role"), output_tokens=self.output_tokens)
                 current_thread = store.chat_resume(user, tid)
                 prior_turns = sum(1 for m in current_thread["messages"] if m["role"] == "user")
                 seq = store.chat_add_message(user, tid, "user", masked)["seq"]
@@ -2175,7 +2184,8 @@ class ChatPanel:
                 kind, text, source = "answer", body + "\n" + RULES_ONLY_NOTE, "decision-rules"
         usage = receipt.get("tokens")
         output_capped = (
-            isinstance(usage, dict) and int(usage.get("completion_tokens") or 0) >= OUTPUT_TOKENS
+            isinstance(usage, dict)
+            and int(usage.get("completion_tokens") or 0) >= self.output_tokens
         )
         ungrounded = kind == "withheld" and (
             text == UNGROUNDED

@@ -864,6 +864,11 @@ def redact_staff_detail(user, d):
             if taskqueues.is_safeguarding_item(item) or taskqueues.is_safeguarding(item.get("category")):
                 item["category"] = "Safety review"
                 item["clock_label"] = "Safety review clock"
+                if item.get("unassigned") and item.get("owner_id") == "ESC-SG-DUTY":
+                    item["owner"] = "Building Safety Liaison duty lead"
+                    if d.get("status", "").startswith("Stopped until Safeguarding duty lead "):
+                        d["status"] = d["status"].replace(
+                            "Safeguarding duty lead", "Building Safety Liaison duty lead", 1)
                 item["clock_text"] = str(item.get("clock_text", "")).replace(
                     "Safeguarding clock", "Safety clock")
             for entry in (*item.get("history", []), item.get("legacy_record")):

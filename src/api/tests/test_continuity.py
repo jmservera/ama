@@ -10,7 +10,7 @@ from unittest import mock
 import test_mvp
 from test_assistants import Base, Provider, canonical, config, proposal
 from zava_forward.api.server import CHAT_TASK, chat_admission
-from zava_forward.agents.chat import ChatModel
+from zava_forward.agents.chat import CHAT_MAX_TOKENS, ChatModel
 from zava_forward.agents.dispatch import AgentWorker
 from zava_forward.core import chat_demo_meter, continuity
 from zava_forward.core.ai_consumption import CallContext, call_context, reference
@@ -445,7 +445,7 @@ class ChatDemoMeterOnSqlStore(Base):
             for attempt in range(chat_demo_meter.CHAT_CALLS_PER_REQUEST + 1):
                 context = CallContext(root, reference(str(attempt)), CHAT_TASK, "retrofit-case", reference(CHAT_TASK), reference("s"))
                 with call_context(context):
-                    outcomes.append(store.ai.evidence("system", "q", 600)["outcome"])
+                    outcomes.append(store.ai.evidence("system", "q", CHAT_MAX_TOKENS)["outcome"])
         self.assertEqual(outcomes, ["returned"] * 6 + ["financial-held"])
         self.assertEqual(self.kinds(service).count("reserved"), 6)
 
@@ -462,7 +462,7 @@ class ChatDemoMeterOnSqlStore(Base):
                 root = reference(f"question-{number}")
                 context = CallContext(root, root, CHAT_TASK, "retrofit-case", reference(CHAT_TASK), reference("s"))
                 with call_context(context):
-                    outcomes.append(store.ai.evidence("system", "q", 600)["outcome"])
+                    outcomes.append(store.ai.evidence("system", "q", CHAT_MAX_TOKENS)["outcome"])
         self.assertEqual(outcomes, ["returned"] * 20 + ["financial-held"])
         self.assertEqual(opened.call_count, 20)
         with service.transaction() as db:

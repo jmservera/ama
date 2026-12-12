@@ -304,6 +304,28 @@ class AwaabsLawAnswerTests(unittest.TestCase):
                 owner_context = self.f.store.detail("ZF-1", self.f.owner)
                 self.assertIn("Safeguarding", owner_context["hazards"][0]["clock_label"])
 
+    @patch.dict("os.environ", {"ZF_REASON_ROLES": "Building Safety Liaison"})
+    def test_unassigned_safeguarding_owner_is_neutral_in_restricted_chat(self) -> None:
+        with self.f.store.lock:
+            self.f.store._case("ZF-1")["hazards"][0].update(category="Safeguarding", owner="")
+            self.f.store.save()
+        captured: list[str] = []
+
+        def model(_system: str, prompt: str) -> str:
+            captured.append(prompt)
+            return json.dumps(dict(answer="Check the case.", citations=["workflow/boundaries"]))
+
+        with patch("zava_forward.core.taskqueues._resolve_person", return_value=None):
+            context = self.f.store.detail("ZF-1", self.f.owner)
+            self.assertEqual(context["hazards"][0]["owner"], "Safeguarding duty lead")
+            tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+            ChatPanel(self.f.iso, model).ask(
+                self.f.user, tid, "Who owns the response?", skill="general"
+            )
+        self.assertEqual(len(captured), 1)
+        self.assertNotIn("Safeguarding duty lead", captured[0])
+        self.assertIn("Building Safety Liaison duty lead", captured[0])
+
     def test_rules_answer_quotes_the_timescales_with_citations(self) -> None:
         bundle = self.f.references("quality-evidence", QUESTION)
         result = law_rules_answer(bundle)

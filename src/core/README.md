@@ -127,8 +127,9 @@ A total count discloses omitted records, and each selected hazard retains its
 recorded released flag and projected response state. A completed response is
 separate from release of a retrofit hold. A closed scalar allowlist carries category, priority,
 service classification, awareness time, recorded response deadline, clock
-label/basis and owner. Safeguarding clock labels remain neutral for employees
-without reason visibility. Reports, notes and hazard history are excluded.
+label/basis and owner. Safeguarding clock labels and synthetic unassigned-owner
+labels remain neutral for employees without reason visibility; actual named
+owners are preserved. Reports, notes and hazard history are excluded.
 The closed grant state `Not recorded` is a shared workflow label only at
 `grants.*.state`, so it cannot block a citation about missing hazard classification.
 Unknown grant values and the same words in sensitive fields remain screened.
@@ -152,6 +153,10 @@ shared specialist prompt or add case claims after output validation.
 Chat measures the final serialized input against its hard cap. If optional
 references do not fit, it keeps the original case/history context and discloses
 the omission; an over-budget case-only prompt still does not call the model.
+The default completion cap is 5,000 tokens, including hidden reasoning. Role
+reporting, provider requests, financial reservations and capped-output checks
+share this bound; an explicit adapter override also governs its receipts and
+capped-output checks.
 
 The shared prompt, data binding and task-contract version changed. Existing
 release evidence must be renewed; this implementation does not grant activation
