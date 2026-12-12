@@ -2,7 +2,7 @@
 title: Zava Forward core library
 description: Domain, store, ledger, law store, chat storage and synthetic-data documentation for the core project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-12-10
+ms.date: 2026-12-12
 ms.topic: reference
 ---
 
@@ -110,16 +110,26 @@ bounded exception, as does the exact licensed-document-not-held construction.
 Other completion assertions, statuses and numbers remain checked.
 For explicit advisory turns with references, the model must return the
 answer and citations plus a source-kind `basis`, exact `record_scope` and
-`reference_scope` pointers, and a separately cited `handoff`. Invalid,
-unknown or wrong-kind evidence fields withhold the draft. The application
-accepts the exact known `reference/status` ID as a `reference-status` kind
-alias only; it cannot stand for a provision or case kind. The application
+`reference_scope` pointers, and a separately cited `handoff`. The `basis`
+describes the primary evidence; a case assessment may cite both visible
+case facts and supplied provisions while distinguishing their claims.
+The application resolves citations to permitted source keys and
 reconciles actual record visibility, reference notice and material gaps
 before checks, then publishes the same flat reply and citation array.
 Each authored section is checked against only its own citations; the
 mandatory notice cannot support an unrelated status or figure. All assembled
 text is checked for isolation, action and regulatory violations. The union
 of citations and assembled text stay within the existing limits.
+
+Case chat includes at most three hazards from the employee's existing
+role-projected case view. A closed scalar allowlist carries category, priority,
+service classification, awareness time, recorded response deadline, clock
+label/basis and owner. Reports, notes and hazard history are excluded.
+Applicability answers should explain which cited conditions match or remain
+unknown before handing off the unresolved question. Recorded operational
+deadlines are not statutory deadlines. An exact statutory date must already
+appear in a cited source; otherwise the answer gives the relevant trigger
+and timescale without inventing a date or deciding legal applicability.
 
 Legacy chat with no selected skill keeps its existing parser and post-check
 notice. Reference-free, omitted-reference and rules-first turns are unchanged.

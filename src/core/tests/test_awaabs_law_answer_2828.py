@@ -120,6 +120,88 @@ class AwaabsLawAnswerTests(unittest.TestCase):
         text = "x " * 900 + "\n" + "Landlords must act within 5 working days. " + "y " * 50
         self.assertIn("5 working days", excerpt_window(text, 400))
 
+    def test_applicability_answer_combines_visible_hazard_and_reference_evidence(self) -> None:
+        question = "Does Awaab's Law apply to this case, and what is the deadline?"
+        bundle = self.f.references("general", question)
+        reference_ids = [f"reference/{source['id']}" for source in bundle["sources"]]
+        for deadline in ("2026-10-29T10:00:00Z", None):
+            with self.subTest(deadline=deadline):
+                with self.f.store.lock:
+                    case = self.f.store._case("ZF-1")
+                    case["hazards"][0].update(
+                        category="Electrical",
+                        priority="Routine",
+                        classification="Unverified report",
+                        response_due_at=deadline,
+                    )
+                    self.f.store.save()
+                captured: list[dict[str, str]] = []
+
+                def model(
+                    _system: str,
+                    prompt: str,
+                    *,
+                    deadline: str | None = deadline,
+                    captured: list[dict[str, str]] = captured,
+                ) -> str:
+                    sources = json.loads(
+                        prompt.split("<<UNTRUSTED sources\n", 1)[1].split("\nUNTRUSTED>>", 1)[0]
+                    )
+                    captured.append(sources)
+                    category = sources["ZF-1/hazards.0.category"]
+                    classification = sources["ZF-1/hazards.0.classification"]
+                    label = sources["ZF-1/hazards.0.clock_label"]
+                    ids = [
+                        *reference_ids,
+                        "ZF-1/hazards.0.category",
+                        "ZF-1/hazards.0.classification",
+                        "ZF-1/hazards.0.clock_label",
+                    ]
+                    answer = (
+                        f"The case records {category}: {classification}. "
+                        "Applicability needs the service's hazard classification. "
+                        f"The recorded clock is {label}, not a statutory deadline. "
+                    )
+                    if deadline:
+                        recorded = sources["ZF-1/hazards.0.response_due_at"]
+                        answer += f"The recorded service response is due {recorded}. "
+                        ids.append("ZF-1/hazards.0.response_due_at")
+                    else:
+                        answer += "No service response deadline is supplied. "
+                    answer += (
+                        "If it is an emergency hazard, the guidance gives 24 hours; "
+                        "for a significant hazard, investigation within 10 working days "
+                        "and safety work within 5 working days after investigation."
+                    )
+                    return json.dumps(
+                        dict(
+                            answer=answer,
+                            citations=ids,
+                            basis="case",
+                            record_scope="workflow/visibility",
+                            reference_scope="reference/status",
+                            handoff=dict(
+                                text="Ask the hazard owner for the service classification.",
+                                citations=["ZF-1/hazards.0.owner"],
+                            ),
+                        )
+                    )
+
+                tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+                reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
+                    self.f.user, tid, question, skill="general"
+                )
+                self.assertEqual(reply["kind"], "answer", reply)
+                self.assertEqual(reply["answer_origin"], "generative_model", reply)
+                self.assertEqual(len(captured), 1)
+                self.assertIn("Electrical", reply["reply"])
+                self.assertIn("not a statutory deadline", reply["reply"])
+                self.assertNotIn("PRIVATE-REPORT-CANARY", json.dumps(captured))
+                if deadline:
+                    self.assertIn(deadline, reply["reply"])
+                else:
+                    self.assertIn("No service response deadline", reply["reply"])
+
     def test_rules_answer_quotes_the_timescales_with_citations(self) -> None:
         bundle = self.f.references("quality-evidence", QUESTION)
         result = law_rules_answer(bundle)

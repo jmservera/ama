@@ -33,6 +33,7 @@ from zava_forward.core.chat_panel import (
 )
 from zava_forward.core.chat_privacy import redact
 from zava_forward.core.chatthreads import MAX_CONTENT, ChatNotFound
+from zava_forward.core.export_fields import chat_case
 from zava_forward.core.sqlstore import SqlStore
 from zava_forward.core.store import Store
 
@@ -89,6 +90,34 @@ class PureTests(unittest.TestCase):
             "ZF-1", dict(stage="Survey", resident=dict(adjustment="None"), empty="")
         )
         self.assertEqual(found, {"ZF-1/stage": "Survey", "ZF-1/resident.adjustment": "None"})
+
+    def test_chat_hazard_sources_are_bounded_and_exclude_reports_and_history(self) -> None:
+        hazard = dict(
+            category="Electrical",
+            priority="Routine",
+            classification="Unverified report",
+            aware_at="2026-09-09T09:00:00Z",
+            response_due_at="2026-09-23T09:00:00Z",
+            clock_label="Operational work-start clock",
+            clock_basis="recorded_service_deadline",
+            owner="Service owner",
+            source="PRIVATE-REPORT",
+            notes="PRIVATE-NOTE",
+            history=[{"reason": "PRIVATE-HISTORY"}],
+        )
+        found = permitted_sources("ZF-1", chat_case({"hazards": [hazard] * 4}))
+        self.assertEqual(found["ZF-1/hazards.0.category"], "Electrical")
+        self.assertEqual(found["ZF-1/hazards.0.classification"], "Unverified report")
+        self.assertEqual(found["ZF-1/hazards.0.aware_at"], "2026-09-09T09:00:00Z")
+        self.assertEqual(found["ZF-1/hazards.0.response_due_at"], "2026-09-23T09:00:00Z")
+        self.assertEqual(found["ZF-1/hazards.2.clock_basis"], "recorded_service_deadline")
+        self.assertFalse(any(key.startswith("ZF-1/hazards.3.") for key in found))
+        self.assertNotIn("PRIVATE-", json.dumps(found))
+
+    def test_malformed_chat_hazards_refuse_instead_of_dropping(self) -> None:
+        for hazards in ("Electrical", [None], [{"response_due_at": {"date": "unknown"}}]):
+            with self.subTest(hazards=hazards), self.assertRaises(ValueError):
+                chat_case({"hazards": hazards})
 
     def test_skill_lenses_never_add_case_data_or_unrelated_categories(self) -> None:
         sources = {
