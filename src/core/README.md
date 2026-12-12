@@ -2,7 +2,7 @@
 title: Zava Forward core library
 description: Domain, store, ledger, law store, chat storage and synthetic-data documentation for the core project, split from the former mvp README in M6 of #199
 author: AMA programme
-ms.date: 2026-12-10
+ms.date: 2026-12-12
 ms.topic: reference
 ---
 
@@ -110,16 +110,70 @@ bounded exception, as does the exact licensed-document-not-held construction.
 Other completion assertions, statuses and numbers remain checked.
 For explicit advisory turns with references, the model must return the
 answer and citations plus a source-kind `basis`, exact `record_scope` and
-`reference_scope` pointers, and a separately cited `handoff`. Invalid,
-unknown or wrong-kind evidence fields withhold the draft. The application
-accepts the exact known `reference/status` ID as a `reference-status` kind
-alias only; it cannot stand for a provision or case kind. The application
+`reference_scope` pointers, and a separately cited `handoff`. The `basis`
+describes the primary evidence; a case assessment may cite both visible
+case facts and supplied provisions while distinguishing their claims.
+The application resolves citations to permitted source keys and
 reconciles actual record visibility, reference notice and material gaps
 before checks, then publishes the same flat reply and citation array.
 Each authored section is checked against only its own citations; the
 mandatory notice cannot support an unrelated status or figure. All assembled
 text is checked for isolation, action and regulatory violations. The union
 of citations and assembled text stay within the existing limits.
+
+For synthetic demonstrations only, an operator can set
+`ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT=synthetic-demo-only` alongside the existing
+`ZF_CHAT_DEMO_ACTIVATION=approved-2026-11-03` and `ZF_DEPLOYMENT_PROFILE=demo`.
+The new switch is off by default and has no effect without both existing demo
+settings. It is an operator attestation, not automatic verification that data is
+synthetic. Do not enable it for production or real resident data.
+
+With that combination, a typed, checked reference reply whose only unsupported
+claims are numeric can be shown as an unverified draft rather than replaced by the stored
+law-timescale fallback. The reply starts with a warning that numbers, dates and
+deadlines may be wrong; the warning is saved with the message. Attribution uses
+`generative-demo-unverified` / `generative_model_unverified`, not the normally
+grounded origin. Its content-free receipt diagnostic and warning log contain no
+unsupported values. This mode does not bypass role, isolation, source-contract,
+status, regulatory-output, action-claim or financial publication guards. It is
+not legal advice, applicability verification or authority to act.
+Legacy/untyped replies remain strict. The numeric exception also holds a reply
+when a digit or underscore hides a status word, for example `approved2026`,
+`2026_approved` or `2026approvedm`, because the word-edge status check cannot
+see those forms. Each run of word characters that holds a digit or underscore is
+joined with those characters removed and searched for any status word from the
+same list the status check uses. Timestamps such as `2026-12-04T10:15:00Z`,
+ordinals, units and identifiers such as `v1` or `D1` contain none and are
+allowed. This is conservative: a status word inside a longer digit-bearing
+identifier is also held. It is a lexical precaution, not complete status
+verification; existing status checks can miss glued forms outside this
+exception. Normally grounded replies remain unchanged.
+
+When numeric publication is held, `withhold_diagnostic.numeric_draft_blockers`
+and the `chat-numeric-draft-blocked` log distinguish untyped replies, unchecked
+citations, mixed claim classes, glued status words (`number-word`), disabled demo
+switches and reply size. These contain fixed reason codes, never claim values,
+citation IDs or model text. They are receipt/log diagnostics, not meter-event
+fields.
+
+Case chat includes at most three hazards from the employee's existing
+role-projected case view, selecting unreleased hazards before historical entries.
+A total count discloses omitted records, and each selected hazard retains its
+recorded released flag and projected response state. A completed response is
+separate from release of a retrofit hold. A closed scalar allowlist carries category, priority,
+service classification, awareness time, recorded response deadline, clock
+label/basis and owner. Safeguarding clock labels and synthetic unassigned-owner
+labels remain neutral for employees without reason visibility; actual named
+owners are preserved. Reports, notes and hazard history are excluded.
+The closed grant state `Not recorded` is a shared workflow label only at
+`grants.*.state`, so it cannot block a citation about missing hazard classification.
+Unknown grant values and the same words in sensitive fields remain screened.
+The same bounded hazard context survives specialist chat lenses.
+Applicability answers should explain which cited conditions match or remain
+unknown before handing off the unresolved question. Recorded operational
+deadlines are not statutory deadlines. An exact statutory date must already
+appear in a cited source; otherwise the answer gives the relevant trigger
+and timescale without inventing a date or deciding legal applicability.
 
 Legacy chat with no selected skill keeps its existing parser and post-check
 notice. Reference-free, omitted-reference and rules-first turns are unchanged.
@@ -134,6 +188,10 @@ shared specialist prompt or add case claims after output validation.
 Chat measures the final serialized input against its hard cap. If optional
 references do not fit, it keeps the original case/history context and discloses
 the omission; an over-budget case-only prompt still does not call the model.
+The default completion cap is 5,000 tokens, including hidden reasoning. Role
+reporting, provider requests, financial reservations and capped-output checks
+share this bound; an explicit adapter override also governs its receipts and
+capped-output checks.
 
 The shared prompt, data binding and task-contract version changed. Existing
 release evidence must be renewed; this implementation does not grant activation

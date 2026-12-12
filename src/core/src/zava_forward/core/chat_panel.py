@@ -22,6 +22,7 @@ provider code.
   (lexical support check on listed status words and complete numeric tokens such as
   `40.5m`; an unlisted paraphrase or synonym can still pass, so it is not semantic grounding).
   A narrow negative standard-text caveat is exempt only for a cited partial reference.
+  An explicitly enabled synthetic demo may show a numeric-only failure as an unverified draft.
 * Refusal and action-claim checks are lexical, not semantic safety guarantees.
 """
 
@@ -29,6 +30,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import time
 import unicodedata
@@ -40,6 +42,7 @@ from typing import Any
 
 from zava_forward.core import (
     agent_diagnostics,
+    ai_registry,
     chat_demo_meter,
     gap_check,
     projection,
@@ -197,9 +200,9 @@ SYSTEM = (
 REFERENCE_REPLY_INSTRUCTIONS = (
     " For this reference-bearing advisory turn, include exactly these JSON fields: "
     "answer, citations, basis, record_scope, reference_scope, handoff. "
-    "basis must be reference, reference-status, workflow or case, matching every "
-    "main-answer citation: public provisions, reference/status, workflow/ keys or "
-    "case facts respectively. Do not mix these kinds in the main answer. "
+    "basis must be reference, reference-status, workflow or case, describing the primary "
+    "basis of the answer. A case assessment may cite both case facts and public provisions: "
+    "distinguish recorded facts from the rules and conditions in the cited reference. "
     'record_scope must be "workflow/visibility"; reference_scope must be '
     '"reference/status". The application will display the actual record visibility, '
     "reference notice and missing-source gaps; do not restate them in answer. "
@@ -214,18 +217,40 @@ REFERENCE_REPLY_INSTRUCTIONS = (
     "cited reference itself says and its status. When asked what a home or case holds "
     "(an award, eligibility, a resident choice), the answer must be non-empty: state what "
     "the cited public source covers and does not cover, and that no case or resident "
-    "record is visible to support it; the handoff names the owning role. When asked what "
+    "record is visible to support it when none is supplied; otherwise use the visible "
+    "case facts. The handoff names the owning role. When asked what "
     "references can and cannot tell us, cite each relevant supplied provision or workflow "
     "entry, keep public background apart from resident choices and case facts, and name "
     "the human or resident approval boundary. "
     "Label a consultation, proposal or draft document as a proposal, never as a current "
     "rule or outcome, and do not say which sources informed the answer beyond the "
     "supplied references. "
+    "For case applicability or deadline questions, lead with the supported conditional "
+    "assessment, using the visible hazard category, classification and priority against "
+    "the cited provision's scope, dates and conditions where supplied. Do not substitute "
+    "a blanket referral for the explanation the sources support. Partial or unreviewed "
+    "reference status limits certainty, not the ability to explain its stated rules. "
+    "Distinguish a recorded service or operational deadline from a statutory timescale; "
+    "use the supplied clock label, basis and due date, never relabel it as a legal deadline. "
+    "Use the supplied released flag to distinguish historical hazards from current ones; "
+    "do not present a released hazard's deadline as outstanding or infer missing lifecycle state. "
+    "Use the recorded response_state to distinguish completed responses from outstanding ones. "
+    "An unreleased retrofit hold does not mean the response is outstanding; a completed response "
+    "does not establish hazard release or satisfaction of a legal duty. "
+    "Give an exact statutory date only when a cited source explicitly supplies it. Otherwise "
+    "explain the relevant trigger and relative timescale and identify the specific missing "
+    "evidence, such as hazard classification, awareness time or investigation outcome. "
+    "Do not infer missing dates, jurisdiction, legal applicability or satisfaction of a duty. "
+    "Use the handoff for those unresolved facts or consequential review, after the useful "
+    "answer, rather than repeating an unrelated workflow next step. "
     "Keep the combined answer and handoff concise. Each section needs its own "
     "supporting citations; another section's sources cannot support it. "
     "Every citation must be copied exactly from a key in the sources block, for example "
     '"CASE-ID/stage" or "workflow/boundaries"; a bare CASE-ID is not a valid citation, and '
     "the case id alone never counts. Use basis case when the answer rests on case facts. "
+    "Put citation IDs only in the citations arrays, not in answer or handoff text. "
+    "Use unnumbered prose or bullets, not numbered headings or lists. Copy dates and times "
+    "exactly as supplied in the cited source; do not reformat them or add numeric labels. "
     "Return only the JSON object, with no code fence or text around it. "
     'For abstention return only {"answer":"","citations":[]}.'
 )
@@ -287,6 +312,12 @@ RULES_ONLY_NOTE = (
     "No record was changed. A person decides next steps."
 )
 GAP_SOURCE = "decision-gap-check"
+UNVERIFIED_NUMERIC_NOTE = (
+    "Unverified AI draft - synthetic demo only. Some numbers could not be matched to the "
+    "cited sources. Numbers, dates and deadlines may be wrong. Do not rely on this draft "
+    "to decide legal applicability or deadlines. Ask a named legal or compliance owner "
+    "to check it. No records have been changed."
+)
 SOURCE_LABELS = {
     "decision-rules": (
         "Deterministic decision or workflow rule (not generative AI; no record changed)"
@@ -297,6 +328,10 @@ SOURCE_LABELS = {
     ),
     "generative-grounded": (
         "Generative model suggestion (unapproved; check cited sources; no record changed)"
+    ),
+    "generative-demo-unverified": (
+        "Unverified generative AI draft (synthetic demo only; numeric source check failed; "
+        "may be wrong; no record changed)"
     ),
     "withheld": "Withheld: the reply checks stopped the draft (no record changed)",
     "withheld-unsupported": (
@@ -319,6 +354,7 @@ ANSWER_ORIGINS = {
     "decision-rules-fallback": "decision_rule",
     "reference-rules": "decision_rule",
     "generative-grounded": "generative_model",
+    "generative-demo-unverified": "generative_model_unverified",
     "decision-gap-check": "decision_model",
     "withheld": "withheld",
     "withheld-unsupported": "withheld",
@@ -337,6 +373,7 @@ PRIORITY_KEYS = (
     "blockers",
     "gate",
     "hazards",
+    "hazards_total",
     "funding",
     "funding_ok",
     "checklist",
@@ -476,9 +513,13 @@ ACTION_CLAIM = re.compile(
     r"(?:(?:their|his|her)\s+)?consent\b",
     re.I,
 )
+STATUS_WORDS = (
+    r"secur(?:ed|e)|funded|approved|complete[d]?(?!\s+details\b)|compliant|passed|cleared|verified"
+    r"|certified|safe|signed|consented|resolved|accepted|confirmed|guaranteed"
+)
 STATUS_CLAIM = re.compile(
-    r"\b(?:secur(?:ed|e)|funded|approved|complete[d]?(?!\s+details\b)|compliant|passed|cleared|verified"
-    r"|certified|safe|signed|consented|resolved|accepted|confirmed|guaranteed)\b|(?<![\w.])(?P<lead>[-+\u2212])?(?:(?:gbp|usd|eur)\s?|[£$€])?(?P<num>[-+\u2212]?(?:\d+(?:[.,]\d+)*|\.\d+)(?:e[+-]\d+)?[^\W_]*)",
+    r"\b(?:" + STATUS_WORDS + r")\b"
+    r"|(?<![\w.])(?P<lead>[-+\u2212])?(?:(?:gbp|usd|eur)\s?|[£$€])?(?P<num>[-+\u2212]?(?:\d+(?:[.,]\d+)*|\.\d+)(?:e[+-]\d+)?[^\W_]*)",
     re.I,
 )
 HISTORY_POLICY = "user-only; assistant claims are not current evidence"
@@ -545,7 +586,7 @@ MAX_HISTORY_CHARS = 4000
 SAVE_LOCK_RETRIES = 2
 MAX_QUESTION_CHARS = 1000
 MAX_THREAD_TURNS = 100
-OUTPUT_TOKENS = 600
+OUTPUT_TOKENS = 5000
 CHAT_ROLES = (
     "Retrofit Coordinator",
     "Resident Liaison Officer",
@@ -607,19 +648,22 @@ def _retry_lock_busy[T](what: str, save: Callable[[], T]) -> T:
             )
 
 
-def role_limits(role: object = None) -> dict[str, Any]:
+def role_limits(role: object = None, *, output_tokens: int | None = None) -> dict[str, Any]:
     """Bounds for one role. Any role not listed gets no model calls and no chat access."""
     allowed = role in CHAT_ROLES
     return dict(
         access=allowed,
         calls_per_request=CALLS_PER_REQUEST if allowed else 0,
         turns_per_thread=MAX_THREAD_TURNS if allowed else 0,
-        output_tokens=OUTPUT_TOKENS if allowed else 0,
+        output_tokens=(OUTPUT_TOKENS if output_tokens is None else output_tokens) if allowed else 0,
     )
 
 
-def all_role_limits() -> dict[str, dict[str, Any]]:
-    return {role: role_limits(role) for role in (*CHAT_ROLES, *NO_CHAT_ROLES)}
+def all_role_limits(*, output_tokens: int | None = None) -> dict[str, dict[str, Any]]:
+    return {
+        role: role_limits(role, output_tokens=output_tokens)
+        for role in (*CHAT_ROLES, *NO_CHAT_ROLES)
+    }
 
 
 @dataclass(frozen=True)
@@ -685,6 +729,8 @@ def skill_sources(skill: str, sources: dict[str, str]) -> dict[str, str]:
             "pas2035",
             "sensor",
             "regulatory_alerts",
+            "hazards",
+            "hazards_total",
         )
         sources = {
             key: value
@@ -893,6 +939,43 @@ def unsupported_reason(tokens: list[str]) -> str:
     if has_number and has_status:
         return "unsupported-number-and-status"
     return "unsupported-number" if has_number else "unsupported-status"
+
+
+GLUED_STATUS = re.compile(STATUS_WORDS, re.I)
+DIGIT_OR_UNDERSCORE_RUN = re.compile(r"\w*[\d_]\w*")
+
+
+def glued_status_claims(text: str) -> bool:
+    """True when a digit or underscore hides a status word from the word-edge status check.
+
+    "approved2026", "2026_approved" and "2026approvedm" carry no word edge, so the lexical status
+    check misses them. Each run of word characters that holds a digit or underscore is joined with
+    those characters removed and searched for any status word. Timestamps, ordinals, units and
+    identifiers such as v1 or D1 contain none and stay allowed.
+    """
+    return any(
+        GLUED_STATUS.search(re.sub(r"[\d_]+", "", run))
+        for run in DIGIT_OR_UNDERSCORE_RUN.findall(normalise_policy_text(text))
+    )
+
+
+def numeric_draft_blockers(
+    text: str,
+    unsupported: list[str],
+    *,
+    typed_reference: bool,
+    checked: bool,
+) -> list[str]:
+    checks = (
+        ("untyped", typed_reference),
+        ("citations", checked),
+        ("claim-class", unsupported_reason(unsupported) == "unsupported-number"),
+        ("number-word", not glued_status_claims(text)),
+        ("demo-flag", os.environ.get("ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT") == "synthetic-demo-only"),
+        ("demo-profile", ai_registry.demo_activation_honoured("chat-case-conversation")),
+        ("reply-size", len(text) + len(UNVERIFIED_NUMERIC_NOTE) + 2 <= MAX_CONTENT),
+    )
+    return [reason for reason, passed in checks if not passed]
 
 
 def withhold_diagnostic(
@@ -1150,6 +1233,13 @@ class ChatPanel:
             guard_telemetry if guard_telemetry is not None else GuardTelemetry()
         )
 
+    @property
+    def output_tokens(self) -> int:
+        bound = getattr(self.model, "max_tokens", OUTPUT_TOKENS)
+        if not isinstance(bound, int) or isinstance(bound, bool) or bound < 1:
+            raise ValueError("The chat model completion bound must be a positive integer.")
+        return bound
+
     @staticmethod
     def _source_kind(cite: str) -> str:
         if cite.startswith("reference/"):
@@ -1355,8 +1445,7 @@ class ChatPanel:
         receipt["tokens"] = _sum_usage(receipt.get("tokens"), valid_usage(result.usage))
         return result.text
 
-    @staticmethod
-    def _receipt(tid: str, role: object = None) -> dict[str, Any]:
+    def _receipt(self, tid: str, role: object = None) -> dict[str, Any]:
         return dict(
             thread_id=tid,
             task=TASK,
@@ -1370,7 +1459,7 @@ class ChatPanel:
             history_limit_chars=MAX_HISTORY_CHARS,
             memory_used=False,
             calls_per_request=role_limits(role)["calls_per_request"],
-            role_limits=role_limits(role),
+            role_limits=role_limits(role, output_tokens=self.output_tokens),
             thread_turns_used=0,
             thread_turn_limit=MAX_THREAD_TURNS,
             context_chars=0,
@@ -1570,7 +1659,7 @@ class ChatPanel:
 
         def save_question() -> tuple[dict[str, Any], int, int]:
             with store.lock:
-                limits = role_limits(user.get("role"))
+                limits = role_limits(user.get("role"), output_tokens=self.output_tokens)
                 current_thread = store.chat_resume(user, tid)
                 prior_turns = sum(1 for m in current_thread["messages"] if m["role"] == "user")
                 seq = store.chat_add_message(user, tid, "user", masked)["seq"]
@@ -1615,6 +1704,9 @@ class ChatPanel:
                 warning = chat_demo_meter.usage_warning(store)
                 if warning:
                     text = f"{text}\n{warning}"
+            if source == "generative-demo-unverified" and len(text) > MAX_CONTENT:
+                kind, text, cites = "withheld", WITHHELD, []
+                receipt["withhold_reason"] = "reply-bounds"
             sql = hasattr(store, "assistant_connection")
 
             def save_answer() -> dict[str, Any]:
@@ -1713,6 +1805,8 @@ class ChatPanel:
         reference_bundle = None
         isolation_gate = ("none", "none", None, "none")
         unsupported_tokens: list[str] = []
+        numeric_blockers: list[str] = []
+        unverified_numeric = False
         guard_violations: tuple[str, ...] = ()
         reply_chars = 0
         unanswered: list[str] = []
@@ -2099,12 +2193,36 @@ class ChatPanel:
                             guard_violations = tuple(guard_decision.violations)
                             kind, text = "withheld", WITHHELD
                             receipt["withhold_reason"] = "regulatory-output-guard"
-                        elif unsupported:
+                        elif unsupported and (
+                            numeric_blockers := numeric_draft_blockers(
+                                parsed[0],
+                                unsupported,
+                                typed_reference=typed_reference,
+                                checked=checked,
+                            )
+                        ):
                             kind, text = "withheld", UNGROUNDED
                             receipt["withhold_reason"] = unsupported_reason(unsupported)
                         else:
                             kind, cites = "answer", parsed[1]
                             text = redact(parsed[0])[0]
+                            if unsupported:
+                                unverified_numeric = True
+                                text = f"{UNVERIFIED_NUMERIC_NOTE}\n\n{text}"
+                                receipt["unverified_draft_diagnostic"] = withhold_diagnostic(
+                                    "demo-unverified-number",
+                                    unsupported=unsupported,
+                                    guard_violations=(),
+                                    reply_chars=reply_chars,
+                                    output_tokens=int(
+                                        (receipt.get("tokens") or {}).get("completion_tokens") or 0
+                                    ),
+                                )
+                                logging.getLogger(__name__).warning(
+                                    "chat-unverified-numeric-draft skill=%s unsupported=%s",
+                                    skill,
+                                    len(unsupported),
+                                )
                             if not checked:
                                 text += "\n\n" + SOURCES_UNCHECKED_NOTE
                             if not typed_reference:
@@ -2130,6 +2248,8 @@ class ChatPanel:
                 else 0,
             )
             receipt["withhold_diagnostic"] = diagnostic
+            if numeric_blockers:
+                diagnostic["numeric_draft_blockers"] = numeric_blockers
             logging.getLogger(__name__).warning(
                 "chat-withheld skill=%s reason=%s gate=%s scope=%s match_len=%s field=%s"
                 " unsupported=%s classes=%s guard=%s reply_chars=%s out_tokens=%s",
@@ -2142,7 +2262,11 @@ class ChatPanel:
                 diagnostic["reply_chars"],
                 diagnostic["output_tokens"],
             )
-        source = None
+            if numeric_blockers:
+                logging.getLogger(__name__).warning(
+                    "chat-numeric-draft-blocked checks=%s", "/".join(numeric_blockers)
+                )
+        source = "generative-demo-unverified" if unverified_numeric else None
         if rules_first:
             rules = self._rules_answer(user, case_id, masked, skill)
             if rules:
@@ -2150,7 +2274,8 @@ class ChatPanel:
                 kind, text, source = "answer", body + "\n" + RULES_ONLY_NOTE, "decision-rules"
         usage = receipt.get("tokens")
         output_capped = (
-            isinstance(usage, dict) and int(usage.get("completion_tokens") or 0) >= OUTPUT_TOKENS
+            isinstance(usage, dict)
+            and int(usage.get("completion_tokens") or 0) >= self.output_tokens
         )
         ungrounded = kind == "withheld" and (
             text == UNGROUNDED

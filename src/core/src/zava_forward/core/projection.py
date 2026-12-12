@@ -538,6 +538,7 @@ _WORKFLOW_LABELS = {
     ("finance", "invoices", "*", "status"): frozenset(("received", "matched", "exceptions")),
     ("finance", "commitments", "*", "status"): frozenset(("raised", "approved", "cancelled")),
     ("service_requests", "*", "route"): frozenset(("complaint",)),
+    ("grants", "*", "state"): frozenset(("not recorded",)),
 }
 
 
@@ -860,8 +861,14 @@ def redact_staff_detail(user, d):
         work = d.pop("work", None)  # Already projected by the shared queue read model.
         hold_notes(d)
         for item in d.get("hazards", []):
-            if taskqueues.is_safeguarding(item.get("category")):
+            if taskqueues.is_safeguarding_item(item) or taskqueues.is_safeguarding(item.get("category")):
                 item["category"] = "Safety review"
+                item["clock_label"] = "Safety review clock"
+                if item.get("unassigned") and item.get("owner_id") == "ESC-SG-DUTY":
+                    item["owner"] = "Building Safety Liaison duty lead"
+                    if d.get("status", "").startswith("Stopped until Safeguarding duty lead "):
+                        d["status"] = d["status"].replace(
+                            "Safeguarding duty lead", "Building Safety Liaison duty lead", 1)
                 item["clock_text"] = str(item.get("clock_text", "")).replace(
                     "Safeguarding clock", "Safety clock")
             for entry in (*item.get("history", []), item.get("legacy_record")):

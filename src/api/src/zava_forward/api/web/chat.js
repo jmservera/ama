@@ -94,6 +94,9 @@ const employeeChat = (() => {
     if (source === "generative-grounded") return {
       label: MODEL_LABEL,
       detail: `Source: generative AI model (${answer.model}) grounded on case rules and records. AI-generated content may be incorrect.${check}` };
+    if (source === "generative-demo-unverified") return {
+      label: ORIGIN + "Unverified generative AI draft (synthetic demo only; numeric source check failed; may be wrong; no record changed)",
+      detail: `Source: generative AI model (${answer.model}). Numeric source check failed. Numbers, dates and deadlines may be wrong. Do not rely on this draft; ask a named legal or compliance owner to check it.` };
     if (source === "decision-gap-check") return {
       label: ORIGIN + "Microsoft Decision model gap check (unapproved; probabilities are proposals; no record changed)",
       detail: `Source: Microsoft Decision model (${answer.model}), one question per required item. Check the linked documents. Check the sources.` };
@@ -110,18 +113,19 @@ const employeeChat = (() => {
     return "Answer added. Check the sources before relying on it.";
   }
   const outcomeNames = { answer: "answer", withheld: "withheld", abstain: "withheld", refused: "refused", fallback: "workflow-only help" };
-  function usageNote(receipt) {
+  function usageNote(receipt, source) {
     if (!receipt) return "";
     const tokens = receipt.tokens && Number.isInteger(receipt.tokens.total_tokens) ? receipt.tokens.total_tokens : "Unknown";
     return `${conversationNote(receipt)}Model calls: ${receipt.model_calls}. Tokens: ${tokens}. Outcome: ${receipt.outcome}. Cost: ${receipt.cost}. `
       + (Number.isInteger(receipt.thread_turns_used) ? `Questions in this conversation: ${receipt.thread_turns_used} of ${receipt.thread_turn_limit}. ` : "")
-      + groundingNote(receipt);
+      + groundingNote(receipt, source);
   }
-  function groundingNote(receipt) {
+  function groundingNote(receipt, source) {
     const ids = Array.isArray(receipt.grounding_sources) ? receipt.grounding_sources : [];
     if (!ids.length) return "";
     const store = receipt.grounding_store || {};
-    return `Grounded on reference documents: ${ids.join(", ")}. Content hashes: ${ids.map(id => String(store[id] || "unknown").slice(0, 12)).join(", ")}. `;
+    const label = source === "generative-demo-unverified" ? "Cited reference documents (numeric check failed)" : "Grounded on reference documents";
+    return `${label}: ${ids.join(", ")}. Content hashes: ${ids.map(id => String(store[id] || "unknown").slice(0, 12)).join(", ")}. `;
   }
   function conversationNote(receipt) {
     const id = receipt && typeof receipt.thread_id === "string" ? receipt.thread_id : "";
@@ -205,7 +209,7 @@ const employeeChat = (() => {
           label: view.label,
           outcome: outcomeNames[answer.kind] || "unknown",
           routing: answer.routing && answer.routing.text ? answer.routing.text : "",
-          detail: `Skill: ${answer.skill}. ${usageNote(answer.consumption)}${view.detail}`,
+          detail: `Skill: ${answer.skill}. ${usageNote(answer.consumption, answer.answer_source)}${view.detail}`,
           sources: (answer.citations || []).map((citation, index) => ({ label: sourceLabel(citation, index), text: sourceLine(citation), reference: window.GroundingReader?.referenceId(citation.id) || "" })),
         });
         ui.setStatus(statusFor(answer.kind));

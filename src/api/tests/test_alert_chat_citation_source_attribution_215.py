@@ -95,7 +95,9 @@ class SourceOriginAttributionTests(unittest.TestCase):
         self.assertIn("label: view.label,", CHAT)
         self.assertIn("outcome: outcomeNames[answer.kind]", CHAT)
         self.assertIn(
-            "detail: `Skill: ${answer.skill}. ${usageNote(answer.consumption)}${view.detail}`", CHAT
+            "detail: `Skill: ${answer.skill}. "
+            "${usageNote(answer.consumption, answer.answer_source)}${view.detail}`",
+            CHAT,
         )
         message = WIDGET[WIDGET.index("function message(") : WIDGET.index("let observer")]
         self.assertIn("`Outcome: ${outcome}`", message)
