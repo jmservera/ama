@@ -124,7 +124,8 @@ of citations and assembled text stay within the existing limits.
 Case chat includes at most three hazards from the employee's existing
 role-projected case view, selecting unreleased hazards before historical entries.
 A total count discloses omitted records, and each selected hazard retains its
-recorded released flag. A closed scalar allowlist carries category, priority,
+recorded released flag and projected response state. A completed response is
+separate from release of a retrofit hold. A closed scalar allowlist carries category, priority,
 service classification, awareness time, recorded response deadline, clock
 label/basis and owner. Safeguarding clock labels remain neutral for employees
 without reason visibility. Reports, notes and hazard history are excluded.

@@ -209,11 +209,21 @@ class AwaabsLawAnswerTests(unittest.TestCase):
     @patch.dict("os.environ", {"ZF_REASON_ROLES": "Building Safety Liaison"})
     def test_no_reason_role_chat_never_sends_safeguarding_clock_labels(self) -> None:
         self.assertFalse(projection.can_see_reason(self.f.user))
-        for priority in ("Routine", "Emergency"):
-            with self.subTest(priority=priority):
+        for category, kind_key, priority in (
+            ("Safeguarding", None, "Routine"),
+            ("Safeguarding", None, "Emergency"),
+            ("Safety concern", "kind", "Routine"),
+            ("Safety concern", "item_kind", "Routine"),
+        ):
+            with self.subTest(priority=priority, kind_key=kind_key):
                 with self.f.store.lock:
                     case = self.f.store._case("ZF-1")
-                    case["hazards"][0].update(category="Safeguarding", priority=priority)
+                    hazard = case["hazards"][0]
+                    hazard.pop("kind", None)
+                    hazard.pop("item_kind", None)
+                    hazard.update(category=category, priority=priority)
+                    if kind_key:
+                        hazard[kind_key] = "safeguarding"
                     self.f.store.save()
                 captured: list[dict[str, str]] = []
 

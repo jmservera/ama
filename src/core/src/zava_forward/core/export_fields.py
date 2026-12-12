@@ -12,6 +12,7 @@ CHAT_HAZARD = (
     "classification",
     "aware_at",
     "response_due_at",
+    "response_state",
     "clock_label",
     "clock_basis",
     "owner",

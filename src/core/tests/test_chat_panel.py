@@ -117,11 +117,16 @@ class PureTests(unittest.TestCase):
     def test_chat_hazards_prioritise_active_records_and_preserve_lifecycle(self) -> None:
         historical = dict(category="Electrical", released=True, response_due_at="2026-09-23")
         emergency = dict(category="Damp and mould", priority="Emergency", released=False)
-        found = permitted_sources("ZF-1", chat_case({"hazards": [historical] * 3 + [emergency]}))
+        completed = dict(category="Electrical", released=False, response_state="Completed")
+        found = permitted_sources(
+            "ZF-1", chat_case({"hazards": [historical] * 3 + [emergency, completed]})
+        )
         self.assertEqual(found["ZF-1/hazards.0.priority"], "Emergency")
         self.assertEqual(found["ZF-1/hazards.0.released"], "False")
-        self.assertEqual(found["ZF-1/hazards.1.released"], "True")
-        self.assertEqual(found["ZF-1/hazards_total"], "4")
+        self.assertEqual(found["ZF-1/hazards.1.released"], "False")
+        self.assertEqual(found["ZF-1/hazards.1.response_state"], "Completed")
+        self.assertEqual(found["ZF-1/hazards.2.released"], "True")
+        self.assertEqual(found["ZF-1/hazards_total"], "5")
         self.assertFalse(any(key.startswith("ZF-1/hazards.3.") for key in found))
 
     def test_malformed_chat_hazards_refuse_instead_of_dropping(self) -> None:

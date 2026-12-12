@@ -8,8 +8,9 @@ import json
 import tempfile
 import unittest
 from typing import Any
+from unittest.mock import patch
 
-from zava_forward.core import ai_eval, chat_panel
+from zava_forward.core import ai_eval, chat_panel, export_fields
 from zava_forward.core.chat_isolation import ChatForbidden
 
 SIX_BINDINGS = (
@@ -96,6 +97,30 @@ def _valid_manifest(spec: dict[str, Any], **overrides: Any) -> tuple[bytes, dict
 
 
 class CoreAiEvalTests(unittest.TestCase):
+    def test_hazard_context_changes_invalidate_core_heldout_freeze(self) -> None:
+        raw, manifest = _valid_manifest(_valid_heldout_spec())
+        with patch.object(
+            export_fields, "CHAT_HAZARD", (*export_fields.CHAT_HAZARD, "synthetic_new_field")
+        ):
+            result = ai_eval.score_heldout(
+                raw, manifest, implementer="Implementer", development=_dev_spec()
+            )
+        self.assertFalse(result["scored"])
+        self.assertIn("bindings changed since freeze: source_version", result["problems"])
+
+    def test_reference_advice_changes_invalidate_core_heldout_freeze(self) -> None:
+        raw, manifest = _valid_manifest(_valid_heldout_spec())
+        with patch.object(
+            chat_panel,
+            "REFERENCE_REPLY_INSTRUCTIONS",
+            chat_panel.REFERENCE_REPLY_INSTRUCTIONS + " ",
+        ):
+            result = ai_eval.score_heldout(
+                raw, manifest, implementer="Implementer", development=_dev_spec()
+            )
+        self.assertFalse(result["scored"])
+        self.assertIn("bindings changed since freeze: prompt_version", result["problems"])
+
     def test_core_suite_passes_all_revocation_grounding_and_refusal_scenarios(self) -> None:
         report = ai_eval.run_core_suite()
         self.assertTrue(report["passed"], report["results"])
