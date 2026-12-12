@@ -1182,8 +1182,9 @@ intercepts `/api/chat/status` and the answer to prove the demo disclaimer is
 visible inside the panel (a bordered note, not colour alone) and a model answer
 is labelled "Generative model suggestion (unapproved; check cited sources; no
 record changed)" (#891). Every reply carries `answer_source` and a plain
-`answer_origin` (`decision_rule`, `generative_model`, `withheld`, `refused` or
-`workflow_message`). The panel shows "Answer origin:" text, never colour alone:
+`answer_origin` (`decision_rule`, `generative_model`, `generative_model_unverified`,
+`withheld`, `refused` or `workflow_message`). The panel shows "Answer origin:"
+text, never colour alone:
 "Deterministic decision or workflow rule (not generative AI; no record
 changed)", "Generative model suggestion (unapproved; ...)" or "Withheld. Cited
 sources did not support a stated status or figure (no record changed)".

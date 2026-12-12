@@ -128,8 +128,8 @@ The new switch is off by default and has no effect without both existing demo
 settings. It is an operator attestation, not automatic verification that data is
 synthetic. Do not enable it for production or real resident data.
 
-With that combination, a checked reply whose only unsupported claims are
-numeric can be shown as an unverified draft rather than replaced by the stored
+With that combination, a typed, checked reference reply whose only unsupported
+claims are numeric can be shown as an unverified draft rather than replaced by the stored
 law-timescale fallback. The reply starts with a warning that numbers, dates and
 deadlines may be wrong; the warning is saved with the message. Attribution uses
 `generative-demo-unverified` / `generative_model_unverified`, not the normally
@@ -137,6 +137,9 @@ grounded origin. Its content-free receipt diagnostic and warning log contain no
 unsupported values. This mode does not bypass role, isolation, source-contract,
 status, regulatory-output, action-claim or financial publication guards. It is
 not legal advice, applicability verification or authority to act.
+Legacy/untyped replies and unsupported number-like tokens with attached letters
+remain strict. This also excludes attached units, so a glued status word cannot
+be treated as an unverified number. Normally supported values remain unchanged.
 
 Case chat includes at most three hazards from the employee's existing
 role-projected case view, selecting unreleased hazards before historical entries.

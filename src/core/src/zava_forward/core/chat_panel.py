@@ -2152,8 +2152,10 @@ class ChatPanel:
                             kind, text = "withheld", WITHHELD
                             receipt["withhold_reason"] = "regulatory-output-guard"
                         elif unsupported and not (
-                            checked
+                            typed_reference
+                            and checked
                             and unsupported_reason(unsupported) == "unsupported-number"
+                            and all(not any(c.isalpha() for c in token) for token in unsupported)
                             and os.environ.get("ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT")
                             == "synthetic-demo-only"
                             and ai_registry.demo_activation_honoured("chat-case-conversation")

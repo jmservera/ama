@@ -1154,6 +1154,49 @@ class ReferenceGroundingTests(unittest.TestCase):
         self.assertNotIn(chat_panel.UNVERIFIED_NUMERIC_NOTE, reply["reply"])
         self.assertNotIn("unverified_draft_diagnostic", reply["consumption"])
 
+    @patch.dict(
+        os.environ,
+        {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        },
+    )
+    def test_numeric_demo_mode_does_not_relax_legacy_unchecked_citations(self) -> None:
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        panel = ChatPanel(
+            self.f.iso,
+            lambda *_: json.dumps(
+                {
+                    "answer": "Review at 777001 hours.",
+                    "citations": ["ZF-1/stage", "ZF-9/invented"],
+                }
+            ),
+            references=self.f.references,
+        )
+        reply = panel.ask(self.f.user, tid, "Explain the reference.")
+        self.assertNotEqual(reply["answer_source"], "generative-demo-unverified", reply)
+        self.assertNotIn("777001", reply["reply"])
+
+    @patch.dict(
+        os.environ,
+        {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        },
+    )
+    def test_numeric_demo_mode_rejects_number_tokens_with_attached_letters(self) -> None:
+        for token in ("2026approved", "777001m"):
+            with self.subTest(token=token):
+                reply = self.ask_case(
+                    lambda *_, token=token: typed_reply(f"Review at {token}.", [PID]),
+                    question="Explain the reference.",
+                    skill="general",
+                )
+                self.assertNotEqual(reply["answer_source"], "generative-demo-unverified", reply)
+                self.assertNotIn(token, reply["reply"])
+
     def test_unusable_first_reply_gets_one_repair_retry(self) -> None:
         stage = self.case_stage()
         prompts: list[str] = []
