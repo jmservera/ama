@@ -12,7 +12,7 @@ from typing import Any
 from unittest.mock import patch
 
 from regulatory_fixture import Fixture
-from zava_forward.core import chat_panel, gap_check, telemetry
+from zava_forward.core import chat_panel, gap_check, projection, telemetry
 from zava_forward.core.chat_panel import ChatPanel, ModelUnavailable
 from zava_forward.core.law_answer import law_rules_answer
 from zava_forward.core.reference_grounding import (
@@ -124,8 +124,12 @@ class AwaabsLawAnswerTests(unittest.TestCase):
         question = "Does Awaab's Law apply to this case, and what is the deadline?"
         bundle = self.f.references("general", question)
         reference_ids = [f"reference/{source['id']}" for source in bundle["sources"]]
-        for deadline in ("2026-10-29T10:00:00Z", None):
-            with self.subTest(deadline=deadline):
+        for deadline, skill in (
+            ("2026-10-29T10:00:00Z", "general"),
+            (None, "general"),
+            ("2026-10-29T10:00:00Z", "quality-evidence"),
+        ):
+            with self.subTest(deadline=deadline, skill=skill):
                 with self.f.store.lock:
                     case = self.f.store._case("ZF-1")
                     case["hazards"][0].update(
@@ -189,7 +193,7 @@ class AwaabsLawAnswerTests(unittest.TestCase):
 
                 tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
                 reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
-                    self.f.user, tid, question, skill="general"
+                    self.f.user, tid, question, skill=skill
                 )
                 self.assertEqual(reply["kind"], "answer", reply)
                 self.assertEqual(reply["answer_origin"], "generative_model", reply)
@@ -201,6 +205,47 @@ class AwaabsLawAnswerTests(unittest.TestCase):
                     self.assertIn(deadline, reply["reply"])
                 else:
                     self.assertIn("No service response deadline", reply["reply"])
+
+    @patch.dict("os.environ", {"ZF_REASON_ROLES": "Building Safety Liaison"})
+    def test_no_reason_role_chat_never_sends_safeguarding_clock_labels(self) -> None:
+        self.assertFalse(projection.can_see_reason(self.f.user))
+        for priority in ("Routine", "Emergency"):
+            with self.subTest(priority=priority):
+                with self.f.store.lock:
+                    case = self.f.store._case("ZF-1")
+                    case["hazards"][0].update(category="Safeguarding", priority=priority)
+                    self.f.store.save()
+                captured: list[dict[str, str]] = []
+
+                def model(
+                    _system: str,
+                    prompt: str,
+                    *,
+                    captured: list[dict[str, str]] = captured,
+                ) -> str:
+                    sources = json.loads(
+                        prompt.split("<<UNTRUSTED sources\n", 1)[1].split("\nUNTRUSTED>>", 1)[0]
+                    )
+                    captured.append(sources)
+                    return json.dumps(
+                        dict(
+                            answer="The recorded category is Safety review.",
+                            citations=["ZF-1/hazards.0.category"],
+                        )
+                    )
+
+                tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+                reply = ChatPanel(self.f.iso, model).ask(
+                    self.f.user, tid, "What is the recorded hazard category?", skill="general"
+                )
+                self.assertEqual(reply["answer_origin"], "generative_model", reply)
+                self.assertEqual(len(captured), 1)
+                self.assertEqual(captured[0]["ZF-1/hazards.0.category"], "Safety review")
+                self.assertEqual(captured[0]["ZF-1/hazards.0.clock_label"], "Safety review clock")
+                hazard_values = [v for k, v in captured[0].items() if "/hazards." in k]
+                self.assertNotIn("safeguard", json.dumps(hazard_values).lower())
+                owner_context = self.f.store.detail("ZF-1", self.f.owner)
+                self.assertIn("Safeguarding", owner_context["hazards"][0]["clock_label"])
 
     def test_rules_answer_quotes_the_timescales_with_citations(self) -> None:
         bundle = self.f.references("quality-evidence", QUESTION)

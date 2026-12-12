@@ -862,6 +862,7 @@ def redact_staff_detail(user, d):
         for item in d.get("hazards", []):
             if taskqueues.is_safeguarding(item.get("category")):
                 item["category"] = "Safety review"
+                item["clock_label"] = "Safety review clock"
                 item["clock_text"] = str(item.get("clock_text", "")).replace(
                     "Safeguarding clock", "Safety clock")
             for entry in (*item.get("history", []), item.get("legacy_record")):

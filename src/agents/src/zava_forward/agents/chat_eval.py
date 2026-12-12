@@ -476,7 +476,7 @@ def bindings(raw: bytes) -> dict[str, str]:
                 export_fields.CASE,
                 export_fields.HOME,
                 export_fields.CHAT_HAZARD,
-                "closed-chat-fields-v1",
+                "closed-chat-fields-v2-active-first",
                 chat_panel.MAX_SOURCES,
                 chat_panel.MAX_VALUE,
                 "complete source JSON",

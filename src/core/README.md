@@ -122,9 +122,13 @@ text is checked for isolation, action and regulatory violations. The union
 of citations and assembled text stay within the existing limits.
 
 Case chat includes at most three hazards from the employee's existing
-role-projected case view. A closed scalar allowlist carries category, priority,
+role-projected case view, selecting unreleased hazards before historical entries.
+A total count discloses omitted records, and each selected hazard retains its
+recorded released flag. A closed scalar allowlist carries category, priority,
 service classification, awareness time, recorded response deadline, clock
-label/basis and owner. Reports, notes and hazard history are excluded.
+label/basis and owner. Safeguarding clock labels remain neutral for employees
+without reason visibility. Reports, notes and hazard history are excluded.
+The same bounded hazard context survives specialist chat lenses.
 Applicability answers should explain which cited conditions match or remain
 unknown before handing off the unresolved question. Recorded operational
 deadlines are not statutory deadlines. An exact statutory date must already

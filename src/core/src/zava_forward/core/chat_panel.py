@@ -229,6 +229,8 @@ REFERENCE_REPLY_INSTRUCTIONS = (
     "reference status limits certainty, not the ability to explain its stated rules. "
     "Distinguish a recorded service or operational deadline from a statutory timescale; "
     "use the supplied clock label, basis and due date, never relabel it as a legal deadline. "
+    "Use the supplied released flag to distinguish historical hazards from current ones; "
+    "do not present a released hazard's deadline as outstanding or infer missing lifecycle state. "
     "Give an exact statutory date only when a cited source explicitly supplies it. Otherwise "
     "explain the relevant trigger and relative timescale and identify the specific missing "
     "evidence, such as hazard classification, awareness time or investigation outcome. "
@@ -351,6 +353,7 @@ PRIORITY_KEYS = (
     "blockers",
     "gate",
     "hazards",
+    "hazards_total",
     "funding",
     "funding_ok",
     "checklist",
@@ -699,6 +702,8 @@ def skill_sources(skill: str, sources: dict[str, str]) -> dict[str, str]:
             "pas2035",
             "sensor",
             "regulatory_alerts",
+            "hazards",
+            "hazards_total",
         )
         sources = {
             key: value

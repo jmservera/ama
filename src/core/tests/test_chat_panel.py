@@ -114,6 +114,16 @@ class PureTests(unittest.TestCase):
         self.assertFalse(any(key.startswith("ZF-1/hazards.3.") for key in found))
         self.assertNotIn("PRIVATE-", json.dumps(found))
 
+    def test_chat_hazards_prioritise_active_records_and_preserve_lifecycle(self) -> None:
+        historical = dict(category="Electrical", released=True, response_due_at="2026-09-23")
+        emergency = dict(category="Damp and mould", priority="Emergency", released=False)
+        found = permitted_sources("ZF-1", chat_case({"hazards": [historical] * 3 + [emergency]}))
+        self.assertEqual(found["ZF-1/hazards.0.priority"], "Emergency")
+        self.assertEqual(found["ZF-1/hazards.0.released"], "False")
+        self.assertEqual(found["ZF-1/hazards.1.released"], "True")
+        self.assertEqual(found["ZF-1/hazards_total"], "4")
+        self.assertFalse(any(key.startswith("ZF-1/hazards.3.") for key in found))
+
     def test_malformed_chat_hazards_refuse_instead_of_dropping(self) -> None:
         for hazards in ("Electrical", [None], [{"response_due_at": {"date": "unknown"}}]):
             with self.subTest(hazards=hazards), self.assertRaises(ValueError):
@@ -125,11 +135,15 @@ class PureTests(unittest.TestCase):
             "ZF-1/home.epc": "D",
             "ZF-1/resident.adjustment": "WITHHELD-CANARY",
             "ZF-1/funding.route": "FUNDING-CANARY",
+            "ZF-1/hazards.0.category": "Electrical",
+            "ZF-1/hazards_total": "1",
         }
         for skill in REGISTRY:
             result = skill_sources(skill, sources)
             self.assertEqual(result["ZF-1/stage"], "Survey")
             self.assertEqual(result["ZF-1/home.epc"], "D")
+            self.assertEqual(result["ZF-1/hazards.0.category"], "Electrical")
+            self.assertEqual(result["ZF-1/hazards_total"], "1")
             self.assertNotIn("WITHHELD-CANARY", result.values())
             if skill != "funding-evidence":
                 self.assertNotIn("FUNDING-CANARY", result.values())

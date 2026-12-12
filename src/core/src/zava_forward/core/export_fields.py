@@ -15,6 +15,7 @@ CHAT_HAZARD = (
     "clock_label",
     "clock_basis",
     "owner",
+    "released",
 )
 
 
@@ -64,7 +65,10 @@ def chat_case(value: Mapping[str, object]) -> dict[str, object]:
     if not isinstance(hazards, list):
         raise ValueError("External context has malformed hazards; use the manual record.")
     if hazards:
-        result["hazards"] = [scalars(hazard, CHAT_HAZARD) for hazard in hazards[:3]]
+        selected = [scalars(hazard, CHAT_HAZARD) for hazard in hazards]
+        selected.sort(key=lambda hazard: bool(hazard.get("released")))
+        result["hazards"] = selected[:3]
+        result["hazards_total"] = len(hazards)
     work = value.get("work")
     if work is not None:
         if not isinstance(work, Mapping):
