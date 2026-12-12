@@ -139,9 +139,19 @@ status, regulatory-output, action-claim or financial publication guards. It is
 not legal advice, applicability verification or authority to act.
 Legacy/untyped replies remain strict. The numeric exception also requires no
 digit next to a letter or underscore anywhere in the normalized reply. This
-conservatively excludes attached units and mixed identifiers. It is a lexical
-precaution, not complete status verification; existing status checks can miss
-glued forms outside this exception. Normally grounded replies remain unchanged.
+check ignores only complete checked reference citation IDs (including their
+accepted `reference/` form), which are source metadata rather than numeric
+claims. Unknown IDs and IDs with attached identifier text remain checked.
+This conservatively excludes attached units and other mixed identifiers. It is
+a lexical precaution, not complete status verification; existing status checks
+can miss glued forms outside this exception. Normally grounded replies remain
+unchanged.
+
+When numeric publication is held, `withhold_diagnostic.numeric_draft_blockers`
+and the `chat-numeric-draft-blocked` log distinguish untyped replies, unchecked
+citations, mixed claim classes, number/word adjacency, disabled demo switches
+and reply size. These contain fixed reason codes, never claim values, citation
+IDs or model text. They are receipt/log diagnostics, not meter-event fields.
 
 Case chat includes at most three hazards from the employee's existing
 role-projected case view, selecting unreleased hazards before historical entries.

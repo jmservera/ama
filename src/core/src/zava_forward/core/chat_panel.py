@@ -937,6 +937,36 @@ def unsupported_reason(tokens: list[str]) -> str:
     return "unsupported-number" if has_number else "unsupported-status"
 
 
+def numeric_draft_blockers(
+    text: str,
+    unsupported: list[str],
+    citations: list[str],
+    *,
+    typed_reference: bool,
+    checked: bool,
+) -> list[str]:
+    normalized = normalise_policy_text(text)
+    identifiers = {
+        alias
+        for cite in citations
+        if cite.startswith("reference/") and cite != "reference/status"
+        for alias in (cite, cite.removeprefix("reference/"))
+    }
+    if checked and identifiers:
+        pattern = "|".join(re.escape(cite) for cite in sorted(identifiers, key=len, reverse=True))
+        normalized = re.sub(rf"(?<![\w/@#-])(?:{pattern})(?![\w/@#-])", " ", normalized)
+    checks = (
+        ("untyped", typed_reference),
+        ("citations", checked),
+        ("claim-class", unsupported_reason(unsupported) == "unsupported-number"),
+        ("number-word", not re.search(r"\d[^\W\d]|[^\W\d]\d", normalized)),
+        ("demo-flag", os.environ.get("ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT") == "synthetic-demo-only"),
+        ("demo-profile", ai_registry.demo_activation_honoured("chat-case-conversation")),
+        ("reply-size", len(text) + len(UNVERIFIED_NUMERIC_NOTE) + 2 <= MAX_CONTENT),
+    )
+    return [reason for reason, passed in checks if not passed]
+
+
 def withhold_diagnostic(
     reason: str,
     *,
@@ -1764,6 +1794,7 @@ class ChatPanel:
         reference_bundle = None
         isolation_gate = ("none", "none", None, "none")
         unsupported_tokens: list[str] = []
+        numeric_blockers: list[str] = []
         unverified_numeric = False
         guard_violations: tuple[str, ...] = ()
         reply_chars = 0
@@ -2151,17 +2182,14 @@ class ChatPanel:
                             guard_violations = tuple(guard_decision.violations)
                             kind, text = "withheld", WITHHELD
                             receipt["withhold_reason"] = "regulatory-output-guard"
-                        elif unsupported and not (
-                            typed_reference
-                            and checked
-                            and unsupported_reason(unsupported) == "unsupported-number"
-                            and not re.search(
-                                r"\d[^\W\d]|[^\W\d]\d", normalise_policy_text(parsed[0])
+                        elif unsupported and (
+                            numeric_blockers := numeric_draft_blockers(
+                                parsed[0],
+                                unsupported,
+                                parsed[1],
+                                typed_reference=typed_reference,
+                                checked=checked,
                             )
-                            and os.environ.get("ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT")
-                            == "synthetic-demo-only"
-                            and ai_registry.demo_activation_honoured("chat-case-conversation")
-                            and len(parsed[0]) + len(UNVERIFIED_NUMERIC_NOTE) + 2 <= MAX_CONTENT
                         ):
                             kind, text = "withheld", UNGROUNDED
                             receipt["withhold_reason"] = unsupported_reason(unsupported)
@@ -2210,6 +2238,8 @@ class ChatPanel:
                 else 0,
             )
             receipt["withhold_diagnostic"] = diagnostic
+            if numeric_blockers:
+                diagnostic["numeric_draft_blockers"] = numeric_blockers
             logging.getLogger(__name__).warning(
                 "chat-withheld skill=%s reason=%s gate=%s scope=%s match_len=%s field=%s"
                 " unsupported=%s classes=%s guard=%s reply_chars=%s out_tokens=%s",
@@ -2222,6 +2252,10 @@ class ChatPanel:
                 diagnostic["reply_chars"],
                 diagnostic["output_tokens"],
             )
+            if numeric_blockers:
+                logging.getLogger(__name__).warning(
+                    "chat-numeric-draft-blocked checks=%s", "/".join(numeric_blockers)
+                )
         source = "generative-demo-unverified" if unverified_numeric else None
         if rules_first:
             rules = self._rules_answer(user, case_id, masked, skill)

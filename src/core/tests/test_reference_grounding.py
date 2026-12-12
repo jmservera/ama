@@ -1162,6 +1162,60 @@ class ReferenceGroundingTests(unittest.TestCase):
             "ZF_DEPLOYMENT_PROFILE": "demo",
         },
     )
+    def test_numeric_demo_mode_does_not_treat_checked_inline_citation_ids_as_claims(self) -> None:
+        for citation in (PID, f"reference/{PID}"):
+            with self.subTest(citation=citation):
+                reply = self.ask_case(
+                    lambda *_, citation=citation: typed_reply(
+                        f"Review at 777001 hours. Source: [{citation}].", [PID]
+                    ),
+                    question="Explain the reference.",
+                    skill="general",
+                )
+                self.assertEqual(reply["answer_source"], "generative-demo-unverified", reply)
+                self.assertIn(citation, reply["reply"])
+                self.assertTrue(reply["reply"].startswith(chat_panel.UNVERIFIED_NUMERIC_NOTE))
+
+    @patch.dict(
+        os.environ,
+        {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        },
+    )
+    def test_numeric_demo_mode_checks_unknown_and_modified_inline_citation_ids(self) -> None:
+        for citation in (
+            f"{PID}_approved",
+            f"approved{PID}",
+            f"{SID}@v2#777001",
+            f"{PID}/777001",
+            f"unknown/{PID}",
+        ):
+            with self.subTest(citation=citation):
+                with self.assertLogs("zava_forward.core.chat_panel", level="WARNING") as logs:
+                    reply = self.ask_case(
+                        lambda *_, citation=citation: typed_reply(
+                            f"Review at 777001 hours. Source: [{citation}].", [PID]
+                        ),
+                        question="Explain the reference.",
+                        skill="general",
+                    )
+                self.assertNotEqual(reply["answer_source"], "generative-demo-unverified", reply)
+                self.assertNotIn("777001", reply["reply"])
+                diagnostic = reply["consumption"]["withhold_diagnostic"]
+                self.assertIn("number-word", diagnostic["numeric_draft_blockers"])
+                self.assertNotIn(citation, json.dumps(diagnostic) + " ".join(logs.output))
+                self.assertNotIn("777001", json.dumps(diagnostic) + " ".join(logs.output))
+
+    @patch.dict(
+        os.environ,
+        {
+            "ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT": "synthetic-demo-only",
+            "ZF_CHAT_DEMO_ACTIVATION": "approved-2026-11-03",
+            "ZF_DEPLOYMENT_PROFILE": "demo",
+        },
+    )
     def test_numeric_demo_mode_does_not_relax_legacy_unchecked_citations(self) -> None:
         tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
         panel = ChatPanel(
