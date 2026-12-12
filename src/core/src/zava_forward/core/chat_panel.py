@@ -2155,7 +2155,9 @@ class ChatPanel:
                             typed_reference
                             and checked
                             and unsupported_reason(unsupported) == "unsupported-number"
-                            and all(not any(c.isalpha() for c in token) for token in unsupported)
+                            and not re.search(
+                                r"\d[^\W\d]|[^\W\d]\d", normalise_policy_text(parsed[0])
+                            )
                             and os.environ.get("ZF_CHAT_UNVERIFIED_NUMERIC_DRAFT")
                             == "synthetic-demo-only"
                             and ai_registry.demo_activation_honoured("chat-case-conversation")

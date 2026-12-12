@@ -137,9 +137,11 @@ grounded origin. Its content-free receipt diagnostic and warning log contain no
 unsupported values. This mode does not bypass role, isolation, source-contract,
 status, regulatory-output, action-claim or financial publication guards. It is
 not legal advice, applicability verification or authority to act.
-Legacy/untyped replies and unsupported number-like tokens with attached letters
-remain strict. This also excludes attached units, so a glued status word cannot
-be treated as an unverified number. Normally supported values remain unchanged.
+Legacy/untyped replies remain strict. The numeric exception also requires no
+digit next to a letter or underscore anywhere in the normalized reply. This
+conservatively excludes attached units and mixed identifiers. It is a lexical
+precaution, not complete status verification; existing status checks can miss
+glued forms outside this exception. Normally grounded replies remain unchanged.
 
 Case chat includes at most three hazards from the employee's existing
 role-projected case view, selecting unreleased hazards before historical entries.

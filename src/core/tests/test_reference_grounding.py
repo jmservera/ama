@@ -1187,10 +1187,12 @@ class ReferenceGroundingTests(unittest.TestCase):
         },
     )
     def test_numeric_demo_mode_rejects_number_tokens_with_attached_letters(self) -> None:
-        for token in ("2026approved", "777001m"):
+        for token in ("2026approved", "777001m", "2026_approved", "approved_2026", "approved2026"):
             with self.subTest(token=token):
                 reply = self.ask_case(
-                    lambda *_, token=token: typed_reply(f"Review at {token}.", [PID]),
+                    lambda *_, token=token: typed_reply(
+                        f"Review at {token}; allow 777001 hours.", [PID]
+                    ),
                     question="Explain the reference.",
                     skill="general",
                 )
