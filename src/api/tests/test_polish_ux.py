@@ -272,6 +272,43 @@ return {withKind: lines({kind: "Invoice"}), without: lines({})};
         self.assertEqual(out["withKind"], ["INV-1: invoice SYN-INV-7 from Test Ltd. Received."])
         self.assertRegex(out["without"][0], r"^INV-1:\s+SYN-INV-7 from Test Ltd\. Received\.$")
 
+    def test_technical_panel_renders_missing_list_instead_of_stringified_elements(self) -> None:
+        out: Any = run(
+            """
+const panel = technicalPanel(
+  {
+    technical: {design_version: 4, design_name: "Aadi Kapoor", signoffs: {}},
+    technical_missing: [
+      {item: "Retrofit assessment sign-off", assigned_to: "Retrofit Assessor"},
+      {item: "Design sign-off", assigned_to: "Retrofit Designer"},
+    ],
+  },
+  "ZF-2026-0973",
+  async () => {},
+);
+const nested = h("div", {}, [h("span", {}, "outer"), [h("p", {}, "inner"), [h("em", {}, "deep")]]]);
+return {
+  text: panel.textContent,
+  paragraphs: byTag(panel, "p").map(node => node.textContent),
+  items: byTag(panel, "li").map(node => node.textContent),
+  nestedTags: nested.all().map(node => node.tagName),
+  nestedText: nested.textContent,
+};
+""",
+            self.STUBS,
+        )
+        self.assertNotIn("[object ", out["text"])
+        self.assertIn("Still needed before this stage can pass:", out["paragraphs"])
+        self.assertEqual(
+            out["items"],
+            [
+                "Retrofit assessment sign-off. For the Retrofit Assessor.",
+                "Design sign-off. For the Retrofit Designer.",
+            ],
+        )
+        self.assertEqual(out["nestedTags"], ["SPAN", "P", "EM"])
+        self.assertEqual(out["nestedText"], "outerinnerdeep")
+
 
 class MainFocusFrame(unittest.TestCase):
     """The owner asked for the frame around the main container to go. Focus still moves there."""
