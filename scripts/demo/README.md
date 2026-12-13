@@ -1,7 +1,7 @@
 ---
 title: Demo baseline reset
 description: Dry-run-first reset of the synthetic Zava Forward demo to its capstone baseline
-ms.date: 2026-12-03
+ms.date: 2026-12-13
 ---
 
 Refs #2783 (spec: #2781, wow tile: #2785). Synthetic data only; the demo profile only.
@@ -19,8 +19,9 @@ make demo-reset APPLY=1 ARGS="--out ~/demo-reset-run"   # writes before.json, af
 ## What it does
 
 * Refuses unless `--target demo`, `ZF_DEPLOYMENT_PROFILE=demo`, resource group `ama` and exactly one healthy active revision at 100 percent traffic.
-* Snapshots the allowlisted cases (ZF-2025-0031, 0029, 0030, 0355) before any write.
+* Snapshots the allowlisted cases (ZF-2025-0031, 0029, 0030, 0355, and ZF-2026-0973) before any write.
 * Rejects `ready`, unreviewed AI proposals on ZF-2025-0031 and ZF-2025-0029 with the reason `demo reset`. A write outside the allowlist is refused at the API seam. Ledger history (failed, disabled and stale rows) is never changed.
+* Removes non-generated uploaded documents dated `2026-12-09` or later from `ZF-2026-0973` (keeping baseline generated `D1` and `D2` only) via audited `store._remove_document` in the active demo API container. Dry runs and `--check` report the count without writing.
 * Re-reads, refreshes the read model (`/api/progress`; reports `absent` until the wow endpoint of #2785 exists) and writes `after.json` and `report.md` (case ids and counts only).
 * Idempotent: a second `--apply` plans no writes.
 

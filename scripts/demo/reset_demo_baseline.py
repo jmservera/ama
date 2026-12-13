@@ -1,10 +1,12 @@
 """Reset the synthetic demo to its baseline (issue 2783, refs 2781 spec and 2785 wow tile).
 
 Dry run is the default. A write needs --apply and --target demo, the demo deployment profile
-(ZF_DEPLOYMENT_PROFILE=demo) and resource group ama. The script only calls the deployed staff API
-with a session cookie saved by scripts/demo/demo_session.py; it never reads a password and never
-touches roles, network, spend, model allowances, release limits, telemetry or ledger history.
-What the API cannot repair is reported as a manual finding with the command to run, never claimed
+(ZF_DEPLOYMENT_PROFILE=demo) and resource group ama. The script calls the deployed staff API
+with a session cookie saved by scripts/demo/demo_session.py (never reading a password), and uses
+audited container-store document removal only for uploaded test documents dated 2026-12-09 or later
+on ZF-2026-0973 (keeping D1 and D2). It never touches roles, network, spend, model allowances,
+release limits, telemetry or ledger history.
+What cannot be repaired is reported as a manual finding with the command to run, never claimed
 as reset. Output carries case ids, states and counts only.
 
 Usage:
@@ -18,11 +20,16 @@ Exit codes: 0 baseline met, 1 drift found (dry run or check), 2 refused, 3 appli
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
+import select
+import signal
 import subprocess
 import sys
+import textwrap
+import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Sequence
@@ -30,6 +37,11 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Protocol
+
+try:
+    import pty
+except ImportError:  # pragma: no cover - Windows lacks pty
+    pty = None  # type: ignore[assignment]
 
 RESOURCE_GROUP = "ama"
 API_APP = "ca-cutover-test-demo-api"
@@ -41,8 +53,11 @@ REASON = "demo reset"
 OWNER = "Aadi Kapoor"
 MAIN_CASE = "ZF-2025-0031"
 RESIDENT_CASE = "ZF-2025-0029"
+SURVEY_CASE = "ZF-2026-0973"
+SURVEY_KEEP_DOC_IDS = frozenset({"D1", "D2"})
+SURVEY_DOC_CUTOFF = date(2026, 12, 9)
 FRESH_CASES = ("ZF-2025-0030", "ZF-2025-0355")
-ALLOWLIST_CASES = frozenset({MAIN_CASE, RESIDENT_CASE, *FRESH_CASES})
+ALLOWLIST_CASES = frozenset({MAIN_CASE, RESIDENT_CASE, SURVEY_CASE, *FRESH_CASES})
 SPEC_FILE = Path(__file__).resolve().parents[2] / "docs" / "capstone" / "demo" / "demo-baseline.md"
 COHORT_GRANTED = 10
 COHORT_DECLINED = 10
@@ -62,6 +77,12 @@ BASELINE: tuple[tuple[str, str, str, str], ...] = (
     (MAIN_CASE, "unreviewed AI proposals", "0", "no AI suggestions before the live run"),
     (RESIDENT_CASE, "unreviewed AI proposals", "0", "resident own-record beat"),
     (RESIDENT_CASE, "sensor sharing choice", "not granted", "resident ticks the choice live"),
+    (
+        SURVEY_CASE,
+        f"uploaded documents from {SURVEY_DOC_CUTOFF}",
+        "0 (keep D1, D2 only)",
+        "clean survey and assessment demo case",
+    ),
     (FRESH_CASES[0], "sensor readings", "fresh", "fresh sensor home"),
     (FRESH_CASES[1], "sensor readings", "fresh", "quality telemetry beat"),
     (
@@ -182,8 +203,9 @@ class Finding:
 class Action:
     case: str
     kind: str
-    proposal_id: str
-    revision: int
+    proposal_id: str = ""
+    revision: int = 0
+    doc_ids: tuple[str, ...] = ()
 
 
 @dataclass
@@ -216,6 +238,22 @@ def collect(api: Api, cohort: Sequence[str] = ()) -> dict[str, Any]:
     snapshot: dict[str, Any] = {"cases": {}, "cohort": {}}
     for case_id in sorted(ALLOWLIST_CASES):
         detail = api.case(case_id)
+        if case_id == SURVEY_CASE:
+            snapshot["cases"][case_id] = {
+                "stage": detail.get("stage"),
+                "documents": [
+                    {
+                        "id": str(d.get("id", "")),
+                        "kind": str(d.get("kind", "")),
+                        "at": str(d.get("at", "")),
+                        "generated": bool(d.get("generated")),
+                    }
+                    for d in detail.get("documents", [])
+                    if isinstance(d, dict)
+                ],
+                "ready_proposals": [],
+            }
+            continue
         sensors = api.sensors(case_id)
         handoff = detail.get("handoff") or {}
         snapshot["cases"][case_id] = {
@@ -247,6 +285,27 @@ def _due_before(due_at: str | None, demo_date: date) -> bool:
         return datetime.fromisoformat(str(due_at)).date() < demo_date
     except ValueError:
         return False
+
+
+def _at_or_after(at: object, cutoff: date) -> bool:
+    try:
+        return date.fromisoformat(str(at or "")[:10]) >= cutoff
+    except ValueError:
+        return False
+
+
+def _removable_survey_docs(
+    documents: Sequence[dict[str, Any]], cutoff: date = SURVEY_DOC_CUTOFF
+) -> list[dict[str, Any]]:
+    """Non-generated uploads on ZF-2026-0973 dated on or after cutoff, never D1 or D2."""
+    return [
+        d
+        for d in documents
+        if str(d.get("id", ""))
+        and str(d.get("id", "")) not in SURVEY_KEEP_DOC_IDS
+        and not d.get("generated")
+        and _at_or_after(d.get("at"), cutoff)
+    ]
 
 
 def plan(snapshot: dict[str, Any], demo_date: date, cohort_expiry: date | None = None) -> Plan:
@@ -338,6 +397,24 @@ def plan(snapshot: dict[str, Any], demo_date: date, cohort_expiry: date | None =
             else "",
         )
     )
+    survey = snapshot["cases"].get(SURVEY_CASE, {})
+    removable = _removable_survey_docs(survey.get("documents", []))
+    add(
+        Finding(
+            SURVEY_CASE,
+            f"uploaded documents from {SURVEY_DOC_CUTOFF}",
+            "0 (keep D1, D2 only)",
+            str(len(removable)),
+            "fixable" if removable else "ok",
+            f"remove {len(removable)} uploaded document(s) via demo container store"
+            if removable
+            else "",
+        )
+    )
+    if removable:
+        result.actions.append(
+            Action(SURVEY_CASE, "remove-documents", doc_ids=tuple(d["id"] for d in removable))
+        )
     for case_id in FRESH_CASES:
         data = snapshot["cases"].get(case_id, {})
         fresh = data.get("sensor_state") == "ok" and data.get("sensor_freshness") == "fresh"
@@ -485,11 +562,210 @@ def write_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
 
 
-def execute(api: Api, actions: list[Action]) -> list[str]:
-    owners = {a.proposal_id: a.case for a in actions}
+def active_revision(runner: Callable[[list[str]], str], group: str = RESOURCE_GROUP) -> str:
+    argv = ["containerapp", "revision", "list", "-g", group, "-n", API_APP, "--all", "-o", "json"]
+    if not READ_ONLY_VERBS & set(argv[:3]):
+        raise ValueError("NOT_READ_ONLY")
+    rows = json.loads(runner(argv) or "[]")
+    active = [r for r in rows if r.get("properties", {}).get("active")]
+    if len(active) != 1 or not active[0].get("name"):
+        raise Refused("cannot determine single active demo revision")
+    return str(active[0]["name"])
+
+
+def _container_remove_script(case_id: str, doc_ids: Sequence[str], cutoff: date) -> str:
+    return (
+        "import json, os\n"
+        "from datetime import date\n"
+        "from zava_forward.core.factory import open_store\n"
+        f"CID = {case_id!r}\n"
+        f"WANTED = {sorted(doc_ids)!r}\n"
+        f"KEEP = {sorted(SURVEY_KEEP_DOC_IDS)!r}\n"
+        f"CUTOFF = date.fromisoformat({cutoff.isoformat()!r})\n"
+        "assert os.environ.get('ZF_DEPLOYMENT_PROFILE') == 'demo', 'demo profile required'\n"
+        "assert os.environ.get('ZF_STORE') == 'mssql', 'mssql store required'\n"
+        "assert os.environ.get('ZF_DOC_STORE') == 'azure-blob', 'azure-blob doc store required'\n"
+        f"assert CID == {SURVEY_CASE!r}, 'case outside allowlist'\n"
+        "store = open_store()\n"
+        "removed = []\n"
+        "with store.lock:\n"
+        "    case = store._case(CID)\n"
+        "    assert not (case.get('legal_hold') or {}).get('active'), 'legal hold active'\n"
+        "    wanted = set(WANTED) - set(KEEP)\n"
+        "    selected = [\n"
+        "        d for d in list(case.get('documents', []))\n"
+        "        if str(d.get('id', '')) in wanted\n"
+        "        and not d.get('generated')\n"
+        "        and len(str(d.get('at', ''))) >= 10\n"
+        "        and date.fromisoformat(str(d.get('at', ''))[:10]) >= CUTOFF\n"
+        "    ]\n"
+        "    for doc in selected:\n"
+        "        store._remove_document(\n"
+        "            CID, doc, 'demo_document_reset_removed', 'demo-reset',\n"
+        "            f\"{doc['id']}: {doc['kind']}: synthetic demo reset; cutoff={CUTOFF.isoformat()} inclusive\",\n"
+        "        )\n"
+        "        removed.append(str(doc['id']))\n"
+        "print('DEMO_DOC_CLEANUP_RESULT ' + json.dumps({'case_id': CID, 'removed_ids': removed}), flush=True)\n"
+    )
+
+
+def _parse_container_cleanup(output: str) -> list[str]:
+    lines = [line.strip() for line in output.splitlines()]
+    if any(line.startswith("REMOTE_RUN_ERROR") for line in lines):
+        raise Refused("demo container document cleanup failed")
+    if not any(line == "REMOTE_RUN_OK" for line in lines):
+        raise Refused("demo container document cleanup did not confirm completion")
+    for line in lines:
+        if line.startswith("DEMO_DOC_CLEANUP_RESULT "):
+            try:
+                payload = json.loads(line.removeprefix("DEMO_DOC_CLEANUP_RESULT "))
+            except json.JSONDecodeError as error:
+                raise Refused(
+                    f"demo container document cleanup returned invalid JSON ({error})"
+                ) from None
+            return [str(i) for i in payload.get("removed_ids", [])]
+    raise Refused("demo container document cleanup returned no result")
+
+
+def _container_exec_command(script: str) -> bytes:
+    wrapped = (
+        "try:\n"
+        + textwrap.indent(script, "    ")
+        + "\nexcept BaseException as error:\n"
+        + "    print('REMOTE_RUN_ERROR ' + type(error).__name__ + ': ' + str(error), flush=True)\n"
+        + "    raise SystemExit(1)\n"
+        + "else:\n"
+        + "    print('REMOTE_RUN_OK', flush=True)\n"
+        + "    raise SystemExit(0)\n"
+    )
+    encoded = base64.b64encode(wrapped.encode("utf-8")).decode("ascii")
+    return f"import base64;exec(base64.b64decode({encoded!r}).decode());exit()\n".encode("ascii")
+
+
+def _exec_container_python(group: str, revision: str, script: str, *, timeout: int = 300) -> str:
+    if pty is None:
+        raise Refused("container exec requires a POSIX pty")
+    command = _container_exec_command(script)
+    argv = [
+        "az",
+        "containerapp",
+        "exec",
+        "-g",
+        group,
+        "-n",
+        API_APP,
+        "--container",
+        "api",
+        "--revision",
+        revision,
+        "--command",
+        "python -u",
+        "--only-show-errors",
+    ]
+    try:
+        pid, master = pty.fork()
+    except OSError as error:
+        raise Refused(f"demo container exec failed to start ({type(error).__name__})") from None
+    if pid == 0:  # pragma: no cover - child process
+        try:
+            os.execvp(argv[0], argv)
+        finally:
+            os._exit(127)
+    deadline = time.monotonic() + timeout
+    received = b""
+    sent = False
+    waited = False
+    try:
+        while time.monotonic() < deadline:
+            ready, _, _ = select.select([master], [], [], 1)
+            if not ready:
+                continue
+            try:
+                chunk = os.read(master, 65536)
+            except OSError as error:
+                if error.errno == 5:
+                    break
+                raise Refused(f"demo container exec read failed ({type(error).__name__})") from None
+            if not chunk:
+                break
+            received += chunk
+            if not sent and b">>> " in received:
+                view = memoryview(command)
+                written = 0
+                while written < len(view):
+                    written += os.write(master, view[written:])
+                sent = True
+        else:
+            raise Refused("demo container document cleanup timed out")
+        _, status = os.waitpid(pid, 0)
+        waited = True
+    except OSError as error:
+        raise Refused(f"demo container exec I/O failed ({type(error).__name__})") from None
+    finally:
+        os.close(master)
+        if not waited:
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                os.waitpid(pid, 0)
+            except ChildProcessError:
+                pass
+    code = os.waitstatus_to_exitcode(status)
+    text = received.decode("utf-8", "replace")
+    if code != 0:
+        raise Refused("demo container document cleanup failed")
+    return text
+
+
+def remove_documents_in_container(
+    case_id: str,
+    doc_ids: tuple[str, ...],
+    *,
+    group: str = RESOURCE_GROUP,
+    runner: Callable[[list[str]], str] = run_az,
+    timeout: int = 300,
+) -> list[str]:
+    if case_id != SURVEY_CASE:
+        raise Refused("document removal target outside the allowlist")
+    if not doc_ids or any(not d or d in SURVEY_KEEP_DOC_IDS for d in doc_ids):
+        raise Refused("protected or empty document id")
+    try:
+        revision = active_revision(runner, group)
+    except (OSError, RuntimeError, subprocess.TimeoutExpired, json.JSONDecodeError) as error:
+        raise Refused(f"cannot resolve active demo revision ({type(error).__name__})") from None
+    output = _exec_container_python(
+        group,
+        revision,
+        _container_remove_script(case_id, doc_ids, SURVEY_DOC_CUTOFF),
+        timeout=timeout,
+    )
+    return _parse_container_cleanup(output)
+
+
+def execute(
+    api: Api,
+    actions: list[Action],
+    *,
+    doc_remover: Callable[[str, tuple[str, ...]], list[str]] | None = None,
+) -> list[str]:
+    owners = {a.proposal_id: a.case for a in actions if a.kind == "reject-proposal"}
     guarded = GuardedApi(api, owners)
     done: list[str] = []
     for action in actions:
+        if action.kind == "remove-documents":
+            if action.case != SURVEY_CASE:
+                raise Refused("document removal target outside the allowlist")
+            if not action.doc_ids or any(not d or d in SURVEY_KEEP_DOC_IDS for d in action.doc_ids):
+                raise Refused("protected or empty document id")
+            if doc_remover is None:
+                raise Refused("no document remover configured")
+            removed = doc_remover(action.case, action.doc_ids)
+            done.append(
+                f"{action.case}: removed {len(removed)} uploaded document(s) (cutoff {SURVEY_DOC_CUTOFF})"
+            )
+            continue
         try:
             guarded.reject(action.proposal_id, action.revision, REASON)
         except ApiError as error:
@@ -539,6 +815,7 @@ def main(
     *,
     api: Api | None = None,
     runner: Callable[[list[str]], str] = run_az,
+    doc_remover: Callable[[str, tuple[str, ...]], list[str]] | None = None,
     env: dict[str, str] | None = None,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> int:
@@ -584,8 +861,13 @@ def main(
     if args.apply:
         out.mkdir(parents=True, exist_ok=True)
         write_json(out / "before.json", snapshot)
+        remover = doc_remover or (
+            lambda cid, ids: remove_documents_in_container(
+                cid, ids, group=args.resource_group, runner=runner, timeout=args.timeout
+            )
+        )
         try:
-            executed = execute(api, before.actions)
+            executed = execute(api, before.actions, doc_remover=remover)
         except (Refused, ApiError) as error:
             print(f"stopped after a failed write: {error}", file=sys.stderr)
             return 2
@@ -604,7 +886,14 @@ def main(
             f"applied {len(executed)} action(s); {len(after.manual())} manual item(s); report in {out}"
         )
         return 3 if after.manual() or after.drift() else 0
-    planned = [f"{a.case}: would reject one proposal ('{REASON}')" for a in before.actions]
+    planned = [
+        (
+            f"{a.case}: would remove {len(a.doc_ids)} uploaded document(s) (cutoff {SURVEY_DOC_CUTOFF})"
+            if a.kind == "remove-documents"
+            else f"{a.case}: would reject one proposal ('{REASON}')"
+        )
+        for a in before.actions
+    ]
     print(render_report(started, mode, before, None, planned, "not run", notes))
     return 1 if before.drift() else 0
 

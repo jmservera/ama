@@ -21,14 +21,15 @@ COOKIE = "AppServiceAuthSession=SECRET-COOKIE-VALUE"
 def revisions(active: int = 1, traffic: int = 100, health: str = "Healthy") -> str:
     rows = [
         {
+            "name": f"ca-cutover-test-demo-api--rev{i}",
             "properties": {
                 "active": True,
                 "trafficWeight": traffic // active,
                 "healthState": health,
                 "runningState": "Running",
-            }
+            },
         }
-        for _ in range(active)
+        for i in range(active)
     ]
     return json.dumps(rows)
 
@@ -38,6 +39,7 @@ class FakeApi:
 
     def __init__(self) -> None:
         self.writes: list[tuple[str, int, str]] = []
+        self.doc_removals: list[tuple[str, tuple[str, ...]]] = []
         self.conflict_once: set[str] = set()
         self.ready = {
             reset.MAIN_CASE: [("p1", 3), ("p2", 1)],
@@ -45,9 +47,15 @@ class FakeApi:
             "ZF-2025-0030": [("p4", 1)],
             "ZF-2025-0355": [],
         }
+        self.survey_docs: list[dict[str, Any]] = [
+            {"id": "D1", "kind": "EPC", "at": "2026-08-21", "generated": True, "name": "EPC.pdf"},
+            {"id": "D2", "kind": "Survey", "at": "2026-09-09", "generated": True, "name": "S.pdf"},
+        ]
         self.good = True
 
     def case(self, case_id: str) -> dict[str, Any]:
+        if case_id == reset.SURVEY_CASE:
+            return {"stage": "Assessment", "documents": list(self.survey_docs)}
         main = case_id == reset.MAIN_CASE
         return {
             "stage": "Waiting for block programme",
@@ -66,6 +74,12 @@ class FakeApi:
                 "due_at": "2026-10-16T08:00+00:00",
             },
         }
+
+    def remove_docs(self, case_id: str, doc_ids: tuple[str, ...]) -> list[str]:
+        self.doc_removals.append((case_id, doc_ids))
+        removed = [d["id"] for d in self.survey_docs if d["id"] in doc_ids]
+        self.survey_docs = [d for d in self.survey_docs if d["id"] not in doc_ids]
+        return removed
 
     def sensors(self, case_id: str) -> dict[str, Any]:
         granted = case_id != reset.RESIDENT_CASE or not self.good
@@ -100,6 +114,7 @@ def run(
             ["--resource-group", "ama", *argv],
             api=api,
             runner=lambda _argv: az if az is not None else revisions(),
+            doc_remover=api.remove_docs,
             env=DEMO if env is None else env,
         )
     return code, out.getvalue(), err.getvalue()
@@ -157,6 +172,57 @@ class Guards(unittest.TestCase):
         with self.assertRaises(reset.Refused):
             guarded.reject("x", 1, reset.REASON)
         self.assertEqual([], api.writes)
+
+    def test_document_removal_enforces_case_allowlist_and_protected_ids(self) -> None:
+        api = FakeApi()
+        with self.assertRaises(reset.Refused):
+            reset.execute(
+                api,
+                [reset.Action(reset.MAIN_CASE, "remove-documents", doc_ids=("abc123",))],
+                doc_remover=api.remove_docs,
+            )
+        for protected in ("D1", "D2", ""):
+            with self.assertRaises(reset.Refused):
+                reset.execute(
+                    api,
+                    [reset.Action(reset.SURVEY_CASE, "remove-documents", doc_ids=(protected,))],
+                    doc_remover=api.remove_docs,
+                )
+        self.assertEqual([], api.doc_removals)
+        self.assertEqual(
+            "ca-cutover-test-demo-api--rev0", reset.active_revision(lambda _: revisions())
+        )
+        with self.assertRaises(reset.Refused):
+            reset.active_revision(lambda _: revisions(active=2))
+
+    def test_container_exec_encoding_and_result_parsing_reject_remote_errors(self) -> None:
+        script = reset._container_remove_script(
+            reset.SURVEY_CASE, ("up12",), reset.SURVEY_DOC_CUTOFF
+        )
+        command = reset._container_exec_command(script).decode("ascii")
+        self.assertNotIn("REMOTE_RUN_OK", command)
+        self.assertNotIn("DEMO_DOC_CLEANUP_RESULT", command)
+        with self.assertRaises(reset.Refused):
+            reset._parse_container_cleanup(
+                ">>> exec('REMOTE_RUN_OK')\nREMOTE_RUN_ERROR AssertionError: legal hold active\n"
+            )
+        with self.assertRaises(reset.Refused):
+            reset._parse_container_cleanup(
+                'DEMO_DOC_CLEANUP_RESULT {"case_id": "ZF-2026-0973", "removed_ids": ["up12"]}\n'
+            )
+        self.assertEqual(
+            ["up12"],
+            reset._parse_container_cleanup(
+                'DEMO_DOC_CLEANUP_RESULT {"case_id": "ZF-2026-0973", "removed_ids": ["up12"]}\n'
+                "REMOTE_RUN_OK\n"
+            ),
+        )
+        with self.assertRaises(reset.Refused):
+            reset.remove_documents_in_container(
+                reset.SURVEY_CASE,
+                ("up12",),
+                runner=lambda _: (_ for _ in ()).throw(RuntimeError("az exit 1")),
+            )
 
 
 class Planner(unittest.TestCase):
@@ -226,6 +292,57 @@ class Planner(unittest.TestCase):
             if f.case == "sensor cohort"
         }
         self.assertEqual("ok", found["consent mix"])
+
+    def test_survey_case_cleanup_removes_only_non_generated_uploads_from_cutoff(self) -> None:
+        api = FakeApi()
+        api.survey_docs.extend(
+            [
+                {
+                    "id": "old08",
+                    "kind": "EPC",
+                    "at": "2026-12-08",
+                    "generated": False,
+                    "name": "before-cutoff.txt",
+                },
+                {
+                    "id": "gen12",
+                    "kind": "Survey",
+                    "at": "2026-12-12",
+                    "generated": True,
+                    "name": "generated.pdf",
+                },
+                {
+                    "id": "up09",
+                    "kind": "Design",
+                    "at": "2026-12-09",
+                    "generated": False,
+                    "name": "Kevin-secret-design.txt",
+                },
+                {
+                    "id": "up12",
+                    "kind": "EPC",
+                    "at": "2026-12-12T10:00:00Z",
+                    "generated": False,
+                    "name": "epc-43-twyford-close.txt",
+                },
+            ]
+        )
+        code, out, _ = run(["--target", "demo"], api)
+        self.assertEqual(1, code)
+        self.assertEqual([], api.doc_removals)
+        self.assertIn("ZF-2026-0973: would remove 2 uploaded document(s)", out)
+        self.assertNotIn("Kevin-secret-design.txt", out)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            run(["--target", "demo", "--apply", "--out", tmp], api)
+            self.assertEqual([(reset.SURVEY_CASE, ("up09", "up12"))], api.doc_removals)
+            self.assertEqual(["D1", "D2", "old08", "gen12"], [d["id"] for d in api.survey_docs])
+            text = "".join(p.read_text() for p in Path(tmp).iterdir())
+            self.assertNotIn("Kevin-secret-design.txt", text)
+            self.assertNotIn("epc-43-twyford-close.txt", text)
+            # Second apply is idempotent
+            run(["--target", "demo", "--apply", "--out", tmp], api)
+            self.assertEqual(1, len(api.doc_removals))
 
     def test_cohort_defaults_to_the_spec_list(self) -> None:
         homes = reset.spec_cohort()
