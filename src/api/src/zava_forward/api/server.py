@@ -2555,14 +2555,17 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
                             )
                             if demo
                             else None,
-                            "role_limits": all_role_limits(),
-                            "your_role_limits": role_limits(c.current_user(user).get("role")),
+                            "role_limits": all_role_limits(output_tokens=app.panel.output_tokens),
+                            "your_role_limits": role_limits(
+                                c.current_user(user).get("role"),
+                                output_tokens=app.panel.output_tokens,
+                            ),
                             "output_guard": app.guard_telemetry.snapshot(),
                             "limits": {
                                 "calls_per_turn": 1,
                                 "calls_per_request": CALLS_PER_REQUEST,
                                 "retries": 1,
-                                "output_tokens": 600,
+                                "output_tokens": app.panel.output_tokens,
                                 "turns_per_thread": MAX_THREAD_TURNS,
                                 "context_chars": MAX_INPUT_CHARS,
                                 "history_chars": MAX_HISTORY_CHARS,

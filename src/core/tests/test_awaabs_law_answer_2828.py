@@ -12,7 +12,7 @@ from typing import Any
 from unittest.mock import patch
 
 from regulatory_fixture import Fixture
-from zava_forward.core import chat_panel, gap_check, telemetry
+from zava_forward.core import chat_panel, gap_check, projection, telemetry
 from zava_forward.core.chat_panel import ChatPanel, ModelUnavailable
 from zava_forward.core.law_answer import law_rules_answer
 from zava_forward.core.reference_grounding import (
@@ -119,6 +119,212 @@ class AwaabsLawAnswerTests(unittest.TestCase):
     def test_windowed_excerpt_keeps_a_late_timescale(self) -> None:
         text = "x " * 900 + "\n" + "Landlords must act within 5 working days. " + "y " * 50
         self.assertIn("5 working days", excerpt_window(text, 400))
+
+    def test_applicability_answer_combines_visible_hazard_and_reference_evidence(self) -> None:
+        question = "Does Awaab's Law apply to this case, and what is the deadline?"
+        bundle = self.f.references("general", question)
+        reference_ids = [f"reference/{source['id']}" for source in bundle["sources"]]
+        for deadline, skill in (
+            ("2026-10-29T10:00:00Z", "general"),
+            (None, "general"),
+            ("2026-10-29T10:00:00Z", "quality-evidence"),
+        ):
+            with self.subTest(deadline=deadline, skill=skill):
+                with self.f.store.lock:
+                    case = self.f.store._case("ZF-1")
+                    case["hazards"][0].update(
+                        category="Electrical",
+                        priority="Routine",
+                        classification="Unverified report",
+                        response_due_at=deadline,
+                    )
+                    self.f.store.save()
+                captured: list[dict[str, str]] = []
+
+                def model(
+                    _system: str,
+                    prompt: str,
+                    *,
+                    deadline: str | None = deadline,
+                    captured: list[dict[str, str]] = captured,
+                ) -> str:
+                    sources = json.loads(
+                        prompt.split("<<UNTRUSTED sources\n", 1)[1].split("\nUNTRUSTED>>", 1)[0]
+                    )
+                    captured.append(sources)
+                    category = sources["ZF-1/hazards.0.category"]
+                    classification = sources["ZF-1/hazards.0.classification"]
+                    label = sources["ZF-1/hazards.0.clock_label"]
+                    ids = [
+                        *reference_ids,
+                        "ZF-1/hazards.0.category",
+                        "ZF-1/hazards.0.classification",
+                        "ZF-1/hazards.0.clock_label",
+                    ]
+                    answer = (
+                        f"The case records {category}: {classification}. "
+                        "Applicability needs the service's hazard classification. "
+                        f"The recorded clock is {label}, not a statutory deadline. "
+                    )
+                    if deadline:
+                        recorded = sources["ZF-1/hazards.0.response_due_at"]
+                        answer += f"The recorded service response is due {recorded}. "
+                        ids.append("ZF-1/hazards.0.response_due_at")
+                    else:
+                        answer += "No service response deadline is supplied. "
+                    answer += (
+                        "If it is an emergency hazard, the guidance gives 24 hours; "
+                        "for a significant hazard, investigation within 10 working days "
+                        "and safety work within 5 working days after investigation."
+                    )
+                    return json.dumps(
+                        dict(
+                            answer=answer,
+                            citations=ids,
+                            basis="case",
+                            record_scope="workflow/visibility",
+                            reference_scope="reference/status",
+                            handoff=dict(
+                                text="Ask the hazard owner for the service classification.",
+                                citations=["ZF-1/hazards.0.owner"],
+                            ),
+                        )
+                    )
+
+                tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+                reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
+                    self.f.user, tid, question, skill=skill
+                )
+                self.assertEqual(reply["kind"], "answer", reply)
+                self.assertEqual(reply["answer_origin"], "generative_model", reply)
+                self.assertEqual(len(captured), 1)
+                self.assertIn("Electrical", reply["reply"])
+                self.assertIn("not a statutory deadline", reply["reply"])
+                self.assertNotIn("PRIVATE-REPORT-CANARY", json.dumps(captured))
+                if deadline:
+                    self.assertIn(deadline, reply["reply"])
+                else:
+                    self.assertIn("No service response deadline", reply["reply"])
+
+    def test_projected_hazard_classification_does_not_collide_with_another_grant_state(
+        self,
+    ) -> None:
+        with self.f.store.lock:
+            self.f.store._case("ZF-2")["grants"] = [{"state": "Not recorded"}]
+            self.f.store.save()
+
+        def model(_system: str, prompt: str) -> str:
+            sources = json.loads(
+                prompt.split("<<UNTRUSTED sources\n", 1)[1].split("\nUNTRUSTED>>", 1)[0]
+            )
+            cite = "ZF-1/hazards.0.classification"
+            self.assertIn("not recorded", sources[cite].casefold())
+            reference = next(
+                key
+                for key in sources
+                if key.startswith("reference/awaabs-law-phase-1-guidance-2025")
+            )
+            return json.dumps(
+                dict(
+                    answer=(
+                        f"The recorded hazard classification is: {sources[cite]}. "
+                        "If it is an emergency hazard, the guidance gives 24 hours; "
+                        "for a significant hazard, investigation within 10 working days "
+                        "and safety work within 5 working days after investigation."
+                    ),
+                    citations=[cite, reference],
+                    basis="case",
+                    record_scope="workflow/visibility",
+                    reference_scope="reference/status",
+                    handoff=dict(
+                        text="Ask the hazard owner to confirm the service classification.",
+                        citations=["ZF-1/hazards.0.owner"],
+                    ),
+                )
+            )
+
+        tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+        reply = ChatPanel(self.f.iso, model, references=self.f.references).ask(
+            self.f.user,
+            tid,
+            "Does Awaab's Law apply to this case, and what is the deadline?",
+            skill="general",
+        )
+        self.assertEqual(reply["kind"], "answer", reply)
+        self.assertEqual(reply["answer_origin"], "generative_model", reply)
+
+    @patch.dict("os.environ", {"ZF_REASON_ROLES": "Building Safety Liaison"})
+    def test_no_reason_role_chat_never_sends_safeguarding_clock_labels(self) -> None:
+        self.assertFalse(projection.can_see_reason(self.f.user))
+        for category, kind_key, priority in (
+            ("Safeguarding", None, "Routine"),
+            ("Safeguarding", None, "Emergency"),
+            ("Safety concern", "kind", "Routine"),
+            ("Safety concern", "item_kind", "Routine"),
+        ):
+            with self.subTest(priority=priority, kind_key=kind_key):
+                with self.f.store.lock:
+                    case = self.f.store._case("ZF-1")
+                    hazard = case["hazards"][0]
+                    hazard.pop("kind", None)
+                    hazard.pop("item_kind", None)
+                    hazard.update(category=category, priority=priority)
+                    if kind_key:
+                        hazard[kind_key] = "safeguarding"
+                    self.f.store.save()
+                captured: list[dict[str, str]] = []
+
+                def model(
+                    _system: str,
+                    prompt: str,
+                    *,
+                    captured: list[dict[str, str]] = captured,
+                ) -> str:
+                    sources = json.loads(
+                        prompt.split("<<UNTRUSTED sources\n", 1)[1].split("\nUNTRUSTED>>", 1)[0]
+                    )
+                    captured.append(sources)
+                    return json.dumps(
+                        dict(
+                            answer="The recorded category is Safety review.",
+                            citations=["ZF-1/hazards.0.category"],
+                        )
+                    )
+
+                tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+                reply = ChatPanel(self.f.iso, model).ask(
+                    self.f.user, tid, "What is the recorded hazard category?", skill="general"
+                )
+                self.assertEqual(reply["answer_origin"], "generative_model", reply)
+                self.assertEqual(len(captured), 1)
+                self.assertEqual(captured[0]["ZF-1/hazards.0.category"], "Safety review")
+                self.assertEqual(captured[0]["ZF-1/hazards.0.clock_label"], "Safety review clock")
+                hazard_values = [v for k, v in captured[0].items() if "/hazards." in k]
+                self.assertNotIn("safeguard", json.dumps(hazard_values).lower())
+                owner_context = self.f.store.detail("ZF-1", self.f.owner)
+                self.assertIn("Safeguarding", owner_context["hazards"][0]["clock_label"])
+
+    @patch.dict("os.environ", {"ZF_REASON_ROLES": "Building Safety Liaison"})
+    def test_unassigned_safeguarding_owner_is_neutral_in_restricted_chat(self) -> None:
+        with self.f.store.lock:
+            self.f.store._case("ZF-1")["hazards"][0].update(category="Safeguarding", owner="")
+            self.f.store.save()
+        captured: list[str] = []
+
+        def model(_system: str, prompt: str) -> str:
+            captured.append(prompt)
+            return json.dumps(dict(answer="Check the case.", citations=["workflow/boundaries"]))
+
+        with patch("zava_forward.core.taskqueues._resolve_person", return_value=None):
+            context = self.f.store.detail("ZF-1", self.f.owner)
+            self.assertEqual(context["hazards"][0]["owner"], "Safeguarding duty lead")
+            tid = self.f.store.chat_create_thread(self.f.user, case_id="ZF-1")["id"]
+            ChatPanel(self.f.iso, model).ask(
+                self.f.user, tid, "Who owns the response?", skill="general"
+            )
+        self.assertEqual(len(captured), 1)
+        self.assertNotIn("Safeguarding duty lead", captured[0])
+        self.assertIn("Building Safety Liaison duty lead", captured[0])
 
     def test_rules_answer_quotes_the_timescales_with_citations(self) -> None:
         bundle = self.f.references("quality-evidence", QUESTION)

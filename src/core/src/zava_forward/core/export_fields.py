@@ -6,6 +6,18 @@ from collections.abc import Mapping
 Scalar = str | int | float | bool | None
 HOME = ("address", "town", "postcode", "area", "type", "built", "epc", "tenure")
 CASE = ("id", "stage", "status", "needs_notice", "named_contact", "waiting_on", "owner")
+CHAT_HAZARD = (
+    "category",
+    "priority",
+    "classification",
+    "aware_at",
+    "response_due_at",
+    "response_state",
+    "clock_label",
+    "clock_basis",
+    "owner",
+    "released",
+)
 
 
 def scalars(value: object, fields: tuple[str, ...]) -> dict[str, Scalar]:
@@ -50,6 +62,14 @@ def chat_case(value: Mapping[str, object]) -> dict[str, object]:
         result["funding"] = scalars(funding, ("route", "status"))
     if "funding_ok" in value:
         result["funding_ok"] = scalars(value, ("funding_ok",))["funding_ok"]
+    hazards = value.get("hazards", [])
+    if not isinstance(hazards, list):
+        raise ValueError("External context has malformed hazards; use the manual record.")
+    if hazards:
+        selected = [scalars(hazard, CHAT_HAZARD) for hazard in hazards]
+        selected.sort(key=lambda hazard: bool(hazard.get("released")))
+        result["hazards"] = selected[:3]
+        result["hazards_total"] = len(hazards)
     work = value.get("work")
     if work is not None:
         if not isinstance(work, Mapping):

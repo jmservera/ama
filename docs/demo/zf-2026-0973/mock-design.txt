@@ -1,0 +1,14 @@
+SYNTHETIC DEMO ONLY - MOCK RETROFIT DESIGN RECORD
+Reference: DEMO-DESIGN-001
+Version: 1
+
+This fictional record demonstrates a design evidence upload in Zava Forward.
+It is not a survey, a PAS 2035 assessment or a design for any real home.
+
+Illustrative scope: loft insulation and a ventilation review at a fictional
+demo property. A surveyor would check roof condition, existing insulation
+and ventilation before a real design could be specified. This record supplies
+no specification, quantities or instructions for installation.
+
+Simulated review outcome: design evidence available for the funding demo.
+No professional approval has been given and no works are authorised.

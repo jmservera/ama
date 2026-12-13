@@ -25,7 +25,7 @@ from zava_forward.core.ai_consumption import (
     reference,
 )
 from zava_forward.core.ai_registry import CHAT_TASK
-from zava_forward.core.chat_panel import ModelReply, ModelUnavailable, valid_usage
+from zava_forward.core.chat_panel import OUTPUT_TOKENS, ModelReply, ModelUnavailable, valid_usage
 
 from zava_forward.agents.dispatch import AgentWorker
 
@@ -33,7 +33,7 @@ AI_SUSPENDED = "ai-suspended"
 ALLOWANCE_USED = "allowance-used"
 SPEND_HELD = "spend-held"
 BUDGET_HOLDS = frozenset({"call-budget-limit", "token-budget-limit", "money-budget-limit"})
-CHAT_MAX_TOKENS = 600
+CHAT_MAX_TOKENS = OUTPUT_TOKENS
 CHAT_TIMEOUT = 20
 
 

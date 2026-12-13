@@ -104,7 +104,7 @@ def chat_bindings(raw: bytes | None = None, *, model: str = MODEL) -> dict[str, 
     bound: dict[str, str] = dict(
         task=TASK,
         model=model,
-        prompt_version=_digest(chat_panel.SYSTEM)[:16],
+        prompt_version=_digest([chat_panel.SYSTEM, chat_panel.REFERENCE_REPLY_INSTRUCTIONS])[:16],
         policy_version=_digest(
             [
                 [(n, p.pattern) for n, p, _ in chat_panel.OUT_OF_SCOPE],
@@ -126,7 +126,8 @@ def chat_bindings(raw: bytes | None = None, *, model: str = MODEL) -> dict[str, 
             [
                 export_fields.CASE,
                 export_fields.HOME,
-                "closed-chat-fields-v1",
+                export_fields.CHAT_HAZARD,
+                "closed-chat-fields-v2-active-first",
                 chat_panel.MAX_SOURCES,
                 chat_panel.MAX_VALUE,
                 "complete source JSON",

@@ -1,0 +1,15 @@
+SYNTHETIC DEMO ONLY - MOCK RESIDENT CONSENT RECORD
+Reference: DEMO-CONSENT-001
+Version: 1
+
+This fictional record demonstrates a consent evidence upload in Zava Forward.
+No real resident was contacted. This record is not proof of consent for any
+real person or property.
+
+Simulated decision: a fictional resident agreed to be contacted by phone
+to discuss the proposed loft insulation and ventilation review and to arrange
+a separate assessment appointment. The fictional resident has not agreed to
+installation, sensor monitoring or sharing personal information.
+
+No signature is represented. This upload does not record a resident decision
+in the application or grant permission to enter a property or start work.
