@@ -2,15 +2,15 @@
   "schema_version": 1,
   "rubric_version": 2,
   "source": "workflow",
-  "scored_at": "2026-12-11T08:17:30+00:00",
-  "commit": "a883d2f92d26480e82471b3288dbd573296b4df1",
+  "scored_at": "2026-12-13T00:29:51+00:00",
+  "commit": "c08adbe04c7ff9b7b48c573e0efec58582d9391b",
   "model": "claude-sonnet-5",
-  "run_url": "https://github.com/jmservera/ama/actions/runs/48741994344",
+  "run_url": "https://github.com/jmservera/ama/actions/runs/49045253706",
   "fingerprints": {
     "brd": "e9efa7a3f71cc667470342334164ab2f4e0eebc75e3e7496ceabd7248fa4df7b",
     "prd": "155f56f8cfa4a94a985b23856790368e238c38cf4e89fefe2dcea4cf29defec5",
     "adr": "b57f49945945ec4ca2cbe1be00a5aa090b0d70bdfe09dfa1c601f27da28e3f48",
-    "solution-code": "306c1ace6d74a2ec560419206f595f1bf89db158be3d972b91d7019fa8f03d2f",
+    "solution-code": "d5d76dee06d6a21160e4d645b92d13d39e98c8fc8adb84970cad1a2ec8d2b19b",
     "infrastructure": "38440f1d33472ddfff065fbb49b7cc19d549d3df900fdd77c16ecffb6fb2b0c3",
     "capstone-deck": "7191f951b65ad4144dde812d24bd7e9e494750370e842db0679d4438d8c37993",
     "pitch": "7758eb3718437632ff5150698b4f0d5d85fa3d1c269f4326e30383ef96fb2c97",
@@ -29,10 +29,10 @@
     "A1": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_panel.py:1813-1868",
-        "src/core/src/zava_forward/core/projection.py:333-371"
+        "src/core/src/zava_forward/core/chat_panel.py:526-536",
+        "src/core/src/zava_forward/core/export_fields.py:9-20"
       ],
-      "rationale": "compose()/fits() budget loop and a phase-scoped visibility_text_memo context manager are clean, testable refactors (bounded dedupe logic, reused modular helper); not a structural redesign. Ceiling (5) unchanged."
+      "rationale": "Citation-share reservation (REFERENCE_SHARE) and a scoped CHAT_HAZARD export tuple are bounded, testable refinements layered on the existing modular contract, not structural change. Ceiling (5) unchanged."
     },
     "A2": {
       "score": 5,
@@ -44,40 +44,40 @@
     "A3": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/ai_tasks.py:166-182",
-        "src/core/tests/test_priority_validation_failure.py:160-225"
+        "src/core/src/zava_forward/core/chat_panel.py:964-980",
+        "src/core/tests/test_reference_grounding.py:1066-1356"
       ],
-      "rationale": "priority_citation_content() screens citation values at field-value granularity instead of the whole label; tests prove canaries still fail and unrelated notes still resolve. A screening-precision fix, not a weakening. Ceiling (5) unchanged."
+      "rationale": "New demo-only unverified-numeric-draft path requires three explicit env switches, is labelled distinctly end to end, and is proven by tests to preserve status/action/citation/isolation/reply-bounds guards and redact raw values from diagnostics/logs. Ceiling (5) unchanged."
     },
     "A4": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/store.py:2617-2632",
-        "src/api/src/zava_forward/api/server.py:3419-3437"
+        "src/core/src/zava_forward/core/export_fields.py:9-20",
+        "src/core/tests/test_reference_grounding.py:1066-1140"
       ],
-      "rationale": "acknowledge_only response mode is implemented end to end (store, server validation of response field, JS panel) with tests for save-failure non-acknowledgement; a complete, tested feature slice, not a gap. Ceiling (5) unchanged."
+      "rationale": "Hazard context is added to chat end to end (projection, export, prompt instructions, tests covering applicability and collision cases) as a complete, tested feature slice. Ceiling (5) unchanged."
     },
     "A5": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/store.py:2398-2565",
-        "src/core/tests/test_priority_validation_failure.py:270-345"
+        "src/core/src/zava_forward/core/chat_panel.py:964-1003"
       ],
-      "rationale": "New priority.prepare/preflight/publish telemetry stages and screening reuse within a phase (test_priority_reuses_screening_within_each_phase) improve observability and reduce redundant privacy-check work; a measured performance and ops fix. Ceiling (5) unchanged."
+      "rationale": "numeric_draft_blockers()/withhold_diagnostic() add content-free, structured diagnostic reasons and logging for the new draft path without leaking values. A measured observability refinement. Ceiling (5) unchanged."
     },
     "A6": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/reference_grounding.py:35-44"
+        "src/core/src/zava_forward/core/ai_eval.py:104-107",
+        "src/core/tests/test_ai_eval.py:100-122"
       ],
-      "rationale": "Widening the Awaab's Law applicability regex and chat budget allocation refine existing retrieval/evaluation behaviour; not a new evaluation harness or model-choice justification. Ceiling (5) unchanged."
+      "rationale": "prompt_version now binds REFERENCE_REPLY_INSTRUCTIONS too, with new tests proving hazard/instruction edits invalidate the held-out evaluation freeze. Strengthens the existing evaluation harness. Ceiling (5) unchanged."
     },
     "A7": {
       "score": 5,
       "evidence": [
-        "src/core/src/zava_forward/core/chat_panel.py:1813-1868"
+        "src/core/src/zava_forward/core/chat_panel.py:526-536"
       ],
-      "rationale": "The iterative reference-fitting loop is a bounded, deterministic budget allocator, not a new autonomous orchestration pattern. Ceiling (5) unchanged."
+      "rationale": "The citation-share reservation is a bounded, deterministic ranking rule layered on the existing fitting loop, not a new autonomous orchestration pattern. Ceiling (5) unchanged."
     },
     "B1": {
       "score": 4,
@@ -119,10 +119,10 @@
     "B6": {
       "score": 5,
       "evidence": [
-        "src/core/README.md:50-80",
-        "src/api/README.md:5174-5200"
+        "src/core/README.md:110-190",
+        "src/api/README.md:1137-1192"
       ],
-      "rationale": "README documentation is updated accurately to describe the new priority telemetry stages, citation screening and the widened 32,000-char chat budget with its allocation order; keeps docs synced with code. Ceiling (5) unchanged; deck present so cap_without does not apply."
+      "rationale": "READMEs are updated accurately and in detail to describe the new demo-only unverified-draft mode, citation reservation and hazard fields, keeping documentation synced with code. Ceiling (5) unchanged; deck present so cap_without does not apply."
     },
     "B7": {
       "score": 5,
