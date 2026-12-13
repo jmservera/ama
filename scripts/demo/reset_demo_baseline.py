@@ -20,6 +20,7 @@ Exit codes: 0 baseline met, 1 drift found (dry run or check), 2 refused, 3 appli
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -608,9 +609,25 @@ def _container_remove_script(case_id: str, doc_ids: Sequence[str], cutoff: date)
     )
 
 
-def _exec_container_python(group: str, revision: str, script: str, *, timeout: int = 300) -> str:
-    if pty is None:
-        raise Refused("container exec requires a POSIX pty")
+def _parse_container_cleanup(output: str) -> list[str]:
+    lines = [line.strip() for line in output.splitlines()]
+    if any(line.startswith("REMOTE_RUN_ERROR") for line in lines):
+        raise Refused("demo container document cleanup failed")
+    if not any(line == "REMOTE_RUN_OK" for line in lines):
+        raise Refused("demo container document cleanup did not confirm completion")
+    for line in lines:
+        if line.startswith("DEMO_DOC_CLEANUP_RESULT "):
+            try:
+                payload = json.loads(line.removeprefix("DEMO_DOC_CLEANUP_RESULT "))
+            except json.JSONDecodeError as error:
+                raise Refused(
+                    f"demo container document cleanup returned invalid JSON ({error})"
+                ) from None
+            return [str(i) for i in payload.get("removed_ids", [])]
+    raise Refused("demo container document cleanup returned no result")
+
+
+def _container_exec_command(script: str) -> bytes:
     wrapped = (
         "try:\n"
         + textwrap.indent(script, "    ")
@@ -621,6 +638,14 @@ def _exec_container_python(group: str, revision: str, script: str, *, timeout: i
         + "    print('REMOTE_RUN_OK', flush=True)\n"
         + "    raise SystemExit(0)\n"
     )
+    encoded = base64.b64encode(wrapped.encode("utf-8")).decode("ascii")
+    return f"import base64;exec(base64.b64decode({encoded!r}).decode());exit()\n".encode("ascii")
+
+
+def _exec_container_python(group: str, revision: str, script: str, *, timeout: int = 300) -> str:
+    if pty is None:
+        raise Refused("container exec requires a POSIX pty")
+    command = _container_exec_command(script)
     argv = [
         "az",
         "containerapp",
@@ -637,12 +662,19 @@ def _exec_container_python(group: str, revision: str, script: str, *, timeout: i
         "python -u",
         "--only-show-errors",
     ]
-    pid, master = pty.fork()
+    try:
+        pid, master = pty.fork()
+    except OSError as error:
+        raise Refused(f"demo container exec failed to start ({type(error).__name__})") from None
     if pid == 0:  # pragma: no cover - child process
-        os.execvp(argv[0], argv)
+        try:
+            os.execvp(argv[0], argv)
+        finally:
+            os._exit(127)
     deadline = time.monotonic() + timeout
     received = b""
     sent = False
+    waited = False
     try:
         while time.monotonic() < deadline:
             ready, _, _ = select.select([master], [], [], 1)
@@ -653,23 +685,36 @@ def _exec_container_python(group: str, revision: str, script: str, *, timeout: i
             except OSError as error:
                 if error.errno == 5:
                     break
-                raise
+                raise Refused(f"demo container exec read failed ({type(error).__name__})") from None
             if not chunk:
                 break
             received += chunk
             if not sent and b">>> " in received:
-                os.write(master, ("exec(" + repr(wrapped) + ");exit()\n").encode())
+                view = memoryview(command)
+                written = 0
+                while written < len(view):
+                    written += os.write(master, view[written:])
                 sent = True
         else:
-            os.kill(pid, signal.SIGTERM)
-            os.waitpid(pid, 0)
             raise Refused("demo container document cleanup timed out")
         _, status = os.waitpid(pid, 0)
+        waited = True
+    except OSError as error:
+        raise Refused(f"demo container exec I/O failed ({type(error).__name__})") from None
     finally:
         os.close(master)
+        if not waited:
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                os.waitpid(pid, 0)
+            except ChildProcessError:
+                pass
     code = os.waitstatus_to_exitcode(status)
     text = received.decode("utf-8", "replace")
-    if code != 0 or "REMOTE_RUN_OK" not in text:
+    if code != 0:
         raise Refused("demo container document cleanup failed")
     return text
 
@@ -686,19 +731,17 @@ def remove_documents_in_container(
         raise Refused("document removal target outside the allowlist")
     if not doc_ids or any(not d or d in SURVEY_KEEP_DOC_IDS for d in doc_ids):
         raise Refused("protected or empty document id")
-    revision = active_revision(runner, group)
+    try:
+        revision = active_revision(runner, group)
+    except (OSError, RuntimeError, subprocess.TimeoutExpired, json.JSONDecodeError) as error:
+        raise Refused(f"cannot resolve active demo revision ({type(error).__name__})") from None
     output = _exec_container_python(
         group,
         revision,
         _container_remove_script(case_id, doc_ids, SURVEY_DOC_CUTOFF),
         timeout=timeout,
     )
-    for line in output.splitlines():
-        clean = line.strip()
-        if clean.startswith("DEMO_DOC_CLEANUP_RESULT "):
-            payload = json.loads(clean.removeprefix("DEMO_DOC_CLEANUP_RESULT "))
-            return [str(i) for i in payload.get("removed_ids", [])]
-    raise Refused("demo container document cleanup returned no result")
+    return _parse_container_cleanup(output)
 
 
 def execute(

@@ -195,6 +195,35 @@ class Guards(unittest.TestCase):
         with self.assertRaises(reset.Refused):
             reset.active_revision(lambda _: revisions(active=2))
 
+    def test_container_exec_encoding_and_result_parsing_reject_remote_errors(self) -> None:
+        script = reset._container_remove_script(
+            reset.SURVEY_CASE, ("up12",), reset.SURVEY_DOC_CUTOFF
+        )
+        command = reset._container_exec_command(script).decode("ascii")
+        self.assertNotIn("REMOTE_RUN_OK", command)
+        self.assertNotIn("DEMO_DOC_CLEANUP_RESULT", command)
+        with self.assertRaises(reset.Refused):
+            reset._parse_container_cleanup(
+                ">>> exec('REMOTE_RUN_OK')\nREMOTE_RUN_ERROR AssertionError: legal hold active\n"
+            )
+        with self.assertRaises(reset.Refused):
+            reset._parse_container_cleanup(
+                'DEMO_DOC_CLEANUP_RESULT {"case_id": "ZF-2026-0973", "removed_ids": ["up12"]}\n'
+            )
+        self.assertEqual(
+            ["up12"],
+            reset._parse_container_cleanup(
+                'DEMO_DOC_CLEANUP_RESULT {"case_id": "ZF-2026-0973", "removed_ids": ["up12"]}\n'
+                "REMOTE_RUN_OK\n"
+            ),
+        )
+        with self.assertRaises(reset.Refused):
+            reset.remove_documents_in_container(
+                reset.SURVEY_CASE,
+                ("up12",),
+                runner=lambda _: (_ for _ in ()).throw(RuntimeError("az exit 1")),
+            )
+
 
 class Planner(unittest.TestCase):
     def test_dry_run_writes_nothing_and_reports_drift(self) -> None:
